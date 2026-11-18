@@ -5,6 +5,16 @@ is implemented in [prepare.py](prepare.py). It checks explicit-unit Delphi libra
 carriers before a compiler attempt. The current action-dispatch recipe reuses the
 carrier layout and frozen inputs that passed the full checkpoint.
 
+## MAP requirements before the first ActionFamily compilation
+
+For a carrier that calls the pinned `fast-classes-103.terminals` helper, run the following advisory before choosing the DPR for compilation. It accepts the exported, unconditional `Keep`/class-array pattern used by ActionFamily. It checks the proposed Classes source against the previously proved unit and reads the helper contract and reference DPR at the historical decision commit.
+
+```powershell
+python decomp/experiments/batch-preparation-20261118/map_requirements.py --dpr PATH/ActionFamily.dpr
+```
+
+`required_symbols` lists all unconditional historical-boundary lookups. `warning_by_symbol` lists methods whose declaring class was kept explicitly in the earlier proved carrier and is missing from the proposed Keep list. A method may still be linked transitively. `append_reference_classes` restores the known reference class list in its original order and preserves existing entries. This bounded recipe can include more classes than strictly necessary. The forecast reads no candidate DLL, MAP, failure log or later proof. It does not decide ABI, ownership or proof acceptance. [Held-out MAP comparison and reproduction](../shared-batch-proof-20261118/README.md#actionfamily-map-requirements-before-compilation).
+
 ## Run before a producer
 
 From the repository root, under the current maintenance or batch claim:

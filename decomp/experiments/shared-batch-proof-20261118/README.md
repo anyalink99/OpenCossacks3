@@ -97,6 +97,21 @@ The retry tests compare hashes and modification times of the original evidence, 
 
 ## Reuse direct-call bindings on saved DLL/MAP pairs
 
+### ActionFamily MAP requirements before compilation
+
+The original first probe compiled successfully and then stopped inside the Classes helper on `TCollection.GetCount`. The preparation command forecasts missing public names from the proposed DPR, the earlier RTLProbe103 Keep list and 95 mandatory lookups. The scorer independently authenticates the two archived carriers, grades the complete name set with the original MAP parser and invokes the frozen helper on each DLL. The corrected DPR and second MAP enter only during grading.
+
+```powershell
+$archives = '.local/binding-reuse-action-audit'
+$first = "$archives/carrier-dxns2mov/pascal-action-family/ActionFamily.dpr"
+python decomp/experiments/batch-preparation-20261118/map_requirements.py --dpr $first > .local/action-family-first-forecast.json
+python decomp/experiments/shared-batch-proof-20261118/grade_map_requirements.py --archives $archives --forecast .local/action-family-first-forecast.json
+```
+
+The [archive report](map-requirements-results.json) records five correct warnings, ten false warnings and three missed Variant helpers on probe 1. The proposed ten class references reproduce the entire second DPR token for token (ignoring case of identifiers, whitespace and comments). Its MAP contains all 95 names and the frozen binding helper finishes. A later check in that same second probe refused an unrelated alias. This comparison supports skipping the first exploratory compiler run, `a8014b857c4e6baa`. The independent saved-carrier replay below accounts for run 3. Both counts refer to the same four historical exploratory runs. Source credit is zero.
+
+The original first-failure log must be present under `.local/action-family-milestone` for grading. Historical Git objects and the archived DPR and Classes source suffice for the forecast. The helper profile is explicit. A producer that imports the Classes build module but never calls its terminals helper has a different MAP contract.
+
 For a recorded direct-branch refusal the retry checks the actual compiled and native operands before proving the body. A matching relocated import thunk in both images establishes the DLL name, import name and target addresses. Add `--reuse-calls` to require this independent route. Each saved retry summary records the pair, consumers and evidence. A disagreement prevents substitution.
 
 The [ActionFamily replay](action-call-reuse.json) uses the accepted ledger and callee proofs at the journal's starting commit. It rechecks archives 2 and 3 against the committed inventory, derives demand from the decoded branches, and shares validated pairs among the original 14 callers. The original harness's source-identity rule is limited to its pinned Classes unit and a unique MAP entry. An accepted callee from another carrier requires complete compiled/native bounds, linking and byte replay on the saved images. Each caller still goes through its original strict proof. The later result grades the replay and supplies the unchanged siblings for the separate ABI, ownership and installed-layer audit.
