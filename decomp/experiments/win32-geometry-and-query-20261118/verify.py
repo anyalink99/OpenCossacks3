@@ -349,6 +349,7 @@ def main():
                  sources=[dict(path=p.relative_to(recovered).as_posix(), sha256=sha(p.read_bytes())) for p in sources])
     for row, body in zip(layer['functions'], report['functions']):
         row['unit'] = body['unit']
+        row['map_symbol'] = body['map_symbol']
     installed = [r for r in manifest['pascal_layers'] if r.get('module') == MODULE]
     if args.freeze_install:
         assert not installed
