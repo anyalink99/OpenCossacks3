@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Чтение потока D3 в ImgList](../decomp/experiments/imagelist-d3-stream-20261118/README.md).
+Установлено 1 тело и 454 байта. Установлены ReadD3Stream и его путь повторного чтения старого заголовка Common Controls
+
 18 ноября 2026, локально: [Копирование ImgList и чтение потока D2](../decomp/experiments/imagelist-copy-and-stream-20261118/README.md).
 Установлено 4 тела и 1 316 байтов. Установлены Add, AddImages, CopyImages и ReadD2Stream
 

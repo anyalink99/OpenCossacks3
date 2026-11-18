@@ -1,0 +1,125 @@
+{
+  "module": "imagelist-d3-stream",
+  "claim": "Editable Delphi D3 image-list stream retry and error path.",
+  "methods": [
+    {
+      "va": 4716060,
+      "size": 454,
+      "method": "TCustomImageList.ReadD3Stream",
+      "unit": "ImgList",
+      "symbol": "ImgList.TCustomImageList.ReadD3Stream",
+      "source_directory": "pascal-fast-vcl-117",
+      "native_bound": 4716516,
+      "native_chunks": [
+        {
+          "start": 4716060,
+          "end": 4716156
+        }
+      ],
+      "observation": 4391,
+      "next_observation": 4392,
+      "next_symbol": "ImgList.TCustomImageList.ReadData",
+      "padding": "8bc0",
+      "dispatch": "named",
+      "native_sha256": "97b92f5dc154a33f17fc973945897475585008b062c15f8fbede012c6a93390a",
+      "dependencies": [
+        [
+          4212036,
+          "retained_object_constructor",
+          "System.TObject.Create"
+        ],
+        [
+          4212084,
+          "installed",
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4214100,
+          "catalog",
+          "System.@RaiseExcept"
+        ],
+        [
+          4263568,
+          "installed",
+          "SysUtils.Exception.CreateRes",
+          58,
+          "30327e980a6fd5f003ae7efa6fb3cf08b396f5869096f1a2b16ba48582f4d4d4"
+        ],
+        [
+          4333508,
+          "class_cell",
+          "EReadError",
+          12
+        ],
+        [
+          4336892,
+          "class_cell",
+          "TMemoryStream",
+          20
+        ],
+        [
+          4337548,
+          "class_cell",
+          "TStreamAdapter",
+          24
+        ],
+        [
+          4357252,
+          "installed",
+          "Classes.TStream.SetPosition",
+          20,
+          "aff4e9e86789a6f616fef1b007e4da2084e5cd58437221d1a268f5c8b390291d"
+        ],
+        [
+          4359264,
+          "installed",
+          "Classes.TMemoryStream.LoadFromStream",
+          55,
+          "98f2bd134d22e76e897f72a10f04abc3650de53cd12388e4b1b0ff4229abf776"
+        ],
+        [
+          4386508,
+          "retained_stream_adapter",
+          "Classes.TStreamAdapter.Create"
+        ],
+        [
+          4434692,
+          "import_thunk",
+          "CommCtrl.ImageList_Read",
+          "comctl32.dll",
+          "ImageList_Read"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711480,
+          "installed",
+          "ImgList.TCustomImageList.SetHandle",
+          43,
+          "a87b31fafff258363894d97505dc3ce66e01e4d0826845369fca66661473bcd9"
+        ],
+        [
+          9422904,
+          "resource",
+          "SImageReadFail",
+          "Failed to read ImageList data from stream",
+          9422904
+        ]
+      ]
+    }
+  ]
+}
