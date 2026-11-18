@@ -1,0 +1,450 @@
+{
+  "module": "imagelist-construction",
+  "claim": "Editable Delphi image-list initialization, allocation, resize and deletion with typed resource identities.",
+  "methods": [
+    {
+      "va": 4710888,
+      "size": 184,
+      "symbol": "ImgList.TCustomImageList.Initialize",
+      "native_sha256": "54c5e19075f15d0e03c36ec726fdee9bbbed6d5a1ded8b621d49f6bc41be064d",
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.Initialize",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4352,
+      "native_chunks": [
+        {
+          "start": 4710888,
+          "end": 4711072
+        }
+      ],
+      "dispatch": "vmt",
+      "offset": 52,
+      "dependencies": [
+        [
+          4212036,
+          "helper",
+          "System.TObject.Create"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4214100,
+          "catalog",
+          "System.@RaiseExcept"
+        ],
+        [
+          4215808,
+          "installed",
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ],
+        [
+          4225760,
+          "helper",
+          "System.LoadResString"
+        ],
+        [
+          4263380,
+          "installed",
+          "SysUtils.Exception.Create",
+          58,
+          "843fb4f7e35f48d15313da3f9ec6b1a201cf5f6c38a5f797856d4146a4a07be7"
+        ],
+        [
+          4334324,
+          "class_cell",
+          "EInvalidOperation",
+          12
+        ],
+        [
+          4334420,
+          "class_cell",
+          "TList",
+          16
+        ],
+        [
+          4393084,
+          "class_cell",
+          "TBitmap",
+          60
+        ],
+        [
+          4419632,
+          "vmt_slot",
+          "TBitmap",
+          72,
+          60
+        ],
+        [
+          4711092,
+          "installed",
+          "ImgList.TCustomImageList.InitBitmap",
+          196,
+          "fa899534b3a072a5c786527968248e414fec6612bfed7fca1b8db7f8565442f6"
+        ],
+        [
+          4714704,
+          "installed",
+          "ImgList.TCustomImageList.SetDrawingStyle",
+          24,
+          "e9bf6dba8d5af1c54c862679b43440a86d0b28946e57e034ee01e20d1233fd83"
+        ],
+        [
+          9420576,
+          "resource",
+          "SInvalidImageSize",
+          "Invalid image size"
+        ]
+      ]
+    },
+    {
+      "va": 4711344,
+      "size": 66,
+      "symbol": "ImgList.TCustomImageList.SetWidth",
+      "native_sha256": "d4349ae2c21178c49e5f7c5b3013880f5ed3d86368c2243991d96a99c9b69bfa",
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.SetWidth",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4357,
+      "native_chunks": [],
+      "dispatch": "rtti",
+      "property": "Width",
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4434716,
+          "import_thunk",
+          "CommCtrl.ImageList_SetIconSize",
+          "comctl32.dll",
+          "ImageList_SetIconSize"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711092,
+          "installed",
+          "ImgList.TCustomImageList.InitBitmap",
+          196,
+          "fa899534b3a072a5c786527968248e414fec6612bfed7fca1b8db7f8565442f6"
+        ],
+        [
+          4713072,
+          "batch",
+          "ImgList.TCustomImageList.Clear"
+        ]
+      ]
+    },
+    {
+      "va": 4711412,
+      "size": 66,
+      "symbol": "ImgList.TCustomImageList.SetHeight",
+      "native_sha256": "03491dfe456e8a1b7817a4cc56646b6ec92ab59f99027c75698a7145fad956b5",
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.SetHeight",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4358,
+      "native_chunks": [],
+      "dispatch": "rtti",
+      "property": "Height",
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4434716,
+          "import_thunk",
+          "CommCtrl.ImageList_SetIconSize",
+          "comctl32.dll",
+          "ImageList_SetIconSize"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711092,
+          "installed",
+          "ImgList.TCustomImageList.InitBitmap",
+          196,
+          "fa899534b3a072a5c786527968248e414fec6612bfed7fca1b8db7f8565442f6"
+        ],
+        [
+          4713072,
+          "batch",
+          "ImgList.TCustomImageList.Clear"
+        ]
+      ]
+    },
+    {
+      "va": 4711696,
+      "size": 159,
+      "symbol": "ImgList.TCustomImageList.CreateImageList",
+      "native_sha256": "b3ce3b87645b48fce2859ec3a0095be211771b02ca1f82dd4bf974958f471b22",
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.CreateImageList",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4364,
+      "native_chunks": [
+        {
+          "start": 4711696,
+          "end": 4711855
+        }
+      ],
+      "dispatch": "named",
+      "dependencies": [
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4214100,
+          "catalog",
+          "System.@RaiseExcept"
+        ],
+        [
+          4215808,
+          "installed",
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ],
+        [
+          4225760,
+          "helper",
+          "System.LoadResString"
+        ],
+        [
+          4263380,
+          "installed",
+          "SysUtils.Exception.Create",
+          58,
+          "843fb4f7e35f48d15313da3f9ec6b1a201cf5f6c38a5f797856d4146a4a07be7"
+        ],
+        [
+          4334324,
+          "class_cell",
+          "EInvalidOperation",
+          12
+        ],
+        [
+          4434524,
+          "import_thunk",
+          "CommCtrl.ImageList_Create",
+          "comctl32.dll",
+          "ImageList_Create"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4713084,
+          "installed",
+          "ImgList.TCustomImageList.SetBkColor",
+          53,
+          "185678d78b053f565aa955c6792064ec7a70e12330ca2a774f4a996d598fedb4"
+        ],
+        [
+          9387356,
+          "mask_table"
+        ],
+        [
+          9422616,
+          "resource",
+          "SInvalidImageList",
+          "Invalid ImageList"
+        ]
+      ]
+    },
+    {
+      "va": 4712344,
+      "size": 33,
+      "symbol": "ImgList.TCustomImageList.GetCount",
+      "native_sha256": "10fb5b5d053f60899cbc0027fe12b2635244f5eadc9572e3b0a3267ca65e8932",
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.GetCount",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4367,
+      "native_chunks": [
+        {
+          "start": 4712344,
+          "end": 4712377
+        }
+      ],
+      "dispatch": "named",
+      "dependencies": [
+        [
+          4434540,
+          "import_thunk",
+          "CommCtrl.ImageList_GetImageCount",
+          "comctl32.dll",
+          "ImageList_GetImageCount"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711540,
+          "installed",
+          "ImgList.TCustomImageList.GetHandle",
+          15,
+          "5f47b025dacc30f0c6a3ccfe23c03821e219a9c46cb17c2613294fb51b45c6a5"
+        ]
+      ]
+    },
+    {
+      "va": 4712932,
+      "size": 139,
+      "symbol": "ImgList.TCustomImageList.Delete",
+      "native_sha256": "d38393b271ac59a5ddc991a32e4b67717a39096b85111a5021372fced1882c3a",
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.Delete",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4369,
+      "native_chunks": [
+        {
+          "start": 4712932,
+          "end": 4713071
+        }
+      ],
+      "dispatch": "named",
+      "dependencies": [
+        [
+          4212604,
+          "catalog",
+          "System.@CallDynaInst"
+        ],
+        [
+          4214044,
+          "installed",
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ],
+        [
+          4214100,
+          "catalog",
+          "System.@RaiseExcept"
+        ],
+        [
+          4215808,
+          "installed",
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ],
+        [
+          4225760,
+          "helper",
+          "System.LoadResString"
+        ],
+        [
+          4263380,
+          "installed",
+          "SysUtils.Exception.Create",
+          58,
+          "843fb4f7e35f48d15313da3f9ec6b1a201cf5f6c38a5f797856d4146a4a07be7"
+        ],
+        [
+          4334324,
+          "class_cell",
+          "EInvalidOperation",
+          12
+        ],
+        [
+          4434620,
+          "import_thunk",
+          "CommCtrl.ImageList_Remove",
+          "comctl32.dll",
+          "ImageList_Remove"
+        ],
+        [
+          4711072,
+          "installed",
+          "ImgList.TCustomImageList.HandleAllocated",
+          8,
+          "1620ecf59ba2662e00a8205e5c58be5d77c56d185e0699c5a7693d4ec7be73c1"
+        ],
+        [
+          4711540,
+          "installed",
+          "ImgList.TCustomImageList.GetHandle",
+          15,
+          "5f47b025dacc30f0c6a3ccfe23c03821e219a9c46cb17c2613294fb51b45c6a5"
+        ],
+        [
+          4712344,
+          "batch",
+          "ImgList.TCustomImageList.GetCount"
+        ],
+        [
+          9420616,
+          "resource",
+          "SImageIndexError",
+          "Invalid ImageList Index"
+        ]
+      ]
+    },
+    {
+      "va": 4713072,
+      "size": 9,
+      "symbol": "ImgList.TCustomImageList.Clear",
+      "native_sha256": "bbbea3973941d4ba6737c27adf4d3cdb80cba22d30a8efc1206e327be427f76c",
+      "unit": "ImgList",
+      "cls": "TCustomImageList",
+      "method": "TCustomImageList.Clear",
+      "source_directory": "pascal-fast-vcl-117",
+      "observation": 4370,
+      "native_chunks": [
+        {
+          "start": 4713072,
+          "end": 4713081
+        }
+      ],
+      "dispatch": "named",
+      "dependencies": [
+        [
+          4712932,
+          "batch",
+          "ImgList.TCustomImageList.Delete"
+        ]
+      ]
+    }
+  ]
+}
