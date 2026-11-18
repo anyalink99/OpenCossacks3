@@ -1,5 +1,8 @@
 # История восстановления
 
+18 ноября 2026, локально: [Выбор Unicode action-link в TNT](../decomp/experiments/tnt-action-link-selection-20261118/README.md).
+Установлено 7 тел и 408 байтов. Установлены селектор TNT, пять Unicode overrides и обработчик клавиши кнопки
+
 18 ноября 2026, локально: [текст списка, docking и завершение перетаскивания VCL](../decomp/experiments/vcl-list-and-docking-dispatch-20261118/README.md).
 Установлено 6 тел и 706 байтов. Восстановлены шесть методов, включая чтение текста ANSI-списка, уведомление docking и границы дочерних элементов.
 

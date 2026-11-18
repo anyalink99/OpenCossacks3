@@ -322,6 +322,7 @@
     "decomp/experiments/texture-controls-90/proof.json": "decomp/experiments/texture-controls-90/verify.py",
     "decomp/experiments/texture-users-86/edit-demo.json": "decomp/experiments/texture-users-86/edit_demo.py",
     "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
+    "decomp/experiments/tnt-action-link-selection-20261118/proof.json": "decomp/experiments/tnt-action-link-selection-20261118/verify.py",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json": "decomp/experiments/tnt-list-control-dispatch-20261118/verify.py",
     "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json": "decomp/experiments/tnt-wide-controls-and-classes-20261118/verify.py",
     "decomp/experiments/tx64-command-buffer-20261117/proof.json": "decomp/experiments/tx64-command-buffer-20261117/verify.py",
@@ -708,6 +709,7 @@
     "decomp/experiments/texture-controls-90/proof.json",
     "decomp/experiments/texture-users-86/edit-demo.json",
     "decomp/experiments/texture-users-86/proof.json",
+    "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json",
     "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
     "decomp/experiments/tx64-command-buffer-20261117/proof.json",
@@ -215945,6 +215947,25 @@
     {
       "indexed_ranges": [
         [
+          9277116,
+          9277270
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+        "recovered/project.json:set373"
+      ],
+      "ranges": [
+        [
+          9277116,
+          9277270
+        ]
+      ],
+      "va": 9277116
+    },
+    {
+      "indexed_ranges": [
+        [
           9277272,
           9277506
         ]
@@ -217105,6 +217126,25 @@
       "va": 9293608
     },
     {
+      "indexed_ranges": [
+        [
+          9293644,
+          9293665
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+        "recovered/project.json:set373"
+      ],
+      "ranges": [
+        [
+          9293644,
+          9293665
+        ]
+      ],
+      "va": 9293644
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json",
@@ -217830,6 +217870,25 @@
     {
       "indexed_ranges": [
         [
+          9299972,
+          9299993
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+        "recovered/project.json:set373"
+      ],
+      "ranges": [
+        [
+          9299972,
+          9299993
+        ]
+      ],
+      "va": 9299972
+    },
+    {
+      "indexed_ranges": [
+        [
           9299996,
           9300002
         ]
@@ -218404,6 +218463,25 @@
       "va": 9303600
     },
     {
+      "indexed_ranges": [
+        [
+          9303636,
+          9303657
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+        "recovered/project.json:set373"
+      ],
+      "ranges": [
+        [
+          9303636,
+          9303657
+        ]
+      ],
+      "va": 9303636
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json",
@@ -218620,6 +218698,25 @@
         ]
       ],
       "va": 9304584
+    },
+    {
+      "indexed_ranges": [
+        [
+          9304620,
+          9304641
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+        "recovered/project.json:set373"
+      ],
+      "ranges": [
+        [
+          9304620,
+          9304641
+        ]
+      ],
+      "va": 9304620
     },
     {
       "indexed_ranges": [],
@@ -220458,6 +220555,20 @@
       "va": 9331464
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+        "recovered/project.json:set373"
+      ],
+      "ranges": [
+        [
+          9331492,
+          9331641
+        ]
+      ],
+      "va": 9331492
+    },
+    {
       "indexed_ranges": [
         [
           9334872,
@@ -220623,6 +220734,25 @@
     {
       "indexed_ranges": [
         [
+          9336776,
+          9336797
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+        "recovered/project.json:set373"
+      ],
+      "ranges": [
+        [
+          9336776,
+          9336797
+        ]
+      ],
+      "va": 9336776
+    },
+    {
+      "indexed_ranges": [
+        [
           9336848,
           9336875
         ]
@@ -220751,11 +220881,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.84859361456371,
-    "full_proved_bytes": 1186474,
-    "indexed_bytes": 1134420,
-    "outside_index_bytes": 52054,
-    "unique_bodies": 11759,
-    "unique_indexed_bodies": 11162
+    "byte_percentage": 37.85723484598256,
+    "full_proved_bytes": 1186882,
+    "indexed_bytes": 1134679,
+    "outside_index_bytes": 52203,
+    "unique_bodies": 11766,
+    "unique_indexed_bodies": 11168
   }
 }
