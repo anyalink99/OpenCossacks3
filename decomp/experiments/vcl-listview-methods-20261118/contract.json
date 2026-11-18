@@ -1,0 +1,311 @@
+{
+  "module": "vcl-listview-methods",
+  "unit": "ComCtrls",
+  "claim": "TCustomListView selection, owner-data and drawing dispatch",
+  "methods": [
+    {
+      "method": "TCustomListView.SetItemIndex",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 208,
+      "va": 4550140,
+      "size": 71,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.SetMultiSelect",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 244,
+      "va": 4550212,
+      "size": 20,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.OwnerDataFetch",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 276,
+      "va": 4551364,
+      "size": 37,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.OwnerDataFind",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 280,
+      "va": 4551404,
+      "size": 74,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.OwnerDataHint",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 284,
+      "va": 4551480,
+      "size": 38,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.OwnerDataStateChange",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 288,
+      "va": 4551520,
+      "size": 52,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.CreateListItem",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 248,
+      "va": 4551572,
+      "size": 57,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.AddItem",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 212,
+      "va": 4555644,
+      "size": 101,
+      "native_chunks": [
+        {
+          "start": 4555644,
+          "end": 4555745
+        }
+      ]
+    },
+    {
+      "method": "TCustomListView.GetDragImages",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 76,
+      "va": 4556104,
+      "size": 28,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.IsCustomDrawn",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 292,
+      "va": 4559708,
+      "size": 261,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.CustomDraw",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 256,
+      "va": 4559972,
+      "size": 85,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.CustomDrawItem",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 260,
+      "va": 4560060,
+      "size": 112,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.DoInfoTip",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 268,
+      "va": 4561176,
+      "size": 32,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.ClearSelection",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 220,
+      "va": 4561456,
+      "size": 59,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomListView.Clear",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": 216,
+      "va": 4561872,
+      "size": 87,
+      "native_chunks": [
+        {
+          "start": 4561872,
+          "end": 4561959
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4217008,
+      "kind": "historical",
+      "args": [
+        "System.@LStrAddRef",
+        "decomp/experiments/3ds-support-47/build.py"
+      ]
+    },
+    {
+      "va": 4515892,
+      "kind": "class_cell",
+      "args": [
+        "TListItem",
+        44
+      ]
+    },
+    {
+      "va": 4541940,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItem.Create",
+        78,
+        "415ac72ecb096ccc0d1b6428687d6c6e33bdb5fa2e5e5713a61ccff2bf772fec"
+      ]
+    },
+    {
+      "va": 4542364,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItem.SetCaption",
+        176,
+        "71a02e90bb65b477fad2c1dbdd3c14f9cd095020306c916f619fdc823a6a4471"
+      ]
+    },
+    {
+      "va": 4542540,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItem.SetData",
+        46,
+        "0275a2a3df94e35fd6fa9a0a28bfea96dc8d24551d446a0b37c0dbcbd0185ed3"
+      ]
+    },
+    {
+      "va": 4542692,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItem.SetState",
+        112,
+        "873c7827f7ed8677a1e84678bf251e8fa7237a3c770290c2738b13c9d548c4c3"
+      ]
+    },
+    {
+      "va": 4543740,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.Add",
+        11,
+        "05f798b21856059f2270e518b246212f856b3ea5bc063997f81fcc9f05c51ff4"
+      ]
+    },
+    {
+      "va": 4543832,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.GetCount",
+        33,
+        "74b19cd1b26dce934dbb1647cb5dcd0f425eb543f8db5e46a7dfc845b750e1db"
+      ]
+    },
+    {
+      "va": 4543880,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.GetItem",
+        127,
+        "9a748d25c77089df9cc1d4cdeef3af6aad6fd2e6d1cc1992688c9ace039a4617"
+      ]
+    },
+    {
+      "va": 4544076,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.Clear",
+        29,
+        "770ec452c0722c2e99505aa57a06a9bd43ba0ac9eb9806e929b82f1a367f6446"
+      ]
+    },
+    {
+      "va": 4544108,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.BeginUpdate",
+        23,
+        "73fc0418a884c8abb276f3c14ce9f052968e381b7fe7ddcdd9415bcbbbde0fb2"
+      ]
+    },
+    {
+      "va": 4544584,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListItems.EndUpdate",
+        17,
+        "c1d6899f18d4856bf2211723c855525b944200542df7eb61a26fba32d660e856"
+      ]
+    },
+    {
+      "va": 4557576,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TCustomListView.GetSelected",
+        17,
+        "640ac2c20c186ae13d82194cc9f33fd68d51a9d4098e932c7f6b49485b67732f"
+      ]
+    },
+    {
+      "va": 4782276,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.RecreateWnd",
+        24,
+        "0072de4a847e45c3ca013b8e05049a0494ebbc7aa619f714a7cdf6b6c0d99784"
+      ]
+    }
+  ]
+}
