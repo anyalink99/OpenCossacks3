@@ -19,6 +19,7 @@
     "decomp/experiments/action-dispatch-20261117/proof.json": "decomp/experiments/action-dispatch-20261117/validate.py",
     "decomp/experiments/action-family-20261118/proof.json": "decomp/experiments/action-family-acceptance-20261118/verify.py",
     "decomp/experiments/action-link-20261118/proof.json": "decomp/experiments/action-link-20261118/verify.py",
+    "decomp/experiments/action-list-lifecycle-20261118/proof.json": "decomp/experiments/action-list-lifecycle-20261118/verify.py",
     "decomp/experiments/action-routing-20261118/proof.json": "decomp/experiments/action-routing-20261118/verify.py",
     "decomp/experiments/archive-loaders-70/edit-demo.json": "decomp/experiments/archive-loaders-70/edit_demo.py",
     "decomp/experiments/archive-loaders-70/proof.json": "decomp/experiments/archive-loaders-70/verify.py",
@@ -353,6 +354,7 @@
     "decomp/experiments/action-dispatch-20261117/proof.json",
     "decomp/experiments/action-family-20261118/proof.json",
     "decomp/experiments/action-link-20261118/proof.json",
+    "decomp/experiments/action-list-lifecycle-20261118/proof.json",
     "decomp/experiments/action-routing-20261118/proof.json",
     "decomp/experiments/archive-loaders-70/edit-demo.json",
     "decomp/experiments/archive-loaders-70/proof.json",
@@ -24464,6 +24466,48 @@
       "va": 4652232
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-list-lifecycle-20261118/proof.json",
+        "recovered/project.json:set321"
+      ],
+      "ranges": [
+        [
+          4652320,
+          4652428
+        ]
+      ],
+      "va": 4652320
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-list-lifecycle-20261118/proof.json",
+        "recovered/project.json:set321"
+      ],
+      "ranges": [
+        [
+          4652428,
+          4652506
+        ]
+      ],
+      "va": 4652428
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-list-lifecycle-20261118/proof.json",
+        "recovered/project.json:set321"
+      ],
+      "ranges": [
+        [
+          4652508,
+          4652579
+        ]
+      ],
+      "va": 4652508
+    },
+    {
       "indexed_ranges": [
         [
           4652580,
@@ -24519,6 +24563,34 @@
         ]
       ],
       "va": 4652648
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-list-lifecycle-20261118/proof.json",
+        "recovered/project.json:set321"
+      ],
+      "ranges": [
+        [
+          4652656,
+          4652707
+        ]
+      ],
+      "va": 4652656
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-list-lifecycle-20261118/proof.json",
+        "recovered/project.json:set321"
+      ],
+      "ranges": [
+        [
+          4652708,
+          4652719
+        ]
+      ],
+      "va": 4652708
     },
     {
       "indexed_ranges": [
@@ -24642,6 +24714,20 @@
         ]
       ],
       "va": 4653128
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/action-list-lifecycle-20261118/proof.json",
+        "recovered/project.json:set321"
+      ],
+      "ranges": [
+        [
+          4653160,
+          4653318
+        ]
+      ],
+      "va": 4653160
     },
     {
       "indexed_ranges": [
@@ -210439,10 +210525,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.473584189282334,
-    "full_proved_bytes": 1143878,
+    "full_proved_bytes": 1144355,
     "indexed_bytes": 1123180,
-    "outside_index_bytes": 20698,
-    "unique_bodies": 11090,
+    "outside_index_bytes": 21175,
+    "unique_bodies": 11096,
     "unique_indexed_bodies": 10995
   }
 }
