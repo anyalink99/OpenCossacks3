@@ -1,5 +1,9 @@
 # История восстановления
 
+18 ноября 2026, локально: [TContainedAction.ReadState](../decomp/experiments/contained-action-streaming-20261118/README.md)
+добавил 49 уникальных исходных байт. Метод подключает потоковую загрузку действия
+к существующим `TComponent.ReadState` и `TContainedAction.SetActionList`.
+
 18 ноября 2026, локально: [ActnList.TActionLink](../decomp/experiments/action-link-20261118/README.md)
 добавил три предиката совместимости свойств, 57 уникальных исходных байт.
 Партия использует существующий исходник Delphi 7 и подтверждает полные CFG,
