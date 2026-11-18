@@ -354,6 +354,7 @@
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
+    "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json": "decomp/experiments/vcl-winapi-dispatch-20261118/verify.py",
@@ -718,6 +719,7 @@
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
+    "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json",
@@ -13557,6 +13559,25 @@
     {
       "indexed_ranges": [
         [
+          4410976,
+          4410997
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4410976,
+          4410997
+        ]
+      ],
+      "va": 4410976
+    },
+    {
+      "indexed_ranges": [
+        [
           4411728,
           4411769
         ]
@@ -15268,6 +15289,25 @@
     {
       "indexed_ranges": [
         [
+          4451876,
+          4451915
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4451876,
+          4451915
+        ]
+      ],
+      "va": 4451876
+    },
+    {
+      "indexed_ranges": [
+        [
           4452208,
           4452237
         ]
@@ -15399,6 +15439,39 @@
       "va": 4453816
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4453904,
+          4453918
+        ]
+      ],
+      "va": 4453904
+    },
+    {
+      "indexed_ranges": [
+        [
+          4453920,
+          4453996
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4453920,
+          4453996
+        ]
+      ],
+      "va": 4453920
+    },
+    {
       "indexed_ranges": [
         [
           4454528,
@@ -15511,6 +15584,20 @@
         ]
       ],
       "va": 4455608
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4455880,
+          4455914
+        ]
+      ],
+      "va": 4455880
     },
     {
       "indexed_ranges": [
@@ -15627,6 +15714,20 @@
       "va": 4472552
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4472576,
+          4472598
+        ]
+      ],
+      "va": 4472576
+    },
+    {
       "indexed_ranges": [
         [
           4472600,
@@ -15677,6 +15778,34 @@
         ]
       ],
       "va": 4472920
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4473132,
+          4473158
+        ]
+      ],
+      "va": 4473132
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4473160,
+          4473186
+        ]
+      ],
+      "va": 4473160
     },
     {
       "indexed_ranges": [
@@ -18876,6 +19005,25 @@
     {
       "indexed_ranges": [
         [
+          4533464,
+          4533571
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4533464,
+          4533571
+        ]
+      ],
+      "va": 4533464
+    },
+    {
+      "indexed_ranges": [
+        [
           4533572,
           4533602
         ]
@@ -18933,6 +19081,29 @@
     {
       "indexed_ranges": [
         [
+          4533760,
+          4533894
+        ],
+        [
+          4533901,
+          4533905
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4533760,
+          4533905
+        ]
+      ],
+      "va": 4533760
+    },
+    {
+      "indexed_ranges": [
+        [
           4533908,
           4533918
         ]
@@ -18948,6 +19119,25 @@
         ]
       ],
       "va": 4533908
+    },
+    {
+      "indexed_ranges": [
+        [
+          4533972,
+          4534066
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4533972,
+          4534066
+        ]
+      ],
+      "va": 4533972
     },
     {
       "indexed_ranges": [
@@ -19121,6 +19311,34 @@
       "va": 4536676
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4536736,
+          4536756
+        ]
+      ],
+      "va": 4536736
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4536756,
+          4536776
+        ]
+      ],
+      "va": 4536756
+    },
+    {
       "indexed_ranges": [
         [
           4536776,
@@ -19140,6 +19358,20 @@
       "va": 4536776
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4536952,
+          4536972
+        ]
+      ],
+      "va": 4536952
+    },
+    {
       "indexed_ranges": [
         [
           4536972,
@@ -19157,6 +19389,34 @@
         ]
       ],
       "va": 4536972
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4537072,
+          4537092
+        ]
+      ],
+      "va": 4537072
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4537092,
+          4537112
+        ]
+      ],
+      "va": 4537092
     },
     {
       "indexed_ranges": [],
@@ -19380,6 +19640,34 @@
         ]
       ],
       "va": 4538836
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4538896,
+          4538916
+        ]
+      ],
+      "va": 4538896
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4538916,
+          4538936
+        ]
+      ],
+      "va": 4538916
     },
     {
       "indexed_ranges": [
@@ -21773,6 +22061,20 @@
       "va": 4564420
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4564552,
+          4564577
+        ]
+      ],
+      "va": 4564552
+    },
+    {
       "indexed_ranges": [
         [
           4564580,
@@ -21942,6 +22244,20 @@
         ]
       ],
       "va": 4565212
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4565240,
+          4565254
+        ]
+      ],
+      "va": 4565240
     },
     {
       "indexed_ranges": [
@@ -22304,6 +22620,34 @@
       "va": 4570156
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4570168,
+          4570188
+        ]
+      ],
+      "va": 4570168
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4570188,
+          4570208
+        ]
+      ],
+      "va": 4570188
+    },
+    {
       "indexed_ranges": [
         [
           4570208,
@@ -22321,6 +22665,20 @@
         ]
       ],
       "va": 4570208
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4570244,
+          4570280
+        ]
+      ],
+      "va": 4570244
     },
     {
       "indexed_ranges": [
@@ -22454,6 +22812,20 @@
         ]
       ],
       "va": 4571412
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4571496,
+          4571516
+        ]
+      ],
+      "va": 4571496
     },
     {
       "indexed_ranges": [
@@ -23108,6 +23480,20 @@
       "va": 4583168
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4583244,
+          4583264
+        ]
+      ],
+      "va": 4583244
+    },
+    {
       "indexed_ranges": [
         [
           4583264,
@@ -23172,6 +23558,20 @@
         ]
       ],
       "va": 4583788
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4583868,
+          4583888
+        ]
+      ],
+      "va": 4583868
     },
     {
       "indexed_ranges": [],
@@ -26276,6 +26676,25 @@
     {
       "indexed_ranges": [
         [
+          4636344,
+          4636363
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4636344,
+          4636363
+        ]
+      ],
+      "va": 4636344
+    },
+    {
+      "indexed_ranges": [
+        [
           4636364,
           4636375
         ]
@@ -28601,6 +29020,20 @@
       "va": 4670096
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4670116,
+          4670128
+        ]
+      ],
+      "va": 4670116
+    },
+    {
       "indexed_ranges": [
         [
           4670128,
@@ -28874,6 +29307,20 @@
         ]
       ],
       "va": 4672524
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4672956,
+          4672976
+        ]
+      ],
+      "va": 4672956
     },
     {
       "indexed_ranges": [
@@ -31218,6 +31665,25 @@
     {
       "indexed_ranges": [
         [
+          4700556,
+          4700661
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4700556,
+          4700661
+        ]
+      ],
+      "va": 4700556
+    },
+    {
+      "indexed_ranges": [
+        [
           4700724,
           4700798
         ]
@@ -31233,6 +31699,25 @@
         ]
       ],
       "va": 4700724
+    },
+    {
+      "indexed_ranges": [
+        [
+          4702592,
+          4702620
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4702592,
+          4702620
+        ]
+      ],
+      "va": 4702592
     },
     {
       "indexed_ranges": [
@@ -39953,6 +40438,25 @@
     {
       "indexed_ranges": [
         [
+          4793784,
+          4793896
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4793784,
+          4793896
+        ]
+      ],
+      "va": 4793784
+    },
+    {
+      "indexed_ranges": [
+        [
           4793896,
           4793907
         ]
@@ -40484,6 +40988,82 @@
         ]
       ],
       "va": 4800072
+    },
+    {
+      "indexed_ranges": [
+        [
+          4800268,
+          4800304
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4800268,
+          4800304
+        ]
+      ],
+      "va": 4800268
+    },
+    {
+      "indexed_ranges": [
+        [
+          4800304,
+          4800371
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4800304,
+          4800371
+        ]
+      ],
+      "va": 4800304
+    },
+    {
+      "indexed_ranges": [
+        [
+          4800372,
+          4800395
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4800372,
+          4800395
+        ]
+      ],
+      "va": 4800372
+    },
+    {
+      "indexed_ranges": [
+        [
+          4800396,
+          4800419
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          4800396,
+          4800419
+        ]
+      ],
+      "va": 4800396
     },
     {
       "indexed_ranges": [
@@ -84277,6 +84857,25 @@
         ]
       ],
       "va": 6224956
+    },
+    {
+      "indexed_ranges": [
+        [
+          6225004,
+          6225125
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+        "recovered/project.json:set351"
+      ],
+      "ranges": [
+        [
+          6225004,
+          6225125
+        ]
+      ],
+      "va": 6225004
     },
     {
       "indexed_ranges": [
@@ -216595,11 +217194,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.64243852214257,
-    "full_proved_bytes": 1171515,
-    "indexed_bytes": 1128241,
-    "outside_index_bytes": 43274,
-    "unique_bodies": 11507,
-    "unique_indexed_bodies": 11046
+    "byte_percentage": 37.67610262446543,
+    "full_proved_bytes": 1173000,
+    "indexed_bytes": 1129250,
+    "outside_index_bytes": 43750,
+    "unique_bodies": 11544,
+    "unique_indexed_bodies": 11061
   }
 }
