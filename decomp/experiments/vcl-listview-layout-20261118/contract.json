@@ -1,0 +1,218 @@
+{
+  "module": "vcl-listview-layout",
+  "unit": "ComCtrls",
+  "claim": "ListView style, arrangement and columns with typed read-only use of local Delphi tables",
+  "methods": [
+    {
+      "method": "TCustomListView.SetViewStyle",
+      "slot": "TCustomListView.SetViewStyle",
+      "unit": "ComCtrls",
+      "dispatch": "named",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "va": 4551112,
+      "size": 132,
+      "native_chunks": [
+        {
+          "start": 4551112,
+          "end": 4551244
+        }
+      ]
+    },
+    {
+      "method": "TCustomListView.Arrange",
+      "slot": "TCustomListView.Arrange",
+      "unit": "ComCtrls",
+      "dispatch": "named",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "va": 4558152,
+      "size": 32,
+      "native_chunks": [
+        {
+          "start": 4558152,
+          "end": 4558184
+        }
+      ]
+    },
+    {
+      "method": "TCustomListView.UpdateColumn",
+      "slot": "TCustomListView.UpdateColumn",
+      "unit": "ComCtrls",
+      "dispatch": "named",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "va": 4558248,
+      "size": 335,
+      "native_chunks": [
+        {
+          "start": 4558248,
+          "end": 4558583
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212604,
+      "kind": "catalog",
+      "args": [
+        "System.@CallDynaInst"
+      ]
+    },
+    {
+      "va": 4217024,
+      "kind": "historical",
+      "args": [
+        "System.@LStrToPChar",
+        "decomp/experiments/regex-62/build.py"
+      ]
+    },
+    {
+      "va": 4229924,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.GetWindowLong",
+        "user32.dll",
+        "GetWindowLongA"
+      ]
+    },
+    {
+      "va": 4230628,
+      "kind": "import_thunk",
+      "args": [
+        "Windows.SetWindowLong",
+        "user32.dll",
+        "SetWindowLongA"
+      ]
+    },
+    {
+      "va": 4348540,
+      "kind": "installed",
+      "args": [
+        "Classes.TCollectionItem.GetIndex",
+        21,
+        "54bf20e1df2c49493b6a157d4727cbef3955e13d4d37b21dcf19cd1f1442d20a"
+      ]
+    },
+    {
+      "va": 4435068,
+      "kind": "installed",
+      "args": [
+        "CommCtrl.ListView_Arrange",
+        23,
+        "543722cbb65fcef82af2d2aaad29bc52672b80c8fe77bcbd9e938fa32adcd49e"
+      ]
+    },
+    {
+      "va": 4435112,
+      "kind": "installed",
+      "args": [
+        "CommCtrl.ListView_SetColumn",
+        26,
+        "74e169ecc5af38821b431479b48a2475b544b4ec72e221bba96b1cae5d0e5392"
+      ]
+    },
+    {
+      "va": 4435204,
+      "kind": "installed",
+      "args": [
+        "CommCtrl.ListView_SetColumnWidth",
+        35,
+        "ba18e2a237ecacf36f58425b9c86f925f095ad25731893b286f357b0a9ffa8d3"
+      ]
+    },
+    {
+      "va": 4540456,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TListColumns.GetItem",
+        18,
+        "8bac8a4bf5d2f63a493490e8303d9fc6e622239f5592d634fe79d5f2baaa9604"
+      ]
+    },
+    {
+      "va": 4558152,
+      "kind": "batch",
+      "args": [
+        "ComCtrls.TCustomListView.Arrange"
+      ]
+    },
+    {
+      "va": 4558184,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TCustomListView.UpdateColumns",
+        63,
+        "2b52d2a47524158ff14aaee5b179a19c24ddb8bb206a95f38811d666281d65ab"
+      ]
+    },
+    {
+      "va": 4793124,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.GetHandle",
+        18,
+        "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d"
+      ]
+    },
+    {
+      "va": 4793896,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.HandleAllocated",
+        11,
+        "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc"
+      ]
+    },
+    {
+      "va": 9386368,
+      "kind": "typed_table",
+      "args": [
+        "SetViewStyle",
+        16,
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "va": 9386404,
+      "kind": "typed_table",
+      "args": [
+        "Arrange",
+        24,
+        [
+          4,
+          1,
+          3,
+          2,
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "va": 9386428,
+      "kind": "typed_table",
+      "args": [
+        "UpdateColumn",
+        24,
+        [
+          0,
+          1,
+          2,
+          1,
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}
