@@ -1,0 +1,243 @@
+{
+  "module": "vcl-extended-control-layout",
+  "unit": "ExtCtrls",
+  "claim": "VCL labeled editor, panel, image and splitter layout",
+  "methods": [
+    {
+      "method": "TImage.CanAutoSize",
+      "cls": "TImage",
+      "vmt": 4460860,
+      "width": 384,
+      "slot": 52,
+      "va": 4472920,
+      "size": 102,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomPanel.CanAutoSize",
+      "cls": "TCustomPanel",
+      "vmt": 4463256,
+      "width": 548,
+      "slot": 52,
+      "va": 4476228,
+      "size": 43,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomPanel.SetParentBackground",
+      "cls": "TCustomPanel",
+      "vmt": 4463256,
+      "width": 548,
+      "slot": 188,
+      "va": 4476272,
+      "size": 55,
+      "native_chunks": []
+    },
+    {
+      "method": "TSplitter.DoCanResize",
+      "cls": "TSplitter",
+      "vmt": 4466156,
+      "width": 456,
+      "slot": 148,
+      "va": 4477448,
+      "size": 48,
+      "native_chunks": []
+    },
+    {
+      "method": "TSplitter.CanResize",
+      "cls": "TSplitter",
+      "vmt": 4466156,
+      "width": 456,
+      "slot": 144,
+      "va": 4477496,
+      "size": 41,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomLabeledEdit.Notification",
+      "cls": "TCustomLabeledEdit",
+      "vmt": 4468496,
+      "width": 556,
+      "slot": 16,
+      "va": 4479476,
+      "size": 45,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomLabeledEdit.SetBounds",
+      "cls": "TCustomLabeledEdit",
+      "vmt": 4468496,
+      "width": 556,
+      "slot": 132,
+      "va": 4479524,
+      "size": 39,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomLabeledEdit.SetName",
+      "cls": "TCustomLabeledEdit",
+      "vmt": 4468496,
+      "width": 556,
+      "slot": 24,
+      "va": 4479852,
+      "size": 146,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomLabeledEdit.SetParent",
+      "cls": "TCustomLabeledEdit",
+      "vmt": 4468496,
+      "width": 556,
+      "slot": 104,
+      "va": 4480000,
+      "size": 52,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4242908,
+      "kind": "installed",
+      "args": [
+        "SysUtils.CompareText",
+        83,
+        "a5e2ea62f6392104e61b83fb377a7450ef74549dec9512f6e9b4dcb06d5f2435"
+      ]
+    },
+    {
+      "va": 4412668,
+      "kind": "installed",
+      "args": [
+        "Graphics.TPicture.GetWidth",
+        21,
+        "3adae3d7cc7b2a220d08ae6f251c614abd117747b91f94ac2c8a606ef97b6ad9"
+      ]
+    },
+    {
+      "va": 4412692,
+      "kind": "installed",
+      "args": [
+        "Graphics.TPicture.GetHeight",
+        21,
+        "e3f7dcc38e48dbe20d0aafa5eb01510b774a146d9eab5e6a21754b86c80aef04"
+      ]
+    },
+    {
+      "va": 4479564,
+      "kind": "installed",
+      "args": [
+        "ExtCtrls.TCustomLabeledEdit.SetLabelPosition",
+        268,
+        "7508d96ec440e017ac80516d33eee271ba961fb8af1157b28ab9690ae75d9f8d"
+      ]
+    },
+    {
+      "va": 4763612,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.Notification",
+        65,
+        "df8d5d4e3277c97a8e087e5dfacdd5b2234d1d25200635a0bc6d0b3f4c49c42a"
+      ]
+    },
+    {
+      "va": 4765980,
+      "kind": "vmt_slot",
+      "args": [
+        "TRedirectorWindow",
+        24,
+        528
+      ]
+    },
+    {
+      "va": 4766216,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetParent",
+        75,
+        "827bd88824916d5357f10f8c058151a3f88c56c178fbcacc440b165579e306ed"
+      ]
+    },
+    {
+      "va": 4766292,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetVisible",
+        59,
+        "bd8fd368ce149938de0bb5bc6b09bf87d1cc270a19f373b9d8eec7431a788e17"
+      ]
+    },
+    {
+      "va": 4766376,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetTextLen",
+        15,
+        "be20e3672556bffee71bd37906076faef2bb691b56b999e24d74174ebad2c501"
+      ]
+    },
+    {
+      "va": 4766516,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.GetText",
+        47,
+        "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+      ]
+    },
+    {
+      "va": 4766564,
+      "kind": "installed",
+      "args": [
+        "Controls.TControl.SetText",
+        97,
+        "1d07de706f4d5d5a3fa382643a332b9bc36c1899419def0f4dc2df62255070a7"
+      ]
+    },
+    {
+      "va": 4791568,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.SetBounds",
+        215,
+        "5a3e46c3d6f2bf84464ac371a7ce9c3721cbeac68a3746082556c0a8b04f7d28"
+      ]
+    },
+    {
+      "va": 4796012,
+      "kind": "vmt_slot",
+      "args": [
+        "TRedirectorWindow",
+        52,
+        528
+      ]
+    },
+    {
+      "va": 4797740,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.SetParentBackground",
+        57,
+        "2720fbef26f3602fd91d258d783d0882afa18fb7b55dbc436f199c94b659a07c"
+      ]
+    }
+  ]
+}
