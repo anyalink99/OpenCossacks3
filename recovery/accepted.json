@@ -368,6 +368,7 @@
     "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
     "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py",
     "decomp/experiments/widget-action-links-20261118/proof.json": "decomp/experiments/widget-action-links-20261118/verify.py",
+    "decomp/experiments/win32-value-helpers-20261118/proof.json": "decomp/experiments/win32-value-helpers-20261118/verify.py",
     "decomp/experiments/xgroup-20261116/proof.json": "decomp/experiments/xgroup-20261116/verify.py",
     "decomp/experiments/xgroup-actions-20261116/proof.json": "decomp/experiments/xgroup-actions-20261116/verify.py",
     "decomp/experiments/xgroup-collection-20261116/proof.json": "decomp/experiments/xgroup-collection-20261116/verify.py",
@@ -739,6 +740,7 @@
     "decomp/experiments/water-resources-84/edit-demo.json",
     "decomp/experiments/water-resources-84/proof.json",
     "decomp/experiments/widget-action-links-20261118/proof.json",
+    "decomp/experiments/win32-value-helpers-20261118/proof.json",
     "decomp/experiments/xgroup-20261116/proof.json",
     "decomp/experiments/xgroup-actions-20261116/proof.json",
     "decomp/experiments/xgroup-collection-20261116/proof.json",
@@ -823,6 +825,101 @@
         ]
       ],
       "va": 4225680
+    },
+    {
+      "indexed_ranges": [
+        [
+          4226624,
+          4226650
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-value-helpers-20261118/proof.json",
+        "recovered/project.json:set358"
+      ],
+      "ranges": [
+        [
+          4226624,
+          4226650
+        ]
+      ],
+      "va": 4226624
+    },
+    {
+      "indexed_ranges": [
+        [
+          4226916,
+          4226944
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-value-helpers-20261118/proof.json",
+        "recovered/project.json:set358"
+      ],
+      "ranges": [
+        [
+          4226916,
+          4226944
+        ]
+      ],
+      "va": 4226916
+    },
+    {
+      "indexed_ranges": [
+        [
+          4230936,
+          4230948
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-value-helpers-20261118/proof.json",
+        "recovered/project.json:set358"
+      ],
+      "ranges": [
+        [
+          4230936,
+          4230948
+        ]
+      ],
+      "va": 4230936
+    },
+    {
+      "indexed_ranges": [
+        [
+          4231120,
+          4231140
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-value-helpers-20261118/proof.json",
+        "recovered/project.json:set358"
+      ],
+      "ranges": [
+        [
+          4231120,
+          4231140
+        ]
+      ],
+      "va": 4231120
+    },
+    {
+      "indexed_ranges": [
+        [
+          4231140,
+          4231162
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/win32-value-helpers-20261118/proof.json",
+        "recovered/project.json:set358"
+      ],
+      "ranges": [
+        [
+          4231140,
+          4231162
+        ]
+      ],
+      "va": 4231140
     },
     {
       "indexed_ranges": [
@@ -218677,11 +218774,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.70763144180447,
-    "full_proved_bytes": 1177455,
-    "indexed_bytes": 1130195,
+    "byte_percentage": 37.71123473521465,
+    "full_proved_bytes": 1177563,
+    "indexed_bytes": 1130303,
     "outside_index_bytes": 47260,
-    "unique_bodies": 11638,
-    "unique_indexed_bodies": 11092
+    "unique_bodies": 11643,
+    "unique_indexed_bodies": 11097
   }
 }

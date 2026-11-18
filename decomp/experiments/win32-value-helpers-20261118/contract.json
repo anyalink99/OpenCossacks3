@@ -1,0 +1,72 @@
+{
+  "module": "win32-value-helpers",
+  "source_directory": "pascal-win32-value-helpers",
+  "methods": [
+    {
+      "va": 4226624,
+      "size": 26,
+      "native_chunks": [
+        {
+          "start": 4226624,
+          "end": 4226650
+        }
+      ],
+      "unit": "Types",
+      "method": "Rect",
+      "symbol": "Types.Rect"
+    },
+    {
+      "va": 4226916,
+      "size": 28,
+      "native_chunks": [
+        {
+          "start": 4226916,
+          "end": 4226944
+        }
+      ],
+      "unit": "Types",
+      "method": "Bounds",
+      "symbol": "Types.Bounds"
+    },
+    {
+      "va": 4230936,
+      "size": 12,
+      "native_chunks": [
+        {
+          "start": 4230936,
+          "end": 4230948
+        }
+      ],
+      "unit": "Windows",
+      "method": "MakeLong",
+      "symbol": "Windows.MakeLong"
+    },
+    {
+      "va": 4231120,
+      "size": 20,
+      "native_chunks": [
+        {
+          "start": 4231120,
+          "end": 4231140
+        }
+      ],
+      "unit": "Windows",
+      "method": "SmallPointToPoint",
+      "symbol": "Windows.SmallPointToPoint"
+    },
+    {
+      "va": 4231140,
+      "size": 22,
+      "native_chunks": [
+        {
+          "start": 4231140,
+          "end": 4231162
+        }
+      ],
+      "unit": "Windows",
+      "method": "PointToSmallPoint",
+      "symbol": "Windows.PointToSmallPoint"
+    }
+  ],
+  "claim": "Delphi Win32 word packing and point and rectangle data helpers"
+}
