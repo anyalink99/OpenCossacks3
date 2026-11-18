@@ -125,12 +125,6 @@ license information before any proposed copying; keep reference snapshots intact
 
 ### Candidate query contract
 
-Item 20 has a working native storage query. It reports relocated references
-whose encoded addresses fall inside the requested interval and decodes operands
-in archived native chunks. The first application resolved the retained message
-table in TToolButton.SetDown. String queries, indirect references and cross-base
-overlaps remain open. [Command and evidence](../decomp/experiments/vcl-setdown-20261118/README.md).
-
 Item 9 should expose the following operations through the existing catalog or a
 compatible read-only frontend. These are proposed capabilities, not existing CLI
 commands:
