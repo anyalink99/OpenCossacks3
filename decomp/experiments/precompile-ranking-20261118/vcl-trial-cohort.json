@@ -1,0 +1,191 @@
+{
+  "cutoff": "5574e6d2674920b7047c7f769743734eb20d7551",
+  "observation": "c25a18471e104f26296e2cdbdccd588e110aa68c",
+  "archive": "decomp/experiments/official-vcl-142/excluded.json",
+  "archive_sha256": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+  "start_ledger_sha256": "d724a397a6638c649ec6d5a15513aad45151cd8a9ddbcb59632c37c610341ef8",
+  "end_ledger_sha256": "c99f4d9f4ed1faa6b741ed14d43f68a95ddfa2f19b1093b2954072fa7e22a0f8",
+  "binary": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "rows": [
+    {
+      "row": 297,
+      "symbol": "Forms.HintGetMsgHook",
+      "va": 4698120,
+      "size": 65,
+      "kind": "image_memory",
+      "compiled": 5008236,
+      "native": 9437260,
+      "later_ledger": true
+    },
+    {
+      "row": 306,
+      "symbol": "Forms.TApplication.GetIconHandle",
+      "va": 4702592,
+      "size": 28,
+      "kind": "relative_branch",
+      "compiled": 4373736,
+      "native": 4427296,
+      "later_ledger": true
+    },
+    {
+      "row": 298,
+      "symbol": "Forms.HookHintHooks",
+      "va": 4698188,
+      "size": 115,
+      "kind": "image_memory",
+      "compiled": 5008236,
+      "native": 9437260,
+      "later_ledger": true
+    },
+    {
+      "row": 299,
+      "symbol": "Forms.UnhookHintHooks",
+      "va": 4698304,
+      "size": 92,
+      "kind": "image_memory",
+      "compiled": 5008236,
+      "native": 9437260,
+      "later_ledger": true
+    },
+    {
+      "row": 232,
+      "symbol": "Forms.RestoreFocusState",
+      "va": 4666284,
+      "size": 6,
+      "kind": "image_memory",
+      "compiled": 5001488,
+      "native": 9387040,
+      "later_ledger": false
+    },
+    {
+      "row": 984,
+      "symbol": "Forms.FreeObjectInstance",
+      "va": 4667188,
+      "size": 6,
+      "kind": "relative_branch",
+      "compiled": 4335904,
+      "native": 4388092,
+      "later_ledger": false
+    },
+    {
+      "row": 5,
+      "symbol": "Graphics.TFont.Create",
+      "va": 4396664,
+      "size": 84,
+      "kind": "image_memory",
+      "compiled": 5007516,
+      "native": 9436504,
+      "later_ledger": true
+    },
+    {
+      "row": 22,
+      "symbol": "Graphics.TCanvas.Ellipse",
+      "va": 4401244,
+      "size": 65,
+      "kind": "relative_branch",
+      "compiled": 4220684,
+      "native": 4228804,
+      "later_ledger": true
+    },
+    {
+      "row": 72,
+      "symbol": "Graphics.InitScreenLogPixels",
+      "va": 4428192,
+      "size": 53,
+      "kind": "image_memory",
+      "compiled": 5007516,
+      "native": 9436504,
+      "later_ledger": true
+    },
+    {
+      "row": 42,
+      "symbol": "Graphics.TPicture.GetBitmap",
+      "va": 4410976,
+      "size": 21,
+      "kind": "relative_branch",
+      "compiled": 4358280,
+      "native": 4410876,
+      "later_ledger": true
+    },
+    {
+      "row": 0,
+      "symbol": "Graphics.InternalDeletePalette",
+      "va": 4393624,
+      "size": 19,
+      "kind": "image_memory",
+      "compiled": 5007508,
+      "native": 9436496,
+      "later_ledger": false
+    },
+    {
+      "row": 701,
+      "symbol": "Graphics.TResourceManager.ChangeResource",
+      "va": 4394284,
+      "size": 119,
+      "kind": "relative_branch",
+      "compiled": 4342268,
+      "native": 4394108,
+      "later_ledger": false
+    },
+    {
+      "row": 934,
+      "symbol": "Controls.TControl.SetAlign",
+      "va": 4763680,
+      "size": 168,
+      "kind": "image_memory",
+      "compiled": 5001792,
+      "native": 9387612,
+      "later_ledger": true
+    },
+    {
+      "row": 913,
+      "symbol": "Controls.TWinControl.AlignControls",
+      "va": 4778532,
+      "size": 259,
+      "kind": "relative_branch",
+      "compiled": 4849380,
+      "native": 4778080,
+      "later_ledger": true
+    },
+    {
+      "row": 691,
+      "symbol": "Controls.TWinControl.AlignControl",
+      "va": 4778792,
+      "size": 147,
+      "kind": "relative_branch",
+      "compiled": 4850248,
+      "native": 4778948,
+      "later_ledger": true
+    },
+    {
+      "row": 132,
+      "symbol": "Controls.TWinControl.Realign",
+      "va": 4778980,
+      "size": 8,
+      "kind": "relative_branch",
+      "compiled": 4850092,
+      "native": 4778792,
+      "later_ledger": true
+    },
+    {
+      "row": 76,
+      "symbol": "Controls.InitWndProc",
+      "va": 4753580,
+      "size": 183,
+      "kind": "image_memory",
+      "compiled": 5001784,
+      "native": 9387604,
+      "later_ledger": false
+    },
+    {
+      "row": 81,
+      "symbol": "Controls.GetCaptureControl",
+      "va": 4754612,
+      "size": 40,
+      "kind": "relative_branch",
+      "compiled": 4824768,
+      "native": 4753816,
+      "later_ledger": false
+    }
+  ]
+}

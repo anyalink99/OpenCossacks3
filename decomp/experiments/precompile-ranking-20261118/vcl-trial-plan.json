@@ -1,0 +1,793 @@
+{
+  "cutoff": "5574e6d2674920b7047c7f769743734eb20d7551",
+  "inputs": {
+    "decomp/experiments/action-family-20261118/RESULTS.md": "5ab024e435b8994ac595146c05850e7d5b3eeef80d9fe83277a77aacd0622ebd",
+    "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map": "d2ddf98c49c59e6730279db1717657346190bc842825cdf3ada7862c15f6eafb",
+    "decomp/experiments/official-vcl-142/proof.json": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+    "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/recovered/pascal-vcl-142/upstream.json": "7a10e63be766b06e8b6a6b2b7ba0b96339819ed4cc5f22fb138bb59935f711c2",
+    "decomp/recovered/project-manifest.json": "0ff95407a1a0ce3c2ef23d001808d2963cea40deff6158383e1774424dff4c1a",
+    "decomp/recovered/project-manifest/layers/0227-pascal-vcl-142.json": "9e6a062688cf32ae454565b9aa0067403b323d460320a4baefa7de76f9478502",
+    "decomp/recovered/project-manifest/layers/0239-pascal-vcl-142.json": "575ffbb116718ecbbb1cd1e29eee3e15218fb852ab5631f04e68456b978cd015",
+    "decomp/recovered/project-manifest/layers/0240-pascal-vcl-142.json": "8b01e527e183b9df174996a97726469872f0db0262f3c25720c11a019ebff2dd",
+    "decomp/recovered/project-manifest/layers/0241-pascal-vcl-142.json": "177d1d68943edf697330c30fbc9307381ce9f9d06c6782d74c2c95a71ef83af8",
+    "decomp/recovered/project-manifest/layers/0244-pascal-vcl-142.json": "628ab3fa65403a2a2e67a261d44237610a13f5cdc32b8c46f263819e93c62c93",
+    "decomp/recovered/project-manifest/layers/0245-pascal-vcl-142.json": "ae53a32fa09c15ef1b50debad2f132e6a493253415299f601960a8816860393a",
+    "decomp/reference/delphi7/Source/Vcl/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/reference/delphi7/Source/Vcl/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/reference/delphi7/Source/Vcl/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/reference/delphi7/license.txt": "5196b818f7f6be16c141fd9792ed70e4ab4ca28850a063166d222006b743b7d2",
+    "decomp/reference/delphi7/manifest.json": "94fa8fa406e4575fdf6e763e321604ba7d211a8f79f2367290ed9e01d83592ea",
+    "docs/RECOVERY_TOOLCHAIN_RESEARCH.md": "4a6c655f5d68a2472f04e0e5ba2999515c05c0ead6adcb74aba484daffed1a4a",
+    "recovery/accepted.json": "d724a397a6638c649ec6d5a15513aad45151cd8a9ddbcb59632c37c610341ef8",
+    "recovery/knowledge.json": "4483cb4e1e73a4c1942d80986fc495e9ba88569af97d2d864490dd4ea8d3a80e"
+  },
+  "cases": [
+    {
+      "row": 297,
+      "symbol": "Forms.HintGetMsgHook",
+      "va": 4698120,
+      "size": 65,
+      "kind": "image_memory",
+      "compiled": 5008236,
+      "native": 9437260,
+      "sites": [
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": "HintHook",
+      "basis": "source and decoded API operand",
+      "first_check": "Check HintHook against the last push before imported call CallNextHookEx at 0x47b020 and the compiled MAP cell.",
+      "before": [
+        "Application",
+        "HintHook"
+      ],
+      "remaining": [
+        "Application",
+        "HintHook"
+      ],
+      "excluded": [],
+      "accesses": [
+        {
+          "field_va": 4698139,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4698138,
+          "instruction": "mov eax, dword ptr [0x90004c]",
+          "machine_bytes": "a14c009000"
+        }
+      ],
+      "call_hint": {
+        "role": "last push before imported call",
+        "call_va": 4698144,
+        "thunk_va": 4229060,
+        "iat_va": 9468396,
+        "dll": "user32.dll",
+        "api": "CallNextHookEx",
+        "source_names": [
+          "HintHook"
+        ]
+      }
+    },
+    {
+      "row": 306,
+      "symbol": "Forms.TApplication.GetIconHandle",
+      "va": 4702592,
+      "size": 28,
+      "kind": "relative_branch",
+      "compiled": 4373736,
+      "native": 4427296,
+      "sites": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "direct_call"
+        }
+      ],
+      "source_status": "exact",
+      "name": "Graphics.TIcon.GetHandle",
+      "basis": "prior callee receipt",
+      "native_names": [
+        "Graphics.TIcon.GetHandle"
+      ],
+      "prior_receipts": [
+        "decomp/experiments/terra-graphics-probe/proof.json",
+        "recovered/project.json:set244"
+      ],
+      "first_check": "Check Graphics.TIcon.GetHandle in the compiled MAP against the native callee at 0x438e20"
+    },
+    {
+      "row": 298,
+      "symbol": "Forms.HookHintHooks",
+      "va": 4698188,
+      "size": 115,
+      "kind": "image_memory",
+      "compiled": 5008236,
+      "native": 9437260,
+      "sites": [
+        {
+          "offset": 17,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 46,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": "HintHook",
+      "basis": "shared decoded API operand",
+      "first_check": "Check the HintHook MAP cell at 0x4c6b6c against 0x90004c using Forms.HintGetMsgHook, then verify this consumer's access",
+      "before": [
+        "FRunning",
+        "Application",
+        "HintDoneEvent",
+        "HintHook",
+        "HintThread",
+        "ThreadID"
+      ],
+      "remaining": [
+        "FRunning",
+        "Application",
+        "HintDoneEvent",
+        "HintHook",
+        "HintThread"
+      ],
+      "excluded": [
+        {
+          "name": "ThreadID",
+          "line": 6085,
+          "reasons": [
+            "automatic local cannot supply the relocated static address of this direct operand"
+          ]
+        }
+      ],
+      "accesses": [
+        {
+          "field_va": 4698205,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4698203,
+          "instruction": "cmp dword ptr [0x90004c], 0",
+          "machine_bytes": "833d4c00900000"
+        },
+        {
+          "field_va": 4698234,
+          "effect": "write",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4698233,
+          "instruction": "mov dword ptr [0x90004c], eax",
+          "machine_bytes": "a34c009000"
+        }
+      ],
+      "call_hint": null,
+      "witness": "Forms.HintGetMsgHook"
+    },
+    {
+      "row": 299,
+      "symbol": "Forms.UnhookHintHooks",
+      "va": 4698304,
+      "size": 92,
+      "kind": "image_memory",
+      "compiled": 5008236,
+      "native": 9437260,
+      "sites": [
+        {
+          "offset": 2,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 10,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": "HintHook",
+      "basis": "shared decoded API operand",
+      "first_check": "Check the HintHook MAP cell at 0x4c6b6c against 0x90004c using Forms.HintGetMsgHook, then verify this consumer's access",
+      "before": [
+        "HintThreadID",
+        "HintDoneEvent",
+        "HintHook",
+        "HintThread"
+      ],
+      "remaining": [
+        "HintThreadID",
+        "HintDoneEvent",
+        "HintHook",
+        "HintThread"
+      ],
+      "excluded": [],
+      "accesses": [
+        {
+          "field_va": 4698306,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4698304,
+          "instruction": "cmp dword ptr [0x90004c], 0",
+          "machine_bytes": "833d4c00900000"
+        },
+        {
+          "field_va": 4698314,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4698313,
+          "instruction": "mov eax, dword ptr [0x90004c]",
+          "machine_bytes": "a14c009000"
+        },
+        {
+          "field_va": 4698327,
+          "effect": "write",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4698326,
+          "instruction": "mov dword ptr [0x90004c], eax",
+          "machine_bytes": "a34c009000"
+        }
+      ],
+      "call_hint": null,
+      "witness": "Forms.HintGetMsgHook"
+    },
+    {
+      "row": 232,
+      "symbol": "Forms.RestoreFocusState",
+      "va": 4666284,
+      "size": 6,
+      "kind": "image_memory",
+      "compiled": 5001488,
+      "native": 9387040,
+      "sites": [
+        {
+          "offset": 1,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": null,
+      "basis": "trace storage",
+      "first_check": "Trace the value at 0x4733ac to its consumer or writer to distinguish Window, FocusState.",
+      "before": [
+        "Window",
+        "FocusState"
+      ],
+      "remaining": [
+        "Window",
+        "FocusState"
+      ],
+      "excluded": [],
+      "accesses": [
+        {
+          "field_va": 4666285,
+          "effect": "write",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4666284,
+          "instruction": "mov dword ptr [0x8f3c20], eax",
+          "machine_bytes": "a3203c8f00"
+        }
+      ],
+      "call_hint": null
+    },
+    {
+      "row": 984,
+      "symbol": "Forms.FreeObjectInstance",
+      "va": 4667188,
+      "size": 6,
+      "kind": "relative_branch",
+      "compiled": 4335904,
+      "native": 4388092,
+      "sites": [],
+      "source_status": "exact",
+      "name": null,
+      "basis": "unmatched operands",
+      "first_check": "Resolve compiled/native operand alignment"
+    },
+    {
+      "row": 5,
+      "symbol": "Graphics.TFont.Create",
+      "va": 4396664,
+      "size": 84,
+      "kind": "image_memory",
+      "compiled": 5007516,
+      "native": 9436504,
+      "sites": [
+        {
+          "offset": 51,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": "ScreenLogPixels",
+      "basis": "shared decoded API operand",
+      "first_check": "Check the ScreenLogPixels MAP cell at 0x4c689c against 0x8ffd58 using Graphics.InitScreenLogPixels, then verify this consumer's access",
+      "before": [
+        "FResource",
+        "FColor",
+        "FPixelsPerInch",
+        "ScreenLogPixels",
+        "FontManager"
+      ],
+      "remaining": [
+        "FResource",
+        "ScreenLogPixels",
+        "FontManager"
+      ],
+      "excluded": [
+        {
+          "name": "FColor",
+          "line": 247,
+          "reasons": [
+            "instance field cannot supply the relocated static address of this direct operand"
+          ]
+        },
+        {
+          "name": "FPixelsPerInch",
+          "line": 248,
+          "reasons": [
+            "instance field cannot supply the relocated static address of this direct operand"
+          ]
+        }
+      ],
+      "accesses": [
+        {
+          "field_va": 4396715,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4396714,
+          "instruction": "mov eax, dword ptr [0x8ffd58]",
+          "machine_bytes": "a158fd8f00"
+        }
+      ],
+      "call_hint": null,
+      "witness": "Graphics.InitScreenLogPixels"
+    },
+    {
+      "row": 22,
+      "symbol": "Graphics.TCanvas.Ellipse",
+      "va": 4401244,
+      "size": 65,
+      "kind": "relative_branch",
+      "compiled": 4220684,
+      "native": 4228804,
+      "sites": [
+        {
+          "offset": 47,
+          "width": 4,
+          "kind": "direct_call"
+        }
+      ],
+      "source_status": "exact",
+      "name": "Windows.Rectangle",
+      "basis": "recorded boundary",
+      "native_names": [
+        "Windows.Rectangle"
+      ],
+      "prior_receipts": [],
+      "first_check": "Check Windows.Rectangle in the compiled MAP against the native callee at 0x4086c4"
+    },
+    {
+      "row": 72,
+      "symbol": "Graphics.InitScreenLogPixels",
+      "va": 4428192,
+      "size": 53,
+      "kind": "image_memory",
+      "compiled": 5007516,
+      "native": 9436504,
+      "sites": [
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": "ScreenLogPixels",
+      "basis": "source and decoded API operand",
+      "first_check": "Check ScreenLogPixels against the EAX store immediately after imported call GetDeviceCaps at 0x4391ad and the compiled MAP cell.",
+      "before": [
+        "ScreenLogPixels",
+        "DC"
+      ],
+      "remaining": [
+        "ScreenLogPixels"
+      ],
+      "excluded": [
+        {
+          "name": "DC",
+          "line": 6722,
+          "reasons": [
+            "automatic local cannot supply the relocated static address of this direct operand"
+          ]
+        }
+      ],
+      "accesses": [
+        {
+          "field_va": 4428211,
+          "effect": "write",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4428210,
+          "instruction": "mov dword ptr [0x8ffd58], eax",
+          "machine_bytes": "a358fd8f00"
+        }
+      ],
+      "call_hint": {
+        "role": "EAX store immediately after imported call",
+        "call_va": 4428205,
+        "thunk_va": 4228556,
+        "iat_va": 9467376,
+        "dll": "gdi32.dll",
+        "api": "GetDeviceCaps",
+        "source_names": [
+          "ScreenLogPixels"
+        ]
+      }
+    },
+    {
+      "row": 42,
+      "symbol": "Graphics.TPicture.GetBitmap",
+      "va": 4410976,
+      "size": 21,
+      "kind": "relative_branch",
+      "compiled": 4358280,
+      "native": 4410876,
+      "sites": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "direct_call"
+        }
+      ],
+      "source_status": "exact",
+      "name": "Graphics.TPicture.ForceType",
+      "basis": "prior callee receipt",
+      "native_names": [
+        "Graphics.TPicture.ForceType"
+      ],
+      "prior_receipts": [
+        "decomp/experiments/terra-graphics-probe/proof.json",
+        "recovered/project.json:set244"
+      ],
+      "first_check": "Check Graphics.TPicture.ForceType in the compiled MAP against the native callee at 0x434dfc"
+    },
+    {
+      "row": 0,
+      "symbol": "Graphics.InternalDeletePalette",
+      "va": 4393624,
+      "size": 19,
+      "kind": "image_memory",
+      "compiled": 5007508,
+      "native": 9436496,
+      "sites": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": null,
+      "basis": "trace storage",
+      "first_check": "Trace the value at 0x430a9c to its consumer or writer to distinguish ResList, FLock, ResDataSize, Resource.",
+      "before": [
+        "ResList",
+        "FLock",
+        "ResDataSize",
+        "Resource"
+      ],
+      "remaining": [
+        "ResList",
+        "FLock",
+        "ResDataSize",
+        "Resource"
+      ],
+      "excluded": [],
+      "accesses": [
+        {
+          "field_va": 4393630,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4393628,
+          "instruction": "cmp eax, dword ptr [0x8ffd50]",
+          "machine_bytes": "3b0550fd8f00"
+        }
+      ],
+      "call_hint": null
+    },
+    {
+      "row": 701,
+      "symbol": "Graphics.TResourceManager.ChangeResource",
+      "va": 4394284,
+      "size": 119,
+      "kind": "relative_branch",
+      "compiled": 4342268,
+      "native": 4394108,
+      "sites": [],
+      "source_status": "exact",
+      "name": null,
+      "basis": "unmatched operands",
+      "first_check": "Resolve compiled/native operand alignment"
+    },
+    {
+      "row": 934,
+      "symbol": "Controls.TControl.SetAlign",
+      "va": 4763680,
+      "size": 168,
+      "kind": "image_memory",
+      "compiled": 5001792,
+      "native": 9387612,
+      "sites": [],
+      "source_status": "exact",
+      "name": null,
+      "basis": "unmatched operands",
+      "first_check": "Resolve compiled/native operand alignment"
+    },
+    {
+      "row": 913,
+      "symbol": "Controls.TWinControl.AlignControls",
+      "va": 4778532,
+      "size": 259,
+      "kind": "relative_branch",
+      "compiled": 4849380,
+      "native": 4778080,
+      "sites": [],
+      "source_status": "exact",
+      "name": null,
+      "basis": "unmatched operands",
+      "first_check": "Resolve compiled/native operand alignment"
+    },
+    {
+      "row": 691,
+      "symbol": "Controls.TWinControl.AlignControl",
+      "va": 4778792,
+      "size": 147,
+      "kind": "relative_branch",
+      "compiled": 4850248,
+      "native": 4778948,
+      "sites": [],
+      "source_status": "exact",
+      "name": null,
+      "basis": "unmatched operands",
+      "first_check": "Resolve compiled/native operand alignment"
+    },
+    {
+      "row": 132,
+      "symbol": "Controls.TWinControl.Realign",
+      "va": 4778980,
+      "size": 8,
+      "kind": "relative_branch",
+      "compiled": 4850092,
+      "native": 4778792,
+      "sites": [
+        {
+          "offset": 3,
+          "width": 4,
+          "kind": "direct_call"
+        }
+      ],
+      "source_status": "exact",
+      "name": "Controls.TWinControl.AlignControl",
+      "basis": "IDR candidate",
+      "native_names": [
+        "Controls.TWinControl.AlignControl"
+      ],
+      "prior_receipts": [],
+      "first_check": "Check Controls.TWinControl.AlignControl in the compiled MAP against the native callee at 0x48eb28"
+    },
+    {
+      "row": 76,
+      "symbol": "Controls.InitWndProc",
+      "va": 4753580,
+      "size": 183,
+      "kind": "image_memory",
+      "compiled": 5001784,
+      "native": 9387604,
+      "sites": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 94,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 117,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 152,
+          "width": 4,
+          "kind": "image_memory"
+        },
+        {
+          "offset": 158,
+          "width": 4,
+          "kind": "image_memory"
+        }
+      ],
+      "source_status": "exact",
+      "name": null,
+      "basis": "trace storage",
+      "first_check": "Trace the value at 0x4888b4 to its consumer or writer to distinguish FHandle, FObjectInstance, WindowAtom, ControlAtom, WinControl.",
+      "before": [
+        "FHandle",
+        "FObjectInstance",
+        "WindowAtom",
+        "ControlAtom",
+        "WinControl"
+      ],
+      "remaining": [
+        "FHandle",
+        "FObjectInstance",
+        "WindowAtom",
+        "ControlAtom",
+        "WinControl"
+      ],
+      "excluded": [],
+      "accesses": [
+        {
+          "field_va": 4753589,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4753588,
+          "instruction": "mov eax, dword ptr [0x8f3e54]",
+          "machine_bytes": "a1543e8f00"
+        },
+        {
+          "field_va": 4753603,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4753602,
+          "instruction": "mov eax, dword ptr [0x8f3e54]",
+          "machine_bytes": "a1543e8f00"
+        },
+        {
+          "field_va": 4753674,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4753673,
+          "instruction": "mov eax, dword ptr [0x8f3e54]",
+          "machine_bytes": "a1543e8f00"
+        },
+        {
+          "field_va": 4753697,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4753696,
+          "instruction": "mov eax, dword ptr [0x8f3e54]",
+          "machine_bytes": "a1543e8f00"
+        },
+        {
+          "field_va": 4753732,
+          "effect": "read",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4753731,
+          "instruction": "mov eax, dword ptr [0x8f3e54]",
+          "machine_bytes": "a1543e8f00"
+        },
+        {
+          "field_va": 4753738,
+          "effect": "write",
+          "access_bytes": 4,
+          "base": null,
+          "index": null,
+          "segment": null,
+          "scale": 1,
+          "instruction_va": 4753736,
+          "instruction": "mov dword ptr [0x8f3e54], 0",
+          "machine_bytes": "c705543e8f0000000000"
+        }
+      ],
+      "call_hint": null
+    },
+    {
+      "row": 81,
+      "symbol": "Controls.GetCaptureControl",
+      "va": 4754612,
+      "size": 40,
+      "kind": "relative_branch",
+      "compiled": 4824768,
+      "native": 4753816,
+      "sites": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "direct_call"
+        }
+      ],
+      "source_status": "exact",
+      "name": "Controls.FindControl",
+      "basis": "IDR candidate",
+      "native_names": [
+        "Controls.FindControl"
+      ],
+      "prior_receipts": [],
+      "first_check": "Check Controls.FindControl in the compiled MAP against the native callee at 0x488998"
+    }
+  ]
+}

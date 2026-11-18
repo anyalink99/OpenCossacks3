@@ -1,0 +1,698 @@
+{
+  "cutoff": "5574e6d2674920b7047c7f769743734eb20d7551",
+  "observation": "c25a18471e104f26296e2cdbdccd588e110aa68c",
+  "receipt_sha256": "d3296685ed3ac855713ff3f33babce71c64a13bd26fe4986c6435274489ad6b1",
+  "proof_hashes": {
+    "decomp/experiments/forms-hints-20261118/proof.json": "ca5f5d1b666756c6daf6a2dd3d639929f34ba786ac78100eced53dea96b836d7",
+    "decomp/experiments/graphics-dpi-20261118/proof.json": "5e318ef907246877b6428817dd353d8ae1e2fa805f070b2c76bbea0d575b3267",
+    "decomp/experiments/terra-graphics-probe/proof.json": "79ec7a90814ecf5741051bfd952db48698cf3248a16d376534d7ffc713f43f05",
+    "decomp/experiments/vcl-control-alignment-20261118/proof.json": "6e8a65d5687522c96f8b30200d70a9407368811a506e14cbdecff83ba657727b",
+    "decomp/experiments/vcl-controls-20261116/proof.json": "e5bf643f35015e12513c6db6125542fb7679d21db21508ce06a6cc2af7b1688d",
+    "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json": "0ea869198eb99e61475a3f44c6e7f5ce048b9b10445f0a3164b46f37e9d2ab14",
+    "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "185869458d4ec86532e10256496697959bfdd7b361bb6cfae8da7d54924a559a"
+  },
+  "grades": {
+    "confirmed name": 8,
+    "open": 6,
+    "different body": 1,
+    "no named prediction": 3
+  },
+  "target_queries": {
+    "cases_queried": 18,
+    "distinct_target_queries": 15,
+    "repeated_queries_reused": 3
+  },
+  "cases": [
+    {
+      "symbol": "Forms.HintGetMsgHook",
+      "first_check": "Check HintHook against the last push before imported call CallNextHookEx at 0x47b020 and the compiled MAP cell.",
+      "predicted": "HintHook",
+      "carrier": {
+        "compiled_entry": 4803168,
+        "body_map_names": [
+          "Forms.HintGetMsgHook"
+        ],
+        "compiled_offsets": [
+          19
+        ],
+        "native_offsets": [
+          19
+        ],
+        "matched_offsets": [
+          19
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Forms.HintHook"
+        ],
+        "next_check": "Verify Forms.HintHook against native target 0x90004c",
+        "map_name_in_lexical_list": true
+      },
+      "proof": "decomp/experiments/forms-hints-20261118/proof.json",
+      "accepted_symbol": "Forms.HintGetMsgHook",
+      "accepted_size": 65,
+      "proved_offsets": [
+        19
+      ],
+      "proved_names": [
+        "Forms.HintHook"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Forms.TApplication.GetIconHandle",
+      "first_check": "Check Graphics.TIcon.GetHandle in the compiled MAP against the native callee at 0x438e20",
+      "predicted": "Graphics.TIcon.GetHandle",
+      "carrier": {
+        "compiled_entry": 4807624,
+        "body_map_names": [
+          "Forms.TApplication.GetIconHandle"
+        ],
+        "compiled_offsets": [
+          7
+        ],
+        "native_offsets": [
+          7
+        ],
+        "matched_offsets": [
+          7
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Graphics.TIcon.GetHandle"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Graphics.TIcon.GetHandle against native target 0x438e20"
+      },
+      "proof": "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+      "accepted_symbol": "Forms.TApplication.GetIconHandle",
+      "accepted_size": 28,
+      "proved_offsets": [
+        7
+      ],
+      "callee_proof": "decomp/experiments/terra-graphics-probe/proof.json",
+      "proved_names": [
+        "Graphics.TIcon.GetHandle"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Forms.HookHintHooks",
+      "first_check": "Check the HintHook MAP cell at 0x4c6b6c against 0x90004c using Forms.HintGetMsgHook, then verify this consumer's access",
+      "predicted": "HintHook",
+      "carrier": {
+        "compiled_entry": 4803236,
+        "body_map_names": [
+          "Forms.HookHintHooks"
+        ],
+        "compiled_offsets": [
+          17,
+          46
+        ],
+        "native_offsets": [
+          17,
+          46
+        ],
+        "matched_offsets": [
+          17,
+          46
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Forms.HintHook"
+        ],
+        "next_check": "Verify Forms.HintHook against native target 0x90004c",
+        "map_name_in_lexical_list": true
+      },
+      "proof": "decomp/experiments/forms-hints-20261118/proof.json",
+      "accepted_symbol": "Forms.HookHintHooks",
+      "accepted_size": 115,
+      "proved_offsets": [
+        17,
+        46
+      ],
+      "proved_names": [
+        "Forms.HintHook"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Forms.UnhookHintHooks",
+      "first_check": "Check the HintHook MAP cell at 0x4c6b6c against 0x90004c using Forms.HintGetMsgHook, then verify this consumer's access",
+      "predicted": "HintHook",
+      "carrier": {
+        "compiled_entry": 4803352,
+        "body_map_names": [
+          "Forms.UnhookHintHooks"
+        ],
+        "compiled_offsets": [
+          2,
+          10,
+          23
+        ],
+        "native_offsets": [
+          2,
+          10,
+          23
+        ],
+        "matched_offsets": [
+          2,
+          10,
+          23
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Forms.HintHook"
+        ],
+        "next_check": "Verify Forms.HintHook against native target 0x90004c",
+        "map_name_in_lexical_list": true
+      },
+      "proof": "decomp/experiments/forms-hints-20261118/proof.json",
+      "accepted_symbol": "Forms.UnhookHintHooks",
+      "accepted_size": 92,
+      "proved_offsets": [
+        2,
+        10,
+        23
+      ],
+      "proved_names": [
+        "Forms.HintHook"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Forms.RestoreFocusState",
+      "first_check": "Trace the value at 0x4733ac to its consumer or writer to distinguish Window, FocusState.",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4770552,
+        "body_map_names": [
+          "Forms.RestoreFocusState"
+        ],
+        "compiled_offsets": [
+          1
+        ],
+        "native_offsets": [
+          1
+        ],
+        "matched_offsets": [
+          1
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Forms.FocusCount"
+        ],
+        "next_check": "Verify Forms.FocusCount against native target 0x8f3c20",
+        "map_name_in_lexical_list": false
+      },
+      "grade": "open"
+    },
+    {
+      "symbol": "Forms.FreeObjectInstance",
+      "first_check": "Resolve compiled/native operand alignment",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4771424,
+        "body_map_names": [
+          "Forms.FreeObjectInstance"
+        ],
+        "compiled_offsets": [
+          1
+        ],
+        "native_offsets": [
+          1
+        ],
+        "matched_offsets": [
+          1
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Classes.FreeObjectInstance"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Classes.FreeObjectInstance against native target 0x42f4fc"
+      },
+      "grade": "open"
+    },
+    {
+      "symbol": "Graphics.TFont.Create",
+      "first_check": "Check the ScreenLogPixels MAP cell at 0x4c689c against 0x8ffd58 using Graphics.InitScreenLogPixels, then verify this consumer's access",
+      "predicted": "ScreenLogPixels",
+      "carrier": {
+        "compiled_entry": 4344860,
+        "body_map_names": [
+          "Graphics.TFont.Create"
+        ],
+        "compiled_offsets": [
+          51
+        ],
+        "native_offsets": [
+          51
+        ],
+        "matched_offsets": [
+          51
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Graphics.ScreenLogPixels"
+        ],
+        "next_check": "Verify Graphics.ScreenLogPixels against native target 0x8ffd58",
+        "map_name_in_lexical_list": true
+      },
+      "proof": "decomp/experiments/graphics-dpi-20261118/proof.json",
+      "accepted_symbol": "Graphics.TFont.Create",
+      "accepted_size": 84,
+      "proved_offsets": [
+        51
+      ],
+      "proved_names": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Graphics.TCanvas.Ellipse",
+      "first_check": "Check Windows.Rectangle in the compiled MAP against the native callee at 0x4086c4",
+      "predicted": "Windows.Rectangle",
+      "carrier": {
+        "compiled_entry": 4348340,
+        "body_map_names": [
+          "Graphics.TCanvas.Ellipse"
+        ],
+        "compiled_offsets": [
+          47
+        ],
+        "native_offsets": [
+          47
+        ],
+        "matched_offsets": [
+          47
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Windows.Ellipse"
+        ],
+        "compiled_import": "gdi32.dll!Ellipse",
+        "native_import": "gdi32.dll!Rectangle",
+        "next_check": "Different imported APIs: verify the proposed body against its siblings"
+      },
+      "proof": "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json",
+      "accepted_symbol": "Graphics.TCanvas.Rectangle",
+      "accepted_size": 65,
+      "proved_offsets": [
+        47
+      ],
+      "grade": "different body"
+    },
+    {
+      "symbol": "Graphics.InitScreenLogPixels",
+      "first_check": "Check ScreenLogPixels against the EAX store immediately after imported call GetDeviceCaps at 0x4391ad and the compiled MAP cell.",
+      "predicted": "ScreenLogPixels",
+      "carrier": {
+        "compiled_entry": 4374632,
+        "body_map_names": [
+          "Graphics.InitScreenLogPixels"
+        ],
+        "compiled_offsets": [
+          19
+        ],
+        "native_offsets": [
+          19
+        ],
+        "matched_offsets": [
+          19
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Graphics.ScreenLogPixels"
+        ],
+        "next_check": "Verify Graphics.ScreenLogPixels against native target 0x8ffd58",
+        "map_name_in_lexical_list": true
+      },
+      "proof": "decomp/experiments/graphics-dpi-20261118/proof.json",
+      "accepted_symbol": "Graphics.InitScreenLogPixels",
+      "accepted_size": 53,
+      "proved_offsets": [
+        19
+      ],
+      "proved_names": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Graphics.TPicture.GetBitmap",
+      "first_check": "Check Graphics.TPicture.ForceType in the compiled MAP against the native callee at 0x434dfc",
+      "predicted": "Graphics.TPicture.ForceType",
+      "carrier": {
+        "compiled_entry": 4358380,
+        "body_map_names": [
+          "Graphics.TPicture.GetBitmap"
+        ],
+        "compiled_offsets": [
+          12
+        ],
+        "native_offsets": [
+          12
+        ],
+        "matched_offsets": [
+          12
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Graphics.TPicture.ForceType"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Graphics.TPicture.ForceType against native target 0x434dfc"
+      },
+      "proof": "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
+      "accepted_symbol": "Graphics.TPicture.GetBitmap",
+      "accepted_size": 21,
+      "proved_offsets": [
+        12
+      ],
+      "callee_proof": "decomp/experiments/terra-graphics-probe/proof.json",
+      "proved_names": [
+        "Graphics.TPicture.ForceType"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Graphics.InternalDeletePalette",
+      "first_check": "Trace the value at 0x430a9c to its consumer or writer to distinguish ResList, FLock, ResDataSize, Resource.",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4341784,
+        "body_map_names": [
+          "Graphics.InternalDeletePalette"
+        ],
+        "compiled_offsets": [
+          6
+        ],
+        "native_offsets": [
+          6
+        ],
+        "matched_offsets": [
+          6
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Graphics.SystemPalette16"
+        ],
+        "next_check": "Verify Graphics.SystemPalette16 against native target 0x8ffd50",
+        "map_name_in_lexical_list": false
+      },
+      "grade": "open"
+    },
+    {
+      "symbol": "Graphics.TResourceManager.ChangeResource",
+      "first_check": "Resolve compiled/native operand alignment",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4342444,
+        "body_map_names": [
+          "Graphics.TResourceManager.ChangeResource"
+        ],
+        "compiled_offsets": [
+          79
+        ],
+        "native_offsets": [
+          79
+        ],
+        "matched_offsets": [
+          79
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Graphics.TResourceManager.FreeResource"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Graphics.TResourceManager.FreeResource against native target 0x430c7c"
+      },
+      "grade": "open"
+    },
+    {
+      "symbol": "Controls.TControl.SetAlign",
+      "first_check": "Resolve compiled/native operand alignment",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4834636,
+        "body_map_names": [
+          "Controls.TControl.SetAlign"
+        ],
+        "compiled_offsets": [
+          31
+        ],
+        "native_offsets": [
+          31
+        ],
+        "matched_offsets": [
+          31
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Controls.AnchorAlign"
+        ],
+        "next_check": "Verify Controls.AnchorAlign against native target 0x8f3e5c"
+      },
+      "proof": "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+      "accepted_symbol": "Controls.TControl.SetAlign",
+      "accepted_size": 168,
+      "proved_offsets": [
+        31
+      ],
+      "proved_names": [],
+      "grade": "no named prediction"
+    },
+    {
+      "symbol": "Controls.TWinControl.AlignControls",
+      "first_check": "Resolve compiled/native operand alignment",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4849832,
+        "body_map_names": [
+          "Controls.TWinControl.AlignControls"
+        ],
+        "compiled_offsets": [
+          130,
+          139,
+          148,
+          157,
+          166,
+          175,
+          184
+        ],
+        "native_offsets": [
+          130,
+          139,
+          148,
+          157,
+          166,
+          175,
+          184
+        ],
+        "matched_offsets": [
+          130,
+          139,
+          148,
+          157,
+          166,
+          175,
+          184
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Controls.DoAlign"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Controls.DoAlign against native target 0x48e860"
+      },
+      "proof": "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+      "accepted_symbol": "Controls.TWinControl.AlignControls",
+      "accepted_size": 259,
+      "proved_offsets": [
+        130,
+        139,
+        148,
+        157,
+        166,
+        175,
+        184
+      ],
+      "callee_proof": "decomp/experiments/vcl-controls-20261116/proof.json",
+      "proved_names": [
+        "Controls.DoAlign"
+      ],
+      "grade": "no named prediction"
+    },
+    {
+      "symbol": "Controls.TWinControl.AlignControl",
+      "first_check": "Resolve compiled/native operand alignment",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4850092,
+        "body_map_names": [
+          "Controls.TWinControl.AlignControl"
+        ],
+        "compiled_offsets": [
+          130
+        ],
+        "native_offsets": [
+          130
+        ],
+        "matched_offsets": [
+          130
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Controls.TWinControl.EnableAlign"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Controls.TWinControl.EnableAlign against native target 0x48ebc4"
+      },
+      "proof": "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+      "accepted_symbol": "Controls.TWinControl.AlignControl",
+      "accepted_size": 147,
+      "proved_offsets": [
+        130
+      ],
+      "callee_proof": "decomp/experiments/vcl-controls-20261116/proof.json",
+      "proved_names": [
+        "Controls.TWinControl.EnableAlign"
+      ],
+      "grade": "no named prediction"
+    },
+    {
+      "symbol": "Controls.TWinControl.Realign",
+      "first_check": "Check Controls.TWinControl.AlignControl in the compiled MAP against the native callee at 0x48eb28",
+      "predicted": "Controls.TWinControl.AlignControl",
+      "carrier": {
+        "compiled_entry": 4850280,
+        "body_map_names": [
+          "Controls.TWinControl.Realign"
+        ],
+        "compiled_offsets": [
+          3
+        ],
+        "native_offsets": [
+          3
+        ],
+        "matched_offsets": [
+          3
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Controls.TWinControl.AlignControl"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Controls.TWinControl.AlignControl against native target 0x48eb28"
+      },
+      "proof": "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+      "accepted_symbol": "Controls.TWinControl.Realign",
+      "accepted_size": 8,
+      "proved_offsets": [
+        3
+      ],
+      "callee_proof": "decomp/experiments/vcl-control-alignment-20261118/proof.json",
+      "proved_names": [
+        "Controls.TWinControl.AlignControl"
+      ],
+      "grade": "confirmed name"
+    },
+    {
+      "symbol": "Controls.InitWndProc",
+      "first_check": "Trace the value at 0x4888b4 to its consumer or writer to distinguish FHandle, FObjectInstance, WindowAtom, ControlAtom, WinControl.",
+      "predicted": null,
+      "carrier": {
+        "compiled_entry": 4824532,
+        "body_map_names": [
+          "Controls.InitWndProc"
+        ],
+        "compiled_offsets": [
+          9,
+          23,
+          94,
+          117,
+          152,
+          158
+        ],
+        "native_offsets": [
+          9,
+          23,
+          94,
+          117,
+          152,
+          158
+        ],
+        "matched_offsets": [
+          9,
+          23,
+          94,
+          117,
+          152,
+          158
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Controls.CreationControl"
+        ],
+        "next_check": "Verify Controls.CreationControl against native target 0x8f3e54",
+        "map_name_in_lexical_list": false
+      },
+      "grade": "open"
+    },
+    {
+      "symbol": "Controls.GetCaptureControl",
+      "first_check": "Check Controls.FindControl in the compiled MAP against the native callee at 0x488998",
+      "predicted": "Controls.FindControl",
+      "carrier": {
+        "compiled_entry": 4825564,
+        "body_map_names": [
+          "Controls.GetCaptureControl"
+        ],
+        "compiled_offsets": [
+          6
+        ],
+        "native_offsets": [
+          6
+        ],
+        "matched_offsets": [
+          6
+        ],
+        "body_in_map": true,
+        "all_sites_aligned": true,
+        "compiled_map_names": [
+          "Controls.FindControl"
+        ],
+        "compiled_import": null,
+        "native_import": null,
+        "next_check": "Verify Controls.FindControl against native target 0x488998"
+      },
+      "grade": "open"
+    }
+  ]
+}

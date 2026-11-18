@@ -100,3 +100,30 @@ The option joins a refused compiled/native target pair to archive operand offset
 On the three decision snapshots SetDown retains the indexed table, Graphics retains the unit variable, and Forms retains both four-byte candidates. For Forms the immediately following push and imported call suggest checking the first Pascal argument to `CallNextHookEx`. This hint determines the next check without removing the other candidate. Verifying a MAP pair, object extent or reachable index range remains separate work. The option compiles nothing and grants zero source credit.
 
 The [paired replay](instruction-trial-results.json) records five alternating paired samples per case. It times fresh Python processes through emission of the same next trial. The separate route retrieves the original lexical card, then supplies it to a second process that reads the archived operands and applies the same decision rules. The joined route reuses those inputs in one process. The lexical-only time and suggestion are recorded separately. SetDown already named the correct table in that cheaper mode. Later acceptance proofs are read only for scoring. Reproduce with `python decomp/experiments/precompile-ranking-20261118/test_instruction_trial.py --save`.
+
+### Inspect several VCL142 refusals on one saved DLL and MAP
+
+Run from the repository root with the recovery Python environment and the local carrier archive identified by the producer receipt in [the replay](vcl_trial_replay.py).
+
+```powershell
+$tool = 'decomp/experiments/precompile-ranking-20261118/vcl_trial_replay.py'
+python $tool --carrier-only --symbol Graphics.TCanvas.Ellipse --symbol Controls.TWinControl.AlignControls
+python $tool --verify-plan
+python $tool --benchmark
+```
+
+Repeat `--symbol` for any qualified, unique, single-hit VCL142 refusal on a call or memory target. Without a symbol, `--carrier-only` checks the entire fixed cohort. This mode authenticates the producer receipt, DLL, detailed MAP, refusal archive and native image. It checks each body's compiled MAP entry and aligns the refused targets by encoded offset, operand width and instruction mnemonic in both images. A shared target lookup can serve several consumers. Each consumer retains its own site checks. Different named imports on the two ends flag a candidate for an ownership review. A matching compiled name alone is a lead for the native binding. These diagnostics grant zero source credit.
+
+The [cohort](vcl-trial-cohort.json) uses six refusals each from Forms, Graphics and Controls, four with a newly accepted VA and two open at the observation cutoff. Selection used ledger membership to ensure there would be outcomes to grade. The [first checks](vcl-trial-plan.json) used only inputs available at the earlier cutoff. The [scoring and carrier readback](vcl-trial-results.json) keep the archived prediction, the subsequent accepted identity and the saved-carrier diagnostic separate. This selected sample estimates neither project-wide accuracy nor future acceptance rates.
+
+| Unit | Later proof confirms the predicted name | Same body, no named prediction | Different accepted body | Open |
+| --- | ---: | ---: | ---: | ---: |
+| Forms | 4 | 0 | 0 | 2 |
+| Graphics | 3 | 0 | 1 | 2 |
+| Controls | 1 | 3 | 0 | 2 |
+
+All five refusals missing aligned operand records yielded matching sites on the saved images. Three are the Controls alignment methods. On the Ellipse candidate, the compiled target imports GDI32 Ellipse and the native target imports GDI32 Rectangle. The later proof at this VA identifies TCanvas.Rectangle. The storage classifier eliminated four of 30 lexical candidate occurrences across the eight analyzed storage cases. In three open cases the actual compiled MAP name was missing even from the initial lexical list (FocusCount, SystemPalette16 and CreationControl). This is a reason to look up the compiled address before narrowing by Pascal declarations.
+
+The [timings](vcl-trial-timings.json) cover three paired runs in one Python process. Each pair used the same data and verified equality of all 18 per-body outputs. Median combined readback and classification took 18.0718 seconds for 18 independent loads and 0.9649 seconds with one load. The grouped run made 15 distinct target queries for 18 consumers. Timing excludes Python startup, generating the locked predictions and grading later proofs.
+
+The available historical records establish zero avoidable Delphi launches for this cohort. The Forms proof records success on its first fresh build with the established bindings. The saved shared-carrier receipt records one compilation across its scenarios. The two tracked attempt journals describe the Actions experiments, and the five local attempt manifests cover 3DS import or workflow pilots. Those records cannot translate the three reused lookups or the four excluded declarations into a count of historical compiler invocations.

@@ -1,0 +1,39 @@
+{
+  "cases": 18,
+  "samples": [
+    {
+      "order": [
+        "batch",
+        "single"
+      ],
+      "seconds": {
+        "batch": 0.8834,
+        "single": 18.0718
+      }
+    },
+    {
+      "order": [
+        "single",
+        "batch"
+      ],
+      "seconds": {
+        "single": 17.1045,
+        "batch": 1.0383
+      }
+    },
+    {
+      "order": [
+        "batch",
+        "single"
+      ],
+      "seconds": {
+        "batch": 0.9649,
+        "single": 18.9621
+      }
+    }
+  ],
+  "median_seconds": {
+    "single": 18.0718,
+    "batch": 0.9649
+  }
+}
