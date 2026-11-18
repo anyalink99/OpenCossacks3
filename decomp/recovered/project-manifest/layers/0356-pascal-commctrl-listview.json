@@ -1,0 +1,1377 @@
+{
+  "claim": "Original Delphi ListView message wrappers for item, column and display state",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "CommCtrlListViewProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "b6f648a24083e06400dc14fecfe88141741df836c26f98137aeced6b780a8440",
+      "file_offset": 237348,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7c453b87465c937b2d9417f5a4a0e53850f0a0b71278d76565346afae2e6da7d",
+        "compiled_va": 4207948,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "b6f648a24083e06400dc14fecfe88141741df836c26f98137aeced6b780a8440",
+        "native_va": 4434724,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f4e1fcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_SetBkColor",
+      "name": "ListView_SetBkColor",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4434724
+    },
+    {
+      "baseline_sha256": "f0c6fd51941dadd8fd3167a1d68f6ae075e759e1f6ffc03126093133ef0c7fa7",
+      "file_offset": 237372,
+      "indexed_bytes": 26,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "49a899e7eee0380607acea730e5698f1760c4463b7b01324f3f12519f63c4fa2",
+        "compiled_va": 4207972,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "f0c6fd51941dadd8fd3167a1d68f6ae075e759e1f6ffc03126093133ef0c7fa7",
+        "native_va": 4434748,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dae1fcff",
+            "native_target": 4230444,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CommCtrl.ListView_SetImageList",
+      "name": "ListView_SetImageList",
+      "size": 26,
+      "unit": "CommCtrl",
+      "va": 4434748
+    },
+    {
+      "baseline_sha256": "c5b3cb667d2c3940b46a03ea42aaaaef8e6dcf2dee784546bf2c954330cc0e09",
+      "file_offset": 237400,
+      "indexed_bytes": 16,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "1d4868954c734c25bc8e5eec4cc34b0595b5bd13a8aa7807df59983cc71f0164",
+        "compiled_va": 4208000,
+        "instruction_sizes": [
+          2,
+          2,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "c5b3cb667d2c3940b46a03ea42aaaaef8e6dcf2dee784546bf2c954330cc0e09",
+        "native_va": 4434776,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c5e1fcff",
+            "native_target": 4230444,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 16
+      },
+      "map_symbol": "CommCtrl.ListView_GetItemCount",
+      "name": "ListView_GetItemCount",
+      "size": 16,
+      "unit": "CommCtrl",
+      "va": 4434776
+    },
+    {
+      "baseline_sha256": "1b3812c752e63b245272fce2dbdc700b8f988a2b55e85ae147bbdfa105ca12c9",
+      "file_offset": 237420,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "952074cdd99741e9b3c8711731e698620b02f65d4793d6b644376a0f75650d1a",
+        "compiled_va": 4208016,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "1b3812c752e63b245272fce2dbdc700b8f988a2b55e85ae147bbdfa105ca12c9",
+        "native_va": 4434796,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ace1fcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_GetItem",
+      "name": "ListView_GetItem",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4434796
+    },
+    {
+      "baseline_sha256": "ca6527dfef3821d8ec2fc76e1ab8af29a88a1793b095462556797b30b3961b95",
+      "file_offset": 237444,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "9a8758be97ccea18064a21fe8d3fa4ef6aac92f9240047bfb8ddde98105d3c73",
+        "compiled_va": 4208040,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "ca6527dfef3821d8ec2fc76e1ab8af29a88a1793b095462556797b30b3961b95",
+        "native_va": 4434820,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "94e1fcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_SetItem",
+      "name": "ListView_SetItem",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4434820
+    },
+    {
+      "baseline_sha256": "12ba4e82b6f918212baed248d682c8cc33b9ba101be61e95f879241a71c3f01a",
+      "file_offset": 237516,
+      "indexed_bytes": 20,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8b78185281132feeb5a55ee22b495938d21eda9bc12036f908ce48df72e34289",
+        "compiled_va": 4208064,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "12ba4e82b6f918212baed248d682c8cc33b9ba101be61e95f879241a71c3f01a",
+        "native_va": 4434892,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4ee1fcff",
+            "native_target": 4230444,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "CommCtrl.ListView_DeleteAllItems",
+      "name": "ListView_DeleteAllItems",
+      "size": 20,
+      "unit": "CommCtrl",
+      "va": 4434892
+    },
+    {
+      "baseline_sha256": "9e753fadc74138ddf81195b2c239a577f0d1566da5233174af61b4f29ece53cd",
+      "file_offset": 237572,
+      "indexed_bytes": 14,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8b58908b681178fb75782690db7a987acc65ca34d222a5ef549a9b67e4580e8a",
+        "compiled_va": 4208084,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "9e753fadc74138ddf81195b2c239a577f0d1566da5233174af61b4f29ece53cd",
+        "native_va": 4434948,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1be1fcff",
+            "native_target": 4230444,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 14
+      },
+      "map_symbol": "CommCtrl.ListView_FindItem",
+      "name": "ListView_FindItem",
+      "size": 14,
+      "unit": "CommCtrl",
+      "va": 4434948
+    },
+    {
+      "baseline_sha256": "a68bb52da6ba2df4bd0d686142bff5435274c2346205e390d0ee9c5f746a636f",
+      "file_offset": 237648,
+      "indexed_bytes": 15,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e408cab29a59ddd7e91c794c949c25e6e2ee5e7f555597e4833da3e1b96dc0b5",
+        "compiled_va": 4208100,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "a68bb52da6ba2df4bd0d686142bff5435274c2346205e390d0ee9c5f746a636f",
+        "native_va": 4435024,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cee0fcff",
+            "native_target": 4230444,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 15
+      },
+      "map_symbol": "CommCtrl.ListView_HitTest",
+      "name": "ListView_HitTest",
+      "size": 15,
+      "unit": "CommCtrl",
+      "va": 4435024
+    },
+    {
+      "baseline_sha256": "5073918096f567cd8534edd74b7b674c9a41ddee39b295d0ef7123804693e2be",
+      "file_offset": 237664,
+      "indexed_bytes": 26,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2e6064447212efe66adb7455e7e794a8d87d3cd73ad3a8bfacef3ab5c9a2e15e",
+        "compiled_va": 4208116,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "5073918096f567cd8534edd74b7b674c9a41ddee39b295d0ef7123804693e2be",
+        "native_va": 4435040,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b6e0fcff",
+            "native_target": 4230444,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CommCtrl.ListView_RedrawItems",
+      "name": "ListView_RedrawItems",
+      "size": 26,
+      "unit": "CommCtrl",
+      "va": 4435040
+    },
+    {
+      "baseline_sha256": "543722cbb65fcef82af2d2aaad29bc52672b80c8fe77bcbd9e938fa32adcd49e",
+      "file_offset": 237692,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5bae76c6b43f06be4af3d279ced50575f6198c183819341292dab5c92ffad2ce",
+        "compiled_va": 4208144,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "543722cbb65fcef82af2d2aaad29bc52672b80c8fe77bcbd9e938fa32adcd49e",
+        "native_va": 4435068,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9ce0fcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_Arrange",
+      "name": "ListView_Arrange",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4435068
+    },
+    {
+      "baseline_sha256": "74e169ecc5af38821b431479b48a2475b544b4ec72e221bba96b1cae5d0e5392",
+      "file_offset": 237736,
+      "indexed_bytes": 26,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "cbdf87e784eb898f1ce4f1749fc5d6e6e94c3b5667ddb38e78d6b9a63f3abb3b",
+        "compiled_va": 4208168,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "74e169ecc5af38821b431479b48a2475b544b4ec72e221bba96b1cae5d0e5392",
+        "native_va": 4435112,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6ee0fcff",
+            "native_target": 4230444,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CommCtrl.ListView_SetColumn",
+      "name": "ListView_SetColumn",
+      "size": 26,
+      "unit": "CommCtrl",
+      "va": 4435112
+    },
+    {
+      "baseline_sha256": "442ae0bf2efedc0c86bafaba593e5674e779ec1920eba2bf52e16a0b6df00845",
+      "file_offset": 237764,
+      "indexed_bytes": 14,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "38c33c59148c3578ad19e5915a46c00d4577e54872b31810fcd10e4d692c28b7",
+        "compiled_va": 4208196,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "442ae0bf2efedc0c86bafaba593e5674e779ec1920eba2bf52e16a0b6df00845",
+        "native_va": 4435140,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5be0fcff",
+            "native_target": 4230444,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 14
+      },
+      "map_symbol": "CommCtrl.ListView_InsertColumn",
+      "name": "ListView_InsertColumn",
+      "size": 14,
+      "unit": "CommCtrl",
+      "va": 4435140
+    },
+    {
+      "baseline_sha256": "2ddc252dc57a66f9126757f8f31d2b68752358bcaa28689839090f93bf4544c8",
+      "file_offset": 237804,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "21381b9955497a46652515b9678e5c55c16c12fea8e53c6595bdb3b378d84656",
+        "compiled_va": 4208212,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "2ddc252dc57a66f9126757f8f31d2b68752358bcaa28689839090f93bf4544c8",
+        "native_va": 4435180,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2ce0fcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_GetColumnWidth",
+      "name": "ListView_GetColumnWidth",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4435180
+    },
+    {
+      "baseline_sha256": "ba18e2a237ecacf36f58425b9c86f925f095ad25731893b286f357b0a9ffa8d3",
+      "file_offset": 237828,
+      "indexed_bytes": 35,
+      "instructions": 18,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2deb960cbec8b71a846e3c88bd01f821dc6cf09e5bac49558212f72eeb4e7449",
+        "compiled_va": 4208236,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "ba18e2a237ecacf36f58425b9c86f925f095ad25731893b286f357b0a9ffa8d3",
+        "native_va": 4435204,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207768,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02e2fcff",
+            "native_target": 4230936,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09e0fcff",
+            "native_target": 4230444,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 35
+      },
+      "map_symbol": "CommCtrl.ListView_SetColumnWidth",
+      "name": "ListView_SetColumnWidth",
+      "size": 35,
+      "unit": "CommCtrl",
+      "va": 4435204
+    },
+    {
+      "baseline_sha256": "580bc7b0e44838bb47974f2df577e7c52c5f5325136116af3943087d52eda477",
+      "file_offset": 237892,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "23011982aad8caaf9d3e3bc93b2800dfa37ba28814c8d2661f75f0322d83b5a3",
+        "compiled_va": 4208272,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "580bc7b0e44838bb47974f2df577e7c52c5f5325136116af3943087d52eda477",
+        "native_va": 4435268,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d4dffcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_SetTextColor",
+      "name": "ListView_SetTextColor",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4435268
+    },
+    {
+      "baseline_sha256": "e66aa6a43f1f933d1ec6b7dc8ad01b004bfdda1776385cfa1d1c5777593aeec0",
+      "file_offset": 237916,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7c8db2d6e45d79628d7fc41b7539b707c63c26cefa0eae8ec5956ae855595aa0",
+        "compiled_va": 4208296,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "e66aa6a43f1f933d1ec6b7dc8ad01b004bfdda1776385cfa1d1c5777593aeec0",
+        "native_va": 4435292,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bcdffcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_SetTextBkColor",
+      "name": "ListView_SetTextBkColor",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4435292
+    },
+    {
+      "baseline_sha256": "415f04ef1fef956e90f17556b5fd05d0e6695f3629c7edcc84efc4a01e3a525f",
+      "file_offset": 237940,
+      "indexed_bytes": 16,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d6fd8e28dcbddd9ad60018f850b82cf45df0f3627c45668454f5cc49e03671ff",
+        "compiled_va": 4208320,
+        "instruction_sizes": [
+          2,
+          2,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "415f04ef1fef956e90f17556b5fd05d0e6695f3629c7edcc84efc4a01e3a525f",
+        "native_va": 4435316,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a9dffcff",
+            "native_target": 4230444,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 16
+      },
+      "map_symbol": "CommCtrl.ListView_GetTopIndex",
+      "name": "ListView_GetTopIndex",
+      "size": 16,
+      "unit": "CommCtrl",
+      "va": 4435316
+    },
+    {
+      "baseline_sha256": "e80a92439829510a66f7d2f5dcb799ef78287f9b46721ed1c9ed2c78e4d6b9db",
+      "file_offset": 237980,
+      "indexed_bytes": 32,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ea05580bca91d42a50e4ac6b5a6f1b299097df4e33bdcf3913b5467e8ed8e267",
+        "compiled_va": 4208336,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          5,
+          1,
+          5,
+          2,
+          3,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "e80a92439829510a66f7d2f5dcb799ef78287f9b46721ed1c9ed2c78e4d6b9db",
+        "native_va": 4435356,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7cdffcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 32
+      },
+      "map_symbol": "CommCtrl.ListView_Update",
+      "name": "ListView_Update",
+      "size": 32,
+      "unit": "CommCtrl",
+      "va": 4435356
+    },
+    {
+      "baseline_sha256": "a86edad25ef03e43d36a6fcd02e6a0f7d5f75ec3cb312eda18e4d0d746867379",
+      "file_offset": 238012,
+      "indexed_bytes": 45,
+      "instructions": 21,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c85799b522d67a7c3fca9748f03eff6633a377fac68812d0395325c3cc548967",
+        "compiled_va": 4208368,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "a86edad25ef03e43d36a6fcd02e6a0f7d5f75ec3cb312eda18e4d0d746867379",
+        "native_va": 4435388,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4bdffcff",
+            "native_target": 4230444,
+            "offset": 33,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 45
+      },
+      "map_symbol": "CommCtrl.ListView_SetItemState",
+      "name": "ListView_SetItemState",
+      "size": 45,
+      "unit": "CommCtrl",
+      "va": 4435388
+    },
+    {
+      "baseline_sha256": "75c44685067019d00b44a7695c2a90e32c49b48d692a9ba8f049205d43c9dc54",
+      "file_offset": 238076,
+      "indexed_bytes": 30,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "683bcb58404ad4c5d716fc4424a71b963acbf638b3ab370b7ba6b3934523248d",
+        "compiled_va": 4208416,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          1,
+          5,
+          1,
+          5,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "75c44685067019d00b44a7695c2a90e32c49b48d692a9ba8f049205d43c9dc54",
+        "native_va": 4435452,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "19dffcff",
+            "native_target": 4230444,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "CommCtrl.ListView_GetCheckState",
+      "name": "ListView_GetCheckState",
+      "size": 30,
+      "unit": "CommCtrl",
+      "va": 4435452
+    },
+    {
+      "baseline_sha256": "9a75be97989d38e3eded45ca2b3c460f530ac48f38ca0ba476acbc2f03fbd4ea",
+      "file_offset": 238108,
+      "indexed_bytes": 41,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3cd9fd75d24d18258dd2ce06e66b3c0125f488024407e1d7c8b5deab56595ac2",
+        "compiled_va": 4208448,
+        "instruction_sizes": [
+          3,
+          8,
+          3,
+          1,
+          3,
+          4,
+          2,
+          1,
+          1,
+          5,
+          1,
+          5,
+          3,
+          1
+        ],
+        "native_sha256": "9a75be97989d38e3eded45ca2b3c460f530ac48f38ca0ba476acbc2f03fbd4ea",
+        "native_va": 4435484,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ebdefcff",
+            "native_target": 4230444,
+            "offset": 33,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 41
+      },
+      "map_symbol": "CommCtrl.ListView_SetCheckState",
+      "name": "ListView_SetCheckState",
+      "size": 41,
+      "unit": "CommCtrl",
+      "va": 4435484
+    },
+    {
+      "baseline_sha256": "cb4c884d14edb72b183ea2cf57cdc5e7fc58adf6a7b850a175375385bc07a0bd",
+      "file_offset": 238152,
+      "indexed_bytes": 45,
+      "instructions": 21,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "dcf11c7a4f232327b918856d356a62023a0a5a339a0d781f90486fe6927a8e9b",
+        "compiled_va": 4208492,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "cb4c884d14edb72b183ea2cf57cdc5e7fc58adf6a7b850a175375385bc07a0bd",
+        "native_va": 4435528,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bfdefcff",
+            "native_target": 4230444,
+            "offset": 33,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 45
+      },
+      "map_symbol": "CommCtrl.ListView_SetItemText",
+      "name": "ListView_SetItemText",
+      "size": 45,
+      "unit": "CommCtrl",
+      "va": 4435528
+    },
+    {
+      "baseline_sha256": "c27ab3bc3e16f2a6fa59630b7ef162af29f0b830c3fe170bcaf56ef1d91d4f38",
+      "file_offset": 238200,
+      "indexed_bytes": 15,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "4867969335ab7ba10602dd6983a0de529a9bc8d6109ca387aab2c3b0608a3767",
+        "compiled_va": 4208540,
+        "instruction_sizes": [
+          2,
+          1,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "c27ab3bc3e16f2a6fa59630b7ef162af29f0b830c3fe170bcaf56ef1d91d4f38",
+        "native_va": 4435576,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a6defcff",
+            "native_target": 4230444,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 15
+      },
+      "map_symbol": "CommCtrl.ListView_SetItemCount",
+      "name": "ListView_SetItemCount",
+      "size": 15,
+      "unit": "CommCtrl",
+      "va": 4435576
+    },
+    {
+      "baseline_sha256": "6f1ad17da35bd53236c793b8976fc9cead0217a094c06433046f9241b4206a88",
+      "file_offset": 238216,
+      "indexed_bytes": 14,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d816f05a0aa8281b2b9e5a8f8e4b2bd7859ed267194d8310f7240ff520288fdd",
+        "compiled_va": 4208556,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "6f1ad17da35bd53236c793b8976fc9cead0217a094c06433046f9241b4206a88",
+        "native_va": 4435592,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "97defcff",
+            "native_target": 4230444,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 14
+      },
+      "map_symbol": "CommCtrl.ListView_SetItemCountEx",
+      "name": "ListView_SetItemCountEx",
+      "size": 14,
+      "unit": "CommCtrl",
+      "va": 4435592
+    },
+    {
+      "baseline_sha256": "6edba146057b2e0f28d0055de6e5f7f678e46ca5cfa63714fa05b7d90d2713a6",
+      "file_offset": 238232,
+      "indexed_bytes": 26,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "679166643f70127957b02c1e4e36372f9e2b4ff21535fcb28bb5055e2fa2e425",
+        "compiled_va": 4208572,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "6edba146057b2e0f28d0055de6e5f7f678e46ca5cfa63714fa05b7d90d2713a6",
+        "native_va": 4435608,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7edefcff",
+            "native_target": 4230444,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CommCtrl.ListView_SortItems",
+      "name": "ListView_SortItems",
+      "size": 26,
+      "unit": "CommCtrl",
+      "va": 4435608
+    },
+    {
+      "baseline_sha256": "4cf51184633432eb72b2b7463281400d019f542ef0f1c7b88a91ac0c893bc6ec",
+      "file_offset": 238276,
+      "indexed_bytes": 23,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "330b0afa2aea3a29d2d09000e8b29b7293b4a7659949e1b94e40ea1e62347fb1",
+        "compiled_va": 4208600,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "4cf51184633432eb72b2b7463281400d019f542ef0f1c7b88a91ac0c893bc6ec",
+        "native_va": 4435652,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "54defcff",
+            "native_target": 4230444,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "CommCtrl.ListView_SetExtendedListViewStyle",
+      "name": "ListView_SetExtendedListViewStyle",
+      "size": 23,
+      "unit": "CommCtrl",
+      "va": 4435652
+    },
+    {
+      "baseline_sha256": "e042672654057e3286e139991a7203162ccd2b975a4bf7e3c530479df0caba28",
+      "file_offset": 238328,
+      "indexed_bytes": 26,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "9901005857b54365c0c3f8d31b15c1877d3d0f1d34c8efa7160d158d21967390",
+        "compiled_va": 4208624,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "e042672654057e3286e139991a7203162ccd2b975a4bf7e3c530479df0caba28",
+        "native_va": 4435704,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1edefcff",
+            "native_target": 4230444,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CommCtrl.ListView_GetColumnOrderArray",
+      "name": "ListView_GetColumnOrderArray",
+      "size": 26,
+      "unit": "CommCtrl",
+      "va": 4435704
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "commctrl-listview-methods",
+  "origin": "recovered_pascal",
+  "output_image": "CommCtrlListViewProbe.dll",
+  "source_directory": "pascal-commctrl-listview",
+  "sources": [
+    {
+      "path": "pascal-commctrl-listview/CommCtrl.pas",
+      "sha256": "7b46b6ffeb38ee6c413eab90dfdd489c98a892ef578e086e55367b55367528b5"
+    },
+    {
+      "path": "pascal-commctrl-listview/CommCtrlListViewProbe.dpr",
+      "sha256": "e09241f8400277c0a0779114ff942370863fe14f3b19744742649652c6297e67"
+    },
+    {
+      "path": "pascal-commctrl-listview/.gitattributes",
+      "sha256": "c3218eef8ace1db7b613e8acc68ed9a0222e68020d68cc07b355e7d8be32b78c"
+    }
+  ],
+  "unit_directories": [
+    "pascal-commctrl-listview"
+  ]
+}
