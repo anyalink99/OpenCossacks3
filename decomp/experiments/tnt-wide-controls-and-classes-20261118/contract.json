@@ -1,0 +1,711 @@
+{
+  "module": "tnt-wide-controls-and-classes",
+  "source_directory": "pascal-fast-tnt-112",
+  "claim": "Editable TNT wide string collections, streams and control events",
+  "methods": [
+    {
+      "method": "TAnsiStringsForWideStringsAdapter.Get",
+      "cls": "TAnsiStringsForWideStringsAdapter",
+      "vmt": 9257988,
+      "width": 24,
+      "slot": 12,
+      "va": 9262140,
+      "size": 108,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TAnsiStringsForWideStringsAdapter.Put",
+      "cls": "TAnsiStringsForWideStringsAdapter",
+      "vmt": 9257988,
+      "width": 24,
+      "slot": 32,
+      "va": 9262248,
+      "size": 108,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TAnsiStringsForWideStringsAdapter.Insert",
+      "cls": "TAnsiStringsForWideStringsAdapter",
+      "vmt": 9257988,
+      "width": 24,
+      "slot": 96,
+      "va": 9262368,
+      "size": 110,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TAnsiStringsForWideStringsAdapter.SaveToStreamEx",
+      "cls": "TAnsiStringsForWideStringsAdapter",
+      "vmt": 9257988,
+      "width": 24,
+      "slot": 132,
+      "va": 9262724,
+      "size": 118,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntStringList.Changed",
+      "cls": "TTntStringList",
+      "vmt": 9258616,
+      "width": 64,
+      "slot": 140,
+      "va": 9265092,
+      "size": 26,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntStringList.Changing",
+      "cls": "TTntStringList",
+      "vmt": 9258616,
+      "width": 64,
+      "slot": 144,
+      "va": 9265120,
+      "size": 26,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntStringList.IndexOf",
+      "cls": "TTntStringList",
+      "vmt": 9258616,
+      "width": 64,
+      "slot": 88,
+      "va": 9265720,
+      "size": 59,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntStringList.InsertItem",
+      "cls": "TTntStringList",
+      "vmt": 9258616,
+      "width": 64,
+      "slot": 148,
+      "va": 9266116,
+      "size": 120,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntStringList.SetUpdateState",
+      "cls": "TTntStringList",
+      "vmt": 9258616,
+      "width": 64,
+      "slot": 48,
+      "va": 9266568,
+      "size": 34,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntStringList.CustomSort",
+      "cls": "TTntStringList",
+      "vmt": 9258616,
+      "width": 64,
+      "slot": 160,
+      "va": 9266640,
+      "size": 55,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntStringList.CompareStrings",
+      "cls": "TTntStringList",
+      "vmt": 9258616,
+      "width": 64,
+      "slot": 52,
+      "va": 9266696,
+      "size": 26,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TWideComponentHelper.Notification",
+      "cls": "TWideComponentHelper",
+      "vmt": 9258916,
+      "width": 52,
+      "slot": 16,
+      "va": 9267808,
+      "size": 46,
+      "native_chunks": [],
+      "unit": "TntClasses",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntCustomEdit.ActionChange",
+      "cls": "TTntCustomEdit",
+      "vmt": 9279584,
+      "width": 548,
+      "slot": -17,
+      "va": 9293608,
+      "size": 35,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TTntCustomComboBox.Destroy",
+      "cls": "TTntCustomComboBox",
+      "vmt": 9283100,
+      "width": 688,
+      "slot": -4,
+      "va": 9298876,
+      "size": 59,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntCustomComboBox.KeyPress",
+      "cls": "TTntCustomComboBox",
+      "vmt": 9283100,
+      "width": 688,
+      "slot": -70,
+      "va": 9299300,
+      "size": 84,
+      "native_chunks": [
+        {
+          "start": 9299300,
+          "end": 9299384
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TTntCustomListBox.Destroy",
+      "cls": "TTntCustomListBox",
+      "vmt": 9286676,
+      "width": 668,
+      "slot": -4,
+      "va": 9303216,
+      "size": 59,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntCustomListBox.DestroyWnd",
+      "cls": "TTntCustomListBox",
+      "vmt": 9286676,
+      "width": 668,
+      "slot": 176,
+      "va": 9303388,
+      "size": 45,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntCustomListBox.DrawItem",
+      "cls": "TTntCustomListBox",
+      "vmt": 9286676,
+      "width": 668,
+      "slot": 248,
+      "va": 9303452,
+      "size": 83,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntCustomListBox.ActionChange",
+      "cls": "TTntCustomListBox",
+      "vmt": 9286676,
+      "width": 668,
+      "slot": -17,
+      "va": 9303600,
+      "size": 35,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TTntCustomLabel.CMDialogChar",
+      "cls": "TTntCustomLabel",
+      "vmt": 9289768,
+      "width": 400,
+      "slot": -20474,
+      "va": 9304244,
+      "size": 81,
+      "native_chunks": [
+        {
+          "start": 9304244,
+          "end": 9304325
+        }
+      ],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TTntCustomLabel.ActionChange",
+      "cls": "TTntCustomLabel",
+      "vmt": 9289768,
+      "width": 400,
+      "slot": -17,
+      "va": 9304584,
+      "size": 35,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TTntButton.ActionChange",
+      "cls": "TTntButton",
+      "vmt": 9291820,
+      "width": 536,
+      "slot": -17,
+      "va": 9304920,
+      "size": 35,
+      "native_chunks": [],
+      "unit": "TntStdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TWinControlTrap.Notification",
+      "cls": "TWinControlTrap",
+      "vmt": 9318408,
+      "width": 100,
+      "slot": 16,
+      "va": 9318716,
+      "size": 58,
+      "native_chunks": [],
+      "unit": "TntControls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntCustomHintWindow.ActivateHint",
+      "cls": "TTntCustomHintWindow",
+      "vmt": 9316112,
+      "width": 540,
+      "slot": 208,
+      "va": 9322436,
+      "size": 106,
+      "native_chunks": [],
+      "unit": "TntControls",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TTntTabSheet.ActionChange",
+      "cls": "TTntTabSheet",
+      "vmt": 9335552,
+      "width": 556,
+      "slot": -17,
+      "va": 9336740,
+      "size": 35,
+      "native_chunks": [],
+      "unit": "TntComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TTntPageControl.DoAddDockClient",
+      "cls": "TTntPageControl",
+      "vmt": 9335972,
+      "width": 644,
+      "slot": -59,
+      "va": 9337916,
+      "size": 26,
+      "native_chunks": [],
+      "unit": "TntComCtrls",
+      "dispatch": "dmt"
+    }
+  ],
+  "group_bindings": {
+    "TntClasses:vmt": [
+      {
+        "va": 4206852,
+        "kind": "installed",
+        "args": [
+          "System.Move",
+          64,
+          "f65945675ddf72e29e89714746ef6d0076760dddbef94b45b87f02a5679631d6"
+        ]
+      },
+      {
+        "va": 4212084,
+        "kind": "installed",
+        "args": [
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ]
+      },
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4216512,
+        "kind": "installed",
+        "args": [
+          "System.@LStrLen",
+          8,
+          "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+        ]
+      },
+      {
+        "va": 4217672,
+        "kind": "catalog",
+        "args": [
+          "System.@WStrClr"
+        ]
+      },
+      {
+        "va": 4217732,
+        "kind": "historical",
+        "args": [
+          "System.@WStrAsg",
+          "decomp/experiments/script-services-91/targets.json"
+        ]
+      },
+      {
+        "va": 4243500,
+        "kind": "installed",
+        "args": [
+          "SysUtils.WideCompareStr",
+          106,
+          "499f2d6cc04faa6a8aaf6f8c2d1ff44d67fefe5a2b870d7adc2e4c466f2df824"
+        ]
+      },
+      {
+        "va": 4243632,
+        "kind": "installed",
+        "args": [
+          "SysUtils.WideCompareText",
+          109,
+          "c2a01177d852a56219a5cfa540d9b0083cae38601015746f97e8cfeb59d10516"
+        ]
+      },
+      {
+        "va": 4357832,
+        "kind": "installed",
+        "args": [
+          "Classes.TStream.WriteBuffer",
+          55,
+          "cc6c46f9f3078d4d67f631756ae6c1ebdfbeb12ae2b3ede82444b94fc40b806b"
+        ]
+      },
+      {
+        "va": 4384476,
+        "kind": "installed",
+        "args": [
+          "Classes.TComponent.Notification",
+          90,
+          "23c073068e5c885ef6030a8f6a7aa6dbd875004c8968df03c5f0d93515a9fd2e"
+        ]
+      },
+      {
+        "va": 9265668,
+        "kind": "installed",
+        "args": [
+          "TntClasses.TTntStringList.Grow",
+          51,
+          "e9a7f47715f85f9a61b9614262a4a7754070f4a31fa952ae3962b8fa6b054faa"
+        ]
+      },
+      {
+        "va": 9266392,
+        "kind": "installed",
+        "args": [
+          "TntClasses.TTntStringList.QuickSort",
+          148,
+          "fa3c2294a2837523e580888d97dee1e171d2728eee3bae84adc1eca5f9fab09b"
+        ]
+      },
+      {
+        "va": 9270716,
+        "kind": "installed",
+        "args": [
+          "TntWideStrings.TWideStrings.IndexOf",
+          137,
+          "0b177dd4dd0ff75385a970ec872c65c966ec7ab49150a83d0417aba6a0a81c69"
+        ]
+      },
+      {
+        "va": 9326160,
+        "kind": "installed",
+        "args": [
+          "TntSystem.StringToWideStringEx",
+          127,
+          "a6f2ff2f83be7a7b8be7e6ced72f51aa43967cc313d195180bbd47a72b1071c5"
+        ]
+      },
+      {
+        "va": 9326288,
+        "kind": "installed",
+        "args": [
+          "TntSystem.WideStringToStringEx",
+          136,
+          "e3d67a7dba618465737bc86535f5f8ef19b4351db89a819ee31bac14ff85bc2e"
+        ]
+      }
+    ],
+    "TntComCtrls:dmt": [
+      {
+        "va": 4795892,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.ActionChange",
+          64,
+          "e14d11b5ad590369cefc0b9591a43a8cb29c41c8ba139d23a3e52c84aa8f3c1d"
+        ]
+      },
+      {
+        "va": 9277272,
+        "kind": "installed",
+        "args": [
+          "TntActnList.TntControl_BeforeInherited_ActionChange",
+          248,
+          "ceea6438a278948279e9ac4804d467e65715446006289e510d42f2772477a000"
+        ]
+      }
+    ],
+    "TntControls:vmt": [
+      {
+        "va": 4212084,
+        "kind": "installed",
+        "args": [
+          "System.TObject.Free",
+          12,
+          "0e9aec8d91954834cf6aad50d02cc0af673e94ec549435d1ce9905d50a4cafae"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4384476,
+        "kind": "installed",
+        "args": [
+          "Classes.TComponent.Notification",
+          90,
+          "23c073068e5c885ef6030a8f6a7aa6dbd875004c8968df03c5f0d93515a9fd2e"
+        ]
+      },
+      {
+        "va": 4798876,
+        "kind": "vmt_slot",
+        "args": [
+          "THintWindow",
+          208,
+          536
+        ]
+      }
+    ],
+    "TntStdCtrls:dmt": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4217672,
+        "kind": "catalog",
+        "args": [
+          "System.@WStrClr"
+        ]
+      },
+      {
+        "va": 4632108,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TCustomComboBox.KeyPress",
+          966,
+          "73a7cb12d2361a4448c4506be665c11a50c23781d6a9f1af6ab4a541436b4cf1"
+        ]
+      },
+      {
+        "va": 4634884,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TButtonControl.ActionChange",
+          72,
+          "e5a984bd8598b4f60340d6629aa71b89be9a2a0e422c96de8de4e88824ea6cd0"
+        ]
+      },
+      {
+        "va": 4774416,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.ActionChange",
+          252,
+          "787036fdfc76653e8e6ec9561c96a10c619518a7fdd7edcba9630503aa668176"
+        ]
+      },
+      {
+        "va": 4795892,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.ActionChange",
+          64,
+          "e14d11b5ad590369cefc0b9591a43a8cb29c41c8ba139d23a3e52c84aa8f3c1d"
+        ]
+      },
+      {
+        "va": 9277272,
+        "kind": "installed",
+        "args": [
+          "TntActnList.TntControl_BeforeInherited_ActionChange",
+          248,
+          "ceea6438a278948279e9ac4804d467e65715446006289e510d42f2772477a000"
+        ]
+      },
+      {
+        "va": 9296960,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntCombo_BeforeKeyPress",
+          20,
+          "98433849df0b69209de3d35d42e3e85310df1f0962fabe60153ff99fed8d1366"
+        ]
+      },
+      {
+        "va": 9296980,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntCombo_AfterKeyPress",
+          9,
+          "618540bb5230019e05ad5fb57b501fe176e37622fe19ab9af80df5f297e5c584"
+        ]
+      },
+      {
+        "va": 9304144,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntLabel_CMDialogChar",
+          99,
+          "9101c4ab24cbb6d2e638a2f4176ddd1e8e4601042ebe07a6a75cdfed187ff110"
+        ]
+      },
+      {
+        "va": 9304336,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TTntCustomLabel.GetCaption",
+          18,
+          "21fa4ef911b0dfd8dc86a86640ffadc51d861ad374b2dc1474aba983f9032c06"
+        ]
+      }
+    ],
+    "TntStdCtrls:vmt": [
+      {
+        "va": 4213052,
+        "kind": "historical",
+        "args": [
+          "System.@ClassDestroy",
+          "decomp/experiments/3ds-payload-48/build.py"
+        ]
+      },
+      {
+        "va": 4213076,
+        "kind": "installed",
+        "args": [
+          "System.@BeforeDestruction",
+          15,
+          "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+        ]
+      },
+      {
+        "va": 4270872,
+        "kind": "installed",
+        "args": [
+          "SysUtils.FreeAndNil",
+          14,
+          "c3840f9c40b80d0e3c9f50798467ca1369f226aff8e61726d27ba75e3a5cc743"
+        ]
+      },
+      {
+        "va": 4630984,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TCustomComboBox.Destroy",
+          59,
+          "9cd99fea69ce74f51ac9bba82e053d4ee266827e86d5dd817d6ea1f03a213ba9"
+        ]
+      },
+      {
+        "va": 4638720,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TCustomListBox.Destroy",
+          70,
+          "0bbb70969c117373f2b92e38c2bbc93e7a543b657b47554fb230ad5b455370c2"
+        ]
+      },
+      {
+        "va": 4641624,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TCustomListBox.DestroyWnd",
+          122,
+          "837efd1b30d02fc859628546e9483683a03f19ca00fe18c4455bac3c1f22f1ba"
+        ]
+      },
+      {
+        "va": 9301812,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntListBox_BeforeInherited_DestroyWnd",
+          110,
+          "65b1995232801746d0a8478e1fe20eb3bde78d4c36c5f224e6452af32d039368"
+        ]
+      },
+      {
+        "va": 9301924,
+        "kind": "installed",
+        "args": [
+          "TntStdCtrls.TntListBox_DrawItem_Text",
+          229,
+          "0551b8025c35398b70f319ecb7959509668552f01fafdf4a6be6fdaf74eb59e3"
+        ]
+      }
+    ]
+  }
+}
