@@ -1,0 +1,538 @@
+{
+  "module": "vcl-edit-button-and-window-events",
+  "claim": "Delphi masked-edit, speed-button, image, timer and window callback methods.",
+  "methods": [
+    {
+      "method": "TGraphicsObject.Changed",
+      "cls": "TGraphicsObject",
+      "vmt": 4390488,
+      "width": 24,
+      "slot": -3,
+      "va": 4395964,
+      "size": 20,
+      "native_chunks": [],
+      "unit": "Graphics",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TRedirectorWindow.CreateParams",
+      "cls": "TRedirectorWindow",
+      "vmt": 4454160,
+      "width": 528,
+      "slot": 152,
+      "va": 4454432,
+      "size": 34,
+      "native_chunks": [],
+      "unit": "Dialogs",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TRedirectorWindow.WndProc",
+      "cls": "TRedirectorWindow",
+      "vmt": 4454160,
+      "width": 528,
+      "slot": 116,
+      "va": 4454468,
+      "size": 60,
+      "native_chunks": [],
+      "unit": "Dialogs",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TImage.GetPalette",
+      "cls": "TImage",
+      "vmt": 4460860,
+      "width": 384,
+      "slot": -41,
+      "va": 4471732,
+      "size": 27,
+      "native_chunks": [],
+      "unit": "ExtCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TTimer.Timer",
+      "cls": "TTimer",
+      "vmt": 4462980,
+      "width": 68,
+      "slot": -17,
+      "va": 4474588,
+      "size": 20,
+      "native_chunks": [],
+      "unit": "ExtCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomPanel.CMIsToolControl",
+      "cls": "TCustomPanel",
+      "vmt": 4463256,
+      "width": 548,
+      "slot": -20430,
+      "va": 4474960,
+      "size": 17,
+      "native_chunks": [],
+      "unit": "ExtCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TSpeedButton.MouseDown",
+      "cls": "TSpeedButton",
+      "vmt": 4483772,
+      "width": 388,
+      "slot": -43,
+      "va": 4491200,
+      "size": 85,
+      "native_chunks": [],
+      "unit": "Buttons",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TSpeedButton.MouseMove",
+      "cls": "TSpeedButton",
+      "vmt": 4483772,
+      "width": 388,
+      "slot": -44,
+      "va": 4491288,
+      "size": 160,
+      "native_chunks": [],
+      "unit": "Buttons",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TSpeedButton.WMLButtonDblClk",
+      "cls": "TSpeedButton",
+      "vmt": 4483772,
+      "width": 388,
+      "slot": 515,
+      "va": 4492216,
+      "size": 32,
+      "native_chunks": [],
+      "unit": "Buttons",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TSpeedButton.CMButtonPressed",
+      "cls": "TSpeedButton",
+      "vmt": 4483772,
+      "width": 388,
+      "slot": -20456,
+      "va": 4492300,
+      "size": 112,
+      "native_chunks": [],
+      "unit": "Buttons",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TSpeedButton.CMDialogChar",
+      "cls": "TSpeedButton",
+      "vmt": 4483772,
+      "width": 388,
+      "slot": -20474,
+      "va": 4492412,
+      "size": 149,
+      "native_chunks": [
+        {
+          "start": 4492412,
+          "end": 4492561
+        }
+      ],
+      "unit": "Buttons",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TSpeedButton.CMMouseEnter",
+      "cls": "TSpeedButton",
+      "vmt": 4483772,
+      "width": 388,
+      "slot": -20461,
+      "va": 4492616,
+      "size": 116,
+      "native_chunks": [],
+      "unit": "Buttons",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomMaskEdit.KeyUp",
+      "cls": "TCustomMaskEdit",
+      "vmt": 6182648,
+      "width": 576,
+      "slot": -69,
+      "va": 6183364,
+      "size": 77,
+      "native_chunks": [],
+      "unit": "Mask",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomMaskEdit.Clear",
+      "cls": "TCustomMaskEdit",
+      "vmt": 6182648,
+      "width": 576,
+      "slot": 224,
+      "va": 6185788,
+      "size": 8,
+      "native_chunks": [
+        {
+          "start": 6185788,
+          "end": 6185796
+        }
+      ],
+      "unit": "Mask",
+      "dispatch": "vmt"
+    },
+    {
+      "method": "TCustomMaskEdit.CMEnter",
+      "cls": "TCustomMaskEdit",
+      "vmt": 6182648,
+      "width": 576,
+      "slot": -20454,
+      "va": 6187468,
+      "size": 143,
+      "native_chunks": [],
+      "unit": "Mask",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomMaskEdit.CMWantSpecialKey",
+      "cls": "TCustomMaskEdit",
+      "vmt": 6182648,
+      "width": 576,
+      "slot": -20450,
+      "va": 6187756,
+      "size": 54,
+      "native_chunks": [],
+      "unit": "Mask",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomMaskEdit.CMExit",
+      "cls": "TCustomMaskEdit",
+      "vmt": 6182648,
+      "width": 576,
+      "slot": -20453,
+      "va": 6187812,
+      "size": 52,
+      "native_chunks": [],
+      "unit": "Mask",
+      "dispatch": "dmt"
+    },
+    {
+      "method": "TCustomMaskEdit.Validate",
+      "cls": "TCustomMaskEdit",
+      "vmt": 6182648,
+      "width": 576,
+      "slot": 240,
+      "va": 6189748,
+      "size": 178,
+      "native_chunks": [],
+      "unit": "Mask",
+      "dispatch": "vmt"
+    }
+  ],
+  "group_bindings": {
+    "ExtCtrls:dmt": [],
+    "Dialogs:vmt": [
+      {
+        "va": 4780464,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.CreateParams",
+          300,
+          "2b3ba9faa976b6f63c31114650019a9b39814a10dc9a59bd24bf4a68f7b48bd1"
+        ]
+      },
+      {
+        "va": 4783416,
+        "kind": "vmt_slot",
+        "args": [
+          "TCustomPanel",
+          116,
+          548
+        ]
+      }
+    ],
+    "Graphics:dmt": [],
+    "Mask:vmt": [
+      {
+        "va": 4216512,
+        "kind": "installed",
+        "args": [
+          "System.@LStrLen",
+          8,
+          "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+        ]
+      },
+      {
+        "va": 6179912,
+        "kind": "installed",
+        "args": [
+          "MaskUtils.MaskGetCharType",
+          338,
+          "9600ebe49a686268b984621e532e657b4a1c384e47640489f766e528cc6229b0"
+        ]
+      },
+      {
+        "va": 6184012,
+        "kind": "installed",
+        "args": [
+          "Mask.TCustomMaskEdit.SetText",
+          259,
+          "4e99890acdd13fb81d960ac4183e9e1dead18381b87dc0b0eb05eb1763b432c7"
+        ]
+      }
+    ],
+    "Mask:dmt": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4215892,
+        "kind": "installed",
+        "args": [
+          "System.@LStrAsg",
+          67,
+          "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+        ]
+      },
+      {
+        "va": 4622292,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TCustomEdit.GetModified",
+          53,
+          "38fb0a3dca0f27a85fd5e5e609ba9a5909dfaf3a5bd8b2561935fbfde0140409"
+        ]
+      },
+      {
+        "va": 4624212,
+        "kind": "installed",
+        "args": [
+          "StdCtrls.TCustomEdit.CMEnter",
+          59,
+          "b134d1ef01cc045ac614aa286d565210dd4b627af76c0c2d24ed7665b6eea43b"
+        ]
+      },
+      {
+        "va": 4788792,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.KeyUp",
+          40,
+          "b90120377dee1e18852120ae00eb87922b5983b22145d5cc5cf432449494257a"
+        ]
+      },
+      {
+        "va": 4790092,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.CMExit",
+          12,
+          "925f84452e79a0fd30d500efb3906961335763786ef98995c5a8198710bab8bb"
+        ]
+      },
+      {
+        "va": 6183764,
+        "kind": "installed",
+        "args": [
+          "Mask.TCustomMaskEdit.GetEditText",
+          18,
+          "45051872b0d7ae019123499ec30620637819afb7b164a1236e5b36d632055580"
+        ]
+      },
+      {
+        "va": 6184556,
+        "kind": "installed",
+        "args": [
+          "Mask.TCustomMaskEdit.GetMasked",
+          15,
+          "b6688db2208955553caf8fb86a0a947e4fcdecf58895b472549c21912ede55c0"
+        ]
+      },
+      {
+        "va": 6185724,
+        "kind": "installed",
+        "args": [
+          "Mask.TCustomMaskEdit.CheckCursor",
+          64,
+          "a6e4ead3dc4dc643376f2761f9658966c618077093a0cb61b25e78b4cf2f7786"
+        ]
+      }
+    ],
+    "Buttons:dmt": [
+      {
+        "va": 4212492,
+        "kind": "installed",
+        "args": [
+          "System.@IsClass",
+          33,
+          "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+        ]
+      },
+      {
+        "va": 4212604,
+        "kind": "catalog",
+        "args": [
+          "System.@CallDynaInst"
+        ]
+      },
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4229532,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetCapture",
+          "user32.dll",
+          "GetCapture"
+        ]
+      },
+      {
+        "va": 4491056,
+        "kind": "installed",
+        "args": [
+          "Buttons.TSpeedButton.UpdateTracking",
+          99,
+          "c9fe9ef04199ac3af6c2d4dcd444d3f1d1ee3ae8f0cc84b8bb5d2442816981a3"
+        ]
+      },
+      {
+        "va": 4590492,
+        "kind": "installed",
+        "args": [
+          "Themes.ThemeServices",
+          30,
+          "a141bc21440cccbd416babf2e6c3dbd431e2aa7d025cc039f05f1e2c8dd47435"
+        ]
+      },
+      {
+        "va": 4590716,
+        "kind": "installed",
+        "args": [
+          "Themes.TThemeServices.GetThemesEnabled",
+          24,
+          "35ec5c29d4c883a898c374b1c01083f41d4aae426576754a3066d593285ad819"
+        ]
+      },
+      {
+        "va": 4650532,
+        "kind": "class_cell",
+        "args": [
+          "TCustomAction",
+          160
+        ]
+      },
+      {
+        "va": 4654096,
+        "kind": "installed",
+        "args": [
+          "ActnList.TCustomAction.SetChecked",
+          261,
+          "3b5ee082ebce6820ea787902c1fae277a7eb2b468ed135b0c18943cc58c3691c"
+        ]
+      },
+      {
+        "va": 4667448,
+        "kind": "installed",
+        "args": [
+          "Forms.IsAccel",
+          109,
+          "f0aeeef01b43b10ca973d67b8f93472533fe2c77b80abc24df9190bff306b349"
+        ]
+      },
+      {
+        "va": 4764984,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.GetClientWidth",
+          24,
+          "94e857acddb30b11ade73133e77b289153969fb22246c98f570d7ac68928cfbf"
+        ]
+      },
+      {
+        "va": 4765052,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.GetClientHeight",
+          24,
+          "9f2191ce47f14e86565140de5bbb466b10a4b512c72a3266d61d5847ce8d80ab"
+        ]
+      },
+      {
+        "va": 4766516,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.GetText",
+          47,
+          "744f83111d91df07c77eb856a0f84879e18a4c3ef4b0d267e33b31a2c24fa67e"
+        ]
+      },
+      {
+        "va": 4772100,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.MouseDown",
+          54,
+          "02d92b534cb7a2c57bc5207f3b6c19558c34f22dbd835f429786223923a46584"
+        ]
+      },
+      {
+        "va": 4772392,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.WMLButtonDblClk",
+          78,
+          "946963a67bd7ec5f0bf1514ddb58d461630335b47ea9da1cc73e0144c228675e"
+        ]
+      },
+      {
+        "va": 4772796,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.MouseMove",
+          48,
+          "44ac6c6d8d8d4f4155e044aefcfad95349270bbcf16b61c15de071e5048944b1"
+        ]
+      },
+      {
+        "va": 4773992,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.CMMouseEnter",
+          23,
+          "6cacde1bb39a78e4c4c06441cfc0826c66fa7dcd979dec7917ca165af1279a1c"
+        ]
+      }
+    ]
+  }
+}

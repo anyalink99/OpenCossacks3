@@ -358,6 +358,7 @@
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-control-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-controls-20261116/proof.json": "decomp/experiments/vcl-controls-20261116/verify.py",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json": "decomp/experiments/vcl-dialog-messages-20261118/verify.py",
+    "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json": "decomp/experiments/vcl-edit-button-and-window-events-20261118/verify.py",
     "decomp/experiments/vcl-extended-control-layout-20261118/proof.json": "decomp/experiments/vcl-extended-control-layout-20261118/verify.py",
     "decomp/experiments/vcl-form-messages-20261118/proof.json": "decomp/experiments/vcl-form-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
@@ -741,6 +742,7 @@
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-controls-20261116/proof.json",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json",
+    "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
     "decomp/experiments/vcl-extended-control-layout-20261118/proof.json",
     "decomp/experiments/vcl-form-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
@@ -12155,6 +12157,20 @@
       "va": 4395896
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4395964,
+          4395984
+        ]
+      ],
+      "va": 4395964
+    },
+    {
       "indexed_ranges": [
         [
           4395984,
@@ -17023,6 +17039,34 @@
       "va": 4454032
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4454432,
+          4454466
+        ]
+      ],
+      "va": 4454432
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4454468,
+          4454528
+        ]
+      ],
+      "va": 4454468
+    },
+    {
       "indexed_ranges": [
         [
           4454528,
@@ -17177,6 +17221,20 @@
         ]
       ],
       "va": 4455880
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4471732,
+          4471759
+        ]
+      ],
+      "va": 4471732
     },
     {
       "indexed_ranges": [
@@ -17444,6 +17502,20 @@
       "va": 4474564
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4474588,
+          4474608
+        ]
+      ],
+      "va": 4474588
+    },
+    {
       "indexed_ranges": [
         [
           4474608,
@@ -17499,6 +17571,20 @@
         ]
       ],
       "va": 4474908
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4474960,
+          4474977
+        ]
+      ],
+      "va": 4474960
     },
     {
       "indexed_ranges": [],
@@ -18490,6 +18576,34 @@
       "va": 4491156
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4491200,
+          4491285
+        ]
+      ],
+      "va": 4491200
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4491288,
+          4491448
+        ]
+      ],
+      "va": 4491288
+    },
+    {
       "indexed_ranges": [
         [
           4491448,
@@ -18642,6 +18756,53 @@
       "va": 4492028
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4492216,
+          4492248
+        ]
+      ],
+      "va": 4492216
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4492300,
+          4492412
+        ]
+      ],
+      "va": 4492300
+    },
+    {
+      "indexed_ranges": [
+        [
+          4492412,
+          4492561
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4492412,
+          4492561
+        ]
+      ],
+      "va": 4492412
+    },
+    {
       "indexed_ranges": [
         [
           4492564,
@@ -18678,6 +18839,20 @@
         ]
       ],
       "va": 4492572
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          4492616,
+          4492732
+        ]
+      ],
+      "va": 4492616
     },
     {
       "indexed_ranges": [
@@ -83186,6 +83361,20 @@
       "va": 6181544
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          6183364,
+          6183441
+        ]
+      ],
+      "va": 6183364
+    },
+    {
       "indexed_ranges": [
         [
           6183504,
@@ -83415,6 +83604,25 @@
     {
       "indexed_ranges": [
         [
+          6185788,
+          6185796
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          6185788,
+          6185796
+        ]
+      ],
+      "va": 6185788
+    },
+    {
+      "indexed_ranges": [
+        [
           6185796,
           6185799
         ]
@@ -83564,6 +83772,20 @@
       "va": 6186976
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          6187468,
+          6187611
+        ]
+      ],
+      "va": 6187468
+    },
+    {
       "indexed_ranges": [
         [
           6187612,
@@ -83581,6 +83803,34 @@
         ]
       ],
       "va": 6187612
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          6187756,
+          6187810
+        ]
+      ],
+      "va": 6187756
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          6187812,
+          6187864
+        ]
+      ],
+      "va": 6187812
     },
     {
       "indexed_ranges": [
@@ -83695,6 +83945,20 @@
         ]
       ],
       "va": 6189028
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
+        "recovered/project.json:set370"
+      ],
+      "ranges": [
+        [
+          6189748,
+          6189926
+        ]
+      ],
+      "va": 6189748
     },
     {
       "indexed_ranges": [
@@ -220272,11 +220536,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.83014341775049,
-    "full_proved_bytes": 1183624,
-    "indexed_bytes": 1133867,
-    "outside_index_bytes": 49757,
-    "unique_bodies": 11727,
-    "unique_indexed_bodies": 11157
+    "byte_percentage": 37.835381538726395,
+    "full_proved_bytes": 1184968,
+    "indexed_bytes": 1134024,
+    "outside_index_bytes": 50944,
+    "unique_bodies": 11745,
+    "unique_indexed_bodies": 11159
   }
 }
