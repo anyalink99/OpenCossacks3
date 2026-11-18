@@ -9,13 +9,17 @@ closed CFGs, neighboring entry bounds and verified direct calls from separate
 for entries into those intervals and checks ownership against the manifest and
 accepted ledger.
 
-The carrier at `pascal-win32-geometry-and-query/Win32GeometryAndQueryProbe.dpr`
-reuses the recovered `Types`, `Windows` and `CommCtrl` sources. The small
-`ListViewQueryCompatibility` unit preserves two message operands confirmed by
-native callers. `GetHoverTime` sends `LVM_GETSELECTEDCOUNT` (`$1032`) and the
-`GetBoundingRect` caller reaches the wrapper that sends `LVM_GETORIGIN` (`$1029`).
-The latter retains the original `var TRect` signature and passes the same
-pointer. Both reproduce the baseline message protocol.
+The carrier at `pascal-win32-geometry-and-query/Win32GeometryAndOriginProbe.dpr`
+uses the recovered `Types`, `Windows` and `CommCtrl` sources. The installed
+queries are `ListView_GetSelectedCount`, which sends `LVM_GETSELECTEDCOUNT`
+(`$1032`), and `ListView_GetOrigin`, which sends `LVM_GETORIGIN` (`$1029`)
+with a `var TPoint` result. The [VCL consumer proof](../vcl-listview-query-and-images-20261118/README.md)
+ties these operations to the selected-count VMT slot and the two `DrawWorkAreas`
+calls that read the point coordinates.
+
+`proof-semantic.json` is the active report. `proof.json` preserves the original
+byte proof with the two superseded IDR-derived identities. It was produced at
+`ee06663d`. Its compatibility carrier and input pins remain available for audit.
 
 The `CreateWindowEx` wrapper uses the native 16-bit FPU control-word cell and
 the validated 8087 get/set routines. `HwndMSWheel` refers to five named,

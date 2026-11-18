@@ -27,21 +27,23 @@ from graph_link import code_symbols
 
 D, ROOT, vcl, read, sha = geometry.D, geometry.ROOT, geometry.vcl, geometry.read, geometry.sha
 MODULE = 'vcl-listview-query-and-images'
-REPORT = HERE.relative_to(ROOT).as_posix() + '/proof.json'
+REPORT = HERE.relative_to(ROOT).as_posix() + '/proof-semantic.json'
+HISTORICAL_REPORT = HERE.relative_to(ROOT).as_posix() + '/proof.json'
 CARRIER = 'pascal-vcl-listview-query-and-images'
-ENTRY = 'ListViewQueryAndImagesProbe.dpr'
+ENTRY = 'ListViewOriginAndImagesProbe.dpr'
 OBSERVATIONS = geometry.previous.OBSERVATIONS
 CLASSES = D / 'reference/delphi7/Source/Rtl/Common/Classes.pas'
 WINCTRL = 0x493424
 INVALID_POINT = 0x42370C
 CREATE_IMAGE_LIST = 0x47E510
 DISPLAY_RECT = 0x4553EC
-QUERY_ALIASES = {0x43AD84: ('CommCtrl.ListView_GetViewRect', 'ListViewQueryCompatibility.ListView_GetViewRect', 0x1022),
-                 0x43AEB4: ('CommCtrl.ListView_GetHoverTime', 'ListViewQueryCompatibility.ListView_GetHoverTime', 0x1048)}
+VIEW_ORIGIN = 0x458908
+SELECTED_COUNT = 0x457560
+SELECTED_COUNT_SLOT = 240
 dmt = layout.base.core.winapi.dynamic.dmt
 
 
-def native_evidence(native, index, manifest, contract):
+def native_evidence(native, index, manifest, contract, replacing=False):
     methods = contract['methods']
     spans = [(r['va'], r['va']+r['size']) for r in methods]
     assert len({a for a, _ in spans}) == len(spans)
@@ -60,7 +62,8 @@ def native_evidence(native, index, manifest, contract):
     for row in read(ROOT / 'recovery/accepted.json')['functions']:
         va = row['va']
         if va in covered:
-            assert REPORT in row['proof_sources'] and row['ranges'] == [[va, covered[va]]]
+            expected_report = HISTORICAL_REPORT if replacing else REPORT
+            assert expected_report in row['proof_sources'] and row['ranges'] == [[va, covered[va]]]
         else:
             assert not any(conflicts(lo, hi) for lo, hi in row['ranges'])
 
@@ -81,13 +84,17 @@ def native_evidence(native, index, manifest, contract):
         va, high = row['va'], covered[row['va']]
         entry = observed[row['observation']]
         assert entry['source'] == 'idr' and entry['valid_name'] and entry['offset_consistent']
-        assert (entry['address'], entry['name']) == (va, row['symbol'])
+        assert (entry['address'], entry['name']) == (va, row.get('retired_idr_name', row['symbol']))
         assert layout.base.ptr(native, row['vmt']-40) == row['width']
         chunks = index['ranges'].get(str(va), {}).get('chunks', [])
         assert chunks == row['native_chunks']
         boundary = dict(kind='frozen_owner')
         if chunks:
             assert entry['index_owners'] == [va] and chunks == [dict(start=va, end=high)]
+            if va == SELECTED_COUNT:
+                cell = row['vmt'] + SELECTED_COUNT_SLOT
+                assert reloc.get(cell) == 3 and layout.base.ptr(native, cell) == va
+                boundary.update(vmt_offset=SELECTED_COUNT_SLOT, vmt_cell=cell)
         else:
             assert not any(va < r['address'] < high for r in observed.values())
             if row.get('dispatch') == 'dmt':
@@ -144,7 +151,6 @@ def prove(native, compiled, map_text, manifest, rows):
     current = {row['va']: row for row in rows}
     accepted = {r['va']: r for layer in [manifest['pascal'], *manifest['pascal_layers']]
                 if layer.get('module') != MODULE for r in layer['functions']}
-    prior_queries = {r['va']: r for r in read(GEOMETRY/'proof.json')['functions']}
     idr = layout.base.idr_entries()
     relc, reln = relocation_types(compiled), relocation_types(native)
     boundaries = {}
@@ -153,30 +159,6 @@ def prove(native, compiled, map_text, manifest, rows):
             row = current[va]
             at = address(row['symbol'])
             evidence = dict(kind='verified_in_batch', symbol=row['symbol'])
-        elif va in QUERY_ALIASES:
-            stock, installed, message = QUERY_ALIASES[va]
-            query, layer = prior_queries[va], accepted[va]
-            assert query['symbol'] == stock and query['map_symbol'] == layer['map_symbol'] == installed
-            assert query['native_sha256'] == layer['baseline_sha256']
-            assert layer['size'] == query['size']
-            at = address(stock)
-            code, _ = body(at)
-            raw = image_bytes(native, va, layer['size'])
-            assert sha(raw) == query['native_sha256']
-            protocol, = [ins for ins in decode(code, at) if ins.mnemonic == 'push' and ins.op_str == hex(message)]
-            same_site, = [ins for ins in decode(raw, va) if ins.address-va == protocol.address-at]
-            assert same_site.mnemonic == 'push' and same_site.operands[0].imm == query['boundary']['message']
-            assert protocol.size == same_site.size == 5
-            send, = [a for a in entries['Windows.SendMessage'] | entries['Windows.SendMessageA']
-                     if relc.get(a+2) == 3]
-            known, _ = vcl.prior.terminals(compiled, native, {'Windows.SendMessage':send}, dict(terminals=[
-                dict(symbol='Windows.SendMessage', va=0x408D2C, evidence=[
-                    dict(kind='complete6byte_import_thunk_identity', dll='user32.dll', entry='SendMessageA')])]))
-            offset = protocol.address-at
-            matched_abi = code[:offset] + bytes(same_site.bytes) + code[offset+5:]
-            assert len(vcl.base.p.prove_body(matched_abi, at, compiled, raw, va, native, known)) == 1
-            evidence = dict(kind='accepted_compatibility_target', compiled_symbol=stock, symbol=installed,
-                            message_offset=offset, stock_message=message, native_message=query['boundary']['message'])
         elif va in accepted:
             row = accepted[va]
             symbol = row['map_symbol']
@@ -230,6 +212,22 @@ def prove(native, compiled, map_text, manifest, rows):
         cv, nv = classes[row['cls']]
         if row.get('dispatch') == 'dmt':
             assert dmt(compiled, cv, relc)[row['selector']]['va'] == at
+        semantic_evidence = {}
+        if va == SELECTED_COUNT:
+            cell = cv + SELECTED_COUNT_SLOT
+            assert relc.get(cell) == 3 and layout.base.ptr(compiled, cell) == at
+            assert boundaries[0x43AEB4]['symbol'] == 'CommCtrl.ListView_GetSelectedCount'
+            semantic_evidence.update(compiled_vmt_cell=cell, width=4)
+        if va == VIEW_ORIGIN:
+            assert boundaries[0x43AD84]['symbol'] == 'CommCtrl.ListView_GetOrigin'
+            caller = address('ComCtrls.TCustomListView.DrawWorkAreas')
+            raw_caller, _ = vcl.prior.managed.bounded(compiled, caller, symbols[caller]['upper_bound'],
+                                                       address('System.@HandleFinally'))
+            compiled_sites = [ins.address-caller for ins in decode(raw_caller, caller)
+                              if ins.mnemonic == 'call' and ins.op_str == hex(at)]
+            native_sites = [r['site']-r['address'] for r in row['boundary']['callers']]
+            assert compiled_sites == native_sites and len(compiled_sites) == 2
+            semantic_evidence.update(compiled_caller=caller, call_offsets=compiled_sites, point_bytes=8)
         dependencies = {boundaries[dep]['compiled_va']:dep for dep in row['dependencies']}
         data = []
         if va == DISPLAY_RECT:
@@ -241,7 +239,7 @@ def prove(native, compiled, map_text, manifest, rows):
         assert {p['native_target'] for p in patches if p['evidence'] == 'pinned_symbol_binding'} == set(row['dependencies'])
         assert {p['native_target'] for p in patches if p['evidence'] == 'typed_symbol_span_16'} == {r['native'] for r in data}
         link = dict(row, name=row['method'], map_symbol=symbol, compiled_va=at, graph=graph, code=code.hex(),
-                    compiled_sha256=sha(code), patches=patches, data_spans=data,
+                    compiled_sha256=sha(code), patches=patches, data_spans=data, semantic_evidence=semantic_evidence,
                     instruction_sizes=[i.size for i in decode(code, at)], compiled_finally_handlers=[],
                     status='full_pascal_exact')
         assert replay_link(code, at, compiled, va, vcl.proof(link)) == raw
@@ -259,10 +257,10 @@ def main():
     phase.add_argument('--native-evidence', type=Path)
     phase.add_argument('--freeze-install', action='store_true')
     args = parser.parse_args()
-    contract_file = HERE / 'contract.json'
+    contract_file = HERE / 'contract-semantic.json'
     contract = read(contract_file)
     native, index, manifest, _ = vcl.base.p.inputs()
-    rows = native_evidence(native, index, manifest, contract)
+    rows = native_evidence(native, index, manifest, contract, replacing=args.freeze_install)
     if args.native_evidence:
         with args.native_evidence.open('xb') as out:
             out.write(vcl.ENC(rows))
@@ -279,6 +277,11 @@ def main():
         body, = re.findall(rf'(?ims)^(?:procedure|function) {re.escape(row["method"])}\b.*?(?=^end;)',
                            declarations[row['unit']])
         assert not re.search(r'(?im)^\s*(asm|assembler)\b', body)
+        if row['va'] == VIEW_ORIGIN:
+            assert 'GetViewOrigin: TPoint;' in body and 'ListView_GetOrigin(Handle, Result)' in body
+        if row['va'] == SELECTED_COUNT:
+            assert 'GetSelCount: Integer;' in body and 'ListView_GetSelectedCount(Handle)' in body
+            assert 'function GetSelCount: Integer; override;' in declarations['ComCtrls']
         if row['va'] == DISPLAY_RECT:
             assert 'array[TDisplayCode] of Longint' in body
             for value, suffix in enumerate(('BOUNDS','ICON','LABEL','SELECTBOUNDS')):
@@ -287,11 +290,11 @@ def main():
     seed, = [r for r in manifest['pascal_layers'] if r.get('module') == 'official-vcl-142']
     original_sources = [recovered/r['path'] for r in seed['sources']]
     sources = [*original_sources, imglist, entry]
-    paths = {HERE/'verify.py', contract_file, GEOMETRY/'inputs-sha256.json', GEOMETRY/'proof.json',
+    paths = {HERE/'verify.py', contract_file, GEOMETRY/'inputs-semantic-sha256.json', GEOMETRY/'proof-semantic.json',
              LAYOUT/'inputs-sha256.json', CLASSES, *sources}
     ancestor = {}
-    for producer in (GEOMETRY, LAYOUT):
-        for key, digest in read(producer/'inputs-sha256.json').items():
+    for pin_file in (GEOMETRY/'inputs-semantic-sha256.json', LAYOUT/'inputs-sha256.json'):
+        for key, digest in read(pin_file).items():
             assert key not in ancestor or ancestor[key] == digest, key
             ancestor[key] = digest
 
@@ -302,7 +305,7 @@ def main():
 
     before = pins()
     if not args.freeze_install:
-        assert before == read(HERE/'inputs-sha256.json')
+        assert before == read(HERE/'inputs-semantic-sha256.json')
     archives = ROOT / '.local' / MODULE
     archives.mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix='proof-', dir=archives))
@@ -313,31 +316,33 @@ def main():
     directories = [CARRIER, stock.name, imglist.parent.name]
     settings = vcl.settings(manifest)
     settings.update(source_directory=CARRIER, unit_directories=directories, entry_point=ENTRY,
-                    output_image='ListViewQueryAndImagesProbe.dll')
+                    output_image='ListViewOriginAndImagesProbe.dll')
     compiled = vcl.base.carrier_compile.compile_carrier(out, settings)
     for unit in declarations:
         assert any(p.stat().st_size > 1024 for p in out.rglob(unit+'.dcu'))
-    report = prove(native, compiled, (out/CARRIER/'build/ListViewQueryAndImagesProbe.map').read_text(), manifest, rows)
+    report = prove(native, compiled, (out/CARRIER/'build/ListViewOriginAndImagesProbe.map').read_text(), manifest, rows)
     encoded = vcl.ENC(report)
     (out/'proof.json').write_bytes(encoded)
     assert pins() == before
     layer = layout.base.core.base.carrier.base.shared.layer_for(seed, native, manifest, report['functions'])
     layer.update(module=MODULE, claim=contract['claim'], source_directory=CARRIER, unit_directories=directories,
-                 entry_point=ENTRY, output_image='ListViewQueryAndImagesProbe.dll',
+                 entry_point=ENTRY, output_image='ListViewOriginAndImagesProbe.dll',
                  sources=[dict(path=p.relative_to(recovered).as_posix(), sha256=sha(p.read_bytes())) for p in sources])
     for item, result in zip(layer['functions'], report['functions']):
         item['unit'] = result['unit']
     installed = [r for r in manifest['pascal_layers'] if r.get('module') == MODULE]
     if args.freeze_install:
-        assert not installed
-        for filename, data in [('inputs-sha256.json', vcl.ENC(before)), ('proof.json', encoded)]:
+        old, = installed
+        assert old['entry_point'] == 'ListViewQueryAndImagesProbe.dpr'
+        assert {(r['va'], r['size']) for r in old['functions']} == {(r['va'], r['size']) for r in layer['functions']}
+        for filename, data in [('inputs-semantic-sha256.json', vcl.ENC(before)), ('proof-semantic.json', encoded)]:
             with (HERE/filename).open('xb') as out_file:
                 out_file.write(data)
-        manifest['pascal_layers'].append(layer)
+        manifest['pascal_layers'][manifest['pascal_layers'].index(old)] = layer
         (recovered/'project.json').write_bytes((json.dumps(manifest, indent=2)+'\n').encode())
     else:
         assert installed == [json.loads(vcl.ENC(layer))]
-        assert (HERE/'proof.json').read_bytes() == encoded
+        assert (HERE/'proof-semantic.json').read_bytes() == encoded
     print(json.dumps(dict(passed=True, bodies=len(rows), bytes=report['full_native_bytes'], archive=str(out))))
 
 

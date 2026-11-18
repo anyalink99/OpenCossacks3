@@ -17,10 +17,10 @@ from graph_link import code_symbols
 
 D, ROOT, vcl, read, sha = previous.D, previous.ROOT, previous.vcl, previous.read, previous.sha
 MODULE = 'win32-geometry-and-query'
-REPORT = HERE.relative_to(ROOT).as_posix() + '/proof.json'
+REPORT = HERE.relative_to(ROOT).as_posix() + '/proof-semantic.json'
+HISTORICAL_REPORT = HERE.relative_to(ROOT).as_posix() + '/proof.json'
 CARRIER = 'pascal-win32-geometry-and-query'
-ENTRY = 'Win32GeometryAndQueryProbe.dpr'
-COMPATIBILITY = 'ListViewQueryCompatibility'
+ENTRY = 'Win32GeometryAndOriginProbe.dpr'
 FINALLY = previous.parent.prior.base.core.base.NATIVE_FINALLY
 SYSTEM = D / 'reference/delphi7/Source/Rtl/Sys/System.pas'
 PREVIOUS_PROOF = PREVIOUS / 'proof.json'
@@ -36,6 +36,10 @@ WHEEL_CONSTANTS = (
     (0x20, 'MSH_MOUSEWHEEL', b'MSWHEEL_ROLLMSG'), (0x2F, 'MSH_WHEELSUPPORT', b'MSH_WHEELSUPPORT_MSG'),
     (0x3B, 'MSH_SCROLL_LINES', b'MSH_SCROLL_LINES_MSG'),
 )
+QUERY_PROTOCOL = {
+    0x43AD84: (9, 0x1029, 'LVM_GETORIGIN', 'var ppt: TPoint'),
+    0x43AEB4: (4, 0x1032, 'LVM_GETSELECTEDCOUNT', '): UINT'),
+}
 
 
 def possible_incoming(native, spans):
@@ -63,7 +67,7 @@ def possible_incoming(native, spans):
     return references
 
 
-def native_evidence(native, index, manifest, methods):
+def native_evidence(native, index, manifest, methods, replacing=False):
     ordered = sorted((m['va'], m['va']+m['size']) for m in methods)
     assert len({lo for lo, _ in ordered}) == len(methods)
     assert all(end <= lo for (_, end), (lo, _) in zip(ordered, ordered[1:]))
@@ -80,7 +84,8 @@ def native_evidence(native, index, manifest, methods):
     for row in read(ROOT / 'recovery/accepted.json')['functions']:
         va = row['va']
         if va in spans:
-            assert REPORT in row['proof_sources'] and row['ranges'] == [[va, spans[va]]]
+            expected_report = HISTORICAL_REPORT if replacing else REPORT
+            assert expected_report in row['proof_sources'] and row['ranges'] == [[va, spans[va]]]
         else:
             assert not any(conflicts(lo, hi) for lo, hi in row['ranges'])
 
@@ -116,17 +121,18 @@ def native_evidence(native, index, manifest, methods):
     for row in methods:
         va, size, high = row['va'], row['size'], spans[row['va']]
         entry = owner(row['observation'])
-        assert (entry['address'], entry['name']) == (va, row['symbol'])
+        assert (entry['address'], entry['name']) == (va, row.get('retired_idr_name', row['symbol']))
         chunks = index['ranges'].get(str(va), {}).get('chunks', [])
         assert chunks == row['native_chunks']
         if chunks:
             assert chunks == [dict(start=va, end=high)] and entry['index_owners'] == [va]
             boundary = dict(kind='frozen_owner')
-            if 'protocol_caller' in row:
-                caller = witness(row['protocol_caller'], va)
-                assert caller['owner'] == 'ComCtrls.TCustomListView.GetHoverTime'
-                assert image_bytes(native, va+4, 5) == b'\x68\x32\x10\x00\x00'
-                boundary.update(caller=caller, message=0x1032)
+            if va == 0x43AEB4:
+                caller = witness((3238, 0x457571, 0x45756A), va)
+                cell = 0x44EC34 + 240
+                assert relocation_types(native).get(cell) == 3
+                assert int.from_bytes(image_bytes(native, cell, 4), 'little') == caller['va'] == 0x457560
+                boundary.update(caller=caller, caller_vmt_cell=cell)
         else:
             assert entry['classification'] == 'mapped_executable_unindexed_candidate'
             assert not any(va < r['address'] < high for r in observed.values())
@@ -148,10 +154,10 @@ def native_evidence(native, index, manifest, methods):
                 boundary['embedded_opcode'] = witness(ownership['embedded'], target, embedded=True)
             else:
                 assert not unmatched
-            if 'compiled_symbol' in row:
-                assert caller['owner'] == 'ComCtrls.TCustomListView.GetBoundingRect'
-                assert image_bytes(native, va+9, 5) == b'\x68\x29\x10\x00\x00'
-                boundary['message'] = 0x1029
+        if va in QUERY_PROTOCOL:
+            offset, message, identifier, signature = QUERY_PROTOCOL[va]
+            assert image_bytes(native, va+offset, 5) == b'\x68' + message.to_bytes(4, 'little')
+            boundary.update(message=message, constant=identifier, source_signature=signature)
         raw, graph = vcl.prior.managed.bounded(native, va, high, FINALLY)
         assert len(raw) == size and sha(raw) == row['native_sha256']
         results.append(dict(row, native=raw.hex(), native_graph=graph, boundary=boundary,
@@ -213,7 +219,7 @@ def prove(native, compiled, map_text, rows, win_source, runtime_source):
         return at
 
     symbols = {}
-    for unit in (*previous.ORIGINAL, COMPATIBILITY):
+    for unit in previous.ORIGINAL:
         symbols.update(code_symbols(map_text, compiled, unit, allow_methods=True))
     needs = {name for r in rows for name in r['terminals']}
     terminals = {}
@@ -251,7 +257,7 @@ def prove(native, compiled, map_text, rows, win_source, runtime_source):
     results = []
     for row in rows:
         symbol, va = row['symbol'], row['va']
-        at = address(row.get('compiled_symbol', symbol))
+        at = address(symbol)
         code, graph = vcl.prior.managed.bounded(compiled, at, symbols[at]['upper_bound'], 0)
         raw = bytes.fromhex(row['native'])
         spans = wheel_spans(native, compiled, va, at, win_source) if symbol == 'Windows.HwndMSWheel' else []
@@ -261,7 +267,7 @@ def prove(native, compiled, map_text, rows, win_source, runtime_source):
                 if p['evidence'] == 'pinned_symbol_binding'} == expected
         assert {(p['compiled_target'], p['native_target']) for p in patches
                 if p['evidence'].startswith('typed_symbol_span_')} == {(s['rebuilt'], s['native']) for s in spans}
-        link = dict(row, name=row['method'], map_symbol=row.get('compiled_symbol', symbol),
+        link = dict(row, name=row['method'], map_symbol=symbol,
                     compiled_va=at, graph=graph, code=code.hex(),
                     compiled_sha256=sha(code), patches=patches, data_spans=spans,
                     instruction_sizes=[i.size for i in decode(code, at)],
@@ -284,10 +290,10 @@ def main():
     phase.add_argument('--native-evidence', type=Path)
     phase.add_argument('--freeze-install', action='store_true')
     args = parser.parse_args()
-    contract_file = HERE / 'contract.json'
+    contract_file = HERE / 'contract-semantic.json'
     contract = read(contract_file)
     native, index, manifest, _ = vcl.base.p.inputs()
-    rows = native_evidence(native, index, manifest, contract['methods'])
+    rows = native_evidence(native, index, manifest, contract['methods'], replacing=args.freeze_install)
     if args.native_evidence:
         with args.native_evidence.open('xb') as out:
             out.write(vcl.ENC(rows))
@@ -295,17 +301,22 @@ def main():
 
     recovered = D / 'recovered'
     sources = [recovered / CARRIER / ENTRY]
-    for unit in (*previous.ORIGINAL, COMPATIBILITY):
+    for unit in previous.ORIGINAL:
         methods = [r for r in rows if r['unit'] == unit]
         directory, = {r['source_directory'] for r in methods}
         source = recovered / directory / (unit + '.pas')
-        if unit in previous.ORIGINAL:
-            assert source.read_bytes() == previous.ORIGINAL[unit].read_bytes()
-        implementation = re.split(r'(?im)^implementation\s*$', source.read_text(encoding='latin1'), maxsplit=1)[1]
+        assert source.read_bytes() == previous.ORIGINAL[unit].read_bytes()
+        text = source.read_text(encoding='latin1')
+        implementation = re.split(r'(?im)^implementation\s*$', text, maxsplit=1)[1]
         for method in methods:
             body, = re.findall(rf'(?ims)^(?:function|procedure) {re.escape(method["method"])}\b.*?(?=^end;)',
                                implementation)
             assert not re.search(r'(?im)^\s*(asm|assembler)\b', body)
+            if method['va'] in QUERY_PROTOCOL:
+                _, message, identifier, signature = QUERY_PROTOCOL[method['va']]
+                assert identifier in body and signature in body
+                offset, = re.findall(rf'(?m)^\s*{identifier}\s*=\s*LVM_FIRST\s*\+\s*(\d+);', text)
+                assert 0x1000 + int(offset) == message
         sources.append(source)
 
     inherited = read(PREVIOUS / 'inputs-sha256.json')
@@ -319,7 +330,7 @@ def main():
 
     before = pins()
     if not args.freeze_install:
-        assert before == read(HERE / 'inputs-sha256.json')
+        assert before == read(HERE / 'inputs-semantic-sha256.json')
     archives = ROOT / '.local' / MODULE
     archives.mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix='proof-', dir=archives))
@@ -333,11 +344,11 @@ def main():
             directories.append(relative.parent.as_posix())
     settings = vcl.settings(manifest)
     settings.update(source_directory=CARRIER, unit_directories=directories,
-                    entry_point=ENTRY, output_image='Win32GeometryAndQueryProbe.dll')
+                    entry_point=ENTRY, output_image='Win32GeometryAndOriginProbe.dll')
     compiled = vcl.base.carrier_compile.compile_carrier(out, settings)
-    for unit in (*previous.ORIGINAL, COMPATIBILITY):
+    for unit in previous.ORIGINAL:
         assert any(p.stat().st_size > 0 for p in out.rglob(unit + '.dcu'))
-    report = prove(native, compiled, (out / CARRIER / 'build/Win32GeometryAndQueryProbe.map').read_text(), rows,
+    report = prove(native, compiled, (out / CARRIER / 'build/Win32GeometryAndOriginProbe.map').read_text(), rows,
                    previous.ORIGINAL['Windows'].read_text(encoding='latin1'), SYSTEM.read_text(encoding='latin1'))
     encoded = vcl.ENC(report)
     (out / 'proof.json').write_bytes(encoded)
@@ -345,22 +356,24 @@ def main():
     seed, = [r for r in manifest['pascal_layers'] if r.get('module') == previous.MODULE]
     layer = previous.parent.prior.base.core.base.carrier.base.shared.layer_for(seed, native, manifest, report['functions'])
     layer.update(module=MODULE, claim=contract['claim'], source_directory=CARRIER, unit_directories=directories,
-                 entry_point=ENTRY, output_image='Win32GeometryAndQueryProbe.dll',
+                 entry_point=ENTRY, output_image='Win32GeometryAndOriginProbe.dll',
                  sources=[dict(path=p.relative_to(recovered).as_posix(), sha256=sha(p.read_bytes())) for p in sources])
     for row, body in zip(layer['functions'], report['functions']):
         row['unit'] = body['unit']
         row['map_symbol'] = body['map_symbol']
     installed = [r for r in manifest['pascal_layers'] if r.get('module') == MODULE]
     if args.freeze_install:
-        assert not installed
-        for filename, data in [('inputs-sha256.json', vcl.ENC(before)), ('proof.json', encoded)]:
+        old, = installed
+        assert old['entry_point'] == 'Win32GeometryAndQueryProbe.dpr'
+        assert {(r['va'], r['size']) for r in old['functions']} == {(r['va'], r['size']) for r in layer['functions']}
+        for filename, data in [('inputs-semantic-sha256.json', vcl.ENC(before)), ('proof-semantic.json', encoded)]:
             with (HERE / filename).open('xb') as output:
                 output.write(data)
-        manifest['pascal_layers'].append(layer)
+        manifest['pascal_layers'][manifest['pascal_layers'].index(old)] = layer
         (recovered / 'project.json').write_bytes((json.dumps(manifest, indent=2) + '\n').encode())
     else:
         assert installed == [json.loads(vcl.ENC(layer))]
-        assert (HERE / 'proof.json').read_bytes() == encoded
+        assert (HERE / 'proof-semantic.json').read_bytes() == encoded
     print(json.dumps(dict(passed=True, bodies=len(rows), bytes=report['full_native_bytes'], archive=str(out))))
 
 
