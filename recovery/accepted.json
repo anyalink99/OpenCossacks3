@@ -366,6 +366,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
+    "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json": "decomp/experiments/vcl-listview-drag-images-20261118/verify.py",
     "decomp/experiments/vcl-listview-layout-20261118/proof.json": "decomp/experiments/vcl-listview-layout-20261118/verify.py",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
@@ -751,6 +752,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
+    "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json",
     "decomp/experiments/vcl-listview-layout-20261118/proof.json",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
@@ -20981,6 +20983,20 @@
       "va": 4534216
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
+        "recovered/project.json:set372"
+      ],
+      "ranges": [
+        [
+          4534660,
+          4534870
+        ]
+      ],
+      "va": 4534660
+    },
+    {
       "indexed_ranges": [
         [
           4534916,
@@ -23322,6 +23338,20 @@
         ]
       ],
       "va": 4556260
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
+        "recovered/project.json:set372"
+      ],
+      "ranges": [
+        [
+          4556472,
+          4556513
+        ]
+      ],
+      "va": 4556472
     },
     {
       "indexed_ranges": [
@@ -28585,6 +28615,20 @@
       "va": 4635300
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
+        "recovered/project.json:set372"
+      ],
+      "ranges": [
+        [
+          4635400,
+          4635435
+        ]
+      ],
+      "va": 4635400
+    },
+    {
       "indexed_ranges": [
         [
           4635440,
@@ -29247,6 +29291,25 @@
       "va": 4640480
     },
     {
+      "indexed_ranges": [
+        [
+          4640508,
+          4640688
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
+        "recovered/project.json:set372"
+      ],
+      "ranges": [
+        [
+          4640508,
+          4640688
+        ]
+      ],
+      "va": 4640508
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
@@ -29368,6 +29431,20 @@
         ]
       ],
       "va": 4642460
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
+        "recovered/project.json:set372"
+      ],
+      "ranges": [
+        [
+          4642480,
+          4642573
+        ]
+      ],
+      "va": 4642480
     },
     {
       "indexed_ranges": [],
@@ -42784,6 +42861,20 @@
         ]
       ],
       "va": 4793124
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
+        "recovered/project.json:set372"
+      ],
+      "ranges": [
+        [
+          4793144,
+          4793291
+        ]
+      ],
+      "va": 4793144
     },
     {
       "indexed_ranges": [
@@ -220660,11 +220751,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.84258812554675,
-    "full_proved_bytes": 1185768,
-    "indexed_bytes": 1134240,
-    "outside_index_bytes": 51528,
-    "unique_bodies": 11753,
-    "unique_indexed_bodies": 11161
+    "byte_percentage": 37.84859361456371,
+    "full_proved_bytes": 1186474,
+    "indexed_bytes": 1134420,
+    "outside_index_bytes": 52054,
+    "unique_bodies": 11759,
+    "unique_indexed_bodies": 11162
   }
 }

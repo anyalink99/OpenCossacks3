@@ -1,0 +1,292 @@
+{
+  "module": "vcl-list-and-docking-dispatch",
+  "claim": "Editable Delphi list-box text, drag-end, page docking, extents and button dispatch.",
+  "methods": [
+    {
+      "va": 4534660,
+      "size": 210,
+      "method": "TPageControl.CMDockNotification",
+      "cls": "TPageControl",
+      "vmt": 4508996,
+      "width": 636,
+      "slot": -20414,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "va": 4556472,
+      "size": 41,
+      "method": "TCustomListView.DoEndDrag",
+      "cls": "TCustomListView",
+      "vmt": 4516916,
+      "width": 888,
+      "slot": -35,
+      "native_chunks": [],
+      "unit": "ComCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "va": 4635400,
+      "size": 35,
+      "method": "TButton.Click",
+      "cls": "TButton",
+      "vmt": 4608288,
+      "width": 536,
+      "slot": -21,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "va": 4640508,
+      "size": 180,
+      "method": "TCustomListBox.LBGetText",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": 393,
+      "native_chunks": [
+        {
+          "start": 4640508,
+          "end": 4640688
+        }
+      ],
+      "unit": "StdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "va": 4642480,
+      "size": 93,
+      "method": "TCustomListBox.DragCanceled",
+      "cls": "TCustomListBox",
+      "vmt": 4612800,
+      "width": 636,
+      "slot": -33,
+      "native_chunks": [],
+      "unit": "StdCtrls",
+      "dispatch": "dmt"
+    },
+    {
+      "va": 4793144,
+      "size": 147,
+      "method": "TWinControl.GetControlExtents",
+      "cls": "TWinControl",
+      "vmt": 4749540,
+      "width": 516,
+      "slot": 180,
+      "native_chunks": [],
+      "unit": "Controls",
+      "dispatch": "vmt"
+    }
+  ],
+  "group_bindings": {
+    "StdCtrls:dmt": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4216512,
+        "kind": "installed",
+        "args": [
+          "System.@LStrLen",
+          8,
+          "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+        ]
+      },
+      {
+        "va": 4217024,
+        "kind": "historical",
+        "args": [
+          "System.@LStrToPChar",
+          "decomp/experiments/regex-62/build.py"
+        ]
+      },
+      {
+        "va": 4229604,
+        "kind": "import_thunk",
+        "args": [
+          "Windows.GetCursorPos",
+          "user32.dll",
+          "GetCursorPos"
+        ]
+      },
+      {
+        "va": 4231140,
+        "kind": "installed",
+        "args": [
+          "Windows.PointToSmallPoint",
+          22,
+          "b0202adcc3565b492e1851a5a87965b50c65f5a9409db362235f8cab4613f1c3"
+        ]
+      },
+      {
+        "va": 4249292,
+        "kind": "rtl_copy",
+        "args": [
+          "SysUtils.StrCopy"
+        ]
+      },
+      {
+        "va": 4667560,
+        "kind": "installed",
+        "args": [
+          "Forms.GetParentForm",
+          39,
+          "e15cb44c069e5dbbee1016f6bc3a4471f8ce5380cccdaaad16d0eddf4cd56d81"
+        ]
+      },
+      {
+        "va": 4765304,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.ScreenToClient",
+          44,
+          "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb"
+        ]
+      },
+      {
+        "va": 4771960,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.Click",
+          108,
+          "4179e85430b165407e9883596ad0a3b9b48a022729b7fa3049a7920aa297c588"
+        ]
+      }
+    ],
+    "ComCtrls:dmt": [
+      {
+        "va": 4214044,
+        "kind": "installed",
+        "args": [
+          "System.@HandleFinally",
+          54,
+          "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+        ]
+      },
+      {
+        "va": 4215808,
+        "kind": "installed",
+        "args": [
+          "System.@LStrClr",
+          35,
+          "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+        ]
+      },
+      {
+        "va": 4216312,
+        "kind": "historical",
+        "args": [
+          "System.@LStrFromPChar",
+          "decomp/experiments/regex-62/build.py"
+        ]
+      },
+      {
+        "va": 4216512,
+        "kind": "installed",
+        "args": [
+          "System.@LStrLen",
+          8,
+          "99d7e25e4a5e9ebfb91e85f92ec577ca925299bb3358b56c22ed6b662ed0c303"
+        ]
+      },
+      {
+        "va": 4217420,
+        "kind": "installed",
+        "args": [
+          "System.@LStrSetLength",
+          98,
+          "784c1bcfea3dcc4fd9d5df53c676f9d172e624d15de37f023a3403d93f2ea6f0"
+        ]
+      },
+      {
+        "va": 4531380,
+        "kind": "accepted_tab_visible",
+        "args": [
+          "ComCtrls.TTabSheet.SetTabVisible"
+        ]
+      },
+      {
+        "va": 4533244,
+        "kind": "installed",
+        "args": [
+          "ComCtrls.TPageControl.GetPageFromDockClient",
+          80,
+          "e33579d018d218f80d18f7127d3cd548db51cb60b5fa5c514ecbe324cff3aee1"
+        ]
+      },
+      {
+        "va": 4766564,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.SetText",
+          97,
+          "1d07de706f4d5d5a3fa382643a332b9bc36c1899419def0f4dc2df62255070a7"
+        ]
+      },
+      {
+        "va": 4768576,
+        "kind": "installed",
+        "args": [
+          "Controls.TControl.DoEndDrag",
+          42,
+          "d0711c0d1a097983d64b8a766196ca5b2ec48256e0afc71b1efa0d089e593482"
+        ]
+      },
+      {
+        "va": 4800420,
+        "kind": "installed",
+        "args": [
+          "Controls.TDragImageList.EndDrag",
+          69,
+          "de091d18a808412c15d00c67ab4fe3a3d2ac5f7393d1a627eadf4aa9905b686a"
+        ]
+      }
+    ],
+    "Controls:vmt": [
+      {
+        "va": 4339368,
+        "kind": "installed",
+        "args": [
+          "Classes.Rect",
+          38,
+          "4ba7bddcae0312b9347bf9d3a9e4021615ad7cd857ddd35f86c3121dbc9f6691"
+        ]
+      },
+      {
+        "va": 4780056,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetControl",
+          60,
+          "fa10c56cd99ec15150cc480edd9b32481ff92bb6b97be0b737af6fc8538ab868"
+        ]
+      },
+      {
+        "va": 4780116,
+        "kind": "installed",
+        "args": [
+          "Controls.TWinControl.GetControlCount",
+          31,
+          "1d08e69d2de9ed47d2bed9f0fdbc37f2ec42da485c8b04adbf0e7581e9c337f2"
+        ]
+      }
+    ]
+  }
+}
