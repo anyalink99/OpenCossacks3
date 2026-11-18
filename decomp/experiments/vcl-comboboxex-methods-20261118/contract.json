@@ -1,0 +1,331 @@
+{
+  "module": "vcl-comboboxex-methods",
+  "unit": "ComCtrls",
+  "claim": "ComboBoxEx item fields, string collections and window teardown",
+  "methods": [
+    {
+      "method": "TComboExItem.Assign",
+      "cls": "TComboExItem",
+      "vmt": 4523828,
+      "width": 40,
+      "slot": 8,
+      "va": 4584096,
+      "size": 76,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboExItem.SetData",
+      "cls": "TComboExItem",
+      "vmt": 4523828,
+      "width": 40,
+      "slot": 36,
+      "va": 4584224,
+      "size": 50,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboExItem.SetImageIndex",
+      "cls": "TComboExItem",
+      "vmt": 4523828,
+      "width": 40,
+      "slot": 40,
+      "va": 4584308,
+      "size": 45,
+      "native_chunks": []
+    },
+    {
+      "method": "TCustomComboBoxEx.DestroyWnd",
+      "cls": "TCustomComboBoxEx",
+      "vmt": 4524596,
+      "width": 672,
+      "slot": 176,
+      "va": 4587528,
+      "size": 77,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboBoxExStrings.Add",
+      "cls": "TComboBoxExStrings",
+      "vmt": 4524316,
+      "width": 24,
+      "slot": 56,
+      "va": 4587952,
+      "size": 33,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboBoxExStrings.AddObject",
+      "cls": "TComboBoxExStrings",
+      "vmt": 4524316,
+      "width": 24,
+      "slot": 60,
+      "va": 4587988,
+      "size": 46,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboBoxExStrings.Clear",
+      "cls": "TComboBoxExStrings",
+      "vmt": 4524316,
+      "width": 24,
+      "slot": 68,
+      "va": 4588036,
+      "size": 104,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboBoxExStrings.Destroy",
+      "cls": "TComboBoxExStrings",
+      "vmt": 4524316,
+      "width": 24,
+      "slot": -4,
+      "va": 4588232,
+      "size": 45,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboBoxExStrings.Exchange",
+      "cls": "TComboBoxExStrings",
+      "vmt": 4524316,
+      "width": 24,
+      "slot": 76,
+      "va": 4588292,
+      "size": 331,
+      "native_chunks": []
+    },
+    {
+      "method": "TComboBoxExStrings.IndexOf",
+      "cls": "TComboBoxExStrings",
+      "vmt": 4524316,
+      "width": 24,
+      "slot": 84,
+      "va": 4588708,
+      "size": 76,
+      "native_chunks": []
+    }
+  ],
+  "bindings": [
+    {
+      "va": 4212492,
+      "kind": "installed",
+      "args": [
+        "System.@IsClass",
+        33,
+        "df8e9980d9c427d95f5138a510a3b32a663e7a83f1307672301855b1be03188b"
+      ]
+    },
+    {
+      "va": 4213052,
+      "kind": "historical",
+      "args": [
+        "System.@ClassDestroy",
+        "decomp/experiments/3ds-payload-48/build.py"
+      ]
+    },
+    {
+      "va": 4213076,
+      "kind": "installed",
+      "args": [
+        "System.@BeforeDestruction",
+        15,
+        "96ccfa6a173bc58cdabd5ee4dbbed8ad9af7d2ec4e6c282cdfb109788c85d1da"
+      ]
+    },
+    {
+      "va": 4214044,
+      "kind": "installed",
+      "args": [
+        "System.@HandleFinally",
+        54,
+        "028980f8bbe74389508c2b0f7873b9f054dac2594905712da5d6dc0321aae4fc"
+      ]
+    },
+    {
+      "va": 4215808,
+      "kind": "installed",
+      "args": [
+        "System.@LStrClr",
+        35,
+        "029203b23c8e6963239912b32524c1b7ad606610bcd34566ace1d3e2e84f9dd9"
+      ]
+    },
+    {
+      "va": 4215892,
+      "kind": "installed",
+      "args": [
+        "System.@LStrAsg",
+        67,
+        "6609e61cb72ed05dc7297a977f1d5fa5f19ef7bf93e31d5e004952be69632147"
+      ]
+    },
+    {
+      "va": 4215960,
+      "kind": "installed",
+      "args": [
+        "System.@LStrLAsg",
+        41,
+        "f6520119d609e77b3d1445679974a4f3476051ec4cea842a839d99149853a9dc"
+      ]
+    },
+    {
+      "va": 4243188,
+      "kind": "installed",
+      "args": [
+        "SysUtils.AnsiCompareText",
+        56,
+        "cebcb08b58b55911341fa0ddb87e9d09a84c47923bcb40f4c0d87a6ef348fe15"
+      ]
+    },
+    {
+      "va": 4270872,
+      "kind": "installed",
+      "args": [
+        "SysUtils.FreeAndNil",
+        14,
+        "c3840f9c40b80d0e3c9f50798467ca1369f226aff8e61726d27ba75e3a5cc743"
+      ]
+    },
+    {
+      "va": 4335328,
+      "kind": "class_cell",
+      "args": [
+        "TCollection",
+        24
+      ]
+    },
+    {
+      "va": 4348540,
+      "kind": "installed",
+      "args": [
+        "Classes.TCollectionItem.GetIndex",
+        21,
+        "54bf20e1df2c49493b6a157d4727cbef3955e13d4d37b21dcf19cd1f1442d20a"
+      ]
+    },
+    {
+      "va": 4348884,
+      "kind": "installed",
+      "args": [
+        "Classes.TCollection.Create",
+        73,
+        "acdafb90655eb86587d575506235a9a89d3112fd6b8b007c7e6e10267847f27d"
+      ]
+    },
+    {
+      "va": 4349240,
+      "kind": "installed",
+      "args": [
+        "Classes.TCollection.Clear",
+        101,
+        "9104730411ca0f6f57fd8c81334947671b932b5fbd955b57911d1cfd209bb598"
+      ]
+    },
+    {
+      "va": 4349404,
+      "kind": "installed",
+      "args": [
+        "Classes.TCollection.GetCount",
+        7,
+        "1d21c53a091ed55de7f212e5a6aacf3bbd2a1e15f36aed4909442af3c738e165"
+      ]
+    },
+    {
+      "va": 4350348,
+      "kind": "installed",
+      "args": [
+        "Classes.TStrings.Destroy",
+        46,
+        "39125cf804207cf0078452fc88dd4ccd6602c5c462b55a1d94d15d2ab8c652ad"
+      ]
+    },
+    {
+      "va": 4502692,
+      "kind": "installed",
+      "args": [
+        "ListActns.TListControlItem.Assign",
+        135,
+        "f4e101250b896558d75db879008f663756d3b9f6b277c136a88b7bd0ca2274e9"
+      ]
+    },
+    {
+      "va": 4502976,
+      "kind": "installed",
+      "args": [
+        "ListActns.TListControlItem.SetData",
+        9,
+        "ef7c158fb76eb0e27c6142aaf8c2772ba40c8a7208dfd1429c139cf044e6037f"
+      ]
+    },
+    {
+      "va": 4502988,
+      "kind": "installed",
+      "args": [
+        "ListActns.TListControlItem.SetImageIndex",
+        9,
+        "1c9e36d6d57a462a53a023afdaf2f21a519fc8731b7eda374dda31cd27903cc2"
+      ]
+    },
+    {
+      "va": 4503408,
+      "kind": "installed",
+      "args": [
+        "ListActns.TListControlItems.GetListItem",
+        18,
+        "270741e1107653f39b119c3aefacb70cde7e79639f4cdba72fce01e5496c4c00"
+      ]
+    },
+    {
+      "va": 4503452,
+      "kind": "installed",
+      "args": [
+        "ListActns.TListControlItems.Sort",
+        11,
+        "efc9ad9d33c7663e6ae4132c154f2c31b65a4292f9ea84d1208c11f002b1cb74"
+      ]
+    },
+    {
+      "va": 4523752,
+      "kind": "class_cell",
+      "args": [
+        "TComboExItem",
+        40
+      ]
+    },
+    {
+      "va": 4584440,
+      "kind": "installed",
+      "args": [
+        "ComCtrls.TComboExItems.Add",
+        12,
+        "d8ccff6b36fd12fdf4d25e3978c8fd55f9816c91f95b210f893f7949e8dd874a"
+      ]
+    },
+    {
+      "va": 4781760,
+      "kind": "vmt_slot",
+      "args": [
+        "TCustomCombo",
+        176,
+        612
+      ]
+    },
+    {
+      "va": 4782276,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.RecreateWnd",
+        24,
+        "0072de4a847e45c3ca013b8e05049a0494ebbc7aa619f714a7cdf6b6c0d99784"
+      ]
+    },
+    {
+      "va": 4793896,
+      "kind": "installed",
+      "args": [
+        "Controls.TWinControl.HandleAllocated",
+        11,
+        "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc"
+      ]
+    }
+  ]
+}

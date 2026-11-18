@@ -337,6 +337,7 @@
     "decomp/experiments/validation-flow-63/proof.json": "decomp/experiments/validation-flow-63-v2/archive_v1.py",
     "decomp/experiments/validation-history-85/proof.json": "decomp/experiments/validation-history-85/verify.py",
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
+    "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
     "decomp/experiments/vcl-controls-20261116/proof.json": "decomp/experiments/vcl-controls-20261116/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
@@ -683,6 +684,7 @@
     "decomp/experiments/validation-flow-63/proof.json",
     "decomp/experiments/validation-history-85/proof.json",
     "decomp/experiments/validation-policy-80/proof.json",
+    "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
     "decomp/experiments/vcl-controls-20261116/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
@@ -22068,6 +22070,20 @@
       "va": 4584064
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4584096,
+          4584172
+        ]
+      ],
+      "va": 4584096
+    },
+    {
       "indexed_ranges": [
         [
           4584172,
@@ -22087,6 +22103,20 @@
       "va": 4584172
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4584224,
+          4584274
+        ]
+      ],
+      "va": 4584224
+    },
+    {
       "indexed_ranges": [
         [
           4584276,
@@ -22104,6 +22134,20 @@
         ]
       ],
       "va": 4584276
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4584308,
+          4584353
+        ]
+      ],
+      "va": 4584308
     },
     {
       "indexed_ranges": [
@@ -22296,6 +22340,62 @@
       "va": 4587520
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4587528,
+          4587605
+        ]
+      ],
+      "va": 4587528
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4587952,
+          4587985
+        ]
+      ],
+      "va": 4587952
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4587988,
+          4588034
+        ]
+      ],
+      "va": 4587988
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4588036,
+          4588140
+        ]
+      ],
+      "va": 4588036
+    },
+    {
       "indexed_ranges": [
         [
           4588140,
@@ -22315,6 +22415,20 @@
       "va": 4588140
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4588232,
+          4588277
+        ]
+      ],
+      "va": 4588232
+    },
+    {
       "indexed_ranges": [
         [
           4588280,
@@ -22332,6 +22446,20 @@
         ]
       ],
       "va": 4588280
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4588292,
+          4588623
+        ]
+      ],
+      "va": 4588292
     },
     {
       "indexed_ranges": [
@@ -22408,6 +22536,20 @@
         ]
       ],
       "va": 4588684
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
+        "recovered/project.json:set333"
+      ],
+      "ranges": [
+        [
+          4588708,
+          4588784
+        ]
+      ],
+      "va": 4588708
     },
     {
       "indexed_ranges": [
@@ -212312,10 +212454,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 37.582583814940186,
-    "full_proved_bytes": 1153198,
+    "full_proved_bytes": 1154081,
     "indexed_bytes": 1126447,
-    "outside_index_bytes": 26751,
-    "unique_bodies": 11211,
+    "outside_index_bytes": 27634,
+    "unique_bodies": 11221,
     "unique_indexed_bodies": 11026
   }
 }
