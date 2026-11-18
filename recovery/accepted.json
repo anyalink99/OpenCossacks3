@@ -144,6 +144,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/graphics-dpi-20261118/proof.json": "decomp/experiments/graphics-dpi-20261118/verify.py",
     "decomp/experiments/group-contacts-73/edit-demo.json": "decomp/experiments/group-contacts-73/edit_demo.py",
     "decomp/experiments/group-contacts-73/proof.json": "decomp/experiments/group-contacts-73/verify.py",
     "decomp/experiments/group-producer-74/edit-demo.json": "decomp/experiments/group-producer-74/edit_demo.py",
@@ -477,6 +478,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
+    "decomp/experiments/graphics-dpi-20261118/proof.json",
     "decomp/experiments/group-contacts-73/edit-demo.json",
     "decomp/experiments/group-contacts-73/proof.json",
     "decomp/experiments/group-producer-74/edit-demo.json",
@@ -11401,6 +11403,25 @@
     {
       "indexed_ranges": [
         [
+          4396664,
+          4396748
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/graphics-dpi-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4396664,
+          4396748
+        ]
+      ],
+      "va": 4396664
+    },
+    {
+      "indexed_ranges": [
+        [
           4397028,
           4397052
         ]
@@ -14355,6 +14376,25 @@
     {
       "indexed_ranges": [
         [
+          4428192,
+          4428245
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/graphics-dpi-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4428192,
+          4428245
+        ]
+      ],
+      "va": 4428192
+    },
+    {
+      "indexed_ranges": [
+        [
           4428248,
           4428315
         ]
@@ -14370,6 +14410,25 @@
         ]
       ],
       "va": 4428248
+    },
+    {
+      "indexed_ranges": [
+        [
+          4428316,
+          4428411
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/graphics-dpi-20261118/proof.json",
+        "recovered/project.json:set320"
+      ],
+      "ranges": [
+        [
+          4428316,
+          4428411
+        ]
+      ],
+      "va": 4428316
     },
     {
       "indexed_ranges": [
@@ -210362,11 +210421,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 37.482659150463526,
-    "full_proved_bytes": 1143754,
-    "indexed_bytes": 1123452,
+    "byte_percentage": 37.49039955852983,
+    "full_proved_bytes": 1143986,
+    "indexed_bytes": 1123684,
     "outside_index_bytes": 20302,
-    "unique_bodies": 11084,
-    "unique_indexed_bodies": 10997
+    "unique_bodies": 11087,
+    "unique_indexed_bodies": 11000
   }
 }

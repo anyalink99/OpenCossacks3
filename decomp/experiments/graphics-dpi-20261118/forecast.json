@@ -1,0 +1,60 @@
+{
+  "observed_at": "2026-11-18T16:53:03.768044+00:00",
+  "head": "030e2a7622e27b743f502f704513da0b1f8e273e",
+  "remote_main": "79ada40c6dcdcf29f55775a4dae7908a0231ce8d",
+  "coordination": "481ca331f9e76a5f28e4a3478f07d6767c1fb85c",
+  "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "local_ledger_sha256": "6190120e5d6fc8aa2e30883528802f029b66e665ea288d32e3e04ca568a38145",
+  "refusal_archives": [
+    {
+      "path": "decomp/experiments/official-vcl-142/excluded.json",
+      "sha256": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679"
+    }
+  ],
+  "scope": "single-hit archived image_memory refusals; cached remote refs after sync. Rank by adjacent imported API result store, then body count and bytes. Candidate sizes are provisional; selection makes no claim.",
+  "families": [
+    {
+      "storage_va": 9436504,
+      "section": "BSS",
+      "bodies": 3,
+      "bytes": 232,
+      "candidates": [
+        {
+          "va": 4396664,
+          "symbol": "Graphics.TFont.Create",
+          "size": 84,
+          "evidence": [
+            "decomp/experiments/official-vcl-142/excluded.json#/5"
+          ]
+        },
+        {
+          "va": 4428192,
+          "symbol": "Graphics.InitScreenLogPixels",
+          "size": 53,
+          "evidence": [
+            "decomp/experiments/official-vcl-142/excluded.json#/72"
+          ]
+        },
+        {
+          "va": 4428316,
+          "symbol": "Graphics.InitDefFontData",
+          "size": 95,
+          "evidence": [
+            "decomp/experiments/official-vcl-142/excluded.json#/73"
+          ]
+        }
+      ],
+      "api_stores": [
+        {
+          "owner_va": 4428192,
+          "call_va": 4428205,
+          "store_va": 4428210,
+          "api": "gdi32.dll.GetDeviceCaps"
+        }
+      ],
+      "rank": 1
+    }
+  ],
+  "total_families": 47,
+  "forms_hint_hook_candidates": 0
+}
