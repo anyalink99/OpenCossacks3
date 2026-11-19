@@ -58,6 +58,8 @@ def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default='origin');ap.add_argument('--main',default='main')
     commands=ap.add_subparsers(dest='action',required=True)
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
+    archive=commands.add_parser('archive-evidence',help='Query the verified VCL and GLScene archive')
+    archive.add_argument('options',nargs=argparse.REMAINDER)
     first=commands.add_parser('prepare-bindings',help='Preview verified VCL bindings and their byte yield before strict trials')
     first.add_argument('--forecast',type=Path,required=True)
     first.add_argument('--carrier',type=Path,required=True)
@@ -120,6 +122,10 @@ def main(argv=None):
             for value in getattr(args,key):options.extend(['--'+key.replace('_','-'),value])
         if args.evidence:return native_index.main(options,root=root,remote=args.remote,main=args.main)
         return native_index.main(options,root=root)
+    if args.action=='archive-evidence':
+        if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
+        from recovery_archive_evidence import main as archive_evidence
+        return archive_evidence(args.options)
     if args.action=='prepare-bindings':
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         from recovery_prebind import run as prepare_bindings

@@ -1,0 +1,176 @@
+{
+  "compiler_inputs": {
+    "bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+    "bin/RLINK32.DLL": "833364ab71da405335820b3c1eb731c1791c863a79a8b05f15ccef04a3ad7267",
+    "lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+    "lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f"
+  },
+  "fixtures": {
+    "SetLiteralPools": {
+      "source_sha256": "f3fddeab89717195596ef77f444f0e9863fe2f2af47010578ca4d26e8b2ca7fc",
+      "flags": [
+        "-B",
+        "-Q",
+        "-GD",
+        "-U../lib",
+        "SetLiteralPools.dpr"
+      ],
+      "routines": {
+        "LiteralMask": {
+          "instructions": [
+            "mov ax, word ptr [0x403378]",
+            "call 0x403344",
+            "ret "
+          ],
+          "relocated_targets": [
+            {
+              "va": 4207480,
+              "section": "CODE",
+              "site": 4207468,
+              "bytes": "c01f000066a188334000"
+            }
+          ]
+        },
+        "NamedMask": {
+          "instructions": [
+            "mov ax, word ptr [0x403388]",
+            "call 0x403344",
+            "ret "
+          ],
+          "relocated_targets": [
+            {
+              "va": 4207496,
+              "section": "CODE",
+              "site": 4207484,
+              "bytes": "c01f000066a1a0404000"
+            }
+          ]
+        },
+        "TypedMask": {
+          "instructions": [
+            "mov ax, word ptr [0x4040a0]",
+            "call 0x403344",
+            "ret "
+          ],
+          "relocated_targets": [
+            {
+              "va": 4210848,
+              "section": "DATA",
+              "site": 4207500,
+              "bytes": "c01f8bc0000000000000"
+            }
+          ]
+        }
+      }
+    },
+    "SetMembershipPools": {
+      "source_sha256": "a04ddba7daeea5af40c90a82926a33eb167c144366d3ff053b2d2f44497165b9",
+      "flags": [
+        "-B",
+        "-Q",
+        "-GD",
+        "-U../lib",
+        "SetMembershipPools.dpr"
+      ],
+      "routines": {
+        "StoredMask": {
+          "instructions": [
+            "push ebp",
+            "mov ebp, esp",
+            "push ecx",
+            "mov byte ptr [ebp - 1], al",
+            "mov al, byte ptr [ebp - 1]",
+            "cmp al, 0x4f",
+            "ja 0x40335c",
+            "and eax, 0x7f",
+            "bt dword ptr [0x4040a0], eax",
+            "setb al",
+            "mov byte ptr [0x40565c], al",
+            "pop ecx",
+            "pop ebp",
+            "ret "
+          ],
+          "relocated_targets": [
+            {
+              "va": 4210848,
+              "section": "DATA",
+              "site": 4207445,
+              "bytes": "00fd7ffc87fbffff1f02"
+            },
+            {
+              "va": 4216412,
+              "section": "BSS",
+              "site": 4207455,
+              "bytes": null
+            }
+          ]
+        },
+        "TrimmedLiteral": {
+          "instructions": [
+            "push ebp",
+            "mov ebp, esp",
+            "push ecx",
+            "mov byte ptr [ebp - 1], al",
+            "mov al, byte ptr [ebp - 1]",
+            "add al, 0xf8",
+            "cmp al, 0x47",
+            "ja 0x403382",
+            "and eax, 0x7f",
+            "bt dword ptr [0x403390], eax",
+            "setb al",
+            "mov byte ptr [0x40565c], al",
+            "pop ecx",
+            "pop ebp",
+            "ret "
+          ],
+          "relocated_targets": [
+            {
+              "va": 4207504,
+              "section": "CODE",
+              "site": 4207483,
+              "bytes": "fd7ffc87fbffff1f0200"
+            },
+            {
+              "va": 4216412,
+              "section": "BSS",
+              "site": 4207493,
+              "bytes": null
+            }
+          ]
+        },
+        "FullRangeDifference": {
+          "instructions": [
+            "push ebp",
+            "mov ebp, esp",
+            "push ecx",
+            "mov byte ptr [ebp - 1], al",
+            "mov al, byte ptr [ebp - 1]",
+            "cmp al, 0x4f",
+            "ja 0x4033b4",
+            "and eax, 0x7f",
+            "bt dword ptr [0x4033c0], eax",
+            "setb al",
+            "mov byte ptr [0x40565c], al",
+            "pop ecx",
+            "pop ebp",
+            "ret "
+          ],
+          "relocated_targets": [
+            {
+              "va": 4207552,
+              "section": "CODE",
+              "site": 4207533,
+              "bytes": "00fd7ffc87fbffff1f02"
+            },
+            {
+              "va": 4216412,
+              "section": "BSS",
+              "site": 4207543,
+              "bytes": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

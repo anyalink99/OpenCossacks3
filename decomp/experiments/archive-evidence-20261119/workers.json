@@ -1,0 +1,957 @@
+{
+  "base": "6b275dea",
+  "logical_cpus": 4,
+  "source_credit": 0,
+  "plans": {
+    "one": {
+      "plan_sha256": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+      "bindings": 3,
+      "witnessed": 3,
+      "verdicts": 1,
+      "gaps": []
+    },
+    "two": {
+      "plan_sha256": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+      "bindings": 16,
+      "witnessed": 16,
+      "verdicts": 2,
+      "gaps": []
+    },
+    "queue": {
+      "plan_sha256": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+      "bindings": 132,
+      "witnessed": 77,
+      "verdicts": 49,
+      "gaps": []
+    }
+  },
+  "jobs": [
+    [
+      26
+    ],
+    [
+      39
+    ],
+    [
+      26,
+      39
+    ],
+    []
+  ],
+  "summary": {
+    "1": {
+      "wall": 6.670236300007673,
+      "checkout": 0.10263249999843538,
+      "cpu": 5.96875,
+      "max_worker_MiB": 276.80078125
+    },
+    "2": {
+      "wall": 4.357288200000767,
+      "checkout": 0.10417740000411868,
+      "cpu": 5.984375,
+      "max_worker_MiB": 276.88671875
+    },
+    "4": {
+      "wall": 3.136828799993964,
+      "checkout": 0.1569078000029549,
+      "cpu": 6.328125,
+      "max_worker_MiB": 276.94140625
+    }
+  },
+  "samples": [
+    {
+      "workers": 1,
+      "wall": 6.649552900009439,
+      "checkout_and_copy": 0.10263249999843538,
+      "checkout_per_worker": [
+        0.10141760000260547
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.194433000011486,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.021535499996389262,
+            "carrier": {
+              "native_inputs": 0.3961168999958318,
+              "saved_artifacts": 0.3089183999982197,
+              "symbols_and_sources": 0.15571259999705944
+            },
+            "initial_plan": 0.039780399994924664,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.002070100003038533,
+            "total": 0.9353292000014335
+          },
+          "cpu": 1.015625,
+          "peak_MiB": 276.33984375,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 1,
+          "worker": 0,
+          "wall": 1.4488297999923816,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.02161530000739731,
+            "carrier": {
+              "native_inputs": 0.3827804000029573,
+              "saved_artifacts": 0.3140270000003511,
+              "symbols_and_sources": 0.13431589999527205
+            },
+            "initial_plan": 0.2566819000057876,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.0005687999946530908,
+            "total": 1.2200419000000693
+          },
+          "cpu": 1.234375,
+          "peak_MiB": 276.34375,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.3267084999970393,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.031249699997715652,
+            "carrier": {
+              "native_inputs": 0.3177259999938542,
+              "saved_artifacts": 0.2476563999953214,
+              "symbols_and_sources": 0.10364410000329372
+            },
+            "initial_plan": 0.26370689999021124,
+            "native_owner_index": 5.00003807246685e-07,
+            "map_index": 0.00039909999759402126,
+            "total": 1.0821893999964232
+          },
+          "cpu": 1.25,
+          "peak_MiB": 276.53125,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 0,
+          "wall": 2.576239900008659,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.15811100001155864,
+            "carrier": {
+              "native_inputs": 0.3403237999882549,
+              "saved_artifacts": 0.2502965000021504,
+              "symbols_and_sources": 0.12088290000974666
+            },
+            "initial_plan": 0.7406693999946583,
+            "native_owner_index": 0.01565190000110306,
+            "map_index": 0.0005478999955812469,
+            "total": 2.3173927000025287
+          },
+          "cpu": 2.390625,
+          "peak_MiB": 276.84765625,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 2,
+      "wall": 4.357288200000767,
+      "checkout_and_copy": 0.11996750000980683,
+      "checkout_per_worker": [
+        0.11733310000272468,
+        0.11849150000489317
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.203177899995353,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.024345700003323145,
+            "carrier": {
+              "native_inputs": 0.3765454999957001,
+              "saved_artifacts": 0.3565978999977233,
+              "symbols_and_sources": 0.11945600000035483
+            },
+            "initial_plan": 0.03459860000293702,
+            "native_owner_index": 6.00004568696022e-07,
+            "map_index": 0.0003291000030003488,
+            "total": 0.9213358999986667
+          },
+          "cpu": 1.03125,
+          "peak_MiB": 276.31640625,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.4233941999991657,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.02832759999728296,
+            "carrier": {
+              "native_inputs": 0.40370559999428224,
+              "saved_artifacts": 0.25638489999982994,
+              "symbols_and_sources": 0.13758680000319146
+            },
+            "initial_plan": 0.2249448999937158,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.0004653999931178987,
+            "total": 1.1603323000017554
+          },
+          "cpu": 1.171875,
+          "peak_MiB": 276.64453125,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 1.5852027000073576,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.02316729999438394,
+            "carrier": {
+              "native_inputs": 0.37637379999796394,
+              "saved_artifacts": 0.3662155000056373,
+              "symbols_and_sources": 0.1126527000014903
+            },
+            "initial_plan": 0.33361459999287035,
+            "native_owner_index": 3.00002284348011e-07,
+            "map_index": 0.00038830000266898423,
+            "total": 1.3324976000003517
+          },
+          "cpu": 1.375,
+          "peak_MiB": 276.56640625,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 1,
+          "wall": 2.65117260000261,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.17915120000543538,
+            "carrier": {
+              "native_inputs": 0.3469249000045238,
+              "saved_artifacts": 0.22365279999212362,
+              "symbols_and_sources": 0.11955600000510458
+            },
+            "initial_plan": 0.8089532000012696,
+            "native_owner_index": 0.01939589998801239,
+            "map_index": 0.0005462000117404386,
+            "total": 2.3876640000089537
+          },
+          "cpu": 2.484375,
+          "peak_MiB": 276.87890625,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 4,
+      "wall": 3.2260665000067092,
+      "checkout_and_copy": 0.1569078000029549,
+      "checkout_per_worker": [
+        0.1563730000052601,
+        0.14934610000636894,
+        0.14945630000147503,
+        0.14688200000091456
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.4754075999953784,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.025033099998836406,
+            "carrier": {
+              "native_inputs": 0.3835724999953527,
+              "saved_artifacts": 0.5636621000012383,
+              "symbols_and_sources": 0.15399259999685455
+            },
+            "initial_plan": 0.028848200003267266,
+            "native_owner_index": 5.00003807246685e-07,
+            "map_index": 0.00032110000029206276,
+            "total": 1.1639095999998972
+          },
+          "cpu": 1.03125,
+          "peak_MiB": 276.82421875,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 1.7848212999961106,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.025937700003851205,
+            "carrier": {
+              "native_inputs": 0.38379059999715537,
+              "saved_artifacts": 0.5350560999941081,
+              "symbols_and_sources": 0.11985780000395607
+            },
+            "initial_plan": 0.2930123999976786,
+            "native_owner_index": 6.00004568696022e-07,
+            "map_index": 0.00044750000233761966,
+            "total": 1.4963908000063384
+          },
+          "cpu": 1.359375,
+          "peak_MiB": 276.28125,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 2,
+          "worker": 2,
+          "wall": 1.8338401000073645,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.026818999991519377,
+            "carrier": {
+              "native_inputs": 0.3930192999978317,
+              "saved_artifacts": 0.5559083000116516,
+              "symbols_and_sources": 0.1440421999868704
+            },
+            "initial_plan": 0.26671619999979157,
+            "native_owner_index": 6.999907782301307e-07,
+            "map_index": 0.0004337999998824671,
+            "total": 1.5399529999995138
+          },
+          "cpu": 1.375,
+          "peak_MiB": 276.38671875,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 3,
+          "wall": 3.0665651000017533,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.1675863999989815,
+            "carrier": {
+              "native_inputs": 0.3195471000071848,
+              "saved_artifacts": 0.5226235000009183,
+              "symbols_and_sources": 0.13609869999345392
+            },
+            "initial_plan": 0.8811006999894744,
+            "native_owner_index": 0.016458500002045184,
+            "map_index": 0.0004886999959126115,
+            "total": 2.7720393000054173
+          },
+          "cpu": 2.625,
+          "peak_MiB": 276.96875,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 2,
+      "wall": 4.319805599996471,
+      "checkout_and_copy": 0.10252599998784717,
+      "checkout_per_worker": [
+        0.10182209999766201,
+        0.10048740000638645
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.210132899999735,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.023519299997133203,
+            "carrier": {
+              "native_inputs": 0.39243039999564644,
+              "saved_artifacts": 0.2723783000110416,
+              "symbols_and_sources": 0.2002028999995673
+            },
+            "initial_plan": 0.04138019999663811,
+            "native_owner_index": 6.00004568696022e-07,
+            "map_index": 0.0003504000051179901,
+            "total": 0.9400271000049543
+          },
+          "cpu": 0.984375,
+          "peak_MiB": 276.2265625,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.312794400000712,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.02557310000702273,
+            "carrier": {
+              "native_inputs": 0.35852470000099856,
+              "saved_artifacts": 0.22733759999391623,
+              "symbols_and_sources": 0.11694540000462439
+            },
+            "initial_plan": 0.23510189999069553,
+            "native_owner_index": 6.00004568696022e-07,
+            "map_index": 0.0004979000077582896,
+            "total": 1.0796837999951094
+          },
+          "cpu": 1.234375,
+          "peak_MiB": 276.88671875,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 1.6169164000020828,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.024350000006961636,
+            "carrier": {
+              "native_inputs": 0.49330669999471866,
+              "saved_artifacts": 0.31012430001283064,
+              "symbols_and_sources": 0.1686073999881046
+            },
+            "initial_plan": 0.25004150001041126,
+            "native_owner_index": 3.00002284348011e-07,
+            "map_index": 0.00042279998888261616,
+            "total": 1.3597830000071554
+          },
+          "cpu": 1.296875,
+          "peak_MiB": 276.15625,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 1,
+          "wall": 2.5996030000096653,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.13286169999628328,
+            "carrier": {
+              "native_inputs": 0.33669799999915995,
+              "saved_artifacts": 0.2372830999956932,
+              "symbols_and_sources": 0.11091879999730736
+            },
+            "initial_plan": 0.8033762999984901,
+            "native_owner_index": 0.01908209999965038,
+            "map_index": 0.0004774999979417771,
+            "total": 2.350750400000834
+          },
+          "cpu": 2.46875,
+          "peak_MiB": 276.76953125,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 4,
+      "wall": 3.0593681000027573,
+      "checkout_and_copy": 0.16174140000657644,
+      "checkout_per_worker": [
+        0.15945530000317376,
+        0.15983560000313446,
+        0.15857299999333918,
+        0.15952549999929033
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.3571529999899212,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.023584099995787255,
+            "carrier": {
+              "native_inputs": 0.4085778000007849,
+              "saved_artifacts": 0.46915140000055544,
+              "symbols_and_sources": 0.13001960000838153
+            },
+            "initial_plan": 0.02850590000161901,
+            "native_owner_index": 5.00003807246685e-07,
+            "map_index": 0.00026780000189319253,
+            "total": 1.0688743999926373
+          },
+          "cpu": 1.03125,
+          "peak_MiB": 276.9296875,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 1.7089236000028905,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.024460100001306273,
+            "carrier": {
+              "native_inputs": 0.38996030000271276,
+              "saved_artifacts": 0.475401999996393,
+              "symbols_and_sources": 0.1324808000063058
+            },
+            "initial_plan": 0.2950560999888694,
+            "native_owner_index": 8.00006091594696e-07,
+            "map_index": 0.00038830000266898423,
+            "total": 1.4540720000077272
+          },
+          "cpu": 1.359375,
+          "peak_MiB": 276.5234375,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 2,
+          "worker": 2,
+          "wall": 1.7165810000005877,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.02724169999419246,
+            "carrier": {
+              "native_inputs": 0.3915906000038376,
+              "saved_artifacts": 0.4625209999940125,
+              "symbols_and_sources": 0.13240990000485908
+            },
+            "initial_plan": 0.30382689999532886,
+            "native_owner_index": 6.00004568696022e-07,
+            "map_index": 0.0005106999888084829,
+            "total": 1.459751000002143
+          },
+          "cpu": 1.328125,
+          "peak_MiB": 276.64453125,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 3,
+          "wall": 2.8950011000124505,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.15376639999158215,
+            "carrier": {
+              "native_inputs": 0.34982629999285564,
+              "saved_artifacts": 0.43142860000079963,
+              "symbols_and_sources": 0.12019089999375865
+            },
+            "initial_plan": 0.8876308000035351,
+            "native_owner_index": 0.018766599998343736,
+            "map_index": 0.0005057999951532111,
+            "total": 2.644634700001916
+          },
+          "cpu": 2.5,
+          "peak_MiB": 276.58984375,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 1,
+      "wall": 6.670236300007673,
+      "checkout_and_copy": 0.10956450000230689,
+      "checkout_per_worker": [
+        0.10898669999733102
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.202374399988912,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.04581029999826569,
+            "carrier": {
+              "native_inputs": 0.353839200004586,
+              "saved_artifacts": 0.2903091000043787,
+              "symbols_and_sources": 0.18740280000201892
+            },
+            "initial_plan": 0.05332710000220686,
+            "native_owner_index": 3.00002284348011e-07,
+            "map_index": 0.00030499999411404133,
+            "total": 0.9430883000022732
+          },
+          "cpu": 1.078125,
+          "peak_MiB": 276.29296875,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 1,
+          "worker": 0,
+          "wall": 1.4646394000010332,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.023129399996832944,
+            "carrier": {
+              "native_inputs": 0.4042282000009436,
+              "saved_artifacts": 0.30547930000466295,
+              "symbols_and_sources": 0.11420339999313
+            },
+            "initial_plan": 0.24496899999212474,
+            "native_owner_index": 8.00006091594696e-07,
+            "map_index": 0.00045399999362416565,
+            "total": 1.1979366000014124
+          },
+          "cpu": 1.28125,
+          "peak_MiB": 276.3046875,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.38910400000168,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.02901519999431912,
+            "carrier": {
+              "native_inputs": 0.39556720000109635,
+              "saved_artifacts": 0.2519224999996368,
+              "symbols_and_sources": 0.1189165999967372
+            },
+            "initial_plan": 0.23806360000162385,
+            "native_owner_index": 3.9998849388211966e-07,
+            "map_index": 0.0005017000075895339,
+            "total": 1.152233000000706
+          },
+          "cpu": 1.265625,
+          "peak_MiB": 276.26953125,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 0,
+          "wall": 2.5041205000015907,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.13300359999993816,
+            "carrier": {
+              "native_inputs": 0.33127690000401344,
+              "saved_artifacts": 0.23851869998907205,
+              "symbols_and_sources": 0.108758400005172
+            },
+            "initial_plan": 0.752656399999978,
+            "native_owner_index": 0.015464299998711795,
+            "map_index": 0.0005169999931240454,
+            "total": 2.2596477000042796
+          },
+          "cpu": 2.34375,
+          "peak_MiB": 276.80078125,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 4,
+      "wall": 3.136828799993964,
+      "checkout_and_copy": 0.146816199994646,
+      "checkout_per_worker": [
+        0.14491139999881852,
+        0.1350735000014538,
+        0.14487360000202898,
+        0.1332135999982711
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.4453872999874875,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.022989199991570786,
+            "carrier": {
+              "native_inputs": 0.4825245000101859,
+              "saved_artifacts": 0.4657983999932185,
+              "symbols_and_sources": 0.12428230000659823
+            },
+            "initial_plan": 0.028021199992508627,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.00035620000562630594,
+            "total": 1.132672099993215
+          },
+          "cpu": 0.828125,
+          "peak_MiB": 276.48828125,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 1.7340070999925956,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.02278330000990536,
+            "carrier": {
+              "native_inputs": 0.38852720000431873,
+              "saved_artifacts": 0.5296496999944793,
+              "symbols_and_sources": 0.12152909999713302
+            },
+            "initial_plan": 0.25562759999593254,
+            "native_owner_index": 5.00003807246685e-07,
+            "map_index": 0.0004358000005595386,
+            "total": 1.4575392000115244
+          },
+          "cpu": 1.453125,
+          "peak_MiB": 276.51171875,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 2,
+          "worker": 2,
+          "wall": 1.7885112999938428,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.02584529999876395,
+            "carrier": {
+              "native_inputs": 0.3840263000020059,
+              "saved_artifacts": 0.5687888999964343,
+              "symbols_and_sources": 0.12759689999802504
+            },
+            "initial_plan": 0.25123449999955483,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.0004304999893065542,
+            "total": 1.5092230000009295
+          },
+          "cpu": 1.453125,
+          "peak_MiB": 276.2734375,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 3,
+          "wall": 2.988062499993248,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.15061070000228938,
+            "carrier": {
+              "native_inputs": 0.34234650000871625,
+              "saved_artifacts": 0.5006665999972029,
+              "symbols_and_sources": 0.12723270000424236
+            },
+            "initial_plan": 0.883102499996312,
+            "native_owner_index": 0.019037699996260926,
+            "map_index": 0.0005939999973634258,
+            "total": 2.7224903000023915
+          },
+          "cpu": 2.59375,
+          "peak_MiB": 276.94140625,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 1,
+      "wall": 6.727790699995239,
+      "checkout_and_copy": 0.10127719999582041,
+      "checkout_per_worker": [
+        0.1008647000126075
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.2703423999919323,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.03158209999674,
+            "carrier": {
+              "native_inputs": 0.4185641999938525,
+              "saved_artifacts": 0.26924990001134574,
+              "symbols_and_sources": 0.1799787999916589
+            },
+            "initial_plan": 0.04983199998969212,
+            "native_owner_index": 7.00005330145359e-07,
+            "map_index": 0.0004900000058114529,
+            "total": 0.959656899998663
+          },
+          "cpu": 1.03125,
+          "peak_MiB": 276.73046875,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 1,
+          "worker": 0,
+          "wall": 1.30559849999554,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.024892899993574247,
+            "carrier": {
+              "native_inputs": 0.3322256999963429,
+              "saved_artifacts": 0.23909989999083336,
+              "symbols_and_sources": 0.11170700000366196
+            },
+            "initial_plan": 0.22418190000462346,
+            "native_owner_index": 6.999907782301307e-07,
+            "map_index": 0.00042810000013560057,
+            "total": 1.0317548000020906
+          },
+          "cpu": 1.109375,
+          "peak_MiB": 276.328125,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.4134839000034845,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.027962699998170137,
+            "carrier": {
+              "native_inputs": 0.38669739999750163,
+              "saved_artifacts": 0.27672789999633096,
+              "symbols_and_sources": 0.12441730000136886
+            },
+            "initial_plan": 0.24465860000054818,
+            "native_owner_index": 1.2999953469261527e-06,
+            "map_index": 0.0006668999994872138,
+            "total": 1.1796852999978
+          },
+          "cpu": 1.375,
+          "peak_MiB": 276.53125,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 0,
+          "wall": 2.636459900008049,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.16416790000221226,
+            "carrier": {
+              "native_inputs": 0.32865830000082497,
+              "saved_artifacts": 0.23371129999577533,
+              "symbols_and_sources": 0.10533660001237877
+            },
+            "initial_plan": 0.7938342999987071,
+            "native_owner_index": 0.016362199996365234,
+            "map_index": 0.0005974999949103221,
+            "total": 2.3682871000055457
+          },
+          "cpu": 2.46875,
+          "peak_MiB": 276.69921875,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    },
+    {
+      "workers": 2,
+      "wall": 4.368492499997956,
+      "checkout_and_copy": 0.10417740000411868,
+      "checkout_per_worker": [
+        0.10351760000048671,
+        0.10049690000596456
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.166178100000252,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.03916359999857377,
+            "carrier": {
+              "native_inputs": 0.4795929999963846,
+              "saved_artifacts": 0.25705139999627136,
+              "symbols_and_sources": 0.11511980000068434
+            },
+            "initial_plan": 0.03001869999570772,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.00034579999919515103,
+            "total": 0.9302826999919489
+          },
+          "cpu": 0.6875,
+          "peak_MiB": 276.56640625,
+          "decisions": 1,
+          "bindings": 3
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.5081103999982588,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.03639990001101978,
+            "carrier": {
+              "native_inputs": 0.4322344999964116,
+              "saved_artifacts": 0.2544655999954557,
+              "symbols_and_sources": 0.13265379999938887
+            },
+            "initial_plan": 0.22731820000626612,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.00038949999725446105,
+            "total": 1.2105328000034206
+          },
+          "cpu": 1.015625,
+          "peak_MiB": 276.46484375,
+          "decisions": 2,
+          "bindings": 16
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 1.51449909999792,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.028156400003354065,
+            "carrier": {
+              "native_inputs": 0.3681238000135636,
+              "saved_artifacts": 0.2577570999856107,
+              "symbols_and_sources": 0.11102740000933409
+            },
+            "initial_plan": 0.2512505000049714,
+            "native_owner_index": 5.999900167807937e-07,
+            "map_index": 0.001611100000445731,
+            "total": 1.2145065999939106
+          },
+          "cpu": 1.296875,
+          "peak_MiB": 276.4921875,
+          "decisions": 1,
+          "bindings": 16
+        },
+        {
+          "job": 3,
+          "worker": 1,
+          "wall": 2.748288100003265,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.19334249998792075,
+            "carrier": {
+              "native_inputs": 0.35566889999608975,
+              "saved_artifacts": 0.2413722999917809,
+              "symbols_and_sources": 0.12365250001312234
+            },
+            "initial_plan": 0.8447044999920763,
+            "native_owner_index": 0.014795499999308959,
+            "map_index": 0.0005241000035312027,
+            "total": 2.4945360999990953
+          },
+          "cpu": 2.453125,
+          "peak_MiB": 276.984375,
+          "decisions": 49,
+          "bindings": 132
+        }
+      ]
+    }
+  ]
+}

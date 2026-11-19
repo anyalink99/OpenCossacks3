@@ -1,0 +1,445 @@
+{
+  "base": "6b275dea",
+  "logical_cpus": 4,
+  "source_credit": 0,
+  "plans": {
+    "one": {
+      "plan_sha256": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+      "bindings": 3,
+      "witnessed": 3,
+      "verdicts": 1,
+      "gaps": []
+    },
+    "two": {
+      "plan_sha256": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+      "bindings": 16,
+      "witnessed": 16,
+      "verdicts": 2,
+      "gaps": []
+    },
+    "queue": {
+      "plan_sha256": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+      "bindings": 132,
+      "witnessed": 77,
+      "verdicts": 49,
+      "gaps": []
+    }
+  },
+  "jobs": [
+    [
+      26
+    ],
+    [
+      39
+    ],
+    [
+      26,
+      39
+    ],
+    []
+  ],
+  "summary": {
+    "1": {
+      "wall": 6.869040899997344,
+      "checkout": 0.10117919999174774,
+      "cpu": 6.078125,
+      "max_worker_MiB": 279.1484375
+    },
+    "2": {
+      "wall": 4.861298899995745,
+      "checkout": 0.1354879999998957,
+      "cpu": 6.546875,
+      "max_worker_MiB": 279.046875
+    },
+    "4": {
+      "wall": 3.4675836999958847,
+      "checkout": 0.17040109999652486,
+      "cpu": 6.4375,
+      "max_worker_MiB": 279.1875
+    }
+  },
+  "samples": [
+    {
+      "workers": 1,
+      "wall": 6.869040899997344,
+      "checkout_and_copy": 0.10117919999174774,
+      "checkout_per_worker": [
+        0.10035110000171699
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.2868263999989722,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.019436899994616397,
+            "carrier": {
+              "native_inputs": 0.335870499999146,
+              "saved_artifacts": 0.3848339000105625,
+              "symbols_and_sources": 0.15530319999379572
+            },
+            "initial_plan": 0.03846419999899808,
+            "native_owner_index": 5.00003807246685e-07,
+            "map_index": 0.000291600008495152,
+            "total": 0.9460409000021173
+          },
+          "cpu": 1.15625,
+          "peak_MiB": 278.97265625,
+          "decisions": 1,
+          "bindings": 3,
+          "profile": {
+            "hash_calls": 1000,
+            "hashed_bytes": 211372250,
+            "hash_time": 0.11614889992051758,
+            "proof_calls": 1,
+            "proof_time": 0.01013349999266211
+          }
+        },
+        {
+          "job": 1,
+          "worker": 0,
+          "wall": 1.4322708999970928,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.019635999997262843,
+            "carrier": {
+              "native_inputs": 0.33923300000606105,
+              "saved_artifacts": 0.27569989999756217,
+              "symbols_and_sources": 0.1217739999992773
+            },
+            "initial_plan": 0.25627699999313336,
+            "native_owner_index": 7.00005330145359e-07,
+            "map_index": 0.0003946000069845468,
+            "total": 1.1394455999979982
+          },
+          "cpu": 1.3125,
+          "peak_MiB": 279.0625,
+          "decisions": 1,
+          "bindings": 16,
+          "profile": {
+            "hash_calls": 1013,
+            "hashed_bytes": 224304962,
+            "hash_time": 0.11204520003229845,
+            "proof_calls": 1,
+            "proof_time": 0.12522240000544116
+          }
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.4134824999928242,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.023693099996307865,
+            "carrier": {
+              "native_inputs": 0.3224919000058435,
+              "saved_artifacts": 0.2717106999916723,
+              "symbols_and_sources": 0.13318319999962114
+            },
+            "initial_plan": 0.2483825999952387,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.00039820000529289246,
+            "total": 1.1251001999917207
+          },
+          "cpu": 1.203125,
+          "peak_MiB": 278.71484375,
+          "decisions": 2,
+          "bindings": 16,
+          "profile": {
+            "hash_calls": 1018,
+            "hashed_bytes": 224310631,
+            "hash_time": 0.10946670018893201,
+            "proof_calls": 2,
+            "proof_time": 0.12387880000460427
+          }
+        },
+        {
+          "job": 3,
+          "worker": 0,
+          "wall": 2.634591099995305,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.13569500000448897,
+            "carrier": {
+              "native_inputs": 0.3052214999916032,
+              "saved_artifacts": 0.2579602000041632,
+              "symbols_and_sources": 0.12255970000114758
+            },
+            "initial_plan": 0.8070984999940265,
+            "native_owner_index": 0.015734600005089305,
+            "map_index": 0.0005376999906729907,
+            "total": 2.325266500003636
+          },
+          "cpu": 2.40625,
+          "peak_MiB": 279.1484375,
+          "decisions": 49,
+          "bindings": 132,
+          "profile": {
+            "hash_calls": 1360,
+            "hashed_bytes": 352060657,
+            "hash_time": 0.16550710021692794,
+            "proof_calls": 38,
+            "proof_time": 0.20000410004286095
+          }
+        }
+      ]
+    },
+    {
+      "workers": 2,
+      "wall": 4.861298899995745,
+      "checkout_and_copy": 0.1354879999998957,
+      "checkout_per_worker": [
+        0.1322260000015376,
+        0.12942079998902045
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.2981704999983776,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.02841199999966193,
+            "carrier": {
+              "native_inputs": 0.33534679999866057,
+              "saved_artifacts": 0.4015696999995271,
+              "symbols_and_sources": 0.19717410000157543
+            },
+            "initial_plan": 0.04069259999960195,
+            "native_owner_index": 7.00005330145359e-07,
+            "map_index": 0.000382099999114871,
+            "total": 1.0167917000071611
+          },
+          "cpu": 1.015625,
+          "peak_MiB": 278.85546875,
+          "decisions": 1,
+          "bindings": 3,
+          "profile": {
+            "hash_calls": 1000,
+            "hashed_bytes": 211372250,
+            "hash_time": 0.10309759991650935,
+            "proof_calls": 1,
+            "proof_time": 0.011843699991004542
+          }
+        },
+        {
+          "job": 2,
+          "worker": 0,
+          "wall": 1.5800778999982867,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.023941599996760488,
+            "carrier": {
+              "native_inputs": 0.34802409999247175,
+              "saved_artifacts": 0.35856730000523385,
+              "symbols_and_sources": 0.15452169999480247
+            },
+            "initial_plan": 0.26178559999971185,
+            "native_owner_index": 3.00002284348011e-07,
+            "map_index": 0.00035349999961908907,
+            "total": 1.2893511000002036
+          },
+          "cpu": 1.390625,
+          "peak_MiB": 279.046875,
+          "decisions": 2,
+          "bindings": 16,
+          "profile": {
+            "hash_calls": 1018,
+            "hashed_bytes": 224310631,
+            "hash_time": 0.11180539995257277,
+            "proof_calls": 2,
+            "proof_time": 0.14075409999350086
+          }
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 1.7288877999963006,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.02179870000691153,
+            "carrier": {
+              "native_inputs": 0.4407169000041904,
+              "saved_artifacts": 0.3673877999972319,
+              "symbols_and_sources": 0.17330340000626165
+            },
+            "initial_plan": 0.3149940999865066,
+            "native_owner_index": 9.00006853044033e-07,
+            "map_index": 0.00047280000580940396,
+            "total": 1.4480607000004966
+          },
+          "cpu": 1.375,
+          "peak_MiB": 278.51953125,
+          "decisions": 1,
+          "bindings": 16,
+          "profile": {
+            "hash_calls": 1013,
+            "hashed_bytes": 224304962,
+            "hash_time": 0.10997430006682407,
+            "proof_calls": 1,
+            "proof_time": 0.1278292000060901
+          }
+        },
+        {
+          "job": 3,
+          "worker": 1,
+          "wall": 2.9961139999941224,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.23624699999345466,
+            "carrier": {
+              "native_inputs": 0.3448962999973446,
+              "saved_artifacts": 0.3372805000108201,
+              "symbols_and_sources": 0.16217299998970702
+            },
+            "initial_plan": 0.8873098000040045,
+            "native_owner_index": 0.01924670000153128,
+            "map_index": 0.0005301999917719513,
+            "total": 2.714684699996724
+          },
+          "cpu": 2.765625,
+          "peak_MiB": 278.70703125,
+          "decisions": 49,
+          "bindings": 132,
+          "profile": {
+            "hash_calls": 1360,
+            "hashed_bytes": 352060657,
+            "hash_time": 0.17785559975891374,
+            "proof_calls": 38,
+            "proof_time": 0.24473369999032002
+          }
+        }
+      ]
+    },
+    {
+      "workers": 4,
+      "wall": 3.4675836999958847,
+      "checkout_and_copy": 0.17040109999652486,
+      "checkout_per_worker": [
+        0.14322620000166353,
+        0.16895859999931417,
+        0.13893230000394396,
+        0.13956409999809694
+      ],
+      "jobs": [
+        {
+          "job": 0,
+          "worker": 0,
+          "wall": 1.6022929000027943,
+          "plan": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+          "timings": {
+            "ledger_and_forecast": 0.019025999994482845,
+            "carrier": {
+              "native_inputs": 0.4039152000041213,
+              "saved_artifacts": 0.6415762999968138,
+              "symbols_and_sources": 0.1348046999919461
+            },
+            "initial_plan": 0.03078859999368433,
+            "native_owner_index": 4.00003045797348e-07,
+            "map_index": 0.0004253000079188496,
+            "total": 1.2407918999961112
+          },
+          "cpu": 0.8125,
+          "peak_MiB": 278.671875,
+          "decisions": 1,
+          "bindings": 3,
+          "profile": {
+            "hash_calls": 1000,
+            "hashed_bytes": 211372250,
+            "hash_time": 0.10864520040922798,
+            "proof_calls": 1,
+            "proof_time": 0.009253600001102313
+          }
+        },
+        {
+          "job": 1,
+          "worker": 1,
+          "wall": 2.048104499990586,
+          "plan": "0ffd2041152efc2a7048bbbe4458ac9cc8cf1d3008c0d5b1c44cfd27876e013c",
+          "timings": {
+            "ledger_and_forecast": 0.021966000000247732,
+            "carrier": {
+              "native_inputs": 0.3980917999870144,
+              "saved_artifacts": 0.7491565000091214,
+              "symbols_and_sources": 0.13944220000121277
+            },
+            "initial_plan": 0.2726511000073515,
+            "native_owner_index": 7.999915396794677e-07,
+            "map_index": 0.00047130000893957913,
+            "total": 1.7329683999996632
+          },
+          "cpu": 1.484375,
+          "peak_MiB": 278.9609375,
+          "decisions": 1,
+          "bindings": 16,
+          "profile": {
+            "hash_calls": 1013,
+            "hashed_bytes": 224304962,
+            "hash_time": 0.1110443000216037,
+            "proof_calls": 1,
+            "proof_time": 0.1498518000007607
+          }
+        },
+        {
+          "job": 2,
+          "worker": 2,
+          "wall": 1.9619449000019813,
+          "plan": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+          "timings": {
+            "ledger_and_forecast": 0.02521389999310486,
+            "carrier": {
+              "native_inputs": 0.41044789999432396,
+              "saved_artifacts": 0.6332163000042783,
+              "symbols_and_sources": 0.12735080000129528
+            },
+            "initial_plan": 0.2958904999977676,
+            "native_owner_index": 6.00004568696022e-07,
+            "map_index": 0.0010020000045187771,
+            "total": 1.626479799990193
+          },
+          "cpu": 1.328125,
+          "peak_MiB": 279.1875,
+          "decisions": 2,
+          "bindings": 16,
+          "profile": {
+            "hash_calls": 1018,
+            "hashed_bytes": 224310631,
+            "hash_time": 0.13793149961566087,
+            "proof_calls": 2,
+            "proof_time": 0.1318023999920115
+          }
+        },
+        {
+          "job": 3,
+          "worker": 3,
+          "wall": 3.2930383999919286,
+          "plan": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+          "timings": {
+            "ledger_and_forecast": 0.1813521000003675,
+            "carrier": {
+              "native_inputs": 0.478250999993179,
+              "saved_artifacts": 0.49674529999902006,
+              "symbols_and_sources": 0.14979690000473056
+            },
+            "initial_plan": 0.9296792000095593,
+            "native_owner_index": 0.020942000002833083,
+            "map_index": 0.0014052999904379249,
+            "total": 2.981920699996408
+          },
+          "cpu": 2.8125,
+          "peak_MiB": 278.9375,
+          "decisions": 49,
+          "bindings": 132,
+          "profile": {
+            "hash_calls": 1360,
+            "hashed_bytes": 352060657,
+            "hash_time": 0.20947219998924993,
+            "proof_calls": 38,
+            "proof_time": 0.22059470001840964
+          }
+        }
+      ]
+    }
+  ]
+}

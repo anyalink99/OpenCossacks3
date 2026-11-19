@@ -1,0 +1,1830 @@
+{
+  "base": "6b275dea",
+  "queue": {
+    "plan_sha256": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+    "proofs": 38,
+    "decisions": 49,
+    "bindings": 132
+  },
+  "compiler": {
+    "literal_sections": [
+      "CODE",
+      "CODE",
+      "DATA"
+    ],
+    "membership_bounds": [
+      [
+        "cmp al, 0x4f"
+      ],
+      [
+        "cmp al, 0x47"
+      ],
+      [
+        "cmp al, 0x4f"
+      ]
+    ]
+  },
+  "library": [
+    {
+      "project": "GLScene",
+      "revision": "091",
+      "path": "decomp/recovered/pascal-glscene-math/2003/Geometry.pas",
+      "sha256": "41a082e2b6d3a539193b8f14927de926c72e8b342e551dd9ba8b26c232a58dac",
+      "reference_sha256": "1d09dcb9400423e2b894cb3d553b3b40c6f2c4ffe902ad27eb485687ab1b584e",
+      "adapted": true,
+      "component_notice": "GLScene source notice in decomp/recovered/pascal-glscene-math/2003/Geometry.pas",
+      "legie": null,
+      "definitions": [
+        {
+          "symbol": "Geometry.PointMake",
+          "va": 4858404,
+          "map_key": [
+            1,
+            "Geometry.PointMake",
+            0
+          ],
+          "compiled_va": 4227032,
+          "native_sha256": "c11dab80487157dd46a90490738486e4b81087fe60561d77107b82bd299e0ad1",
+          "name": "PointMake",
+          "line_start": 1475,
+          "line_end": 1485,
+          "pascal_only": true,
+          "prototype": "function PointMake(const x, y, z: Single) : TVector; overload;"
+        },
+        {
+          "symbol": "Geometry.PointMake",
+          "va": 4858436,
+          "map_key": [
+            1,
+            "Geometry.PointMake",
+            1
+          ],
+          "compiled_va": 4227064,
+          "native_sha256": "dfc47913ad781166296d5e224e06083c84273a4d07c666789986ca4477d4131b",
+          "name": "PointMake",
+          "line_start": 1485,
+          "line_end": 1495,
+          "pascal_only": true,
+          "prototype": "function PointMake(const v : TAffineVector) : TVector; overload;"
+        },
+        {
+          "symbol": "Geometry.SetVector",
+          "va": 4858492,
+          "map_key": [
+            1,
+            "Geometry.SetVector",
+            6
+          ],
+          "compiled_va": 4227120,
+          "native_sha256": "8ec7eb06c9d11849e15a60a335a8b99dd9e24433fe75fff465826315c07c2884",
+          "name": "SetVector",
+          "line_start": 1505,
+          "line_end": 1515,
+          "pascal_only": true,
+          "prototype": "procedure SetVector(var v : TVector; const av : TAffineVector; w : Single = 0);"
+        },
+        {
+          "symbol": "Geometry.SetVector",
+          "va": 4858524,
+          "map_key": [
+            1,
+            "Geometry.SetVector",
+            7
+          ],
+          "compiled_va": 4227152,
+          "native_sha256": "d797ee7d298eb460a5a4fe8e9e4c792372c5970858d1850e94904b8a4796fae6",
+          "name": "SetVector",
+          "line_start": 1515,
+          "line_end": 1526,
+          "pascal_only": true,
+          "prototype": "procedure SetVector(var v : TVector; const vSrc : TVector);"
+        },
+        {
+          "symbol": "Geometry.MakePoint",
+          "va": 4858548,
+          "map_key": [
+            1,
+            "Geometry.MakePoint",
+            0
+          ],
+          "compiled_va": 4227176,
+          "native_sha256": "21aee6d9d1278d05e550f3cb7144a44cfcbc84c51e1bdb52ad08f71a8c51c0a4",
+          "name": "MakePoint",
+          "line_start": 1526,
+          "line_end": 1536,
+          "pascal_only": true,
+          "prototype": "procedure MakePoint(var v : TVector; const x, y, z: Single);"
+        },
+        {
+          "symbol": "Geometry.AddVector",
+          "va": 4859000,
+          "map_key": [
+            1,
+            "Geometry.AddVector",
+            3
+          ],
+          "compiled_va": 4227852,
+          "native_sha256": "5dfe24a4d9d9845d5e0707ffb08fbbf2906373b4720af80995ae9cb70df2f164",
+          "name": "AddVector",
+          "line_start": 1897,
+          "line_end": 1906,
+          "pascal_only": true,
+          "prototype": "procedure AddVector(var v : TAffineVector; const f : Single);"
+        },
+        {
+          "symbol": "Geometry.Lerp",
+          "va": 4860780,
+          "map_key": [
+            1,
+            "Geometry.Lerp",
+            0
+          ],
+          "compiled_va": 4230252,
+          "native_sha256": "ac46bae64da068af63614969bd04e74a89b1720c8dfcac8589be3b7ee7aa2ccc",
+          "name": "Lerp",
+          "line_start": 2952,
+          "line_end": 2959,
+          "pascal_only": true,
+          "prototype": "function Lerp(const start, stop, t : Single) : Single;"
+        },
+        {
+          "symbol": "Geometry.VectorLerp",
+          "va": 4861360,
+          "map_key": [
+            1,
+            "Geometry.VectorLerp",
+            2
+          ],
+          "compiled_va": 4230720,
+          "native_sha256": "ab34c552059f908021249b23f0ac7b5f4ad1f1e21fa9d3cbf9fa322c231aeb0e",
+          "name": "VectorLerp",
+          "line_start": 3049,
+          "line_end": 3062,
+          "pascal_only": true,
+          "prototype": "function VectorLerp(const V1, V2: TVector; t: Single): TVector;"
+        },
+        {
+          "symbol": "Geometry.VectorAngleLerp",
+          "va": 4861560,
+          "map_key": [
+            1,
+            "Geometry.VectorAngleLerp",
+            0
+          ],
+          "compiled_va": 4230924,
+          "native_sha256": "492082a1d5f74947a958266484b36189d397753fddbac678c70892f3cc7a8edc",
+          "name": "VectorAngleLerp",
+          "line_start": 3106,
+          "line_end": 3128,
+          "pascal_only": true,
+          "prototype": "function VectorAngleLerp(const v1, v2 : TAffineVector; t : Single) : TAffineVector;"
+        },
+        {
+          "symbol": "Geometry.VectorArrayLerp",
+          "va": 4861916,
+          "map_key": [
+            1,
+            "Geometry.VectorArrayLerp",
+            0
+          ],
+          "compiled_va": 4231320,
+          "native_sha256": "49a567ed8045bd572eb71903fd6c6487354b90e84fc0fec8c2717296ee4759f3",
+          "name": "VectorArrayLerp",
+          "line_start": 3188,
+          "line_end": 3207,
+          "pascal_only": true,
+          "prototype": "procedure VectorArrayLerp(const src1, src2 : PVectorArray; t : Single; n : Integer; dest : PVectorArray);"
+        },
+        {
+          "symbol": "Geometry.VectorArrayLerp",
+          "va": 4862272,
+          "map_key": [
+            1,
+            "Geometry.VectorArrayLerp",
+            1
+          ],
+          "compiled_va": 4231676,
+          "native_sha256": "c5225a32b8ec0537d8b3b30563879b94d1845fce05b1a2145d997633a3e2ee5b",
+          "name": "VectorArrayLerp",
+          "line_start": 3269,
+          "line_end": 3287,
+          "pascal_only": true,
+          "prototype": "procedure VectorArrayLerp(const src1, src2 : PAffineVectorArray; t : Single; n : Integer; dest : PAffineVectorArray);"
+        },
+        {
+          "symbol": "Geometry.VectorNorm",
+          "va": 4862524,
+          "map_key": [
+            1,
+            "Geometry.VectorNorm",
+            0
+          ],
+          "compiled_va": 4231936,
+          "native_sha256": "680e6ceb91e82bbb118dce12d0e904f4898526b955702bf91bfaf731c4e8131b",
+          "name": "VectorNorm",
+          "line_start": 3395,
+          "line_end": 3402,
+          "pascal_only": true,
+          "prototype": "function VectorNorm(const x, y : Single) : Single;"
+        },
+        {
+          "symbol": "Geometry.ScaleVector",
+          "va": 4863588,
+          "map_key": [
+            1,
+            "Geometry.ScaleVector",
+            3
+          ],
+          "compiled_va": 4233036,
+          "native_sha256": "62ee6cefd750cf24766b879d87ded9e1005319a967d6b52f90a978d5945de22d",
+          "name": "ScaleVector",
+          "line_start": 4046,
+          "line_end": 4056,
+          "pascal_only": true,
+          "prototype": "procedure ScaleVector(var v : TVector; const factor : TVector);"
+        },
+        {
+          "symbol": "Geometry.VectorPerpendicular",
+          "va": 4864464,
+          "map_key": [
+            1,
+            "Geometry.VectorPerpendicular",
+            0
+          ],
+          "compiled_va": 4233692,
+          "native_sha256": "dea45e1cc6fcbd522b36f9ac3dcd01134ab2e2ce2899aa4d616e3ecddb6db865",
+          "name": "VectorPerpendicular",
+          "line_start": 4436,
+          "line_end": 4448,
+          "pascal_only": true,
+          "prototype": "function VectorPerpendicular(const V, N : TAffineVector) : TAffineVector;"
+        },
+        {
+          "symbol": "Geometry.VectorAbs",
+          "va": 4865300,
+          "map_key": [
+            1,
+            "Geometry.VectorAbs",
+            0
+          ],
+          "compiled_va": 4234380,
+          "native_sha256": "39d3da08c7aadfbac6b358d70335a8c35461476488b3fcd3c536c016c702a3d3",
+          "name": "VectorAbs",
+          "line_start": 4554,
+          "line_end": 4564,
+          "pascal_only": true,
+          "prototype": "function VectorAbs(const v : TVector) : TVector;"
+        },
+        {
+          "symbol": "Geometry.CreateScaleMatrix",
+          "va": 4865512,
+          "map_key": [
+            1,
+            "Geometry.CreateScaleMatrix",
+            0
+          ],
+          "compiled_va": 4234624,
+          "native_sha256": "555e7ef6085463d7b71107664383542bb61bd6ca3ec5cb27e50cf8771158a116",
+          "name": "CreateScaleMatrix",
+          "line_start": 4597,
+          "line_end": 4607,
+          "pascal_only": true,
+          "prototype": "function CreateScaleMatrix(const V: TAffineVector): TMatrix; register;"
+        },
+        {
+          "symbol": "Geometry.CreateTranslationMatrix",
+          "va": 4865548,
+          "map_key": [
+            1,
+            "Geometry.CreateTranslationMatrix",
+            0
+          ],
+          "compiled_va": 4234696,
+          "native_sha256": "9821f3879ef52e91bb7bb38d834a5377c943d5384922e1f3e57b61504f9eab95",
+          "name": "CreateTranslationMatrix",
+          "line_start": 4617,
+          "line_end": 4627,
+          "pascal_only": true,
+          "prototype": "function CreateTranslationMatrix(const V: TAffineVector): TMatrix; register;"
+        },
+        {
+          "symbol": "Geometry.CreateScaleAndTranslationMatrix",
+          "va": 4865584,
+          "map_key": [
+            1,
+            "Geometry.CreateScaleAndTranslationMatrix",
+            0
+          ],
+          "compiled_va": 4234768,
+          "native_sha256": "4cb6121ea6e22564ee88270ca18fb293e0029adced1cb35d31b8c72d78a9e001",
+          "name": "CreateScaleAndTranslationMatrix",
+          "line_start": 4637,
+          "line_end": 4647,
+          "pascal_only": true,
+          "prototype": "function CreateScaleAndTranslationMatrix(const scale, offset : TVector): TMatrix; register;"
+        },
+        {
+          "symbol": "Geometry.CreateRotationMatrixX",
+          "va": 4865640,
+          "map_key": [
+            1,
+            "Geometry.CreateRotationMatrixX",
+            0
+          ],
+          "compiled_va": 4234824,
+          "native_sha256": "3d80fec087cedcfe0edc9a68ac7af8d4cdca47876b9422b4dc25043a5bf3010d",
+          "name": "CreateRotationMatrixX",
+          "line_start": 4647,
+          "line_end": 4660,
+          "pascal_only": true,
+          "prototype": "function CreateRotationMatrixX(const sine, cosine: Single) : TMatrix; register;"
+        },
+        {
+          "symbol": "Geometry.CreateRotationMatrixY",
+          "va": 4865708,
+          "map_key": [
+            1,
+            "Geometry.CreateRotationMatrixY",
+            0
+          ],
+          "compiled_va": 4234936,
+          "native_sha256": "3415c46780587e8537bf62b4107ee6c573bc54919aa24a2ac98cddb5e41e9083",
+          "name": "CreateRotationMatrixY",
+          "line_start": 4670,
+          "line_end": 4683,
+          "pascal_only": true,
+          "prototype": "function CreateRotationMatrixY(const sine, cosine: Single): TMatrix; register;"
+        },
+        {
+          "symbol": "Geometry.CreateRotationMatrixZ",
+          "va": 4865776,
+          "map_key": [
+            1,
+            "Geometry.CreateRotationMatrixZ",
+            0
+          ],
+          "compiled_va": 4235048,
+          "native_sha256": "ca6b3fbfb77f214497e222d4a1ada2a31c64097deca792e1de39a8a59e04d635",
+          "name": "CreateRotationMatrixZ",
+          "line_start": 4693,
+          "line_end": 4706,
+          "pascal_only": true,
+          "prototype": "function CreateRotationMatrixZ(const sine, cosine: Single): TMatrix; register;"
+        },
+        {
+          "symbol": "Geometry.CalcPlaneNormal",
+          "va": 4871836,
+          "map_key": [
+            1,
+            "Geometry.CalcPlaneNormal",
+            1
+          ],
+          "compiled_va": 4241220,
+          "native_sha256": "3d726a8993d55c5122e2021d1a6c3b72b8694b248711115eed26ab0f4719ea2f",
+          "name": "CalcPlaneNormal",
+          "line_start": 5553,
+          "line_end": 5565,
+          "pascal_only": true,
+          "prototype": "procedure CalcPlaneNormal(const p1, p2, p3 : TAffineVector; var vr : TAffineVector);"
+        },
+        {
+          "symbol": "Geometry.CalcPlaneNormal",
+          "va": 4871908,
+          "map_key": [
+            1,
+            "Geometry.CalcPlaneNormal",
+            2
+          ],
+          "compiled_va": 4241292,
+          "native_sha256": "e2c340faedc442b9000229552df5665da65d47117f4a73074365933022aca29e",
+          "name": "CalcPlaneNormal",
+          "line_start": 5565,
+          "line_end": 5577,
+          "pascal_only": true,
+          "prototype": "procedure CalcPlaneNormal(const p1, p2, p3 : TVector; var vr : TAffineVector); overload;"
+        },
+        {
+          "symbol": "Geometry.PlaneMake",
+          "va": 4872068,
+          "map_key": [
+            1,
+            "Geometry.PlaneMake",
+            2
+          ],
+          "compiled_va": 4241452,
+          "native_sha256": "9afc682025eb075278c8d7eae1f3621651d0823990ea73be6847662833e9e2cd",
+          "name": "PlaneMake",
+          "line_start": 5593,
+          "line_end": 5601,
+          "pascal_only": true,
+          "prototype": "function PlaneMake(const p1, p2, p3 : TAffineVector) : THmgPlane;"
+        },
+        {
+          "symbol": "Geometry.QuaternionFromAngleAxis",
+          "va": 4874396,
+          "map_key": [
+            1,
+            "Geometry.QuaternionFromAngleAxis",
+            0
+          ],
+          "compiled_va": 4244596,
+          "native_sha256": "1a3bf80b80271c79232818067b080a649fd147c219febb3c3696fe23e746bf68",
+          "name": "QuaternionFromAngleAxis",
+          "line_start": 6065,
+          "line_end": 6079,
+          "pascal_only": true,
+          "prototype": "function QuaternionFromAngleAxis(const angle  : Single; const axis : TAffineVector) : TQuaternion;"
+        },
+        {
+          "symbol": "Geometry.DegToRad",
+          "va": 4875448,
+          "map_key": [
+            1,
+            "Geometry.DegToRad",
+            0
+          ],
+          "compiled_va": 4246028,
+          "native_sha256": "87609e05fbdad1e0e4261a24241e4b0bb483e51bae087ec808f4a65bb78b67c1",
+          "name": "DegToRad",
+          "line_start": 6321,
+          "line_end": 6328,
+          "pascal_only": true,
+          "prototype": "function DegToRad(const Degrees: Extended): Extended;"
+        },
+        {
+          "symbol": "Geometry.NormalizeAngle",
+          "va": 4875568,
+          "map_key": [
+            1,
+            "Geometry.NormalizeAngle",
+            0
+          ],
+          "compiled_va": 4246148,
+          "native_sha256": "37269249e840595a398531fe4cf6d3b719b2c58131188cacd94941cea27e0611",
+          "name": "NormalizeAngle",
+          "line_start": 6367,
+          "line_end": 6378,
+          "pascal_only": true,
+          "prototype": "function NormalizeAngle(angle : Single) : Single;"
+        },
+        {
+          "symbol": "Geometry.NormalizeDegAngle",
+          "va": 4875708,
+          "map_key": [
+            1,
+            "Geometry.NormalizeDegAngle",
+            0
+          ],
+          "compiled_va": 4246288,
+          "native_sha256": "ffdbe0f73c6f5bd93cb47851bfa0d2d48202fe5cca45a996589a1a6e1fa5fca0",
+          "name": "NormalizeDegAngle",
+          "line_start": 6378,
+          "line_end": 6389,
+          "pascal_only": true,
+          "prototype": "function NormalizeDegAngle(angle : Single) : Single;"
+        },
+        {
+          "symbol": "Geometry.ArcCos",
+          "va": 4876156,
+          "map_key": [
+            1,
+            "Geometry.ArcCos",
+            0
+          ],
+          "compiled_va": 4246800,
+          "native_sha256": "171a64b9533156e2cc1a6b7581f243a3565ace3015b704c70c611524fbd4b56c",
+          "name": "ArcCos",
+          "line_start": 6551,
+          "line_end": 6558,
+          "pascal_only": true,
+          "prototype": "function ArcCos(const x : Extended): Extended;"
+        },
+        {
+          "symbol": "Geometry.ArcSin",
+          "va": 4876244,
+          "map_key": [
+            1,
+            "Geometry.ArcSin",
+            0
+          ],
+          "compiled_va": 4246888,
+          "native_sha256": "52d9c30013947f210d0de9a54a3af559cc9b488e9e12c3e39e859a8a9f795c4e",
+          "name": "ArcSin",
+          "line_start": 6576,
+          "line_end": 6583,
+          "pascal_only": true,
+          "prototype": "function ArcSin(const x : Extended) : Extended;"
+        },
+        {
+          "symbol": "Geometry.Sign",
+          "va": 4877048,
+          "map_key": [
+            1,
+            "Geometry.Sign",
+            0
+          ],
+          "compiled_va": 4248076,
+          "native_sha256": "6598a81e59c61e5577b6ecfeed946e19eb39ddb5afbdc88be35dfe20a0f70ac7",
+          "name": "Sign",
+          "line_start": 7099,
+          "line_end": 7110,
+          "pascal_only": true,
+          "prototype": "function Sign(x : Single) : Integer;"
+        },
+        {
+          "symbol": "Geometry.MaxFloat",
+          "va": 4877404,
+          "map_key": [
+            1,
+            "Geometry.MaxFloat",
+            7
+          ],
+          "compiled_va": 4249892,
+          "native_sha256": "ac035f1beac8bc883c7db118f456f91f75282f9c71af0e65512a9c2b158d7725",
+          "name": "MaxFloat",
+          "line_start": 7371,
+          "line_end": 7388,
+          "pascal_only": true,
+          "prototype": "function MaxFloat(const v1, v2, v3 : Single) : Single;"
+        },
+        {
+          "symbol": "Geometry.TriangleArea",
+          "va": 4877600,
+          "map_key": [
+            1,
+            "Geometry.TriangleArea",
+            0
+          ],
+          "compiled_va": 4250376,
+          "native_sha256": "cadec39898ea030aeed10c9b7078226cf1c59f3350db7e11d52af81c75d783e4",
+          "name": "TriangleArea",
+          "line_start": 7422,
+          "line_end": 7430,
+          "pascal_only": true,
+          "prototype": "function TriangleArea(const p1, p2, p3 : TAffineVector) : Single;"
+        },
+        {
+          "symbol": "Geometry.ClampValue",
+          "va": 4878024,
+          "map_key": [
+            1,
+            "Geometry.ClampValue",
+            1
+          ],
+          "compiled_va": 4251872,
+          "native_sha256": "eeb9438beb8e8cdf667cb8cf4c34b2b0f3f1ac7e3b2f10106e3ff8b0a002db62",
+          "name": "ClampValue",
+          "line_start": 7784,
+          "line_end": 7793,
+          "pascal_only": true,
+          "prototype": "function ClampValue(const aValue, aMin : Single) : Single; overload;"
+        },
+        {
+          "symbol": "Geometry.SphereVisibleRadius",
+          "va": 4881280,
+          "map_key": [
+            1,
+            "Geometry.SphereVisibleRadius",
+            0
+          ],
+          "compiled_va": 4255044,
+          "native_sha256": "1bba8baf78149fcb558916771163130b7a2da76e33f57eabf27509c83f2aba66",
+          "name": "SphereVisibleRadius",
+          "line_start": 8344,
+          "line_end": 8365,
+          "pascal_only": true,
+          "prototype": "function SphereVisibleRadius(distance, radius : Single) : Single;"
+        },
+        {
+          "symbol": "Geometry.IsVolumeClipped",
+          "va": 4883528,
+          "map_key": [
+            1,
+            "Geometry.IsVolumeClipped",
+            2
+          ],
+          "compiled_va": 4255496,
+          "native_sha256": "078f3baeb3d9c2c0bf1608a9259883d258b049d771405f3aea691a4c26e7261f",
+          "name": "IsVolumeClipped",
+          "line_start": 8420,
+          "line_end": 8430,
+          "pascal_only": true,
+          "prototype": "function IsVolumeClipped(const min, max : TAffineVector;"
+        },
+        {
+          "symbol": "Geometry.MakeReflectionMatrix",
+          "va": 4883616,
+          "map_key": [
+            1,
+            "Geometry.MakeReflectionMatrix",
+            0
+          ],
+          "compiled_va": 4256180,
+          "native_sha256": "cb02e0d68dbc009a13c4d7a871bddbeea4b82ed4d5eaf6174826957208e08b1c",
+          "name": "MakeReflectionMatrix",
+          "line_start": 8505,
+          "line_end": 8535,
+          "pascal_only": true,
+          "prototype": "function MakeReflectionMatrix(const planePoint, planeNormal : TAffineVector) : TMatrix;"
+        }
+      ]
+    },
+    {
+      "project": "GLScene",
+      "revision": "091",
+      "path": "decomp/recovered/pascal-glscene-math/2003/VectorTypes.pas",
+      "sha256": "4878f52398909e1f0280246cc019f6a070a67fd77ced61af49ad36fbee53ad27",
+      "reference_sha256": "4878f52398909e1f0280246cc019f6a070a67fd77ced61af49ad36fbee53ad27",
+      "adapted": false,
+      "component_notice": "GLScene source notice in decomp/recovered/pascal-glscene-math/2003/VectorTypes.pas",
+      "legie": null,
+      "definitions": []
+    },
+    {
+      "project": "GLScene",
+      "revision": "1000714",
+      "path": "decomp/recovered/pascal-glscene-math/2006/VectorGeometry.pas",
+      "sha256": "641940e1b05b13b7afbcd176bd15d6e58a294194ccae2151ad7a79bf02eb1224",
+      "reference_sha256": "1af7ed69714b33d1f2da820095ed35fb642bce5f2a907b255ac497d604e8c98a",
+      "adapted": true,
+      "component_notice": "GLScene source notice in decomp/recovered/pascal-glscene-math/2006/VectorGeometry.pas",
+      "legie": {
+        "revision": "b6131fe678fac32a0f58210763eefe79282fde9f",
+        "path": "glscene/Source/Base/VectorGeometry.pas",
+        "blob": "d730d733183ea05dab9700b51b06dbd109fa2a76",
+        "comparison": "normalized LF",
+        "license": "Mozilla Public License",
+        "notice": "glscene/Source/readme.htm",
+        "notice_blob": "e76745faf65dc0927816bbe6135ddf5f588281f0"
+      },
+      "definitions": [
+        {
+          "symbol": "VectorGeometry.VectorReflect",
+          "va": 4864528,
+          "map_key": [
+            1,
+            "VectorGeometry.VectorReflect",
+            0
+          ],
+          "compiled_va": 4233848,
+          "native_sha256": "5619858269ec04ff213b907e43d1d58c12289271bc89b47990fd2af5fc899cb9",
+          "name": "VectorReflect",
+          "line_start": 4593,
+          "line_end": 4600,
+          "pascal_only": true,
+          "prototype": "function VectorReflect(const V, N: TAffineVector): TAffineVector;"
+        },
+        {
+          "symbol": "VectorGeometry.CreateRotationMatrix",
+          "va": 4866112,
+          "map_key": [
+            1,
+            "VectorGeometry.CreateRotationMatrix",
+            1
+          ],
+          "compiled_va": 4235588,
+          "native_sha256": "93dcd4f99af1e72913f986042bf705ffad9814a16648b559dbcf3518af61d395",
+          "name": "CreateRotationMatrix",
+          "line_start": 4912,
+          "line_end": 4919,
+          "pascal_only": true,
+          "prototype": "function CreateRotationMatrix(const anAxis : TVector; angle : Single) : TMatrix;"
+        },
+        {
+          "symbol": "VectorGeometry.FastArcTan2",
+          "va": 4876360,
+          "map_key": [
+            1,
+            "VectorGeometry.FastArcTan2",
+            0
+          ],
+          "compiled_va": 4247348,
+          "native_sha256": "ff06925af0c11cce92150a1112adc386fb8d7d5c5eae4363ed6585980ad7cfc5",
+          "name": "FastArcTan2",
+          "line_start": 6843,
+          "line_end": 6864,
+          "pascal_only": true,
+          "prototype": "function FastArcTan2(y, x : Single) : Single;"
+        }
+      ]
+    },
+    {
+      "project": "GLScene",
+      "revision": "1000714",
+      "path": "decomp/recovered/pascal-glscene-math/2006/VectorTypes.pas",
+      "sha256": "a860daa09e8f6d399b665ecee7d86f30437d0b4b3032c6fb8751677edd39b2e4",
+      "reference_sha256": "a860daa09e8f6d399b665ecee7d86f30437d0b4b3032c6fb8751677edd39b2e4",
+      "adapted": false,
+      "component_notice": "GLScene source notice in decomp/recovered/pascal-glscene-math/2006/VectorTypes.pas",
+      "legie": {
+        "revision": "b6131fe678fac32a0f58210763eefe79282fde9f",
+        "path": "glscene/Source/Base/VectorTypes.pas",
+        "blob": "53bcbf4051caa6481281a7cd0c47aa408fd52812",
+        "comparison": "normalized LF",
+        "license": "Mozilla Public License",
+        "notice": "glscene/Source/readme.htm",
+        "notice_blob": "e76745faf65dc0927816bbe6135ddf5f588281f0"
+      },
+      "definitions": []
+    }
+  ],
+  "findings": {
+    "ComCtrls.TToolButton.SetDown": {
+      "symbol": "ComCtrls.TToolButton.SetDown",
+      "error": "unresolved_address_identity: 004c4e30 -> 008f39f0 (image_memory)",
+      "status": "verified operand and independent archived binding",
+      "controls": [
+        {
+          "archive": "vcl-setdown-20261118",
+          "site": {
+            "archive": "vcl-setdown-20261118",
+            "entry": 4564456,
+            "owner": "ComCtrls.TToolButton.SetDown",
+            "site": 4564521,
+            "field": 4564524,
+            "instruction": "mov edx, dword ptr [eax*4 + 0x8f39f0]",
+            "compiled_target": 5000752,
+            "kind": "image_memory",
+            "width": 0
+          },
+          "effect": {
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": "eax",
+            "segment": null,
+            "scale": 4
+          },
+          "witness_sha256": "37d5ccd8e442bf868f1c581a6afd39e40b7649f8f5fe75e90b81a90caee08750",
+          "basis": [
+            "compiled",
+            "native_access"
+          ]
+        }
+      ],
+      "source": {
+        "path": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+        "sha256": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+        "declaration_lines": [
+          16540
+        ]
+      },
+      "next_check": "Compare the table extent and every reachable index with the archived proof"
+    },
+    "Forms.HookHintHooks": {
+      "symbol": "Forms.HookHintHooks",
+      "error": "unresolved_address_identity: 004c6b6c -> 0090004c (image_memory)",
+      "status": "verified operand and independent archived binding",
+      "controls": [
+        {
+          "archive": "forms-hints-20261118",
+          "site": {
+            "archive": "forms-hints-20261118",
+            "entry": 4698188,
+            "owner": "Forms.HookHintHooks",
+            "site": 4698203,
+            "field": 4698205,
+            "instruction": "cmp dword ptr [0x90004c], 0",
+            "compiled_target": 5008236,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "3388e9c03cbc08cc84c01f8a953d6a2d547e53b70d649c10f17c13e1d2489dd1",
+          "basis": [
+            "HintHook"
+          ]
+        },
+        {
+          "archive": "forms-hints-20261118",
+          "site": {
+            "archive": "forms-hints-20261118",
+            "entry": 4698188,
+            "owner": "Forms.HookHintHooks",
+            "site": 4698233,
+            "field": 4698234,
+            "instruction": "mov dword ptr [0x90004c], eax",
+            "compiled_target": 5008236,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "write",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "3388e9c03cbc08cc84c01f8a953d6a2d547e53b70d649c10f17c13e1d2489dd1",
+          "basis": [
+            "HintHook"
+          ]
+        }
+      ],
+      "source": {
+        "path": "decomp/recovered/pascal-vcl-142/Forms.pas",
+        "sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+        "declaration_lines": [
+          6083
+        ]
+      },
+      "next_check": "Compare the declared cell and its independent producer or consumer before retry"
+    },
+    "Graphics.InitScreenLogPixels": {
+      "symbol": "Graphics.InitScreenLogPixels",
+      "error": "unresolved_address_identity: 004c689c -> 008ffd58 (image_memory)",
+      "status": "verified operand and independent archived binding",
+      "controls": [
+        {
+          "archive": "graphics-dpi-20261118",
+          "site": {
+            "archive": "graphics-dpi-20261118",
+            "entry": 4428192,
+            "owner": "Graphics.InitScreenLogPixels",
+            "site": 4428210,
+            "field": 4428211,
+            "instruction": "mov dword ptr [0x8ffd58], eax",
+            "compiled_target": 5007516,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "write",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "a0e5b7873e00d2a66cac09b005b561282d5991626774cae9296c323ddf7c8842",
+          "basis": [
+            "Graphics.ScreenLogPixels"
+          ]
+        }
+      ],
+      "source": {
+        "path": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+        "sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+        "declaration_lines": [
+          6716
+        ]
+      },
+      "next_check": "Compare the declared cell and its independent producer or consumer before retry"
+    },
+    "Controls.TControl.BeginDrag": {
+      "symbol": "Controls.TControl.BeginDrag",
+      "error": "unresolved_address_identity: 004c6b90 -> 0090008c (image_memory)",
+      "status": "verified operand and independent archived binding",
+      "controls": [
+        {
+          "archive": "controls-begin-drag-20261119",
+          "site": {
+            "archive": "controls-begin-drag-20261119",
+            "entry": 4768228,
+            "owner": "Controls.TControl.BeginDrag",
+            "site": 4768296,
+            "field": 4768298,
+            "instruction": "cmp dword ptr [0x90008c], 0",
+            "compiled_target": 5008272,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "348b3718c537f578b4eef9e86f6005662d5d49e09fb7d85f4c6814692b0f3ad3",
+          "basis": "Controls.DragControl Self equality"
+        },
+        {
+          "archive": "controls-begin-drag-20261119",
+          "site": {
+            "archive": "controls-begin-drag-20261119",
+            "entry": 4768228,
+            "owner": "Controls.TControl.BeginDrag",
+            "site": 4768305,
+            "field": 4768307,
+            "instruction": "cmp dword ptr [0x90008c], -1",
+            "compiled_target": 5008272,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "348b3718c537f578b4eef9e86f6005662d5d49e09fb7d85f4c6814692b0f3ad3",
+          "basis": "Controls.DragControl Self equality"
+        },
+        {
+          "archive": "controls-begin-drag-20261119",
+          "site": {
+            "archive": "controls-begin-drag-20261119",
+            "entry": 4768228,
+            "owner": "Controls.TControl.BeginDrag",
+            "site": 4768316,
+            "field": 4768317,
+            "instruction": "mov dword ptr [0x90008c], eax",
+            "compiled_target": 5008272,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "write",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "348b3718c537f578b4eef9e86f6005662d5d49e09fb7d85f4c6814692b0f3ad3",
+          "basis": "Controls.DragControl Self equality"
+        },
+        {
+          "archive": "controls-begin-drag-20261119",
+          "site": {
+            "archive": "controls-begin-drag-20261119",
+            "entry": 4768228,
+            "owner": "Controls.TControl.BeginDrag",
+            "site": 4768395,
+            "field": 4768397,
+            "instruction": "cmp dword ptr [0x90008c], -1",
+            "compiled_target": 5008272,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "348b3718c537f578b4eef9e86f6005662d5d49e09fb7d85f4c6814692b0f3ad3",
+          "basis": "Controls.DragControl Self equality"
+        }
+      ],
+      "source": {
+        "path": "decomp/recovered/pascal-vcl-142/Controls.pas",
+        "sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+        "declaration_lines": [
+          4131
+        ]
+      },
+      "next_check": "Compare the declared cell and its independent producer or consumer before retry"
+    },
+    "Dialogs.TFindDialog.MessageHook": {
+      "symbol": "Dialogs.TFindDialog.MessageHook",
+      "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)",
+      "status": "verified operand and independent archived binding",
+      "controls": [
+        {
+          "archive": "vcl-dialog-flags-main-instance-20261119",
+          "site": {
+            "archive": "vcl-dialog-flags-main-instance-20261119",
+            "entry": 4455632,
+            "owner": "Dialogs.TFindDialog.MessageHook",
+            "site": 4455661,
+            "field": 4455663,
+            "instruction": "cmp edx, dword ptr [0x8fff3c]",
+            "compiled_target": 5008000,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "f9aaac8bc3bf2cea4941dbbb6a3f89bd77c14d0f5f51964ba7bc2e099b337c99",
+          "basis": "Typed call and storage anchors for Dialogs.FindMsg"
+        }
+      ],
+      "source": {
+        "path": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+        "sha256": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+        "declaration_lines": [
+          1775
+        ]
+      },
+      "next_check": "Compare the declared cell and its independent producer or consumer before retry"
+    },
+    "WinHelpViewer.TWinHelpViewer.GetViewerName": {
+      "symbol": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+      "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)",
+      "status": "verified operand and independent archived binding",
+      "controls": [
+        {
+          "archive": "vcl-managed-storage-20261119",
+          "site": {
+            "archive": "vcl-managed-storage-20261119",
+            "entry": 4646444,
+            "owner": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+            "site": 4646449,
+            "field": 4646451,
+            "instruction": "mov edx, dword ptr [0x900020]",
+            "compiled_target": 5008196,
+            "kind": "image_memory",
+            "width": 4
+          },
+          "effect": {
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1
+          },
+          "witness_sha256": "0c108bbc7b407621385f847c53b886fcd3a1ce67ddb2b83e506a3be96062c4e3",
+          "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName"
+        }
+      ],
+      "source": {
+        "path": "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas",
+        "sha256": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa",
+        "declaration_lines": [
+          229
+        ]
+      },
+      "next_check": "Compare the declared cell and its independent producer or consumer before retry"
+    }
+  },
+  "text": {
+    "resource": [
+      {
+        "archive": "official-vcl-121",
+        "boundary": 4354,
+        "text": "Canvas does not allow drawing",
+        "encoding": "utf-16le",
+        "length_bytes": 58,
+        "native_va": 9791634,
+        "descriptor": 4388768,
+        "cell": 9420960,
+        "language": "0",
+        "referrers": [
+          {
+            "entry": 4402472,
+            "index_name": "FUN_00432d28",
+            "site": 4402515,
+            "field": 4402517,
+            "instruction": "mov ecx, dword ptr [0x8fc0a0]",
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "ambiguous_owner": false
+          }
+        ],
+        "descriptor_referrers": []
+      },
+      {
+        "archive": "official-vcl-142",
+        "boundary": 6060,
+        "text": "Canvas does not allow drawing",
+        "encoding": "utf-16le",
+        "length_bytes": 58,
+        "native_va": 9791634,
+        "descriptor": 4388768,
+        "cell": 9420960,
+        "language": "0",
+        "referrers": [
+          {
+            "entry": 4402472,
+            "index_name": "FUN_00432d28",
+            "site": 4402515,
+            "field": 4402517,
+            "instruction": "mov ecx, dword ptr [0x8fc0a0]",
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "ambiguous_owner": false
+          }
+        ],
+        "descriptor_referrers": []
+      }
+    ],
+    "ansi": [
+      {
+        "text": "Arial",
+        "encoding": "latin1",
+        "encoding_basis": "selected byte decoding",
+        "length_bytes": 5,
+        "native_va": 5500528,
+        "referrers": [
+          {
+            "entry": 5500176,
+            "index_name": "FUN_0053ed10",
+            "site": 5500347,
+            "field": 5500348,
+            "instruction": "mov edx, 0x53ee70",
+            "effect": "address",
+            "access_bytes": null,
+            "ambiguous_owner": false
+          }
+        ]
+      },
+      {
+        "text": "Arial",
+        "encoding": "latin1",
+        "encoding_basis": "selected byte decoding",
+        "length_bytes": 5,
+        "native_va": 5919000,
+        "referrers": [
+          {
+            "entry": 5918792,
+            "index_name": "FUN_005a5048",
+            "site": 5918831,
+            "field": 5918832,
+            "instruction": "mov edx, 0x5a5118",
+            "effect": "address",
+            "access_bytes": null,
+            "ambiguous_owner": false
+          }
+        ]
+      },
+      {
+        "text": "Arial",
+        "encoding": "latin1",
+        "encoding_basis": "selected byte decoding",
+        "length_bytes": 5,
+        "native_va": 5919672,
+        "referrers": [
+          {
+            "entry": 5919060,
+            "index_name": "FUN_005a5154",
+            "site": 5919121,
+            "field": 5919122,
+            "instruction": "mov ecx, 0x5a53b8",
+            "effect": "address",
+            "access_bytes": null,
+            "ambiguous_owner": false
+          }
+        ]
+      }
+    ]
+  },
+  "state": {
+    "hook_assignment": {
+      "site": 4698233,
+      "instruction": "mov dword ptr [0x90004c], eax",
+      "width": 4,
+      "target": 9437260,
+      "addressing": "absolute",
+      "value": {
+        "kind": "import_result",
+        "api": "SetWindowsHookEx",
+        "storage": "HintHook"
+      },
+      "fallthrough_conditions": [
+        {
+          "branch": 4698201,
+          "condition": "jne",
+          "taken_to": 4698301,
+          "test": {
+            "site": 4698194,
+            "instruction": "cmp byte ptr [eax + 0xa5], 0"
+          }
+        },
+        {
+          "branch": 4698210,
+          "condition": "jne",
+          "taken_to": 4698238,
+          "test": {
+            "site": 4698203,
+            "instruction": "cmp dword ptr [0x90004c], 0"
+          }
+        }
+      ]
+    },
+    "callers": {
+      "ComCtrls.TToolButton.SetDown": 4,
+      "Forms.HookHintHooks": 1,
+      "Graphics.InitScreenLogPixels": 0,
+      "Controls.TControl.BeginDrag": 6,
+      "Dialogs.TFindDialog.MessageHook": 0,
+      "WinHelpViewer.TWinHelpViewer.GetViewerName": 0
+    },
+    "unresolved": {
+      "ComCtrls.TToolButton.SetDown": [
+        {
+          "site": 4564471,
+          "reason": "unknown indirect write target"
+        }
+      ],
+      "Forms.HookHintHooks": [],
+      "Graphics.InitScreenLogPixels": [],
+      "Controls.TControl.BeginDrag": [
+        {
+          "site": 4768350,
+          "reason": "unknown indirect write target"
+        },
+        {
+          "site": 4768357,
+          "reason": "unknown indirect write target"
+        }
+      ],
+      "Dialogs.TFindDialog.MessageHook": [
+        {
+          "site": 4455696,
+          "reason": "unknown indirect write target"
+        },
+        {
+          "site": 4455726,
+          "reason": "unknown indirect write target"
+        },
+        {
+          "site": 4455799,
+          "reason": "unknown indirect write target"
+        },
+        {
+          "site": 4455806,
+          "reason": "unknown indirect write target"
+        },
+        {
+          "site": 4455811,
+          "reason": "unknown indirect write target"
+        },
+        {
+          "site": 4455842,
+          "reason": "unknown indirect write target"
+        }
+      ],
+      "WinHelpViewer.TWinHelpViewer.GetViewerName": []
+    }
+  },
+  "class_example": {
+    "archive": "official-vcl-121",
+    "boundary": 4422,
+    "kind": "native_class_reference_cell",
+    "compiled": 4679748,
+    "map_names": [],
+    "name": "TCustomForm",
+    "vmt": 4660696,
+    "rtti": [
+      4661360
+    ],
+    "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+  },
+  "inventory": {
+    "native_targets": 1162,
+    "proof_bodies": 176,
+    "map_checks": {
+      "official-vcl-121": 155,
+      "official-vcl-142": 4
+    },
+    "kinds": {
+      "unique_complete6byte_import_thunk_identity": 518,
+      "complete6byte_import_thunk_identity": 380,
+      "named_class_virtual_slot": 6962,
+      "retained_native_initialized_object_reference": 20,
+      "unique_complete_named_typed_initial_data": 6,
+      "retained_resource_import_cell": 91,
+      "native_class_reference_cell": 313,
+      "unique_complete_typed_constant": 2,
+      "named_global_unique_import_cell": 9
+    },
+    "multiple_named_views": 335,
+    "candidate_duplicate_storage": [],
+    "conflicting_storage_targets": [],
+    "storage_rows_without_map_name": {
+      "official-vcl-121": 169,
+      "official-vcl-142": 237
+    },
+    "initializers": 10,
+    "table": [
+      {
+        "name": "DownMessage",
+        "index": 0,
+        "site": 4564521,
+        "target": 9386480,
+        "offset": 0,
+        "width": 4,
+        "value": 1027
+      },
+      {
+        "name": "DownMessage",
+        "index": 1,
+        "site": 4564521,
+        "target": 9386484,
+        "offset": 4,
+        "width": 4,
+        "value": 1026
+      }
+    ],
+    "accepted_missing_full_span": {
+      "4293772": [
+        [
+          4293772,
+          4293784
+        ]
+      ],
+      "4635000": [
+        [
+          4635000,
+          4635001
+        ]
+      ],
+      "4771256": [
+        [
+          4771256,
+          4771257
+        ]
+      ],
+      "4860040": [
+        [
+          4860040,
+          4860116
+        ]
+      ],
+      "4915552": [
+        [
+          4915552,
+          4915564
+        ]
+      ],
+      "4980956": [
+        [
+          4980956,
+          4980964
+        ]
+      ],
+      "4982860": [
+        [
+          4982860,
+          4982868
+        ]
+      ],
+      "5021160": [
+        [
+          5021160,
+          5021168
+        ]
+      ],
+      "5024920": [
+        [
+          5024920,
+          5024928
+        ]
+      ],
+      "5027524": [
+        [
+          5027524,
+          5027533
+        ]
+      ],
+      "5030848": [
+        [
+          5030848,
+          5030857
+        ]
+      ],
+      "5031828": [
+        [
+          5031828,
+          5031868
+        ]
+      ],
+      "5045984": [
+        [
+          5045984,
+          5045994
+        ]
+      ],
+      "5116324": [
+        [
+          5116324,
+          5116495
+        ]
+      ],
+      "5158264": [
+        [
+          5158264,
+          5158272
+        ]
+      ],
+      "5161960": [
+        [
+          5161960,
+          5161966
+        ]
+      ],
+      "5165644": [
+        [
+          5165644,
+          5165655
+        ]
+      ],
+      "5165700": [
+        [
+          5165700,
+          5165708
+        ]
+      ],
+      "5212640": [
+        [
+          5212640,
+          5212649
+        ]
+      ],
+      "5307420": [
+        [
+          5307420,
+          5307430
+        ]
+      ],
+      "5307432": [
+        [
+          5307432,
+          5307442
+        ]
+      ],
+      "5330720": [
+        [
+          5330720,
+          5330732
+        ]
+      ],
+      "5334420": [
+        [
+          5334420,
+          5334428
+        ]
+      ],
+      "5354124": [
+        [
+          5354124,
+          5354136
+        ]
+      ],
+      "5354136": [
+        [
+          5354136,
+          5354144
+        ]
+      ],
+      "5489452": [
+        [
+          5489452,
+          5489472
+        ]
+      ],
+      "5532500": [
+        [
+          5532500,
+          5532546
+        ]
+      ],
+      "5577688": [
+        [
+          5577688,
+          5577815
+        ]
+      ],
+      "5595180": [
+        [
+          5595180,
+          5595188
+        ]
+      ],
+      "5622736": [
+        [
+          5622736,
+          5623134
+        ]
+      ],
+      "5658016": [
+        [
+          5658016,
+          5658087
+        ]
+      ],
+      "5670944": [
+        [
+          5670944,
+          5671129
+        ]
+      ],
+      "5677232": [
+        [
+          5677232,
+          5677413
+        ]
+      ],
+      "5745016": [
+        [
+          5745016,
+          5745024
+        ]
+      ],
+      "5952088": [
+        [
+          5952088,
+          5952096
+        ]
+      ],
+      "5953144": [
+        [
+          5953144,
+          5953268
+        ]
+      ],
+      "5979656": [
+        [
+          5979656,
+          5979667
+        ]
+      ],
+      "5980528": [
+        [
+          5980528,
+          5980541
+        ]
+      ],
+      "6198400": [
+        [
+          6198400,
+          6198415
+        ]
+      ],
+      "6218524": [
+        [
+          6218524,
+          6218554
+        ]
+      ],
+      "6588840": [
+        [
+          6588840,
+          6589291
+        ]
+      ],
+      "6833340": [
+        [
+          6833340,
+          6833366
+        ]
+      ],
+      "6836844": [
+        [
+          6836844,
+          6836887
+        ]
+      ],
+      "6859416": [
+        [
+          6859416,
+          6859523
+        ]
+      ],
+      "6860440": [
+        [
+          6860440,
+          6860477
+        ]
+      ],
+      "7011004": [
+        [
+          7011004,
+          7011067
+        ]
+      ],
+      "7045000": [
+        [
+          7045000,
+          7045133
+        ]
+      ],
+      "7059956": [
+        [
+          7059956,
+          7059977
+        ]
+      ],
+      "7261188": [
+        [
+          7261188,
+          7261196
+        ]
+      ],
+      "7358264": [
+        [
+          7358264,
+          7358295
+        ]
+      ],
+      "7369068": [
+        [
+          7369068,
+          7369078
+        ]
+      ],
+      "7369080": [
+        [
+          7369080,
+          7369091
+        ]
+      ],
+      "7373052": [
+        [
+          7373052,
+          7373162
+        ]
+      ],
+      "7435704": [
+        [
+          7435704,
+          7435712
+        ]
+      ],
+      "7547868": [
+        [
+          7547868,
+          7548300
+        ]
+      ],
+      "7623352": [
+        [
+          7623352,
+          7623374
+        ]
+      ],
+      "7769044": [
+        [
+          7769044,
+          7769095
+        ]
+      ],
+      "7922768": [
+        [
+          7922768,
+          7922775
+        ]
+      ],
+      "7922840": [
+        [
+          7922840,
+          7922848
+        ]
+      ],
+      "7938332": [
+        [
+          7938332,
+          7938435
+        ]
+      ],
+      "8070524": [
+        [
+          8070524,
+          8070571
+        ]
+      ],
+      "8224876": [
+        [
+          8224876,
+          8225130
+        ]
+      ],
+      "8230304": [
+        [
+          8230304,
+          8230321
+        ]
+      ],
+      "8388284": [
+        [
+          8388284,
+          8388293
+        ]
+      ],
+      "8503116": [
+        [
+          8503116,
+          8503316
+        ]
+      ],
+      "8518264": [
+        [
+          8518264,
+          8518302
+        ]
+      ],
+      "8522636": [
+        [
+          8522636,
+          8522644
+        ]
+      ],
+      "8582288": [
+        [
+          8582288,
+          8582349
+        ]
+      ],
+      "8675516": [
+        [
+          8675516,
+          8675526
+        ]
+      ],
+      "8849204": [
+        [
+          8849204,
+          8849392
+        ]
+      ],
+      "8852156": [
+        [
+          8852156,
+          8852168
+        ]
+      ],
+      "8976604": [
+        [
+          8976604,
+          8976624
+        ]
+      ],
+      "9019928": [
+        [
+          9019928,
+          9019946
+        ]
+      ],
+      "9055896": [
+        [
+          9055896,
+          9055930
+        ]
+      ],
+      "9057160": [
+        [
+          9057160,
+          9057269
+        ]
+      ],
+      "9071756": [
+        [
+          9071756,
+          9071766
+        ]
+      ],
+      "9075256": [
+        [
+          9075256,
+          9075267
+        ]
+      ],
+      "9079720": [
+        [
+          9079720,
+          9079734
+        ]
+      ],
+      "9128800": [
+        [
+          9128800,
+          9129155
+        ]
+      ],
+      "9293128": [
+        [
+          9293128,
+          9293137
+        ]
+      ]
+    },
+    "installed_without_ledger_entry": 94
+  },
+  "negative": {
+    "wrong_text": "Resource witness differs",
+    "changed_source": "Changed adapted file decomp/recovered/pascal-glscene-math/2006/VectorGeometry.pas",
+    "substituted_map_rejected": true,
+    "wrong_operand_rejected": true,
+    "injected_duplicate_reported": true
+  }
+}
