@@ -1,0 +1,64 @@
+{
+  "bodies": [
+    {
+      "symbol": "TntControls.TWinControlTrap.SubClassWindowProc",
+      "va": 9318776,
+      "size": 47,
+      "native_sha256": "8701bbc5696319a4a359c62e8890cd9f0c533e8c74b4db41eb2d83603ca26477",
+      "native_chunks": [
+        {
+          "start": 9318776,
+          "end": 9318823
+        }
+      ],
+      "native_bound": 9318824,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure TWinControlTrap.SubClassWindowProc;"
+    },
+    {
+      "symbol": "TntControls.TWinControlTrap.SubClassControl",
+      "va": 9318824,
+      "size": 186,
+      "native_sha256": "0e6d18711920d1231d6c18be69adf3f1feb71a9e782c1997fa45d9d2afadacaa",
+      "native_chunks": [
+        {
+          "start": 9318824,
+          "end": 9319010
+        }
+      ],
+      "native_bound": 9319012,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure TWinControlTrap.SubClassControl(Params_Caption: PAnsiChar);"
+    },
+    {
+      "symbol": "TntControls.FindOrCreateWinControlTrap",
+      "va": 9320252,
+      "size": 97,
+      "native_sha256": "cebf0acf8176dac4d2cca97fb11ff10343b8a8729c0b06d893d4c91872c84e66",
+      "native_chunks": [
+        {
+          "start": 9320252,
+          "end": 9320349
+        }
+      ],
+      "native_bound": 9320352,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "function FindOrCreateWinControlTrap(Control: TWinControl): TWinControlTrap;"
+    },
+    {
+      "symbol": "TntControls.GetObjectInstance",
+      "va": 9320504,
+      "size": 25,
+      "native_sha256": "a3a48090cce826b986c61e55ed5c3d61f775e172d859bf07563bfb1dda8e15b2",
+      "native_chunks": [
+        {
+          "start": 9320504,
+          "end": 9320529
+        }
+      ],
+      "native_bound": 9320532,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "function GetObjectInstance(Control: TWinControl): Pointer;"
+    }
+  ]
+}
