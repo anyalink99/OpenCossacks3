@@ -1,0 +1,100 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4592546,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9087146,
+        "native_vmt": 9086604,
+        "property": "ActiveLineColor",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "5ca5ad72ca695ca2bb5d8ded6d5ac42817c0e75ed3ef24ccea6696ece3ce5eaf",
+      "native_upper": 9112332,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetActiveLineColor(Value: TColor);",
+        "end_line": 3900,
+        "file": "SynEdit.pas",
+        "first_line": 3891
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetActiveLineColor",
+      "va": 9112304
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4592692,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9087292,
+        "native_vmt": 9086604,
+        "property": "Font",
+        "property_type": [
+          7,
+          "TFont"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "0ef6f08af75e638db4647c19e57c3ea1711215790aee384f9eae62712ca5f6e3",
+      "native_upper": 9112596,
+      "size": 261,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetFont(const Value: TFont);\n\n\nvar\n  DC: HDC;\n  Save: THandle;\n  Metrics: TTextMetric;\n  AveCW, MaxCW: Integer;",
+        "end_line": 3943,
+        "file": "SynEdit.pas",
+        "first_line": 3900
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetFont",
+      "va": 9112332
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4593844,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088444,
+        "native_vmt": 9086604,
+        "property": "HideSelection",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "c03b60380af4a9cbb868103b7ed2f09b4108882e943efcb189aac4b7574244cd",
+      "native_upper": 9130916,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetHideSelection(const Value: boolean);",
+        "end_line": 6278,
+        "file": "SynEdit.pas",
+        "first_line": 6269
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetHideSelection",
+      "va": 9130896
+    }
+  ]
+}
