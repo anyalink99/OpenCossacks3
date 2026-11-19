@@ -68,6 +68,15 @@ def safe_path(project, name):
 
 def unpack(read):
     """Resolve only explicitly declared references; all proof objects stay opaque."""
+    return _unpack(read, only_pascal=False)
+
+
+def pascal_parts(project):
+    """Read the compiler layer and its shared lists; the caller attests it against the monolith."""
+    return _unpack(lambda name: safe_path(project, name).read_bytes(), only_pascal=True)
+
+
+def _unpack(read, only_pascal):
     index_bytes = read(INDEX)
     require(len(index_bytes) <= LIMIT, 'Manifest index exceeds size budget')
     index = parse(index_bytes)
@@ -97,6 +106,11 @@ def unpack(read):
                 value[field] = resolve(value[field])
                 require(isinstance(value[field], list), 'Invalid shared ' + field)
         return value
+
+    if only_pascal:
+        require(isinstance(index['expanded_sha256'], str) and re.fullmatch('[0-9a-f]{64}', index['expanded_sha256']),
+                'Invalid expanded manifest hash')
+        return layer(index['pascal']), index['expanded_sha256']
 
     result = resolve(index['base'])
     require(isinstance(result, dict) and not {'pascal', 'pascal_layers'} & result.keys(), 'Invalid manifest base')

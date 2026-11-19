@@ -1,0 +1,528 @@
+{
+  "reference": "118a7adf",
+  "receipt": "853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458",
+  "profile": {
+    "samples": [
+      {
+        "read": 0.03638590000628028,
+        "sha256": 0.07798760000150651,
+        "decode": 0.024540099999285303,
+        "parse": 0.3706010000023525
+      },
+      {
+        "read": 0.04014399999869056,
+        "sha256": 0.05774670001119375,
+        "decode": 0.02403079999203328,
+        "parse": 0.3551757999957772
+      },
+      {
+        "read": 0.0351407999987714,
+        "sha256": 0.059544000003370456,
+        "decode": 0.025742199999513105,
+        "parse": 0.35986810000031255
+      },
+      {
+        "read": 0.04651640000520274,
+        "sha256": 0.06171679998806212,
+        "decode": 0.019976200012024492,
+        "parse": 0.35134649999963585
+      },
+      {
+        "read": 0.03358770000340883,
+        "sha256": 0.0573928999947384,
+        "decode": 0.02032619999954477,
+        "parse": 0.35177670000121
+      },
+      {
+        "read": 0.03546100000676233,
+        "sha256": 0.059283299997332506,
+        "decode": 0.019748599996091798,
+        "parse": 0.3531094999925699
+      },
+      {
+        "read": 0.03426760000002105,
+        "sha256": 0.058337599999504164,
+        "decode": 0.020085100011783652,
+        "parse": 0.34178229999088217
+      }
+    ],
+    "bytes": 133286600,
+    "digest": "c0f6fdcd5873c28d4620d2805ac37376b5b4e6b177451a5211066cdd18c72013",
+    "top_level": [
+      "pascal"
+    ],
+    "pascal_fields": [
+      "claim",
+      "compiler",
+      "compiler_sha256",
+      "compiler_support",
+      "functions",
+      "libraries",
+      "library_directory",
+      "skipped",
+      "sources"
+    ],
+    "settings_sha256": "67c8c51a687720c82189f8b0e1320b433285ed4f351b0be1e19f047c882a57da"
+  },
+  "samples": [
+    {
+      "round": 0,
+      "families": 1,
+      "mode": "verified_cold",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 2.16482079999696,
+      "first": 2.097226799989585,
+      "last": 2.097226799989585,
+      "preparation": 1.826550000012503,
+      "bytes_hour": 88136.62544274701
+    },
+    {
+      "round": 0,
+      "families": 2,
+      "mode": "verified_cold",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.638285299995914,
+      "first": 2.4520932000014,
+      "last": 2.5638566999987233,
+      "preparation": 1.9434783000033349,
+      "bytes_hour": 1060234.0846171307
+    },
+    {
+      "round": 1,
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.7684454999980517,
+      "first": 1.702817800003686,
+      "last": 1.702817800003686,
+      "preparation": 1.358301100000972,
+      "bytes_hour": 107891.36560906752
+    },
+    {
+      "round": 1,
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.1669747999985702,
+      "first": 1.1030901000049198,
+      "last": 1.1030901000049198,
+      "preparation": 0.822947299995576,
+      "bytes_hour": 163499.674543301
+    },
+    {
+      "round": 1,
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.0099858999892604,
+      "first": 1.8929323999909684,
+      "last": 1.9395349999977043,
+      "preparation": 1.3544658000027994,
+      "bytes_hour": 1391651.5533840042
+    },
+    {
+      "round": 1,
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.4586479999998119,
+      "first": 1.3473605000035604,
+      "last": 1.3917450000008103,
+      "preparation": 0.8724103999993531,
+      "bytes_hour": 1917666.2224199127
+    },
+    {
+      "round": 2,
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.488618300005328,
+      "first": 1.3700699000037275,
+      "last": 1.4194789000030141,
+      "preparation": 0.8620699000020977,
+      "bytes_hour": 1879057.9156456618
+    },
+    {
+      "round": 2,
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.0366175999952247,
+      "first": 1.9100760000001173,
+      "last": 1.9547893999988446,
+      "preparation": 1.3659649000037462,
+      "bytes_hour": 1373453.7107047285
+    },
+    {
+      "round": 2,
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.2339379000040935,
+      "first": 1.160095300001558,
+      "last": 1.160095300001558,
+      "preparation": 0.8676943999889772,
+      "bytes_hour": 154626.9062643809
+    },
+    {
+      "round": 2,
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.7924173000064911,
+      "first": 1.7309842000104254,
+      "last": 1.7309842000104254,
+      "preparation": 1.3902070999902207,
+      "bytes_hour": 106448.42582098991
+    },
+    {
+      "round": 3,
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.7611310000065714,
+      "first": 1.694994300007238,
+      "last": 1.694994300007238,
+      "preparation": 1.3530113000015263,
+      "bytes_hour": 108339.47048759465
+    },
+    {
+      "round": 3,
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.1621673999907216,
+      "first": 1.0911099999939324,
+      "last": 1.0911099999939324,
+      "preparation": 0.8141689999902155,
+      "bytes_hour": 164176.00424992415
+    },
+    {
+      "round": 3,
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.112194899993483,
+      "first": 1.9795470999961253,
+      "last": 2.026114399996004,
+      "preparation": 1.4309401999926195,
+      "bytes_hour": 1324309.6079858115
+    },
+    {
+      "round": 3,
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.6685224000102608,
+      "first": 1.548134199998458,
+      "last": 1.5966365000058431,
+      "preparation": 1.0629084000102011,
+      "bytes_hour": 1676453.369749665
+    },
+    {
+      "round": 4,
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.587355399999069,
+      "first": 1.460887699999148,
+      "last": 1.5151484999951208,
+      "preparation": 0.9414237000019057,
+      "bytes_hour": 1762176.258701511
+    },
+    {
+      "round": 4,
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.104729500002577,
+      "first": 1.9683329999970738,
+      "last": 2.0229137999995146,
+      "preparation": 1.4091464999946766,
+      "bytes_hour": 1329006.8866315482
+    },
+    {
+      "round": 4,
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.3683236000069883,
+      "first": 1.289596500006155,
+      "last": 1.289596500006155,
+      "preparation": 0.9853151999996044,
+      "bytes_hour": 139440.69955310685
+    },
+    {
+      "round": 4,
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.8370799000113038,
+      "first": 1.764695700010634,
+      "last": 1.764695700010634,
+      "preparation": 1.4038374999945518,
+      "bytes_hour": 103860.47988376878
+    },
+    {
+      "round": 5,
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.8890131999942241,
+      "first": 1.8243833999877097,
+      "last": 1.8243833999877097,
+      "preparation": 1.4591233999963151,
+      "bytes_hour": 101005.11738117202
+    },
+    {
+      "round": 5,
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.187684899996384,
+      "first": 1.1127796999935526,
+      "last": 1.1127796999935526,
+      "preparation": 0.8326057999947807,
+      "bytes_hour": 160648.67036751995
+    },
+    {
+      "round": 5,
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.9838467999943532,
+      "first": 1.8701230000006035,
+      "last": 1.9148493999964558,
+      "preparation": 1.3362982999969972,
+      "bytes_hour": 1409987.9083445163
+    },
+    {
+      "round": 5,
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.4601297000044724,
+      "first": 1.338533500005724,
+      "last": 1.3899437000072794,
+      "preparation": 0.8379359999962617,
+      "bytes_hour": 1915720.2267657674
+    },
+    {
+      "round": 6,
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.4568582999927457,
+      "first": 1.3473882999969646,
+      "last": 1.3908411999873351,
+      "preparation": 0.8378410000004806,
+      "bytes_hour": 1920022.009013456
+    },
+    {
+      "round": 6,
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.0461290999955963,
+      "first": 1.92287639999995,
+      "last": 1.9737426999927266,
+      "preparation": 1.3731166000070516,
+      "bytes_hour": 1367069.1648958123
+    },
+    {
+      "round": 6,
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.236467900002026,
+      "first": 1.1631752999965101,
+      "last": 1.1631752999965101,
+      "preparation": 0.8931737999955658,
+      "bytes_hour": 154310.5162695185
+    },
+    {
+      "round": 6,
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.7907762999966508,
+      "first": 1.721602099991287,
+      "last": 1.721602099991287,
+      "preparation": 1.366344099995331,
+      "bytes_hour": 106545.97115248669
+    },
+    {
+      "round": 7,
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.7560611000080826,
+      "first": 1.6950380000052974,
+      "last": 1.6950380000052974,
+      "preparation": 1.3647673000086797,
+      "bytes_hour": 108652.25589196288
+    },
+    {
+      "round": 7,
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.19862650000141,
+      "first": 1.1332123000029242,
+      "last": 1.1332123000029242,
+      "preparation": 0.8610455000016373,
+      "bytes_hour": 159182.19728979425
+    },
+    {
+      "round": 7,
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.0033026000019163,
+      "first": 1.886351300010574,
+      "last": 1.9378282000106992,
+      "preparation": 1.3369727000099374,
+      "bytes_hour": 1396294.2992223562
+    },
+    {
+      "round": 7,
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.4663990000117337,
+      "first": 1.3573558000061894,
+      "last": 1.4008854999992764,
+      "preparation": 0.8638950000022305,
+      "bytes_hour": 1907529.942381042
+    }
+  ],
+  "summary": [
+    {
+      "families": 1,
+      "mode": "full_reference",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.7907762999966508,
+      "first": 1.721602099991287,
+      "last": 1.721602099991287,
+      "preparation": 1.366344099995331,
+      "bytes_hour": 106545.97115248669
+    },
+    {
+      "families": 1,
+      "mode": "verified_cold",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 2.16482079999696,
+      "first": 2.097226799989585,
+      "last": 2.097226799989585,
+      "preparation": 1.826550000012503,
+      "bytes_hour": 88136.62544274701
+    },
+    {
+      "families": 1,
+      "mode": "verified_hit",
+      "attempts": 1,
+      "bytes": 53,
+      "wall": 1.19862650000141,
+      "first": 1.1332123000029242,
+      "last": 1.1332123000029242,
+      "preparation": 0.8610455000016373,
+      "bytes_hour": 159182.19728979425
+    },
+    {
+      "families": 2,
+      "mode": "full_reference",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.0366175999952247,
+      "first": 1.9100760000001173,
+      "last": 1.9547893999988446,
+      "preparation": 1.3659649000037462,
+      "bytes_hour": 1373453.7107047285
+    },
+    {
+      "families": 2,
+      "mode": "verified_cold",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 2.638285299995914,
+      "first": 2.4520932000014,
+      "last": 2.5638566999987233,
+      "preparation": 1.9434783000033349,
+      "bytes_hour": 1060234.0846171307
+    },
+    {
+      "families": 2,
+      "mode": "verified_hit",
+      "attempts": 2,
+      "bytes": 777,
+      "wall": 1.4663990000117337,
+      "first": 1.3573558000061894,
+      "last": 1.4008854999992764,
+      "preparation": 0.8638950000022305,
+      "bytes_hour": 1907529.942381042
+    }
+  ],
+  "full_queue": {
+    "candidates": 49,
+    "matches": 38,
+    "bytes": 3793,
+    "waiting": 9,
+    "ineligible": 2
+  },
+  "real_controls": {
+    "unchanged": "verified_hit",
+    "reformatted": "verified_cold",
+    "local_edit": "full_manifest_differs",
+    "compiler_refused": "Compiler/library input changed",
+    "part_refused": "Manifest part hash mismatch"
+  },
+  "remaining": [
+    {
+      "native_index_read_and_parse": 0.12857409998832736,
+      "settings": 0.07153240000479855,
+      "compiler_context": 0.20882679999340326
+    },
+    {
+      "native_index_read_and_parse": 0.13606620000791736,
+      "settings": 0.10362439999880735,
+      "compiler_context": 0.2674449999904027
+    },
+    {
+      "native_index_read_and_parse": 0.14239399999496527,
+      "settings": 0.10994550000759773,
+      "compiler_context": 0.23976810000021942
+    }
+  ]
+}

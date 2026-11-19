@@ -210,7 +210,14 @@ class Carrier:
         # so its original image/hash/manifest checks and other verifier modules stay intact.
         native_reader=v.load('_prebind_native_inputs',Path(v.s.base.p.__file__))
         native_reader.load_pe=load_indexed_pe
-        native,self.index,m,pins=native_reader.inputs()
+        from recovery_manifest_view import for_carrier
+        project=native_reader.ROOT/'recovered'
+        manifest_path=project/'project.json'
+        read_full=native_reader.read
+        # inputs() still hashes the complete file. Resolve its Pascal fields after we have that digest.
+        native_reader.read=lambda path: None if path==manifest_path else read_full(path)
+        native,self.index,_,pins=native_reader.inputs()
+        m,self.manifest_mode=for_carrier(project,pins['manifest_sha256'],ROOT/'.local/prebind-manifest-cache')
         self.frozen=read(forms.FROZEN)
         require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
         native_done=perf_counter()
@@ -349,6 +356,7 @@ def run(a):
     if evidence is not None:
         plan["family_priority"]=family_priority(families,plan)
     plan['producer_sha256']=a.receipt
+    plan['manifest_mode']=carrier.manifest_mode
     plan['source_credit']=0
     if queued:
         from recovery_queue_witnesses import JOBS, Witnesses
