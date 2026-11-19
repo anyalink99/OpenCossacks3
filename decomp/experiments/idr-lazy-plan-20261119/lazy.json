@@ -1,0 +1,787 @@
+{
+  "base": {
+    "candidates": {
+      "Controls.InitWndProc": {
+        "seconds": {
+          "pascal": 0.0021953999967081472
+        },
+        "facts": []
+      },
+      "Controls.GetDockSiteAtPos": {
+        "seconds": {
+          "pascal": 8.260000322479755e-05
+        },
+        "facts": []
+      },
+      "Controls.RegisterDockSite": {
+        "seconds": {
+          "pascal": 8.3099992480129e-05,
+          "instructions": 0.0009289000008720905,
+          "class": 0.044974100004765205,
+          "constructor": 0.003962200004025362
+        },
+        "facts": [
+          [
+            5008312,
+            9437364,
+            "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+          ],
+          [
+            4285968,
+            4334420,
+            "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+          ],
+          [
+            4207088,
+            4212036,
+            "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+          ]
+        ]
+      },
+      "Forms.TCustomForm.InitAlphaBlending": {
+        "seconds": {
+          "pascal": 9.82999918051064e-05
+        },
+        "facts": []
+      },
+      "Controls.TWinControl.CMShowingChanged": {
+        "seconds": {
+          "pascal": 7.199999527074397e-05
+        },
+        "facts": []
+      },
+      "Forms.RestoreFocusState": {
+        "seconds": {
+          "pascal": 6.920000305399299e-05
+        },
+        "facts": []
+      },
+      "Forms.SendFocusMessage": {
+        "seconds": {
+          "pascal": 6.410000787582248e-05
+        },
+        "facts": []
+      },
+      "Graphics.InternalDeletePalette": {
+        "seconds": {
+          "pascal": 6.620000931434333e-05
+        },
+        "facts": []
+      },
+      "WinHelpViewer.TWinHelpViewer.GetViewerName": {
+        "seconds": {
+          "pascal": 6.249999569263309e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.HookSynchronizeWakeup": {
+        "seconds": {
+          "pascal": 5.819999205414206e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.UnhookSynchronizeWakeup": {
+        "seconds": {
+          "pascal": 6.439999560825527e-05
+        },
+        "facts": []
+      },
+      "Controls.TControl.BeginDrag": {
+        "seconds": {
+          "pascal": 6.920000305399299e-05
+        },
+        "facts": []
+      },
+      "Controls.TControl.Dragging": {
+        "seconds": {
+          "pascal": 6.140000186860561e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.ToolMenuKeyMsgHook": {
+        "seconds": {
+          "pascal": 6.910000229254365e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.TToolBar.InitMenu": {
+        "seconds": {
+          "pascal": 7.03999976394698e-05
+        },
+        "facts": []
+      },
+      "Controls.TWinControl.CreateSubClass": {
+        "seconds": {
+          "pascal": 6.78999931551516e-05
+        },
+        "facts": []
+      },
+      "Dialogs.TCommonDialog.MessageHook": {
+        "seconds": {
+          "pascal": 6.079999729990959e-05
+        },
+        "facts": []
+      },
+      "Graphics.GetClipboardFormats": {
+        "seconds": {
+          "pascal": 7.360000745393336e-05,
+          "instructions": 0.0007103999960236251,
+          "class": 0.050120300002163276,
+          "constructor": 0.0034851999953389168
+        },
+        "facts": [
+          [
+            4999052,
+            9385156,
+            "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4357620,
+            4410144,
+            "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4357716,
+            4410240,
+            "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+          ]
+        ]
+      },
+      "Graphics.GetFileFormats": {
+        "seconds": {
+          "pascal": 0.00010259999544359744,
+          "instructions": 0.0006384000007528812,
+          "class": 0.05202630000712816,
+          "constructor": 0.0028626999992411584
+        },
+        "facts": [
+          [
+            4999056,
+            9385160,
+            "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4356188,
+            4408636,
+            "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4356300,
+            4408748,
+            "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+          ]
+        ]
+      },
+      "Controls.ObjectFromHWnd": {
+        "seconds": {
+          "pascal": 9.700001101009548e-05
+        },
+        "facts": []
+      },
+      "Controls.TWinControl.DefaultHandler": {
+        "seconds": {
+          "pascal": 8.159999561030418e-05
+        },
+        "facts": []
+      },
+      "Dialogs.DialogHook": {
+        "seconds": {
+          "pascal": 6.770000618416816e-05
+        },
+        "facts": []
+      },
+      "Dialogs.ExplorerHook": {
+        "seconds": {
+          "pascal": 7.110000296961516e-05
+        },
+        "facts": []
+      },
+      "Graphics.TBitmap.Create": {
+        "seconds": {
+          "pascal": 6.040000880602747e-05
+        },
+        "facts": []
+      },
+      "Forms.SetVisible": {
+        "seconds": {
+          "pascal": 7.129998994059861e-05
+        },
+        "facts": []
+      },
+      "Mask.TCustomMaskEdit.Create": {
+        "seconds": {
+          "pascal": 6.150000263005495e-05
+        },
+        "facts": []
+      },
+      "Dialogs.CallDefWndProc": {
+        "seconds": {
+          "pascal": 7.009999535512179e-05
+        },
+        "facts": []
+      },
+      "Forms.TScreen.MonitorFromPoint": {
+        "seconds": {
+          "pascal": 6.049999501556158e-05
+        },
+        "facts": []
+      },
+      "Forms.DoFindWindow": {
+        "seconds": {
+          "pascal": 6.479999865405262e-05
+        },
+        "facts": []
+      },
+      "Forms.FindTopMostWindow": {
+        "seconds": {
+          "pascal": 6.240000948309898e-05
+        },
+        "facts": []
+      },
+      "Dialogs.TFindDialog.MessageHook": {
+        "seconds": {
+          "pascal": 7.339999137911946e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.FindButton": {
+        "seconds": {
+          "pascal": 0.00011539999104570597
+        },
+        "facts": []
+      },
+      "StdCtrls.TCustomMemo.CreateParams": {
+        "seconds": {
+          "pascal": 6.839999696239829e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.InitToolMenuHooks": {
+        "seconds": {
+          "pascal": 6.029999349266291e-05
+        },
+        "facts": []
+      },
+      "Controls.IsDelphiHandle": {
+        "seconds": {
+          "pascal": 6.880000000819564e-05
+        },
+        "facts": []
+      },
+      "Controls.FindControl": {
+        "seconds": {
+          "pascal": 6.390000635292381e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.ReleaseToolMenuHooks": {
+        "seconds": {
+          "pascal": 6.0600010328926146e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.TTabStrings.Put": {
+        "seconds": {
+          "pascal": 6.550000398419797e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.UpdateColumnOrder": {
+        "seconds": {
+          "pascal": 7.589999586343765e-05
+        },
+        "facts": []
+      },
+      "Controls.THintWindow.ActivateHint": {
+        "seconds": {
+          "pascal": 8.419998630415648e-05
+        },
+        "facts": []
+      },
+      "Forms.TScreen.Create": {
+        "seconds": {
+          "pascal": 6.75999908708036e-05
+        },
+        "facts": []
+      },
+      "Grids.NewStrItem": {
+        "seconds": {
+          "pascal": 5.990000499878079e-05
+        },
+        "facts": []
+      },
+      "Grids.DisposeStrItem": {
+        "seconds": {
+          "pascal": 7.180000829976052e-05
+        },
+        "facts": []
+      },
+      "Graphics.TFileFormatsList.Destroy": {
+        "seconds": {
+          "pascal": 6.010000652167946e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.GetComCtlVersion": {
+        "seconds": {
+          "pascal": 6.140000186860561e-05
+        },
+        "facts": []
+      },
+      "Graphics.TFileFormatsList.Add": {
+        "seconds": {
+          "pascal": 6.479999865405262e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.CheckIniChange": {
+        "seconds": {
+          "pascal": 6.690000009257346e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.ToolMenuGetMsgHook": {
+        "seconds": {
+          "pascal": 6.120000034570694e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.CreateHandle": {
+        "seconds": {
+          "pascal": 8.660000457894057e-05
+        },
+        "facts": []
+      }
+    },
+    "metadata": {
+      "Controls": {
+        "reads": 16,
+        "decodes": 1
+      },
+      "lazy_storage": {
+        "reads": 3,
+        "decodes": 3
+      },
+      "other": {
+        "reads": 3,
+        "decodes": 3
+      }
+    },
+    "witness_seconds": {
+      "Controls": 0.597191799999564,
+      "menu_dependencies": 0.04370989999733865
+    },
+    "timings": {
+      "ledger_and_forecast": 0.13103819999378175,
+      "carrier": {
+        "native_inputs": 0.27205359999788925,
+        "saved_artifacts": 0.261286699998891,
+        "symbols_and_sources": 0.05767470000137109
+      },
+      "initial_plan": 1.0101753000053577,
+      "native_owner_index": 0.044129800007794984,
+      "map_index": 1.5399986295960844e-05,
+      "total": 2.6466620999999577
+    },
+    "providers": {
+      "flags": 0.12659560001338832,
+      "drag": 0.04453329999523703,
+      "palette": 0.08765230000426527,
+      "managed": 0.02021079999394715,
+      "tables": 0.0938458000018727,
+      "version": 0.1395769999944605
+    }
+  },
+  "both": {
+    "candidates": {
+      "Controls.InitWndProc": {
+        "seconds": {
+          "pascal": 0.00018200000340584666
+        },
+        "facts": []
+      },
+      "Controls.GetDockSiteAtPos": {
+        "seconds": {
+          "pascal": 7.550000736955553e-05
+        },
+        "facts": []
+      },
+      "Controls.RegisterDockSite": {
+        "seconds": {
+          "pascal": 8.080000407062471e-05,
+          "instructions": 0.0009017999982461333,
+          "class": 0.00785100000211969,
+          "constructor": 0.0012642999936360866
+        },
+        "facts": [
+          [
+            5008312,
+            9437364,
+            "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+          ],
+          [
+            4285968,
+            4334420,
+            "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+          ],
+          [
+            4207088,
+            4212036,
+            "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+          ]
+        ]
+      },
+      "Forms.TCustomForm.InitAlphaBlending": {
+        "seconds": {
+          "pascal": 0.00011019999510608613
+        },
+        "facts": []
+      },
+      "Controls.TWinControl.CMShowingChanged": {
+        "seconds": {
+          "pascal": 7.350000669248402e-05
+        },
+        "facts": []
+      },
+      "Forms.RestoreFocusState": {
+        "seconds": {
+          "pascal": 6.849999772384763e-05
+        },
+        "facts": []
+      },
+      "Forms.SendFocusMessage": {
+        "seconds": {
+          "pascal": 6.510000093840063e-05
+        },
+        "facts": []
+      },
+      "Graphics.InternalDeletePalette": {
+        "seconds": {
+          "pascal": 6.740000389982015e-05
+        },
+        "facts": []
+      },
+      "WinHelpViewer.TWinHelpViewer.GetViewerName": {
+        "seconds": {
+          "pascal": 6.330000178422779e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.HookSynchronizeWakeup": {
+        "seconds": {
+          "pascal": 5.980000423733145e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.UnhookSynchronizeWakeup": {
+        "seconds": {
+          "pascal": 6.310000026132911e-05
+        },
+        "facts": []
+      },
+      "Controls.TControl.BeginDrag": {
+        "seconds": {
+          "pascal": 7.690000347793102e-05
+        },
+        "facts": []
+      },
+      "Controls.TControl.Dragging": {
+        "seconds": {
+          "pascal": 8.090000483207405e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.ToolMenuKeyMsgHook": {
+        "seconds": {
+          "pascal": 7.139999070204794e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.TToolBar.InitMenu": {
+        "seconds": {
+          "pascal": 6.78000069456175e-05
+        },
+        "facts": []
+      },
+      "Controls.TWinControl.CreateSubClass": {
+        "seconds": {
+          "pascal": 6.930000381544232e-05
+        },
+        "facts": []
+      },
+      "Dialogs.TCommonDialog.MessageHook": {
+        "seconds": {
+          "pascal": 0.0001829999964684248
+        },
+        "facts": []
+      },
+      "Graphics.GetClipboardFormats": {
+        "seconds": {
+          "pascal": 7.660000119358301e-05,
+          "instructions": 0.0007399000023724511,
+          "class": 0.007303399994270876,
+          "constructor": 0.0018318000074941665
+        },
+        "facts": [
+          [
+            4999052,
+            9385156,
+            "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4357620,
+            4410144,
+            "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4357716,
+            4410240,
+            "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+          ]
+        ]
+      },
+      "Graphics.GetFileFormats": {
+        "seconds": {
+          "pascal": 9.859999408945441e-05,
+          "instructions": 0.0007115000043995678,
+          "class": 0.006765900005120784,
+          "constructor": 0.0014303999923868105
+        },
+        "facts": [
+          [
+            4999056,
+            9385160,
+            "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4356188,
+            4408636,
+            "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+          ],
+          [
+            4356300,
+            4408748,
+            "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+          ]
+        ]
+      },
+      "Controls.ObjectFromHWnd": {
+        "seconds": {
+          "pascal": 9.960000170394778e-05
+        },
+        "facts": []
+      },
+      "Controls.TWinControl.DefaultHandler": {
+        "seconds": {
+          "pascal": 8.539999544154853e-05
+        },
+        "facts": []
+      },
+      "Dialogs.DialogHook": {
+        "seconds": {
+          "pascal": 7.339999137911946e-05
+        },
+        "facts": []
+      },
+      "Dialogs.ExplorerHook": {
+        "seconds": {
+          "pascal": 7.399999594781548e-05
+        },
+        "facts": []
+      },
+      "Graphics.TBitmap.Create": {
+        "seconds": {
+          "pascal": 0.00018570000247564167
+        },
+        "facts": []
+      },
+      "Forms.SetVisible": {
+        "seconds": {
+          "pascal": 8.260000322479755e-05
+        },
+        "facts": []
+      },
+      "Mask.TCustomMaskEdit.Create": {
+        "seconds": {
+          "pascal": 6.800000846851617e-05
+        },
+        "facts": []
+      },
+      "Dialogs.CallDefWndProc": {
+        "seconds": {
+          "pascal": 7.909999112598598e-05
+        },
+        "facts": []
+      },
+      "Forms.TScreen.MonitorFromPoint": {
+        "seconds": {
+          "pascal": 6.690000009257346e-05
+        },
+        "facts": []
+      },
+      "Forms.DoFindWindow": {
+        "seconds": {
+          "pascal": 7.239999831654131e-05
+        },
+        "facts": []
+      },
+      "Forms.FindTopMostWindow": {
+        "seconds": {
+          "pascal": 7.149999146349728e-05
+        },
+        "facts": []
+      },
+      "Dialogs.TFindDialog.MessageHook": {
+        "seconds": {
+          "pascal": 8.05000017862767e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.FindButton": {
+        "seconds": {
+          "pascal": 0.00012159999459981918
+        },
+        "facts": []
+      },
+      "StdCtrls.TCustomMemo.CreateParams": {
+        "seconds": {
+          "pascal": 7.349999214056879e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.InitToolMenuHooks": {
+        "seconds": {
+          "pascal": 7.530000584665686e-05
+        },
+        "facts": []
+      },
+      "Controls.IsDelphiHandle": {
+        "seconds": {
+          "pascal": 7.410001126118004e-05
+        },
+        "facts": []
+      },
+      "Controls.FindControl": {
+        "seconds": {
+          "pascal": 7.169999298639596e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.ReleaseToolMenuHooks": {
+        "seconds": {
+          "pascal": 6.949999078642577e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.TTabStrings.Put": {
+        "seconds": {
+          "pascal": 8.33000085549429e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.UpdateColumnOrder": {
+        "seconds": {
+          "pascal": 8.38999985717237e-05
+        },
+        "facts": []
+      },
+      "Controls.THintWindow.ActivateHint": {
+        "seconds": {
+          "pascal": 8.81000014487654e-05
+        },
+        "facts": []
+      },
+      "Forms.TScreen.Create": {
+        "seconds": {
+          "pascal": 8.689999231137335e-05
+        },
+        "facts": []
+      },
+      "Grids.NewStrItem": {
+        "seconds": {
+          "pascal": 6.920000305399299e-05
+        },
+        "facts": []
+      },
+      "Grids.DisposeStrItem": {
+        "seconds": {
+          "pascal": 8.190001244656742e-05
+        },
+        "facts": []
+      },
+      "Graphics.TFileFormatsList.Destroy": {
+        "seconds": {
+          "pascal": 6.730000313837081e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.GetComCtlVersion": {
+        "seconds": {
+          "pascal": 6.849999772384763e-05
+        },
+        "facts": []
+      },
+      "Graphics.TFileFormatsList.Add": {
+        "seconds": {
+          "pascal": 8.019999950192869e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.CheckIniChange": {
+        "seconds": {
+          "pascal": 8.319999324157834e-05
+        },
+        "facts": []
+      },
+      "ComCtrls.ToolMenuGetMsgHook": {
+        "seconds": {
+          "pascal": 7.660000119358301e-05
+        },
+        "facts": []
+      },
+      "Forms.TApplication.CreateHandle": {
+        "seconds": {
+          "pascal": 9.85000078799203e-05
+        },
+        "facts": []
+      }
+    },
+    "metadata": {
+      "Controls": {
+        "reads": 16,
+        "decodes": 1
+      },
+      "lazy_storage": {
+        "reads": 3
+      },
+      "other": {
+        "reads": 3,
+        "decodes": 3
+      }
+    },
+    "witness_seconds": {
+      "Controls": 0.45754519998445176,
+      "menu_dependencies": 0.1812142999988282
+    },
+    "timings": {
+      "ledger_and_forecast": 0.20733459999610204,
+      "carrier": {
+        "native_inputs": 0.5070605000073556,
+        "saved_artifacts": 0.3129979999939678,
+        "symbols_and_sources": 0.05698740000661928
+      },
+      "initial_plan": 0.8393168000038713,
+      "native_owner_index": 0.01718889999028761,
+      "map_index": 1.340000017080456e-05,
+      "total": 2.699722400007886
+    },
+    "providers": {
+      "flags": 0.0644107999978587,
+      "drag": 0.05110250000143424,
+      "palette": 0.10451790000661276,
+      "managed": 0.026630499996826984,
+      "tables": 0.10044149999157526,
+      "version": 0.15616090000548866
+    }
+  }
+}

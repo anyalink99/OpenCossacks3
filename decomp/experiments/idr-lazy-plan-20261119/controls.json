@@ -1,0 +1,207 @@
+{
+  "idr": {
+    "strict": {
+      "error": "ValueError",
+      "message": "Supplemental IDR changed"
+    },
+    "git_refusal": {
+      "error": "ValueError",
+      "message": "Unverified IDR fast-vcl-129/native-identities.map"
+    },
+    "fallback_names": 25451,
+    "menu_names": 25451,
+    "duplicate_case_owners": [
+      9,
+      16,
+      17
+    ],
+    "base_preserved": true
+  },
+  "cases": {
+    "constructor_target": {
+      "value": []
+    },
+    "VMT_self": {
+      "value": []
+    },
+    "class_size": {
+      "value": []
+    },
+    "HIGHLOW": {
+      "value": []
+    },
+    "ambiguous_ctor": {
+      "value": []
+    },
+    "historical_refused": {
+      "error": "ValueError",
+      "message": "Changed test ABI declaration"
+    },
+    "duplicate_owner": {
+      "value": []
+    },
+    "Menus.TMenuItem.GetParentMenu": {
+      "error": "LinkFailure",
+      "message": "regex62_opcode"
+    },
+    "Windows.HiWord": {
+      "error": "ValueError",
+      "message": "Changed dependency Windows.HiWord"
+    },
+    "Menus.TMenu.FindItem": {
+      "error": "ValueError",
+      "message": "FindItem callback extent differs"
+    }
+  },
+  "menu": [
+    [
+      4913524,
+      4733372,
+      "Replayed retained dependency Menus.TMenuItem.GetParentMenu"
+    ],
+    [
+      4222708,
+      4230948,
+      "Replayed retained dependency Windows.HiWord"
+    ],
+    [
+      4917260,
+      4737152,
+      "Replayed FindItem with independently bound callback"
+    ]
+  ],
+  "isolation": {
+    "plan": "da1ef42b1266914ceff25e8bb485106b5de83ecf79742bc7959d110a7c9abb9e",
+    "accepted": 38,
+    "gaps": [
+      {
+        "provider": "retained_menu_calls",
+        "error": "Supplemental IDR changed"
+      }
+    ],
+    "waiting": 9,
+    "ineligible": 2
+  },
+  "late_git": [
+    {
+      "matches": 38,
+      "errors": {},
+      "plan_sha256": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499"
+    },
+    {
+      "matches": 37,
+      "errors": {
+        "version": "Unverified IDR fast-vcl-129/native-identities.map"
+      },
+      "plan_sha256": "c274ec1e22a0cf09f41f389f68f0feb1eb35d86f9bd4f02cdca934c8529007d9"
+    }
+  ],
+  "constructor_call_sites": {
+    "Controls.RegisterDockSite": [
+      [
+        4828415
+      ],
+      [
+        4757459
+      ]
+    ],
+    "Graphics.GetClipboardFormats": [
+      [
+        4358100
+      ],
+      [
+        4410696
+      ]
+    ],
+    "Graphics.GetFileFormats": [
+      [
+        4358068
+      ],
+      [
+        4410664
+      ]
+    ]
+  },
+  "early_sha256": "ce53139ad92ade9c8efa59e1565290060e4ece096423641fc3656a54197eef13",
+  "prepared": 77,
+  "providers": {
+    "flags": {
+      "rows": 4246,
+      "sha256": "1fdf13d3cef071610af6cb3162fa554f49f9e2663b6856630b49ea12b97683d3"
+    },
+    "drag": {
+      "rows": 3,
+      "sha256": "bc1b5bfd013aa025d2d109a9bbdc5823639c324c39c57f2f6a46965164117e7d"
+    },
+    "palette": {
+      "rows": 7,
+      "sha256": "53553c81b64bae0b9045cb6d97a3bbffbf49668e6a98832ab2b80f011a1f001e"
+    },
+    "managed": {
+      "rows": 4246,
+      "sha256": "2b78f91cfba940ea7c60945fef1eef7cf65bea11f67b9b19455bc3f9256784a8"
+    },
+    "tables": {
+      "rows": 7,
+      "sha256": "1eb1d015c4664132b8e3ca07915137eb7d9f559138d7afb6b47a079b2e2f6f42"
+    },
+    "version": {
+      "rows": 4247,
+      "sha256": "f10d5d79ee860999a8866a2327cdd4e657bb6382a18801c7d80eb8551fc0eef9"
+    }
+  },
+  "constructors": {
+    "Controls.RegisterDockSite": [
+      [
+        5008312,
+        9437364,
+        "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+      ],
+      [
+        4285968,
+        4334420,
+        "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+      ],
+      [
+        4207088,
+        4212036,
+        "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+      ]
+    ],
+    "Graphics.GetClipboardFormats": [
+      [
+        4999052,
+        9385156,
+        "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+      ],
+      [
+        4357620,
+        4410144,
+        "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+      ],
+      [
+        4357716,
+        4410240,
+        "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+      ]
+    ],
+    "Graphics.GetFileFormats": [
+      [
+        4999056,
+        9385160,
+        "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+      ],
+      [
+        4356188,
+        4408636,
+        "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+      ],
+      [
+        4356300,
+        4408748,
+        "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+      ]
+    ]
+  },
+  "candidates": 49
+}

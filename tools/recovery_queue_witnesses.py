@@ -1,12 +1,9 @@
 """Pinned VCL142 witness providers for the ordinary last-dependency queue."""
-from collections import defaultdict
-import hashlib
 import json
-import re
 import runpy
-import subprocess
 
-from recovery_prebind import EXP, ROOT, digest, require, v
+from recovery_prebind import EXP, digest, require, v
+from recovery_supplemental_idr import maps_for
 
 JOBS = {
     "flags": ("vcl-dialog-flags-main-instance","definitions","bindings"),
@@ -34,6 +31,7 @@ class Witnesses:
     def __init__(self,c):
         self.c = c
         self.idr = None
+        self.read_git = None
 
     def get(self, job):
         directory,script,name = JOBS[job]
@@ -44,18 +42,9 @@ class Witnesses:
         expanded = job in ("flags","managed","version")
         for rel in inputs:
             require(digest(v.D/rel)==pins[rel],"Changed witness input "+rel)
-        if expanded and self.idr is None:
-            merged = defaultdict(set,{s:set(x) for s,x in self.c.idr.items()})
-            for p in MAPS:
-                raw = (EXP/p).read_bytes()
-                pinned = pins["experiments/"+p]
-                if hashlib.sha256(raw).hexdigest()!=pinned:
-                    raw = subprocess.check_output(["git","show","HEAD:decomp/experiments/"+p],cwd=ROOT)
-                require(hashlib.sha256(raw).hexdigest()==pinned,"Unverified IDR "+p)
-                for s,at in re.findall(r"^\s*0001:[\da-f]+\s+(\S+)_([\da-f]{8})\s*$",
-                                       raw.decode("latin1"),re.I|re.M):
-                    merged[s.casefold()].add(int(at,16))
-            self.idr = merged
+        if expanded:
+            self.idr = maps_for(self.c).lookup(EXP,((p,pins["experiments/"+p]) for p in MAPS),
+                                               git_fallback=True,read_git=self.read_git)
         arguments = [self.c.images,self.c.mapped,self.idr if expanded else self.c.idr]
         if job=="flags":
             arguments.append(self.c.index)

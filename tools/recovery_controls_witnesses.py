@@ -72,13 +72,16 @@ def with_boundary_inputs(extra, wanted, *, proofs=True, classes=True):
     return FunctionType(extra.__code__, dict(extra.__globals__, read=read))
 
 
-def with_metadata_snapshot(extra):
+def metadata_cell(cell):
+    decode = lru_cache(maxsize=1)(cell.__globals__['json'].loads)
+    return FunctionType(cell.__code__, dict(cell.__globals__, json=SimpleNamespace(loads=decode)))
+
+
+def with_metadata_snapshot(extra, class_cell=None):
     # Both archived functions are pinned. Give only these calls a private set of imports.
     # The original function bodies, file reads, image hashes and metadata checks still run.
     verifier = extra.__globals__['v']
-    cell = verifier.scene.class_cell
-    decode = lru_cache(maxsize=1)(cell.__globals__['json'].loads)
-    local_cell = FunctionType(cell.__code__, dict(cell.__globals__, json=SimpleNamespace(loads=decode)))
+    local_cell = class_cell or metadata_cell(verifier.scene.class_cell)
     local_verifier = SimpleNamespace(**vars(verifier))
     local_verifier.scene = SimpleNamespace(**dict(vars(verifier.scene), class_cell=local_cell))
     return FunctionType(extra.__code__, dict(extra.__globals__, v=local_verifier))

@@ -5,6 +5,8 @@ import re
 import runpy
 
 from recovery_prebind import EXP, digest, require, v
+from recovery_controls_witnesses import metadata_cell
+from recovery_supplemental_idr import maps_for
 
 
 @lru_cache
@@ -23,7 +25,7 @@ def verifier(directory, name):
     return runpy.run_path(str(path))[name]
 
 
-def lazy_storage(c, row, code_names):
+def lazy_storage(c, row, code_names, class_cell=None, historical_rows=None):
     """Recognize a Pascal lazy constructor, its exact relocated cell and class receiver."""
     symbol = row["symbol"].casefold()
     source = c.sources.get(symbol, [])
@@ -61,7 +63,7 @@ def lazy_storage(c, row, code_names):
     (ca,va),(cv,nv),(cc,nc) = zip(*fields)
     if c.mapped[2,symbol.partition(".")[0]+"."+slot.casefold()] != {ca}:
         return []
-    identity = v.scene.class_cell(c.images[0],cv,c.images[1],nv)
+    identity = (class_cell or v.scene.class_cell)(c.images[0],cv,c.images[1],nv)
     if not identity:
         return []
     classes = [identity[k] for k in ("compiled_class","native_class")]
@@ -72,10 +74,10 @@ def lazy_storage(c, row, code_names):
         if not name.endswith(".create") or c.mapped[1,name]!={cc}:
             continue
         native = set(c.idr[name])
-        for r in c.frozen["native_boundaries"]:
-            if (r.get("symbol") or "").casefold()==name and r["kind"]=="historical_explicit_ABI":
-                v.verify_historical(r["symbol"],r)
-                native.add(r["va"])
+        rows = historical_rows(name) if historical_rows is not None else constructor_rows(c,name)
+        for r in rows:
+            v.verify_historical(r["symbol"],r)
+            native.add(r["va"])
         if native=={nc}:
             ctors.append(name)
     if not ctors:
@@ -84,9 +86,16 @@ def lazy_storage(c, row, code_names):
     return [(ca,va,reason),(cv,nv,reason),(cc,nc,reason)]
 
 
+def constructor_rows(c,name):
+    return tuple(r for r in c.frozen["native_boundaries"]
+                 if (r.get("symbol") or "").casefold()==name and r["kind"]=="historical_explicit_ABI")
+
+
 class FamilyEvidence:
     def __init__(self, carrier):
         self.c = carrier
+        self.class_cell = metadata_cell(v.scene.class_cell)
+        self.constructor_rows = lru_cache(maxsize=None)(lambda name: constructor_rows(carrier,name))
         self.results = {}
         self.data = defaultdict(set)
         self.code = defaultdict(set)
@@ -118,14 +127,9 @@ class FamilyEvidence:
 
     def menu_dependencies(self):
         c = self.c
-        idr = {key:set(values) for key,values in c.idr.items()}
-        for filename, sha in (
+        idr = maps_for(c).lookup(EXP,(
             ("fast-vcl-129/native-identities.map","de140d95209f6c22926d232dea8d8aa9ac95851fb6a73785ce9dcfb02b8a8d19"),
-            ("terra-vcl-20261116-c/native-idr-evidence.map","f2daeadfba6f0e14b9c603408a42297545c4c14f147fdeca0e740369a4eb3e06")):
-            path = EXP/filename
-            require(digest(path)==sha,"Supplemental IDR changed")
-            for name, at in re.findall(r"^\s*0001:[\da-f]+\s+(\S+)_([\da-f]{8})\s*$",path.read_text(),re.M|re.I):
-                idr.setdefault(name.casefold(),set()).add(int(at,16))
+            ("terra-vcl-20261116-c/native-idr-evidence.map","f2daeadfba6f0e14b9c603408a42297545c4c14f147fdeca0e740369a4eb3e06")))
         def entry(name):
             ca, = c.mapped[1,name.casefold()]
             va, = idr[name.casefold()]
@@ -176,7 +180,7 @@ class FamilyEvidence:
         if "comctrls.toolmenugetmsghook" in symbols:
             providers["retained_menu_calls"] = self.menu_dependencies
         for b in bodies:
-            providers["constructor "+b["symbol"]] = lambda b=b:lazy_storage(c,b,self.code)
+            providers["constructor "+b["symbol"]] = lambda b=b:lazy_storage(c,b,self.code,self.class_cell,self.constructor_rows)
         for key, provide in providers.items():
             if key not in self.results:
                 try:

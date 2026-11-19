@@ -162,7 +162,7 @@ def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, fam
                'dragsavecursor','dragcapture','dragthreshold','dragimagelist','qualifyingsites')}: groups.append(2)
     if names & {'controls.'+s for s in ('windowatom','controlatom','imm32dll','controlatomstring','windowatomstring')}:
         groups.append(18)
-    check_controls=with_metadata_snapshot(frozen_controls_extra) if groups else frozen_controls_extra
+    check_controls=with_metadata_snapshot(frozen_controls_extra,getattr(family_evidence,'class_cell',None)) if groups else frozen_controls_extra
     check_controls=with_proof_snapshots(check_controls)
     check_controls=with_boundary_inputs(check_controls,wanted)
     for selector in groups or [0]:
@@ -389,7 +389,11 @@ def run(a):
         witnesses=Witnesses(carrier)
         providers=((job,partial(witnesses.get,job)) for job in JOBS)
         pairs=base | {ca:va for ca,(va,_) in prepared.items()}
-        plan['verdicts'],plan['queue']=verify_queue(carrier,bodies,plan,pairs,providers)
+        from contextlib import ExitStack
+        from recovery_supplemental_idr import GitMapReader
+        with ExitStack() as resources:
+            witnesses.read_git=GitMapReader(ROOT,resources)
+            plan['verdicts'],plan['queue']=verify_queue(carrier,bodies,plan,pairs,providers)
         plan['timings']=dict(ledger_and_forecast=ledger_done-started,carrier=carrier.timings,
                              initial_plan=planned-carrier_done,native_owner_index=native_indexed-planned,
                              map_index=indexed-native_indexed,total=perf_counter()-started)
