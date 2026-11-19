@@ -421,6 +421,7 @@
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json": "decomp/experiments/vcl-notification-callers-20261119/verify.py",
+    "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json": "decomp/experiments/vcl-pen-handle-owner-20261119/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json": "decomp/experiments/vcl-resource-palette-controls-20261119/verify.py",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json": "decomp/experiments/vcl-retained-window-storage-20261119/verify.py",
@@ -437,6 +438,7 @@
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json": "decomp/experiments/vcl-themed-button-paint-20261119/verify.py",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json": "decomp/experiments/vcl-winapi-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json": "decomp/experiments/vcl-window-control-tables-20261119/verify.py",
+    "decomp/experiments/vcl-window-creation-hints-20261119/proof.json": "decomp/experiments/vcl-window-creation-hints-20261119/verify.py",
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json": "decomp/experiments/vcl-window-lifecycle-20261118/verify.py",
     "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
     "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py",
@@ -868,6 +870,7 @@
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json",
+    "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json",
@@ -884,6 +887,7 @@
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+    "decomp/experiments/vcl-window-creation-hints-20261119/proof.json",
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
     "decomp/experiments/water-resources-84/edit-demo.json",
     "decomp/experiments/water-resources-84/proof.json",
@@ -12915,6 +12919,25 @@
         ]
       ],
       "va": 4398432
+    },
+    {
+      "indexed_ranges": [
+        [
+          4398584,
+          4398616
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json",
+        "recovered/project.json:set436"
+      ],
+      "ranges": [
+        [
+          4398584,
+          4398616
+        ]
+      ],
+      "va": 4398584
     },
     {
       "indexed_ranges": [
@@ -38890,6 +38913,29 @@
     {
       "indexed_ranges": [
         [
+          4706880,
+          4707013
+        ],
+        [
+          4707020,
+          4707025
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-creation-hints-20261119/proof.json",
+        "recovered/project.json:set435"
+      ],
+      "ranges": [
+        [
+          4706880,
+          4707025
+        ]
+      ],
+      "va": 4706880
+    },
+    {
+      "indexed_ranges": [
+        [
           4707028,
           4707118
         ]
@@ -46577,6 +46623,25 @@
         ]
       ],
       "va": 4780464
+    },
+    {
+      "indexed_ranges": [
+        [
+          4780764,
+          4781213
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-creation-hints-20261119/proof.json",
+        "recovered/project.json:set435"
+      ],
+      "ranges": [
+        [
+          4780764,
+          4781226
+        ]
+      ],
+      "va": 4780764
     },
     {
       "indexed_ranges": [
@@ -221184,6 +221249,29 @@
     {
       "indexed_ranges": [
         [
+          9242536,
+          9242642
+        ],
+        [
+          9242649,
+          9242654
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-creation-hints-20261119/proof.json",
+        "recovered/project.json:set435"
+      ],
+      "ranges": [
+        [
+          9242536,
+          9242654
+        ]
+      ],
+      "va": 9242536
+    },
+    {
+      "indexed_ranges": [
+        [
           9242656,
           9242674
         ]
@@ -228747,11 +228835,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.97188697135849,
-    "full_proved_bytes": 1240963,
-    "indexed_bytes": 1168088,
-    "outside_index_bytes": 72875,
-    "unique_bodies": 12223,
-    "unique_indexed_bodies": 11420
+    "byte_percentage": 38.99624256570505,
+    "full_proved_bytes": 1241720,
+    "indexed_bytes": 1168818,
+    "outside_index_bytes": 72902,
+    "unique_bodies": 12227,
+    "unique_indexed_bodies": 11424
   }
 }

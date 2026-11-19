@@ -1,0 +1,93 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4686358,
+        "bytes": "e825500000",
+        "caller": 4686244,
+        "caller_end": 4686412,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4707013,
+          "start": 4706880
+        },
+        {
+          "end": 4707025,
+          "start": 4707020
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "8ee08bee74133a6b6cc2142ec78ca1a78fc1fd23aa9f1eb766081c80fd36896e",
+      "native_upper": 4707028,
+      "size": 145,
+      "source": {
+        "declaration": "procedure TApplication.SetHint(const Value: string);",
+        "end_line": 7255,
+        "file": "Forms.pas",
+        "first_line": 7231
+      },
+      "symbol": "Forms.TApplication.SetHint",
+      "va": 4706880
+    },
+    {
+      "caller": {
+        "at": 4527758,
+        "bytes": "e849dc0300",
+        "caller": 4527752,
+        "caller_end": 4527887,
+        "prior_proof": "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4781213,
+          "start": 4780764
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "d438fe79bce1431081d05c6798cbf173d9e51f7b3ed2d46210c7bf05f2af9775",
+      "native_upper": 4781228,
+      "size": 462,
+      "source": {
+        "declaration": "procedure TWinControl.CreateWnd;\nvar\n  Params: TCreateParams;\n  TempClass: TWndClass;\n  ClassRegistered: Boolean;",
+        "end_line": 6017,
+        "file": "Controls.pas",
+        "first_line": 5977
+      },
+      "symbol": "Controls.TWinControl.CreateWnd",
+      "va": 4780764
+    },
+    {
+      "caller": {
+        "at": 9244525,
+        "bytes": "e836f8ffff",
+        "caller": 9244464,
+        "caller_end": 9244579,
+        "prior_proof": "decomp/experiments/vcl-shared-controls-events-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 9242642,
+          "start": 9242536
+        },
+        {
+          "end": 9242654,
+          "start": 9242649
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "e2f42e92383ac72d04ee99a810bc2b16e3979bca031bb8099e6b239a7d876e1b",
+      "native_upper": 9242656,
+      "size": 118,
+      "source": {
+        "declaration": "procedure TCustomApplicationEvents.DoHint(Sender: TObject);",
+        "end_line": 213,
+        "file": "AppEvnts.pas",
+        "first_line": 199
+      },
+      "symbol": "AppEvnts.TCustomApplicationEvents.DoHint",
+      "va": 9242536
+    }
+  ]
+}

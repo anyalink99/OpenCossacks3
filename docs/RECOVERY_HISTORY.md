@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Обратный вызов `InitWndProc`, класс `THintAction` и принятый прямой вызов пера подтвердили четыре тела на 757 байтов. [Окна и подсказки](../decomp/experiments/vcl-window-creation-hints-20261119/README.md) · [Перо](../decomp/experiments/vcl-pen-handle-owner-20261119/README.md).
+
 19 ноября 2026. Типизированные вызовы `SetColor` и обращения `GetHandle` исправили перепутанные исторические имена методов пера и кисти при установке пяти тел на 1 146 байтов. [Перечень и доказательства](../decomp/experiments/vcl-graphics-form-owners-20261119/README.md).
 
 19 ноября 2026. Свежий MAP и повторная проверка доказанных `Classes.Rect` и `Classes.Bounds` подтвердили `PaintListBox` и `ManualDock` на 828 байтов. Из них 357 находятся за пределами фиксированного индекса. [Перечень и доказательства](../decomp/experiments/vcl-geometry-callers-20261119/README.md).

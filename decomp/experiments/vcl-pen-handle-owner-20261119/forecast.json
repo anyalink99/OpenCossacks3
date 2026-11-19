@@ -1,0 +1,31 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 6203199,
+        "bytes": "e8b476e4ff",
+        "caller": 6203036,
+        "caller_end": 6203521,
+        "prior_proof": "decomp/experiments/vcl-graphics-form-owners-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4398616,
+          "start": 4398584
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "d75a21cb2c9e2b5d397c46ddc23d4ccc467e4c70da813e2c66cceae370930250",
+      "native_upper": 4398616,
+      "size": 32,
+      "source": {
+        "declaration": "procedure TPen.SetHandle(Value: HPen);\nvar\n  PenData: TPenData;",
+        "end_line": 1785,
+        "file": "Graphics.pas",
+        "first_line": 1776
+      },
+      "symbol": "Graphics.TPen.SetHandle",
+      "va": 4398584
+    }
+  ]
+}
