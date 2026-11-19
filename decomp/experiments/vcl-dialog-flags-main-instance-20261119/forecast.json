@@ -1,0 +1,185 @@
+{
+  "bodies": [
+    {
+      "bindings": [
+        {
+          "compiled": 4207644,
+          "names": [
+            "System.@CallDynaInst"
+          ],
+          "native": 4212604,
+          "statuses": [
+            "recorded_pair"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4221972,
+          "names": [
+            "Windows.GetWindowRect"
+          ],
+          "native": 4229948,
+          "statuses": [
+            "recorded_pair"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4222244,
+          "names": [
+            "Windows.PostMessage"
+          ],
+          "native": 4230308,
+          "statuses": [
+            "recorded_pair"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4404752,
+          "names": [
+            "Dialogs.TCommonDialog.MessageHook"
+          ],
+          "native": 4451064,
+          "statuses": [
+            "candidate"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4413944,
+          "names": [],
+          "native": 4455856,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 2,
+              "base": null,
+              "effect": "read",
+              "field_va": 4455692,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        },
+        {
+          "compiled": 4864556,
+          "names": [
+            "Controls.TWinControl.GetHandle"
+          ],
+          "native": 4793124,
+          "statuses": [
+            "recorded_pair"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4999408,
+          "names": [],
+          "native": 9385404,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": null,
+              "effect": "address",
+              "field_va": 4455703
+            }
+          ]
+        },
+        {
+          "compiled": 5008000,
+          "names": [],
+          "native": 9436988,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 4455663,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        }
+      ],
+      "blocked": false,
+      "conflicting_compiled_targets": [],
+      "differing_observations": false,
+      "open_count": 4,
+      "size": 222,
+      "symbol": "Dialogs.TFindDialog.MessageHook",
+      "unmatched_offsets": [],
+      "va": 4455632
+    },
+    {
+      "bindings": [
+        {
+          "compiled": 4221612,
+          "names": [
+            "Windows.GetClassInfo"
+          ],
+          "native": 4229548,
+          "statuses": [
+            "native_only"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 5002872,
+          "names": [],
+          "native": 9420792,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 4780308,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        },
+        {
+          "compiled": 5006952,
+          "names": [],
+          "native": 9426536,
+          "statuses": [
+            "recorded_pair"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 4780272,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        }
+      ],
+      "blocked": false,
+      "conflicting_compiled_targets": [],
+      "differing_observations": false,
+      "open_count": 2,
+      "size": 107,
+      "symbol": "Controls.TWinControl.CreateSubClass",
+      "unmatched_offsets": [],
+      "va": 4780252
+    }
+  ]
+}

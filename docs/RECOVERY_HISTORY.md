@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Удалось доказать полную таблицу FindOptions и инициализацию MainInstance. Повтор на сохранённых DLL/MAP закрыл два отказа Dialogs и Controls и добавил 329 байтов. [Доказательства](../decomp/experiments/vcl-dialog-flags-main-instance-20261119/README.md).
+
 19 ноября 2026. Две свежие сборки Delphi подтвердили пять тел Math и Classes. После проверки всех установленных слоёв добавлено 209 уникальных байтов. [Доказательства](../decomp/experiments/rtl-math-collections-20261119/README.md).
 
 19 ноября 2026. Привязки загрузчика FlatSB и очистки WinHelpTester подтвердили три тела на 667 байтов. [Доказательства](../decomp/experiments/vcl-scroll-help-lifecycle-20261119/README.md).

@@ -376,6 +376,7 @@
     "decomp/experiments/vcl-control-message-dispatch-20261118/proof.json": "decomp/experiments/vcl-control-message-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-control-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-controls-20261116/proof.json": "decomp/experiments/vcl-controls-20261116/verify.py",
+    "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json": "decomp/experiments/vcl-dialog-flags-main-instance-20261119/verify.py",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json": "decomp/experiments/vcl-dialog-messages-20261118/verify.py",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json": "decomp/experiments/vcl-dialogs-window-lookup-20261119/verify.py",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json": "decomp/experiments/vcl-docking-capture-messages-20261119/verify.py",
@@ -800,6 +801,7 @@
     "decomp/experiments/vcl-control-message-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-controls-20261116/proof.json",
+    "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
@@ -17729,6 +17731,25 @@
         ]
       ],
       "va": 4455608
+    },
+    {
+      "indexed_ranges": [
+        [
+          4455632,
+          4455854
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json",
+        "recovered/project.json:set412"
+      ],
+      "ranges": [
+        [
+          4455632,
+          4455854
+        ]
+      ],
+      "va": 4455632
     },
     {
       "indexed_ranges": [],
@@ -43596,6 +43617,25 @@
         ]
       ],
       "va": 4780212
+    },
+    {
+      "indexed_ranges": [
+        [
+          4780252,
+          4780359
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json",
+        "recovered/project.json:set412"
+      ],
+      "ranges": [
+        [
+          4780252,
+          4780359
+        ]
+      ],
+      "va": 4780252
     },
     {
       "indexed_ranges": [
@@ -224963,11 +225003,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.635979952343106,
-    "full_proved_bytes": 1211645,
-    "indexed_bytes": 1158020,
+    "byte_percentage": 38.646956651713,
+    "full_proved_bytes": 1211974,
+    "indexed_bytes": 1158349,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11978,
-    "unique_indexed_bodies": 11372
+    "unique_bodies": 11980,
+    "unique_indexed_bodies": 11374
   }
 }
