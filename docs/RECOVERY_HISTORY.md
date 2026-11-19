@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свежий Delphi MAP, ресурс `SScanLine` и класс `TResourceStream` подтвердили 197 байтов для строки DIB и загрузки bitmap из ресурса. [Доказательства](../decomp/experiments/vcl-bitmap-dib-transfer-20261119/README.md).
+
 19 ноября 2026. Свежий MAP и полный побайтовый replay подтвердили 129 байтов `TBitmap.GetPixelFormat`. [Доказательства](../decomp/experiments/vcl-bitmap-pixel-format-20261119/README.md).
 
 19 ноября 2026. Свежий MAP, декларация перегрузки и независимая привязка класса `TControl` подтвердили 42 байта обновления направления меню от переданного контрола. [Доказательства](../decomp/experiments/vcl-menu-control-bidi-20261119/README.md).

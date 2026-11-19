@@ -374,6 +374,7 @@
     "decomp/experiments/vcl-application-exception-20261119/proof.json": "decomp/experiments/vcl-application-exception-20261119/verify.py",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py",
+    "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json": "decomp/experiments/vcl-bitmap-dib-transfer-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-pixel-format-20261119/verify.py",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json": "decomp/experiments/vcl-button-glyph-caller-20261119/verify.py",
     "decomp/experiments/vcl-click-20261118/proof.json": "decomp/experiments/vcl-click-20261118/verify.py",
@@ -839,6 +840,7 @@
     "decomp/experiments/vcl-application-exception-20261119/proof.json",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
+    "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json",
     "decomp/experiments/vcl-click-20261118/proof.json",
@@ -15645,6 +15647,25 @@
     {
       "indexed_ranges": [
         [
+          4421488,
+          4421590
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json",
+        "recovered/project.json:set453"
+      ],
+      "ranges": [
+        [
+          4421488,
+          4421590
+        ]
+      ],
+      "va": 4421488
+    },
+    {
+      "indexed_ranges": [
+        [
           4421592,
           4421661
         ]
@@ -15811,6 +15832,25 @@
         ]
       ],
       "va": 4422600
+    },
+    {
+      "indexed_ranges": [
+        [
+          4422636,
+          4422731
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json",
+        "recovered/project.json:set453"
+      ],
+      "ranges": [
+        [
+          4422636,
+          4422731
+        ]
+      ],
+      "va": 4422636
     },
     {
       "indexed_ranges": [],
@@ -231015,11 +231055,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.051392973177485,
-    "full_proved_bytes": 1248441,
-    "indexed_bytes": 1170471,
+    "byte_percentage": 39.05796564726827,
+    "full_proved_bytes": 1248638,
+    "indexed_bytes": 1170668,
     "outside_index_bytes": 77970,
-    "unique_bodies": 12372,
-    "unique_indexed_bodies": 11446
+    "unique_bodies": 12374,
+    "unique_indexed_bodies": 11448
   }
 }
