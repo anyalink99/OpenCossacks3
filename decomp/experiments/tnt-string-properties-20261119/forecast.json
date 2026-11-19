@@ -1,0 +1,90 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4665976,
+      "declaration": "procedure TTntStrings.DefineProperties(Filer: TFiler);",
+      "native_bound": 9263078,
+      "native_chunks": [],
+      "native_sha256": "c37d3b825c1a5cc498dfe42b0519e0b97adf73df369c296ef55b0dfa7a25826b",
+      "size": 94,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.DefineProperties",
+      "va": 9262984
+    },
+    {
+      "compiled_va": 4666656,
+      "declaration": "procedure TTntStrings.ReadData(Reader: TReader);",
+      "native_bound": 9264012,
+      "native_chunks": [
+        {
+          "end": 9263934,
+          "start": 9263664
+        },
+        {
+          "end": 9264000,
+          "start": 9263941
+        }
+      ],
+      "native_sha256": "2a10d222118659ccbd8ffeb06a353e9dbfc5e0614b5704405486206937cd25e8",
+      "size": 348,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.ReadData",
+      "va": 9263664
+    },
+    {
+      "compiled_va": 4667004,
+      "declaration": "procedure TTntStrings.ReadDataUTF7(Reader: TReader);",
+      "native_bound": 9264245,
+      "native_chunks": [],
+      "native_sha256": "522ee4914daa28b56f430d16f91d1463dca17948ec9f77b3f77267b0529e1c47",
+      "size": 233,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.ReadDataUTF7",
+      "va": 9264012
+    },
+    {
+      "compiled_va": 4667240,
+      "declaration": "procedure TTntStrings.ReadDataUTF8(Reader: TReader);",
+      "native_bound": 9264493,
+      "native_chunks": [],
+      "native_sha256": "510678222c2223392a29e5c17cf53a9f4847124304f0ab4584b0d5683f2677d4",
+      "size": 245,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.ReadDataUTF8",
+      "va": 9264248
+    },
+    {
+      "compiled_va": 4667488,
+      "declaration": "procedure TTntStrings.SaveToFile(const FileName: WideString);",
+      "native_bound": 9264582,
+      "native_chunks": [],
+      "native_sha256": "5d5caaa80f65bfd4f0718796fb8ef7be16353ebfe5f4783cb92cc3bd8e76db3c",
+      "size": 86,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.SaveToFile",
+      "va": 9264496
+    },
+    {
+      "compiled_va": 4667592,
+      "declaration": "procedure TTntStrings.SaveToStream_BOM(Stream: TStream; WithBOM: Boolean);",
+      "native_bound": 9264730,
+      "native_chunks": [],
+      "native_sha256": "d26dc12a6d76bd98f1e11de3bcbeaa56ab3df281bda55628895ba6f4f5d3d297",
+      "size": 130,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.SaveToStream_BOM",
+      "va": 9264600
+    },
+    {
+      "compiled_va": 4667724,
+      "declaration": "procedure TTntStrings.WriteDataUTF7(Writer: TWriter);",
+      "native_bound": 9264886,
+      "native_chunks": [],
+      "native_sha256": "d418945f252c50b2d617e77dfb09c21cf7f0fefb08aa1771510b29e46f11f446",
+      "size": 154,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.WriteDataUTF7",
+      "va": 9264732
+    }
+  ]
+}

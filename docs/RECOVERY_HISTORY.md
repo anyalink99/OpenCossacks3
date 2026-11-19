@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Восстановлены семь тел чтения Unicode-свойств и записи потоков. [Доказательства](../decomp/experiments/tnt-string-properties-20261119/README.md).
+
 19 ноября 2026. Восстановлены 12 тел Unicode-ввода, выделения и состояния combo box. [Доказательства](../decomp/experiments/tnt-combo-keyboard-20261119/README.md).
 
 19 ноября 2026. Восстановлены восемь тел Unicode-элементов в `TntStdCtrls`. [Доказательства](../decomp/experiments/tnt-unicode-text-controls-20261119/README.md).
