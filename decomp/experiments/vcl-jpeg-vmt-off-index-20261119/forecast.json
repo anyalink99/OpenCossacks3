@@ -1,0 +1,165 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TJPEGImage",
+        "compiled_vmt": 4306984,
+        "kind": "vmt",
+        "native_vmt": 5058188,
+        "slot": 36,
+        "width": 72
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "c8563cf10f7baa3c15797351543fd12afbf2bb16d6f9add93ce5bb2c1aa0bfd5",
+      "native_upper": 5062628,
+      "size": 102,
+      "source": {
+        "declaration": "function TJPEGImage.GetPalette: HPalette;\nvar\n  DC: HDC;",
+        "end_line": 1713,
+        "file": "jpeg.pas",
+        "first_line": 1692
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.GetPalette",
+      "va": 5062524
+    },
+    {
+      "dispatch": {
+        "class_name": "TJPEGImage",
+        "compiled_vmt": 4306984,
+        "kind": "vmt",
+        "native_vmt": 5058188,
+        "slot": 32,
+        "width": 72
+      },
+      "native_padding": "90",
+      "native_sha256": "7bde711066237dcfd27903aa80079c34690d31ffefc6ad58c7ac46950dcb9474",
+      "native_upper": 5062672,
+      "size": 43,
+      "source": {
+        "declaration": "function TJPEGImage.GetHeight: Integer;",
+        "end_line": 1726,
+        "file": "jpeg.pas",
+        "first_line": 1713
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.GetHeight",
+      "va": 5062628
+    },
+    {
+      "dispatch": {
+        "class_name": "TJPEGImage",
+        "compiled_vmt": 4306984,
+        "kind": "vmt",
+        "native_vmt": 5058188,
+        "slot": 84,
+        "width": 72
+      },
+      "native_padding": "90",
+      "native_sha256": "07bcc978588d71fcc7549216a727ea434157864bd30b6bf84bc0a2187acc6755",
+      "native_upper": 5062800,
+      "size": 35,
+      "source": {
+        "declaration": "procedure TJPEGImage.LoadFromStream(Stream: TStream);",
+        "end_line": 1757,
+        "file": "jpeg.pas",
+        "first_line": 1752
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.LoadFromStream",
+      "va": 5062764
+    },
+    {
+      "dispatch": {
+        "class_name": "TJPEGImage",
+        "compiled_vmt": 4306984,
+        "kind": "vmt",
+        "native_vmt": 5058188,
+        "slot": 96,
+        "width": 72
+      },
+      "native_padding": "90",
+      "native_sha256": "d9454fe87c357849bc44c1b9505d96fdf99ade1824391bde4e91c2448e8b7e0d",
+      "native_upper": 5063280,
+      "size": 43,
+      "source": {
+        "declaration": "procedure TJPEGImage.SaveToClipboardFormat(var AFormat: Word; var AData: THandle;\n  var APalette: HPALETTE);",
+        "end_line": 1824,
+        "file": "jpeg.pas",
+        "first_line": 1817
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.SaveToClipboardFormat",
+      "va": 5063236
+    },
+    {
+      "dispatch": {
+        "class_name": "TJPEGImage",
+        "compiled_vmt": 4306984,
+        "kind": "vmt",
+        "native_vmt": 5058188,
+        "slot": 88,
+        "width": 72
+      },
+      "native_padding": "",
+      "native_sha256": "a829a4373f7b6beeec5b0a3240ada84fd06bdb6ba8702e480ac2d05814404e09",
+      "native_upper": 5063320,
+      "size": 40,
+      "source": {
+        "declaration": "procedure TJPEGImage.SaveToStream(Stream: TStream);",
+        "end_line": 1831,
+        "file": "jpeg.pas",
+        "first_line": 1824
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.SaveToStream",
+      "va": 5063280
+    },
+    {
+      "dispatch": {
+        "class_name": "TJPEGImage",
+        "compiled_vmt": 4306984,
+        "kind": "vmt",
+        "native_vmt": 5058188,
+        "slot": 56,
+        "width": 72
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "a13625ec414a1b30c041c318d0c3be05be342ff71709cf9e4073fac3fefe1826",
+      "native_upper": 5063480,
+      "size": 86,
+      "source": {
+        "declaration": "procedure TJPEGImage.SetPalette(Value: HPalette);\nvar\n  SignalChange: Boolean;",
+        "end_line": 1865,
+        "file": "jpeg.pas",
+        "first_line": 1847
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.SetPalette",
+      "va": 5063392
+    },
+    {
+      "dispatch": {
+        "class_name": "TJPEGImage",
+        "compiled_vmt": 4306984,
+        "kind": "vmt",
+        "native_vmt": 5058188,
+        "slot": 68,
+        "width": 72
+      },
+      "native_padding": "",
+      "native_sha256": "8e624c34e1306025a918a7b20f8f5156f6366c082069e9d4200afa23bb5467b8",
+      "native_upper": 5063628,
+      "size": 76,
+      "source": {
+        "declaration": "procedure TJPEGImage.WriteData(Stream: TStream);\nvar\n  Size: Longint;",
+        "end_line": 1923,
+        "file": "jpeg.pas",
+        "first_line": 1913
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.WriteData",
+      "va": 5063552
+    }
+  ]
+}
