@@ -354,6 +354,7 @@
     "decomp/experiments/tnt-stream-resource-20261119/proof.json": "decomp/experiments/tnt-stream-resource-20261119/verify.py",
     "decomp/experiments/tnt-string-list-20261119/proof.json": "decomp/experiments/tnt-string-list-20261119/verify.py",
     "decomp/experiments/tnt-string-properties-20261119/proof.json": "decomp/experiments/tnt-string-properties-20261119/verify.py",
+    "decomp/experiments/tnt-text-adapters-20261119/proof.json": "decomp/experiments/tnt-text-adapters-20261119/verify.py",
     "decomp/experiments/tnt-trap-creation-20261119/proof.json": "decomp/experiments/tnt-trap-creation-20261119/verify.py",
     "decomp/experiments/tnt-unicode-registration-20261119/proof.json": "decomp/experiments/tnt-unicode-registration-20261119/verify.py",
     "decomp/experiments/tnt-unicode-text-controls-20261119/proof.json": "decomp/experiments/tnt-unicode-text-controls-20261119/verify.py",
@@ -861,6 +862,7 @@
     "decomp/experiments/tnt-stream-resource-20261119/proof.json",
     "decomp/experiments/tnt-string-list-20261119/proof.json",
     "decomp/experiments/tnt-string-properties-20261119/proof.json",
+    "decomp/experiments/tnt-text-adapters-20261119/proof.json",
     "decomp/experiments/tnt-trap-creation-20261119/proof.json",
     "decomp/experiments/tnt-unicode-registration-20261119/proof.json",
     "decomp/experiments/tnt-unicode-text-controls-20261119/proof.json",
@@ -226225,6 +226227,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/tnt-text-adapters-20261119/proof.json",
+        "recovered/project.json:set495"
+      ],
+      "ranges": [
+        [
+          9262520,
+          9262721
+        ]
+      ],
+      "va": 9262520
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
         "recovered/project.json:set348"
       ],
@@ -227050,6 +227066,25 @@
       "va": 9267532
     },
     {
+      "indexed_ranges": [
+        [
+          9267692,
+          9267805
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-text-adapters-20261119/proof.json",
+        "recovered/project.json:set495"
+      ],
+      "ranges": [
+        [
+          9267692,
+          9267805
+        ]
+      ],
+      "va": 9267692
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
@@ -227268,6 +227303,20 @@
       "va": 9269996
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-text-adapters-20261119/proof.json",
+        "recovered/project.json:set495"
+      ],
+      "ranges": [
+        [
+          9270084,
+          9270314
+        ]
+      ],
+      "va": 9270084
+    },
+    {
       "indexed_ranges": [
         [
           9270316,
@@ -227445,6 +227494,20 @@
         ]
       ],
       "va": 9271252
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-text-adapters-20261119/proof.json",
+        "recovered/project.json:set495"
+      ],
+      "ranges": [
+        [
+          9271440,
+          9271615
+        ]
+      ],
+      "va": 9271440
     },
     {
       "indexed_ranges": [
@@ -234189,11 +234252,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.55145002532315,
-    "full_proved_bytes": 1272389,
-    "indexed_bytes": 1185459,
-    "outside_index_bytes": 86930,
-    "unique_bodies": 12545,
-    "unique_indexed_bodies": 11570
+    "byte_percentage": 39.55522013787268,
+    "full_proved_bytes": 1273108,
+    "indexed_bytes": 1185572,
+    "outside_index_bytes": 87536,
+    "unique_bodies": 12549,
+    "unique_indexed_bodies": 11571
   }
 }
