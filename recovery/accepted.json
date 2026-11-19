@@ -432,6 +432,7 @@
     "decomp/experiments/vcl-menu-control-bidi-20261119/proof.json": "decomp/experiments/vcl-menu-control-bidi-20261119/verify.py",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json": "decomp/experiments/vcl-menu-focus-dispatch-20261119/verify.py",
     "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json": "decomp/experiments/vcl-menu-inherited-flags-20261119/verify.py",
+    "decomp/experiments/vcl-menu-lookup-context-20261119/proof.json": "decomp/experiments/vcl-menu-lookup-context-20261119/verify.py",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json": "decomp/experiments/vcl-menu-property-data-20261119/verify.py",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json": "decomp/experiments/vcl-menu-published-accessors-20261119/verify.py",
     "decomp/experiments/vcl-menu-resource-errors-20261119/proof.json": "decomp/experiments/vcl-menu-resource-errors-20261119/verify.py",
@@ -905,6 +906,7 @@
     "decomp/experiments/vcl-menu-control-bidi-20261119/proof.json",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json",
     "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json",
+    "decomp/experiments/vcl-menu-lookup-context-20261119/proof.json",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json",
     "decomp/experiments/vcl-menu-resource-errors-20261119/proof.json",
@@ -42832,6 +42834,44 @@
         ]
       ],
       "va": 4736916
+    },
+    {
+      "indexed_ranges": [
+        [
+          4737152,
+          4737199
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-lookup-context-20261119/proof.json",
+        "recovered/project.json:set461"
+      ],
+      "ranges": [
+        [
+          4737152,
+          4737199
+        ]
+      ],
+      "va": 4737152
+    },
+    {
+      "indexed_ranges": [
+        [
+          4737200,
+          4737309
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-lookup-context-20261119/proof.json",
+        "recovered/project.json:set461"
+      ],
+      "ranges": [
+        [
+          4737200,
+          4737309
+        ]
+      ],
+      "va": 4737200
     },
     {
       "indexed_ranges": [
@@ -231378,11 +231418,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.121156737257856,
-    "full_proved_bytes": 1250650,
-    "indexed_bytes": 1172562,
+    "byte_percentage": 39.126361494405884,
+    "full_proved_bytes": 1250806,
+    "indexed_bytes": 1172718,
     "outside_index_bytes": 78088,
-    "unique_bodies": 12389,
-    "unique_indexed_bodies": 11463
+    "unique_bodies": 12391,
+    "unique_indexed_bodies": 11465
   }
 }
