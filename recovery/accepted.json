@@ -411,6 +411,7 @@
     "decomp/experiments/vcl-form-messages-20261118/proof.json": "decomp/experiments/vcl-form-messages-20261118/verify.py",
     "decomp/experiments/vcl-forms-window-startup-20261119/proof.json": "decomp/experiments/vcl-forms-window-startup-20261119/verify.py",
     "decomp/experiments/vcl-geometry-callers-20261119/proof.json": "decomp/experiments/vcl-geometry-callers-20261119/verify.py",
+    "decomp/experiments/vcl-graphic-save-file-20261119/proof.json": "decomp/experiments/vcl-graphic-save-file-20261119/verify.py",
     "decomp/experiments/vcl-graphics-form-owners-20261119/proof.json": "decomp/experiments/vcl-graphics-form-owners-20261119/verify.py",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json": "decomp/experiments/vcl-graphics-grids-off-index-20261119/verify.py",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
@@ -894,6 +895,7 @@
     "decomp/experiments/vcl-form-messages-20261118/proof.json",
     "decomp/experiments/vcl-forms-window-startup-20261119/proof.json",
     "decomp/experiments/vcl-geometry-callers-20261119/proof.json",
+    "decomp/experiments/vcl-graphic-save-file-20261119/proof.json",
     "decomp/experiments/vcl-graphics-form-owners-20261119/proof.json",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
@@ -14576,6 +14578,25 @@
         ]
       ],
       "va": 4408460
+    },
+    {
+      "indexed_ranges": [
+        [
+          4408472,
+          4408558
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-graphic-save-file-20261119/proof.json",
+        "recovered/project.json:set471"
+      ],
+      "ranges": [
+        [
+          4408472,
+          4408558
+        ]
+      ],
+      "va": 4408472
     },
     {
       "indexed_ranges": [],
@@ -231835,11 +231856,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.20296484320002,
-    "full_proved_bytes": 1253102,
-    "indexed_bytes": 1175014,
+    "byte_percentage": 39.20583413239701,
+    "full_proved_bytes": 1253188,
+    "indexed_bytes": 1175100,
     "outside_index_bytes": 78088,
-    "unique_bodies": 12412,
-    "unique_indexed_bodies": 11486
+    "unique_bodies": 12413,
+    "unique_indexed_bodies": 11487
   }
 }
