@@ -1,0 +1,507 @@
+{
+  "rows": 6529,
+  "projected": 193,
+  "cell_pairs": 73,
+  "queries": 476,
+  "hits": 16,
+  "unique_hits": 8,
+  "timings": [
+    {
+      "decode_and_build": 0.010349499993026257,
+      "scan": 0.14119290000235196,
+      "projected": 0.004792099993210286
+    },
+    {
+      "decode_and_build": 0.01051059999736026,
+      "scan": 0.14808579999953508,
+      "projected": 0.004860799992457032
+    },
+    {
+      "decode_and_build": 0.011096400005044416,
+      "scan": 0.16339800000423566,
+      "projected": 0.005060999988927506
+    },
+    {
+      "decode_and_build": 0.010928600007900968,
+      "scan": 0.14943039999343455,
+      "projected": 0.005259400000795722
+    },
+    {
+      "decode_and_build": 0.010960600004182197,
+      "scan": 0.14315889999852516,
+      "projected": 0.004836399995838292
+    }
+  ],
+  "tests": {
+    "intact": {
+      "bindings": {
+        "4285968": [
+          4334420,
+          "frozen verifier operand in Classes.TThreadList.Create"
+        ]
+      }
+    },
+    "compiled_address": {
+      "bindings": {
+        "4285968": [
+          4334420,
+          "frozen verifier operand in Classes.TThreadList.Create"
+        ]
+      }
+    },
+    "native_address": {
+      "bindings": {
+        "4285968": [
+          4334420,
+          "frozen verifier operand in Classes.TThreadList.Create"
+        ]
+      }
+    },
+    "wrong_kind": {
+      "bindings": {
+        "4285968": [
+          4334420,
+          "frozen verifier operand in Classes.TThreadList.Create"
+        ]
+      }
+    },
+    "duplicate": {
+      "bindings": {
+        "4285968": [
+          4334420,
+          "frozen verifier operand in Classes.TThreadList.Create"
+        ]
+      }
+    },
+    "missing_native": {
+      "error": "'native_cell'"
+    },
+    "vmt_pointer": {
+      "error": "Class cell differs"
+    },
+    "vmt_self": {
+      "error": "Class cell differs"
+    },
+    "class_size": {
+      "error": "Class cell differs"
+    },
+    "duplicate_owner": {
+      "error": "Class cell differs"
+    },
+    "native_byte": {
+      "error": "Native metadata changed"
+    },
+    "restored": {
+      "bindings": {
+        "4285968": [
+          4334420,
+          "frozen verifier operand in Classes.TThreadList.Create"
+        ]
+      }
+    }
+  },
+  "historical": {
+    "12": {
+      "bindings": 20,
+      "sha256": "f89baa4e94225553a1a677bc9632baa997b6649d9543c9516133f66f12b09729"
+    },
+    "2": {
+      "bindings": 12,
+      "sha256": "568bc823f9549d796db7f5e9a35a28c41f8e1fe272922bcb06de36a244d2c9f3"
+    },
+    "1": {
+      "bindings": 12,
+      "sha256": "4487e12ffa16953f7c4fdd2cbee8c16bcd938d84e9c03b88c973f1b544b31a06"
+    },
+    "18": {
+      "bindings": 16,
+      "sha256": "9a1a67c2e283ce4fe3f17b65949f819ef46cf6aa410c5d8cb108417bc887bfb5"
+    }
+  },
+  "class_identities": [
+    {
+      "rank": 2,
+      "compiled": 4533728,
+      "native": 4518020,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4533728,
+        "native_cell": 4518020,
+        "compiled_class": {
+          "name": "TToolButton",
+          "vmt": 4533804,
+          "instance_size": 392,
+          "header_sha256": "27d5a25bf89be526604a7bd1481c0c1402a53dca42a1e75fe988343212efb95c"
+        },
+        "native_class": {
+          "name": "TToolButton",
+          "vmt": 4518096,
+          "instance_size": 392,
+          "header_sha256": "a85afdf7557d924fd15756244c85dcfd83bb5db777b5d0c4643ef24a83e8ae9e"
+        },
+        "native_unit": "ComCtrls",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 2,
+      "compiled": 4763076,
+      "native": 4660620,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4763076,
+        "native_cell": 4660620,
+        "compiled_class": {
+          "name": "TCustomForm",
+          "vmt": 4763152,
+          "instance_size": 760,
+          "header_sha256": "f8ef7c00153d65cf7f1dc4f223d7d906bfc28a786ff15edbb26b394b2b77b201"
+        },
+        "native_class": {
+          "name": "TCustomForm",
+          "vmt": 4660696,
+          "instance_size": 760,
+          "header_sha256": "d928c5b6ed8e143a90df8389d744b1b966f83fc194fc368fa9da429e426b72cb"
+        },
+        "native_unit": "Forms",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 2,
+      "compiled": 4356188,
+      "native": 4408636,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4356188,
+        "native_cell": 4408636,
+        "compiled_class": {
+          "name": "TFileFormatsList",
+          "vmt": 4356264,
+          "instance_size": 16,
+          "header_sha256": "8d10a91eed89bb80190d4cf79ef088e0144fb221e358d050be1e2c4da0a33715"
+        },
+        "native_class": {
+          "name": "TFileFormatsList",
+          "vmt": 4408712,
+          "instance_size": 16,
+          "header_sha256": "b6c6d71f8651f3131085a3165023d008ea4f61af47627611e9600e90c760e6b8"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 2,
+      "compiled": 4900372,
+      "native": 4720100,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4900372,
+        "native_cell": 4720100,
+        "compiled_class": {
+          "name": "TPopupMenu",
+          "vmt": 4900448,
+          "instance_size": 120,
+          "header_sha256": "5402ffe1f76e5364872c08479be5138316f4fc84cb714ee7c7f8786162cbcd16"
+        },
+        "native_class": {
+          "name": "TPopupMenu",
+          "vmt": 4720176,
+          "instance_size": 120,
+          "header_sha256": "901b2f97eac803826cc745b4e7653c6d4933872f5685240833f96ed5770728ca"
+        },
+        "native_unit": "Menus",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 2,
+      "compiled": 4338516,
+      "native": 4390624,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4338516,
+        "native_cell": 4390624,
+        "compiled_class": {
+          "name": "TFont",
+          "vmt": 4338592,
+          "instance_size": 36,
+          "header_sha256": "7ace645ea9d2531fa6b6f64b375cfa7510296e5bf5d3d5ef713257326a8354db"
+        },
+        "native_class": {
+          "name": "TFont",
+          "vmt": 4390700,
+          "instance_size": 36,
+          "header_sha256": "0b534d2263acc71ef977982a0b3b8d3d993909b70c0eb73367454d3d4b1f8ecb"
+        },
+        "native_unit": "Graphics",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 2,
+      "compiled": 4341148,
+      "native": 4392988,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4341148,
+        "native_cell": 4392988,
+        "compiled_class": {
+          "name": "TBitmapImage",
+          "vmt": 4341224,
+          "instance_size": 116,
+          "header_sha256": "460d4120d434df9fe4ff2361ec4f4fcc55fa004a1069415d3cf9301b1d2b2f9c"
+        },
+        "native_class": {
+          "name": "TBitmapImage",
+          "vmt": 4393064,
+          "instance_size": 116,
+          "header_sha256": "5a10d861299a16ea1f12bc851728641d9f3005e3a6f0b81ebd807356407c840f"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 2,
+      "compiled": 4285968,
+      "native": 4334420,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4285968,
+        "native_cell": 4334420,
+        "compiled_class": {
+          "name": "TList",
+          "vmt": 4286044,
+          "instance_size": 16,
+          "header_sha256": "a1b43e7a16788fc91cee4b6485a5b8eadd6e8dbed0d5d4096c795da9496d23fa"
+        },
+        "native_class": {
+          "name": "TList",
+          "vmt": 4334496,
+          "instance_size": 16,
+          "header_sha256": "17eed8fd48a11659f081361ae9eee5a6f6afb91152dfade3aff2fe151eb5f662"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 2,
+      "compiled": 4357620,
+      "native": 4410144,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4357620,
+        "native_cell": 4410144,
+        "compiled_class": {
+          "name": "TClipboardFormats",
+          "vmt": 4357696,
+          "instance_size": 12,
+          "header_sha256": "5289327907c887d4d0658067e690c086d5c8ca329a16acfeeb5517c51ebc219c"
+        },
+        "native_class": {
+          "name": "TClipboardFormats",
+          "vmt": 4410220,
+          "instance_size": 12,
+          "header_sha256": "a8a68ae2ad22d803cab7479030854934d213ce9341a5f74dd112996b4b8f1354"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4533728,
+      "native": 4518020,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4533728,
+        "native_cell": 4518020,
+        "compiled_class": {
+          "name": "TToolButton",
+          "vmt": 4533804,
+          "instance_size": 392,
+          "header_sha256": "27d5a25bf89be526604a7bd1481c0c1402a53dca42a1e75fe988343212efb95c"
+        },
+        "native_class": {
+          "name": "TToolButton",
+          "vmt": 4518096,
+          "instance_size": 392,
+          "header_sha256": "a85afdf7557d924fd15756244c85dcfd83bb5db777b5d0c4643ef24a83e8ae9e"
+        },
+        "native_unit": "ComCtrls",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4763076,
+      "native": 4660620,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4763076,
+        "native_cell": 4660620,
+        "compiled_class": {
+          "name": "TCustomForm",
+          "vmt": 4763152,
+          "instance_size": 760,
+          "header_sha256": "f8ef7c00153d65cf7f1dc4f223d7d906bfc28a786ff15edbb26b394b2b77b201"
+        },
+        "native_class": {
+          "name": "TCustomForm",
+          "vmt": 4660696,
+          "instance_size": 760,
+          "header_sha256": "d928c5b6ed8e143a90df8389d744b1b966f83fc194fc368fa9da429e426b72cb"
+        },
+        "native_unit": "Forms",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4356188,
+      "native": 4408636,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4356188,
+        "native_cell": 4408636,
+        "compiled_class": {
+          "name": "TFileFormatsList",
+          "vmt": 4356264,
+          "instance_size": 16,
+          "header_sha256": "8d10a91eed89bb80190d4cf79ef088e0144fb221e358d050be1e2c4da0a33715"
+        },
+        "native_class": {
+          "name": "TFileFormatsList",
+          "vmt": 4408712,
+          "instance_size": 16,
+          "header_sha256": "b6c6d71f8651f3131085a3165023d008ea4f61af47627611e9600e90c760e6b8"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4900372,
+      "native": 4720100,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4900372,
+        "native_cell": 4720100,
+        "compiled_class": {
+          "name": "TPopupMenu",
+          "vmt": 4900448,
+          "instance_size": 120,
+          "header_sha256": "5402ffe1f76e5364872c08479be5138316f4fc84cb714ee7c7f8786162cbcd16"
+        },
+        "native_class": {
+          "name": "TPopupMenu",
+          "vmt": 4720176,
+          "instance_size": 120,
+          "header_sha256": "901b2f97eac803826cc745b4e7653c6d4933872f5685240833f96ed5770728ca"
+        },
+        "native_unit": "Menus",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4338516,
+      "native": 4390624,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4338516,
+        "native_cell": 4390624,
+        "compiled_class": {
+          "name": "TFont",
+          "vmt": 4338592,
+          "instance_size": 36,
+          "header_sha256": "7ace645ea9d2531fa6b6f64b375cfa7510296e5bf5d3d5ef713257326a8354db"
+        },
+        "native_class": {
+          "name": "TFont",
+          "vmt": 4390700,
+          "instance_size": 36,
+          "header_sha256": "0b534d2263acc71ef977982a0b3b8d3d993909b70c0eb73367454d3d4b1f8ecb"
+        },
+        "native_unit": "Graphics",
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4341148,
+      "native": 4392988,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4341148,
+        "native_cell": 4392988,
+        "compiled_class": {
+          "name": "TBitmapImage",
+          "vmt": 4341224,
+          "instance_size": 116,
+          "header_sha256": "460d4120d434df9fe4ff2361ec4f4fcc55fa004a1069415d3cf9301b1d2b2f9c"
+        },
+        "native_class": {
+          "name": "TBitmapImage",
+          "vmt": 4393064,
+          "instance_size": 116,
+          "header_sha256": "5a10d861299a16ea1f12bc851728641d9f3005e3a6f0b81ebd807356407c840f"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4285968,
+      "native": 4334420,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4285968,
+        "native_cell": 4334420,
+        "compiled_class": {
+          "name": "TList",
+          "vmt": 4286044,
+          "instance_size": 16,
+          "header_sha256": "a1b43e7a16788fc91cee4b6485a5b8eadd6e8dbed0d5d4096c795da9496d23fa"
+        },
+        "native_class": {
+          "name": "TList",
+          "vmt": 4334496,
+          "instance_size": 16,
+          "header_sha256": "17eed8fd48a11659f081361ae9eee5a6f6afb91152dfade3aff2fe151eb5f662"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    },
+    {
+      "rank": 18,
+      "compiled": 4357620,
+      "native": 4410144,
+      "identity": {
+        "kind": "native_class_reference_cell",
+        "compiled_cell": 4357620,
+        "native_cell": 4410144,
+        "compiled_class": {
+          "name": "TClipboardFormats",
+          "vmt": 4357696,
+          "instance_size": 12,
+          "header_sha256": "5289327907c887d4d0658067e690c086d5c8ca329a16acfeeb5517c51ebc219c"
+        },
+        "native_class": {
+          "name": "TClipboardFormats",
+          "vmt": 4410220,
+          "instance_size": 12,
+          "header_sha256": "a8a68ae2ad22d803cab7479030854934d213ce9341a5f74dd112996b4b8f1354"
+        },
+        "native_unit": null,
+        "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances."
+      }
+    }
+  ]
+}
