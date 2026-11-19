@@ -12,7 +12,7 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
-from preview import preview
+from preview import CATEGORY_NAMES, preview
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -295,6 +295,7 @@ def produce(physical, output, snapshot=None):
                   unbounded=len(api.keys()-bounded),scan_sites=sum(map(len,sites.values())))
     (output/'summary.json').write_text(json.dumps(report,ensure_ascii=False),encoding='utf-8')
     template = (HERE/'map.html').read_text(encoding='utf-8')
+    template = template.replace('/*CATEGORY_NAMES*/null', json.dumps(CATEGORY_NAMES).replace('<', r'\u003c'))
     # Keep data inside the script element even if a future label contains markup.
     def page(data, csv_links):
         encoded = json.dumps(data,ensure_ascii=False).replace('<', r'\u003c')

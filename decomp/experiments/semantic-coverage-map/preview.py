@@ -2,6 +2,29 @@
 from xml.etree import ElementTree as ET
 
 
+CATEGORY_NAMES = {
+    'api': ('Engine API', 'API'),
+    'unknown': ('Unknown Region', 'Unknown'),
+    'data': ('Data', 'Data'),
+    'strings': ('String Candidates', 'Strings'),
+    'pe_services': ('PE Structures and Resources', 'PE'),
+    'rtl_vcl': ('Delphi Libraries and Components', 'RTL/VCL'),
+    'script_compiler': ('Script Compiler and Runtime', 'Compiler'),
+    'script_tools': ('Script Tools and Infrastructure', 'Tools'),
+    'world_navigation': ('World, Terrain and Navigation', 'World'),
+    'gameplay': ('Game Logic and Groups', 'Gameplay'),
+    'castle': ('Castle Generation and Presets', 'Castles'),
+    'ai_region': ('AI Regions', 'AI'),
+    'camera': ('Camera and Camera Tracks', 'Camera'),
+    'render_assets': ('Rendering, Models and Effects', 'Render'),
+    'game_ui_tools': ('Game UI and Editors', 'UI'),
+    'network': ('Networking and Steam', 'Net'),
+    'audio': ('Audio', 'Audio'),
+    'persistence': ('Serialization and Archives', 'Saves'),
+    'math_containers': ('Math and Containers', 'Math'),
+}
+
+
 def tiles(rows, x, y, width, height):
     if len(rows) == 1:
         yield rows[0], x, y, width, height
@@ -45,15 +68,9 @@ def preview(report):
     label(svg, 946, 27, 'Восстановлено ' + percent(report['source']), 17, '#26384a',
           **{'text-anchor': 'end'})
     label(svg, 14, 53, legend, 16, '#334155')
-    short_names = {
-        'unknown': 'Неизвестно', 'rtl_vcl': 'Delphi RTL/VCL', 'render_assets': 'Рендер',
-        'pe_services': 'PE и ресурсы', 'strings': 'Строки?', 'world_navigation': 'Мир',
-        'gameplay': 'Логика', 'persistence': 'Архивы', 'game_ui_tools': 'UI',
-        'math_containers': 'Матем.', 'camera': 'Камера', 'script_tools': 'Инстр.',
-        'castle': 'Замки', 'network': 'Сеть', 'script_compiler': 'Компилятор', 'ai_region': 'ИИ',
-    }
     for row, x, y, w, h in tiles(report['rows'], 12, 68, 936, 365):
-        key, name, color, size, recovered = row
+        key, _, color, size, recovered = row
+        name, short = CATEGORY_NAMES[key]
         group = ET.SubElement(svg, 'g')
         ET.SubElement(group, 'title').text = f'{name} · восстановлено {recovered} из {size} байт'
         rect(group, x, y, w, h, color)
@@ -64,12 +81,16 @@ def preview(report):
         # White text with a dark outline remains legible across both fills.
         style = {'paint-order': 'stroke', 'stroke': '#293544', 'stroke-width': '2',
                  'stroke-linejoin': 'round'}
-        for caption, font in ((name, 16), (short_names.get(key, name), 16),
-                              (short_names.get(key, name), 12)):
+        for caption, font in ((name, 16), (short, 16), (short, 12)):
             if len(caption) * font * .65 + 12 <= w and h >= font + 8:
                 label(group, x + 6, y + font + 4, caption, font, '#ffffff', **style)
                 if h >= 48 and w >= 63:
                     label(group, x + 6, y + font + 24, percent(size), 14, '#ffffff', **style)
                 break
+        else:
+            # Smallest tiles use the same initial as the interactive map.
+            font = min(14, w * .8, h * .75)
+            label(group, x + w / 2, y + h / 2 + font * .35, short[0].upper(),
+                  font, '#ffffff', **style, **{'text-anchor': 'middle'})
     ET.indent(svg)
     return ET.tostring(svg, encoding='utf-8') + b'\n'

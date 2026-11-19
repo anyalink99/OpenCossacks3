@@ -27,16 +27,7 @@ const num=n=>n.toLocaleString('ru-RU'), pct=(n,t)=>(100*n/t).toLocaleString('ru-
 const ns='http://www.w3.org/2000/svg', svg=(tag,attrs,parent)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e};
 const box=(x,y,w,h,fill,parent)=>svg('rect',{x,y,width:w,height:h,fill},parent);
 function label(x,y,str,parent,size){const t=svg('text',{x,y},parent);t.style.fontSize=size+'px';t.textContent=str;return t}
-const categoryNames={
-  api:['Engine API','API'], unknown:['Unknown Region','Unknown'], data:['Data','Data'],
-  strings:['String Candidates','Strings'], pe_services:['PE Structures and Resources','PE'],
-  rtl_vcl:['Delphi Libraries and Components','RTL/VCL'], script_compiler:['Script Compiler and Runtime','Compiler'],
-  script_tools:['Script Tools and Infrastructure','Tools'], world_navigation:['World, Terrain and Navigation','World'],
-  gameplay:['Game Logic and Groups','Gameplay'], castle:['Castle Generation and Presets','Castles'],
-  ai_region:['AI Regions','AI'], camera:['Camera and Camera Tracks','Camera'], render_assets:['Rendering, Models and Effects','Render'],
-  game_ui_tools:['Game UI and Editors','UI'], network:['Networking and Steam','Net'], audio:['Audio','Audio'],
-  persistence:['Serialization and Archives','Saves'], math_containers:['Math and Containers','Math']
-};
+const categoryNames=/*CATEGORY_NAMES*/null;
 const physicalTypes={
   pe_headers:'PE headers', resources:'PE resources', relocations:'Relocation table',
   imports_exports:'Import/export tables', data_sections:'Section data', api_declaration:'API declaration string',
