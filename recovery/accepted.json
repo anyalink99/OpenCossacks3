@@ -435,6 +435,7 @@
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json": "decomp/experiments/vcl-menu-published-accessors-20261119/verify.py",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json": "decomp/experiments/vcl-menu-routing-registry-20261119/verify.py",
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/verify.py",
+    "decomp/experiments/vcl-metafile-wmf-20261119/proof.json": "decomp/experiments/vcl-metafile-wmf-20261119/verify.py",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json": "decomp/experiments/vcl-notification-callers-20261119/verify.py",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json": "decomp/experiments/vcl-palette-sparse-list-20261119/verify.py",
@@ -903,6 +904,7 @@
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+    "decomp/experiments/vcl-metafile-wmf-20261119/proof.json",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json",
@@ -15194,6 +15196,29 @@
         ]
       ],
       "va": 4415300
+    },
+    {
+      "indexed_ranges": [
+        [
+          4415440,
+          4415723
+        ],
+        [
+          4415762,
+          4415768
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-metafile-wmf-20261119/proof.json",
+        "recovered/project.json:set456"
+      ],
+      "ranges": [
+        [
+          4415440,
+          4415768
+        ]
+      ],
+      "va": 4415440
     },
     {
       "indexed_ranges": [
@@ -231120,11 +231145,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.069843169990705,
-    "full_proved_bytes": 1249012,
-    "indexed_bytes": 1171024,
-    "outside_index_bytes": 77988,
-    "unique_bodies": 12377,
-    "unique_indexed_bodies": 11451
+    "byte_percentage": 39.079485316245716,
+    "full_proved_bytes": 1249340,
+    "indexed_bytes": 1171313,
+    "outside_index_bytes": 78027,
+    "unique_bodies": 12378,
+    "unique_indexed_bodies": 11452
   }
 }
