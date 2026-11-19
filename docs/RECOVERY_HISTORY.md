@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свидетельства ABI `GetFileVersion` закрыли привязку кэша версии Common Controls. Свежий Pascal и прямые вызовы подтвердили ещё три JPEG-метода. Установлены 202 байта, в том числе 40 за границами старого индекса. [Версия Common Controls](../decomp/experiments/vcl-common-controls-version-20261119/README.md) · [JPEG](../decomp/experiments/vcl-jpeg-native-callers-20261119/README.md).
+
 19 ноября 2026. Две свежие сборки и вызовы из уже принятых тел подтвердили четыре операции VCL на 1 355 байтов, включая 166 за границами исторического индекса. [Кнопка](../decomp/experiments/vcl-button-glyph-caller-20261119/README.md) · [Меню и маски](../decomp/experiments/vcl-mask-menu-caller-20261119/README.md).
 
 19 ноября 2026. Свежий MAP и relocated-слоты Indy подтвердили четыре тела диспетчеризации на 203 внеиндексных байта. [Перечень и доказательства](../decomp/experiments/indy-component-udp-dispatch-off-index-20261119/README.md).

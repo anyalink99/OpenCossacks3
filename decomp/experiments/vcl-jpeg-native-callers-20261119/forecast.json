@@ -1,0 +1,82 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 5062661,
+        "bytes": "e87ef5ffff",
+        "caller": 5062628,
+        "caller_end": 5062671,
+        "prior_proof": "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 5060103,
+          "start": 5059976
+        },
+        {
+          "end": 5060115,
+          "start": 5060110
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "45d3a538425ceacc53cfe79c04cad1e1536d1240df8883eb134e1d1f875def46",
+      "native_upper": 5060116,
+      "size": 139,
+      "source": {
+        "declaration": "procedure TJPEGImage.CalcOutputDimensions;\nvar\n  jc: TJPEGContext;",
+        "end_line": 1353,
+        "file": "jpeg.pas",
+        "first_line": 1335
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.CalcOutputDimensions",
+      "va": 5059976
+    },
+    {
+      "caller": {
+        "at": 5063436,
+        "bytes": "e8eff6ffff",
+        "caller": 5063392,
+        "caller_end": 5063478,
+        "prior_proof": "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "8963f877b9c151b09007fd47ace182aaa283e9a6a30a0e263af93db7af64cc5d",
+      "native_upper": 5061140,
+      "size": 18,
+      "source": {
+        "declaration": "procedure TJPEGImage.FreeBitmap;",
+        "end_line": 1478,
+        "file": "jpeg.pas",
+        "first_line": 1472
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.FreeBitmap",
+      "va": 5061120
+    },
+    {
+      "caller": {
+        "at": 5063288,
+        "bytes": "e8bffdffff",
+        "caller": 5063280,
+        "caller_end": 5063320,
+        "prior_proof": "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "e6f4e6909b2e9e03d3223bd1e80b310499a18e23d9fb86a72dc9ec8b9256d13e",
+      "native_upper": 5062732,
+      "size": 15,
+      "source": {
+        "declaration": "procedure TJPEGImage.JPEGNeeded;",
+        "end_line": 1745,
+        "file": "jpeg.pas",
+        "first_line": 1739
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.JPEGNeeded",
+      "va": 5062716
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "bodies": [
+    {
+      "bindings": [
+        {
+          "compiled": 4245496,
+          "names": [],
+          "native": 4265588,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4555504,
+          "names": [],
+          "native": 4525392,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": null,
+              "effect": "address",
+              "field_va": 4525362
+            }
+          ]
+        },
+        {
+          "compiled": 5008124,
+          "names": [],
+          "native": 9437148,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 4525354,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            },
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "write",
+              "field_va": 4525372,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            },
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 4525377,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        }
+      ],
+      "blocked": false,
+      "conflicting_compiled_targets": [],
+      "differing_observations": false,
+      "open_count": 3,
+      "size": 30,
+      "symbol": "ComCtrls.GetComCtlVersion",
+      "unmatched_offsets": [],
+      "va": 4525352
+    }
+  ]
+}

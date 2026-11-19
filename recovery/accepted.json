@@ -375,6 +375,7 @@
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json": "decomp/experiments/vcl-common-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py",
+    "decomp/experiments/vcl-common-controls-version-20261119/proof.json": "decomp/experiments/vcl-common-controls-version-20261119/verify.py",
     "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-common-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-context-dispatch-20261118/proof.json": "decomp/experiments/vcl-context-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-control-alignment-20261118/proof.json": "decomp/experiments/vcl-control-alignment-20261118/verify.py",
@@ -401,6 +402,7 @@
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json": "decomp/experiments/vcl-jpeg-image-methods-20261119/verify.py",
+    "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json": "decomp/experiments/vcl-jpeg-native-callers-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json": "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/verify.py",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json": "decomp/experiments/vcl-listview-drag-images-20261118/verify.py",
@@ -816,6 +818,7 @@
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
+    "decomp/experiments/vcl-common-controls-version-20261119/proof.json",
     "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-context-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-control-alignment-20261118/proof.json",
@@ -842,6 +845,7 @@
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
+    "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json",
@@ -21121,6 +21125,25 @@
         ]
       ],
       "va": 4525312
+    },
+    {
+      "indexed_ranges": [
+        [
+          4525352,
+          4525382
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-version-20261119/proof.json",
+        "recovered/project.json:set429"
+      ],
+      "ranges": [
+        [
+          4525352,
+          4525382
+        ]
+      ],
+      "va": 4525352
     },
     {
       "indexed_ranges": [
@@ -62481,6 +62504,29 @@
     {
       "indexed_ranges": [
         [
+          5059976,
+          5060103
+        ],
+        [
+          5060110,
+          5060115
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json",
+        "recovered/project.json:set430"
+      ],
+      "ranges": [
+        [
+          5059976,
+          5060115
+        ]
+      ],
+      "va": 5059976
+    },
+    {
+      "indexed_ranges": [
+        [
           5060116,
           5060122
         ]
@@ -62534,6 +62580,20 @@
         ]
       ],
       "va": 5061048
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json",
+        "recovered/project.json:set430"
+      ],
+      "ranges": [
+        [
+          5061120,
+          5061138
+        ]
+      ],
+      "va": 5061120
     },
     {
       "indexed_ranges": [
@@ -62638,6 +62698,20 @@
         ]
       ],
       "va": 5062672
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json",
+        "recovered/project.json:set430"
+      ],
+      "ranges": [
+        [
+          5062716,
+          5062731
+        ]
+      ],
+      "va": 5062716
     },
     {
       "indexed_ranges": [
@@ -228458,11 +228532,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.89768581817114,
-    "full_proved_bytes": 1238283,
-    "indexed_bytes": 1165864,
-    "outside_index_bytes": 72419,
-    "unique_bodies": 12208,
-    "unique_indexed_bodies": 11409
+    "byte_percentage": 38.90309075828641,
+    "full_proved_bytes": 1238485,
+    "indexed_bytes": 1166026,
+    "outside_index_bytes": 72459,
+    "unique_bodies": 12212,
+    "unique_indexed_bodies": 11411
   }
 }
