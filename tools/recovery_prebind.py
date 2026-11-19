@@ -1,6 +1,7 @@
 """Prepare independently checked VCL142 operand identities before a family's first strict trial."""
 from collections import defaultdict
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / 'decomp/experiments'
 sys.path.insert(0, str(EXP/'controls-paired-20261119'))
 sys.path.insert(0, str(EXP/'batch-storage-selection-20261119'))
-from trial import boundary_evidence, digest, forms, import_thunks, prepare, read, require, strict, symbols, v
+from trial import boundary_evidence, compilation_context, digest, forms, import_thunks, products, read, require, strict, symbols, v
 from witnesses import extra
 from bindings import additional
 from address_link import address_fields, readonly_literal
@@ -201,25 +202,44 @@ def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, fam
 class Carrier:
     def __init__(self,home,receipt):
         started=perf_counter()
-        require(digest(home/'producer.json')==receipt,'Producer receipt differs')
+        raw_receipt=(home/'producer.json').read_bytes()
+        require(hashlib.sha256(raw_receipt).hexdigest()==receipt,'Producer receipt differs')
+        producer=json.loads(raw_receipt)
         native,self.index,m,pins=v.s.base.p.inputs()
         self.frozen=read(forms.FROZEN)
         require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
         native_done=perf_counter()
-        built,self.entries,controls_bounds,_=prepare(home,m,self.frozen['sources'],False)
+        folder=home/v.UNIT
+        context=compilation_context(home,v.settings(m),self.frozen['sources'])
+        require(context==producer['context'],'Changed compiler context')
+        dll=folder/'build'/(v.ENTRY+'.dll')
+        map_path=dll.with_suffix('.map')
+        kept={}
+        hashes={}
+        for path in products(folder):
+            data=path.read_bytes()
+            hashes[path.relative_to(home).as_posix()]=hashlib.sha256(data).hexdigest()
+            if path in (dll,map_path):
+                kept[path]=data
+        require(hashes==producer['artifacts'],'Changed DLL/MAP/DCU')
+        built=v.load_pe(kept[dll])
+        # Match read_text() decoding and universal newlines on the verified byte snapshot.
+        with io.TextIOWrapper(io.BytesIO(kept[map_path])) as source:
+            self.map_text=source.read()
+        self.entries=v.s.base.b.b.b.map_entries(self.map_text,built)
         artifacts_done=perf_counter()
         self.images=(built,native)
         self.mapped,self.idr=symbols(self.entries)
-        self.map_text=(home/v.UNIT/'build'/(v.ENTRY+'.map')).read_text()
-        self.bounds={'Controls':controls_bounds}
+        from recovery_map_bounds import MapBounds
+        self._map_index=MapBounds(self.map_text,built,self.entries)
+        self.bounds={'Controls':self._map_index.for_unit('Controls')}
         self.bound_index=None
         self.sources=v.source_entries()
         self.timings=dict(native_inputs=native_done-started,saved_artifacts=artifacts_done-native_done,
                           symbols_and_sources=perf_counter()-artifacts_done)
 
     def index_bounds(self):
-        from recovery_map_bounds import MapBounds
-        self.bound_index=MapBounds(self.map_text,self.images[0],self.entries)
+        self.bound_index=self._map_index
 
     def plan(self,bodies,family_evidence=None):
         return prepare_first_trial(bodies,self.images,self.entries,self.mapped,self.idr,self.index,self.frozen,
