@@ -1,0 +1,1179 @@
+{
+  "archive_commit": "758b2605fbcfbc3e8de6403cba4adf4a2d20bb7e",
+  "early": {
+    "current_preflight": {
+      "bodies": 711,
+      "layers": 67,
+      "map_forecast": {
+        "Unreviewed producer; helper applicability unknown": 67
+      },
+      "passed": true,
+      "preserved_bodies": 11078
+    },
+    "distinct_carriers": 17,
+    "overload_warnings": [
+      {
+        "current_owner": "classes-geometry",
+        "native_va": "0x42370c",
+        "report": "decomp/experiments/vcl-listview-query-and-images-20261118/proof-semantic.json",
+        "symbol": "Classes.InvalidPoint",
+        "verifier": "decomp/experiments/vcl-listview-query-and-images-20261118/listview-origin-checkpoint/verify.py"
+      }
+    ],
+    "report_count": 67,
+    "scope_by_head": {
+      "1ed5f3b9": {
+        "synedit-source-methods": {
+          "carrier": "pascal-synedit78/SynProbe.dpr",
+          "extra_units": [
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas"
+          ]
+        },
+        "win32-geometry-and-query": {
+          "carrier": "pascal-win32-geometry-and-query/Win32GeometryAndOriginProbe.dpr",
+          "extra_units": [
+            "pascal-win32-geometry-and-query/ListViewQueryCompatibility.pas"
+          ]
+        }
+      },
+      "677e9c9b": {
+        "synedit-source-methods": {
+          "carrier": "pascal-synedit78/SynProbe.dpr",
+          "extra_units": [
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas"
+          ]
+        },
+        "win32-geometry-and-query": {
+          "carrier": "pascal-win32-geometry-and-query/Win32GeometryAndOriginProbe.dpr",
+          "extra_units": [
+            "pascal-win32-geometry-and-query/ListViewQueryCompatibility.pas"
+          ]
+        }
+      },
+      "baa47732": {
+        "imagelist-construction": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "imagelist-copy-and-stream": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "imagelist-d3-stream": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "imagelist-lifecycle": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "synedit-source-methods": {
+          "carrier": "pascal-synedit78/SynProbe.dpr",
+          "extra_units": [
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas"
+          ]
+        },
+        "win32-geometry-and-query": {
+          "carrier": "pascal-win32-geometry-and-query/Win32GeometryAndOriginProbe.dpr",
+          "extra_units": [
+            "pascal-win32-geometry-and-query/ListViewQueryCompatibility.pas"
+          ]
+        }
+      },
+      "cdc77a46": {
+        "imagelist-construction": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "imagelist-copy-and-stream": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "imagelist-d3-stream": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "imagelist-lifecycle": {
+          "carrier": "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "synedit-source-methods": {
+          "carrier": "pascal-synedit78/SynProbe.dpr",
+          "extra_units": [
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas",
+            "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas"
+          ]
+        },
+        "vcl-listview-drag-images": {
+          "carrier": "pascal-vcl-listview-query-and-images/ListViewOriginAndImagesProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "vcl-listview-query-and-images": {
+          "carrier": "pascal-vcl-listview-query-and-images/ListViewOriginAndImagesProbe.dpr",
+          "extra_units": [
+            "pascal-fast-vcl-117/ActnList.pas",
+            "pascal-fast-vcl-117/Buttons.pas",
+            "pascal-fast-vcl-117/ExtDlgs.pas",
+            "pascal-fast-vcl-117/Menus.pas"
+          ]
+        },
+        "win32-geometry-and-query": {
+          "carrier": "pascal-win32-geometry-and-query/Win32GeometryAndOriginProbe.dpr",
+          "extra_units": [
+            "pascal-win32-geometry-and-query/ListViewQueryCompatibility.pas"
+          ]
+        }
+      }
+    }
+  },
+  "grade": {
+    "fifth_attempt_ungraded": 4,
+    "grade_inputs": [
+      "docs/recovery-postmortem-711/evidence/p123/process-state/logs-b6daa76fdf81402a9088164843aa3640/baseline.log",
+      "docs/recovery-postmortem-711/evidence/p123/process-state/logs-41a1905f37f444988e823d113e6272ba/baseline.log",
+      "docs/recovery-postmortem-711/evidence/p123/process-state/logs-37ce419e1c144dbbb4d4e611e8f5c40d/baseline.log",
+      "docs/recovery-postmortem-711/evidence/p127/process-state/logs-6c085da48b4945579e4be979bdc1bfa8/listview-origin-checkpoint/verifier.log"
+    ],
+    "other_flagged_with_exact_build": [
+      "pascal-synedit78/SynProbe.dpr",
+      "pascal-win32-geometry-and-query/Win32GeometryAndOriginProbe.dpr"
+    ],
+    "overload_failure_flagged": true,
+    "passing_group_alerts": [],
+    "scope_failures_flagged": [
+      "pascal-imagelist-construction/ImageListCreationProbe.dpr",
+      "pascal-vcl-listview-query-and-images/ListViewOriginAndImagesProbe.dpr"
+    ]
+  },
+  "reuse": {
+    "compared": 62,
+    "compared_artifacts": {
+      "assigned_reports": {
+        "same": 62
+      },
+      "dll": {
+        "different": 62
+      },
+      "map": {
+        "different": 62
+      },
+      "pascal": {
+        "same": 62
+      }
+    },
+    "current_certificates_reused": 0,
+    "files_changed": [
+      "decomp/experiments/vcl-listview-query-and-images-20261118/listview-current-bindings/inputs-sha256.json",
+      "decomp/experiments/vcl-listview-query-and-images-20261118/listview-current-bindings/verify.py",
+      "decomp/reference/native_index_v2.json",
+      "recovery/accepted.json"
+    ],
+    "groups": [
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "action-link-20261118",
+        "manifest": "decomp/experiments/action-link-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/action-link-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "action-list-lifecycle-20261118",
+        "manifest": "decomp/experiments/action-list-lifecycle-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/action-list-lifecycle-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "action-properties-20261118",
+        "manifest": "decomp/experiments/action-properties-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/action-properties-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "action-routing-20261118",
+        "manifest": "decomp/experiments/action-routing-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/action-routing-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "action-shortcuts-20261118",
+        "manifest": "decomp/experiments/action-shortcuts-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/action-shortcuts-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "actnlist-unit-registration-20261118",
+        "manifest": "decomp/experiments/actnlist-unit-registration-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/actnlist-unit-registration-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "ansi-menu-comparison-20261118",
+        "manifest": "decomp/experiments/ansi-menu-comparison-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/ansi-menu-comparison-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "classes-geometry-20261118",
+        "manifest": "decomp/experiments/classes-geometry-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/classes-geometry-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "commctrl-listview-methods-20261118",
+        "manifest": "decomp/experiments/commctrl-listview-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/commctrl-listview-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "contained-action-parenting-20261118",
+        "manifest": "decomp/experiments/contained-action-parenting-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/contained-action-parenting-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "contained-action-streaming-20261118",
+        "manifest": "decomp/experiments/contained-action-streaming-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/contained-action-streaming-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "control-action-hints-20261118",
+        "manifest": "decomp/experiments/control-action-hints-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/control-action-hints-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "imagelist-construction-20261118",
+        "manifest": "decomp/experiments/imagelist-construction-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/imagelist-construction-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "imagelist-copy-and-stream-20261118",
+        "manifest": "decomp/experiments/imagelist-copy-and-stream-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/imagelist-copy-and-stream-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "imagelist-d3-stream-20261118",
+        "manifest": "decomp/experiments/imagelist-d3-stream-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/imagelist-d3-stream-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "imagelist-lifecycle-20261118",
+        "manifest": "decomp/experiments/imagelist-lifecycle-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/imagelist-lifecycle-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "list-action-collections-20261118",
+        "manifest": "decomp/experiments/list-action-collections-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/list-action-collections-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "list-action-ownership-20261118",
+        "manifest": "decomp/experiments/list-action-ownership-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/list-action-ownership-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "list-control-action-insertion-20261118",
+        "manifest": "decomp/experiments/list-control-action-insertion-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/list-control-action-insertion-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "menu-action-links-20261118",
+        "manifest": "decomp/experiments/menu-action-links-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/menu-action-links-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "rtl-class-collection-methods-20261118",
+        "manifest": "decomp/experiments/rtl-class-collection-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/rtl-class-collection-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "static-list-notifications-20261118",
+        "manifest": "decomp/experiments/static-list-notifications-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/static-list-notifications-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "synedit-source-methods-20261118",
+        "manifest": "decomp/experiments/synedit-source-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/synedit-source-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "tnt-action-link-selection-20261118",
+        "manifest": "decomp/experiments/tnt-action-link-selection-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/tnt-action-link-selection-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "tnt-list-control-dispatch-20261118",
+        "manifest": "decomp/experiments/tnt-list-control-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/tnt-list-control-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "tnt-wide-controls-and-classes-20261118",
+        "manifest": "decomp/experiments/tnt-wide-controls-and-classes-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/tnt-wide-controls-and-classes-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "unicode-action-links-20261118",
+        "manifest": "decomp/experiments/unicode-action-links-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/unicode-action-links-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "unicode-menu-captions-20261118",
+        "manifest": "decomp/experiments/unicode-menu-captions-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/unicode-menu-captions-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-actions-toolbar-dispatch-20261118",
+        "manifest": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-bitmap-canvas-methods-20261118",
+        "manifest": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-comboboxex-methods-20261118",
+        "manifest": "decomp/experiments/vcl-comboboxex-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-common-control-messages-20261118",
+        "manifest": "decomp/experiments/vcl-common-control-messages-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-common-control-messages-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-common-controls-methods-20261118",
+        "manifest": "decomp/experiments/vcl-common-controls-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-context-dispatch-20261118",
+        "manifest": "decomp/experiments/vcl-context-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-context-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-control-alignment-20261118",
+        "manifest": "decomp/experiments/vcl-control-alignment-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-control-alignment-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-control-dispatch-20261118",
+        "manifest": "decomp/experiments/vcl-control-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-control-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-control-message-dispatch-20261118",
+        "manifest": "decomp/experiments/vcl-control-message-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-control-message-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-control-winapi-messages-20261118",
+        "manifest": "decomp/experiments/vcl-control-winapi-messages-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-control-winapi-messages-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-dialog-messages-20261118",
+        "manifest": "decomp/experiments/vcl-dialog-messages-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-dialog-messages-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-drag-cursor-20261118",
+        "manifest": "decomp/experiments/vcl-drag-cursor-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-drag-cursor-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-edit-button-and-window-events-20261118",
+        "manifest": "decomp/experiments/vcl-edit-button-and-window-events-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-edit-button-and-window-events-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-extended-control-layout-20261118",
+        "manifest": "decomp/experiments/vcl-extended-control-layout-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-extended-control-layout-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-form-messages-20261118",
+        "manifest": "decomp/experiments/vcl-form-messages-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-form-messages-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-grid-collection-methods-20261118",
+        "manifest": "decomp/experiments/vcl-grid-collection-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-grid-messages-20261118",
+        "manifest": "decomp/experiments/vcl-grid-messages-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-grid-messages-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-grid-winapi-messages-20261118",
+        "manifest": "decomp/experiments/vcl-grid-winapi-messages-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-list-and-docking-dispatch-20261118",
+        "manifest": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-listview-drag-images-20261118",
+        "manifest": "decomp/experiments/vcl-listview-drag-images-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-listview-drag-images-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-listview-layout-20261118",
+        "manifest": "decomp/experiments/vcl-listview-layout-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-listview-layout-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-listview-methods-20261118",
+        "manifest": "decomp/experiments/vcl-listview-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-listview-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-listview-workarea-paint-20261118",
+        "manifest": "decomp/experiments/vcl-listview-workarea-paint-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-listview-workarea-paint-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-mdi-palette-20261118",
+        "manifest": "decomp/experiments/vcl-mdi-palette-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-mdi-palette-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-nonclient-border-20261118",
+        "manifest": "decomp/experiments/vcl-nonclient-border-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-nonclient-border-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-screen-alignment-core-20261118",
+        "manifest": "decomp/experiments/vcl-screen-alignment-core-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-screen-alignment-dispatch-20261118",
+        "manifest": "decomp/experiments/vcl-screen-alignment-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-screen-alignment-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-screen-realign-20261118",
+        "manifest": "decomp/experiments/vcl-screen-realign-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-screen-realign-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-standard-control-methods-20261118",
+        "manifest": "decomp/experiments/vcl-standard-control-methods-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-theme-detail-conversions-20261118",
+        "manifest": "decomp/experiments/vcl-theme-detail-conversions-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-theme-detail-conversions-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "vcl-winapi-dispatch-20261118",
+        "manifest": "decomp/experiments/vcl-winapi-dispatch-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/vcl-winapi-dispatch-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "widget-action-links-20261118",
+        "manifest": "decomp/experiments/widget-action-links-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/widget-action-links-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "win32-control-helpers-20261118",
+        "manifest": "decomp/experiments/win32-control-helpers-20261118/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/win32-control-helpers-20261118/verify.py"
+      },
+      {
+        "artifacts": {
+          "assigned_reports": "same",
+          "dll": "different",
+          "map": "different",
+          "pascal": "same"
+        },
+        "group": "win32-origin-checkpoint",
+        "manifest": "decomp/experiments/win32-geometry-and-query-20261118/win32-origin-checkpoint/inputs-sha256.json",
+        "reuse": "blocked: exact snapshot and HEAD changed",
+        "snapshot_equal": false,
+        "touched": [],
+        "verifier": "decomp/experiments/win32-geometry-and-query-20261118/win32-origin-checkpoint/verify.py"
+      }
+    ],
+    "reassigned": {
+      "decomp/experiments/vcl-listview-query-and-images-20261118/proof-semantic.json": [
+        "decomp/experiments/vcl-listview-query-and-images-20261118/listview-origin-checkpoint/verify.py",
+        "decomp/experiments/vcl-listview-query-and-images-20261118/listview-current-bindings/verify.py"
+      ]
+    },
+    "semantic_changes": {
+      "index": [
+        "input_sha256"
+      ],
+      "index_input_hashes": [
+        "recovery/accepted.json"
+      ],
+      "ledger": [
+        "experiment_verifiers"
+      ]
+    }
+  }
+}

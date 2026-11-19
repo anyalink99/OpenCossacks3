@@ -55,6 +55,13 @@ took 8.32 s. The Actions Dispatch command median fell from 4.67 s to 2.69 s.
 These measurements cover archive replay. Accepted new bytes per hour remains
 the open throughput measurement in item 15. [Recorded outcomes and timings](../decomp/experiments/shared-batch-proof-20261118/mixed-review-results.json)
 
+The [711-body publication replay](../decomp/experiments/publication-711-review/README.md)
+tests early failure detection and cross-commit reuse against a second workflow.
+A diagnostic flagged both affected carriers and two carriers that built successfully.
+The overload warning identified the failed ListView verifier. All 62 paired
+groups retained their assigned proof reports, but every DLL/MAP pair changed
+hash and the archive could justify zero cross-commit proof skips.
+
 The objective is to shorten the complete recovery cycle: candidate selection,
 evidence gathering, source reconstruction, strict proof, installation and aggregate
 validation. Improvements must also help produce usable modules and remove original
