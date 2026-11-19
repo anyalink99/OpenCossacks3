@@ -299,6 +299,9 @@ python tools/recovery.py publish --claim WINDOW_UUID
 
 После принятия каждого диапазона его владелец выполняет
 `python tools/recovery.py finish --claim VA_UUID --reason "accepted in main"`.
+Если требуется перенести точный checkpoint между окнами или закрыть несколько
+полностью принятых claims одним обновлением, используйте
+[перенос checkpoint и пакетное закрытие](decomp/experiments/publication-handoff-20261119/README.md).
 При одном исполнителе он может быть и интегратором, но держит отдельный
 ресурсный window claim; полный EXE всё равно делается на готовую партию, не
 на каждый промежуточный коммит. Окно допускает только одного интегратора;
