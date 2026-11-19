@@ -1,0 +1,120 @@
+{
+  "bodies": [
+    {
+      "symbol": "TntStdCtrls.TTntCustomComboBox.CreateWindowHandle",
+      "va": 9298936,
+      "size": 13,
+      "native_chunks": [
+        {
+          "end": 9298949,
+          "start": 9298936
+        }
+      ],
+      "native_sha256": "b71ad20bfa2eb60b9a945e91c48bc10463ce519bb7dd0a49a3b46ac5a6a81bc4",
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "declaration": "procedure TTntCustomComboBox.CreateWindowHandle(const Params: TCreateParams);"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntCustomListBox.CreateWindowHandle",
+      "va": 9303276,
+      "size": 13,
+      "native_chunks": [
+        {
+          "end": 9303289,
+          "start": 9303276
+        }
+      ],
+      "native_sha256": "3fcce9daccd0f6beed2989fbc3aab830690f40c61a390cc5ec06b2419c6e3ae2",
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "declaration": "procedure TTntCustomListBox.CreateWindowHandle(const Params: TCreateParams);"
+    },
+    {
+      "symbol": "TntStdCtrls.TTntButton.CreateWindowHandle",
+      "va": 9304776,
+      "size": 13,
+      "native_chunks": [
+        {
+          "end": 9304789,
+          "start": 9304776
+        }
+      ],
+      "native_sha256": "4d19c95f20e776900773218c65c9422462f4d9bcbb09a7ae667f212c5d77618d",
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "declaration": "procedure TTntButton.CreateWindowHandle(const Params: TCreateParams);"
+    },
+    {
+      "symbol": "TntControls.TTntCustomHintWindow.CreateWindowHandle",
+      "va": 9322056,
+      "size": 10,
+      "native_chunks": [
+        {
+          "end": 9322066,
+          "start": 9322056
+        }
+      ],
+      "native_sha256": "bb9a03e53ee1589db5c1e7fc2b9baf05a1e4a930f1b05a99068f4f298cea03a5",
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure TTntCustomHintWindow.CreateWindowHandle(const Params: TCreateParams);"
+    },
+    {
+      "symbol": "TntComCtrls.TTntTabSheet.CreateWindowHandle",
+      "va": 9336372,
+      "size": 10,
+      "native_chunks": [
+        {
+          "end": 9336382,
+          "start": 9336372
+        }
+      ],
+      "native_sha256": "1b77e2286f37271f7ccd8f4c78f2767cce315359c0c231d90b9712dda78ff23d",
+      "source_path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "declaration": "procedure TTntTabSheet.CreateWindowHandle(const Params: TCreateParams);"
+    },
+    {
+      "symbol": "TntComCtrls.TTntPageControl.CreateWindowHandle",
+      "va": 9336800,
+      "size": 11,
+      "native_chunks": [
+        {
+          "end": 9336811,
+          "start": 9336800
+        }
+      ],
+      "native_sha256": "5585bbb536478a372253d282d20a7f1a757f22b9e0c995998ed3af582f899255",
+      "source_path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "declaration": "procedure TTntPageControl.CreateWindowHandle(const Params: TCreateParams);"
+    },
+    {
+      "symbol": "TntControls.CreateUnicodeHandle",
+      "va": 9321096,
+      "size": 451,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "native_chunks": [
+        {
+          "start": 9321096,
+          "end": 9321488
+        },
+        {
+          "start": 9321511,
+          "end": 9321533
+        }
+      ],
+      "native_sha256": "dd2a86abb64c3ce5b520049771f4d4c799c56124e2ac5b9ddf475133d85939be",
+      "declaration": "procedure CreateUnicodeHandle(Control: TWinControl; const Params: TCreateParams;"
+    },
+    {
+      "symbol": "TntComCtrls.CreateUnicodeHandle_ComCtl",
+      "va": 9336324,
+      "size": 46,
+      "source_path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "native_chunks": [
+        {
+          "start": 9336324,
+          "end": 9336370
+        }
+      ],
+      "native_sha256": "d5974bf1a04d03ccae3048eda718da52e2bd0ba0869d0e2b3d5b8ae14bfcd7ad",
+      "declaration": "procedure CreateUnicodeHandle_ComCtl(Control: TWinControl; const Params: TCreateParams;"
+    }
+  ]
+}
