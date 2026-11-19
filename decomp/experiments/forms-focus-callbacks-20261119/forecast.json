@@ -1,0 +1,1108 @@
+{
+  "families": [
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4221956,
+              "names": [
+                "Windows.GetWindowLong"
+              ],
+              "native": 4229924,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222100,
+              "names": [
+                "Windows.IsWindowEnabled"
+              ],
+              "native": 4230124,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222108,
+              "names": [
+                "Windows.IsWindowVisible"
+              ],
+              "native": 4230140,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5001492,
+              "names": [],
+              "native": 9387044,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666773,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5001496,
+              "names": [],
+              "native": 9387048,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666823,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4666832,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5001500,
+              "names": [],
+              "native": 9387052,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666840,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4666849,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5008212,
+              "names": [
+                "Forms.Application"
+              ],
+              "native": 9437236,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666780,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 97,
+          "symbol": "Forms.DoFindWindow",
+          "unmatched_offsets": [],
+          "va": 4666764
+        },
+        {
+          "bindings": [
+            {
+              "compiled": 4220084,
+              "names": [
+                "Windows.GetCurrentThreadId"
+              ],
+              "native": 4227652,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221540,
+              "names": [
+                "Windows.EnumThreadWindows"
+              ],
+              "native": 4229468,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4771008,
+              "names": [
+                "Forms.DoFindWindow"
+              ],
+              "native": 4666764,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4666886
+                }
+              ]
+            },
+            {
+              "compiled": 5001492,
+              "names": [],
+              "native": 9387044,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4666865,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5001496,
+              "names": [],
+              "native": 9387048,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4666872,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666903,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666911,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5001500,
+              "names": [],
+              "native": 9387052,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4666879,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666917,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 5,
+          "size": 58,
+          "symbol": "Forms.FindTopMostWindow",
+          "unmatched_offsets": [],
+          "va": 4666864
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          3
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 5,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 17,
+      "storage_va": 9387044
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 5001488,
+              "names": [],
+              "native": 9387040,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4666285,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 1,
+          "size": 6,
+          "symbol": "Forms.RestoreFocusState",
+          "unmatched_offsets": [],
+          "va": 4666284
+        },
+        {
+          "bindings": [
+            {
+              "compiled": 4222364,
+              "names": [
+                "Windows.SendMessage"
+              ],
+              "native": 4230444,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5001488,
+              "names": [],
+              "native": 9387040,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666927,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4666947,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 1,
+          "size": 32,
+          "symbol": "Forms.SendFocusMessage",
+          "unmatched_offsets": [],
+          "va": 4666924
+        }
+      ],
+      "plan": {
+        "best_binding": {
+          "bodies": 2,
+          "bytes": 38,
+          "compiled": 5001488,
+          "consumers": [
+            4666284,
+            4666924
+          ],
+          "has_lead": true,
+          "native": 9387040
+        },
+        "nearest_path": [
+          0,
+          1
+        ],
+        "one_away_bodies": 2,
+        "one_away_bytes": 38,
+        "one_binding": [
+          {
+            "bodies": 2,
+            "bytes": 38,
+            "compiled": 5001488,
+            "consumers": [
+              4666284,
+              4666924
+            ],
+            "has_lead": true,
+            "native": 9387040
+          }
+        ],
+        "previous_rank": 7,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 38
+      },
+      "rank": 4,
+      "storage_va": 9387040
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4814112,
+              "names": [
+                "Forms.TApplication.WakeMainThread"
+              ],
+              "native": 4709856,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4709883
+                }
+              ]
+            },
+            {
+              "compiled": 5003692,
+              "names": [],
+              "native": 9423912,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4709874,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 2,
+          "size": 16,
+          "symbol": "Forms.TApplication.HookSynchronizeWakeup",
+          "unmatched_offsets": [],
+          "va": 4709872
+        },
+        {
+          "bindings": [
+            {
+              "compiled": 5003692,
+              "names": [],
+              "native": 9423912,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4709889,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 1,
+          "size": 13,
+          "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+          "unmatched_offsets": [],
+          "va": 4709888
+        }
+      ],
+      "plan": {
+        "best_binding": {
+          "bodies": 1,
+          "bytes": 13,
+          "compiled": 5003692,
+          "consumers": [
+            4709888
+          ],
+          "has_lead": true,
+          "native": 9423912
+        },
+        "nearest_path": [
+          0,
+          1
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 13,
+        "one_binding": [
+          {
+            "bodies": 1,
+            "bytes": 13,
+            "compiled": 5003692,
+            "consumers": [
+              4709888
+            ],
+            "has_lead": true,
+            "native": 9423912
+          }
+        ],
+        "previous_rank": 8,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 13
+      },
+      "rank": 7,
+      "storage_va": 9423912
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4209132,
+              "names": [
+                "System.@RaiseExcept"
+              ],
+              "native": 4214100,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4210744,
+              "names": [
+                "System.@LStrClr"
+              ],
+              "native": 4215808,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4211960,
+              "names": [
+                "System.@LStrToPChar"
+              ],
+              "native": 4217024,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4218400,
+              "names": [
+                "System.LoadResString"
+              ],
+              "native": 4225760,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221364,
+              "names": [
+                "Windows.DefWindowProc"
+              ],
+              "native": 4229260,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4699462
+                }
+              ]
+            },
+            {
+              "compiled": 4221380,
+              "names": [
+                "Windows.DeleteMenu"
+              ],
+              "native": 4229276,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221612,
+              "names": [
+                "Windows.GetClassInfo"
+              ],
+              "native": 4229548,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221908,
+              "names": [
+                "Windows.GetSystemMenu"
+              ],
+              "native": 4229884,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222276,
+              "names": [
+                "Windows.RegisterClass"
+              ],
+              "native": 4230348,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222364,
+              "names": [
+                "Windows.SendMessage"
+              ],
+              "native": 4230444,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222388,
+              "names": [
+                "Windows.SetClassLong"
+              ],
+              "native": 4230492,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222508,
+              "names": [
+                "Windows.SetWindowLong"
+              ],
+              "native": 4230628,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222972,
+              "names": [],
+              "native": 4231372,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4243296,
+              "names": [
+                "SysUtils.Exception.Create"
+              ],
+              "native": 4263380,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4285780,
+              "names": [],
+              "native": 4334232,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699540,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 4335752,
+              "names": [],
+              "native": 4387940,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4804837,
+              "names": [],
+              "native": 4699809,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4699410
+                }
+              ]
+            },
+            {
+              "compiled": 4804844,
+              "names": [],
+              "native": 4699816,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4699796
+                }
+              ]
+            },
+            {
+              "compiled": 4805828,
+              "names": [
+                "Forms.TApplication.WndProc"
+              ],
+              "native": 4700800,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4699449
+                }
+              ]
+            },
+            {
+              "compiled": 4807624,
+              "names": [
+                "Forms.TApplication.GetIconHandle"
+              ],
+              "native": 4702592,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5001732,
+              "names": [],
+              "native": 9387284,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4699507
+                }
+              ]
+            },
+            {
+              "compiled": 5001736,
+              "names": [],
+              "native": 9387288,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4699467,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5001748,
+              "names": [],
+              "native": 9387300,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4699502,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5001768,
+              "names": [],
+              "native": 9387320,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699476,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699627,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5002692,
+              "names": [],
+              "native": 9420056,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699525,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5002904,
+              "names": [],
+              "native": 9420864,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699557,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699576,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5003044,
+              "names": [],
+              "native": 9421412,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699673,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699765,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5003448,
+              "names": [],
+              "native": 9423008,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699434,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5006952,
+              "names": [],
+              "native": 9426536,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699482,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699497,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4699601,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 18,
+          "size": 417,
+          "symbol": "Forms.TApplication.CreateHandle",
+          "unmatched_offsets": [],
+          "va": 4699392
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          2,
+          18
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 11,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 39,
+      "storage_va": 9423008
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 5001480,
+              "names": [],
+              "native": 9387032,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4692632,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 1,
+          "size": 41,
+          "symbol": "Forms.TCustomForm.InitAlphaBlending",
+          "unmatched_offsets": [],
+          "va": 4692624
+        }
+      ],
+      "plan": {
+        "best_binding": {
+          "bodies": 1,
+          "bytes": 41,
+          "compiled": 5001480,
+          "consumers": [
+            4692624
+          ],
+          "has_lead": true,
+          "native": 9387032
+        },
+        "nearest_path": [
+          0,
+          1
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 41,
+        "one_binding": [
+          {
+            "bodies": 1,
+            "bytes": 41,
+            "compiled": 5001480,
+            "consumers": [
+              4692624
+            ],
+            "has_lead": true,
+            "native": 9387032
+          }
+        ],
+        "previous_rank": 32,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 41
+      },
+      "rank": 2,
+      "storage_va": 9387032
+    }
+  ],
+  "selection": {
+    "archive": "decomp/experiments/official-vcl-142/excluded.json",
+    "coordination": "023b905a31e47838a3342e1ae607a3c9646059d3",
+    "head": "cc8d61cf23763a9bd1e9c6bf010839b3c70151f9",
+    "remote_main": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff"
+  }
+}

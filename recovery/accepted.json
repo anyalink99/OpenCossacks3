@@ -139,6 +139,7 @@
     "decomp/experiments/fast-vcl-117/proof.json": "decomp/experiments/fast-vcl-117/verify.py",
     "decomp/experiments/fast-vcl-120/proof.json": "decomp/experiments/fast-vcl-120/verify.py",
     "decomp/experiments/fast-vcl-129/proof.json": "decomp/experiments/fast-vcl-129/verify.py",
+    "decomp/experiments/forms-focus-callbacks-20261119/proof.json": "decomp/experiments/forms-focus-callbacks-20261119/verify.py",
     "decomp/experiments/forms-hints-20261118/proof.json": "decomp/experiments/forms-hints-20261118/verify.py",
     "decomp/experiments/game-ambient-handles-20261116/proof.json": "decomp/experiments/game-ambient-handles-20261116/verify.py",
     "decomp/experiments/game-ambient-sound-20261116/proof.json": "decomp/experiments/game-ambient-sound-20261116/verify.py",
@@ -546,6 +547,7 @@
     "decomp/experiments/fast-vcl-117/proof.json",
     "decomp/experiments/fast-vcl-120/proof.json",
     "decomp/experiments/fast-vcl-129/proof.json",
+    "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
     "decomp/experiments/forms-hints-20261118/proof.json",
     "decomp/experiments/game-ambient-handles-20261116/proof.json",
     "decomp/experiments/game-ambient-sound-20261116/proof.json",
@@ -31235,6 +31237,25 @@
     {
       "indexed_ranges": [
         [
+          4666284,
+          4666290
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
+        "recovered/project.json:set394"
+      ],
+      "ranges": [
+        [
+          4666284,
+          4666290
+        ]
+      ],
+      "va": 4666284
+    },
+    {
+      "indexed_ranges": [
+        [
           4666292,
           4666366
         ]
@@ -31269,6 +31290,63 @@
         ]
       ],
       "va": 4666368
+    },
+    {
+      "indexed_ranges": [
+        [
+          4666764,
+          4666861
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
+        "recovered/project.json:set394"
+      ],
+      "ranges": [
+        [
+          4666764,
+          4666861
+        ]
+      ],
+      "va": 4666764
+    },
+    {
+      "indexed_ranges": [
+        [
+          4666864,
+          4666922
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
+        "recovered/project.json:set394"
+      ],
+      "ranges": [
+        [
+          4666864,
+          4666922
+        ]
+      ],
+      "va": 4666864
+    },
+    {
+      "indexed_ranges": [
+        [
+          4666924,
+          4666956
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
+        "recovered/project.json:set394"
+      ],
+      "ranges": [
+        [
+          4666924,
+          4666956
+        ]
+      ],
+      "va": 4666924
     },
     {
       "indexed_ranges": [
@@ -33366,6 +33444,25 @@
     {
       "indexed_ranges": [
         [
+          4692624,
+          4692665
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
+        "recovered/project.json:set394"
+      ],
+      "ranges": [
+        [
+          4692624,
+          4692665
+        ]
+      ],
+      "va": 4692624
+    },
+    {
+      "indexed_ranges": [
+        [
           4692768,
           4692983
         ]
@@ -35107,6 +35204,44 @@
         ]
       ],
       "va": 4709740
+    },
+    {
+      "indexed_ranges": [
+        [
+          4709872,
+          4709888
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
+        "recovered/project.json:set394"
+      ],
+      "ranges": [
+        [
+          4709872,
+          4709888
+        ]
+      ],
+      "va": 4709872
+    },
+    {
+      "indexed_ranges": [
+        [
+          4709888,
+          4709901
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
+        "recovered/project.json:set394"
+      ],
+      "ranges": [
+        [
+          4709888,
+          4709901
+        ]
+      ],
+      "va": 4709888
     },
     {
       "indexed_ranges": [
@@ -222079,11 +222214,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.12014180961399,
-    "full_proved_bytes": 1196184,
-    "indexed_bytes": 1142559,
+    "byte_percentage": 38.128916496344324,
+    "full_proved_bytes": 1196447,
+    "indexed_bytes": 1142822,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11828,
-    "unique_indexed_bodies": 11222
+    "unique_bodies": 11835,
+    "unique_indexed_bodies": 11229
   }
 }
