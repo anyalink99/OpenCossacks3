@@ -1,0 +1,124 @@
+{
+  "bodies": [
+    {
+      "declaration": "procedure _ExactCopySubPaths(pDest, pSource: PWideChar; Count: Integer);",
+      "native_bound": 9255357,
+      "native_chunks": [
+        {
+          "end": 9255357,
+          "start": 9255264
+        }
+      ],
+      "native_sha256": "48929a6006f23a304a7752546ae6731472ab2830165495515022e4b547b1f6a9",
+      "size": 93,
+      "source_path": "pascal-fast-tnt-112/TntWindows.pas",
+      "symbol": "TntWindows._ExactCopySubPaths",
+      "va": 9255264
+    },
+    {
+      "declaration": "function _HandlePathLengthResult(nBufferLength: DWORD; lpBuffer: PWideChar; const AnsiBuff: AnsiString; Options: TPathLengthResultOptions): Integer;",
+      "native_bound": 9255616,
+      "native_chunks": [
+        {
+          "end": 9255599,
+          "start": 9255360
+        }
+      ],
+      "native_sha256": "9310e503bc2a970f18432c6dcb9b499bf71ffd8b930ecb9876fab6cc3b3973fd",
+      "size": 256,
+      "source_path": "pascal-fast-tnt-112/TntWindows.pas",
+      "symbol": "TntWindows._HandlePathLengthResult",
+      "va": 9255360
+    },
+    {
+      "declaration": "function Tnt_GetFullPathNameW(lpFileName: PWideChar; nBufferLength: DWORD;",
+      "native_bound": 9255913,
+      "native_chunks": [
+        {
+          "end": 9255895,
+          "start": 9255616
+        }
+      ],
+      "native_sha256": "2eef5dabbeaf746cec904454a8208b59926d2448254555d212cf0d3ce97a4b05",
+      "size": 297,
+      "source_path": "pascal-fast-tnt-112/TntWindows.pas",
+      "symbol": "TntWindows.Tnt_GetFullPathNameW",
+      "va": 9255616
+    },
+    {
+      "declaration": "function WideLibraryErrorMessage(const LibName: WideString; Dll: THandle; ErrorCode: Integer): WideString;",
+      "native_bound": 9328175,
+      "native_chunks": [
+        {
+          "end": 9328159,
+          "start": 9327884
+        }
+      ],
+      "native_sha256": "0d5668747ebaabe8b0448c2f5e4a2f9e39523a25842ca20f99f573713b1a6c0d",
+      "size": 291,
+      "source_path": "pascal-fast-tnt-112/TntSysUtils.pas",
+      "symbol": "TntSysUtils.WideLibraryErrorMessage",
+      "va": 9327884
+    },
+    {
+      "declaration": "function WideFileOpen(const FileName: WideString; Mode: LongWord): Integer;",
+      "native_bound": 9327840,
+      "native_chunks": [
+        {
+          "end": 9327840,
+          "start": 9327780
+        }
+      ],
+      "native_sha256": "29468aa770e265d7bb9e849da6ed61d99650e79277a0c2ac36d21839bd6eeb7f",
+      "size": 60,
+      "source_path": "pascal-fast-tnt-112/TntSysUtils.pas",
+      "symbol": "TntSysUtils.WideFileOpen",
+      "va": 9327780
+    },
+    {
+      "declaration": "function WideExpandFileName(const FileName: WideString): WideString;",
+      "native_bound": 9327744,
+      "native_chunks": [
+        {
+          "end": 9327744,
+          "start": 9327688
+        }
+      ],
+      "native_sha256": "58e9b9c6952706a12400b073081a2389f0ee9e35154529af798729230cb17fa8",
+      "size": 56,
+      "source_path": "pascal-fast-tnt-112/TntSysUtils.pas",
+      "symbol": "TntSysUtils.WideExpandFileName",
+      "va": 9327688
+    },
+    {
+      "declaration": "function WideSysErrorMessage(ErrorCode: Integer): WideString;",
+      "native_bound": 9327864,
+      "native_chunks": [
+        {
+          "end": 9327864,
+          "start": 9327840
+        }
+      ],
+      "native_sha256": "a963b28adb48f77652ab3ac6e2968257ecdcf43e6e458f71276fccdb65b2de00",
+      "size": 24,
+      "source_path": "pascal-fast-tnt-112/TntSysUtils.pas",
+      "symbol": "TntSysUtils.WideSysErrorMessage",
+      "va": 9327840
+    },
+    {
+      "declaration": "constructor WideException.CreateFmt(const Msg: WideString;",
+      "native_bound": 9327687,
+      "native_chunks": [
+        {
+          "end": 9327687,
+          "start": 9327548
+        }
+      ],
+      "native_sha256": "b1c97b29961617803fc45697b9941a36423f9856331d6d221f13aa3433e4c449",
+      "size": 139,
+      "source_path": "pascal-fast-tnt-112/TntSysUtils.pas",
+      "symbol": "TntSysUtils.WideException.CreateFmt",
+      "va": 9327548
+    }
+  ]
+}

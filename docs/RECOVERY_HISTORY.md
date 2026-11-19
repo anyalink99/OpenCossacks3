@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Восстановлены восемь функций путей и ошибок в `TntWindows` и `TntSysUtils`. [Доказательства](../decomp/experiments/tnt-file-helpers-20261119/README.md).
+
 19 ноября 2026. Восстановлены примитивы выделения и длины UTF‑16 и конструктор `TTntFileStream`. [Доказательства](../decomp/experiments/tnt-file-primitives-20261119/README.md).
 
 19 ноября 2026. Восстановлены семь методов `TWideStrings` для текста и файловых потоков. [Доказательства](../decomp/experiments/tnt-wide-text-20261119/README.md).
