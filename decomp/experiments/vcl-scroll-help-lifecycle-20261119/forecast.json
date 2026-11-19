@@ -1,0 +1,43 @@
+{
+  "bodies": [
+    {
+      "native_sha256": "8a0ba297864e4df5cb254b843853b720d12df5102f5c1d2957f5358344be69fb",
+      "size": 279,
+      "source": {
+        "declaration": "procedure TControlScrollBar.Update(ControlSB, AssumeSB: Boolean);\ntype\n  TPropKind = (pkStyle, pkButtonSize, pkThumbSize, pkSize, pkBkColor);\nconst\n  Props: array[TScrollBarKind, TPropKind] of Integer = (\n    \n    (WSB_PROP_HSTYLE, WSB_PROP_CXHSCROLL, WSB_PROP_CXHTHUMB, WSB_PROP_CYHSCROLL,\n     WSB_PROP_HBKGCOLOR),\n    \n    (WSB_PROP_VSTYLE, WSB_PROP_CYVSCROLL, WSB_PROP_CYVTHUMB, WSB_PROP_CXVSCROLL,\n     WSB_PROP_VBKGCOLOR));\n  Kinds: array[TScrollBarKind] of Integer = (WSB_PROP_HSTYLE, WSB_PROP_VSTYLE);\n  Styles: array[TScrollBarStyle] of Integer = (FSB_REGULAR_MODE,\n    FSB_ENCARTA_MODE, FSB_FLAT_MODE);\nvar\n  Code: Word;\n  ScrollInfo: TScrollInfo;\n\n  procedure UpdateScrollProperties(Redraw: Boolean);",
+        "end_line": 2063,
+        "file": "Forms.pas",
+        "first_line": 2004
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.Update",
+      "va": 4670404
+    },
+    {
+      "native_sha256": "1d7649e547bd0dcc7d7620f4230dbe2a07eec8fd952e34da0d7995af2ce4f43e",
+      "size": 195,
+      "source": {
+        "declaration": "function TWinHelpViewer.HelpFile(const Name: String): String;\nvar\n  FileName : String;",
+        "end_line": 214,
+        "file": "WinHelpViewer.pas",
+        "first_line": 194
+      },
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.HelpFile",
+      "va": 4646196
+    },
+    {
+      "native_sha256": "839d7f0dcd544a896780db6e4c793eeb18ae51eb4f450db1c63d87fc88e47d89",
+      "size": 193,
+      "source": {
+        "declaration": "procedure TControlScrollBar.SetPosition(Value: Integer);\nvar\n  Code: Word;\n  Form: TCustomForm;\n  OldPos: Integer;",
+        "end_line": 1940,
+        "file": "Forms.pas",
+        "first_line": 1907
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.SetPosition",
+      "va": 4669760
+    }
+  ]
+}
