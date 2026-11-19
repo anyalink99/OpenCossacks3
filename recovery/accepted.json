@@ -380,6 +380,7 @@
     "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-set-format-20261119/verify.py",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json": "decomp/experiments/vcl-button-glyph-caller-20261119/verify.py",
     "decomp/experiments/vcl-click-20261118/proof.json": "decomp/experiments/vcl-click-20261118/verify.py",
+    "decomp/experiments/vcl-combo-ex-options-20261119/proof.json": "decomp/experiments/vcl-combo-ex-options-20261119/verify.py",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json": "decomp/experiments/vcl-common-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py",
@@ -859,6 +860,7 @@
     "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json",
     "decomp/experiments/vcl-click-20261118/proof.json",
+    "decomp/experiments/vcl-combo-ex-options-20261119/proof.json",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
@@ -29354,6 +29356,25 @@
       "va": 4587236
     },
     {
+      "indexed_ranges": [
+        [
+          4587264,
+          4587357
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-combo-ex-options-20261119/proof.json",
+        "recovered/project.json:set467"
+      ],
+      "ranges": [
+        [
+          4587264,
+          4587357
+        ]
+      ],
+      "va": 4587264
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
@@ -29432,6 +29453,25 @@
         ]
       ],
       "va": 4587608
+    },
+    {
+      "indexed_ranges": [
+        [
+          4587668,
+          4587932
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-combo-ex-options-20261119/proof.json",
+        "recovered/project.json:set467"
+      ],
+      "ranges": [
+        [
+          4587668,
+          4587932
+        ]
+      ],
+      "va": 4587668
     },
     {
       "indexed_ranges": [],
@@ -231694,11 +231734,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.175406321377736,
-    "full_proved_bytes": 1252276,
-    "indexed_bytes": 1174188,
+    "byte_percentage": 39.18731720792805,
+    "full_proved_bytes": 1252633,
+    "indexed_bytes": 1174545,
     "outside_index_bytes": 78088,
-    "unique_bodies": 12405,
-    "unique_indexed_bodies": 11479
+    "unique_bodies": 12407,
+    "unique_indexed_bodies": 11481
   }
 }
