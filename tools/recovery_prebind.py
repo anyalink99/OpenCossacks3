@@ -17,6 +17,7 @@ from trial import boundary_evidence, compilation_context, digest, forms, import_
 from witnesses import extra
 from bindings import additional
 from address_link import address_fields, readonly_literal
+from recovery_native_ranges import NativeInputRoot, NativeOwners
 
 
 def enum_table(body, images, mapped, idr):
@@ -213,10 +214,12 @@ class Carrier:
         from recovery_manifest_view import for_carrier
         project=native_reader.ROOT/'recovered'
         manifest_path=project/'project.json'
+        native_reader.ROOT=NativeInputRoot(native_reader.ROOT)
         read_full=native_reader.read
         # inputs() still hashes the complete file. Resolve its Pascal fields after we have that digest.
         native_reader.read=lambda path: None if path==manifest_path else read_full(path)
         native,self.index,_,pins=native_reader.inputs()
+        self.native_owners=None
         m,self.manifest_mode=for_carrier(project,pins['manifest_sha256'],ROOT/'.local/prebind-manifest-cache')
         self.frozen=read(forms.FROZEN)
         require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
@@ -267,7 +270,9 @@ class Carrier:
             self.bounds[unit]=(self.bound_index.for_unit(unit) if self.bound_index is not None else
                                v.code_symbols(self.map_text,self.images[0],unit,allow_methods=True))
         # Read-only trial, with no installation or source credit. strict checks native ownership.
-        return strict(b,self.images,self.index,self.bounds[unit],self.mapped,self.idr,pairs,[])
+        index=(self.native_owners.for_strict(b['va'],b['va']+b['size'])
+               if self.native_owners is not None else self.index)
+        return strict(b,self.images,index,self.bounds[unit],self.mapped,self.idr,pairs,[])
 
 
 def verify_queue(carrier, bodies, plan, pairs, providers):
@@ -359,10 +364,17 @@ def run(a):
     plan['producer_sha256']=a.receipt
     plan['manifest_mode']=carrier.manifest_mode
     plan['source_credit']=0
+    planned=perf_counter()
+    if queued or a.verify:
+        trials=plan['ready']['bodies'] if queued else len(bodies)
+        # The archive build costs about ten full scans. Count only known trials.
+        if trials >= 12:
+            carrier.native_owners=NativeOwners(carrier.index)
+    native_indexed=perf_counter()
+    plan['native_owner_lookup']='indexed' if carrier.native_owners is not None else 'scan'
     if queued:
         from recovery_queue_witnesses import JOBS, Witnesses
         from functools import partial
-        planned=perf_counter()
         carrier.index_bounds()
         indexed=perf_counter()
         witnesses=Witnesses(carrier)
@@ -370,7 +382,8 @@ def run(a):
         pairs=base | {ca:va for ca,(va,_) in prepared.items()}
         plan['verdicts'],plan['queue']=verify_queue(carrier,bodies,plan,pairs,providers)
         plan['timings']=dict(ledger_and_forecast=ledger_done-started,carrier=carrier.timings,
-                             initial_plan=planned-carrier_done,map_index=indexed-planned,total=perf_counter()-started)
+                             initial_plan=planned-carrier_done,native_owner_index=native_indexed-planned,
+                             map_index=indexed-native_indexed,total=perf_counter()-started)
     elif a.verify:
         pairs={**base,**{ca:va for ca,(va,_) in prepared.items()}}
         plan['verdicts']={}

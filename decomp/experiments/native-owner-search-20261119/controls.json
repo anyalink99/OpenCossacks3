@@ -1,0 +1,322 @@
+{
+  "profile": {
+    "digest": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "bytes": 12440426,
+    "samples": [
+      {
+        "read": 0.0038573000056203455,
+        "sha256": 0.0062104999960865825,
+        "decode_and_parse": 0.13964320000377484,
+        "build": 0.05404380000254605,
+        "one_scan": 0.004881999993813224,
+        "one_indexed": 3.460000152699649e-05,
+        "two_scan": 0.009047300001839176,
+        "two_indexed": 3.7300007534213364e-05,
+        "six_scan": 0.026673100001062267,
+        "six_indexed": 3.9099992136470973e-05,
+        "twelve_scan": 0.05860279999615159,
+        "twelve_indexed": 6.010000652167946e-05,
+        "queue_scan": 0.1798387000017101,
+        "queue_indexed": 0.00013970000145491213
+      },
+      {
+        "read": 0.003572599991457537,
+        "sha256": 0.005360900002415292,
+        "decode_and_parse": 0.14126829999440815,
+        "build": 0.10412810000707395,
+        "one_indexed": 1.7400001524947584e-05,
+        "one_scan": 0.005562900012591854,
+        "two_indexed": 9.2999980552122e-06,
+        "two_scan": 0.010124099993845448,
+        "six_indexed": 4.8300003982149065e-05,
+        "six_scan": 0.035840600001392886,
+        "twelve_indexed": 5.7900004321709275e-05,
+        "twelve_scan": 0.06460080000397284,
+        "queue_indexed": 0.00014430000737775117,
+        "queue_scan": 0.20277549998718314
+      },
+      {
+        "read": 0.004216000001179054,
+        "sha256": 0.01022749999538064,
+        "decode_and_parse": 0.1858737000002293,
+        "build": 0.059058099999674596,
+        "one_scan": 0.022957699999096803,
+        "one_indexed": 2.2799998987466097e-05,
+        "two_scan": 0.015044399988255464,
+        "two_indexed": 2.609999501146376e-05,
+        "six_scan": 0.03841719999036286,
+        "six_indexed": 4.119999357499182e-05,
+        "twelve_scan": 0.07309580000583082,
+        "twelve_indexed": 5.709999823011458e-05,
+        "queue_scan": 0.23761759999615606,
+        "queue_indexed": 0.0001323000033153221
+      },
+      {
+        "read": 0.0037921999901300296,
+        "sha256": 0.005867400002898648,
+        "decode_and_parse": 0.13094350000028498,
+        "build": 0.044483000005129725,
+        "one_indexed": 2.61999957729131e-05,
+        "one_scan": 0.008720400001038797,
+        "two_indexed": 3.2099997042678297e-05,
+        "two_scan": 0.01499369999510236,
+        "six_indexed": 3.580001066438854e-05,
+        "six_scan": 0.04175200000463519,
+        "twelve_indexed": 5.400000372901559e-05,
+        "twelve_scan": 0.07351740000012796,
+        "queue_indexed": 0.00012689999130088836,
+        "queue_scan": 0.26186859999143053
+      },
+      {
+        "read": 0.0065707000030670315,
+        "sha256": 0.0076243999938014895,
+        "decode_and_parse": 0.13088690000586212,
+        "build": 0.054202799990889616,
+        "one_scan": 0.02406919999339152,
+        "one_indexed": 2.3300002794712782e-05,
+        "two_scan": 0.01082529999257531,
+        "two_indexed": 2.020000829361379e-05,
+        "six_scan": 0.031870699996943586,
+        "six_indexed": 3.7300007534213364e-05,
+        "twelve_scan": 0.09081690000311937,
+        "twelve_indexed": 0.00039200000173877925,
+        "queue_scan": 0.23317609999503475,
+        "queue_indexed": 0.00012290000449866056
+      },
+      {
+        "read": 0.004632900003343821,
+        "sha256": 0.005100599999423139,
+        "decode_and_parse": 0.19184369999857154,
+        "build": 0.06929319999471772,
+        "one_indexed": 2.0099992980249226e-05,
+        "one_scan": 0.010387000002083369,
+        "two_indexed": 2.710000262595713e-05,
+        "two_scan": 0.025161199999274686,
+        "six_indexed": 4.16000111727044e-05,
+        "six_scan": 0.05974820000119507,
+        "twelve_indexed": 6.299999949987978e-05,
+        "twelve_scan": 0.10811799998919014,
+        "queue_indexed": 0.00013979998766444623,
+        "queue_scan": 0.38246030001027975
+      },
+      {
+        "read": 0.004893300007097423,
+        "sha256": 0.007465799993951805,
+        "decode_and_parse": 0.14524969999911264,
+        "build": 0.14982510000118054,
+        "one_scan": 0.019741299998713657,
+        "one_indexed": 2.130000211764127e-05,
+        "two_scan": 0.012321100002736785,
+        "two_indexed": 2.3499989765696228e-05,
+        "six_scan": 0.04047290000016801,
+        "six_indexed": 6.059999577701092e-05,
+        "twelve_scan": 0.07229200001165736,
+        "twelve_indexed": 6.550000398419797e-05,
+        "queue_scan": 0.1963716000027489,
+        "queue_indexed": 0.00014180000289343297
+      }
+    ],
+    "medians": {
+      "read": 0.004216000001179054,
+      "sha256": 0.0062104999960865825,
+      "decode_and_parse": 0.14126829999440815,
+      "build": 0.059058099999674596,
+      "one_scan": 0.010387000002083369,
+      "one_indexed": 2.2799998987466097e-05,
+      "two_scan": 0.012321100002736785,
+      "two_indexed": 2.609999501146376e-05,
+      "six_scan": 0.03841719999036286,
+      "six_indexed": 4.119999357499182e-05,
+      "twelve_scan": 0.07309580000583082,
+      "twelve_indexed": 6.010000652167946e-05,
+      "queue_scan": 0.23317609999503475,
+      "queue_indexed": 0.00013970000145491213
+    }
+  },
+  "boundaries": {
+    "synthetic_queries": 378,
+    "archive_bodies_linear": 38,
+    "archive_sweep_queries": 103409,
+    "chunks": 23290,
+    "owners": 22368
+  },
+  "opens": {
+    "before": [
+      "r",
+      "rb"
+    ],
+    "after": [
+      "rb"
+    ]
+  },
+  "changes": {
+    "target": "ComCtrls.InitToolMenuHooks",
+    "sibling": "ComCtrls.ToolMenuGetMsgHook",
+    "snapshot_replacement": true,
+    "shorter_same_size_and_mtime": true,
+    "cases": {
+      "intact": {
+        "sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "shorter": {
+        "sha256": "28a1319abcda3a383f1a5334b6d351852af2f65b9d317a743f5015ac0ca60c81",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "removed_chunk": {
+        "sha256": "bbbaf60df63b82c6f88dad5d07083ef6ab669bcb8fa5aaef184b8062a59afec3",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "moved": {
+        "sha256": "0f0c0629b80ce1f6efce7d10e6890feb3fa17cf1aa840c5b409538d9c17b0265",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "extra_own_chunk": {
+        "sha256": "9fd38bf56cfc2ce0e05517f3e287385fb7e37039ed7b32b535b6144d91c295ec",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "Native extent differs",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "nested_owner": {
+        "sha256": "aa72da22a2b5fa4123a3f3ef515b78aa518b0da7d2b4bba2f0d920f7e144236a",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "Overlapping native owner",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "Overlapping native owner",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "containing_owner": {
+        "sha256": "8538a48c8f56ff7169fd81b0f464bee6db3ac6190b060c842912e83740ee5676",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "Overlapping native owner",
+            "ComCtrls.ToolMenuGetMsgHook": "Overlapping native owner"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "Overlapping native owner",
+            "ComCtrls.ToolMenuGetMsgHook": "Overlapping native owner"
+          }
+        }
+      },
+      "multi_chunk_competitor": {
+        "sha256": "3f7f517ebc077559ea4e535a13aa1471090405f820be30cfdedfceea63dd2f1d",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "Overlapping native owner",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "Overlapping native owner",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "adjacent": {
+        "sha256": "f4a490acb292140affade4091114152dff1b677e8e119a2f1636e5655f1d4272",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "Overlapping native owner"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "Overlapping native owner"
+          }
+        }
+      },
+      "missing_row": {
+        "sha256": "93bb4cd6297a420a1b10801a5597a829bf5ae1d4a5072f03f2b5dffa43fadd80",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "'4581128'",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "'4581128'",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      },
+      "restored": {
+        "sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+        "results": {
+          "scan": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          },
+          "indexed": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      }
+    }
+  },
+  "queue_plan_profile": {
+    "initial_plan": 2.127306399997906,
+    "seconds": {
+      "boundary_evidence": 0.005764799992903136,
+      "extra": 1.745979500003159,
+      "additional": 0.002725700003793463,
+      "enum_table": 0.00892440001189243,
+      "discover": 0.33024850000219885,
+      "opportunities": 0.0010741000005509704
+    },
+    "calls": {
+      "boundary_evidence": 1,
+      "extra": 2,
+      "additional": 1,
+      "enum_table": 4,
+      "discover": 1,
+      "opportunities": 1
+    }
+  }
+}
