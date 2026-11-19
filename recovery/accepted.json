@@ -384,6 +384,7 @@
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json": "decomp/experiments/vcl-dialog-messages-20261118/verify.py",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json": "decomp/experiments/vcl-dialogs-window-lookup-20261119/verify.py",
     "decomp/experiments/vcl-direct-call-closure-20261119/proof.json": "decomp/experiments/vcl-direct-call-closure-20261119/verify.py",
+    "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json": "decomp/experiments/vcl-direct-call-frontier-20261119/verify.py",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json": "decomp/experiments/vcl-docking-capture-messages-20261119/verify.py",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json": "decomp/experiments/vcl-drag-cursor-20261118/verify.py",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json": "decomp/experiments/vcl-edit-button-and-window-events-20261118/verify.py",
@@ -821,6 +822,7 @@
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json",
     "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+    "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
@@ -23344,6 +23346,29 @@
     {
       "indexed_ranges": [
         [
+          4540536,
+          4540755
+        ],
+        [
+          4540762,
+          4540769
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json",
+        "recovered/project.json:set425"
+      ],
+      "ranges": [
+        [
+          4540536,
+          4540769
+        ]
+      ],
+      "va": 4540536
+    },
+    {
+      "indexed_ranges": [
+        [
           4540840,
           4540859
         ]
@@ -26695,6 +26720,25 @@
         ]
       ],
       "va": 4570280
+    },
+    {
+      "indexed_ranges": [
+        [
+          4570380,
+          4570609
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json",
+        "recovered/project.json:set425"
+      ],
+      "ranges": [
+        [
+          4570380,
+          4570626
+        ]
+      ],
+      "va": 4570380
     },
     {
       "indexed_ranges": [
@@ -32309,6 +32353,44 @@
     {
       "indexed_ranges": [
         [
+          4640128,
+          4640208
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json",
+        "recovered/project.json:set425"
+      ],
+      "ranges": [
+        [
+          4640128,
+          4640208
+        ]
+      ],
+      "va": 4640128
+    },
+    {
+      "indexed_ranges": [
+        [
+          4640208,
+          4640384
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json",
+        "recovered/project.json:set425"
+      ],
+      "ranges": [
+        [
+          4640208,
+          4640384
+        ]
+      ],
+      "va": 4640208
+    },
+    {
+      "indexed_ranges": [
+        [
           4640480,
           4640507
         ]
@@ -35141,6 +35223,20 @@
         ]
       ],
       "va": 4675920
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json",
+        "recovered/project.json:set425"
+      ],
+      "ranges": [
+        [
+          4675936,
+          4675975
+        ]
+      ],
+      "va": 4675936
     },
     {
       "indexed_ranges": [
@@ -228229,11 +228325,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.83429454521433,
-    "full_proved_bytes": 1235951,
-    "indexed_bytes": 1163964,
-    "outside_index_bytes": 71987,
-    "unique_bodies": 12195,
-    "unique_indexed_bodies": 11402
+    "byte_percentage": 38.858016226831325,
+    "full_proved_bytes": 1236725,
+    "indexed_bytes": 1164675,
+    "outside_index_bytes": 72050,
+    "unique_bodies": 12200,
+    "unique_indexed_bodies": 11406
   }
 }

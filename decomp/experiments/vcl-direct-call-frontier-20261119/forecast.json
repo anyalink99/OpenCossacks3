@@ -1,0 +1,138 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4548026,
+        "bytes": "e8b9e2ffff",
+        "caller": 4547712,
+        "caller_end": 4548199,
+        "prior_proof": "decomp/experiments/vcl-extended-dispatch-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4540755,
+          "start": 4540536
+        },
+        {
+          "end": 4540769,
+          "start": 4540762
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "d8f15922d5f49899e94aa58196e4df8dffd566ab04fecc0c7636d88b6c3cef61",
+      "native_upper": 4540772,
+      "size": 233,
+      "source": {
+        "declaration": "procedure TListColumns.UpdateCols;\nvar\n  I: Integer;\n  LVColumn: TLVColumn;",
+        "end_line": 12576,
+        "file": "ComCtrls.pas",
+        "first_line": 12546
+      },
+      "symbol": "ComCtrls.TListColumns.UpdateCols",
+      "va": 4540536
+    },
+    {
+      "caller": {
+        "at": 4570644,
+        "bytes": "e8f3feffff",
+        "caller": 4570628,
+        "caller_end": 4570878,
+        "prior_proof": "decomp/experiments/vcl-direct-call-closure-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4570609,
+          "start": 4570380
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "6ec6a85b36ee3a74a9b05d09fdf9de52adab5d54a0e1173d242bc18cb0f9a1da",
+      "native_upper": 4570628,
+      "size": 246,
+      "source": {
+        "declaration": "function GetImageBitmap(ImageList: TCustomImageList): HBITMAP;\n  var\n    I: Integer;\n    Bitmap: TBitmap;\n    R: TRect;",
+        "end_line": 17512,
+        "file": "ComCtrls.pas",
+        "first_line": 17454
+      },
+      "symbol": "ComCtrls.GetImageBitmap",
+      "va": 4570380
+    },
+    {
+      "caller": {
+        "at": 4639244,
+        "bytes": "e86f030000",
+        "caller": 4639172,
+        "caller_end": 4639465,
+        "prior_proof": "decomp/experiments/vcl-standard-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4640208,
+          "start": 4640128
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "4e997cb0a0931b5bdd7dbe55a67c39295063566b145c5ebfb357d180c6b0ee9f",
+      "native_upper": 4640208,
+      "size": 80,
+      "source": {
+        "declaration": "function TCustomListBox.GetSelected(Index: Integer): Boolean;\nvar\n  R: Longint;",
+        "end_line": 4205,
+        "file": "StdCtrls.pas",
+        "first_line": 4195
+      },
+      "symbol": "StdCtrls.TCustomListBox.GetSelected",
+      "va": 4640128
+    },
+    {
+      "caller": {
+        "at": 4639141,
+        "bytes": "e826040000",
+        "caller": 4639100,
+        "caller_end": 4639169,
+        "prior_proof": "decomp/experiments/vcl-standard-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4640384,
+          "start": 4640208
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "f90b28a733a4398acb1657e4c4637d0544dcfb01d8e2e0493901af5e111c3c58",
+      "native_upper": 4640384,
+      "size": 176,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetSelected(Index: Integer; Value: Boolean);",
+        "end_line": 4222,
+        "file": "StdCtrls.pas",
+        "first_line": 4205
+      },
+      "symbol": "StdCtrls.TCustomListBox.SetSelected",
+      "va": 4640208
+    },
+    {
+      "caller": {
+        "at": 4675925,
+        "bytes": "e806000000",
+        "caller": 4675920,
+        "caller_end": 4675934,
+        "prior_proof": "decomp/experiments/vcl-direct-call-closure-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "b10134c434fb1f3f2a729a6333daef0c6a1db3dab1c44320eec80cfe163fdd2f",
+      "native_upper": 4675976,
+      "size": 39,
+      "source": {
+        "declaration": "function TCustomForm.IsFormSizeStored: Boolean;",
+        "end_line": 2836,
+        "file": "Forms.pas",
+        "first_line": 2830
+      },
+      "symbol": "Forms.TCustomForm.IsFormSizeStored",
+      "va": 4675936
+    }
+  ]
+}
