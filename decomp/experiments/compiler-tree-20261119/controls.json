@@ -1,0 +1,38 @@
+{
+  "baseline_files": 803,
+  "refusals": [
+    {
+      "case": "same_size_mtime_compiler",
+      "file": "DCC32.EXE",
+      "refusal": "Compiler/library input changed"
+    },
+    {
+      "case": "same_size_mtime_library",
+      "file": "ACCCTRL.DCU",
+      "refusal": "Compiler/library input changed"
+    },
+    {
+      "case": "same_size_mtime_support",
+      "file": "BORLNDMM.DLL",
+      "refusal": "Compiler/library input changed"
+    },
+    {
+      "case": "removed_pinned",
+      "file": "ACCCTRL.DCU",
+      "refusal": "Compiler/library input changed"
+    },
+    {
+      "case": "added_unlisted",
+      "file": "tree-control.dat",
+      "refusal": "Changed compiler context"
+    },
+    {
+      "case": "removed_unlisted",
+      "file": "tree-control.dat",
+      "refusal": "Changed compiler context"
+    }
+  ],
+  "restored_proofs": {
+    "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+  }
+}

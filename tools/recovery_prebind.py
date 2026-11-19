@@ -222,7 +222,8 @@ class Carrier:
         require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
         native_done=perf_counter()
         folder=home/v.UNIT
-        context=compilation_context(home,v.settings(m),self.frozen['sources'])
+        from recovery_compiler_context import saved_context
+        context=saved_context(home,m,self.frozen['sources'])
         require(context==producer['context'],'Changed compiler context')
         dll=folder/'build'/(v.ENTRY+'.dll')
         map_path=dll.with_suffix('.map')
