@@ -1,0 +1,1587 @@
+{
+  "claim": "SynEdit published accessor ownership in paired Delphi RTTI.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "SynProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "7ad467681ce34094ed6ed2b2db74e97c2cbb419463a6deb808b5e0cddf0c4d14",
+      "file_offset": 4852860,
+      "indexed_bytes": 0,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7ad467681ce34094ed6ed2b2db74e97c2cbb419463a6deb808b5e0cddf0c4d14",
+        "compiled_va": 4555076,
+        "instruction_sizes": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "native_sha256": "7ad467681ce34094ed6ed2b2db74e97c2cbb419463a6deb808b5e0cddf0c4d14",
+        "native_va": 9050236,
+        "patches": [],
+        "schema": 1,
+        "size": 10
+      },
+      "map_symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetBackgroundColorStored",
+      "name": "TSynHighlighterAttributes.GetBackgroundColorStored",
+      "size": 10,
+      "unit": "SynEditHighlighter",
+      "va": 9050236
+    },
+    {
+      "baseline_sha256": "a1404b1af94f6d0324809d35f3b7f0a728778ec5d44f246c316457f074c3cc6c",
+      "file_offset": 4852872,
+      "indexed_bytes": 0,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a1404b1af94f6d0324809d35f3b7f0a728778ec5d44f246c316457f074c3cc6c",
+        "compiled_va": 4555088,
+        "instruction_sizes": [
+          3,
+          3,
+          3,
+          1
+        ],
+        "native_sha256": "a1404b1af94f6d0324809d35f3b7f0a728778ec5d44f246c316457f074c3cc6c",
+        "native_va": 9050248,
+        "patches": [],
+        "schema": 1,
+        "size": 10
+      },
+      "map_symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetForegroundColorStored",
+      "name": "TSynHighlighterAttributes.GetForegroundColorStored",
+      "size": 10,
+      "unit": "SynEditHighlighter",
+      "va": 9050248
+    },
+    {
+      "baseline_sha256": "977532ae261500fcb7b79dedea80c9411b5847316b01aa4a64040027e06cde0a",
+      "file_offset": 4852884,
+      "indexed_bytes": 0,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "977532ae261500fcb7b79dedea80c9411b5847316b01aa4a64040027e06cde0a",
+        "compiled_va": 4555100,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "977532ae261500fcb7b79dedea80c9411b5847316b01aa4a64040027e06cde0a",
+        "native_va": 9050260,
+        "patches": [],
+        "schema": 1,
+        "size": 14
+      },
+      "map_symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetFontStyleStored",
+      "name": "TSynHighlighterAttributes.GetFontStyleStored",
+      "size": 14,
+      "unit": "SynEditHighlighter",
+      "va": 9050260
+    },
+    {
+      "baseline_sha256": "baba40d743c3b5648add34f1647e70779f4c88ad490224687973c3b9ad08f059",
+      "file_offset": 4863260,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "baba40d743c3b5648add34f1647e70779f4c88ad490224687973c3b9ad08f059",
+        "compiled_va": 4565612,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "baba40d743c3b5648add34f1647e70779f4c88ad490224687973c3b9ad08f059",
+        "native_va": 9060636,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4565638,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9060662,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4565638,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9060662,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynSelectedColor.SetBG",
+      "name": "TSynSelectedColor.SetBG",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9060636
+    },
+    {
+      "baseline_sha256": "e4d101767298d8ff6d0a055b768d997fbdd6f98d8bb6ce93b0239e305aa8a5fe",
+      "file_offset": 4863288,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e4d101767298d8ff6d0a055b768d997fbdd6f98d8bb6ce93b0239e305aa8a5fe",
+        "compiled_va": 4565640,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "e4d101767298d8ff6d0a055b768d997fbdd6f98d8bb6ce93b0239e305aa8a5fe",
+        "native_va": 9060664,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4565666,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9060690,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4565666,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9060690,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynSelectedColor.SetFG",
+      "name": "TSynSelectedColor.SetFG",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9060664
+    },
+    {
+      "baseline_sha256": "90b4a38591576ce0972e971c3c58e58a607c23195bc175e1f9741250dc47d27a",
+      "file_offset": 4864116,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "90b4a38591576ce0972e971c3c58e58a607c23195bc175e1f9741250dc47d27a",
+        "compiled_va": 4566468,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "90b4a38591576ce0972e971c3c58e58a607c23195bc175e1f9741250dc47d27a",
+        "native_va": 9061492,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566494,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9061518,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4566494,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9061518,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetAutoSize",
+      "name": "TSynGutter.SetAutoSize",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9061492
+    },
+    {
+      "baseline_sha256": "74a8bbdbbd24b08056361ac4becb55381150eab825f61d419fb0432a011415cf",
+      "file_offset": 4864144,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "74a8bbdbbd24b08056361ac4becb55381150eab825f61d419fb0432a011415cf",
+        "compiled_va": 4566496,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "74a8bbdbbd24b08056361ac4becb55381150eab825f61d419fb0432a011415cf",
+        "native_va": 9061520,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566522,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9061546,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4566522,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9061546,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetColor",
+      "name": "TSynGutter.SetColor",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9061520
+    },
+    {
+      "baseline_sha256": "573b9d396a8d5d314c071de7dc80820b3fad93fe5f8eb1aa412f08cc2befdc3b",
+      "file_offset": 4864260,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "573b9d396a8d5d314c071de7dc80820b3fad93fe5f8eb1aa412f08cc2befdc3b",
+        "compiled_va": 4566612,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "573b9d396a8d5d314c071de7dc80820b3fad93fe5f8eb1aa412f08cc2befdc3b",
+        "native_va": 9061636,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566638,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9061662,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4566638,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9061662,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetLeadingZeros",
+      "name": "TSynGutter.SetLeadingZeros",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9061636
+    },
+    {
+      "baseline_sha256": "bbe50d52b18e12fd96bf67eb9b0a8b565455d344309e53f6c49afad5d3f1b517",
+      "file_offset": 4864396,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "bbe50d52b18e12fd96bf67eb9b0a8b565455d344309e53f6c49afad5d3f1b517",
+        "compiled_va": 4566748,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "bbe50d52b18e12fd96bf67eb9b0a8b565455d344309e53f6c49afad5d3f1b517",
+        "native_va": 9061772,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566774,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9061798,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4566774,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9061798,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetUseFontStyle",
+      "name": "TSynGutter.SetUseFontStyle",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9061772
+    },
+    {
+      "baseline_sha256": "132e6b9d37c4781108dac86e3f6f29720743a89ca1e35c6b97f2b847ce70bd8a",
+      "file_offset": 4864424,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "132e6b9d37c4781108dac86e3f6f29720743a89ca1e35c6b97f2b847ce70bd8a",
+        "compiled_va": 4566776,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "132e6b9d37c4781108dac86e3f6f29720743a89ca1e35c6b97f2b847ce70bd8a",
+        "native_va": 9061800,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566802,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9061826,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4566802,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9061826,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetVisible",
+      "name": "TSynGutter.SetVisible",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9061800
+    },
+    {
+      "baseline_sha256": "33f62c91a6b76d1940069f2d64b592cd2a8dda05ae64a022d289262392e8cadf",
+      "file_offset": 4864492,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "33f62c91a6b76d1940069f2d64b592cd2a8dda05ae64a022d289262392e8cadf",
+        "compiled_va": 4566844,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "33f62c91a6b76d1940069f2d64b592cd2a8dda05ae64a022d289262392e8cadf",
+        "native_va": 9061868,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566870,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9061894,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4566870,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9061894,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetZeroStart",
+      "name": "TSynGutter.SetZeroStart",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9061868
+    },
+    {
+      "baseline_sha256": "58d8d67ebf34d17a39c5bb3c2c01b45f9bbd2a25eb045438053e73d072aa6f82",
+      "file_offset": 4864520,
+      "indexed_bytes": 0,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "58d8d67ebf34d17a39c5bb3c2c01b45f9bbd2a25eb045438053e73d072aa6f82",
+        "compiled_va": 4566872,
+        "instruction_sizes": [
+          1,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "58d8d67ebf34d17a39c5bb3c2c01b45f9bbd2a25eb045438053e73d072aa6f82",
+        "native_va": 9061896,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566893,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9061917,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetBorderStyle",
+      "name": "TSynGutter.SetBorderStyle",
+      "size": 23,
+      "unit": "SynEditMiscClasses",
+      "va": 9061896
+    },
+    {
+      "baseline_sha256": "9b8d8c7cea5e2a65b5538697d37d3902de61060655cabe9e1f4ce2a236874426",
+      "file_offset": 4864600,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "9b8d8c7cea5e2a65b5538697d37d3902de61060655cabe9e1f4ce2a236874426",
+        "compiled_va": 4566952,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "9b8d8c7cea5e2a65b5538697d37d3902de61060655cabe9e1f4ce2a236874426",
+        "native_va": 9061976,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4566978,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062002,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4566978,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062002,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetBorderColor",
+      "name": "TSynGutter.SetBorderColor",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9061976
+    },
+    {
+      "baseline_sha256": "8904a4eb26433279f80f52174b3c3a33ae6a2cf1573e9c1ab5be18db6da80b59",
+      "file_offset": 4864628,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8904a4eb26433279f80f52174b3c3a33ae6a2cf1573e9c1ab5be18db6da80b59",
+        "compiled_va": 4566980,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "8904a4eb26433279f80f52174b3c3a33ae6a2cf1573e9c1ab5be18db6da80b59",
+        "native_va": 9062004,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567006,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062030,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567006,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062030,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetGradient",
+      "name": "TSynGutter.SetGradient",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9062004
+    },
+    {
+      "baseline_sha256": "2eddd43c533fd06b86ff975d387fe047f1340d70ec20487f846421bff8b85b3a",
+      "file_offset": 4864656,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "2eddd43c533fd06b86ff975d387fe047f1340d70ec20487f846421bff8b85b3a",
+        "compiled_va": 4567008,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "2eddd43c533fd06b86ff975d387fe047f1340d70ec20487f846421bff8b85b3a",
+        "native_va": 9062032,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567034,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062058,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567034,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062058,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetGradientEndColor",
+      "name": "TSynGutter.SetGradientEndColor",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9062032
+    },
+    {
+      "baseline_sha256": "7e3fe78a56c633dc1b4731d34d40f95384ab4f5b19c59270cee990a7191379a2",
+      "file_offset": 4864684,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "7e3fe78a56c633dc1b4731d34d40f95384ab4f5b19c59270cee990a7191379a2",
+        "compiled_va": 4567036,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "7e3fe78a56c633dc1b4731d34d40f95384ab4f5b19c59270cee990a7191379a2",
+        "native_va": 9062060,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567062,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062086,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567062,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062086,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetGradientStartColor",
+      "name": "TSynGutter.SetGradientStartColor",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9062060
+    },
+    {
+      "baseline_sha256": "e99479adba732d1612cdb9ea4855746e71ce47b5e8ff25426d98dbe116b2a057",
+      "file_offset": 4864712,
+      "indexed_bytes": 0,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e99479adba732d1612cdb9ea4855746e71ce47b5e8ff25426d98dbe116b2a057",
+        "compiled_va": 4567064,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          2,
+          3,
+          3,
+          2,
+          7,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "e99479adba732d1612cdb9ea4855746e71ce47b5e8ff25426d98dbe116b2a057",
+        "native_va": 9062088,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567104,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "22",
+            "native_target": 9062128,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567087,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 9062111,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567104,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062128,
+            "offset": 29,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 42
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGutter.SetGradientSteps",
+      "name": "TSynGutter.SetGradientSteps",
+      "size": 42,
+      "unit": "SynEditMiscClasses",
+      "va": 9062088
+    },
+    {
+      "baseline_sha256": "68d321113cf6c9d42b8fe7377ce180be21d59f38c36726c685bccd94c36a70a8",
+      "file_offset": 4864984,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "68d321113cf6c9d42b8fe7377ce180be21d59f38c36726c685bccd94c36a70a8",
+        "compiled_va": 4567336,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "68d321113cf6c9d42b8fe7377ce180be21d59f38c36726c685bccd94c36a70a8",
+        "native_va": 9062360,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567362,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062386,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567362,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062386,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetDrawBookmarksFirst",
+      "name": "TSynBookMarkOpt.SetDrawBookmarksFirst",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9062360
+    },
+    {
+      "baseline_sha256": "d9b07bad5e89bee2a07aeedd152fb5721d732c0cd464740ef9f0844f6761ad12",
+      "file_offset": 4865012,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d9b07bad5e89bee2a07aeedd152fb5721d732c0cd464740ef9f0844f6761ad12",
+        "compiled_va": 4567364,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "d9b07bad5e89bee2a07aeedd152fb5721d732c0cd464740ef9f0844f6761ad12",
+        "native_va": 9062388,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567390,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062414,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567390,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062414,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetGlyphsVisible",
+      "name": "TSynBookMarkOpt.SetGlyphsVisible",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9062388
+    },
+    {
+      "baseline_sha256": "07717700a1c2a932c671a59b2825d9f3c7e7a2dcb0e766556a2c01ff8afa7e87",
+      "file_offset": 4865040,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "07717700a1c2a932c671a59b2825d9f3c7e7a2dcb0e766556a2c01ff8afa7e87",
+        "compiled_va": 4567392,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "07717700a1c2a932c671a59b2825d9f3c7e7a2dcb0e766556a2c01ff8afa7e87",
+        "native_va": 9062416,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567418,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062442,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567418,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062442,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetLeftMargin",
+      "name": "TSynBookMarkOpt.SetLeftMargin",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9062416
+    },
+    {
+      "baseline_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+      "file_offset": 4865068,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+        "compiled_va": 4567420,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+        "native_va": 9062444,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4567446,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9062470,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4567446,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9062470,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetXOffset",
+      "name": "TSynBookMarkOpt.SetXOffset",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9062444
+    },
+    {
+      "baseline_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+      "file_offset": 4865712,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+        "compiled_va": 4568064,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+        "native_va": 9063088,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4568090,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9063114,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4568090,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9063114,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGlyph.SetMaskColor",
+      "name": "TSynGlyph.SetMaskColor",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9063088
+    },
+    {
+      "baseline_sha256": "b061c31d13ab8c2efe79fdf2d39b6aec90edb77c8ae448b120ba17c9a7e8c176",
+      "file_offset": 4865740,
+      "indexed_bytes": 0,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b061c31d13ab8c2efe79fdf2d39b6aec90edb77c8ae448b120ba17c9a7e8c176",
+        "compiled_va": 4568092,
+        "instruction_sizes": [
+          1,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "b061c31d13ab8c2efe79fdf2d39b6aec90edb77c8ae448b120ba17c9a7e8c176",
+        "native_va": 9063116,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4568118,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14",
+            "native_target": 9063142,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4568118,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 9063142,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEditMiscClasses.TSynGlyph.SetVisible",
+      "name": "TSynGlyph.SetVisible",
+      "size": 28,
+      "unit": "SynEditMiscClasses",
+      "va": 9063116
+    },
+    {
+      "baseline_sha256": "43c76365c440d7435394f922368352e95e4544537869be842230af645bc095ac",
+      "file_offset": 4933120,
+      "indexed_bytes": 0,
+      "instructions": 6,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "43c76365c440d7435394f922368352e95e4544537869be842230af645bc095ac",
+        "compiled_va": 4634996,
+        "instruction_sizes": [
+          6,
+          2,
+          6,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "43c76365c440d7435394f922368352e95e4544537869be842230af645bc095ac",
+        "native_va": 9130496,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4635015,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 9130515,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "SynEdit.TCustomSynEdit.SetRightEdge",
+      "name": "TCustomSynEdit.SetRightEdge",
+      "size": 20,
+      "unit": "SynEdit",
+      "va": 9130496
+    },
+    {
+      "baseline_sha256": "55ec6b75be15b47491e2e8287ad344623f181d51c8da0042e0296945fa56afd7",
+      "file_offset": 4933500,
+      "indexed_bytes": 0,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "75ed98a2196bb2a6c508caaf58a55a4e38fd6d037a5e10495fc80ea656cd428a",
+        "compiled_va": 4635376,
+        "instruction_sizes": [
+          6,
+          2,
+          6,
+          5,
+          1
+        ],
+        "native_sha256": "55ec6b75be15b47491e2e8287ad344623f181d51c8da0042e0296945fa56afd7",
+        "native_va": 9130876,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4635395,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 9130895,
+            "offset": 7,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4519252,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "35a5bdff",
+            "native_target": 4782276,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 20
+      },
+      "map_symbol": "SynEdit.TCustomSynEdit.SetBorderStyle",
+      "name": "TCustomSynEdit.SetBorderStyle",
+      "size": 20,
+      "unit": "SynEdit",
+      "va": 9130876
+    },
+    {
+      "baseline_sha256": "c6a08da57576086c45850aa3dd5bc3e52d4c0822f672fa3cb17b492e2dd26e3a",
+      "file_offset": 4934396,
+      "indexed_bytes": 0,
+      "instructions": 9,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6484f1b2597ab98fce880c7a1c149e4f8d97f3edb79606ea473c0c1d48a1030d",
+        "compiled_va": 4636184,
+        "instruction_sizes": [
+          2,
+          2,
+          6,
+          5,
+          1,
+          6,
+          2,
+          3,
+          1
+        ],
+        "native_sha256": "c6a08da57576086c45850aa3dd5bc3e52d4c0822f672fa3cb17b492e2dd26e3a",
+        "native_va": 9131772,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4636200,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c",
+            "native_target": 9131788,
+            "offset": 3,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4298464,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2d06b7ff",
+            "native_target": 4349240,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 28
+      },
+      "map_symbol": "SynEdit.TCustomSynEdit.SetKeystrokes",
+      "name": "TCustomSynEdit.SetKeystrokes",
+      "size": 28,
+      "unit": "SynEdit",
+      "va": 9131772
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "synedit-published-accessors-20261119",
+  "origin": "recovered_pascal",
+  "output_image": "SynProbe.dll",
+  "source_directory": "pascal-ui-synedit-20261116c",
+  "sources": [
+    {
+      "path": "pascal-ui-synedit-20261116c/SynProbe.dpr",
+      "sha256": "9d8edcbe8b940ad1b1793818b9a96c3064660347a4ae36620fd99fb13c972ba3"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEdit.inc",
+      "sha256": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "sha256": "7ba7b8a9bccc3d0ea76f4b22109437bce3d5970063be1a85bf42c017e74b6757"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEdit.res",
+      "sha256": "e8ebfef79fceccb19ffa0941e83bc9d983991242d152b148b4195c743683044e"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "sha256": "598d9fbdb2b9a7223fa22380cc54b335c7d88c03eed0b666785a8c75e9f45fbf"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "sha256": "d24a5e89bafe7919e504e087bbd85208c0442d06c4dc65eda673fb7c8465aa40"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas",
+      "sha256": "8b749932cfe10517b52d43df178be48e409099eee02063447f00f6a7e0954bed"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditKeyConst.pas",
+      "sha256": "c6c98c68b35b94360dfb98c569594fa8602a62fd499822560a0fbaf92b57f72e"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "sha256": "8d9364474ad2d6ca855fcdcd63150a8975639f3555b5cbb64c94e932cee4b8e5"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscProcs.pas",
+      "sha256": "e4a9b464c7133b716c8eec68932bb5a5d9ddc3220bec3e6feec66514fe2dfc83"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditSearch.pas",
+      "sha256": "17eb5d24d1d84e00327d009c38be6c2a44d152f633c20f856f2b2efb7f48cb05"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditStrConst.pas",
+      "sha256": "b24588497541b1f17ffff48466e7736c6af19bc34c4c65f0353aeb52cf652df8"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "sha256": "3a93ff445f243ffd6485b11abb2bc2e59afd9d49f520d249427fd17a276df805"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditTypes.pas",
+      "sha256": "f4f5bcff0de2a62f300a0f6c85bbf0d821df4af6e9583427ff46751bd75633a3"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditWordWrap.pas",
+      "sha256": "af1670da8310e72bf3184bc1fc270d2e9170d97b8df7c4097f26df8968b1f726"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynHighlighterMulti.pas",
+      "sha256": "0ad0bc205c077b318c78e4ff86a9ee1370dc60e71f99671cdfac07a12e2ddfe3"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynHighlighterPas.pas",
+      "sha256": "0297374bbdbbce3c1819788e0795e8def4417c8bd97cbff446e44b160144285d"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynRegExpr.pas",
+      "sha256": "4cfa90d910096d2eae247c2737a0c0e5e03e81786d0105a42198c31a4ca5acf0"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "sha256": "d32592eb80461ed989fffe3eaef1a993733b113f34459afe88115d9786978ba4"
+    }
+  ],
+  "unit_directories": [
+    "pascal-ui-synedit-20261116c/upstream",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene"
+  ]
+}

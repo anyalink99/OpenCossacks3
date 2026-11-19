@@ -1,0 +1,836 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TSynHighlighterAttributes",
+        "compiled_cell": 4554010,
+        "compiled_vmt": 4553872,
+        "index": -2147483648,
+        "native_cell": 9049170,
+        "native_vmt": 9049032,
+        "property": "Background",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "stored",
+        "unit": "SynEditHighlighter",
+        "width": 40
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "7ad467681ce34094ed6ed2b2db74e97c2cbb419463a6deb808b5e0cddf0c4d14",
+      "native_upper": 9050248,
+      "size": 10,
+      "source": {
+        "declaration": "function TSynHighlighterAttributes.GetBackgroundColorStored: boolean;",
+        "end_line": 351,
+        "file": "SynEditHighlighter.pas",
+        "first_line": 346
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetBackgroundColorStored",
+      "va": 9050236
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynHighlighterAttributes",
+        "compiled_cell": 4554047,
+        "compiled_vmt": 4553872,
+        "index": -2147483648,
+        "native_cell": 9049207,
+        "native_vmt": 9049032,
+        "property": "Foreground",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "stored",
+        "unit": "SynEditHighlighter",
+        "width": 40
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "a1404b1af94f6d0324809d35f3b7f0a728778ec5d44f246c316457f074c3cc6c",
+      "native_upper": 9050260,
+      "size": 10,
+      "source": {
+        "declaration": "function TSynHighlighterAttributes.GetForegroundColorStored: boolean;",
+        "end_line": 356,
+        "file": "SynEditHighlighter.pas",
+        "first_line": 351
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetForegroundColorStored",
+      "va": 9050248
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynHighlighterAttributes",
+        "compiled_cell": 4554084,
+        "compiled_vmt": 4553872,
+        "index": -2147483648,
+        "native_cell": 9049244,
+        "native_vmt": 9049032,
+        "property": "Style",
+        "property_type": [
+          6,
+          "TFontStyles"
+        ],
+        "role": "stored",
+        "unit": "SynEditHighlighter",
+        "width": 40
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "977532ae261500fcb7b79dedea80c9411b5847316b01aa4a64040027e06cde0a",
+      "native_upper": 9050276,
+      "size": 14,
+      "source": {
+        "declaration": "function TSynHighlighterAttributes.GetFontStyleStored: boolean;",
+        "end_line": 361,
+        "file": "SynEditHighlighter.pas",
+        "first_line": 356
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetFontStyleStored",
+      "va": 9050260
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynSelectedColor",
+        "compiled_cell": 4562746,
+        "compiled_vmt": 4562652,
+        "index": -2147483648,
+        "native_cell": 9058022,
+        "native_vmt": 9057928,
+        "property": "Background",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 24
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "baba40d743c3b5648add34f1647e70779f4c88ad490224687973c3b9ad08f059",
+      "native_upper": 9060664,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynSelectedColor.SetBG(Value: TColor);",
+        "end_line": 482,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 474
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynSelectedColor.SetBG",
+      "va": 9060636
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynSelectedColor",
+        "compiled_cell": 4562783,
+        "compiled_vmt": 4562652,
+        "index": -2147483648,
+        "native_cell": 9058059,
+        "native_vmt": 9057928,
+        "property": "Foreground",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 24
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "e4d101767298d8ff6d0a055b768d997fbdd6f98d8bb6ce93b0239e305aa8a5fe",
+      "native_upper": 9060692,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynSelectedColor.SetFG(Value: TColor);",
+        "end_line": 492,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 482
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynSelectedColor.SetFG",
+      "va": 9060664
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563091,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058367,
+        "native_vmt": 9058288,
+        "property": "AutoSize",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "90b4a38591576ce0972e971c3c58e58a607c23195bc175e1f9741250dc47d27a",
+      "native_upper": 9061520,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetAutoSize(const Value: boolean);",
+        "end_line": 610,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 602
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetAutoSize",
+      "va": 9061492
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563164,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058440,
+        "native_vmt": 9058288,
+        "property": "Color",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "74a8bbdbbd24b08056361ac4becb55381150eab825f61d419fb0432a011415cf",
+      "native_upper": 9061548,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetColor(const Value: TColor);",
+        "end_line": 618,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 610
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetColor",
+      "va": 9061520
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563335,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058611,
+        "native_vmt": 9058288,
+        "property": "LeadingZeros",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "573b9d396a8d5d314c071de7dc80820b3fad93fe5f8eb1aa412f08cc2befdc3b",
+      "native_upper": 9061664,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetLeadingZeros(const Value: boolean);",
+        "end_line": 646,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 638
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetLeadingZeros",
+      "va": 9061636
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563491,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058767,
+        "native_vmt": 9058288,
+        "property": "UseFontStyle",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "bbe50d52b18e12fd96bf67eb9b0a8b565455d344309e53f6c49afad5d3f1b517",
+      "native_upper": 9061800,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetUseFontStyle(Value: boolean);",
+        "end_line": 680,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 672
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetUseFontStyle",
+      "va": 9061772
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563530,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058806,
+        "native_vmt": 9058288,
+        "property": "Visible",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "132e6b9d37c4781108dac86e3f6f29720743a89ca1e35c6b97f2b847ce70bd8a",
+      "native_upper": 9061828,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetVisible(Value: boolean);",
+        "end_line": 688,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 680
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetVisible",
+      "va": 9061800
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563596,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058872,
+        "native_vmt": 9058288,
+        "property": "ZeroStart",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "33f62c91a6b76d1940069f2d64b592cd2a8dda05ae64a022d289262392e8cadf",
+      "native_upper": 9061896,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetZeroStart(const Value: boolean);",
+        "end_line": 705,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 697
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetZeroStart",
+      "va": 9061868
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563126,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058402,
+        "native_vmt": 9058288,
+        "property": "BorderStyle",
+        "property_type": [
+          3,
+          "TSynGutterBorderStyle"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "58d8d67ebf34d17a39c5bb3c2c01b45f9bbd2a25eb045438053e73d072aa6f82",
+      "native_upper": 9061920,
+      "size": 23,
+      "source": {
+        "declaration": "procedure TSynGutter.SetBorderStyle(const Value: TSynGutterBorderStyle);",
+        "end_line": 711,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 705
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetBorderStyle",
+      "va": 9061896
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563196,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058472,
+        "native_vmt": 9058288,
+        "property": "BorderColor",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "9b8d8c7cea5e2a65b5538697d37d3902de61060655cabe9e1f4ce2a236874426",
+      "native_upper": 9062004,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetBorderColor(const Value: TColor);",
+        "end_line": 735,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 726
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetBorderColor",
+      "va": 9061976
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563674,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058950,
+        "native_vmt": 9058288,
+        "property": "Gradient",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "8904a4eb26433279f80f52174b3c3a33ae6a2cf1573e9c1ab5be18db6da80b59",
+      "native_upper": 9062032,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetGradient(const Value: Boolean);",
+        "end_line": 744,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 735
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetGradient",
+      "va": 9062004
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563754,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9059030,
+        "native_vmt": 9058288,
+        "property": "GradientEndColor",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "2eddd43c533fd06b86ff975d387fe047f1340d70ec20487f846421bff8b85b3a",
+      "native_upper": 9062060,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetGradientEndColor(const Value: TColor);",
+        "end_line": 753,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 744
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetGradientEndColor",
+      "va": 9062032
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563709,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058985,
+        "native_vmt": 9058288,
+        "property": "GradientStartColor",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "7e3fe78a56c633dc1b4731d34d40f95384ab4f5b19c59270cee990a7191379a2",
+      "native_upper": 9062088,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGutter.SetGradientStartColor(const Value: TColor);",
+        "end_line": 762,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 753
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetGradientStartColor",
+      "va": 9062060
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563797,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9059073,
+        "native_vmt": 9058288,
+        "property": "GradientSteps",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "e99479adba732d1612cdb9ea4855746e71ce47b5e8ff25426d98dbe116b2a057",
+      "native_upper": 9062132,
+      "size": 42,
+      "source": {
+        "declaration": "procedure TSynGutter.SetGradientSteps(const Value: Integer);",
+        "end_line": 775,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 762
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetGradientSteps",
+      "va": 9062088
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynBookMarkOpt",
+        "compiled_cell": 4564069,
+        "compiled_vmt": 4563940,
+        "index": -2147483648,
+        "native_cell": 9059345,
+        "native_vmt": 9059216,
+        "property": "DrawBookmarksFirst",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 32
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "68d321113cf6c9d42b8fe7377ce180be21d59f38c36726c685bccd94c36a70a8",
+      "native_upper": 9062388,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynBookMarkOpt.SetDrawBookmarksFirst(Value: boolean);",
+        "end_line": 820,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 812
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetDrawBookmarksFirst",
+      "va": 9062360
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynBookMarkOpt",
+        "compiled_cell": 4564151,
+        "compiled_vmt": 4563940,
+        "index": -2147483648,
+        "native_cell": 9059427,
+        "native_vmt": 9059216,
+        "property": "GlyphsVisible",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 32
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "d9b07bad5e89bee2a07aeedd152fb5721d732c0cd464740ef9f0844f6761ad12",
+      "native_upper": 9062416,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynBookMarkOpt.SetGlyphsVisible(Value: Boolean);",
+        "end_line": 828,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 820
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetGlyphsVisible",
+      "va": 9062388
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynBookMarkOpt",
+        "compiled_cell": 4564191,
+        "compiled_vmt": 4563940,
+        "index": -2147483648,
+        "native_cell": 9059467,
+        "native_vmt": 9059216,
+        "property": "LeftMargin",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 32
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "07717700a1c2a932c671a59b2825d9f3c7e7a2dcb0e766556a2c01ff8afa7e87",
+      "native_upper": 9062444,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynBookMarkOpt.SetLeftMargin(Value: Integer);",
+        "end_line": 836,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 828
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetLeftMargin",
+      "va": 9062416
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynBookMarkOpt",
+        "compiled_cell": 4564228,
+        "compiled_vmt": 4563940,
+        "index": -2147483648,
+        "native_cell": 9059504,
+        "native_vmt": 9059216,
+        "property": "Xoffset",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 32
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+      "native_upper": 9062472,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynBookMarkOpt.SetXOffset(Value: integer);",
+        "end_line": 846,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 836
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynBookMarkOpt.SetXOffset",
+      "va": 9062444
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGlyph",
+        "compiled_cell": 4564478,
+        "compiled_vmt": 4564368,
+        "index": -2147483648,
+        "native_cell": 9059754,
+        "native_vmt": 9059644,
+        "property": "MaskColor",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 32
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "92e421d38a18672c8142092f7389873474e80851a7b29fa6d936459542a7327d",
+      "native_upper": 9063116,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGlyph.SetMaskColor(Value: TColor);",
+        "end_line": 957,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 948
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGlyph.SetMaskColor",
+      "va": 9063088
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynGlyph",
+        "compiled_cell": 4564514,
+        "compiled_vmt": 4564368,
+        "index": -2147483648,
+        "native_cell": 9059790,
+        "native_vmt": 9059644,
+        "property": "Visible",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 32
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "b061c31d13ab8c2efe79fdf2d39b6aec90edb77c8ae448b120ba17c9a7e8c176",
+      "native_upper": 9063144,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TSynGlyph.SetVisible(Value: boolean);",
+        "end_line": 966,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 957
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGlyph.SetVisible",
+      "va": 9063116
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4594251,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088851,
+        "native_vmt": 9086604,
+        "property": "RightEdge",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "43c76365c440d7435394f922368352e95e4544537869be842230af645bc095ac",
+      "native_upper": 9130516,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetRightEdge(Value: Integer);",
+        "end_line": 6172,
+        "file": "SynEdit.pas",
+        "first_line": 6163
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetRightEdge",
+      "va": 9130496
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4593730,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088330,
+        "native_vmt": 9086604,
+        "property": "BorderStyle",
+        "property_type": [
+          3,
+          "TBorderStyle"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "55ec6b75be15b47491e2e8287ad344623f181d51c8da0042e0296945fa56afd7",
+      "native_upper": 9130896,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetBorderStyle(Value: TSynBorderStyle);",
+        "end_line": 6269,
+        "file": "SynEdit.pas",
+        "first_line": 6255
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetBorderStyle",
+      "va": 9130876
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4593997,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088597,
+        "native_vmt": 9086604,
+        "property": "Keystrokes",
+        "property_type": [
+          7,
+          "TSynEditKeyStrokes"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "c6a08da57576086c45850aa3dd5bc3e52d4c0822f672fa3cb17b492e2dd26e3a",
+      "native_upper": 9131800,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetKeystrokes(const Value: TSynEditKeyStrokes);",
+        "end_line": 6418,
+        "file": "SynEdit.pas",
+        "first_line": 6410
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetKeystrokes",
+      "va": 9131772
+    }
+  ]
+}

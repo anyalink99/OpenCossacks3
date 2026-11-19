@@ -1,0 +1,196 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4466009,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718509,
+        "native_vmt": 4718132,
+        "property": "Break",
+        "property_type": [
+          3,
+          "TMenuBreak"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "928d231e863899ad510a922e65c1e4e81839226fac13a327ab663f64f602c7d4",
+      "native_upper": 4731496,
+      "size": 16,
+      "source": {
+        "declaration": "procedure TMenuItem.SetBreak(Value: TMenuBreak);",
+        "end_line": 1607,
+        "file": "Menus.pas",
+        "first_line": 1598
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetBreak",
+      "va": 4731480
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4466149,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718649,
+        "native_vmt": 4718132,
+        "property": "Default",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "316cd836c0ba1122530c0319d3827e482cbaf147174fe1d12253bad8bf71d3f6",
+      "native_upper": 4732284,
+      "size": 92,
+      "source": {
+        "declaration": "procedure TMenuItem.SetDefault(Value: Boolean);\nvar\n  I: Integer;",
+        "end_line": 1772,
+        "file": "Menus.pas",
+        "first_line": 1758
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetDefault",
+      "va": 4732192
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4465894,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718394,
+        "native_vmt": 4718132,
+        "property": "AutoHotkeys",
+        "property_type": [
+          3,
+          "TMenuItemAutoFlag"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "259547dc45dcf80405a2dba220fa492516f0fb795ca0fba3013e00e9b09c6032",
+      "native_upper": 4736196,
+      "size": 16,
+      "source": {
+        "declaration": "procedure TMenuItem.SetAutoHotkeys(const Value: TMenuItemAutoFlag);",
+        "end_line": 2255,
+        "file": "Menus.pas",
+        "first_line": 2246
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetAutoHotkeys",
+      "va": 4736180
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4465932,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718432,
+        "native_vmt": 4718132,
+        "property": "AutoLineReduction",
+        "property_type": [
+          3,
+          "TMenuItemAutoFlag"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "746e513e6a74606d68f0bfb836273a4c7af8e174c2230035a6f50d0e3e7d5eff",
+      "native_upper": 4736576,
+      "size": 16,
+      "source": {
+        "declaration": "procedure TMenuItem.SetAutoLineReduction(const Value: TMenuItemAutoFlag);",
+        "end_line": 2400,
+        "file": "Menus.pas",
+        "first_line": 2391
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetAutoLineReduction",
+      "va": 4736560
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_cell": 4467235,
+        "compiled_vmt": 4466936,
+        "index": -2147483648,
+        "native_cell": 4719735,
+        "native_vmt": 4719436,
+        "property": "OwnerDraw",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 96
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "e7a7891af15fcbb5dd8533ea4191bfc2e1e995820d9451ec199426cacc313744",
+      "native_upper": 4738752,
+      "size": 14,
+      "source": {
+        "declaration": "procedure TMenu.SetOwnerDraw(Value: Boolean);",
+        "end_line": 2777,
+        "file": "Menus.pas",
+        "first_line": 2768
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.SetOwnerDraw",
+      "va": 4738736
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_cell": 4467131,
+        "compiled_vmt": 4466936,
+        "index": -2147483648,
+        "native_cell": 4719631,
+        "native_vmt": 4719436,
+        "property": "AutoMerge",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 96
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "9451582a83766ac587f45ea257ab3d52eb59763faf97d61cbeb86a1260478fb0",
+      "native_upper": 4740264,
+      "size": 31,
+      "source": {
+        "declaration": "procedure TMainMenu.SetAutoMerge(Value: Boolean);",
+        "end_line": 3093,
+        "file": "Menus.pas",
+        "first_line": 3083
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMainMenu.SetAutoMerge",
+      "va": 4740232
+    }
+  ]
+}

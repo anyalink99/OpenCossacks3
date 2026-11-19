@@ -1,0 +1,2180 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TFont",
+        "compiled_cell": 4338806,
+        "compiled_vmt": 4338592,
+        "index": -2147483648,
+        "native_cell": 4390914,
+        "native_vmt": 4390700,
+        "property": "Pitch",
+        "property_type": [
+          3,
+          "TFontPitch"
+        ],
+        "role": "set",
+        "unit": "Graphics",
+        "width": 36
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "0ef0cf65847633413ce614e723d553ac8484ed9bb8a90918a1416128079d6dbf",
+      "native_upper": 4397940,
+      "size": 37,
+      "source": {
+        "declaration": "procedure TFont.SetPitch(Value: TFontPitch);\nvar\n  FontData: TFontData;",
+        "end_line": 1661,
+        "file": "Graphics.pas",
+        "first_line": 1652
+      },
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TFont.SetPitch",
+      "va": 4397900
+    },
+    {
+      "dispatch": {
+        "class_name": "TReplaceDialog",
+        "compiled_cell": 4404276,
+        "compiled_vmt": 4404148,
+        "index": -2147483648,
+        "native_cell": 4450588,
+        "native_vmt": 4450460,
+        "property": "ReplaceText",
+        "property_type": [
+          10,
+          "String"
+        ],
+        "role": "set",
+        "unit": "Dialogs",
+        "width": 688
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "a5d33316992786fb1ebbc4a3ef3a3b1915c1f2d96cd3af0580208a6ca5c2c41d",
+      "native_upper": 4455952,
+      "size": 34,
+      "source": {
+        "declaration": "procedure TFindDialog.SetReplaceText(const Value: string);",
+        "end_line": 1837,
+        "file": "Dialogs.pas",
+        "first_line": 1832
+      },
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TFindDialog.SetReplaceText",
+      "va": 4455916
+    },
+    {
+      "dispatch": {
+        "class_name": "TBoundLabel",
+        "compiled_cell": 4432565,
+        "compiled_vmt": 4432112,
+        "index": -2147483648,
+        "native_cell": 4467405,
+        "native_vmt": 4466952,
+        "property": "Height",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 400
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "3dfb6bddf280f9f2dd7897964bbc8ccf6196b078f5348a44b0a4b418af4206db",
+      "native_upper": 4479260,
+      "size": 46,
+      "source": {
+        "declaration": "procedure TBoundLabel.SetHeight(const Value: Integer);",
+        "end_line": 4709,
+        "file": "ExtCtrls.pas",
+        "first_line": 4704
+      },
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TBoundLabel.SetHeight",
+      "va": 4479212
+    },
+    {
+      "dispatch": {
+        "class_name": "TBoundLabel",
+        "compiled_cell": 4433033,
+        "compiled_vmt": 4432112,
+        "index": -2147483648,
+        "native_cell": 4467873,
+        "native_vmt": 4466952,
+        "property": "Width",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 400
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "0b61398f70e79b358eac6be8de6dcf17d39b3130ceae4f43328f4ec5b7255ce7",
+      "native_upper": 4479308,
+      "size": 46,
+      "source": {
+        "declaration": "procedure TBoundLabel.SetWidth(const Value: Integer);",
+        "end_line": 4716,
+        "file": "ExtCtrls.pas",
+        "first_line": 4709
+      },
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TBoundLabel.SetWidth",
+      "va": 4479260
+    },
+    {
+      "dispatch": {
+        "class_name": "TSpeedButton",
+        "compiled_cell": 4472435,
+        "compiled_vmt": 4471660,
+        "index": -2147483648,
+        "native_cell": 4484547,
+        "native_vmt": 4483772,
+        "property": "NumGlyphs",
+        "property_type": [
+          1,
+          "TNumGlyphs"
+        ],
+        "role": "set",
+        "unit": "Buttons",
+        "width": 388
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "2614b409a07163c4520c1ab388b89237808d62ca088419892df5c18773f9d4c9",
+      "native_upper": 4491824,
+      "size": 43,
+      "source": {
+        "declaration": "procedure TSpeedButton.SetNumGlyphs(Value: TNumGlyphs);",
+        "end_line": 1199,
+        "file": "Buttons.pas",
+        "first_line": 1188
+      },
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.SetNumGlyphs",
+      "va": 4491780
+    },
+    {
+      "dispatch": {
+        "class_name": "TSpeedButton",
+        "compiled_cell": 4472275,
+        "compiled_vmt": 4471660,
+        "index": -2147483648,
+        "native_cell": 4484387,
+        "native_vmt": 4483772,
+        "property": "Flat",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Buttons",
+        "width": 388
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "abc0839a7e37eedc9aead23f1da6902a6622b54a1574c065aea4882e70363e2b",
+      "native_upper": 4492028,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TSpeedButton.SetFlat(Value: Boolean);",
+        "end_line": 1248,
+        "file": "Buttons.pas",
+        "first_line": 1239
+      },
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.SetFlat",
+      "va": 4492000
+    },
+    {
+      "dispatch": {
+        "class_name": "TSpeedButton",
+        "compiled_cell": 4472369,
+        "compiled_vmt": 4471660,
+        "index": -2147483648,
+        "native_cell": 4484481,
+        "native_vmt": 4483772,
+        "property": "Layout",
+        "property_type": [
+          3,
+          "TButtonLayout"
+        ],
+        "role": "set",
+        "unit": "Buttons",
+        "width": 388
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "9ddba78494400f6d28af0f6607123868c814298b13bb352ff72108c790beabae",
+      "native_upper": 4492076,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TSpeedButton.SetLayout(Value: TButtonLayout);",
+        "end_line": 1266,
+        "file": "Buttons.pas",
+        "first_line": 1257
+      },
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.SetLayout",
+      "va": 4492048
+    },
+    {
+      "dispatch": {
+        "class_name": "TSpeedButton",
+        "compiled_cell": 4472402,
+        "compiled_vmt": 4471660,
+        "index": -2147483648,
+        "native_cell": 4484514,
+        "native_vmt": 4483772,
+        "property": "Margin",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "Buttons",
+        "width": 388
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "8763644d2ba8116d158db80df111e2869f89b79f06ed867050cbe6bc9efa3999",
+      "native_upper": 4492108,
+      "size": 31,
+      "source": {
+        "declaration": "procedure TSpeedButton.SetMargin(Value: Integer);",
+        "end_line": 1275,
+        "file": "Buttons.pas",
+        "first_line": 1266
+      },
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.SetMargin",
+      "va": 4492076
+    },
+    {
+      "dispatch": {
+        "class_name": "TSpeedButton",
+        "compiled_cell": 4472661,
+        "compiled_vmt": 4471660,
+        "index": -2147483648,
+        "native_cell": 4484773,
+        "native_vmt": 4483772,
+        "property": "Spacing",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "Buttons",
+        "width": 388
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "4ee3429e698ae194c9a7b56bb274c5580a6c6576fb435f99e205484ca23e95b7",
+      "native_upper": 4492136,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TSpeedButton.SetSpacing(Value: Integer);",
+        "end_line": 1284,
+        "file": "Buttons.pas",
+        "first_line": 1275
+      },
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.SetSpacing",
+      "va": 4492108
+    },
+    {
+      "dispatch": {
+        "class_name": "TSpeedButton",
+        "compiled_cell": 4471995,
+        "compiled_vmt": 4471660,
+        "index": -2147483648,
+        "native_cell": 4484107,
+        "native_vmt": 4483772,
+        "property": "AllowAllUp",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Buttons",
+        "width": 388
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "e351aee39e2459e9ec72784da6975c82048db60fb1f9ed0cbf5a889e7e26d543",
+      "native_upper": 4492216,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TSpeedButton.SetAllowAllUp(Value: Boolean);",
+        "end_line": 1305,
+        "file": "Buttons.pas",
+        "first_line": 1296
+      },
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.SetAllowAllUp",
+      "va": 4492196
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4494926,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4509754,
+        "native_vmt": 4508996,
+        "property": "HotTrack",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "1fb97b5ffa31bffd004bc0b54635e280352158f15cec51a4517ab68f7d169356",
+      "native_upper": 4528116,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetHotTrack(Value: Boolean);",
+        "end_line": 4340,
+        "file": "ComCtrls.pas",
+        "first_line": 4331
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetHotTrack",
+      "va": 4528096
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4494994,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4509822,
+        "native_vmt": 4508996,
+        "property": "MultiLine",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "bceb32027d36bded8ad577811fb6007ca60f53328462be2238fad0b355c49d2a",
+      "native_upper": 4528484,
+      "size": 29,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetMultiLine(Value: Boolean);",
+        "end_line": 4384,
+        "file": "ComCtrls.pas",
+        "first_line": 4379
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetMultiLine",
+      "va": 4528452
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4495030,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4509858,
+        "native_vmt": 4508996,
+        "property": "OwnerDraw",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "130d63078f1e1b22c0ffb28ebab18b19f886e440fac00bf51498ecefa1004c13",
+      "native_upper": 4528504,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetOwnerDraw(Value: Boolean);",
+        "end_line": 4402,
+        "file": "ComCtrls.pas",
+        "first_line": 4393
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetOwnerDraw",
+      "va": 4528484
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4495221,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4510049,
+        "native_vmt": 4508996,
+        "property": "RaggedRight",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "c98405c0ab94e0d961cb0e92f910e02db2de7e84d1f8203555cdff156477b0fa",
+      "native_upper": 4528532,
+      "size": 27,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetRaggedRight(Value: Boolean);",
+        "end_line": 4411,
+        "file": "ComCtrls.pas",
+        "first_line": 4402
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetRaggedRight",
+      "va": 4528504
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4495259,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4510087,
+        "native_vmt": 4508996,
+        "property": "ScrollOpposite",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "c992facd8d83065595517f9e0cd8b9adccd17ed60b2209d744fbf6ee11c4a4a2",
+      "native_upper": 4528564,
+      "size": 30,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetScrollOpposite(Value: Boolean);",
+        "end_line": 4421,
+        "file": "ComCtrls.pas",
+        "first_line": 4411
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetScrollOpposite",
+      "va": 4528532
+    },
+    {
+      "dispatch": {
+        "class_name": "TTabSheet",
+        "compiled_cell": 4493207,
+        "compiled_vmt": 4492672,
+        "index": -2147483648,
+        "native_cell": 4508035,
+        "native_vmt": 4507500,
+        "property": "ImageIndex",
+        "property_type": [
+          1,
+          "TImageIndex"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 552
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "5fc9be09d71dcf0564ed7c1bc10001a26a80f5dca92a235f87714d474b3a320f",
+      "native_upper": 4531112,
+      "size": 37,
+      "source": {
+        "declaration": "procedure TTabSheet.SetImageIndex(Value: TImageIndex);",
+        "end_line": 4798,
+        "file": "ComCtrls.pas",
+        "first_line": 4789
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTabSheet.SetImageIndex",
+      "va": 4531072
+    },
+    {
+      "dispatch": {
+        "class_name": "TTrackBar",
+        "compiled_cell": 4511788,
+        "compiled_vmt": 4511120,
+        "index": -2147483648,
+        "native_cell": 4512412,
+        "native_vmt": 4511744,
+        "property": "Min",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 576
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "cb10405b6f1f1bedb58c7c0b11b6f64c52175ff7625e3ed32c9e027ee7463aa4",
+      "native_upper": 4536652,
+      "size": 25,
+      "source": {
+        "declaration": "procedure TTrackBar.SetMin(Value: Integer);",
+        "end_line": 10158,
+        "file": "ComCtrls.pas",
+        "first_line": 10152
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTrackBar.SetMin",
+      "va": 4536624
+    },
+    {
+      "dispatch": {
+        "class_name": "TTrackBar",
+        "compiled_cell": 4511758,
+        "compiled_vmt": 4511120,
+        "index": -2147483648,
+        "native_cell": 4512382,
+        "native_vmt": 4511744,
+        "property": "Max",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 576
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "84bc75d89afe78218f326f1aaab925ae0337f9edf779d1794093d9626701a6c1",
+      "native_upper": 4536676,
+      "size": 23,
+      "source": {
+        "declaration": "procedure TTrackBar.SetMax(Value: Integer);",
+        "end_line": 10164,
+        "file": "ComCtrls.pas",
+        "first_line": 10158
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTrackBar.SetMax",
+      "va": 4536652
+    },
+    {
+      "dispatch": {
+        "class_name": "TTrackBar",
+        "compiled_cell": 4511935,
+        "compiled_vmt": 4511120,
+        "index": -2147483648,
+        "native_cell": 4512559,
+        "native_vmt": 4511744,
+        "property": "PageSize",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 576
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "0f85594f737e90fb2359d2e10f412d6d418c1170ff85f4b21cf073ac649bf768",
+      "native_upper": 4536896,
+      "size": 57,
+      "source": {
+        "declaration": "procedure TTrackBar.SetPageSize(Value: Integer);",
+        "end_line": 10218,
+        "file": "ComCtrls.pas",
+        "first_line": 10208
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTrackBar.SetPageSize",
+      "va": 4536836
+    },
+    {
+      "dispatch": {
+        "class_name": "TTrackBar",
+        "compiled_cell": 4512289,
+        "compiled_vmt": 4511120,
+        "index": -2147483648,
+        "native_cell": 4512913,
+        "native_vmt": 4511744,
+        "property": "ThumbLength",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 576
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "5dd27500d8f0d82214582275c54ad04153ccc336870b523c40c95b7824450172",
+      "native_upper": 4536952,
+      "size": 55,
+      "source": {
+        "declaration": "procedure TTrackBar.SetThumbLength(Value: Integer);",
+        "end_line": 10228,
+        "file": "ComCtrls.pas",
+        "first_line": 10218
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTrackBar.SetThumbLength",
+      "va": 4536896
+    },
+    {
+      "dispatch": {
+        "class_name": "TProgressBar",
+        "compiled_cell": 4513625,
+        "compiled_vmt": 4513052,
+        "index": -2147483648,
+        "native_cell": 4514249,
+        "native_vmt": 4513676,
+        "property": "Min",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "get",
+        "unit": "ComCtrls",
+        "width": 544
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "3c84054f4e003e07607c43e79b7856063adab168bac6689c098c309a19699a5b",
+      "native_upper": 4538272,
+      "size": 55,
+      "source": {
+        "declaration": "function TProgressBar.GetMin: Integer;",
+        "end_line": 10407,
+        "file": "ComCtrls.pas",
+        "first_line": 10399
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TProgressBar.GetMin",
+      "va": 4538216
+    },
+    {
+      "dispatch": {
+        "class_name": "TToolButton",
+        "compiled_cell": 4534552,
+        "compiled_vmt": 4533804,
+        "index": -2147483648,
+        "native_cell": 4518844,
+        "native_vmt": 4518096,
+        "property": "Indeterminate",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 392
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "2d16b175b54ce9980df71b312cc084d4074bc5af74602095fdf1abac9a315dc1",
+      "native_upper": 4564852,
+      "size": 74,
+      "source": {
+        "declaration": "procedure TToolButton.SetIndeterminate(Value: Boolean);",
+        "end_line": 16608,
+        "file": "ComCtrls.pas",
+        "first_line": 16597
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolButton.SetIndeterminate",
+      "va": 4564776
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabel",
+        "compiled_cell": 4697465,
+        "compiled_vmt": 4697236,
+        "index": -2147483648,
+        "native_cell": 4596513,
+        "native_vmt": 4596284,
+        "property": "Alignment",
+        "property_type": [
+          3,
+          "TAlignment"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 400
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "d6d084ed77559d31cd221874dd8e5a7be4869f566558e840e4ffda941e55e0eb",
+      "native_upper": 4621376,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TCustomLabel.SetAlignment(Value: TAlignment);",
+        "end_line": 1544,
+        "file": "StdCtrls.pas",
+        "first_line": 1535
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomLabel.SetAlignment",
+      "va": 4621348
+    },
+    {
+      "dispatch": {
+        "class_name": "TBoundLabel",
+        "compiled_cell": 4432822,
+        "compiled_vmt": 4432112,
+        "index": -2147483648,
+        "native_cell": 4467662,
+        "native_vmt": 4466952,
+        "property": "ShowAccelChar",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 400
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "ddc0d643f41070707a34bae0aa9cc7c56fbf18e947cf2ab9ae544f10c7132587",
+      "native_upper": 4621464,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TCustomLabel.SetShowAccelChar(Value: Boolean);",
+        "end_line": 1573,
+        "file": "StdCtrls.pas",
+        "first_line": 1564
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomLabel.SetShowAccelChar",
+      "va": 4621436
+    },
+    {
+      "dispatch": {
+        "class_name": "TBoundLabel",
+        "compiled_cell": 4432965,
+        "compiled_vmt": 4432112,
+        "index": -2147483648,
+        "native_cell": 4467805,
+        "native_vmt": 4466952,
+        "property": "Layout",
+        "property_type": [
+          3,
+          "TTextLayout"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 400
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "b4a574c9721d5ffc974d6640ed01b0d15156ad24f5423cbbc80aa3d4d26a1169",
+      "native_upper": 4621560,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TCustomLabel.SetLayout(Value: TTextLayout);",
+        "end_line": 1595,
+        "file": "StdCtrls.pas",
+        "first_line": 1586
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomLabel.SetLayout",
+      "va": 4621532
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabeledEdit",
+        "compiled_cell": 4434673,
+        "compiled_vmt": 4434052,
+        "index": -2147483648,
+        "native_cell": 4469513,
+        "native_vmt": 4468892,
+        "property": "CharCase",
+        "property_type": [
+          3,
+          "TEditCharCase"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "63a7427c17a4bc019c8ee5658211734c12c5fad463334e743632f4f8ea8fe9e2",
+      "native_upper": 4622204,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomEdit.SetCharCase(Value: TEditCharCase);",
+        "end_line": 1705,
+        "file": "StdCtrls.pas",
+        "first_line": 1696
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomEdit.SetCharCase",
+      "va": 4622184
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabeledEdit",
+        "compiled_cell": 4435018,
+        "compiled_vmt": 4434052,
+        "index": -2147483648,
+        "native_cell": 4469858,
+        "native_vmt": 4468892,
+        "property": "HideSelection",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "5b1d7071b964ffa6b2cc5d71559bcf3ef91b550501ff1963f2cda5d7f2c30183",
+      "native_upper": 4622224,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomEdit.SetHideSelection(Value: Boolean);",
+        "end_line": 1714,
+        "file": "StdCtrls.pas",
+        "first_line": 1705
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomEdit.SetHideSelection",
+      "va": 4622204
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabeledEdit",
+        "compiled_cell": 4435241,
+        "compiled_vmt": 4434052,
+        "index": -2147483648,
+        "native_cell": 4470081,
+        "native_vmt": 4468892,
+        "property": "OEMConvert",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "810371a0676fbbba7b1c532486031dd6748525bde55c0c36f152bd874ce4ef70",
+      "native_upper": 4622292,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomEdit.SetOEMConvert(Value: Boolean);",
+        "end_line": 1732,
+        "file": "StdCtrls.pas",
+        "first_line": 1723
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomEdit.SetOEMConvert",
+      "va": 4622272
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabeledEdit",
+        "compiled_cell": 4435548,
+        "compiled_vmt": 4434052,
+        "index": -2147483648,
+        "native_cell": 4470388,
+        "native_vmt": 4468892,
+        "property": "ReadOnly",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "6998f56e030e745b39aa8e8f797e1305d9d83487bd7373744aa38f2bdd721a9a",
+      "native_upper": 4622600,
+      "size": 59,
+      "source": {
+        "declaration": "procedure TCustomEdit.SetReadOnly(Value: Boolean);",
+        "end_line": 1774,
+        "file": "StdCtrls.pas",
+        "first_line": 1764
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomEdit.SetReadOnly",
+      "va": 4622540
+    },
+    {
+      "dispatch": {
+        "class_name": "TMemo",
+        "compiled_cell": 4703575,
+        "compiled_vmt": 4702212,
+        "index": -2147483648,
+        "native_cell": 4602623,
+        "native_vmt": 4601260,
+        "property": "ScrollBars",
+        "property_type": [
+          3,
+          "TScrollStyle"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "9823ec0178a72d7075a562888f0a115da385a74e3145a673629c5cd2e481984d",
+      "native_upper": 4626136,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomMemo.SetScrollBars(Value: TScrollStyle);",
+        "end_line": 2272,
+        "file": "StdCtrls.pas",
+        "first_line": 2263
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomMemo.SetScrollBars",
+      "va": 4626116
+    },
+    {
+      "dispatch": {
+        "class_name": "TMemo",
+        "compiled_cell": 4703823,
+        "compiled_vmt": 4702212,
+        "index": -2147483648,
+        "native_cell": 4602871,
+        "native_vmt": 4601260,
+        "property": "WordWrap",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "a78048cb676abe223bcf84ac2276ef49599529d4ce1d405f765c503944cf42d1",
+      "native_upper": 4626156,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomMemo.SetWordWrap(Value: Boolean);",
+        "end_line": 2281,
+        "file": "StdCtrls.pas",
+        "first_line": 2272
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomMemo.SetWordWrap",
+      "va": 4626136
+    },
+    {
+      "dispatch": {
+        "class_name": "TComboBox",
+        "compiled_cell": 4707350,
+        "compiled_vmt": 4706156,
+        "index": -2147483648,
+        "native_cell": 4606398,
+        "native_vmt": 4605204,
+        "property": "MaxLength",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 664
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "32882c462953d2fb829cbcc0dd3599fd35a140c8c3583c209b96f892ff26e3db",
+      "native_upper": 4627968,
+      "size": 61,
+      "source": {
+        "declaration": "procedure TCustomCombo.SetMaxLength(Value: Integer);",
+        "end_line": 2524,
+        "file": "StdCtrls.pas",
+        "first_line": 2514
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCombo.SetMaxLength",
+      "va": 4627904
+    },
+    {
+      "dispatch": {
+        "class_name": "TComboBox",
+        "compiled_cell": 4706860,
+        "compiled_vmt": 4706156,
+        "index": -2147483648,
+        "native_cell": 4605908,
+        "native_vmt": 4605204,
+        "property": "CharCase",
+        "property_type": [
+          3,
+          "TEditCharCase"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 664
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "f14a6b4fb7e85a7bdb530220528bf141cd1525075595da92d893dd67a3a1b814",
+      "native_upper": 4628476,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomComboBox.SetCharCase(Value: TEditCharCase);",
+        "end_line": 2625,
+        "file": "StdCtrls.pas",
+        "first_line": 2616
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomComboBox.SetCharCase",
+      "va": 4628456
+    },
+    {
+      "dispatch": {
+        "class_name": "TComboBox",
+        "compiled_cell": 4707652,
+        "compiled_vmt": 4706156,
+        "index": -2147483648,
+        "native_cell": 4606700,
+        "native_vmt": 4605204,
+        "property": "Sorted",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 664
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "b10e6e3cad378a9f98ae5a5631ec9eb46affe433f48a504b28a93f8766f8d3a7",
+      "native_upper": 4631180,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomComboBox.SetSorted(Value: Boolean);",
+        "end_line": 2948,
+        "file": "StdCtrls.pas",
+        "first_line": 2939
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomComboBox.SetSorted",
+      "va": 4631160
+    },
+    {
+      "dispatch": {
+        "class_name": "TButton",
+        "compiled_cell": 4710298,
+        "compiled_vmt": 4709240,
+        "index": -2147483648,
+        "native_cell": 4609346,
+        "native_vmt": 4608288,
+        "property": "WordWrap",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 536
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "183a4e8130e78409f04f104a406dec6dff4316dc2952df145e06cbf2f2c1cf9e",
+      "native_upper": 4635300,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TButtonControl.SetWordWrap(const Value: Boolean);",
+        "end_line": 3457,
+        "file": "StdCtrls.pas",
+        "first_line": 3446
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TButtonControl.SetWordWrap",
+      "va": 4635280
+    },
+    {
+      "dispatch": {
+        "class_name": "TCheckBox",
+        "compiled_cell": 4711781,
+        "compiled_vmt": 4711480,
+        "index": -2147483648,
+        "native_cell": 4610829,
+        "native_vmt": 4610528,
+        "property": "Alignment",
+        "property_type": [
+          3,
+          "TLeftRight"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 536
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "b19cf5a0ebc22b347b166fe9abd8aba730dd640b472a477523b42ea6859adc12",
+      "native_upper": 4636396,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomCheckBox.SetAlignment(Value: TLeftRight);",
+        "end_line": 3636,
+        "file": "StdCtrls.pas",
+        "first_line": 3627
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCheckBox.SetAlignment",
+      "va": 4636376
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4717113,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4614293,
+        "native_vmt": 4613348,
+        "property": "ExtendedSelect",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "34657350660ece93d8272e73d9d7dd1b4b578cd116d00cae3a750017542e0963",
+      "native_upper": 4639948,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetExtendedSelect(Value: Boolean);",
+        "end_line": 4145,
+        "file": "StdCtrls.pas",
+        "first_line": 4136
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetExtendedSelect",
+      "va": 4639928
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4717290,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4614470,
+        "native_vmt": 4613348,
+        "property": "ItemHeight",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "get",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "82d4876014f118130341e2c643d7ac85fe0111637f7292fdf3b044d252930e95",
+      "native_upper": 4640056,
+      "size": 66,
+      "source": {
+        "declaration": "function TCustomListBox.GetItemHeight: Integer;\nvar\n  R: TRect;",
+        "end_line": 4167,
+        "file": "StdCtrls.pas",
+        "first_line": 4155
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.GetItemHeight",
+      "va": 4639988
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4717294,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4614474,
+        "native_vmt": 4613348,
+        "property": "ItemHeight",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "20035e8cf678d24e2cf2755818042736d274fa2353a844e9565e644c1125c748",
+      "native_upper": 4640080,
+      "size": 24,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetItemHeight(Value: Integer);",
+        "end_line": 4176,
+        "file": "StdCtrls.pas",
+        "first_line": 4167
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetItemHeight",
+      "va": 4640056
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4717807,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4614987,
+        "native_vmt": 4613348,
+        "property": "TabWidth",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "29bde4232507b7ef5d041de46b8ba69b9594062821e1bf97f272c9907e93d9d6",
+      "native_upper": 4640108,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetTabWidth(Value: Integer);",
+        "end_line": 4186,
+        "file": "StdCtrls.pas",
+        "first_line": 4176
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetTabWidth",
+      "va": 4640080
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4717705,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4614885,
+        "native_vmt": 4613348,
+        "property": "Sorted",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "4b6376305f79fe82e165d41de8df3a5e138cd52c1a1d66de7a024dc12a6a3465",
+      "native_upper": 4640420,
+      "size": 34,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetSorted(Value: Boolean);",
+        "end_line": 4232,
+        "file": "StdCtrls.pas",
+        "first_line": 4222
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetSorted",
+      "va": 4640384
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4716479,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4613659,
+        "native_vmt": 4613348,
+        "property": "Style",
+        "property_type": [
+          3,
+          "TListBoxStyle"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "e11388a9eac5c2ccd96f6e99e165f572af30aa2e2c825eab6f7fb262c5b98fad",
+      "native_upper": 4640480,
+      "size": 58,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetStyle(Value: TListBoxStyle);",
+        "end_line": 4246,
+        "file": "StdCtrls.pas",
+        "first_line": 4232
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetStyle",
+      "va": 4640420
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4717331,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4614511,
+        "native_vmt": 4613348,
+        "property": "Items",
+        "property_type": [
+          7,
+          "TStrings"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "9314e87d5005e2af6cfc511bc5a33d776714ee82de8a7628ca127bffacd8a31c",
+      "native_upper": 4640984,
+      "size": 68,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetItems(Value: TStrings);",
+        "end_line": 4315,
+        "file": "StdCtrls.pas",
+        "first_line": 4305
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetItems",
+      "va": 4640916
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBox",
+        "compiled_cell": 4717632,
+        "compiled_vmt": 4716168,
+        "index": -2147483648,
+        "native_cell": 4614812,
+        "native_vmt": 4613348,
+        "property": "ScrollWidth",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 640
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "214bc3113cbbf0bc300d492c16e24d35634ee3c2b2e24e23a2d504bb366cac42",
+      "native_upper": 4644328,
+      "size": 41,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetScrollWidth(const Value: Integer);",
+        "end_line": 4761,
+        "file": "StdCtrls.pas",
+        "first_line": 4753
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetScrollWidth",
+      "va": 4644284
+    },
+    {
+      "dispatch": {
+        "class_name": "TStaticText",
+        "compiled_cell": 4721418,
+        "compiled_vmt": 4721128,
+        "index": -2147483648,
+        "native_cell": 4616662,
+        "native_vmt": 4616372,
+        "property": "Alignment",
+        "property_type": [
+          3,
+          "TAlignment"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 536
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "70117d6a408bc260839e74fe380abc494b8c6b197fe8a07f9661a6d4fb898832",
+      "native_upper": 4645092,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomStaticText.SetAlignment(Value: TAlignment);",
+        "end_line": 5061,
+        "file": "StdCtrls.pas",
+        "first_line": 5052
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomStaticText.SetAlignment",
+      "va": 4645072
+    },
+    {
+      "dispatch": {
+        "class_name": "TStaticText",
+        "compiled_cell": 4721705,
+        "compiled_vmt": 4721128,
+        "index": -2147483648,
+        "native_cell": 4616949,
+        "native_vmt": 4616372,
+        "property": "BorderStyle",
+        "property_type": [
+          3,
+          "TStaticBorderStyle"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 536
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "fdfe55e3b5b3ea722b8ca2960ecd92f7f09344d354b29080cf0961faa091607d",
+      "native_upper": 4645136,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomStaticText.SetBorderStyle(Value: TStaticBorderStyle);",
+        "end_line": 5079,
+        "file": "StdCtrls.pas",
+        "first_line": 5070
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomStaticText.SetBorderStyle",
+      "va": 4645116
+    },
+    {
+      "dispatch": {
+        "class_name": "TStaticText",
+        "compiled_cell": 4722251,
+        "compiled_vmt": 4721128,
+        "index": -2147483648,
+        "native_cell": 4617495,
+        "native_vmt": 4616372,
+        "property": "ShowAccelChar",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 536
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "31a92c06f7a7920a6eaf9f659eaf1f464f457e155659da0915e0207d51c57d59",
+      "native_upper": 4645176,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomStaticText.SetShowAccelChar(Value: Boolean);",
+        "end_line": 5094,
+        "file": "StdCtrls.pas",
+        "first_line": 5085
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomStaticText.SetShowAccelChar",
+      "va": 4645156
+    },
+    {
+      "dispatch": {
+        "class_name": "TControlScrollBar",
+        "compiled_cell": 4756186,
+        "compiled_vmt": 4756068,
+        "index": -2147483648,
+        "native_cell": 4656202,
+        "native_vmt": 4656084,
+        "property": "Color",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 72
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "213f2060cc07d940e9c777f99a6396d6357a7224bbeb121de006952100685dd1",
+      "native_upper": 4669736,
+      "size": 25,
+      "source": {
+        "declaration": "procedure TControlScrollBar.SetColor(Value: TColor);",
+        "end_line": 1898,
+        "file": "Forms.pas",
+        "first_line": 1887
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.SetColor",
+      "va": 4669708
+    },
+    {
+      "dispatch": {
+        "class_name": "TControlScrollBar",
+        "compiled_cell": 4756287,
+        "compiled_vmt": 4756068,
+        "index": -2147483648,
+        "native_cell": 4656303,
+        "native_vmt": 4656084,
+        "property": "ParentColor",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 72
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "08cbfe9d6a6d2ac13d144aeadb81abf56fd8affc8ad41dc0c0b70cb81fb014fa",
+      "native_upper": 4669760,
+      "size": 23,
+      "source": {
+        "declaration": "procedure TControlScrollBar.SetParentColor(Value: Boolean);",
+        "end_line": 1907,
+        "file": "Forms.pas",
+        "first_line": 1898
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.SetParentColor",
+      "va": 4669736
+    },
+    {
+      "dispatch": {
+        "class_name": "TControlScrollBar",
+        "compiled_cell": 4756456,
+        "compiled_vmt": 4756068,
+        "index": -2147483648,
+        "native_cell": 4656472,
+        "native_vmt": 4656084,
+        "property": "Style",
+        "property_type": [
+          3,
+          "TScrollBarStyle"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 72
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "cfe81285e55799a5c00390dc5a8d526c19ecfe5d6c32fec7ee1706c2d0a46eea",
+      "native_upper": 4670048,
+      "size": 21,
+      "source": {
+        "declaration": "procedure TControlScrollBar.SetStyle(Value: TScrollBarStyle);",
+        "end_line": 1969,
+        "file": "Forms.pas",
+        "first_line": 1959
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.SetStyle",
+      "va": 4670024
+    },
+    {
+      "dispatch": {
+        "class_name": "TControlScrollBar",
+        "compiled_cell": 4756488,
+        "compiled_vmt": 4756068,
+        "index": -2147483648,
+        "native_cell": 4656504,
+        "native_vmt": 4656084,
+        "property": "ThumbSize",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 72
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "7c28a6d692ce3d27cee90485c81638ae1794d6462844ac4c5cdb361f00242cb5",
+      "native_upper": 4670072,
+      "size": 21,
+      "source": {
+        "declaration": "procedure TControlScrollBar.SetThumbSize(Value: Integer);",
+        "end_line": 1979,
+        "file": "Forms.pas",
+        "first_line": 1969
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.SetThumbSize",
+      "va": 4670048
+    },
+    {
+      "dispatch": {
+        "class_name": "TForm",
+        "compiled_cell": 4767213,
+        "compiled_vmt": 4765744,
+        "index": -2147483648,
+        "native_cell": 4662937,
+        "native_vmt": 4661468,
+        "property": "Icon",
+        "property_type": [
+          7,
+          "TIcon"
+        ],
+        "role": "stored",
+        "unit": "Forms",
+        "width": 760
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "ba96024bc66eed2e9e31307647afdacd5d8043719ed5f99e4581610f8783e18a",
+      "native_upper": 4679892,
+      "size": 37,
+      "source": {
+        "declaration": "function TCustomForm.IsIconStored: Boolean;",
+        "end_line": 3374,
+        "file": "Forms.pas",
+        "first_line": 3369
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.IsIconStored",
+      "va": 4679852
+    },
+    {
+      "dispatch": {
+        "class_name": "TForm",
+        "compiled_cell": 4767431,
+        "compiled_vmt": 4765744,
+        "index": -2147483648,
+        "native_cell": 4663155,
+        "native_vmt": 4661468,
+        "property": "PixelsPerInch",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 760
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "e40e86dba9addee6150709d1d4d736ee86696a3869d63f9cddb5524eabb7ed84",
+      "native_upper": 4680760,
+      "size": 50,
+      "source": {
+        "declaration": "procedure TCustomForm.SetPixelsPerInch(Value: Integer);",
+        "end_line": 3477,
+        "file": "Forms.pas",
+        "first_line": 3470
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.SetPixelsPerInch",
+      "va": 4680708
+    },
+    {
+      "dispatch": {
+        "class_name": "TForm",
+        "compiled_cell": 4766138,
+        "compiled_vmt": 4765744,
+        "index": -2147483648,
+        "native_cell": 4661862,
+        "native_vmt": 4661468,
+        "property": "AlphaBlend",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 760
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "236519b858058f0ac6e2e4cc2fc29cf9fa69aa02a1a035c23b9a38a6c4673ef6",
+      "native_upper": 4692564,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomForm.SetAlphaBlend(const Value: Boolean);",
+        "end_line": 5070,
+        "file": "Forms.pas",
+        "first_line": 5061
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.SetAlphaBlend",
+      "va": 4692544
+    },
+    {
+      "dispatch": {
+        "class_name": "TForm",
+        "compiled_cell": 4766175,
+        "compiled_vmt": 4765744,
+        "index": -2147483648,
+        "native_cell": 4661899,
+        "native_vmt": 4661468,
+        "property": "AlphaBlendValue",
+        "property_type": [
+          1,
+          "Byte"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 760
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "b3dc862e6d0211e18d449ea65eeff9133e55e89fe6f670e62f48040fc2962291",
+      "native_upper": 4692584,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomForm.SetAlphaBlendValue(const Value: Byte);",
+        "end_line": 5079,
+        "file": "Forms.pas",
+        "first_line": 5070
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.SetAlphaBlendValue",
+      "va": 4692564
+    },
+    {
+      "dispatch": {
+        "class_name": "TForm",
+        "compiled_cell": 4766658,
+        "compiled_vmt": 4765744,
+        "index": -2147483648,
+        "native_cell": 4662382,
+        "native_vmt": 4661468,
+        "property": "TransparentColorValue",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 760
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "57303157a1d64746aa795e8618ecf4bf2e3be6dc9929ead13d6247708308b630",
+      "native_upper": 4692604,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomForm.SetTransparentColorValue(const Value: TColor);",
+        "end_line": 5088,
+        "file": "Forms.pas",
+        "first_line": 5079
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.SetTransparentColorValue",
+      "va": 4692584
+    },
+    {
+      "dispatch": {
+        "class_name": "TForm",
+        "compiled_cell": 4766615,
+        "compiled_vmt": 4765744,
+        "index": -2147483648,
+        "native_cell": 4662339,
+        "native_vmt": 4661468,
+        "property": "TransparentColor",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 760
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "abd9be6d944f1ecfbe8bc4ff60611c4c5190d60dfb4baa8e0ac4acae9e672462",
+      "native_upper": 4692624,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomForm.SetTransparentColor(const Value: Boolean);",
+        "end_line": 5097,
+        "file": "Forms.pas",
+        "first_line": 5088
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.SetTransparentColor",
+      "va": 4692604
+    },
+    {
+      "dispatch": {
+        "class_name": "TPanel",
+        "compiled_cell": 4421115,
+        "compiled_vmt": 4420108,
+        "index": -2147483648,
+        "native_cell": 4464643,
+        "native_vmt": 4463636,
+        "property": "Font",
+        "property_type": [
+          7,
+          "TFont"
+        ],
+        "role": "stored",
+        "unit": "ExtCtrls",
+        "width": 552
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "5a106e0b68cc0fc51ec500adab2c77db2fe37b2492918867220f50747790d525",
+      "native_upper": 4766796,
+      "size": 18,
+      "source": {
+        "declaration": "function TControl.IsFontStored: Boolean;",
+        "end_line": 3844,
+        "file": "Controls.pas",
+        "first_line": 3839
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.IsFontStored",
+      "va": 4766776
+    },
+    {
+      "dispatch": {
+        "class_name": "TPanel",
+        "compiled_cell": 4420724,
+        "compiled_vmt": 4420108,
+        "index": -2147483648,
+        "native_cell": 4464252,
+        "native_vmt": 4463636,
+        "property": "Caption",
+        "property_type": [
+          10,
+          "TCaption"
+        ],
+        "role": "stored",
+        "unit": "ExtCtrls",
+        "width": 552
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "1aa9c6e79fdcdfd63c0818b3e9948bb71f6371e3dd442669fc5d2d609d06639f",
+      "native_upper": 4774744,
+      "size": 32,
+      "source": {
+        "declaration": "function TControl.IsCaptionStored: Boolean;",
+        "end_line": 5099,
+        "file": "Controls.pas",
+        "first_line": 5094
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.IsCaptionStored",
+      "va": 4774712
+    },
+    {
+      "dispatch": {
+        "class_name": "TPanel",
+        "compiled_cell": 4420828,
+        "compiled_vmt": 4420108,
+        "index": -2147483648,
+        "native_cell": 4464356,
+        "native_vmt": 4463636,
+        "property": "Ctl3D",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "stored",
+        "unit": "ExtCtrls",
+        "width": 552
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "06314ec0a6620f7d7914db680d13d00855e3df5a435436add1dbd12f20bc4efc",
+      "native_upper": 4793492,
+      "size": 9,
+      "source": {
+        "declaration": "function TWinControl.IsCtl3DStored: Boolean;",
+        "end_line": 7888,
+        "file": "Controls.pas",
+        "first_line": 7883
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.IsCtl3DStored",
+      "va": 4793480
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabeledEdit",
+        "compiled_cell": 4434490,
+        "compiled_vmt": 4434052,
+        "index": 0,
+        "native_cell": 4469330,
+        "native_vmt": 4468892,
+        "property": "BevelInner",
+        "property_type": [
+          3,
+          "TBevelCut"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "dc7833b6bb6fa60c4ae75d4333e96c341f4b66a450bba447a4219aa5b8b25190",
+      "native_upper": 4796540,
+      "size": 67,
+      "source": {
+        "declaration": "procedure TWinControl.SetBevelCut(Index: Integer; const Value: TBevelCut);",
+        "end_line": 8369,
+        "file": "Controls.pas",
+        "first_line": 8351
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.SetBevelCut",
+      "va": 4796472
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabeledEdit",
+        "compiled_cell": 4434453,
+        "compiled_vmt": 4434052,
+        "index": -2147483648,
+        "native_cell": 4469293,
+        "native_vmt": 4468892,
+        "property": "BevelEdges",
+        "property_type": [
+          6,
+          "TBevelEdges"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "3d86a91f03b833a60fcaf13952abe225c2399cf4f2c9cf4e6e48a6bd881fa44c",
+      "native_upper": 4796588,
+      "size": 46,
+      "source": {
+        "declaration": "procedure TWinControl.SetBevelEdges(const Value: TBevelEdges);",
+        "end_line": 8378,
+        "file": "Controls.pas",
+        "first_line": 8369
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.SetBevelEdges",
+      "va": 4796540
+    },
+    {
+      "dispatch": {
+        "class_name": "TLabeledEdit",
+        "compiled_cell": 4434527,
+        "compiled_vmt": 4434052,
+        "index": -2147483648,
+        "native_cell": 4469367,
+        "native_vmt": 4468892,
+        "property": "BevelKind",
+        "property_type": [
+          3,
+          "TBevelKind"
+        ],
+        "role": "set",
+        "unit": "ExtCtrls",
+        "width": 560
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "146ca81201be90ff89c1a91116d3119fc7741308d656c3778fd72b1208faf645",
+      "native_upper": 4796620,
+      "size": 29,
+      "source": {
+        "declaration": "procedure TWinControl.SetBevelKind(const Value: TBevelKind);",
+        "end_line": 8387,
+        "file": "Controls.pas",
+        "first_line": 8378
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.SetBevelKind",
+      "va": 4796588
+    },
+    {
+      "dispatch": {
+        "class_name": "TScrollBox",
+        "compiled_cell": 4757919,
+        "compiled_vmt": 4757352,
+        "index": -2147483648,
+        "native_cell": 4657935,
+        "native_vmt": 4657368,
+        "property": "BevelWidth",
+        "property_type": [
+          1,
+          "TBevelWidth"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 548
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "cf6892e142375a75e5671dace21d10b3fb00a9b9bc167c5bd2735efe29a12278",
+      "native_upper": 4796652,
+      "size": 29,
+      "source": {
+        "declaration": "procedure TWinControl.SetBevelWidth(const Value: TBevelWidth);",
+        "end_line": 8396,
+        "file": "Controls.pas",
+        "first_line": 8387
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.SetBevelWidth",
+      "va": 4796620
+    },
+    {
+      "dispatch": {
+        "class_name": "TDrawGrid",
+        "compiled_cell": 4939874,
+        "compiled_vmt": 4939488,
+        "index": -2147483648,
+        "native_cell": 6193886,
+        "native_vmt": 6193500,
+        "property": "BorderStyle",
+        "property_type": [
+          3,
+          "TBorderStyle"
+        ],
+        "role": "set",
+        "unit": "Grids",
+        "width": 728
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "d8c4b573155b44de95b2f13346c82cd7be9ccfae16a8709504c8c975ae4198d9",
+      "native_upper": 6218688,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomGrid.SetBorderStyle(Value: TBorderStyle);",
+        "end_line": 3656,
+        "file": "Grids.pas",
+        "first_line": 3647
+      },
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.SetBorderStyle",
+      "va": 6218668
+    },
+    {
+      "dispatch": {
+        "class_name": "TDrawGrid",
+        "compiled_cell": 4940316,
+        "compiled_vmt": 4939488,
+        "index": -2147483648,
+        "native_cell": 6194328,
+        "native_vmt": 6193500,
+        "property": "FixedColor",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "Grids",
+        "width": 728
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "5ac51e7592f0d3cd0b569b8b4c671596a8ae769ffaa092a4786b859751d8a136",
+      "native_upper": 6219092,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomGrid.SetFixedColor(Value: TColor);",
+        "end_line": 3714,
+        "file": "Grids.pas",
+        "first_line": 3705
+      },
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.SetFixedColor",
+      "va": 6219072
+    },
+    {
+      "dispatch": {
+        "class_name": "TDrawGrid",
+        "compiled_cell": 4940491,
+        "compiled_vmt": 4939488,
+        "index": -2147483648,
+        "native_cell": 6194503,
+        "native_vmt": 6193500,
+        "property": "GridLineWidth",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "Grids",
+        "width": 728
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "98011e9e8ccd3df9f092f719a28d52ba79cb91748ed6102b4a1f96f15baa53d0",
+      "native_upper": 6219456,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomGrid.SetGridLineWidth(Value: Integer);",
+        "end_line": 3758,
+        "file": "Grids.pas",
+        "first_line": 3749
+      },
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.SetGridLineWidth",
+      "va": 6219436
+    },
+    {
+      "dispatch": {
+        "class_name": "TDrawGrid",
+        "compiled_cell": 4940796,
+        "compiled_vmt": 4939488,
+        "index": -2147483648,
+        "native_cell": 6194808,
+        "native_vmt": 6193500,
+        "property": "ScrollBars",
+        "property_type": [
+          3,
+          "TScrollStyle"
+        ],
+        "role": "set",
+        "unit": "Grids",
+        "width": 728
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "1d1b6c39904b23baf54364f6132bc184a4a11196fe14bde6c0b369cc52682c8f",
+      "native_upper": 6219852,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomGrid.SetScrollBars(Value: TScrollStyle);",
+        "end_line": 3816,
+        "file": "Grids.pas",
+        "first_line": 3807
+      },
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.SetScrollBars",
+      "va": 6219832
+    }
+  ]
+}
