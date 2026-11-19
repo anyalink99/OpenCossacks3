@@ -1,0 +1,298 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4678520,
+          9275528
+        ],
+        [
+          4678796,
+          9275804
+        ]
+      ],
+      "compiled_va": 4678572,
+      "declaration": "procedure TCustomActionHelper.SetCaption(const Value: WideString);",
+      "native_bound": 9275763,
+      "native_chunks": [],
+      "native_names": [
+        "TntActnList.sub_008D88BC"
+      ],
+      "native_sha256": "535f4b5030939a289f117de9ec3a4826e02b76f86b6c0ebbee51011d873f0873",
+      "open_bindings": [
+        {
+          "compiled": 4678520,
+          "compiled_names": [
+            "tntactnlist.tcustomactionhelper.getcaption"
+          ],
+          "kind": "relative_branch",
+          "native": 9275528,
+          "native_names": [
+            "TntActnList.sub_008D8888"
+          ],
+          "offset": 38
+        },
+        {
+          "compiled": 4678444,
+          "compiled_names": [
+            "tntactnlist.tcustomactionhelper.setansicaption"
+          ],
+          "kind": "image_immediate",
+          "native": 9275452,
+          "native_names": [],
+          "offset": 95
+        },
+        {
+          "compiled": 4670280,
+          "compiled_names": [
+            "tntclasses.setsyncedwidestring"
+          ],
+          "kind": "relative_branch",
+          "native": 9267288,
+          "native_names": [
+            "TntClasses.sub_008D6858"
+          ],
+          "offset": 117
+        }
+      ],
+      "size": 183,
+      "source_path": "pascal-fast-tnt-112/TntActnList.pas",
+      "symbol": "TntActnList.TCustomActionHelper.SetCaption",
+      "va": 9275580
+    },
+    {
+      "anchors": [
+        [
+          4678520,
+          9275528
+        ],
+        [
+          4678796,
+          9275804
+        ]
+      ],
+      "compiled_va": 4678756,
+      "declaration": "procedure TCustomActionHelper.SetAnsiHint(const Value: AnsiString);",
+      "native_bound": 9275801,
+      "native_chunks": [],
+      "native_names": [],
+      "native_sha256": "c718991bfee78cf414b43208848d17f46267347f2d6b955361b91a43c95c3760",
+      "open_bindings": [],
+      "size": 37,
+      "source_path": "pascal-fast-tnt-112/TntActnList.pas",
+      "symbol": "TntActnList.TCustomActionHelper.SetAnsiHint",
+      "va": 9275764
+    },
+    {
+      "anchors": [
+        [
+          4678832,
+          9275840
+        ],
+        [
+          4679068,
+          9276076
+        ]
+      ],
+      "compiled_va": 4678884,
+      "declaration": "procedure TCustomActionHelper.SetHint(const Value: WideString);",
+      "native_bound": 9276075,
+      "native_chunks": [],
+      "native_names": [
+        "TntActnList.sub_008D89F4"
+      ],
+      "native_sha256": "a4baa8a887a938694c5d7d3c63631bf85b6b62804f0c22c5f4856a8dce2de902",
+      "open_bindings": [
+        {
+          "compiled": 4678832,
+          "compiled_names": [
+            "tntactnlist.tcustomactionhelper.gethint"
+          ],
+          "kind": "relative_branch",
+          "native": 9275840,
+          "native_names": [
+            "TntActnList.sub_008D89C0"
+          ],
+          "offset": 38
+        },
+        {
+          "compiled": 4678756,
+          "compiled_names": [
+            "tntactnlist.tcustomactionhelper.setansihint"
+          ],
+          "kind": "image_immediate",
+          "native": 9275764,
+          "native_names": [],
+          "offset": 95
+        },
+        {
+          "compiled": 4670280,
+          "compiled_names": [
+            "tntclasses.setsyncedwidestring"
+          ],
+          "kind": "relative_branch",
+          "native": 9267288,
+          "native_names": [
+            "TntClasses.sub_008D6858"
+          ],
+          "offset": 117
+        }
+      ],
+      "size": 183,
+      "source_path": "pascal-fast-tnt-112/TntActnList.pas",
+      "symbol": "TntActnList.TCustomActionHelper.SetHint",
+      "va": 9275892
+    },
+    {
+      "anchors": [
+        [
+          4679068,
+          9276076
+        ],
+        [
+          4679324,
+          9276332
+        ]
+      ],
+      "compiled_va": 4679196,
+      "declaration": "procedure TntAction_SetCaption(Action: TCustomAction; const Value: WideString);",
+      "native_bound": 9276315,
+      "native_chunks": [],
+      "native_names": [
+        "TntActnList.sub_008D8B2C"
+      ],
+      "native_sha256": "24adde102950e15d36b9f20e20ce18a7ce2ede2d707ddbe2d671f75e949fb4c6",
+      "open_bindings": [
+        {
+          "compiled": 4679308,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9276316,
+          "native_names": [],
+          "offset": 26
+        },
+        {
+          "compiled": 4251404,
+          "compiled_names": [
+            "sysutils.supports"
+          ],
+          "kind": "relative_branch",
+          "native": 4271076,
+          "native_names": [
+            "sysutils.Supports"
+          ],
+          "offset": 33
+        },
+        {
+          "compiled": 4679068,
+          "compiled_names": [
+            "tntactnlist.findactionhelper"
+          ],
+          "kind": "relative_branch",
+          "native": 9276076,
+          "native_names": [
+            "TntActnList.sub_008D8AAC"
+          ],
+          "offset": 44
+        },
+        {
+          "compiled": 4678572,
+          "compiled_names": [
+            "tntactnlist.tcustomactionhelper.setcaption"
+          ],
+          "kind": "relative_branch",
+          "native": 9275580,
+          "native_names": [
+            "TntActnList.sub_008D88BC"
+          ],
+          "offset": 51
+        }
+      ],
+      "size": 111,
+      "source_path": "pascal-fast-tnt-112/TntActnList.pas",
+      "symbol": "TntActnList.TntAction_SetCaption",
+      "va": 9276204
+    },
+    {
+      "anchors": [
+        [
+          4679396,
+          9276404
+        ],
+        [
+          4679608,
+          9276616
+        ]
+      ],
+      "compiled_va": 4679480,
+      "declaration": "procedure TntAction_SetHint(Action: TCustomAction; const Value: WideString);",
+      "native_bound": 9276599,
+      "native_chunks": [],
+      "native_names": [
+        "TntActnList.sub_008D8C48"
+      ],
+      "native_sha256": "19c7f5ff4deb78c8976c60c8b7ff4073f63a72d7b3ca90fdc0315f364bff923d",
+      "open_bindings": [
+        {
+          "compiled": 4679592,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9276600,
+          "native_names": [],
+          "offset": 26
+        },
+        {
+          "compiled": 4251404,
+          "compiled_names": [
+            "sysutils.supports"
+          ],
+          "kind": "relative_branch",
+          "native": 4271076,
+          "native_names": [
+            "sysutils.Supports"
+          ],
+          "offset": 33
+        },
+        {
+          "compiled": 4679068,
+          "compiled_names": [
+            "tntactnlist.findactionhelper"
+          ],
+          "kind": "relative_branch",
+          "native": 9276076,
+          "native_names": [
+            "TntActnList.sub_008D8AAC"
+          ],
+          "offset": 44
+        },
+        {
+          "compiled": 4678884,
+          "compiled_names": [
+            "tntactnlist.tcustomactionhelper.sethint"
+          ],
+          "kind": "relative_branch",
+          "native": 9275892,
+          "native_names": [
+            "TntActnList.sub_008D89F4"
+          ],
+          "offset": 51
+        }
+      ],
+      "size": 111,
+      "source_path": "pascal-fast-tnt-112/TntActnList.pas",
+      "symbol": "TntActnList.TntAction_SetHint",
+      "va": 9276488
+    },
+    {
+      "compiled_va": 4678444,
+      "declaration": "procedure TCustomActionHelper.SetAnsiCaption(const Value: AnsiString);",
+      "native_bound": 9275489,
+      "native_chunks": [],
+      "native_sha256": "0cfa6d70e97dff33d039ea08a5da17ff33680612cd5de695297c4d5b9993f177",
+      "size": 37,
+      "source_path": "pascal-fast-tnt-112/TntActnList.pas",
+      "symbol": "TntActnList.TCustomActionHelper.SetAnsiCaption",
+      "va": 9275452
+    }
+  ]
+}
