@@ -429,6 +429,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
+    "decomp/experiments/vcl-ime-edit-20261119/proof.json": "decomp/experiments/vcl-ime-edit-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json": "decomp/experiments/vcl-jpeg-image-methods-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json": "decomp/experiments/vcl-jpeg-native-callers-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-stream-storage-20261119/proof.json": "decomp/experiments/vcl-jpeg-stream-storage-20261119/verify.py",
@@ -926,6 +927,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
+    "decomp/experiments/vcl-ime-edit-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-stream-storage-20261119/proof.json",
@@ -31037,6 +31039,25 @@
     {
       "indexed_ranges": [
         [
+          4622816,
+          4622839
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-ime-edit-20261119/proof.json",
+        "recovered/project.json:set485"
+      ],
+      "ranges": [
+        [
+          4622816,
+          4622839
+        ]
+      ],
+      "va": 4622816
+    },
+    {
+      "indexed_ranges": [
+        [
           4622844,
           4622871
         ]
@@ -31113,6 +31134,25 @@
         ]
       ],
       "va": 4623056
+    },
+    {
+      "indexed_ranges": [
+        [
+          4623212,
+          4623392
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-ime-edit-20261119/proof.json",
+        "recovered/project.json:set485"
+      ],
+      "ranges": [
+        [
+          4623212,
+          4623392
+        ]
+      ],
+      "va": 4623212
     },
     {
       "indexed_ranges": [],
@@ -31496,6 +31536,25 @@
         ]
       ],
       "va": 4625588
+    },
+    {
+      "indexed_ranges": [
+        [
+          4625688,
+          4625889
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-ime-edit-20261119/proof.json",
+        "recovered/project.json:set485"
+      ],
+      "ranges": [
+        [
+          4625688,
+          4625889
+        ]
+      ],
+      "va": 4625688
     },
     {
       "indexed_ranges": [],
@@ -54032,6 +54091,29 @@
         ]
       ],
       "va": 4812000
+    },
+    {
+      "indexed_ranges": [
+        [
+          4812100,
+          4812458
+        ],
+        [
+          4812465,
+          4812469
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-ime-edit-20261119/proof.json",
+        "recovered/project.json:set485"
+      ],
+      "ranges": [
+        [
+          4812100,
+          4812469
+        ]
+      ],
+      "va": 4812100
     },
     {
       "indexed_ranges": [
@@ -233042,11 +233124,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.38830090702903,
-    "full_proved_bytes": 1260650,
-    "indexed_bytes": 1180569,
-    "outside_index_bytes": 80081,
-    "unique_bodies": 12477,
-    "unique_indexed_bodies": 11539
+    "byte_percentage": 39.41385759917898,
+    "full_proved_bytes": 1261423,
+    "indexed_bytes": 1181335,
+    "outside_index_bytes": 80088,
+    "unique_bodies": 12481,
+    "unique_indexed_bodies": 11543
   }
 }

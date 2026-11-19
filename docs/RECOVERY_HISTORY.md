@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Восстановлены `InitIMM32` и три метода полей ввода в `StdCtrls`. [Доказательства](../decomp/experiments/vcl-ime-edit-20261119/README.md).
+
 19 ноября 2026. Восстановлены 15 тел отрисовки, callbacks и диспетчеризации в `Menus`. [Доказательства](../decomp/experiments/vcl-menu-drawing-dispatch-20261119/README.md).
 
 19 ноября 2026. Восстановлены восемь функций путей и ошибок в `TntWindows` и `TntSysUtils`. [Доказательства](../decomp/experiments/tnt-file-helpers-20261119/README.md).
