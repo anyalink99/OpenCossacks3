@@ -424,6 +424,7 @@
     "decomp/experiments/vcl-mask-menu-caller-20261119/proof.json": "decomp/experiments/vcl-mask-menu-caller-20261119/verify.py",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json": "decomp/experiments/vcl-mdi-palette-20261118/verify.py",
     "decomp/experiments/vcl-menu-bidi-20261119/proof.json": "decomp/experiments/vcl-menu-bidi-20261119/verify.py",
+    "decomp/experiments/vcl-menu-bidi-handler-20261119/proof.json": "decomp/experiments/vcl-menu-bidi-handler-20261119/verify.py",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json": "decomp/experiments/vcl-menu-focus-dispatch-20261119/verify.py",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json": "decomp/experiments/vcl-menu-property-data-20261119/verify.py",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json": "decomp/experiments/vcl-menu-published-accessors-20261119/verify.py",
@@ -886,6 +887,7 @@
     "decomp/experiments/vcl-mask-menu-caller-20261119/proof.json",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json",
     "decomp/experiments/vcl-menu-bidi-20261119/proof.json",
+    "decomp/experiments/vcl-menu-bidi-handler-20261119/proof.json",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json",
@@ -42793,6 +42795,25 @@
         ]
       ],
       "va": 4740068
+    },
+    {
+      "indexed_ranges": [
+        [
+          4740084,
+          4740121
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-bidi-handler-20261119/proof.json",
+        "recovered/project.json:set450"
+      ],
+      "ranges": [
+        [
+          4740084,
+          4740121
+        ]
+      ],
+      "va": 4740084
     },
     {
       "indexed_ranges": [
@@ -230952,11 +230973,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.04445329698011,
-    "full_proved_bytes": 1248233,
-    "indexed_bytes": 1170263,
+    "byte_percentage": 39.04568775861137,
+    "full_proved_bytes": 1248270,
+    "indexed_bytes": 1170300,
     "outside_index_bytes": 77970,
-    "unique_bodies": 12369,
-    "unique_indexed_bodies": 11443
+    "unique_bodies": 12370,
+    "unique_indexed_bodies": 11444
   }
 }
