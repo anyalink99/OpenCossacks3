@@ -1,0 +1,52 @@
+{
+  "proof_sha256": "2fec7e65ad212a53aba8036f8cac6ce32dd5ed5bf78de2da5d72d38f8d1d00a1",
+  "native_image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "native_va": 9386480,
+  "declaration": "DownMessage: array[Boolean] of Integer = (TB_PRESSBUTTON, TB_CHECKBUTTON);",
+  "correct": {
+    "values": [
+      1027,
+      1026
+    ],
+    "bytes": "0304000002040000",
+    "pascal_sha256": "63d8f9e08d6909cf679fb5eb0fb39a652182407a6d5378a74c38b292ba206676"
+  },
+  "swapped_control": {
+    "values": [
+      1026,
+      1027
+    ],
+    "bytes": "0204000003040000",
+    "pascal_sha256": "29ae6fbf9837a2379aa569154ebd341db5760c3bf5bf4fa68c9e048330123738"
+  },
+  "compiled_access": {
+    "access_bytes": 4,
+    "base": null,
+    "effect": "read",
+    "field_va": 4639756,
+    "index": "eax",
+    "index_values": [
+      0,
+      1
+    ],
+    "instruction_va": 4639753,
+    "scale": 4,
+    "segment": null
+  },
+  "native_access": {
+    "access_bytes": 4,
+    "base": null,
+    "effect": "read",
+    "field_va": 4564524,
+    "index": "eax",
+    "index_values": [
+      0,
+      1
+    ],
+    "instruction_va": 4564521,
+    "scale": 4,
+    "segment": null
+  },
+  "setter_bytes": 94,
+  "source_credit": 0
+}

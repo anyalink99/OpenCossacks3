@@ -1,0 +1,133 @@
+{
+  "inspect": {
+    "program": "cossacks.exe-b4b865",
+    "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "address": "008F39F0",
+    "bytes": "0304000002040000",
+    "initial": {
+      "name": "DAT_008f39f0",
+      "type": [],
+      "comment": null
+    }
+  },
+  "exercise": {
+    "preview": {
+      "name": "apply",
+      "type": "apply",
+      "comment": "apply"
+    },
+    "applied": {
+      "name": "apply",
+      "type": "apply",
+      "comment": "apply"
+    },
+    "after": {
+      "name": "ComCtrls_DownMessage",
+      "type": [
+        [
+          0,
+          8,
+          "/int[2]"
+        ]
+      ],
+      "comment": "ComCtrls.DownMessage[Style = tbsCheck]. False: TB_PRESSBUTTON (1027); True: TB_CHECKBUTTON (1026). TToolButton.SetDown reads one Integer at 0045A629."
+    },
+    "last_applied": {
+      "comment": "ComCtrls.DownMessage[Style = tbsCheck]. False: TB_PRESSBUTTON (1027); True: TB_CHECKBUTTON (1026). TToolButton.SetDown reads one Integer at 0045A629.",
+      "name": "ComCtrls_DownMessage",
+      "type": [
+        [
+          0,
+          8,
+          "/int[2]"
+        ]
+      ]
+    },
+    "repeat": {
+      "name": "unchanged",
+      "type": "unchanged",
+      "comment": "unchanged"
+    }
+  },
+  "reopen": {
+    "reopened": {
+      "name": "ComCtrls_DownMessage",
+      "type": [
+        [
+          0,
+          8,
+          "/int[2]"
+        ]
+      ],
+      "comment": "ComCtrls.DownMessage[Style = tbsCheck]. False: TB_PRESSBUTTON (1027); True: TB_CHECKBUTTON (1026). TToolButton.SetDown reads one Integer at 0045A629."
+    },
+    "repeat": {
+      "name": "unchanged",
+      "type": "unchanged",
+      "comment": "unchanged"
+    },
+    "conflicts": {
+      "comment": {
+        "verdict": {
+          "name": "unchanged",
+          "type": "unchanged",
+          "comment": "conflict"
+        },
+        "preserved": "Analyst note on toolbar style"
+      },
+      "name": {
+        "verdict": {
+          "name": "conflict",
+          "type": "unchanged",
+          "comment": "unchanged"
+        },
+        "preserved": "Reviewer_DownMessage"
+      },
+      "type": {
+        "verdict": {
+          "name": "unchanged",
+          "type": "conflict",
+          "comment": "unchanged"
+        },
+        "preserved": [
+          [
+            0,
+            8,
+            "/uint[2]"
+          ]
+        ]
+      }
+    }
+  },
+  "verify-conflict": {
+    "preserved": {
+      "name": "Reviewer_DownMessage",
+      "type": [
+        [
+          0,
+          8,
+          "/uint[2]"
+        ]
+      ],
+      "comment": "Analyst note on toolbar style"
+    },
+    "decisions": {
+      "name": "conflict",
+      "type": "conflict",
+      "comment": "conflict"
+    },
+    "last_applied": {
+      "comment": "ComCtrls.DownMessage[Style = tbsCheck]. False: TB_PRESSBUTTON (1027); True: TB_CHECKBUTTON (1026). TToolButton.SetDown reads one Integer at 0045A629.",
+      "name": "ComCtrls_DownMessage",
+      "type": [
+        [
+          0,
+          8,
+          "/int[2]"
+        ]
+      ]
+    }
+  },
+  "original_inventory_sha256": "21d7c9a8233b0c81932acc6f8eaec008d89a2be5958c330865df34363e566b54",
+  "original_files_checked": 10
+}
