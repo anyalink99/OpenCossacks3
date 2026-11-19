@@ -21,6 +21,7 @@ class CoverageMapTests(unittest.TestCase):
         def check(current):
             coverage.compare_inputs(old, current, tooling, HERE, compare)
         check(new)
+        check({**new, coverage.PREVIEW: 'picture'})
         with self.assertRaisesRegex(ValueError, 'Historical input changed'):
             check({**new, 'historic.py': 'other'})
         with self.assertRaisesRegex(ValueError, 'Historical input removed'):
@@ -28,6 +29,9 @@ class CoverageMapTests(unittest.TestCase):
         with patch.object(tooling, 'historical_pin_paths', return_value={'oid': {coverage.SNAPSHOT}}):
             with self.assertRaisesRegex(ValueError, 'Historical proof pins'):
                 check(new)
+        with patch.object(tooling, 'historical_pin_paths', return_value={'oid': {coverage.PREVIEW}}):
+            with self.assertRaisesRegex(ValueError, 'Historical proof pins'):
+                check({**new, coverage.PREVIEW: 'picture'})
 
     def test_checkpoint_rejects_stale_snapshot_and_accepts_committed_replacement(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -50,6 +54,7 @@ class CoverageMapTests(unittest.TestCase):
                 (out/'summary.json').write_text(json.dumps(dict(revision=git('rev-parse', '--short=12', 'HEAD').decode().strip(),
                     ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest(), file=10, source=2)))
                 Path(args[-1]).write_bytes(b'fresh')
+                (out/'preview.svg').write_bytes(b'fresh svg')
             def run():
                 return coverage.verify(root, git('rev-parse', 'HEAD').decode().strip(), 10, out,
                                        root/'.local/map.log', Timings(), process)
@@ -58,9 +63,24 @@ class CoverageMapTests(unittest.TestCase):
                     run()
                 self.assertEqual(tracked.read_bytes(), b'stale')
                 tracked.write_bytes((out/'update/index.html').read_bytes())
+                picture = root / coverage.PREVIEW
+                picture.write_bytes(b'outdated svg')
+                git('add', coverage.PREVIEW)
                 git('add', coverage.SNAPSHOT)
                 git('commit', '-m', 'refresh snapshot')
-                self.assertEqual(run()['sha256'], hashlib.sha256(b'fresh').hexdigest())
+                with self.assertRaisesRegex(ValueError, 'Coverage map differs'):
+                    run()
+                picture.write_bytes((out/'update/preview.svg').read_bytes())
+                git('add', coverage.PREVIEW)
+                git('commit', '-m', 'refresh preview')
+                receipt = run()
+                self.assertEqual(receipt['sha256'], hashlib.sha256(b'fresh').hexdigest())
+                self.assertEqual(receipt['preview_sha256'], hashlib.sha256(b'fresh svg').hexdigest())
+                tracked.write_bytes(b'outdated html')
+                git('add', coverage.SNAPSHOT)
+                git('commit', '-m', 'change HTML only')
+                with self.assertRaisesRegex(ValueError, 'Coverage map differs'):
+                    run()
             with patch.object(process, 'command', side_effect=ValueError('generator failed')):
                 with self.assertRaisesRegex(ValueError, 'generator failed'):
                     run()

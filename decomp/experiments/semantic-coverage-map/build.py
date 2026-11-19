@@ -12,6 +12,7 @@ import sys
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
+from preview import preview
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -301,10 +302,14 @@ def produce(physical, output, snapshot=None):
     links = ('<p class="links"><a href="ranges.csv">Все интервалы CSV</a> · '
              '<a href="engine-api.csv">Обработчики и регистраторы CSV</a></p>')
     (output/'map.html').write_text(page(report,links),encoding='utf-8',newline='\n')
+    picture = preview(report)
+    (output/'preview.svg').write_bytes(picture)
     if snapshot:
         # The tracked page cannot contain the hash of its own commit.
         stable = {key: value for key,value in report.items() if key != 'revision'}
         snapshot.write_text(page(stable,''),encoding='utf-8',newline='\n')
+        if snapshot.parent.resolve() != output.resolve():
+            (snapshot.parent/'preview.svg').write_bytes(picture)
     print(json.dumps({k:v for k,v in report.items() if k not in {'bins','bin_source','bin_details','rows'}},ensure_ascii=True))
 
 
