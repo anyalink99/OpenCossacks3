@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Сверка VMT и DMT и независимых соседних границ дала 34 редактируемых тела StdCtrls вне фиксированного индекса. После свежей компиляции и полного replay установлены 3 077 байтов. [Границы и доказательства](../decomp/experiments/vcl-standard-dispatch-off-index-20261119/README.md).
+
 19 ноября 2026. Удалось доказать полную таблицу FindOptions и инициализацию MainInstance. Повтор на сохранённых DLL/MAP закрыл два отказа Dialogs и Controls и добавил 329 байтов. [Доказательства](../decomp/experiments/vcl-dialog-flags-main-instance-20261119/README.md).
 
 19 ноября 2026. Две свежие сборки Delphi подтвердили пять тел Math и Classes. После проверки всех установленных слоёв добавлено 209 уникальных байтов. [Доказательства](../decomp/experiments/rtl-math-collections-20261119/README.md).

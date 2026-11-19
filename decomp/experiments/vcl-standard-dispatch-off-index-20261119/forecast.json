@@ -1,0 +1,772 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TCustomEdit",
+        "compiled_vmt": 4698996,
+        "kind": "vmt",
+        "native_vmt": 4598044,
+        "slot": 208,
+        "width": 544
+      },
+      "native_padding": "90",
+      "native_sha256": "89a87a7af3eac875ff487c4708e79e0bc2303c3265a0fb835c32aa3f18849e35",
+      "native_upper": 4622636,
+      "size": 35,
+      "source": {
+        "declaration": "function TCustomEdit.GetSelStart: Integer;",
+        "end_line": 1779,
+        "file": "StdCtrls.pas",
+        "first_line": 1774
+      },
+      "symbol": "StdCtrls.TCustomEdit.GetSelStart",
+      "va": 4622600
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomEdit",
+        "compiled_vmt": 4698996,
+        "kind": "vmt",
+        "native_vmt": 4598044,
+        "slot": 204,
+        "width": 544
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "ccea6a030a239afc9f0201d3f7d1d1856e0a5ce26c8a0820f269ec4149545551",
+      "native_upper": 4622716,
+      "size": 45,
+      "source": {
+        "declaration": "function TCustomEdit.GetSelLength: Integer;\nvar\n  Selection: TSelection;",
+        "end_line": 1792,
+        "file": "StdCtrls.pas",
+        "first_line": 1784
+      },
+      "symbol": "StdCtrls.TCustomEdit.GetSelLength",
+      "va": 4622668
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomEdit",
+        "compiled_vmt": 4698996,
+        "kind": "vmt",
+        "native_vmt": 4598044,
+        "slot": 216,
+        "width": 544
+      },
+      "native_padding": "90",
+      "native_sha256": "9ea21a06bb1f648f3c01ebe9a3466d3a64ec5573d1c99b91282de83b721b65af",
+      "native_upper": 4622816,
+      "size": 99,
+      "source": {
+        "declaration": "procedure TCustomEdit.SetSelLength(Value: Integer);\nvar\n  Selection: TSelection;",
+        "end_line": 1802,
+        "file": "StdCtrls.pas",
+        "first_line": 1792
+      },
+      "symbol": "StdCtrls.TCustomEdit.SetSelLength",
+      "va": 4622716
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomEdit",
+        "compiled_vmt": 4698996,
+        "kind": "vmt",
+        "native_vmt": 4598044,
+        "slot": 156,
+        "width": 544
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "89589edd50102450ad90f91e94cda0492bb562e3424e192efd43d6c00ebecec9",
+      "native_upper": 4623512,
+      "size": 110,
+      "source": {
+        "declaration": "procedure TCustomEdit.CreateWindowHandle(const Params: TCreateParams);\nvar\n  P: TCreateParams;",
+        "end_line": 1931,
+        "file": "StdCtrls.pas",
+        "first_line": 1913
+      },
+      "symbol": "StdCtrls.TCustomEdit.CreateWindowHandle",
+      "va": 4623400
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomEdit",
+        "compiled_cell": 4699246,
+        "compiled_vmt": 4698996,
+        "kind": "dmt",
+        "native_cell": 4598294,
+        "native_vmt": 4598044,
+        "selector": 48,
+        "width": 544
+      },
+      "native_padding": "90",
+      "native_sha256": "932e8203fef79950dbe0c7727904402960a14b4f63a6cc0166093ac9bce7f146",
+      "native_upper": 4624088,
+      "size": 63,
+      "source": {
+        "declaration": "procedure TCustomEdit.WMSetFont(var Message: TWMSetFont);",
+        "end_line": 2013,
+        "file": "StdCtrls.pas",
+        "first_line": 2005
+      },
+      "symbol": "StdCtrls.TCustomEdit.WMSetFont",
+      "va": 4624024
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomEdit",
+        "compiled_cell": 4699250,
+        "compiled_vmt": 4698996,
+        "kind": "dmt",
+        "native_cell": 4598298,
+        "native_vmt": 4598044,
+        "selector": -20464,
+        "width": 544
+      },
+      "native_padding": "90",
+      "native_sha256": "f341759df357c4417e7dfc0d614e13ccc79216cc5801157c872eef0de5ceb957",
+      "native_upper": 4624140,
+      "size": 51,
+      "source": {
+        "declaration": "procedure TCustomEdit.CMCtl3DChanged(var Message: TMessage);",
+        "end_line": 2023,
+        "file": "StdCtrls.pas",
+        "first_line": 2013
+      },
+      "symbol": "StdCtrls.TCustomEdit.CMCtl3DChanged",
+      "va": 4624088
+    },
+    {
+      "dispatch": {
+        "class_name": "TMemoStrings",
+        "compiled_vmt": 4723008,
+        "kind": "vmt",
+        "native_vmt": 4618252,
+        "slot": 12,
+        "width": 20
+      },
+      "native_padding": "90",
+      "native_sha256": "e40c3a64989a0d5749d87fd65bd8804464e10edd43bbb08a24fe024714d8837b",
+      "native_upper": 4624536,
+      "size": 67,
+      "source": {
+        "declaration": "function TMemoStrings.Get(Index: Integer): string;\nvar\n  Text: array[0..4095] of Char;",
+        "end_line": 2077,
+        "file": "StdCtrls.pas",
+        "first_line": 2068
+      },
+      "symbol": "StdCtrls.TMemoStrings.Get",
+      "va": 4624468
+    },
+    {
+      "dispatch": {
+        "class_name": "TMemoStrings",
+        "compiled_vmt": 4723008,
+        "kind": "vmt",
+        "native_vmt": 4618252,
+        "slot": 48,
+        "width": 20
+      },
+      "native_padding": "90",
+      "native_sha256": "cc9f952277bc4a7027c03b0d04a6c19e145760a877bd2a2c5995635afdd769c0",
+      "native_upper": 4625160,
+      "size": 79,
+      "source": {
+        "declaration": "procedure TMemoStrings.SetUpdateState(Updating: Boolean);",
+        "end_line": 2147,
+        "file": "StdCtrls.pas",
+        "first_line": 2134
+      },
+      "symbol": "StdCtrls.TMemoStrings.SetUpdateState",
+      "va": 4625080
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomMemo",
+        "compiled_vmt": 4701816,
+        "kind": "vmt",
+        "native_vmt": 4600864,
+        "slot": 232,
+        "width": 556
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "1aebaf7bb60f25e9d5ea846151539be09971b9881c65751b6e3e09ca687cf8c4",
+      "native_upper": 4625988,
+      "size": 89,
+      "source": {
+        "declaration": "function TCustomMemo.GetCaretPos: TPoint;",
+        "end_line": 2230,
+        "file": "StdCtrls.pas",
+        "first_line": 2223
+      },
+      "symbol": "StdCtrls.TCustomMemo.GetCaretPos",
+      "va": 4625896
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomMemo",
+        "compiled_vmt": 4701816,
+        "kind": "vmt",
+        "native_vmt": 4600864,
+        "slot": 236,
+        "width": 556
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "a6ba1fe436355ef15665213914945765c287169abef14bd4836cdb1104201487",
+      "native_upper": 4626048,
+      "size": 57,
+      "source": {
+        "declaration": "procedure TCustomMemo.SetCaretPos(const Value: TPoint);\nvar\n  CharIdx: Integer;",
+        "end_line": 2238,
+        "file": "StdCtrls.pas",
+        "first_line": 2230
+      },
+      "symbol": "StdCtrls.TCustomMemo.SetCaretPos",
+      "va": 4625988
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomComboBoxStrings",
+        "compiled_vmt": 4704788,
+        "kind": "vmt",
+        "native_vmt": 4603836,
+        "slot": 36,
+        "width": 20
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "02a315f8aebc0c5a31d4c551b0e6ccd6ee3ba9ba3ac0897241383d10259cdf48",
+      "native_upper": 4626436,
+      "size": 34,
+      "source": {
+        "declaration": "procedure TCustomComboBoxStrings.PutObject(Index: Integer; AObject: TObject);",
+        "end_line": 2320,
+        "file": "StdCtrls.pas",
+        "first_line": 2315
+      },
+      "symbol": "StdCtrls.TCustomComboBoxStrings.PutObject",
+      "va": 4626400
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomComboBoxStrings",
+        "compiled_vmt": 4704788,
+        "kind": "vmt",
+        "native_vmt": 4603836,
+        "slot": 84,
+        "width": 20
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "8f6c6649704f45fdec172de10e729d9603027ab3b43080c4487421a147e6b794",
+      "native_upper": 4626712,
+      "size": 38,
+      "source": {
+        "declaration": "function TCustomComboBoxStrings.IndexOf(const S: string): Integer;",
+        "end_line": 2354,
+        "file": "StdCtrls.pas",
+        "first_line": 2349
+      },
+      "symbol": "StdCtrls.TCustomComboBoxStrings.IndexOf",
+      "va": 4626672
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomComboBoxStrings",
+        "compiled_vmt": 4704788,
+        "kind": "vmt",
+        "native_vmt": 4603836,
+        "slot": 48,
+        "width": 20
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "b1a4d6e1a0c0f804152409f3d936200f699635c4c6e084678310104a553b7217",
+      "native_upper": 4626764,
+      "size": 50,
+      "source": {
+        "declaration": "procedure TCustomComboBoxStrings.SetUpdateState(Updating: Boolean);",
+        "end_line": 2362,
+        "file": "StdCtrls.pas",
+        "first_line": 2354
+      },
+      "symbol": "StdCtrls.TCustomComboBoxStrings.SetUpdateState",
+      "va": 4626712
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomCombo",
+        "compiled_vmt": 4705068,
+        "kind": "vmt",
+        "native_vmt": 4604116,
+        "slot": 204,
+        "width": 612
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "c05ff87af7b56fd4faaf44c2cf6e36e433daa15f2acd6f4092ec2501f1b38bf0",
+      "native_upper": 4627624,
+      "size": 41,
+      "source": {
+        "declaration": "function TCustomCombo.GetItemIndex: Integer;",
+        "end_line": 2470,
+        "file": "StdCtrls.pas",
+        "first_line": 2462
+      },
+      "symbol": "StdCtrls.TCustomCombo.GetItemIndex",
+      "va": 4627580
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomCombo",
+        "compiled_vmt": 4705068,
+        "kind": "vmt",
+        "native_vmt": 4604116,
+        "slot": 208,
+        "width": 612
+      },
+      "native_padding": "90",
+      "native_sha256": "dbb78cc66058188bfb4725c09522828cd944b418dc6e2c8f8d0ac90ac0fddac2",
+      "native_upper": 4627684,
+      "size": 59,
+      "source": {
+        "declaration": "procedure TCustomCombo.SetItemIndex(const Value: Integer);",
+        "end_line": 2479,
+        "file": "StdCtrls.pas",
+        "first_line": 2470
+      },
+      "symbol": "StdCtrls.TCustomCombo.SetItemIndex",
+      "va": 4627624
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomCombo",
+        "compiled_cell": 4705368,
+        "compiled_vmt": 4705068,
+        "kind": "dmt",
+        "native_cell": 4604416,
+        "native_vmt": 4604116,
+        "selector": 1,
+        "width": 612
+      },
+      "native_padding": "90",
+      "native_sha256": "7a201bbf42f3e73109d15e5eb5c4b5d67e56a50cc5e57f9bccb2c292b376a9d0",
+      "native_upper": 4628020,
+      "size": 35,
+      "source": {
+        "declaration": "procedure TCustomCombo.WMCreate(var Message: TWMCreate);",
+        "end_line": 2540,
+        "file": "StdCtrls.pas",
+        "first_line": 2533
+      },
+      "symbol": "StdCtrls.TCustomCombo.WMCreate",
+      "va": 4627984
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomCombo",
+        "compiled_cell": 4705376,
+        "compiled_vmt": 4705068,
+        "kind": "dmt",
+        "native_cell": 4604424,
+        "native_vmt": 4604116,
+        "selector": -20464,
+        "width": 612
+      },
+      "native_padding": "90",
+      "native_sha256": "1948500a4633a6a0c6f5fea3ccfbc10b9ecad2ba74e96b20c9bf84bbcd7f4922",
+      "native_upper": 4628136,
+      "size": 35,
+      "source": {
+        "declaration": "procedure TCustomCombo.CMCtl3DChanged(var Message: TMessage);",
+        "end_line": 2572,
+        "file": "StdCtrls.pas",
+        "first_line": 2566
+      },
+      "symbol": "StdCtrls.TCustomCombo.CMCtl3DChanged",
+      "va": 4628100
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomComboBox",
+        "compiled_cell": 4706004,
+        "compiled_vmt": 4705668,
+        "kind": "dmt",
+        "native_cell": 4605052,
+        "native_vmt": 4604716,
+        "selector": 513,
+        "width": 660
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "51d552fbd3927428d17cf2cf33b0eb3e34ec4fb6066816b0260a0bda37734953",
+      "native_upper": 4633944,
+      "size": 117,
+      "source": {
+        "declaration": "procedure TCustomComboBox.WMLButtonDown(var Message: TWMLButtonDown);\nvar\n  Form: TCustomForm;",
+        "end_line": 3244,
+        "file": "StdCtrls.pas",
+        "first_line": 3224
+      },
+      "symbol": "StdCtrls.TCustomComboBox.WMLButtonDown",
+      "va": 4633824
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomComboBox",
+        "compiled_vmt": 4705668,
+        "kind": "vmt",
+        "native_vmt": 4604716,
+        "slot": 116,
+        "width": 660
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "42b522b7e853e84539a5290ac931de72eeae997a02297bbe1f0061b559576612",
+      "native_upper": 4634016,
+      "size": 69,
+      "source": {
+        "declaration": "procedure TCustomComboBox.WndProc(var Message: TMessage);",
+        "end_line": 3258,
+        "file": "StdCtrls.pas",
+        "first_line": 3244
+      },
+      "symbol": "StdCtrls.TCustomComboBox.WndProc",
+      "va": 4633944
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomCheckBox",
+        "compiled_vmt": 4711060,
+        "kind": "vmt",
+        "native_vmt": 4610108,
+        "slot": 160,
+        "width": 532
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "6e466f65ae24771557dc45999ff068a18eeceb81bdc8b18143c8705f533ea566",
+      "native_upper": 4636636,
+      "size": 41,
+      "source": {
+        "declaration": "procedure TCustomCheckBox.CreateWnd;",
+        "end_line": 3673,
+        "file": "StdCtrls.pas",
+        "first_line": 3667
+      },
+      "symbol": "StdCtrls.TCustomCheckBox.CreateWnd",
+      "va": 4636592
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBoxStrings",
+        "compiled_vmt": 4723536,
+        "kind": "vmt",
+        "native_vmt": 4618780,
+        "slot": 48,
+        "width": 20
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "969e5fa4be198d99ecc81ca8a08f3d26a043158bd0b0a2f09eb1697e9e972e0f",
+      "native_upper": 4638144,
+      "size": 50,
+      "source": {
+        "declaration": "procedure TListBoxStrings.SetUpdateState(Updating: Boolean);",
+        "end_line": 3932,
+        "file": "StdCtrls.pas",
+        "first_line": 3926
+      },
+      "symbol": "StdCtrls.TListBoxStrings.SetUpdateState",
+      "va": 4638092
+    },
+    {
+      "dispatch": {
+        "class_name": "TListBoxStrings",
+        "compiled_vmt": 4723536,
+        "kind": "vmt",
+        "native_vmt": 4618780,
+        "slot": 84,
+        "width": 20
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "c2bd3c0848e77b2fca15ed2d5eadb06a92c25a5498a8ded0b142049ed746a793",
+      "native_upper": 4638212,
+      "size": 65,
+      "source": {
+        "declaration": "function TListBoxStrings.IndexOf(const S: string): Integer;",
+        "end_line": 3940,
+        "file": "StdCtrls.pas",
+        "first_line": 3932
+      },
+      "symbol": "StdCtrls.TListBoxStrings.IndexOf",
+      "va": 4638144
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_vmt": 4715620,
+        "kind": "vmt",
+        "native_vmt": 4612800,
+        "slot": 212,
+        "width": 636
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "ce9469c8197a12ce41abec8bc00be73157f7d5905be5e1997f080784887439a4",
+      "native_upper": 4638924,
+      "size": 129,
+      "source": {
+        "declaration": "procedure TCustomListBox.AddItem(Item: String; AObject: TObject);\nvar\n  S: String;",
+        "end_line": 4005,
+        "file": "StdCtrls.pas",
+        "first_line": 3997
+      },
+      "symbol": "StdCtrls.TCustomListBox.AddItem",
+      "va": 4638792
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_cell": 4715986,
+        "compiled_vmt": 4715620,
+        "kind": "dmt",
+        "native_cell": 4613166,
+        "native_vmt": 4612800,
+        "selector": -80,
+        "width": 636
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "fcbfd3a948570758552a5393c68c1b92fd0cb37566f6752eecddcd0529ab3be6",
+      "native_upper": 4638992,
+      "size": 33,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetItemData(Index: Integer; AData: LongInt);",
+        "end_line": 4015,
+        "file": "StdCtrls.pas",
+        "first_line": 4010
+      },
+      "symbol": "StdCtrls.TCustomListBox.SetItemData",
+      "va": 4638956
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_cell": 4715990,
+        "compiled_vmt": 4715620,
+        "kind": "dmt",
+        "native_cell": 4613170,
+        "native_vmt": 4612800,
+        "selector": -81,
+        "width": 636
+      },
+      "native_padding": "90",
+      "native_sha256": "565f78312e40dd216a05637364fc912ef2a26b6dd1786b6fa52754f97cd59062",
+      "native_upper": 4639088,
+      "size": 39,
+      "source": {
+        "declaration": "procedure TCustomListBox.ResetContent;",
+        "end_line": 4036,
+        "file": "StdCtrls.pas",
+        "first_line": 4030
+      },
+      "symbol": "StdCtrls.TCustomListBox.ResetContent",
+      "va": 4639048
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_vmt": 4715620,
+        "kind": "vmt",
+        "native_vmt": 4612800,
+        "slot": 220,
+        "width": 636
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "55d68e60c575d510fce9879e17ac06a6d1da5c50c77fbce793627330004487c2",
+      "native_upper": 4639172,
+      "size": 69,
+      "source": {
+        "declaration": "procedure TCustomListBox.ClearSelection;\nvar\n  I: Integer;",
+        "end_line": 4052,
+        "file": "StdCtrls.pas",
+        "first_line": 4041
+      },
+      "symbol": "StdCtrls.TCustomListBox.ClearSelection",
+      "va": 4639100
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_vmt": 4715620,
+        "kind": "vmt",
+        "native_vmt": 4612800,
+        "slot": 224,
+        "width": 636
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "578aacf3ddaf3aa2731615d033feff593187a35438615d581f89b83bb7841d78",
+      "native_upper": 4639468,
+      "size": 293,
+      "source": {
+        "declaration": "procedure TCustomListBox.CopySelection(Destination: TCustomListControl);\nvar\n  I: Integer;",
+        "end_line": 4067,
+        "file": "StdCtrls.pas",
+        "first_line": 4052
+      },
+      "symbol": "StdCtrls.TCustomListBox.CopySelection",
+      "va": 4639172
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_vmt": 4715620,
+        "kind": "vmt",
+        "native_vmt": 4612800,
+        "slot": 228,
+        "width": 636
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "23b6740b8fd9c30bc9b3208c4058ae4687e5e860ced702f34c6a12bd9f2441db",
+      "native_upper": 4639576,
+      "size": 106,
+      "source": {
+        "declaration": "procedure TCustomListBox.DeleteSelected;\nvar\n  I: Integer;",
+        "end_line": 4082,
+        "file": "StdCtrls.pas",
+        "first_line": 4067
+      },
+      "symbol": "StdCtrls.TCustomListBox.DeleteSelected",
+      "va": 4639468
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_vmt": 4715620,
+        "kind": "vmt",
+        "native_vmt": 4612800,
+        "slot": 204,
+        "width": 636
+      },
+      "native_padding": "",
+      "native_sha256": "d0de634a0b6d12559e827f5c7dd5ce008342d3c79811f18861a23d23c76c6b15",
+      "native_upper": 4639788,
+      "size": 60,
+      "source": {
+        "declaration": "function TCustomListBox.GetItemIndex: Integer;",
+        "end_line": 4116,
+        "file": "StdCtrls.pas",
+        "first_line": 4108
+      },
+      "symbol": "StdCtrls.TCustomListBox.GetItemIndex",
+      "va": 4639728
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_vmt": 4715620,
+        "kind": "vmt",
+        "native_vmt": 4612800,
+        "slot": 208,
+        "width": 636
+      },
+      "native_padding": "",
+      "native_sha256": "c116b9bc5a4735e530154911ae67a8984433e3b8ae9a847ab0ca94eeea6fd61e",
+      "native_upper": 4639928,
+      "size": 76,
+      "source": {
+        "declaration": "procedure TCustomListBox.SetItemIndex(const Value: Integer);",
+        "end_line": 4136,
+        "file": "StdCtrls.pas",
+        "first_line": 4129
+      },
+      "symbol": "StdCtrls.TCustomListBox.SetItemIndex",
+      "va": 4639852
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_cell": 4715958,
+        "compiled_vmt": 4715620,
+        "kind": "dmt",
+        "native_cell": 4613138,
+        "native_vmt": 4612800,
+        "selector": 513,
+        "width": 636
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "305627fef9b900e9a05686108ea60ec47a51b4dd4345a9a95ad19f2573dd83ae",
+      "native_upper": 4642008,
+      "size": 154,
+      "source": {
+        "declaration": "procedure TCustomListBox.WMLButtonDown(var Message: TWMLButtonDown);\nvar\n  ItemNo : Integer;\n  ShiftState: TShiftState;",
+        "end_line": 4474,
+        "file": "StdCtrls.pas",
+        "first_line": 4450
+      },
+      "symbol": "StdCtrls.TCustomListBox.WMLButtonDown",
+      "va": 4641852
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_vmt": 4715620,
+        "kind": "vmt",
+        "native_vmt": 4612800,
+        "slot": 248,
+        "width": 636
+      },
+      "native_padding": "",
+      "native_sha256": "85ec4057b898da4598dfd67ef2accd51dd1d73876b949d1d2e44734f48f9b6d3",
+      "native_upper": 4642860,
+      "size": 284,
+      "source": {
+        "declaration": "procedure TCustomListBox.DrawItem(Index: Integer; Rect: TRect;\n  State: TOwnerDrawState);\nvar\n  Flags: Longint;\n  Data: String;",
+        "end_line": 4598,
+        "file": "StdCtrls.pas",
+        "first_line": 4572
+      },
+      "symbol": "StdCtrls.TCustomListBox.DrawItem",
+      "va": 4642576
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_cell": 4715962,
+        "compiled_vmt": 4715620,
+        "kind": "dmt",
+        "native_cell": 4613142,
+        "native_vmt": 4612800,
+        "selector": -20464,
+        "width": 636
+      },
+      "native_padding": "",
+      "native_sha256": "03ceeaf8328346e329e033e6f21668588299d90c62ddcefa17df592ddf7f7d7f",
+      "native_upper": 4643172,
+      "size": 44,
+      "source": {
+        "declaration": "procedure TCustomListBox.CMCtl3DChanged(var Message: TMessage);",
+        "end_line": 4642,
+        "file": "StdCtrls.pas",
+        "first_line": 4636
+      },
+      "symbol": "StdCtrls.TCustomListBox.CMCtl3DChanged",
+      "va": 4643128
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomListBox",
+        "compiled_cell": 4715982,
+        "compiled_vmt": 4715620,
+        "kind": "dmt",
+        "native_cell": 4613162,
+        "native_vmt": 4612800,
+        "selector": -70,
+        "width": 636
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "ffd74c69fd8365e3d4fbf89ee7efe586126b57680e8a1f496803fa85c35650ef",
+      "native_upper": 4643920,
+      "size": 461,
+      "source": {
+        "declaration": "procedure TCustomListBox.KeyPress(var Key: Char);\n\n  procedure FindString;\n  var\n    Idx: Integer;",
+        "end_line": 4713,
+        "file": "StdCtrls.pas",
+        "first_line": 4651
+      },
+      "symbol": "StdCtrls.TCustomListBox.KeyPress",
+      "va": 4643456
+    }
+  ]
+}
