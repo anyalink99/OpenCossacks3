@@ -1,0 +1,906 @@
+{
+  "families": [
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4221252,
+              "names": [
+                "Windows.CallWindowProc"
+              ],
+              "native": 4229068,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222508,
+              "names": [
+                "Windows.SetWindowLong"
+              ],
+              "native": 4230628,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4404344,
+              "names": [
+                "Dialogs.CenterWindow"
+              ],
+              "native": 4450656,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4999192,
+              "names": [],
+              "native": 9385304,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4450866,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4450874,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4450892,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4450910,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4450926,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 103,
+          "symbol": "Dialogs.DialogHook",
+          "unmatched_offsets": [],
+          "va": 4450836
+        },
+        {
+          "bindings": [
+            {
+              "compiled": 4221252,
+              "names": [
+                "Windows.CallWindowProc"
+              ],
+              "native": 4229068,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221956,
+              "names": [
+                "Windows.GetWindowLong"
+              ],
+              "native": 4229924,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222508,
+              "names": [
+                "Windows.SetWindowLong"
+              ],
+              "native": 4230628,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4404344,
+              "names": [
+                "Dialogs.CenterWindow"
+              ],
+              "native": 4450656,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4999192,
+              "names": [],
+              "native": 9385304,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4451594,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4451602,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4451620,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4451635,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4451651,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 131,
+          "symbol": "Dialogs.ExplorerHook",
+          "unmatched_offsets": [],
+          "va": 4451564
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          3
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 3,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 16,
+      "storage_va": 9385304
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4207644,
+              "names": [
+                "System.@CallDynaInst"
+              ],
+              "native": 4212604,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221972,
+              "names": [
+                "Windows.GetWindowRect"
+              ],
+              "native": 4229948,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222244,
+              "names": [
+                "Windows.PostMessage"
+              ],
+              "native": 4230308,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4404752,
+              "names": [
+                "Dialogs.TCommonDialog.MessageHook"
+              ],
+              "native": 4451064,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4413944,
+              "names": [],
+              "native": 4455856,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 2,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4455692,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 4864556,
+              "names": [
+                "Controls.TWinControl.GetHandle"
+              ],
+              "native": 4793124,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4999408,
+              "names": [],
+              "native": 9385404,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4455703
+                }
+              ]
+            },
+            {
+              "compiled": 5008000,
+              "names": [],
+              "native": 9436988,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4455663,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 4,
+          "size": 222,
+          "symbol": "Dialogs.TFindDialog.MessageHook",
+          "unmatched_offsets": [],
+          "va": 4455632
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          4
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 14,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 22,
+      "storage_va": 9436988
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4221612,
+              "names": [
+                "Windows.GetClassInfo"
+              ],
+              "native": 4229548,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5002872,
+              "names": [],
+              "native": 9420792,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4780308,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5006952,
+              "names": [],
+              "native": 9426536,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4780272,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 2,
+          "size": 107,
+          "symbol": "Controls.TWinControl.CreateSubClass",
+          "unmatched_offsets": [],
+          "va": 4780252
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          2
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 19,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 10,
+      "storage_va": 9420792
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4211960,
+              "names": [
+                "System.@LStrToPChar"
+              ],
+              "native": 4217024,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4220076,
+              "names": [
+                "Windows.GetCurrentProcessId"
+              ],
+              "native": 4227644,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4220260,
+              "names": [
+                "Windows.GlobalFindAtom"
+              ],
+              "native": 4227876,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221852,
+              "names": [
+                "Windows.GetProp"
+              ],
+              "native": 4229828,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221996,
+              "names": [
+                "Windows.GetWindowThreadProcessId"
+              ],
+              "native": 4229988,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4824716,
+              "names": [
+                "Controls.ObjectFromHWnd"
+              ],
+              "native": 4753764,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5008256,
+              "names": [],
+              "native": 9437308,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 2,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4757667,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 2,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4757676,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5008260,
+              "names": [],
+              "native": 9437312,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4757649,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 5,
+          "size": 96,
+          "symbol": "Controls.IsDelphiHandle",
+          "unmatched_offsets": [],
+          "va": 4757616
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          5
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 22,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 26,
+      "storage_va": 9437312
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4211960,
+              "names": [
+                "System.@LStrToPChar"
+              ],
+              "native": 4217024,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4220076,
+              "names": [
+                "Windows.GetCurrentProcessId"
+              ],
+              "native": 4227644,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4220260,
+              "names": [
+                "Windows.GlobalFindAtom"
+              ],
+              "native": 4227876,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221852,
+              "names": [
+                "Windows.GetProp"
+              ],
+              "native": 4229828,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221996,
+              "names": [
+                "Windows.GetWindowThreadProcessId"
+              ],
+              "native": 4229988,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4824716,
+              "names": [
+                "Controls.ObjectFromHWnd"
+              ],
+              "native": 4753764,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5008258,
+              "names": [],
+              "native": 9437310,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 2,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4753867,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 2,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4753876,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5008264,
+              "names": [],
+              "native": 9437316,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4753849,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 5,
+          "size": 90,
+          "symbol": "Controls.FindControl",
+          "unmatched_offsets": [],
+          "va": 4753816
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          5
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 24,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 27,
+      "storage_va": 9437316
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4221252,
+              "names": [
+                "Windows.CallWindowProc"
+              ],
+              "native": 4229068,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221852,
+              "names": [
+                "Windows.GetProp"
+              ],
+              "native": 4229828,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4999196,
+              "names": [],
+              "native": 9385308,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 2,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4454570,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 59,
+          "symbol": "Dialogs.CallDefWndProc",
+          "unmatched_offsets": [],
+          "va": 4454536
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          3
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 28,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 20,
+      "storage_va": 9385308
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4810312,
+              "names": [
+                "Forms.TApplication.HelpContext"
+              ],
+              "native": 4705972,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5003304,
+              "names": [],
+              "native": 9422508,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4451084,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 5007996,
+              "names": [],
+              "native": 9436984,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4451070,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 2,
+          "size": 40,
+          "symbol": "Dialogs.TCommonDialog.MessageHook",
+          "unmatched_offsets": [],
+          "va": 4451064
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          2
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 34,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 12,
+      "storage_va": 9436984
+    }
+  ],
+  "selection": {
+    "archive": "decomp/experiments/official-vcl-142/excluded.json",
+    "coordination": "023b905a31e47838a3342e1ae607a3c9646059d3",
+    "head": "cc8d61cf23763a9bd1e9c6bf010839b3c70151f9",
+    "remote_main": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff"
+  }
+}
