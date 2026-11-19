@@ -1,0 +1,406 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TOpenDialog",
+        "compiled_cell": 4398898,
+        "compiled_vmt": 4398756,
+        "kind": "dmt",
+        "native_cell": 4449082,
+        "native_vmt": 4448940,
+        "selector": -22,
+        "width": 180
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "c9ef0cee970668e3d42155ae365840877855ff1d191bc40ffd65a294fb03764d",
+      "native_upper": 4452304,
+      "size": 29,
+      "source": {
+        "declaration": "procedure TOpenDialog.DoTypeChange;",
+        "end_line": 713,
+        "file": "Dialogs.pas",
+        "first_line": 708
+      },
+      "symbol": "Dialogs.TOpenDialog.DoTypeChange",
+      "va": 4452272
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomPanel",
+        "compiled_cell": 4419956,
+        "compiled_vmt": 4419728,
+        "kind": "dmt",
+        "native_cell": 4463484,
+        "native_vmt": 4463256,
+        "selector": -20464,
+        "width": 548
+      },
+      "native_padding": "",
+      "native_sha256": "51293e4ba6f6dce9559325facd7d352daf4b1fb1f0ef9ddbe53d9e2e697a28eb",
+      "native_upper": 4474960,
+      "size": 44,
+      "source": {
+        "declaration": "procedure TCustomPanel.CMCtl3DChanged(var Message: TMessage);",
+        "end_line": 1708,
+        "file": "ExtCtrls.pas",
+        "first_line": 1702
+      },
+      "symbol": "ExtCtrls.TCustomPanel.CMCtl3DChanged",
+      "va": 4474916
+    },
+    {
+      "dispatch": {
+        "class_name": "TSplitter",
+        "compiled_cell": 4428060,
+        "compiled_vmt": 4427896,
+        "kind": "dmt",
+        "native_cell": 4466320,
+        "native_vmt": 4466156,
+        "selector": -43,
+        "width": 456
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "842d7d7ce59177e4e9d51d6ff75397061c83a77a393ae0b61e432cfb59d8b536",
+      "native_upper": 4477960,
+      "size": 418,
+      "source": {
+        "declaration": "procedure TSplitter.MouseDown(Button: TMouseButton; Shift: TShiftState;\n  X, Y: Integer);\nvar\n  I: Integer;",
+        "end_line": 3124,
+        "file": "ExtCtrls.pas",
+        "first_line": 3082
+      },
+      "symbol": "ExtCtrls.TSplitter.MouseDown",
+      "va": 4477540
+    },
+    {
+      "dispatch": {
+        "class_name": "TSplitter",
+        "compiled_cell": 4428064,
+        "compiled_vmt": 4427896,
+        "kind": "dmt",
+        "native_cell": 4466324,
+        "native_vmt": 4466156,
+        "selector": -44,
+        "width": 456
+      },
+      "native_padding": "",
+      "native_sha256": "e54ce6fc8986bf6a48f2ac391b61e9d2e8cd9e8d1b79355d84aee784bd0aa420",
+      "native_upper": 4478752,
+      "size": 168,
+      "source": {
+        "declaration": "procedure TSplitter.MouseMove(Shift: TShiftState; X, Y: Integer);\nvar\n  NewSize, Split: Integer;",
+        "end_line": 3211,
+        "file": "ExtCtrls.pas",
+        "first_line": 3192
+      },
+      "symbol": "ExtCtrls.TSplitter.MouseMove",
+      "va": 4478584
+    },
+    {
+      "dispatch": {
+        "class_name": "TSpeedButton",
+        "compiled_cell": 4471862,
+        "compiled_vmt": 4471660,
+        "kind": "dmt",
+        "native_cell": 4483974,
+        "native_vmt": 4483772,
+        "selector": -20444,
+        "width": 388
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "4f1d19367e20e266570bd63884bcf22d96593780b483a80f2fdab3cacc772f05",
+      "native_upper": 4492616,
+      "size": 33,
+      "source": {
+        "declaration": "procedure TSpeedButton.CMSysColorChange(var Message: TMessage);",
+        "end_line": 1373,
+        "file": "Buttons.pas",
+        "first_line": 1364
+      },
+      "symbol": "Buttons.TSpeedButton.CMSysColorChange",
+      "va": 4492580
+    },
+    {
+      "dispatch": {
+        "class_name": "TControl",
+        "compiled_cell": 4819342,
+        "compiled_vmt": 4818728,
+        "kind": "dmt",
+        "native_cell": 4748390,
+        "native_vmt": 4747776,
+        "selector": -56,
+        "width": 348
+      },
+      "native_padding": "",
+      "native_sha256": "9eddd3a38c80e2c80f2d690d91145e5941d9bcc38d15b77690f35de2b664c537",
+      "native_upper": 4768176,
+      "size": 24,
+      "source": {
+        "declaration": "function TControl.UseRightToLeftAlignment: Boolean;",
+        "end_line": 4120,
+        "file": "Controls.pas",
+        "first_line": 4115
+      },
+      "symbol": "Controls.TControl.UseRightToLeftAlignment",
+      "va": 4768152
+    },
+    {
+      "dispatch": {
+        "class_name": "TControl",
+        "compiled_cell": 4819266,
+        "compiled_vmt": 4818728,
+        "kind": "dmt",
+        "native_cell": 4748314,
+        "native_vmt": 4747776,
+        "selector": -40,
+        "width": 348
+      },
+      "native_padding": "90",
+      "native_sha256": "bf7d5d20640d3d134ce7d003ad28ced88451cb5b14ef1f7b29780222b270ad9d",
+      "native_upper": 4775368,
+      "size": 175,
+      "source": {
+        "declaration": "function TControl.GetDockEdge(MousePos: TPoint): TAlign;\n\n  function MinVar(const Data: array of Double): Integer;\n  var\n    I: Integer;",
+        "end_line": 5183,
+        "file": "Controls.pas",
+        "first_line": 5145
+      },
+      "symbol": "Controls.TControl.GetDockEdge",
+      "va": 4775192
+    },
+    {
+      "dispatch": {
+        "class_name": "TWinControl",
+        "compiled_cell": 4821158,
+        "compiled_vmt": 4820492,
+        "kind": "dmt",
+        "native_cell": 4750206,
+        "native_vmt": 4749540,
+        "selector": -20452,
+        "width": 516
+      },
+      "native_padding": "90",
+      "native_sha256": "6374d9e9a9ea889d5386e1162d1baddb1a07afbd3821ee37617f15b3a52a2d5d",
+      "native_upper": 4790136,
+      "size": 31,
+      "source": {
+        "declaration": "procedure TWinControl.CMDesignHitTest(var Message: TCMDesignHitTest);",
+        "end_line": 7276,
+        "file": "Controls.pas",
+        "first_line": 7271
+      },
+      "symbol": "Controls.TWinControl.CMDesignHitTest",
+      "va": 4790104
+    },
+    {
+      "dispatch": {
+        "class_name": "TWinControl",
+        "compiled_cell": 4821182,
+        "compiled_vmt": 4820492,
+        "kind": "dmt",
+        "native_cell": 4750230,
+        "native_vmt": 4749540,
+        "selector": -20433,
+        "width": 516
+      },
+      "native_padding": "",
+      "native_sha256": "92839bbf54efc62733e58f12cb7f2858134018845233dcef967e74d53fd53b2e",
+      "native_upper": 4790840,
+      "size": 92,
+      "source": {
+        "declaration": "procedure TWinControl.CMDrag(var Message: TCMDrag);",
+        "end_line": 7414,
+        "file": "Controls.pas",
+        "first_line": 7400
+      },
+      "symbol": "Controls.TWinControl.CMDrag",
+      "va": 4790748
+    },
+    {
+      "dispatch": {
+        "class_name": "TWinControl",
+        "compiled_vmt": 4820492,
+        "kind": "vmt",
+        "native_vmt": 4749540,
+        "slot": 56,
+        "width": 516
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "1adf1a04b073a651e81790421a4f478993490278560312d6eb45bd05366aa01a",
+      "native_upper": 4795892,
+      "size": 57,
+      "source": {
+        "declaration": "procedure TWinControl.ConstrainedResize(var MinWidth, MinHeight, MaxWidth,\n  MaxHeight: Integer);",
+        "end_line": 8278,
+        "file": "Controls.pas",
+        "first_line": 8271
+      },
+      "symbol": "Controls.TWinControl.ConstrainedResize",
+      "va": 4795832
+    },
+    {
+      "dispatch": {
+        "class_name": "THintWindow",
+        "compiled_vmt": 4822116,
+        "kind": "vmt",
+        "native_vmt": 4751164,
+        "slot": 152,
+        "width": 536
+      },
+      "native_padding": "",
+      "native_sha256": "6875e3e8a986fc902f5d9c96f1af16bbdb3fd6257868d5ec7063ea5b2ed3ed07",
+      "native_upper": 4798340,
+      "size": 100,
+      "source": {
+        "declaration": "procedure THintWindow.CreateParams(var Params: TCreateParams);",
+        "end_line": 8615,
+        "file": "Controls.pas",
+        "first_line": 8598
+      },
+      "symbol": "Controls.THintWindow.CreateParams",
+      "va": 4798240
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomMaskEdit",
+        "compiled_cell": 4926704,
+        "compiled_vmt": 4926364,
+        "kind": "dmt",
+        "native_cell": 6182988,
+        "native_vmt": 6182648,
+        "selector": -68,
+        "width": 576
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "d1d2f3749e1225b4938c5705e6acaa99e75e1decff233b6d3373bcc0bd449b89",
+      "native_upper": 6183364,
+      "size": 221,
+      "source": {
+        "declaration": "procedure TCustomMaskEdit.KeyDown(var Key: Word; Shift: TShiftState);",
+        "end_line": 206,
+        "file": "Mask.pas",
+        "first_line": 171
+      },
+      "symbol": "Mask.TCustomMaskEdit.KeyDown",
+      "va": 6183140
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomMaskEdit",
+        "compiled_cell": 4926712,
+        "compiled_vmt": 4926364,
+        "kind": "dmt",
+        "native_cell": 6182996,
+        "native_vmt": 6182648,
+        "selector": -70,
+        "width": 576
+      },
+      "native_padding": "",
+      "native_sha256": "e4cdca14582aa797c9065ec31fd067c044b0f27da74acd5270d78dbc4de4e2b9",
+      "native_upper": 6183504,
+      "size": 60,
+      "source": {
+        "declaration": "procedure TCustomMaskEdit.KeyPress(var Key: Char);",
+        "end_line": 226,
+        "file": "Mask.pas",
+        "first_line": 216
+      },
+      "symbol": "Mask.TCustomMaskEdit.KeyPress",
+      "va": 6183444
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomMaskEdit",
+        "compiled_cell": 4926676,
+        "compiled_vmt": 4926364,
+        "kind": "dmt",
+        "native_cell": 6182960,
+        "native_vmt": 6182648,
+        "selector": 7,
+        "width": 576
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "8a9d8ff7420ef3ee68c4173bb72dfd1a66227291d18475f252c1126d42b2c775",
+      "native_upper": 6183660,
+      "size": 30,
+      "source": {
+        "declaration": "procedure TCustomMaskEdit.WMSetFocus(var Message: TWMSetFocus);",
+        "end_line": 254,
+        "file": "Mask.pas",
+        "first_line": 247
+      },
+      "symbol": "Mask.TCustomMaskEdit.WMSetFocus",
+      "va": 6183628
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomMaskEdit",
+        "compiled_cell": 4926680,
+        "compiled_vmt": 4926364,
+        "kind": "dmt",
+        "native_cell": 6182964,
+        "native_vmt": 6182648,
+        "selector": 768,
+        "width": 576
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "9687e506f0cfba8b265d56e8aa17e0510e873ac37d69de59e72ca875c1aa3912",
+      "native_upper": 6184324,
+      "size": 50,
+      "source": {
+        "declaration": "procedure TCustomMaskEdit.WMCut(var Message: TMessage);",
+        "end_line": 319,
+        "file": "Mask.pas",
+        "first_line": 308
+      },
+      "symbol": "Mask.TCustomMaskEdit.WMCut",
+      "va": 6184272
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomMaskEdit",
+        "compiled_cell": 4926684,
+        "compiled_vmt": 4926364,
+        "kind": "dmt",
+        "native_cell": 6182968,
+        "native_vmt": 6182648,
+        "selector": 770,
+        "width": 576
+      },
+      "native_padding": "90",
+      "native_sha256": "fc51ce28859d0c03e2a1960fe88f4f1872600b3ede5b4c01cdaf37d9a553b299",
+      "native_upper": 6184556,
+      "size": 231,
+      "source": {
+        "declaration": "procedure TCustomMaskEdit.WMPaste(var Message: TMessage);\nvar\n  Value: string;\n  Str: string;\n  SelStart, SelStop : Integer;",
+        "end_line": 343,
+        "file": "Mask.pas",
+        "first_line": 319
+      },
+      "symbol": "Mask.TCustomMaskEdit.WMPaste",
+      "va": 6184324
+    },
+    {
+      "dispatch": {
+        "class_name": "TOleServer",
+        "compiled_vmt": 4989576,
+        "kind": "vmt",
+        "native_vmt": 9333724,
+        "slot": 40,
+        "width": 80
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "bf7b91e30de9bb3a012f186213ffcaaef4b273ff4f50566506dada1b98544bb7",
+      "native_upper": 9335312,
+      "size": 38,
+      "source": {
+        "declaration": "function TOleServer.QueryInterface(const IID: TGUID; out Obj): HResult;",
+        "end_line": 363,
+        "file": "OleServer.pas",
+        "first_line": 355
+      },
+      "symbol": "OleServer.TOleServer.QueryInterface",
+      "va": 9335272
+    }
+  ]
+}
