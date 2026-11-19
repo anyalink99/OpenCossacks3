@@ -1,5 +1,7 @@
 """Attribute the canonical baseline wall clock without changing cache keys or builder functions."""
 from collections import Counter
+from contextlib import contextmanager, ExitStack
+from functools import wraps
 import json
 from pathlib import Path
 import runpy
@@ -30,33 +32,101 @@ def phase(frame):
     return 'unattributed'
 
 
-def partition(samples, origin, timing):
+class OperationTimers:
+    """Non-overlapping intervals on the builder thread, including blocking work."""
+    def __init__(self, clock=time.perf_counter):
+        self.clock = clock
+        self.owner = threading.get_ident()
+        self.intervals = []
+        self.calls = Counter()
+        self.active = []
+        self.last = None
+        self.origin = None
+
+    def switch(self):
+        now = self.clock()
+        if self.active and now > self.last:
+            self.intervals.append((self.last, now, self.active[-1]))
+        self.last = now
+
+    @contextmanager
+    def wrap(self, obj, attr, label):
+        original = getattr(obj, attr)
+        @wraps(original)
+        def measured(*args, **kwargs):
+            if threading.get_ident() != self.owner:
+                return original(*args, **kwargs)
+            if self.origin is None:
+                frame = sys._getframe(1)
+                while frame:
+                    if frame.f_code.co_filename == str(HERE/'baseline.py') and frame.f_code.co_name=='main':
+                        self.origin = frame.f_locals.get('origin')
+                        break
+                    frame = frame.f_back
+            self.switch()
+            self.calls[label] += 1
+            self.active.append(label)
+            try:
+                return original(*args, **kwargs)
+            finally:
+                self.switch()
+                self.active.pop()
+        setattr(obj, attr, measured)
+        try:
+            yield
+        finally:
+            setattr(obj, attr, original)
+
+
+@contextmanager
+def builder_timers():
+    sys.path.insert(0,str(HERE.parents[2]/'decomp/toolchain/c3'))
+    import fixed_image_cached
+    from _c3_validation54.engine import Workspace
+    sys.path.insert(0,str(HERE.parent/'fixed-map-bindings-127'))
+    import install
+    backend = fixed_image_cached.backend
+    timers = OperationTimers()
+    with ExitStack() as hooks:
+        for obj,attr,label in [
+            (Workspace,'prepare','workspace_prepare'), (backend,'context','builder_context'),
+            (backend,'project_inputs','project_inventory'), (backend.inputs,'files','file_inventory'),
+            (backend.inputs,'compiler','compiler_inventory'), (install,'compile_layer','layer_carrier'),
+            (install.MapBindings,'__init__','map_index_build'), (install.MapBindings,'resolve','map_lookup'),
+        ]:
+            hooks.enter_context(timers.wrap(obj,attr,label))
+        yield timers
+
+
+def partition(samples, origin, timing, exact=()):
     wall = timing['wall_seconds']
-    merged = []
-    for a,b in sorted((e['start_seconds'], e['start_seconds'] + e['seconds']) for e in timing['events']):
-        a, b = max(0,a), min(wall,b)
-        if b <= a:
-            continue
-        if merged and a <= merged[-1][1]:
-            merged[-1][1] = max(b, merged[-1][1])
-        else:
-            merged.append([a,b])
+    # At each boundary consume the highest-priority active interval: authenticated
+    # artifact events, exact operation, stack samples, then time without evidence.
+    boundaries = [(0,0,'unattributed',1),(wall,0,'unattributed',-1)]
+    def interval(a,b,priority,label):
+        a,b=max(0,a),min(wall,b)
+        if a<b:
+            boundaries.extend(((a,priority,label,1),(b,priority,label,-1)))
+    for event in timing['events']:
+        a=event['start_seconds']
+        interval(a,a+event['seconds'],3,'artifact_lookup_or_production')
+    for a,b,phase_name in exact:
+        interval(a-origin,b-origin,2,phase_name)
     spans = Counter(dict.fromkeys(('tree_copy', 'input_inventory_and_hashes', 'body_replay',
                                    'image_construction', 'whole_image_verification', 'unattributed'), 0.0))
-    spans['artifact_lookup_or_production'] = sum(b-a for a,b in merged)
-    index = 0
+    spans['artifact_lookup_or_production'] = 0.0
     for (prev, old), (now, new) in zip(samples,samples[1:]):
-        a,b = max(0,prev-origin), min(wall,now-origin)
-        if a >= b or old != new or now-prev > 0.1:
-            continue
-        while index < len(merged) and merged[index][1] <= a:
-            index += 1
-        remaining, k = b-a, index
-        while k < len(merged) and merged[k][0] < b:
-            remaining -= max(0,min(b,merged[k][1])-max(a,merged[k][0]))
-            k += 1
-        spans[new] += max(0,remaining)
-    spans['unattributed'] += wall-sum(spans.values())
+        if old==new and now-prev<=0.1:
+            interval(prev-origin,now-origin,1,new)
+    active=Counter()
+    last=0.0
+    for at,priority,label,delta in sorted(boundaries):
+        if at>last:
+            spans[max(active)[1]]+=at-last
+        key=(priority,label)
+        active[key]+=delta
+        if not active[key]: del active[key]
+        last=at
     return {k:dict(seconds=s, percent=100*s/wall) for k,s in spans.items()}
 
 
@@ -84,7 +154,8 @@ def main():
     observer.start()
     try:
         sys.argv[0] = str(script)
-        runpy.run_path(str(script), run_name='__main__')
+        with builder_timers() as timers:
+            runpy.run_path(str(script), run_name='__main__')
     finally:
         stop.set()
         observer.join()
@@ -95,8 +166,11 @@ def main():
     if timing['nonce'] != nonce or receipt['request_nonce'] != nonce or not receipt['whole_file_byte_exact']:
         raise ValueError('Timing/whole-image receipt mismatch')
     # Missing samples stay explicitly unattributed, including GIL delays and phase transitions.
+    origin=timers.origin if timers.origin is not None else (origins[0] if origins else None)
     report = dict(nonce=nonce, sha256=receipt['sha256'], wall_seconds=timing['wall_seconds'],
-                  samples=len(samples), phases=partition(samples if origins else [], origins[0] if origins else 0, timing))
+                  exact_calls=timers.calls,samples=len(samples),
+                  phases=partition(samples if origin is not None else [],origin or 0,timing,
+                                   timers.intervals if origin is not None else []))
     (folder/'phase-timings.json').write_text(json.dumps(report, indent=2),encoding='utf-8')
     print(json.dumps(report),flush=True)
 

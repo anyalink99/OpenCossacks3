@@ -58,6 +58,12 @@ def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default='origin');ap.add_argument('--main',default='main')
     commands=ap.add_subparsers(dest='action',required=True)
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
+    first=commands.add_parser('prepare-bindings',help='Preview verified VCL bindings and their byte yield before strict trials')
+    first.add_argument('--forecast',type=Path,required=True)
+    first.add_argument('--carrier',type=Path,required=True)
+    first.add_argument('--receipt',required=True)
+    first.add_argument('--rank',type=int,action='append')
+    first.add_argument('--verify',action='store_true')
     review=commands.add_parser('review-refusals',help='Review archived VCL and Actions refusals and replay supported proofs')
     review.add_argument('--symbol',action='append')
     review.add_argument('--list',type=Path,help='Text file with one qualified symbol per line')
@@ -110,6 +116,10 @@ def main(argv=None):
             for value in getattr(args,key):options.extend(['--'+key.replace('_','-'),value])
         if args.evidence:return native_index.main(options,root=root,remote=args.remote,main=args.main)
         return native_index.main(options,root=root)
+    if args.action=='prepare-bindings':
+        if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
+        from recovery_prebind import run as prepare_bindings
+        return prepare_bindings(args)
     from recovery_setup import load_config
     core=load_config(root).get('core_python')
     if args.action!='setup'and core and Path(core).resolve()!=Path(sys.executable).resolve():

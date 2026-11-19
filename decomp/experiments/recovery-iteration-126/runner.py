@@ -15,7 +15,7 @@ growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = HERE.parent / 'batch-storage-selection-20261119' / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = HERE.parent / 'first-trial-bindings-20261119' / 'reviewed-inputs.json'
 SCRIPT = HERE.relative_to(ROOT).as_posix() + '/runner.py'
 process.SCRIPT = legacy.old.SCRIPT = SCRIPT
 EARLY = ('tools/test_native_catalog_cli.py',

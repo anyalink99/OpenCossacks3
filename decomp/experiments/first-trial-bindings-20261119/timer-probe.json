@@ -1,0 +1,52 @@
+{
+  "wall_seconds": 0.08061400000588037,
+  "exact_calls": {
+    "file_inventory": 1,
+    "map_index_build": 1,
+    "map_lookup": 3
+  },
+  "rows": 3,
+  "inventory_files": 44,
+  "phases": {
+    "tree_copy": {
+      "seconds": 0.0,
+      "percent": 0.0
+    },
+    "input_inventory_and_hashes": {
+      "seconds": 0.0,
+      "percent": 0.0
+    },
+    "body_replay": {
+      "seconds": 0.0,
+      "percent": 0.0
+    },
+    "image_construction": {
+      "seconds": 0.0,
+      "percent": 0.0
+    },
+    "whole_image_verification": {
+      "seconds": 0.0,
+      "percent": 0.0
+    },
+    "unattributed": {
+      "seconds": 0.00017840000509750098,
+      "percent": 0.221301517211015
+    },
+    "artifact_lookup_or_production": {
+      "seconds": 0.0,
+      "percent": 0.0
+    },
+    "file_inventory": {
+      "seconds": 0.008915400001569651,
+      "percent": 11.059369341453493
+    },
+    "map_index_build": {
+      "seconds": 0.07150659999751952,
+      "percent": 88.70245862046727
+    },
+    "map_lookup": {
+      "seconds": 1.3600001693703234e-05,
+      "percent": 0.016870520868225353
+    }
+  }
+}

@@ -48,6 +48,14 @@ changes that verdict.
 | 23 | Partial | [Camera contracts](../decomp/toolchain/c3/camera_contract.py) check sizes, offsets and ownership boundaries. The [carrier inspector](../decomp/experiments/batch-carrier-20261118/README.md) reads properties and virtual slots. | Replace one shared declaration across consumers and recheck each affected compilation context, layout, ABI and body. |
 | 24 | Partial | Eighteen archived writer-based replays and two additional reader-based replays resolve the prior 20-case cohort. [Two-family trial](../decomp/experiments/batch-storage-selection-20261119/README.md) | Extend alias and duplicate-storage inventory across carriers, uninstalled code and initialization ownership. |
 
+First-trial binding preparation for items 10, 11, 15 and 24 matched all 17
+archived proofs in 17 body trials; the recorded stages needed 40. All 64
+wrong-address trials refused. Across six families the paired replay took
+14.60 s versus 44.70 s, or 15.05 s with only the repeated carrier preparation
+removed. Prospective throughput on unfamiliar bindings remains open. Item 12
+now records exact operations inside the whole-image phase; their full-run
+shares await the next checkpoint. [Method, per-binding byte yield and limits](../decomp/experiments/first-trial-bindings-20261119/README.md)
+
 The latest mixed review had **20 strict passes across 26 archived bodies**.
 Two bodies still needed callee bindings, one was outside its original claim and
 three lacked a matching DCU receipt. The full review took 22.73 s and its resume
