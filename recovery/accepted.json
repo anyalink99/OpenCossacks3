@@ -181,6 +181,7 @@
     "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json": "decomp/experiments/imagelist-copy-and-stream-20261118/verify.py",
     "decomp/experiments/imagelist-d3-stream-20261118/proof.json": "decomp/experiments/imagelist-d3-stream-20261118/verify.py",
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json": "decomp/experiments/imagelist-lifecycle-20261118/verify.py",
+    "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json": "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
     "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
     "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
@@ -619,6 +620,7 @@
     "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json",
     "decomp/experiments/imagelist-d3-stream-20261118/proof.json",
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json",
+    "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/lan-client-records-20261116/proof.json",
     "decomp/experiments/lan-game-session-20261116/proof.json",
     "decomp/experiments/lan-select-20261116/proof.json",
@@ -86729,6 +86731,34 @@
       "va": 5966532
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set426"
+      ],
+      "ranges": [
+        [
+          5968600,
+          5968653
+        ]
+      ],
+      "va": 5968600
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set426"
+      ],
+      "ranges": [
+        [
+          5968656,
+          5968703
+        ]
+      ],
+      "va": 5968656
+    },
+    {
       "indexed_ranges": [
         [
           5968704,
@@ -87371,6 +87401,20 @@
       "va": 5974024
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set426"
+      ],
+      "ranges": [
+        [
+          5974792,
+          5974863
+        ]
+      ],
+      "va": 5974792
+    },
+    {
       "indexed_ranges": [
         [
           5974864,
@@ -87407,6 +87451,20 @@
         ]
       ],
       "va": 5974968
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set426"
+      ],
+      "ranges": [
+        [
+          5975104,
+          5975136
+        ]
+      ],
+      "va": 5975104
     },
     {
       "indexed_ranges": [
@@ -228326,10 +228384,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 38.858016226831325,
-    "full_proved_bytes": 1236725,
+    "full_proved_bytes": 1236928,
     "indexed_bytes": 1164675,
-    "outside_index_bytes": 72050,
-    "unique_bodies": 12200,
+    "outside_index_bytes": 72253,
+    "unique_bodies": 12204,
     "unique_indexed_bodies": 11406
   }
 }

@@ -1,0 +1,98 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TIdComponent",
+        "compiled_vmt": 4306032,
+        "kind": "vmt",
+        "native_vmt": 5968164,
+        "slot": 48,
+        "width": 104
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "d8873e9bfb7905672d07e4a5ff8afd71affb3ebc88ae5d24fa879882da1560ae",
+      "native_upper": 5968656,
+      "size": 53,
+      "source": {
+        "declaration": "procedure TIdComponent.BeginWork(AWorkMode: TWorkMode; const ASize: Integer = 0);",
+        "end_line": 151,
+        "file": "IdComponent.pas",
+        "first_line": 139
+      },
+      "source_path": "pascal-network-indy-20261115/IdComponent.pas",
+      "symbol": "IdComponent.TIdComponent.BeginWork",
+      "va": 5968600
+    },
+    {
+      "dispatch": {
+        "class_name": "TIdComponent",
+        "compiled_vmt": 4306032,
+        "kind": "vmt",
+        "native_vmt": 5968164,
+        "slot": 52,
+        "width": 104
+      },
+      "native_padding": "90",
+      "native_sha256": "23189acffcb416b8b36f7f55b4f8b892e4aadac8979e4bd65767362f450f9415",
+      "native_upper": 5968704,
+      "size": 47,
+      "source": {
+        "declaration": "procedure TIdComponent.DoWork(AWorkMode: TWorkMode; const ACount: Integer);",
+        "end_line": 161,
+        "file": "IdComponent.pas",
+        "first_line": 151
+      },
+      "source_path": "pascal-network-indy-20261115/IdComponent.pas",
+      "symbol": "IdComponent.TIdComponent.DoWork",
+      "va": 5968656
+    },
+    {
+      "dispatch": {
+        "class_name": "TIdUDPServer",
+        "compiled_cell": 4312448,
+        "compiled_vmt": 4312368,
+        "kind": "dmt",
+        "native_cell": 5974580,
+        "native_vmt": 5974500,
+        "selector": -17,
+        "width": 164
+      },
+      "native_padding": "90",
+      "native_sha256": "67f16c74342fd814748d30ebe6aab48b5528bd391d13732713373d3ca96928bc",
+      "native_upper": 5974864,
+      "size": 71,
+      "source": {
+        "declaration": "procedure TIdUDPServer.BroadcastEnabledChanged;\nvar\n  i: integer;",
+        "end_line": 80,
+        "file": "IdUDPServer.pas",
+        "first_line": 69
+      },
+      "source_path": "pascal-network-indy-20261115/IdUDPServer.pas",
+      "symbol": "IdUDPServer.TIdUDPServer.BroadcastEnabledChanged",
+      "va": 5974792
+    },
+    {
+      "dispatch": {
+        "class_name": "TIdUDPServer",
+        "compiled_vmt": 4312368,
+        "kind": "vmt",
+        "native_vmt": 5974500,
+        "slot": 72,
+        "width": 164
+      },
+      "native_padding": "",
+      "native_sha256": "4a6b0099ed8b40a548c5a24374ec02cf2405fd9f634de1351a53f4e96ef5c53c",
+      "native_upper": 5975136,
+      "size": 32,
+      "source": {
+        "declaration": "procedure TIdUDPServer.DoUDPRead(AData: TStream; ABinding: TIdSocketHandle);",
+        "end_line": 116,
+        "file": "IdUDPServer.pas",
+        "first_line": 109
+      },
+      "source_path": "pascal-network-indy-20261115/IdUDPServer.pas",
+      "symbol": "IdUDPServer.TIdUDPServer.DoUDPRead",
+      "va": 5975104
+    }
+  ]
+}
