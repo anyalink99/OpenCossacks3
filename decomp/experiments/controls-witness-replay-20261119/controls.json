@@ -1,0 +1,2608 @@
+{
+  "cli": {
+    "one": {
+      "plan_sha256": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+      "bindings": 3,
+      "witnessed": 3,
+      "verdicts": 1,
+      "gaps": []
+    },
+    "two": {
+      "plan_sha256": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+      "bindings": 16,
+      "witnessed": 16,
+      "verdicts": 2,
+      "gaps": []
+    },
+    "queue": {
+      "plan_sha256": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+      "bindings": 132,
+      "witnessed": 77,
+      "verdicts": 49,
+      "gaps": []
+    }
+  },
+  "profile": {
+    "summary": {
+      "before": [
+        {
+          "rank": 2,
+          "bindings": 78,
+          "seconds": 0.9408495999959996,
+          "metadata_reads": 8,
+          "metadata_decodes": 8,
+          "file_read": 0.04511040000943467,
+          "json_decode": 0.6382348999759415,
+          "metadata_decode": 0.27748700001393445,
+          "image_seconds": 0.0008801999647403136
+        },
+        {
+          "rank": 18,
+          "bindings": 81,
+          "seconds": 0.917206800004351,
+          "metadata_reads": 8,
+          "metadata_decodes": 8,
+          "file_read": 0.04692470001464244,
+          "json_decode": 0.6136470000055851,
+          "metadata_decode": 0.27326049997645896,
+          "image_seconds": 0.0007250999333336949
+        }
+      ],
+      "after": [
+        {
+          "rank": 2,
+          "bindings": 78,
+          "seconds": 0.6460962999990443,
+          "metadata_reads": 8,
+          "metadata_decodes": 1,
+          "file_read": 0.044328400064841844,
+          "json_decode": 0.3795300000347197,
+          "metadata_decode": 0.03144649999740068,
+          "image_seconds": 0.0006913000397616997
+        },
+        {
+          "rank": 18,
+          "bindings": 81,
+          "seconds": 0.569073099992238,
+          "metadata_reads": 8,
+          "metadata_decodes": 0,
+          "file_read": 0.04479439998976886,
+          "json_decode": 0.3390703000331996,
+          "metadata_decode": 0.0,
+          "image_seconds": 0.0006740001554135233
+        }
+      ]
+    },
+    "samples": {
+      "before": [
+        [
+          {
+            "rank": 2,
+            "seconds": 0.9652635999955237,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0009877999982563779,
+                "decode_seconds": 0.009044699996593408
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.018108699994627386,
+                "decode_seconds": 0.2946925000142073
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00014029999147169292,
+                "decode_seconds": 8.319999324157834e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0001505999971413985,
+                "decode_seconds": 0.00035509999725036323
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0016136999911395833,
+                "decode_seconds": 0.024136999985785224
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.006051200020010583,
+                "decode_seconds": 0.08926069998415187
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0022278000105870888,
+                "decode_seconds": 0.03739349999523256
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00047870000707916915,
+                "decode_seconds": 0.0017634000105317682
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0013659999967785552,
+                "decode_seconds": 0.02067670000542421
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0014522999990731478,
+                "decode_seconds": 0.01854799999273382
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0011356000031810254,
+                "decode_seconds": 0.012482100006309338
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.008448600012343377,
+                "decode_seconds": 0.12098999999579974
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008736999880056828,
+                "decode_seconds": 0.00781029999780003
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0021397999953478575,
+                "decode_seconds": 0.0488607999868691
+              }
+            },
+            "image_seconds": 0.0010949999559670687,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.890483299997868,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0006216000037966296,
+                "decode_seconds": 0.01198840000142809
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.022561599995242432,
+                "decode_seconds": 0.27326049997645896
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.002443600009428337,
+                "decode_seconds": 0.025966800007154234
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.009414700034540147,
+                "decode_seconds": 0.09580460000142921
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0016680999979143962,
+                "decode_seconds": 0.02389749999565538
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00024589999520685524,
+                "decode_seconds": 0.0010199000098509714
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007866999949328601,
+                "decode_seconds": 0.016853000008268282
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0020819000055780634,
+                "decode_seconds": 0.011523699999088421
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009080000163521618,
+                "decode_seconds": 0.00962370001070667
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.007182999994256534,
+                "decode_seconds": 0.10369959998934064
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.001188700000056997,
+                "decode_seconds": 0.010460100005730055
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0022354999964591116,
+                "decode_seconds": 0.02954920000047423
+              }
+            },
+            "image_seconds": 0.0007081000949256122,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.8550572999956785,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0013693999935640022,
+                "decode_seconds": 0.011687100006383844
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.01805830000375863,
+                "decode_seconds": 0.24175119996652938
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00013540001236833632,
+                "decode_seconds": 7.789999654050916e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00028920000477228314,
+                "decode_seconds": 0.00038910000876057893
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0015642000071238726,
+                "decode_seconds": 0.03113209998991806
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.006816499982960522,
+                "decode_seconds": 0.1021883999928832
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.002224800016847439,
+                "decode_seconds": 0.031412800002726726
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00029370000993367285,
+                "decode_seconds": 0.0011263999913353473
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.001153099990915507,
+                "decode_seconds": 0.01597750000655651
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0008797000045888126,
+                "decode_seconds": 0.009052299996255897
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008970999770099297,
+                "decode_seconds": 0.011404900011257268
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.00805840000975877,
+                "decode_seconds": 0.10541760001797229
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009630999993532896,
+                "decode_seconds": 0.008775600013905205
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0022195000055944547,
+                "decode_seconds": 0.027629000003798865
+              }
+            },
+            "image_seconds": 0.0008801999647403136,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.923903100003372,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000824199989438057,
+                "decode_seconds": 0.009852300005150028
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.019626900015282445,
+                "decode_seconds": 0.26510099998267833
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0017818000196712092,
+                "decode_seconds": 0.029030200006673113
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.00884879998920951,
+                "decode_seconds": 0.08836499997414649
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0018213000003015622,
+                "decode_seconds": 0.026165899995248765
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0002783999952953309,
+                "decode_seconds": 0.001480300008552149
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008519000111846253,
+                "decode_seconds": 0.016536500013899058
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0010851999977603555,
+                "decode_seconds": 0.009550100003252737
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007330000080401078,
+                "decode_seconds": 0.009515599987935275
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.014031900005647913,
+                "decode_seconds": 0.1144641999999294
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010513000161154196,
+                "decode_seconds": 0.008243300006142817
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002029199997195974,
+                "decode_seconds": 0.030516899991198443
+              }
+            },
+            "image_seconds": 0.0007528000714955851,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.864503099990543,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0010230000043520704,
+                "decode_seconds": 0.011675400004605763
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.01845120002690237,
+                "decode_seconds": 0.2660184999986086
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0001686000032350421,
+                "decode_seconds": 8.469999011140317e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0001888000115286559,
+                "decode_seconds": 0.0005204000044614077
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0010221999982604757,
+                "decode_seconds": 0.022248199995374307
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.005561700032558292,
+                "decode_seconds": 0.08064109999395441
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.001520399993751198,
+                "decode_seconds": 0.02470630001334939
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00027370000316295773,
+                "decode_seconds": 0.001087199998437427
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.000786300006438978,
+                "decode_seconds": 0.016161499996087514
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0008848000143188983,
+                "decode_seconds": 0.009813199998461641
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008323000074597076,
+                "decode_seconds": 0.010314400002243929
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.009950499996193685,
+                "decode_seconds": 0.09628670000529382
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.001000400006887503,
+                "decode_seconds": 0.008690099988598377
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0021222000068519264,
+                "decode_seconds": 0.02476549999846611
+              }
+            },
+            "image_seconds": 0.0006416999240173027,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.8444308000034653,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0008333000005222857,
+                "decode_seconds": 0.014328999997815117
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.017261200031498447,
+                "decode_seconds": 0.24937620002310723
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0016449999820906669,
+                "decode_seconds": 0.026089299994055182
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.005977199994958937,
+                "decode_seconds": 0.08859069994650781
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.002006000024266541,
+                "decode_seconds": 0.026406500008306466
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00033090000215452164,
+                "decode_seconds": 0.0010744000028353184
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009139000030700117,
+                "decode_seconds": 0.01858249999349937
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0010352999961469322,
+                "decode_seconds": 0.010045800008811057
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.000977099989540875,
+                "decode_seconds": 0.010263900010613725
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.010251800020341761,
+                "decode_seconds": 0.10633680000319146
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0006972000119276345,
+                "decode_seconds": 0.008747999992920086
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0024113000108627602,
+                "decode_seconds": 0.03397569998924155
+              }
+            },
+            "image_seconds": 0.0006721000536344945,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.9408495999959996,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0007719999994151294,
+                "decode_seconds": 0.010512200009543449
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.018131099990569055,
+                "decode_seconds": 0.27748700001393445
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00012489999062381685,
+                "decode_seconds": 9.679999493528157e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0002066999877570197,
+                "decode_seconds": 0.0005128999910084531
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.001071700025931932,
+                "decode_seconds": 0.02505189999646973
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.007313699985388666,
+                "decode_seconds": 0.10749839997151867
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.002063000007183291,
+                "decode_seconds": 0.03042260000074748
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0004064999957336113,
+                "decode_seconds": 0.0015716000052634627
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.00081490000593476,
+                "decode_seconds": 0.020801499995286576
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.001106299998355098,
+                "decode_seconds": 0.011858800004119985
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0011794000020017847,
+                "decode_seconds": 0.011350999993737787
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.008974600015790202,
+                "decode_seconds": 0.10525599999527913
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009000999998534098,
+                "decode_seconds": 0.007910100001026876
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002045500004896894,
+                "decode_seconds": 0.027904100003070198
+              }
+            },
+            "image_seconds": 0.0009969000821001828,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.917206800004351,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0006685999978799373,
+                "decode_seconds": 0.010895499988691881
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.01820369997585658,
+                "decode_seconds": 0.28242680001130793
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0015096999850356951,
+                "decode_seconds": 0.02776869999070186
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.005305100043187849,
+                "decode_seconds": 0.0966657999670133
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0026032000023406,
+                "decode_seconds": 0.03419840001151897
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0002314000012120232,
+                "decode_seconds": 0.0011486000003060326
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009812000062083825,
+                "decode_seconds": 0.02027730000554584
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0009341000113636255,
+                "decode_seconds": 0.016654000006383285
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.001389900004141964,
+                "decode_seconds": 0.011303199993562885
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.007322000004933216,
+                "decode_seconds": 0.11311409999325406
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007673000072827563,
+                "decode_seconds": 0.009904699996695854
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0025170000008074567,
+                "decode_seconds": 0.029532400003517978
+              }
+            },
+            "image_seconds": 0.0008010998863028362,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.9908009999926435,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0007155000057537109,
+                "decode_seconds": 0.01298990000213962
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.01813769998261705,
+                "decode_seconds": 0.2892285999987507
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00013810000382363796,
+                "decode_seconds": 9.529999806545675e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00015810001059435308,
+                "decode_seconds": 0.00043509999522939324
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0014886999706504866,
+                "decode_seconds": 0.029491799999959767
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.006840599977294914,
+                "decode_seconds": 0.0965237999917008
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0024896000104490668,
+                "decode_seconds": 0.03177999999024905
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00036920000275131315,
+                "decode_seconds": 0.001236700001754798
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009942999895429239,
+                "decode_seconds": 0.020328800004790537
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0010856000008061528,
+                "decode_seconds": 0.010740500001702458
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008862999966368079,
+                "decode_seconds": 0.010064400004921481
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.00819469999987632,
+                "decode_seconds": 0.11288400000194088
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009396999957971275,
+                "decode_seconds": 0.008726899992325343
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002733000001171604,
+                "decode_seconds": 0.02924889999849256
+              }
+            },
+            "image_seconds": 0.0007075998873915523,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.9656482999998843,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0009807000024011359,
+                "decode_seconds": 0.010890999998082407
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 8,
+                "read_seconds": 0.01704220000829082,
+                "decode_seconds": 0.29886129997612443
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0014726999652339146,
+                "decode_seconds": 0.02697459999762941
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.007121200003894046,
+                "decode_seconds": 0.09409669997694436
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0018275000038556755,
+                "decode_seconds": 0.02540069998940453
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00021290000586304814,
+                "decode_seconds": 0.001093999992008321
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0029710000089835376,
+                "decode_seconds": 0.022957099994528107
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.001121000008424744,
+                "decode_seconds": 0.01256699999794364
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010217000090051442,
+                "decode_seconds": 0.014187600012519397
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.008668299997225404,
+                "decode_seconds": 0.12567710001894739
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0023006999981589615,
+                "decode_seconds": 0.011801600005128421
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002184800003306009,
+                "decode_seconds": 0.03265429999737535
+              }
+            },
+            "image_seconds": 0.0007250999333336949,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ]
+      ],
+      "after": [
+        [
+          {
+            "rank": 2,
+            "seconds": 0.6812499999941792,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.001560600008815527,
+                "decode_seconds": 0.010773100002552383
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 1,
+                "read_seconds": 0.01870599998801481,
+                "decode_seconds": 0.03144649999740068
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00012399999832268804,
+                "decode_seconds": 7.480000203941017e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0001697000116109848,
+                "decode_seconds": 0.00038080000376794487
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0017524999711895362,
+                "decode_seconds": 0.028155100022559054
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.0059086999972350895,
+                "decode_seconds": 0.08771060001163278
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0017955999792320654,
+                "decode_seconds": 0.030202600013581105
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00036389999149832875,
+                "decode_seconds": 0.001288400002522394
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010194999922532588,
+                "decode_seconds": 0.022209799994016066
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0011155999964103103,
+                "decode_seconds": 0.009648799998103641
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0005939999973634258,
+                "decode_seconds": 0.009534999990137294
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.010313299993867986,
+                "decode_seconds": 0.10692190000554547
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010567999997874722,
+                "decode_seconds": 0.008705699990969151
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0022142999951029196,
+                "decode_seconds": 0.03247689999989234
+              }
+            },
+            "image_seconds": 0.0006913000397616997,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.555863200002932,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000642699989839457,
+                "decode_seconds": 0.00961029999598395
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 0,
+                "read_seconds": 0.019164600016665645,
+                "decode_seconds": 0.0
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0024047000042628497,
+                "decode_seconds": 0.030502099994919263
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.0053641000122297555,
+                "decode_seconds": 0.082488200001535
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0017787000251701102,
+                "decode_seconds": 0.024659499991685152
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00031350000062957406,
+                "decode_seconds": 0.001043500000378117
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010172999900532886,
+                "decode_seconds": 0.020217599987518042
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0011188000062247738,
+                "decode_seconds": 0.010837900001206435
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.000875899990205653,
+                "decode_seconds": 0.01115130000107456
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.009212399992975406,
+                "decode_seconds": 0.11165730000357144
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.00098079998861067,
+                "decode_seconds": 0.008751099987421185
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0021622000058414415,
+                "decode_seconds": 0.027721999998902902
+              }
+            },
+            "image_seconds": 0.0006461997545557097,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.6000153000059072,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0006738000083714724,
+                "decode_seconds": 0.01054820000717882
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 1,
+                "read_seconds": 0.016154300014022738,
+                "decode_seconds": 0.0301298999984283
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00013220000255387276,
+                "decode_seconds": 7.680000271648169e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00015580000763293356,
+                "decode_seconds": 0.0003618000046117231
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.00125859999388922,
+                "decode_seconds": 0.022655599997960962
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.004921300016576424,
+                "decode_seconds": 0.08332299999892712
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.002566900016972795,
+                "decode_seconds": 0.026173900012508966
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00022799998987466097,
+                "decode_seconds": 0.0010254000080749393
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.00072080000245478,
+                "decode_seconds": 0.015819599997485057
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000899200007552281,
+                "decode_seconds": 0.009461499997996725
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0006751000037183985,
+                "decode_seconds": 0.009839399994234554
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.01283000000694301,
+                "decode_seconds": 0.10674309999740217
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007520999934058636,
+                "decode_seconds": 0.009319799995864742
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0023603000008733943,
+                "decode_seconds": 0.031065799994394183
+              }
+            },
+            "image_seconds": 0.0007175000500865281,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.6063144999934593,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000644800005829893,
+                "decode_seconds": 0.009304699997301213
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 0,
+                "read_seconds": 0.020551900001009926,
+                "decode_seconds": 0.0
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0014692000258946791,
+                "decode_seconds": 0.028388300008373335
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.005590399989159778,
+                "decode_seconds": 0.13710959996387828
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.002242399990791455,
+                "decode_seconds": 0.027115300021250732
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00034610000147949904,
+                "decode_seconds": 0.0018284999969182536
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008628000068711117,
+                "decode_seconds": 0.018157999991672114
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0009250000002793968,
+                "decode_seconds": 0.011019199999282137
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0011464999988675117,
+                "decode_seconds": 0.011070200009271502
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.00793689998681657,
+                "decode_seconds": 0.10764349998498801
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010033999860752374,
+                "decode_seconds": 0.0083087999955751
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002074999996693805,
+                "decode_seconds": 0.026798099992447533
+              }
+            },
+            "image_seconds": 0.0006740001554135233,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.6460962999990443,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0008591999940108508,
+                "decode_seconds": 0.010817000002134591
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 1,
+                "read_seconds": 0.016944700008025393,
+                "decode_seconds": 0.03390379999473225
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00013889999536331743,
+                "decode_seconds": 0.00024510000366717577
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0001863999932538718,
+                "decode_seconds": 0.0004886000097030774
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0011430999875301495,
+                "decode_seconds": 0.024127499986207113
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.005781299958471209,
+                "decode_seconds": 0.13766139998915605
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0015386000013677403,
+                "decode_seconds": 0.02412200000253506
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0002919999969890341,
+                "decode_seconds": 0.0010494000016478822
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008862999966368079,
+                "decode_seconds": 0.01818009999988135
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0009475000115344301,
+                "decode_seconds": 0.009431900005438365
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0008947000023908913,
+                "decode_seconds": 0.010008800003561191
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.008007200012798421,
+                "decode_seconds": 0.10049620000063442
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009692999883554876,
+                "decode_seconds": 0.008297299995319918
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002226399999926798,
+                "decode_seconds": 0.02596129999437835
+              }
+            },
+            "image_seconds": 0.0006799000257160515,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.532269900009851,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000738300004741177,
+                "decode_seconds": 0.010130800001206808
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 0,
+                "read_seconds": 0.016552400004002266,
+                "decode_seconds": 0.0
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0015986000071279705,
+                "decode_seconds": 0.02202979999128729
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.005202000000281259,
+                "decode_seconds": 0.08274060000258032
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0017368999979225919,
+                "decode_seconds": 0.025024800008395687
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0002710999979171902,
+                "decode_seconds": 0.001086599993868731
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0012306999997235835,
+                "decode_seconds": 0.018498200006433763
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0010270000057062134,
+                "decode_seconds": 0.011786200004280545
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009116000146605074,
+                "decode_seconds": 0.011126199999125674
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.007948399987071753,
+                "decode_seconds": 0.09627419998287223
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007319999858736992,
+                "decode_seconds": 0.008109599992167205
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002631499999552034,
+                "decode_seconds": 0.02478359999076929
+              }
+            },
+            "image_seconds": 0.0008619999862276018,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.6204176000028383,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0008411000017076731,
+                "decode_seconds": 0.010832600004505366
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 1,
+                "read_seconds": 0.022451099983300082,
+                "decode_seconds": 0.031280299997888505
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00021189999824855477,
+                "decode_seconds": 7.910000567790121e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00019219999376218766,
+                "decode_seconds": 0.0003446999908192083
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0009892999951262027,
+                "decode_seconds": 0.021639299986418337
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.005900800024392083,
+                "decode_seconds": 0.08899870001187082
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.0017133000219473615,
+                "decode_seconds": 0.02957889999379404
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00023260001034941524,
+                "decode_seconds": 0.0011515999940456823
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010184999991906807,
+                "decode_seconds": 0.01811769999039825
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0011158999986946583,
+                "decode_seconds": 0.010609499993734062
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0006154000002425164,
+                "decode_seconds": 0.010494599991943687
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.009038999982294627,
+                "decode_seconds": 0.10889609999139793
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.000676499999826774,
+                "decode_seconds": 0.007916200018371455
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0027744000108214095,
+                "decode_seconds": 0.031217600000672974
+              }
+            },
+            "image_seconds": 0.0007695998210692778,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.7076383000094211,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0006070000090403482,
+                "decode_seconds": 0.014555399990058504
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 0,
+                "read_seconds": 0.01880610000807792,
+                "decode_seconds": 0.0
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.002518600012990646,
+                "decode_seconds": 0.03314599998702761
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.006166899998788722,
+                "decode_seconds": 0.08948730000702199
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.003309500010800548,
+                "decode_seconds": 0.08717699999397155
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000779200010583736,
+                "decode_seconds": 0.001829500004532747
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010198999952990562,
+                "decode_seconds": 0.02140569999755826
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00129489999380894,
+                "decode_seconds": 0.013065299994195811
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009352999913971871,
+                "decode_seconds": 0.011158900000737049
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.008923600005800836,
+                "decode_seconds": 0.11726069998985622
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0012335999927017838,
+                "decode_seconds": 0.015726399986306205
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.006466899998486042,
+                "decode_seconds": 0.04090520000318065
+              }
+            },
+            "image_seconds": 0.0008438997756456956,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ],
+        [
+          {
+            "rank": 2,
+            "seconds": 0.6880036999937147,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000818600005004555,
+                "decode_seconds": 0.013380999997025356
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 1,
+                "read_seconds": 0.017582800006493926,
+                "decode_seconds": 0.03523069999937434
+              },
+              "decomp/experiments/asset-resources-88/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0001323999895248562,
+                "decode_seconds": 9.969998791348189e-05
+              },
+              "decomp/experiments/script-services-91/targets.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.00040830000943969935,
+                "decode_seconds": 0.0004484000091906637
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0012434000236680731,
+                "decode_seconds": 0.022678599998471327
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.0056235999800264835,
+                "decode_seconds": 0.0855293999920832
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.001758100013830699,
+                "decode_seconds": 0.024787699992884882
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0002125000028172508,
+                "decode_seconds": 0.0011687999940477312
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007912000000942498,
+                "decode_seconds": 0.01695459998154547
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0018239000055473298,
+                "decode_seconds": 0.010363699999288656
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007735000108368695,
+                "decode_seconds": 0.011536899997736327
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.008315900005982257,
+                "decode_seconds": 0.1686356000136584
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0007243000000016764,
+                "decode_seconds": 0.008935099991504103
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.002440199998090975,
+                "decode_seconds": 0.027106900000944734
+              }
+            },
+            "image_seconds": 0.0006707998982165009,
+            "image_reads": 340,
+            "bindings": 78,
+            "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+          },
+          {
+            "rank": 18,
+            "seconds": 0.569073099992238,
+            "files": {
+              "decomp/experiments/official-vcl-142/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0006001000001560897,
+                "decode_seconds": 0.011164800002006814
+              },
+              "decomp/reference/delphi_metadata.json": {
+                "reads": 8,
+                "decodes": 0,
+                "read_seconds": 0.017270900003495626,
+                "decode_seconds": 0.0
+              },
+              "decomp/experiments/fast-classes-103/proof.json": {
+                "reads": 5,
+                "decodes": 5,
+                "read_seconds": 0.0012334999773884192,
+                "decode_seconds": 0.026921400014543906
+              },
+              "decomp/experiments/official-vcl-107/proof.json": {
+                "reads": 13,
+                "decodes": 13,
+                "read_seconds": 0.00520779998623766,
+                "decode_seconds": 0.0912835999915842
+              },
+              "decomp/experiments/fast-vcl-109/proof.json": {
+                "reads": 3,
+                "decodes": 3,
+                "read_seconds": 0.002091399990604259,
+                "decode_seconds": 0.02762030001031235
+              },
+              "decomp/experiments/fast-sysutils-106/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.0003200999926775694,
+                "decode_seconds": 0.001160400002845563
+              },
+              "decomp/experiments/official-vcl-110/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0009504000045126304,
+                "decode_seconds": 0.017152200001874007
+              },
+              "decomp/experiments/official-vcl-114/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.000916799996048212,
+                "decode_seconds": 0.010813600005349144
+              },
+              "decomp/experiments/fast-vcl-117/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010710000060498714,
+                "decode_seconds": 0.01075650000711903
+              },
+              "decomp/experiments/official-vcl-121/proof.json": {
+                "reads": 4,
+                "decodes": 4,
+                "read_seconds": 0.007866800006013364,
+                "decode_seconds": 0.10409910000453237
+              },
+              "decomp/experiments/fast-rtl-123/proof.json": {
+                "reads": 2,
+                "decodes": 2,
+                "read_seconds": 0.0010129000002052635,
+                "decode_seconds": 0.009009100002003834
+              },
+              "decomp/experiments/official-vcl-124/proof.json": {
+                "reads": 1,
+                "decodes": 1,
+                "read_seconds": 0.004241000002366491,
+                "decode_seconds": 0.029089299991028383
+              }
+            },
+            "image_seconds": 0.000651900059892796,
+            "image_reads": 325,
+            "bindings": 81,
+            "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        ]
+      ]
+    }
+  },
+  "changes": {
+    "intact": [
+      {
+        "bindings": {
+          "4207088": [
+            4212036,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4207532": [
+            4212492,
+            "historical_explicit_ABI System.@IsClass"
+          ],
+          "4207644": [
+            4212604,
+            "frozen verifier operand in Controls.TWinControl.SetUseDockManager"
+          ],
+          "4208004": [
+            4212972,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4208084": [
+            4213052,
+            "frozen verifier operand in System.TObject.Destroy"
+          ],
+          "4208092": [
+            4213060,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4208108": [
+            4213076,
+            "frozen verifier operand in System.TObject.Destroy"
+          ],
+          "4209132": [
+            4214100,
+            "frozen verifier operand in ComCtrls.TIconOptions.Create"
+          ],
+          "4210744": [
+            4215808,
+            "frozen verifier operand in ComCtrls.TPageControl.InsertTab"
+          ],
+          "4210780": [
+            4215844,
+            "frozen verifier operand in StdCtrls.TCustomListBox.SetCount"
+          ],
+          "4210828": [
+            4215892,
+            "frozen verifier operand in Forms.TApplication.GetCurrentHelpFile"
+          ],
+          "4211448": [
+            4216512,
+            "frozen verifier operand in Menus.GetHotkey"
+          ],
+          "4211960": [
+            4217024,
+            "historical_explicit_ABI System.@LStrToPChar"
+          ],
+          "4215408": [
+            4222288,
+            "historical_explicit_ABI System.@DynArraySetLength"
+          ],
+          "4218400": [
+            4225760,
+            "frozen verifier operand in StdCtrls.TCustomListBox.SetCount"
+          ],
+          "4219388": [
+            4226652,
+            "frozen verifier operand in Classes.Point"
+          ],
+          "4221660": [
+            4229612,
+            "frozen verifier operand in ComCtrls.TCustomHotKey.AdjustHeight"
+          ],
+          "4221956": [
+            4229924,
+            "frozen verifier operand in Forms.TApplication.DoNormalizeTopMosts"
+          ],
+          "4221972": [
+            4229948,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "4222100": [
+            4230124,
+            "frozen verifier operand in Forms.TApplication.DoActionIdle"
+          ],
+          "4222108": [
+            4230140,
+            "frozen verifier operand in Forms.TApplication.DoActionIdle"
+          ],
+          "4222308": [
+            4230396,
+            "frozen verifier operand in ComCtrls.TCustomHotKey.AdjustHeight"
+          ],
+          "4222364": [
+            4230444,
+            "frozen verifier operand in CommCtrl.ListView_SetColumnWidth"
+          ],
+          "4222524": [
+            4230660,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "4227696": [
+            4243080,
+            "frozen_proven_source_boundary SysUtils.AnsiLowerCase"
+          ],
+          "4243296": [
+            4263380,
+            "frozen_proven_source_boundary SysUtils.Exception.Create"
+          ],
+          "4243484": [
+            4263568,
+            "frozen verifier operand in ComCtrls.TIconOptions.Create"
+          ],
+          "4285872": [
+            4334324,
+            "frozen verifier operand in Forms.ValidParentForm"
+          ],
+          "4285968": [
+            4334420,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4296044": [
+            4344708,
+            "frozen_proven_source_boundary Classes.TList.Destroy"
+          ],
+          "4296076": [
+            4344740,
+            "frozen verifier operand in Classes.TComponent.FreeNotification"
+          ],
+          "4296152": [
+            4344816,
+            "frozen verifier operand in Classes.TComponent.SetComponentIndex"
+          ],
+          "4296424": [
+            4345168,
+            "frozen verifier operand in Controls.FreeDeviceContexts"
+          ],
+          "4296516": [
+            4345260,
+            "frozen verifier operand in Classes.TComponent.SetComponentIndex"
+          ],
+          "4300740": [
+            4349404,
+            "existing_pinned_RTL_catalog Classes.TCollection.GetCount"
+          ],
+          "4331492": [
+            4383680,
+            "frozen_proven_source_boundary Classes.TComponent.Create"
+          ],
+          "4338516": [
+            4390624,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4341148": [
+            4392988,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4344040": [
+            4395880,
+            "frozen_proven_source_boundary Graphics.ColorToRGB"
+          ],
+          "4347408": [
+            4399212,
+            "frozen_proven_source_boundary Graphics.TBrush.GetHandle"
+          ],
+          "4355308": [
+            4407756,
+            "frozen_proven_source_boundary Graphics.TGraphic.Create"
+          ],
+          "4356188": [
+            4408636,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4357620": [
+            4410144,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4533728": [
+            4518020,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4555848": [
+            4525736,
+            "frozen_proven_source_boundary ComCtrls.TabControlError"
+          ],
+          "4633316": [
+            4561276,
+            "frozen_proven_source_boundary ComCtrls.TCustomListView.GetColumnFromTag"
+          ],
+          "4640444": [
+            4565212,
+            "frozen_proven_source_boundary ComCtrls.TToolButton.GetIndex"
+          ],
+          "4645364": [
+            4570132,
+            "frozen_proven_source_boundary ComCtrls.TToolBar.GetButton"
+          ],
+          "4645388": [
+            4570156,
+            "frozen_proven_source_boundary ComCtrls.TToolBar.GetButtonCount"
+          ],
+          "4726684": [
+            4621928,
+            "frozen_proven_source_boundary StdCtrls.TCustomEdit.Create"
+          ],
+          "4763076": [
+            4660620,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4784824": [
+            4679544,
+            "frozen verifier operand in Forms.TCustomForm.GetMonitor"
+          ],
+          "4802892": [
+            4697844,
+            "frozen_proven_source_boundary Forms.TScreen.ResetFonts"
+          ],
+          "4825868": [
+            4754916,
+            "frozen_proven_source_boundary Controls.TSiteList.AddSite"
+          ],
+          "4826012": [
+            4755060,
+            "frozen_proven_source_boundary Controls.TSiteList.GetTopSite"
+          ],
+          "4827972": [
+            4757016,
+            "frozen_proven_source_boundary Controls.IsSiteChildOfClient"
+          ],
+          "4836216": [
+            4765260,
+            "frozen_proven_source_boundary Controls.TControl.ClientToScreen"
+          ],
+          "4836260": [
+            4765304,
+            "frozen_proven_source_boundary Controls.TControl.ScreenToClient"
+          ],
+          "4837520": [
+            4766564,
+            "frozen_proven_source_boundary Controls.TControl.SetText"
+          ],
+          "4839100": [
+            4768128,
+            "frozen_proven_source_boundary Controls.TControl.UseRightToLeftReading"
+          ],
+          "4842080": [
+            4771056,
+            "frozen verifier operand in ComCtrls.TMonthCalendar.CMFontChanged"
+          ],
+          "4842132": [
+            4771108,
+            "frozen_proven_source_boundary Controls.TControl.CalcDockSizes"
+          ],
+          "4842244": [
+            4771220,
+            "frozen_proven_source_boundary Controls.TControl.UpdateBoundsRect"
+          ],
+          "4859228": [
+            4787796,
+            "frozen_proven_source_boundary Controls.TWinControl.GetVisibleDockClientCount"
+          ],
+          "4864556": [
+            4793124,
+            "frozen verifier operand in Forms.TCustomForm.GetMonitor"
+          ],
+          "4865328": [
+            4793896,
+            "frozen verifier operand in ComCtrls.TMonthCalendar.CMFontChanged"
+          ],
+          "4900372": [
+            4720100,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4912056": [
+            4731904,
+            "frozen_proven_source_boundary Menus.TMenuItem.GetCount"
+          ],
+          "4919216": [
+            4739156,
+            "frozen_proven_source_boundary Menus.TMenu.IsRightToLeft"
+          ],
+          "5002904": [
+            9420864,
+            "frozen verifier operand in Forms.TScreen.GetMonitorCount"
+          ],
+          "5003044": [
+            9421412,
+            "frozen verifier operand in ComCtrls.TCustomHotKey.AdjustHeight"
+          ],
+          "5003156": [
+            9421848,
+            "frozen verifier operand in Forms.TCustomForm.GetMonitor"
+          ],
+          "5003304": [
+            9422508,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "5003760": [
+            9424220,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "5008212": [
+            9437236,
+            "frozen verifier operand in Forms.TCustomForm.SetWindowToMonitor"
+          ],
+          "5008216": [
+            9437240,
+            "frozen verifier operand in Forms.TCustomForm.SetWindowToMonitor"
+          ],
+          "5008272": [
+            9437324,
+            "Controls.DragControl Self equality"
+          ],
+          "5008316": [
+            9437368,
+            "Controls.QualifyingSites TSiteList construction result"
+          ]
+        }
+      },
+      {
+        "bindings": {
+          "4207088": [
+            4212036,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4207532": [
+            4212492,
+            "historical_explicit_ABI System.@IsClass"
+          ],
+          "4207644": [
+            4212604,
+            "frozen verifier operand in Controls.TWinControl.SetUseDockManager"
+          ],
+          "4208004": [
+            4212972,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4208084": [
+            4213052,
+            "frozen verifier operand in System.TObject.Destroy"
+          ],
+          "4208092": [
+            4213060,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4208108": [
+            4213076,
+            "frozen verifier operand in System.TObject.Destroy"
+          ],
+          "4209132": [
+            4214100,
+            "frozen verifier operand in ComCtrls.TIconOptions.Create"
+          ],
+          "4210744": [
+            4215808,
+            "frozen verifier operand in ComCtrls.TPageControl.InsertTab"
+          ],
+          "4210780": [
+            4215844,
+            "frozen verifier operand in StdCtrls.TCustomListBox.SetCount"
+          ],
+          "4210828": [
+            4215892,
+            "frozen verifier operand in Forms.TApplication.GetCurrentHelpFile"
+          ],
+          "4211448": [
+            4216512,
+            "frozen verifier operand in Menus.GetHotkey"
+          ],
+          "4211960": [
+            4217024,
+            "historical_explicit_ABI System.@LStrToPChar"
+          ],
+          "4215408": [
+            4222288,
+            "historical_explicit_ABI System.@DynArraySetLength"
+          ],
+          "4218400": [
+            4225760,
+            "frozen verifier operand in StdCtrls.TCustomListBox.SetCount"
+          ],
+          "4219388": [
+            4226652,
+            "frozen verifier operand in Classes.Point"
+          ],
+          "4221660": [
+            4229612,
+            "frozen verifier operand in ComCtrls.TCustomHotKey.AdjustHeight"
+          ],
+          "4221956": [
+            4229924,
+            "frozen verifier operand in Forms.TApplication.DoNormalizeTopMosts"
+          ],
+          "4221972": [
+            4229948,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "4222100": [
+            4230124,
+            "frozen verifier operand in Forms.TApplication.DoActionIdle"
+          ],
+          "4222108": [
+            4230140,
+            "frozen verifier operand in Forms.TApplication.DoActionIdle"
+          ],
+          "4222308": [
+            4230396,
+            "frozen verifier operand in ComCtrls.TCustomHotKey.AdjustHeight"
+          ],
+          "4222364": [
+            4230444,
+            "frozen verifier operand in CommCtrl.ListView_SetColumnWidth"
+          ],
+          "4222524": [
+            4230660,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "4227696": [
+            4243080,
+            "frozen_proven_source_boundary SysUtils.AnsiLowerCase"
+          ],
+          "4243296": [
+            4263380,
+            "frozen_proven_source_boundary SysUtils.Exception.Create"
+          ],
+          "4243484": [
+            4263568,
+            "frozen verifier operand in ComCtrls.TIconOptions.Create"
+          ],
+          "4285872": [
+            4334324,
+            "frozen verifier operand in Forms.ValidParentForm"
+          ],
+          "4285968": [
+            4334420,
+            "frozen verifier operand in Classes.TThreadList.Create"
+          ],
+          "4296044": [
+            4344708,
+            "frozen_proven_source_boundary Classes.TList.Destroy"
+          ],
+          "4296076": [
+            4344740,
+            "frozen verifier operand in Classes.TComponent.FreeNotification"
+          ],
+          "4296152": [
+            4344816,
+            "frozen verifier operand in Classes.TComponent.SetComponentIndex"
+          ],
+          "4296424": [
+            4345168,
+            "frozen verifier operand in Controls.FreeDeviceContexts"
+          ],
+          "4296516": [
+            4345260,
+            "frozen verifier operand in Classes.TComponent.SetComponentIndex"
+          ],
+          "4300740": [
+            4349404,
+            "existing_pinned_RTL_catalog Classes.TCollection.GetCount"
+          ],
+          "4331492": [
+            4383680,
+            "frozen_proven_source_boundary Classes.TComponent.Create"
+          ],
+          "4338516": [
+            4390624,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4341148": [
+            4392988,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4344040": [
+            4395880,
+            "frozen_proven_source_boundary Graphics.ColorToRGB"
+          ],
+          "4347408": [
+            4399212,
+            "frozen_proven_source_boundary Graphics.TBrush.GetHandle"
+          ],
+          "4355308": [
+            4407756,
+            "frozen_proven_source_boundary Graphics.TGraphic.Create"
+          ],
+          "4356188": [
+            4408636,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4357620": [
+            4410144,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4533728": [
+            4518020,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4555848": [
+            4525736,
+            "frozen_proven_source_boundary ComCtrls.TabControlError"
+          ],
+          "4633316": [
+            4561276,
+            "frozen_proven_source_boundary ComCtrls.TCustomListView.GetColumnFromTag"
+          ],
+          "4640444": [
+            4565212,
+            "frozen_proven_source_boundary ComCtrls.TToolButton.GetIndex"
+          ],
+          "4645364": [
+            4570132,
+            "frozen_proven_source_boundary ComCtrls.TToolBar.GetButton"
+          ],
+          "4645388": [
+            4570156,
+            "frozen_proven_source_boundary ComCtrls.TToolBar.GetButtonCount"
+          ],
+          "4726684": [
+            4621928,
+            "frozen_proven_source_boundary StdCtrls.TCustomEdit.Create"
+          ],
+          "4763076": [
+            4660620,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4784824": [
+            4679544,
+            "frozen verifier operand in Forms.TCustomForm.GetMonitor"
+          ],
+          "4802892": [
+            4697844,
+            "frozen_proven_source_boundary Forms.TScreen.ResetFonts"
+          ],
+          "4825868": [
+            4754916,
+            "frozen_proven_source_boundary Controls.TSiteList.AddSite"
+          ],
+          "4826012": [
+            4755060,
+            "frozen_proven_source_boundary Controls.TSiteList.GetTopSite"
+          ],
+          "4827972": [
+            4757016,
+            "frozen_proven_source_boundary Controls.IsSiteChildOfClient"
+          ],
+          "4836216": [
+            4765260,
+            "frozen_proven_source_boundary Controls.TControl.ClientToScreen"
+          ],
+          "4836260": [
+            4765304,
+            "frozen_proven_source_boundary Controls.TControl.ScreenToClient"
+          ],
+          "4837520": [
+            4766564,
+            "frozen_proven_source_boundary Controls.TControl.SetText"
+          ],
+          "4839100": [
+            4768128,
+            "frozen_proven_source_boundary Controls.TControl.UseRightToLeftReading"
+          ],
+          "4842080": [
+            4771056,
+            "frozen verifier operand in ComCtrls.TMonthCalendar.CMFontChanged"
+          ],
+          "4842132": [
+            4771108,
+            "frozen_proven_source_boundary Controls.TControl.CalcDockSizes"
+          ],
+          "4842244": [
+            4771220,
+            "frozen_proven_source_boundary Controls.TControl.UpdateBoundsRect"
+          ],
+          "4859228": [
+            4787796,
+            "frozen_proven_source_boundary Controls.TWinControl.GetVisibleDockClientCount"
+          ],
+          "4864556": [
+            4793124,
+            "frozen verifier operand in Forms.TCustomForm.GetMonitor"
+          ],
+          "4865328": [
+            4793896,
+            "frozen verifier operand in ComCtrls.TMonthCalendar.CMFontChanged"
+          ],
+          "4900372": [
+            4720100,
+            "matching VMT class, instance size and relocated reference"
+          ],
+          "4912056": [
+            4731904,
+            "frozen_proven_source_boundary Menus.TMenuItem.GetCount"
+          ],
+          "4919216": [
+            4739156,
+            "frozen_proven_source_boundary Menus.TMenu.IsRightToLeft"
+          ],
+          "5002904": [
+            9420864,
+            "frozen verifier operand in Forms.TScreen.GetMonitorCount"
+          ],
+          "5003044": [
+            9421412,
+            "frozen verifier operand in ComCtrls.TCustomHotKey.AdjustHeight"
+          ],
+          "5003156": [
+            9421848,
+            "frozen verifier operand in Forms.TCustomForm.GetMonitor"
+          ],
+          "5003304": [
+            9422508,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "5003760": [
+            9424220,
+            "frozen verifier operand in Dialogs.CenterWindow"
+          ],
+          "5008212": [
+            9437236,
+            "frozen named allocation in InitControls: Forms.Application"
+          ],
+          "5008216": [
+            9437240,
+            "frozen named allocation in InitControls: Forms.Screen"
+          ],
+          "5008244": [
+            9437296,
+            "frozen named allocation in InitControls: Controls.Mouse"
+          ],
+          "5008256": [
+            9437308,
+            "Controls.WindowAtom AX store after GlobalAddAtomA"
+          ],
+          "5008258": [
+            9437310,
+            "Controls.ControlAtom AX store after GlobalAddAtomA"
+          ],
+          "5008260": [
+            9437312,
+            "Controls.WindowAtomString string supplying GlobalAddAtomA"
+          ],
+          "5008264": [
+            9437316,
+            "Controls.ControlAtomString string supplying GlobalAddAtomA"
+          ]
+        }
+      }
+    ],
+    "cases": {
+      "intact": [
+        {
+          "bindings": 78,
+          "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+        },
+        {
+          "bindings": 81,
+          "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+        }
+      ],
+      "MAP address": [
+        {
+          "error": "MAP differs for DragObject"
+        },
+        {
+          "bindings": 81,
+          "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+        }
+      ],
+      "stored operand": [
+        {
+          "error": "DragObject receiver differs"
+        },
+        {
+          "bindings": 81,
+          "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+        }
+      ],
+      "absent owner": [
+        {
+          "bindings": 78,
+          "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+        },
+        {
+          "error": "Unknown witness extent"
+        }
+      ],
+      "Pascal witness": [
+        {
+          "error": "Drag source differs"
+        },
+        {
+          "bindings": 81,
+          "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+        }
+      ],
+      "source proof": [
+        {
+          "error": "No matching frozen body"
+        },
+        {
+          "error": "No matching frozen body"
+        }
+      ],
+      "metadata image hash": [
+        {
+          "error": "Native metadata changed"
+        },
+        {
+          "error": "Native metadata changed"
+        }
+      ],
+      "duplicate VMT owner": [
+        {
+          "error": "Class cell differs"
+        },
+        {
+          "error": "Class cell differs"
+        }
+      ],
+      "restored": [
+        {
+          "bindings": 78,
+          "sha256": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b"
+        },
+        {
+          "bindings": 81,
+          "sha256": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+        }
+      ]
+    },
+    "source_proof": "decomp\\experiments\\fast-classes-103\\proof.json",
+    "source_symbol": "Classes.TList.Destroy",
+    "class_name": "TFont"
+  },
+  "failed_group_queue": {
+    "plan_sha256": "69b0a83a1a0529f12c6717376a2b3b9bd336c79cb66e5711df7bc30a8c9e86c9",
+    "providers": [
+      {
+        "provider": "Controls group 2",
+        "error": "MAP differs for DragObject"
+      }
+    ],
+    "matches": 35,
+    "waiting": 12,
+    "ineligible": 2
+  }
+}
