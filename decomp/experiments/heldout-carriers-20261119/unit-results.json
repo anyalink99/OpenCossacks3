@@ -1,0 +1,133 @@
+{
+  "before": "aed3fbb9e649d1c57b694030819b6f438a751be1",
+  "after": "5a3c671303d40200ceb43f644818af2a2706a50e",
+  "flags": [
+    "-B",
+    "-Q",
+    "-GD",
+    "-Ebuild",
+    "-Nbuild",
+    "-U../lib",
+    "-$O+",
+    "-$R-",
+    "-$Q-",
+    "-$B-",
+    "--depends",
+    "Pilot.dpr"
+  ],
+  "selection": [
+    "src/pilot.dpr",
+    "src/coveragemath.dcu",
+    "lib/sysinit.dcu",
+    "lib/system.dcu"
+  ],
+  "staged_inputs": {
+    "bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+    "bin/RLINK32.DLL": "833364ab71da405335820b3c1eb731c1791c863a79a8b05f15ccef04a3ad7267",
+    "lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f",
+    "lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+    "src/CoverageMath.pas": "c808e85b4375a60a8dd6fbc6bafc3d5b9dc7391809753b156dfa98f2dc3ad9c9",
+    "src/Pilot.dpr": "b15c93999fa33832302ce0efd1d9a18fd0e2d259a3638c4056c83ebcbbc156a2"
+  },
+  "verifier_files": 17,
+  "receipt_sha256": "a9475170066feb55e7337af4d25e02a7f9297ffde48f4b5a0b54ce48e9dae66f",
+  "proofs": [
+    [
+      "CoverageMath.Lerp3",
+      4860928,
+      51,
+      "7e6dd9e7b01e929ef5e2f90009309e6c8fa3f12e3eb2e422bc303ee46cc8ab47"
+    ],
+    [
+      "CoverageMath.RotateYInPlace",
+      4864924,
+      70,
+      "9e93f168df1e58a01dae3d3a15e3bbcc66b73cf9e11c4ce560cf815358380b87"
+    ],
+    [
+      "CoverageMath.RotateY3",
+      4865072,
+      73,
+      "0986bbf5249fe7fb303f170650e5ba75661f6fdf900a3b100b1e1ba490548f27"
+    ],
+    [
+      "CoverageMath.RotateY4View",
+      4865148,
+      73,
+      "a83c2e5c66dcabcf0c95076bb955389578fbac6b1c344b7eb289290d970f5eb4"
+    ],
+    [
+      "CoverageMath.RotateZ3",
+      4865224,
+      73,
+      "e9c1bb900247dac6e6b0af6c7dd7968a623d226fe533be9e620cd4d3454a5f11"
+    ],
+    [
+      "CoverageMath.RotateX3",
+      4864996,
+      74,
+      "81a5a5764d91528f045383037048e7494f70b5f5cab4bd79593e8f1bb5b86e36"
+    ],
+    [
+      "CoverageMath.AddScaledDirection",
+      4859572,
+      97,
+      "9f121d3f79df5cc8f20783e773ac9ca1b7d95cb34a33879d83becccfba362f61"
+    ],
+    [
+      "CoverageMath.AddScaledPoint",
+      4859672,
+      106,
+      "348c45f7d74f53a29bca086d3357d12a3914207c228c7c7a3c994da4068323bb"
+    ],
+    [
+      "CoverageMath.LerpMatrix",
+      4860980,
+      259,
+      "c1b504e0a7ef65cf88f68149ad0aaeda9c2cd5b1a1ad2d2fc37be14feab93ce4"
+    ],
+    [
+      "CoverageMath.EqualMatrix",
+      4863848,
+      198,
+      "1168b85c91e51fe260fa60b58c288bb6b29f712764d93e29f610e42a225950e2"
+    ],
+    [
+      "CoverageMath.Cross3",
+      4860512,
+      50,
+      "2a182d0c64c0b1165557712480cc471b686306b26b92ba0137fb656f98fe422c"
+    ],
+    [
+      "CoverageMath.Cross4View",
+      4860728,
+      50,
+      "2a182d0c64c0b1165557712480cc471b686306b26b92ba0137fb656f98fe422c"
+    ],
+    [
+      "CoverageMath.Weighted3",
+      4859856,
+      58,
+      "bc349f56f3bf303776ddb35f5fab6affce038b535f82a1049930d9c58c725462"
+    ]
+  ],
+  "refusals": [
+    "src/CoverageMath.pas",
+    "lib/SYSTEM.DCU",
+    "lib/SYSINIT.DCU",
+    "higher-priority System.dcu",
+    "changed compiler directive",
+    "changed unit search order",
+    "changed proof",
+    "changed checker",
+    "changed Pilot.dll",
+    "changed Pilot.map"
+  ],
+  "reuse_compilations": 0,
+  "oracle_compilations": 2,
+  "seconds": {
+    "reconstruct_inputs": 1.0849419000005582,
+    "lookup": 0.00022360000002663583,
+    "fresh_compile_and_proof": 0.8865400000067893
+  }
+}

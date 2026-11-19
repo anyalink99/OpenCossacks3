@@ -1,0 +1,50 @@
+{
+  "nonce": "343194d2e733490d8042508a07f2d947",
+  "layers": 84,
+  "rows": 1193,
+  "artifacts": [
+    {
+      "key": "68dc427b74a03fb8aa78dffed36a1025b9a63472d36054741be90959075dcd6f",
+      "dll": "7db9f739994f38e867bfe75593dadf10267f3807b0393b961d848815b1fb21c1",
+      "map": "5a17ace8390f34575e292f7f82ee201b1bac43f3e939f17bd905d50fa3e5f654"
+    }
+  ],
+  "samples": [
+    {
+      "reuse": false,
+      "seconds": 11.181795200012857,
+      "builds": 84
+    },
+    {
+      "reuse": true,
+      "seconds": 0.1923811000015121,
+      "builds": 1
+    },
+    {
+      "reuse": true,
+      "seconds": 0.22580139999627136,
+      "builds": 1
+    },
+    {
+      "reuse": false,
+      "seconds": 11.203177400006098,
+      "builds": 84
+    },
+    {
+      "reuse": false,
+      "seconds": 11.287895400004345,
+      "builds": 84
+    },
+    {
+      "reuse": true,
+      "seconds": 0.19431089999852702,
+      "builds": 1
+    }
+  ],
+  "changed_artifact_misses": 2,
+  "address_vector_sha256": "5670dfa7a3bb6341da677e72814a5545dccb70e9f9c6cba29645754a59215def",
+  "median_seconds": {
+    "False": 11.203177400006098,
+    "True": 0.19431089999852702
+  }
+}
