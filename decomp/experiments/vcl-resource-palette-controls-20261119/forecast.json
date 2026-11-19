@@ -1,0 +1,82 @@
+{
+  "bodies": [
+    {
+      "native_sha256": "bd36f7edc366ad9668683f55e10f401ccf82cc580a683fa58e4933d57ffc5b9e",
+      "size": 690,
+      "source": {
+        "declaration": "procedure TBitmap.WriteStream(Stream: TStream; WriteSize: Boolean);\nconst\n  PalSize: array [Boolean] of Byte = (sizeof(TRGBQuad), sizeof(TRGBTriple));\nvar\n  Size, ColorCount: DWORD;\n  HeaderSize: DWORD;\n  BMF: TBitmapFileHeader;\n  Save: THandle;\n  BC: TBitmapCoreHeader;\n  Colors: array [Byte] of TRGBQuad;",
+        "end_line": 6398,
+        "file": "Graphics.pas",
+        "first_line": 6299
+      },
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TBitmap.WriteStream",
+      "va": 4425992
+    },
+    {
+      "native_sha256": "f9dda82f3160ae4390d49cf61e79c25398c3c6234210e1dc1418fb4ef80fe716",
+      "size": 181,
+      "source": {
+        "declaration": "procedure TCustomForm.SetActiveControl(Control: TWinControl);",
+        "end_line": 3789,
+        "file": "Forms.pas",
+        "first_line": 3772
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.SetActiveControl",
+      "va": 4683300
+    },
+    {
+      "native_sha256": "6e1c82554de6a9b16d8a937ad563ee8ec9b97aec18fc1b3fe0fdb037c3631450",
+      "size": 149,
+      "source": {
+        "declaration": "procedure TCustomGrid.SetFixedCols(Value: Integer);",
+        "end_line": 3726,
+        "file": "Grids.pas",
+        "first_line": 3714
+      },
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.SetFixedCols",
+      "va": 6219092
+    },
+    {
+      "native_sha256": "289667b95fa53a24201a7ef5313ba5879a07cb02eeaf46544c3b18838bce516e",
+      "size": 149,
+      "source": {
+        "declaration": "procedure TCustomGrid.SetFixedRows(Value: Integer);",
+        "end_line": 3738,
+        "file": "Grids.pas",
+        "first_line": 3726
+      },
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.SetFixedRows",
+      "va": 6219244
+    },
+    {
+      "native_sha256": "913040784d59f2d8465e165ae9a3c7df73defc068af63b4d3ab22bb5cf2cf156",
+      "size": 111,
+      "source": {
+        "declaration": "procedure TTabStrings.Clear;",
+        "end_line": 4117,
+        "file": "ComCtrls.pas",
+        "first_line": 4110
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTabStrings.Clear",
+      "va": 4525760
+    },
+    {
+      "native_sha256": "e286cd1d24e26da82b15ce4777c1c88929a954cd57396cb6318e154113b0d8af",
+      "size": 74,
+      "source": {
+        "declaration": "procedure TStringGridStrings.Insert(Index: Integer; const S: string);",
+        "end_line": 4984,
+        "file": "Grids.pas",
+        "first_line": 4979
+      },
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TStringGridStrings.Insert",
+      "va": 6226656
+    }
+  ]
+}
