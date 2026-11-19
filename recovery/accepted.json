@@ -417,6 +417,7 @@
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json": "decomp/experiments/vcl-menu-routing-registry-20261119/verify.py",
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
+    "decomp/experiments/vcl-notification-callers-20261119/proof.json": "decomp/experiments/vcl-notification-callers-20261119/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json": "decomp/experiments/vcl-resource-palette-controls-20261119/verify.py",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json": "decomp/experiments/vcl-retained-window-storage-20261119/verify.py",
@@ -860,6 +861,7 @@
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
+    "decomp/experiments/vcl-notification-callers-20261119/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json",
@@ -19624,6 +19626,20 @@
       "va": 4486344
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-notification-callers-20261119/proof.json",
+        "recovered/project.json:set431"
+      ],
+      "ranges": [
+        [
+          4486464,
+          4486502
+        ]
+      ],
+      "va": 4486464
+    },
+    {
       "indexed_ranges": [
         [
           4488000,
@@ -21433,6 +21449,25 @@
         ]
       ],
       "va": 4528116
+    },
+    {
+      "indexed_ranges": [
+        [
+          4528164,
+          4528275
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-notification-callers-20261119/proof.json",
+        "recovered/project.json:set431"
+      ],
+      "ranges": [
+        [
+          4528164,
+          4528275
+        ]
+      ],
+      "va": 4528164
     },
     {
       "indexed_ranges": [
@@ -35838,6 +35873,25 @@
         ]
       ],
       "va": 4680020
+    },
+    {
+      "indexed_ranges": [
+        [
+          4680144,
+          4680177
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-notification-callers-20261119/proof.json",
+        "recovered/project.json:set431"
+      ],
+      "ranges": [
+        [
+          4680144,
+          4680177
+        ]
+      ],
+      "va": 4680144
     },
     {
       "indexed_ranges": [
@@ -228532,11 +228586,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.90309075828641,
-    "full_proved_bytes": 1238485,
-    "indexed_bytes": 1166026,
-    "outside_index_bytes": 72459,
-    "unique_bodies": 12212,
-    "unique_indexed_bodies": 11411
+    "byte_percentage": 38.90789514949998,
+    "full_proved_bytes": 1238667,
+    "indexed_bytes": 1166170,
+    "outside_index_bytes": 72497,
+    "unique_bodies": 12215,
+    "unique_indexed_bodies": 11413
   }
 }
