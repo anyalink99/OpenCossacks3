@@ -1,0 +1,224 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4713160,
+      "declaration": "destructor TTntAppIdleEventControl.Destroy;",
+      "native_bound": 9308228,
+      "native_chunks": [],
+      "native_names": [
+        "TntForms.TTntAppIdleEventControl.Destroy"
+      ],
+      "native_sha256": "feafed82d5c14f37d45b055e9576b05133996bf80b2653d388f645f384dd5670",
+      "open_bindings": [
+        {
+          "compiled": 4758584,
+          "compiled_names": [
+            "tntforms.tntapplication"
+          ],
+          "kind": "image_memory",
+          "native": 9460904,
+          "native_names": [],
+          "offset": 13
+        },
+        {
+          "compiled": 4758584,
+          "compiled_names": [
+            "tntforms.tntapplication"
+          ],
+          "kind": "image_memory",
+          "native": 9460904,
+          "native_names": [],
+          "offset": 21
+        }
+      ],
+      "size": 56,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.TTntAppIdleEventControl.Destroy",
+      "va": 9308172
+    },
+    {
+      "anchors": [
+        [
+          4713160,
+          9308172
+        ],
+        [
+          4713932,
+          9308944
+        ]
+      ],
+      "compiled_va": 4713216,
+      "declaration": "procedure TTntAppIdleEventControl.OnIdle(Sender: TObject);",
+      "native_bound": 9308239,
+      "native_chunks": [],
+      "native_names": [],
+      "native_sha256": "ccc36d07e3a6714a438869d320966467481c7c552c57544a8802e1596380d20e",
+      "open_bindings": [
+        {
+          "compiled": 4758584,
+          "compiled_names": [
+            "tntforms.tntapplication"
+          ],
+          "kind": "image_memory",
+          "native": 9460904,
+          "native_names": [],
+          "offset": 1
+        },
+        {
+          "compiled": 4712472,
+          "compiled_names": [
+            "tntforms.ttntapplication.doidle"
+          ],
+          "kind": "relative_branch",
+          "native": 9307484,
+          "native_names": [],
+          "offset": 6
+        }
+      ],
+      "size": 11,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.TTntAppIdleEventControl.OnIdle",
+      "va": 9308228
+    },
+    {
+      "anchors": [
+        [
+          4713160,
+          9308172
+        ],
+        [
+          4713932,
+          9308944
+        ]
+      ],
+      "compiled_va": 4713796,
+      "declaration": "function GetMessageForNT(Code: Integer; wParam: Integer; lParam: Integer): LRESULT; stdcall;",
+      "native_bound": 9308901,
+      "native_chunks": [
+        {
+          "end": 9308901,
+          "start": 9308808
+        }
+      ],
+      "native_names": [],
+      "native_sha256": "664d77a396d955fe4c5d0133a47deb1d4cab0d96fb6e5033e3762f739b6cc09b",
+      "open_bindings": [
+        {
+          "compiled": 4751568,
+          "compiled_names": [
+            "tntforms.manualpeekmessagewithremove"
+          ],
+          "kind": "image_memory",
+          "native": 9419084,
+          "native_names": [],
+          "offset": 27
+        },
+        {
+          "compiled": 4758584,
+          "compiled_names": [
+            "tntforms.tntapplication"
+          ],
+          "kind": "image_memory",
+          "native": 9460904,
+          "native_names": [],
+          "offset": 39
+        },
+        {
+          "compiled": 4758584,
+          "compiled_names": [
+            "tntforms.tntapplication"
+          ],
+          "kind": "image_memory",
+          "native": 9460904,
+          "native_names": [],
+          "offset": 50
+        },
+        {
+          "compiled": 4713228,
+          "compiled_names": [
+            "tntforms.ttntapplication.processmessage"
+          ],
+          "kind": "relative_branch",
+          "native": 9308240,
+          "native_names": [],
+          "offset": 55
+        },
+        {
+          "compiled": 4758592,
+          "compiled_names": [
+            "tntforms.ntgetmessagehook"
+          ],
+          "kind": "image_memory",
+          "native": 9460912,
+          "native_names": [],
+          "offset": 75
+        }
+      ],
+      "size": 93,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.GetMessageForNT",
+      "va": 9308808
+    },
+    {
+      "anchors": [
+        [
+          4713160,
+          9308172
+        ],
+        [
+          4713932,
+          9308944
+        ]
+      ],
+      "compiled_va": 4713892,
+      "declaration": "procedure CreateGetMessageHookForNT;",
+      "native_bound": 9308944,
+      "native_chunks": [
+        {
+          "end": 9308944,
+          "start": 9308904
+        }
+      ],
+      "native_names": [
+        "TntForms.sub_008E0AE8"
+      ],
+      "native_sha256": "900e9ff7328193e59cc70f0b07f7f392e0d652a67daf667bf563fc7609cfdf92",
+      "open_bindings": [
+        {
+          "compiled": 4713796,
+          "compiled_names": [
+            "tntforms.getmessagefornt"
+          ],
+          "kind": "image_immediate",
+          "native": 9308808,
+          "native_names": [],
+          "offset": 9
+        },
+        {
+          "compiled": 4758592,
+          "compiled_names": [
+            "tntforms.ntgetmessagehook"
+          ],
+          "kind": "image_memory",
+          "native": 9460912,
+          "native_names": [],
+          "offset": 21
+        },
+        {
+          "compiled": 4758592,
+          "compiled_names": [
+            "tntforms.ntgetmessagehook"
+          ],
+          "kind": "image_memory",
+          "native": 9460912,
+          "native_names": [],
+          "offset": 27
+        }
+      ],
+      "size": 40,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.CreateGetMessageHookForNT",
+      "va": 9308904
+    }
+  ]
+}
