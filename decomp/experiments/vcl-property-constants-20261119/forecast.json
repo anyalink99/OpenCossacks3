@@ -1,0 +1,329 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TOpenPictureDialog",
+        "compiled_cell": 4485808,
+        "compiled_vmt": 4485620,
+        "index": -2147483648,
+        "native_cell": 4493652,
+        "native_vmt": 4493464,
+        "property": "Filter",
+        "property_type": [
+          10,
+          "String"
+        ],
+        "role": "stored",
+        "unit": "ExtDlgs",
+        "width": 208
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "8f45f7a1b3add68942dfcaf797fa8908c099bc4e1c079d5410d2126c2ae25216",
+      "native_upper": 4496632,
+      "size": 88,
+      "source": {
+        "declaration": "function TOpenPictureDialog.IsFilterStored: Boolean;",
+        "end_line": 283,
+        "file": "ExtDlgs.pas",
+        "first_line": 277
+      },
+      "source_path": "pascal-vcl-142/ExtDlgs.pas",
+      "symbol": "ExtDlgs.TOpenPictureDialog.IsFilterStored",
+      "va": 4496544
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4495335,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4510163,
+        "native_vmt": 4508996,
+        "property": "Style",
+        "property_type": [
+          3,
+          "TTabStyle"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "e038b0fdb023d70fbac555650bef50c59f25c0f315b900a1d11d04358bdc1ff9",
+      "native_upper": 4528708,
+      "size": 141,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetStyle(Value: TTabStyle);",
+        "end_line": 4433,
+        "file": "ComCtrls.pas",
+        "first_line": 4421
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetStyle",
+      "va": 4528564
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4495367,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4510195,
+        "native_vmt": 4508996,
+        "property": "TabHeight",
+        "property_type": [
+          1,
+          "Smallint"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "d2770d781ad178f80f11ab30ae3fd8c5e7a8fd8fa55a195e6e7b85d51a351149",
+      "native_upper": 4528880,
+      "size": 170,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetTabHeight(Value: Smallint);",
+        "end_line": 4444,
+        "file": "ComCtrls.pas",
+        "first_line": 4433
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetTabHeight",
+      "va": 4528708
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4495473,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4510301,
+        "native_vmt": 4508996,
+        "property": "TabPosition",
+        "property_type": [
+          3,
+          "TTabPosition"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "d6abd341b96aa054d227bce3df98dd55d098ffc54a0adfa75864de35db226dd3",
+      "native_upper": 4529064,
+      "size": 150,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetTabPosition(Value: TTabPosition);",
+        "end_line": 4462,
+        "file": "ComCtrls.pas",
+        "first_line": 4449
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetTabPosition",
+      "va": 4528912
+    },
+    {
+      "dispatch": {
+        "class_name": "TPageControl",
+        "compiled_cell": 4495545,
+        "compiled_vmt": 4494168,
+        "index": -2147483648,
+        "native_cell": 4510373,
+        "native_vmt": 4508996,
+        "property": "TabWidth",
+        "property_type": [
+          1,
+          "Smallint"
+        ],
+        "role": "set",
+        "unit": "ComCtrls",
+        "width": 636
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "9922fdd4568ddfdda367bed0e46bb4276348ac30013e3bec0856058d4a37add1",
+      "native_upper": 4529260,
+      "size": 196,
+      "source": {
+        "declaration": "procedure TCustomTabControl.SetTabWidth(Value: Smallint);\nvar\n  OldValue: Smallint;",
+        "end_line": 4482,
+        "file": "ComCtrls.pas",
+        "first_line": 4467
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.SetTabWidth",
+      "va": 4529064
+    },
+    {
+      "dispatch": {
+        "class_name": "TStaticText",
+        "compiled_cell": 4721988,
+        "compiled_vmt": 4721128,
+        "index": -2147483648,
+        "native_cell": 4617232,
+        "native_vmt": 4616372,
+        "property": "FocusControl",
+        "property_type": [
+          7,
+          "TWinControl"
+        ],
+        "role": "set",
+        "unit": "StdCtrls",
+        "width": 536
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "719b4d49a6b1b5d8288d4ca7089a933c1494e4f42ad8e4dfbdb34b9732c8dad3",
+      "native_upper": 4645156,
+      "size": 17,
+      "source": {
+        "declaration": "procedure TCustomStaticText.SetFocusControl(Value: TWinControl);",
+        "end_line": 5085,
+        "file": "StdCtrls.pas",
+        "first_line": 5079
+      },
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomStaticText.SetFocusControl",
+      "va": 4645136
+    },
+    {
+      "dispatch": {
+        "class_name": "TControlScrollBar",
+        "compiled_cell": 4756149,
+        "compiled_vmt": 4756068,
+        "index": -2147483648,
+        "native_cell": 4656165,
+        "native_vmt": 4656084,
+        "property": "ButtonSize",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 72
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "77ee859c19d9ba5cdcd37211ad6b213ad5be0ff43e4fc3ce5afa87d259fff043",
+      "native_upper": 4669708,
+      "size": 66,
+      "source": {
+        "declaration": "procedure TControlScrollBar.SetButtonSize(Value: Integer);\nconst\n  SysConsts: array[TScrollBarKind] of Integer = (SM_CXHSCROLL, SM_CXVSCROLL);\nvar\n  NewValue: Integer;",
+        "end_line": 1887,
+        "file": "Forms.pas",
+        "first_line": 1868
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.SetButtonSize",
+      "va": 4669640
+    },
+    {
+      "dispatch": {
+        "class_name": "TControlScrollBar",
+        "compiled_cell": 4756425,
+        "compiled_vmt": 4756068,
+        "index": -2147483648,
+        "native_cell": 4656441,
+        "native_vmt": 4656084,
+        "property": "Size",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 72
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "0772a378c74d3cb6267bdb1150ef278fea420ab3eba5019b693c3a7aa60ad782",
+      "native_upper": 4670024,
+      "size": 66,
+      "source": {
+        "declaration": "procedure TControlScrollBar.SetSize(Value: Integer);\nconst\n  SysConsts: array[TScrollBarKind] of Integer = (SM_CYHSCROLL, SM_CYVSCROLL);\nvar\n  NewValue: Integer;",
+        "end_line": 1959,
+        "file": "Forms.pas",
+        "first_line": 1940
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TControlScrollBar.SetSize",
+      "va": 4669956
+    },
+    {
+      "dispatch": {
+        "class_name": "TForm",
+        "compiled_cell": 4767579,
+        "compiled_vmt": 4765744,
+        "index": -2147483648,
+        "native_cell": 4663303,
+        "native_vmt": 4661468,
+        "property": "Scaled",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Forms",
+        "width": 760
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "868ea391b5f7d9940335b3dec197aba45bd54ca81cff37ec1ce5abd4d059b8d4",
+      "native_upper": 4680848,
+      "size": 46,
+      "source": {
+        "declaration": "procedure TCustomForm.SetScaled(Value: Boolean);",
+        "end_line": 3500,
+        "file": "Forms.pas",
+        "first_line": 3491
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.SetScaled",
+      "va": 4680800
+    },
+    {
+      "dispatch": {
+        "class_name": "TImage",
+        "compiled_cell": 4417577,
+        "compiled_vmt": 4417332,
+        "index": -2147483648,
+        "native_cell": 4461105,
+        "native_vmt": 4460860,
+        "property": "Anchors",
+        "property_type": [
+          6,
+          "TAnchors"
+        ],
+        "role": "stored",
+        "unit": "ExtCtrls",
+        "width": 384
+      },
+      "native_chunks": [
+        {
+          "end": 4763410,
+          "start": 4763388
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "858d0e5ce566fa2c33f78ea9716a03395497321a51cdbc7d185b7ff67be72184",
+      "native_upper": 4763412,
+      "size": 22,
+      "source": {
+        "declaration": "function TControl.IsAnchorsStored: Boolean;",
+        "end_line": 3338,
+        "file": "Controls.pas",
+        "first_line": 3333
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.IsAnchorsStored",
+      "va": 4763388
+    }
+  ]
+}
