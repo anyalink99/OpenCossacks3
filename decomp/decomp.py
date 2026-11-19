@@ -49,6 +49,10 @@ def main():
         from batch_recovery import main as batch
         return batch(args)
     if command == 'mixed':
+        if args[:1] == ['build']:
+            sys.path.insert(0,str(ROOT/'experiments/fixed-map-bindings-127'))
+            from mixed import main as build_mixed
+            return build_mixed(args, legacy_without_owner=True)
         from fixed_image_3ds_material import main as mixed
         return mixed(args)
     if command == 'reviewed':

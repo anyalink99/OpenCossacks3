@@ -1,9 +1,10 @@
 """Fixed-slot installer based on the pinned 3DS50 apply path.
 
-This version changes only the MAP lookup for named Pascal rows. Historical
-profiles and the strict replay/placement checks remain in their existing code.
+Named Pascal rows use proof-bound MAP lookups. The SetDown layer also owns
+its compiled DownMessage table. Historical replay/placement checks apply.
 """
 import sys
+from functools import partial
 from pathlib import Path
 from types import FunctionType
 
@@ -15,20 +16,35 @@ from fixed_image_3ds_material import (
 )
 from carrier_sources import compile_layer
 from map_binding import MapBindings
+import mixed_data_image
+import setdown_data
 
 
-def build_function(compile_fn=compile_pascal, assemble_fn=legacy.assemble):
-    def compile_project_layer(project, settings):
-        return compile_layer(project, settings, compile_fn, compile_pascal)
+def build_function(compile_fn=compile_pascal, assemble_fn=legacy.assemble, *, legacy_without_owner=False):
+    def apply_with_data(project, manifest, rebuilt, allow_changes):
+        owner = setdown_data.owner(manifest)
+        if owner is None and legacy_without_owner:
+            return legacy.apply_pascal(project, manifest, rebuilt, allow_changes), None
+        emitted = []
 
-    namespace = dict(globals(), compile_pascal=compile_project_layer)
-    apply = FunctionType(apply_pascal.__code__, namespace)
-    namespace['apply_pascal'] = apply
-    return FunctionType(
-        legacy.build_project.__code__,
-        dict(vars(legacy), apply_pascal=apply, assemble=assemble_fn),
-        argdefs=legacy.build_project.__defaults__,
-    )
+        def compile_project_layer(project, settings):
+            compiled = compile_layer(project, settings, compile_fn, compile_pascal)
+            if owner is not None and settings is owner:
+                emitted.append(setdown_data.emission(project, settings, compiled, allow_changes))
+            return compiled
+
+        namespace = dict(globals(), compile_pascal=compile_project_layer)
+        apply = FunctionType(apply_pascal.__code__, namespace)
+        namespace['apply_pascal'] = apply
+        coverage = apply(project, manifest, rebuilt, allow_changes)
+        if owner is None:
+            return coverage, None
+        # Commit the data only after the original installer accepted the setter.
+        (payload, report), = emitted
+        rebuilt[setdown_data.OFFSET:setdown_data.OFFSET+setdown_data.SIZE] = payload
+        return coverage, report
+
+    return partial(mixed_data_image.build_project, apply_pascal=apply_with_data, assemble=assemble_fn)
 
 
 def apply_pascal(project, manifest, rebuilt, allow_changes):

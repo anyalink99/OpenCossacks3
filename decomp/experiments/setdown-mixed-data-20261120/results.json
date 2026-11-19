@@ -1,0 +1,54 @@
+{
+  "scope": "one existing Pascal layer, no ASM or full checkpoint",
+  "installed_bodies_checked": 1,
+  "native_va": 9386480,
+  "file_offset": 5188592,
+  "full_ownership_layers": 451,
+  "results": {
+    "baseline": {
+      "output_sha256": "8d215b3f172283a1f52bb7e9943865361f1d92208f807f785cb5b0f4b7e970d1",
+      "emitted": "0304000002040000",
+      "body_sha256": "bf5166a8324d772f3e640683ada1b1b7db996a9aad9e370329776604515bf2e5",
+      "compiled_va": 5000752
+    },
+    "zero": {
+      "output_sha256": "8d215b3f172283a1f52bb7e9943865361f1d92208f807f785cb5b0f4b7e970d1",
+      "emitted": "0304000002040000",
+      "body_sha256": "bf5166a8324d772f3e640683ada1b1b7db996a9aad9e370329776604515bf2e5",
+      "compiled_va": 5000752
+    },
+    "distinct": {
+      "output_sha256": "8d215b3f172283a1f52bb7e9943865361f1d92208f807f785cb5b0f4b7e970d1",
+      "emitted": "0304000002040000",
+      "body_sha256": "bf5166a8324d772f3e640683ada1b1b7db996a9aad9e370329776604515bf2e5",
+      "compiled_va": 5000752
+    },
+    "cached_compiler": {
+      "events": [
+        "miss",
+        "hit"
+      ],
+      "corrupted_map": "recompiled"
+    },
+    "neighbor": {
+      "refusal": "outside DownMessage"
+    },
+    "unapproved_source_edit": {
+      "refusal": "Pascal source changed"
+    },
+    "swapped_source": {
+      "output_sha256": "b656f18b56c573f7ee4aa6ae8d3ae593d2a5cb5183b6b0380a69a070f131c45d",
+      "emitted": "0204000003040000",
+      "body_sha256": "bf5166a8324d772f3e640683ada1b1b7db996a9aad9e370329776604515bf2e5",
+      "compiled_va": 5000752
+    },
+    "changed_file_offsets": [
+      5188592,
+      5188596
+    ],
+    "overlap": {
+      "refusal": "overlaps a generated interval"
+    }
+  },
+  "source_credit": 0
+}
