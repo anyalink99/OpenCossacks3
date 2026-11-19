@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Восстановлены шесть тел чтения с BOM и загрузки строковых ресурсов TNT. [Доказательства](../decomp/experiments/tnt-stream-resource-20261119/README.md).
+
 19 ноября 2026. Восстановлены десять методов `TTntStringList` и `TTntFileStream.Destroy`. [Доказательства](../decomp/experiments/tnt-string-list-20261119/README.md).
 
 19 ноября 2026. Восстановлена классическая и тематическая отрисовка `TSpeedButton.Paint`. [Доказательства](../decomp/experiments/vcl-speed-button-paint-20261119/README.md).
