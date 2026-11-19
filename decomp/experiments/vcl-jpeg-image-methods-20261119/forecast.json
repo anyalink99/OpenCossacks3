@@ -1,0 +1,46 @@
+{
+  "bodies": [
+    {
+      "native_sha256": "92010fe7e4227e21995c1a638711d9dd2f3e4dd0b137764a62f2c993b245b743",
+      "size": 43,
+      "slot": 44,
+      "source": {
+        "declaration": "function TJPEGImage.GetWidth: Integer;",
+        "end_line": 1739,
+        "file": "jpeg.pas",
+        "first_line": 1726
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.GetWidth",
+      "va": 5062672
+    },
+    {
+      "native_sha256": "b0e6834e6201fa071e9aaf0b221dfc9016fddc20fb3a867b800acb423b391a14",
+      "size": 39,
+      "slot": 48,
+      "source": {
+        "declaration": "procedure TJPEGImage.ReadData(Stream: TStream);\nvar\n  Size: Longint;",
+        "end_line": 1778,
+        "file": "jpeg.pas",
+        "first_line": 1770
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.ReadData",
+      "va": 5062872
+    },
+    {
+      "native_sha256": "a0da7b4dc1c3e376ff589c6a9495f89695498161baa8161bb5a23f310c38739f",
+      "size": 31,
+      "slot": 20,
+      "source": {
+        "declaration": "procedure TJPEGImage.Draw(ACanvas: TCanvas; const Rect: TRect);",
+        "end_line": 1460,
+        "file": "jpeg.pas",
+        "first_line": 1455
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.Draw",
+      "va": 5061016
+    }
+  ]
+}

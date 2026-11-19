@@ -386,6 +386,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
+    "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json": "decomp/experiments/vcl-jpeg-image-methods-20261119/verify.py",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json": "decomp/experiments/vcl-listview-drag-images-20261118/verify.py",
     "decomp/experiments/vcl-listview-layout-20261118/proof.json": "decomp/experiments/vcl-listview-layout-20261118/verify.py",
@@ -804,6 +805,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
+    "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json",
     "decomp/experiments/vcl-listview-layout-20261118/proof.json",
@@ -59296,6 +59298,25 @@
     {
       "indexed_ranges": [
         [
+          5061016,
+          5061047
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
+        "recovered/project.json:set405"
+      ],
+      "ranges": [
+        [
+          5061016,
+          5061047
+        ]
+      ],
+      "va": 5061016
+    },
+    {
+      "indexed_ranges": [
+        [
           5061048,
           5061117
         ]
@@ -59372,6 +59393,25 @@
     {
       "indexed_ranges": [
         [
+          5062672,
+          5062715
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
+        "recovered/project.json:set405"
+      ],
+      "ranges": [
+        [
+          5062672,
+          5062715
+        ]
+      ],
+      "va": 5062672
+    },
+    {
+      "indexed_ranges": [
+        [
           5062732,
           5062763
         ]
@@ -59425,6 +59465,25 @@
         ]
       ],
       "va": 5062828
+    },
+    {
+      "indexed_ranges": [
+        [
+          5062872,
+          5062911
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
+        "recovered/project.json:set405"
+      ],
+      "ranges": [
+        [
+          5062872,
+          5062911
+        ]
+      ],
+      "va": 5062872
     },
     {
       "indexed_ranges": [
@@ -224476,11 +224535,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.49048029899328,
-    "full_proved_bytes": 1207284,
-    "indexed_bytes": 1153659,
+    "byte_percentage": 38.494250411542815,
+    "full_proved_bytes": 1207397,
+    "indexed_bytes": 1153772,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11953,
-    "unique_indexed_bodies": 11347
+    "unique_bodies": 11956,
+    "unique_indexed_bodies": 11350
   }
 }
