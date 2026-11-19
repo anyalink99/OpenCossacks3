@@ -1,0 +1,748 @@
+{
+  "rows": [
+    {
+      "symbol": "Controls.DoDragOver",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5008276,
+        "native_target": 9437328,
+        "before": [
+          "DragMessage",
+          "DragMsg"
+        ],
+        "remaining": [
+          "DragMessage",
+          "DragMsg"
+        ],
+        "excluded": [],
+        "instructions": [
+          {
+            "field_va": 4757844,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4757842,
+            "instruction": "mov edx, dword ptr [0x900090]",
+            "machine_bytes": "8b1590009000"
+          },
+          {
+            "field_va": 4757857,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4757856,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          },
+          {
+            "field_va": 4757866,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4757865,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          },
+          {
+            "field_va": 4757875,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4757873,
+            "instruction": "mov ecx, dword ptr [0x900090]",
+            "machine_bytes": "8b0d90009000"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Trace the value at 0x489952 to its consumer or writer to distinguish DragMessage, DragMsg.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)",
+      "seconds": 0.8874046999990242
+    },
+    {
+      "symbol": "Controls.GetDropCtl",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5008276,
+        "native_target": 9437328,
+        "before": [
+          "FDockRect",
+          "FDropAlign",
+          "FDropOnControl",
+          "FEraseDockRect",
+          "FDockClients",
+          "DragControl",
+          "DragStartPos",
+          "DragThreshold",
+          "ActiveDrag",
+          "DragImageList",
+          "NextCtl",
+          "TargetCtl",
+          "CtlIdx",
+          "DragCursor",
+          "Target",
+          "TargetHandle",
+          "DoErase"
+        ],
+        "remaining": [
+          "FDockRect",
+          "FDropAlign",
+          "FDropOnControl",
+          "FEraseDockRect",
+          "FDockClients",
+          "DragControl",
+          "DragStartPos",
+          "DragThreshold",
+          "ActiveDrag",
+          "DragImageList",
+          "DragCursor",
+          "Target",
+          "TargetHandle",
+          "DoErase"
+        ],
+        "excluded": [
+          {
+            "name": "NextCtl",
+            "line": 2581,
+            "reasons": [
+              "automatic local cannot supply the relocated static address of this direct operand"
+            ]
+          },
+          {
+            "name": "TargetCtl",
+            "line": 2582,
+            "reasons": [
+              "automatic local cannot supply the relocated static address of this direct operand"
+            ]
+          },
+          {
+            "name": "CtlIdx",
+            "line": 2583,
+            "reasons": [
+              "automatic local cannot supply the relocated static address of this direct operand"
+            ]
+          }
+        ],
+        "instructions": [
+          {
+            "field_va": 4757902,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4757901,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          },
+          {
+            "field_va": 4757967,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4757965,
+            "instruction": "mov edx, dword ptr [0x900090]",
+            "machine_bytes": "8b1590009000"
+          },
+          {
+            "field_va": 4757977,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4757976,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Trace the value at 0x48998d to its consumer or writer to distinguish FDockRect, FDropAlign, FDropOnControl, FEraseDockRect, FDockClients, DragControl, DragStartPos, DragThreshold, ActiveDrag, DragImageList, DragCursor, Target, TargetHandle, DoErase.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)",
+      "seconds": 0.8112252000137232
+    },
+    {
+      "symbol": "Controls.DragInit",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5008276,
+        "native_target": 9437328,
+        "before": [
+          "FMouseDeltaX",
+          "FMouseDeltaY",
+          "FDockRect",
+          "DragCapture",
+          "DragStartPos",
+          "DragSaveCursor",
+          "DragThreshold",
+          "ActiveDrag",
+          "DragImageList",
+          "QualifyingSites"
+        ],
+        "remaining": [
+          "FMouseDeltaX",
+          "FMouseDeltaY",
+          "FDockRect",
+          "DragCapture",
+          "DragStartPos",
+          "DragSaveCursor",
+          "DragThreshold",
+          "ActiveDrag",
+          "DragImageList",
+          "QualifyingSites"
+        ],
+        "excluded": [],
+        "instructions": [
+          {
+            "field_va": 4758778,
+            "effect": "write",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4758776,
+            "instruction": "mov dword ptr [0x900090], esi",
+            "machine_bytes": "893590009000"
+          },
+          {
+            "field_va": 4758783,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4758782,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          },
+          {
+            "field_va": 4758803,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4758802,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          },
+          {
+            "field_va": 4758836,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4758835,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          },
+          {
+            "field_va": 4759038,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4759037,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Trace the value at 0x489cf8 to its consumer or writer to distinguish FMouseDeltaX, FMouseDeltaY, FDockRect, DragCapture, DragStartPos, DragSaveCursor, DragThreshold, ActiveDrag, DragImageList, QualifyingSites.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)",
+      "seconds": 0.7842554000089876
+    },
+    {
+      "symbol": "Controls.CheckUndock",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5008276,
+        "native_target": 9437328,
+        "before": [
+          "DragMessage",
+          "FDragPos",
+          "FDropped",
+          "FHostDockSite",
+          "DragControl",
+          "DragCapture",
+          "DragSaveCursor",
+          "ActiveDrag",
+          "DragImageList",
+          "QualifyingSites",
+          "DragSave",
+          "DockObject",
+          "Accepted",
+          "DragMsg",
+          "TargetPos",
+          "ParentForm"
+        ],
+        "remaining": [
+          "DragMessage",
+          "FDragPos",
+          "FDropped",
+          "FHostDockSite",
+          "DragControl",
+          "DragCapture",
+          "DragSaveCursor",
+          "ActiveDrag",
+          "DragImageList",
+          "QualifyingSites",
+          "DragSave",
+          "DockObject",
+          "Accepted",
+          "DragMsg",
+          "TargetPos",
+          "ParentForm"
+        ],
+        "excluded": [],
+        "instructions": [
+          {
+            "field_va": 4759590,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4759589,
+            "instruction": "mov eax, dword ptr [0x900090]",
+            "machine_bytes": "a190009000"
+          },
+          {
+            "field_va": 4759668,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4759666,
+            "instruction": "mov edx, dword ptr [0x900090]",
+            "machine_bytes": "8b1590009000"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Trace the value at 0x48a025 to its consumer or writer to distinguish DragMessage, FDragPos, FDropped, FHostDockSite, DragControl, DragCapture, DragSaveCursor, ActiveDrag, DragImageList, QualifyingSites, DragSave, DockObject, Accepted, DragMsg, TargetPos, ParentForm.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)",
+      "seconds": 0.8860688999993727
+    },
+    {
+      "symbol": "Controls.CancelDrag",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5008276,
+        "native_target": 9437328,
+        "before": [
+          "DragControl"
+        ],
+        "remaining": [
+          "DragControl"
+        ],
+        "excluded": [],
+        "instructions": [
+          {
+            "field_va": 4760430,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4760428,
+            "instruction": "cmp dword ptr [0x900090], 0",
+            "machine_bytes": "833d9000900000"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Check the MAP cell and independent uses of DragControl.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)",
+      "seconds": 0.7953627999959281
+    },
+    {
+      "symbol": "Controls.TControl.SendDockNotification",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5008276,
+        "native_target": 9437328,
+        "before": [
+          "ClientMsg",
+          "MsgWParam",
+          "MsgLParam",
+          "FHostDockSite",
+          "NotifyRec"
+        ],
+        "remaining": [
+          "ClientMsg",
+          "MsgWParam",
+          "MsgLParam"
+        ],
+        "excluded": [
+          {
+            "name": "FHostDockSite",
+            "line": 656,
+            "reasons": [
+              "instance field cannot supply the relocated static address of this direct operand"
+            ]
+          },
+          {
+            "name": "NotifyRec",
+            "line": 3625,
+            "reasons": [
+              "automatic local cannot supply the relocated static address of this direct operand"
+            ]
+          }
+        ],
+        "instructions": [
+          {
+            "field_va": 4765424,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4765422,
+            "instruction": "cmp dword ptr [0x900090], 0",
+            "machine_bytes": "833d9000900000"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Trace the value at 0x48b6ee to its consumer or writer to distinguish ClientMsg, MsgWParam, MsgLParam.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)",
+      "seconds": 0.7593134000053396
+    },
+    {
+      "symbol": "Controls.DragMessage",
+      "probe": {
+        "status": "unresolved",
+        "compiled_target": 5008304,
+        "native_target": 9437356,
+        "before": [
+          "Source",
+          "Docking",
+          "DragMessage",
+          "ActiveDrag",
+          "DragRec",
+          "Handle"
+        ],
+        "remaining": [
+          "Source",
+          "Docking",
+          "DragMessage",
+          "ActiveDrag",
+          "DragRec",
+          "Handle"
+        ],
+        "excluded": [],
+        "instructions": [],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Inspect the archived refusal and source scope before naming a storage candidate.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6bb0 -> 009000ac (image_memory)",
+      "seconds": 0.3290687000117032
+    },
+    {
+      "symbol": "Controls.DragTo",
+      "probe": {
+        "status": "unresolved",
+        "reason": "Expected one implementation in the exact reference revision"
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6bb0 -> 009000ac (image_memory)",
+      "seconds": 0.2118571999890264
+    },
+    {
+      "symbol": "Controls.SetCaptureControl",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5001976,
+        "native_target": 9387796,
+        "before": [
+          "Site",
+          "TopParent",
+          "Handle"
+        ],
+        "remaining": [
+          "Site",
+          "TopParent",
+          "Handle"
+        ],
+        "excluded": [],
+        "instructions": [
+          {
+            "field_va": 4754663,
+            "effect": "write",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4754662,
+            "instruction": "mov dword ptr [0x8f3f14], eax",
+            "machine_bytes": "a3143f8f00"
+          },
+          {
+            "field_va": 4754696,
+            "effect": "write",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4754694,
+            "instruction": "mov dword ptr [0x8f3f14], ebx",
+            "machine_bytes": "891d143f8f00"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Trace the value at 0x488ce6 to its consumer or writer to distinguish Site, TopParent, Handle.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c52f8 -> 008f3f14 (image_memory)",
+      "seconds": 0.6547155000007479
+    },
+    {
+      "symbol": "Controls.TWinControl.IsControlMouseMsg",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5001976,
+        "native_target": 9387796,
+        "before": [
+          "Handle",
+          "Control",
+          "P"
+        ],
+        "remaining": [
+          "Handle"
+        ],
+        "excluded": [
+          {
+            "name": "Control",
+            "line": 6284,
+            "reasons": [
+              "automatic local cannot supply the relocated static address of this direct operand"
+            ]
+          },
+          {
+            "name": "P",
+            "line": 6285,
+            "reasons": [
+              "automatic local cannot supply the relocated static address of this direct operand"
+            ]
+          }
+        ],
+        "instructions": [
+          {
+            "field_va": 4783298,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4783296,
+            "instruction": "cmp dword ptr [0x8f3f14], 0",
+            "machine_bytes": "833d143f8f0000"
+          },
+          {
+            "field_va": 4783306,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4783305,
+            "instruction": "mov eax, dword ptr [0x8f3f14]",
+            "machine_bytes": "a1143f8f00"
+          },
+          {
+            "field_va": 4783317,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4783315,
+            "instruction": "mov ebx, dword ptr [0x8f3f14]",
+            "machine_bytes": "8b1d143f8f00"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Check the MAP cell and independent uses of Handle.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c52f8 -> 008f3f14 (image_memory)",
+      "seconds": 0.8276782999892021
+    },
+    {
+      "symbol": "Controls.TGraphicControl.Destroy",
+      "probe": {
+        "status": "candidate",
+        "compiled_target": 5001976,
+        "native_target": 9387796,
+        "before": [],
+        "remaining": [],
+        "excluded": [],
+        "instructions": [
+          {
+            "field_va": 4797909,
+            "effect": "read",
+            "access_bytes": 4,
+            "base": null,
+            "index": null,
+            "segment": null,
+            "scale": 1,
+            "instruction_va": 4797907,
+            "instruction": "cmp esi, dword ptr [0x8f3f14]",
+            "machine_bytes": "3b35143f8f00"
+          }
+        ],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Inspect the archived refusal and source scope before naming a storage candidate.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c52f8 -> 008f3f14 (image_memory)",
+      "seconds": 0.7947629999980563
+    },
+    {
+      "symbol": "Controls.TWinControl.CreateHandle",
+      "probe": {
+        "status": "unresolved",
+        "compiled_target": 5008258,
+        "native_target": 9437310,
+        "before": [
+          "FHandle",
+          "WindowAtom",
+          "ControlAtom",
+          "I"
+        ],
+        "remaining": [
+          "FHandle",
+          "WindowAtom",
+          "ControlAtom",
+          "I"
+        ],
+        "excluded": [],
+        "instructions": [],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Inspect the archived refusal and source scope before naming a storage candidate.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b82 -> 0090007e (image_memory)",
+      "seconds": 0.23336539999581873
+    },
+    {
+      "symbol": "Controls.TWinControl.WMDestroy",
+      "probe": {
+        "status": "unresolved",
+        "compiled_target": 5008258,
+        "native_target": 9437310,
+        "before": [
+          "FHandle",
+          "WindowAtom",
+          "ControlAtom"
+        ],
+        "remaining": [
+          "FHandle",
+          "WindowAtom",
+          "ControlAtom"
+        ],
+        "excluded": [],
+        "instructions": [],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Inspect the archived refusal and source scope before naming a storage candidate.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b82 -> 0090007e (image_memory)",
+      "seconds": 0.3535929999925429
+    },
+    {
+      "symbol": "Controls.DoneControls",
+      "probe": {
+        "status": "unresolved",
+        "compiled_target": 5008258,
+        "native_target": 9437310,
+        "before": [
+          "Mouse",
+          "WindowAtom",
+          "ControlAtom",
+          "WindowAtomString",
+          "ControlAtomString",
+          "CanvasList"
+        ],
+        "remaining": [
+          "Mouse",
+          "WindowAtom",
+          "ControlAtom",
+          "WindowAtomString",
+          "ControlAtomString",
+          "CanvasList"
+        ],
+        "excluded": [],
+        "instructions": [],
+        "shape_support": {},
+        "call_hint": null,
+        "next_trial": "Inspect the archived refusal and source scope before naming a storage candidate.",
+        "source_credit": 0
+      },
+      "previous_refusal": "unresolved_address_identity: 004c6b82 -> 0090007e (image_memory)",
+      "seconds": 0.2306317000038689
+    }
+  ],
+  "carrier_queue": {
+    "order": [
+      "decomp/experiments/official-vcl-142/verify.py"
+    ],
+    "reasons": {}
+  },
+  "seconds": 9.083762900001602
+}

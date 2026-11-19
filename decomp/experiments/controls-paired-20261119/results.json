@@ -1,0 +1,369 @@
+{
+  "selection_started_local": "2026-11-19T03:39:20.1572299+02:00",
+  "forecast_recorded": "2026-11-19T03:39:59.754808+02:00",
+  "family_timing_scope": "Per-family times cover completed prepare/strict commands; developer work, common initialization, guard calls and the failed first InitControls witness construction are separate and not attributed.",
+  "families": [
+    {
+      "rank": 12,
+      "arm": "selector",
+      "stratum": "large",
+      "forecast_bytes": 811,
+      "accepted_bytes": 811,
+      "stages": [
+        {
+          "stage": "first",
+          "seconds": 1.396487599995453,
+          "prepare_seconds": 1.1610674999974435,
+          "compile_launches": 1,
+          "end_local": "2026-11-19T03:42:48.320506+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DoDragOver",
+              "seconds": 0.010832200001459569,
+              "result": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+            },
+            {
+              "symbol": "Controls.GetDropCtl",
+              "seconds": 0.033603399991989136,
+              "result": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+            },
+            {
+              "symbol": "Controls.DragInit",
+              "seconds": 0.039112300000851974,
+              "result": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+            },
+            {
+              "symbol": "Controls.CheckUndock",
+              "seconds": 0.01789039999130182,
+              "result": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+            },
+            {
+              "symbol": "Controls.CancelDrag",
+              "seconds": 0.011877099997946061,
+              "result": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+            },
+            {
+              "symbol": "Controls.TControl.SendDockNotification",
+              "seconds": 0.017302799999015406,
+              "result": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+            }
+          ]
+        },
+        {
+          "stage": "retry",
+          "seconds": 0.9327504999964731,
+          "prepare_seconds": 0.6785563000012189,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:45:12.334100+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DoDragOver",
+              "seconds": 0.012509100008173846,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.GetDropCtl",
+              "seconds": 0.02334339999652002,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.DragInit",
+              "seconds": 0.026135800013435073,
+              "result": "unresolved_address_identity: 004c6ba0 -> 0090009c (image_immediate)"
+            },
+            {
+              "symbol": "Controls.CheckUndock",
+              "seconds": 0.016602499992586672,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.CancelDrag",
+              "seconds": 0.010383700006059371,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.TControl.SendDockNotification",
+              "seconds": 0.012627700009034015,
+              "result": "strict_pass"
+            }
+          ]
+        },
+        {
+          "stage": "targeted",
+          "seconds": 1.105846999998903,
+          "prepare_seconds": 0.7895019999996293,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:47:04.166100+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DragInit",
+              "seconds": 0.028149000005214475,
+              "result": "strict_pass"
+            }
+          ]
+        }
+      ],
+      "compiler_seconds": 0.4404402000072878,
+      "producer_receipt_sha256": "853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458",
+      "artifacts_sha256": {
+        "pascal-vcl-142/Controls.dcu": "b6ed205742e0e16759574cc5b49a79ea53dcf9869265e376414650c466239428",
+        "pascal-vcl-142/build/VCLProbe142.dll": "18a416c9806ec5cc8b106077fff74d41cb7719ba702fb54bd615f115ed8ee177",
+        "pascal-vcl-142/build/VCLProbe142.map": "3418992c2dc0babe3d75d534a94ec8defa03fe744504f0d3e184169340eb2b42"
+      },
+      "seconds_from_forecast_to_family_verdict": 424.41129183769226
+    },
+    {
+      "rank": 2,
+      "arm": "dependencies",
+      "stratum": "large",
+      "forecast_bytes": 803,
+      "accepted_bytes": 803,
+      "stages": [
+        {
+          "stage": "first",
+          "seconds": 1.4170106999954442,
+          "prepare_seconds": 1.090088700002525,
+          "compile_launches": 1,
+          "end_local": "2026-11-19T03:42:50.075427+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DragMessage",
+              "seconds": 0.015069700006279163,
+              "result": "unresolved_address_identity: 004c6bb0 -> 009000ac (image_memory)"
+            },
+            {
+              "symbol": "Controls.DragTo",
+              "seconds": 0.20384119999653194,
+              "result": "unresolved_address_identity: 004c6bb0 -> 009000ac (image_memory)"
+            }
+          ]
+        },
+        {
+          "stage": "retry",
+          "seconds": 0.9394775999971898,
+          "prepare_seconds": 0.6056672999984585,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:45:13.068847+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DragMessage",
+              "seconds": 0.012670099997194484,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.DragTo",
+              "seconds": 0.04908330000762362,
+              "result": "unresolved_address_identity: 004c6ba0 -> 0090009c (image_memory)"
+            }
+          ]
+        },
+        {
+          "stage": "targeted",
+          "seconds": 0.9757022999983747,
+          "prepare_seconds": 0.789535199990496,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:47:04.966614+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DragTo",
+              "seconds": 0.05495390000578482,
+              "result": "strict_pass"
+            }
+          ]
+        }
+      ],
+      "compiler_seconds": 0.3082009000063408,
+      "producer_receipt_sha256": "d363ca9ba02e0036849336c774b129c086e7bf8d1ec874fbee3aaa624f4bd61e",
+      "artifacts_sha256": {
+        "pascal-vcl-142/Controls.dcu": "d34b967b4946fb4e3aef54964ad36e0ff841deb1d73f5e63aaf7ed11a6a71f88",
+        "pascal-vcl-142/build/VCLProbe142.dll": "4456bf0fecdd34c95dcdd1fbd28f47985eaf3ae7f389e033a9f7914fa55dd95e",
+        "pascal-vcl-142/build/VCLProbe142.map": "8cf475d811978891e79c3442276a37c31a2afbfa55e1083c204f67568b5ff8eb"
+      },
+      "seconds_from_forecast_to_family_verdict": 425.21180605888367
+    },
+    {
+      "rank": 1,
+      "arm": "dependencies",
+      "stratum": "medium",
+      "forecast_bytes": 276,
+      "accepted_bytes": 276,
+      "stages": [
+        {
+          "stage": "first",
+          "seconds": 1.1990001000085613,
+          "prepare_seconds": 1.0580205000005662,
+          "compile_launches": 1,
+          "end_local": "2026-11-19T03:42:51.558153+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.SetCaptureControl",
+              "seconds": 0.010399400009191595,
+              "result": "unresolved_address_identity: 004c52f8 -> 008f3f14 (image_memory)"
+            },
+            {
+              "symbol": "Controls.TWinControl.IsControlMouseMsg",
+              "seconds": 0.019135199996526353,
+              "result": "unresolved_address_identity: 004c52f8 -> 008f3f14 (image_memory)"
+            },
+            {
+              "symbol": "Controls.TGraphicControl.Destroy",
+              "seconds": 0.013302899998961948,
+              "result": "unresolved_address_identity: 004035ec -> 00404954 (relative_branch)"
+            }
+          ]
+        },
+        {
+          "stage": "retry",
+          "seconds": 0.722693400006392,
+          "prepare_seconds": 0.5433573999907821,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:45:13.666904+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.SetCaptureControl",
+              "seconds": 0.010040099994512275,
+              "result": "unresolved_address_identity: 00498dc0 -> 00487898 (image_memory)"
+            },
+            {
+              "symbol": "Controls.TWinControl.IsControlMouseMsg",
+              "seconds": 0.014303899995866232,
+              "result": "unresolved_address_identity: 00406f60 -> 00408fd0 (relative_branch)"
+            },
+            {
+              "symbol": "Controls.TGraphicControl.Destroy",
+              "seconds": 0.0103957000101218,
+              "result": "strict_pass"
+            }
+          ]
+        },
+        {
+          "stage": "targeted",
+          "seconds": 0.8834762000042247,
+          "prepare_seconds": 0.613268799992511,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:47:05.693239+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.SetCaptureControl",
+              "seconds": 0.01384350001171697,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.TWinControl.IsControlMouseMsg",
+              "seconds": 0.017706300001009367,
+              "result": "strict_pass"
+            }
+          ]
+        }
+      ],
+      "compiler_seconds": 0.31054649999714456,
+      "producer_receipt_sha256": "5b306e11dadfd7b0a36962eca6e2909501635bad29c66c832a52861b2f4020f5",
+      "artifacts_sha256": {
+        "pascal-vcl-142/Controls.dcu": "564fcf78a3d608850ac947cbac0e3ebedce9b92c306a3ffe7f86ed11f25b392b",
+        "pascal-vcl-142/build/VCLProbe142.dll": "e2218ef60eb6d70457ff69cba754ebc3f9eada498825f64763fdb3a8bbb9e9f6",
+        "pascal-vcl-142/build/VCLProbe142.map": "0e38ffb3cb3668e336a4078f3b58f79866e0ba832f979dbef5392fe27eec48b6"
+      },
+      "seconds_from_forecast_to_family_verdict": 425.93843126296997
+    },
+    {
+      "rank": 18,
+      "arm": "selector",
+      "stratum": "medium",
+      "forecast_bytes": 336,
+      "accepted_bytes": 336,
+      "stages": [
+        {
+          "stage": "first",
+          "seconds": 1.0954943999968236,
+          "prepare_seconds": 0.9632497999991756,
+          "compile_launches": 1,
+          "end_local": "2026-11-19T03:42:52.911031+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.TWinControl.CreateHandle",
+              "seconds": 0.01574560000153724,
+              "result": "unresolved_address_identity: 004c6b82 -> 0090007e (image_memory)"
+            },
+            {
+              "symbol": "Controls.TWinControl.WMDestroy",
+              "seconds": 0.01311080000596121,
+              "result": "unresolved_address_identity: 004c6b82 -> 0090007e (image_memory)"
+            },
+            {
+              "symbol": "Controls.DoneControls",
+              "seconds": 0.01413739999406971,
+              "result": "unresolved_address_identity: 004c5828 -> 008fc6ac (image_memory)"
+            }
+          ]
+        },
+        {
+          "stage": "retry",
+          "seconds": 0.9884935000009136,
+          "prepare_seconds": 0.7510738999990281,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:46:56.705828+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.TWinControl.CreateHandle",
+              "seconds": 0.015860200001043268,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.TWinControl.WMDestroy",
+              "seconds": 0.018606400000862777,
+              "result": "strict_pass"
+            },
+            {
+              "symbol": "Controls.DoneControls",
+              "seconds": 0.014449700000113808,
+              "result": "unresolved_address_identity: 004c6b74 -> 00900070 (image_memory)"
+            }
+          ]
+        },
+        {
+          "stage": "targeted",
+          "seconds": 0.9726782000070671,
+          "prepare_seconds": 0.7962546999915503,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:47:06.489460+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DoneControls",
+              "seconds": 0.01215950000914745,
+              "result": "unresolved_address_identity: 004c6b74 -> 00900070 (image_memory)"
+            }
+          ]
+        },
+        {
+          "stage": "last",
+          "seconds": 0.8962615999917034,
+          "prepare_seconds": 0.6766116000071634,
+          "compile_launches": 0,
+          "end_local": "2026-11-19T03:47:39.958971+02:00",
+          "rows": [
+            {
+              "symbol": "Controls.DoneControls",
+              "seconds": 0.023927400005050004,
+              "result": "strict_pass"
+            }
+          ]
+        }
+      ],
+      "compiler_seconds": 0.29842700000153854,
+      "producer_receipt_sha256": "35e770886027f22b2b39077c8ccdaa7f61343c10526718ecd8cd7aa16274f1aa",
+      "artifacts_sha256": {
+        "pascal-vcl-142/Controls.dcu": "c95694e070ff9e1bacb13473a07636e5bfd3937dcbf5538544119f1f0cc192d0",
+        "pascal-vcl-142/build/VCLProbe142.dll": "ddcb14bc3a76d7c788f7bd00b5145b62a92cdf361e7ccdbe494f96bd6b53871f",
+        "pascal-vcl-142/build/VCLProbe142.map": "5faf63401b473c4ce16329df7f2397b16c6e0e605aaf0754b246ded6d3e65f06"
+      },
+      "seconds_from_forecast_to_family_verdict": 460.20416283607483
+    }
+  ],
+  "interrupted_preparation": {
+    "rank": 18,
+    "stage": "first retry",
+    "reason": "InitControls in the native game uses Unicor%.8X. The comparison expected the stock Delphi%.8X string. It stopped before per-body verdicts. Corrected by checking both full strings, each atom producer, API and MAP independently.",
+    "compiler_launches": 0,
+    "elapsed_seconds": null
+  }
+}
