@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Восстановлены 15 тел отрисовки, callbacks и диспетчеризации в `Menus`. [Доказательства](../decomp/experiments/vcl-menu-drawing-dispatch-20261119/README.md).
+
 19 ноября 2026. Восстановлены восемь функций путей и ошибок в `TntWindows` и `TntSysUtils`. [Доказательства](../decomp/experiments/tnt-file-helpers-20261119/README.md).
 
 19 ноября 2026. Восстановлены примитивы выделения и длины UTF‑16 и конструктор `TTntFileStream`. [Доказательства](../decomp/experiments/tnt-file-primitives-20261119/README.md).
