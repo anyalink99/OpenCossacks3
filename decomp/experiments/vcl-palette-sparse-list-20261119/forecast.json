@@ -1,0 +1,89 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4405168,
+        "bytes": "e8effeffff",
+        "caller": 4405052,
+        "caller_end": 4405213,
+        "prior_proof": "decomp/experiments/terra-graphics-probe/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4405034,
+          "start": 4404900
+        },
+        {
+          "end": 4405049,
+          "start": 4405041
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "5016d90a6024e38594f8a3a1e7514f394d2af0282d70ab673718a59c7928e5d6",
+      "native_upper": 4405052,
+      "size": 149,
+      "source": {
+        "declaration": "function SystemPaletteOverride(var Pal: TMaxLogPalette): Boolean;\nvar\n  DC: HDC;\n  SysPalSize: Integer;",
+        "end_line": 2891,
+        "file": "Graphics.pas",
+        "first_line": 2866
+      },
+      "symbol": "Graphics.SystemPaletteOverride",
+      "va": 4404900
+    },
+    {
+      "caller": {
+        "at": 6224708,
+        "bytes": "e82fffffff",
+        "caller": 6224668,
+        "caller_end": 6224718,
+        "prior_proof": "decomp/experiments/vcl-direct-call-closure-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6224666,
+          "start": 6224504
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "6b1bbf544027eb9b44abf95f0be672a28296404d26b696998e4dac274d8d39c5",
+      "native_upper": 6224668,
+      "size": 162,
+      "source": {
+        "declaration": "procedure TSparseList.Insert(Index: Integer; Item: Pointer);\nvar\n  i: Integer;",
+        "end_line": 4677,
+        "file": "Grids.pas",
+        "first_line": 4661
+      },
+      "symbol": "Grids.TSparseList.Insert",
+      "va": 6224504
+    },
+    {
+      "caller": {
+        "at": 6224360,
+        "bytes": "e883010000",
+        "caller": 6224324,
+        "caller_end": 6224381,
+        "prior_proof": "decomp/experiments/vcl-grid-mask-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6224869,
+          "start": 6224752
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "86d4a1f8c603d103da59d1ceaaee9181f9c45047a2507c893e12a5f13ebf51f9",
+      "native_upper": 6224872,
+      "size": 117,
+      "source": {
+        "declaration": "procedure TSparseList.Put(Index: Integer; Item: Pointer);",
+        "end_line": 4704,
+        "file": "Grids.pas",
+        "first_line": 4695
+      },
+      "symbol": "Grids.TSparseList.Put",
+      "va": 6224752
+    }
+  ]
+}
