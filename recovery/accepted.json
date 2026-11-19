@@ -381,6 +381,7 @@
     "decomp/experiments/vcl-control-alignment-20261118/proof.json": "decomp/experiments/vcl-control-alignment-20261118/verify.py",
     "decomp/experiments/vcl-control-dispatch-20261118/proof.json": "decomp/experiments/vcl-control-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-control-message-dispatch-20261118/proof.json": "decomp/experiments/vcl-control-message-dispatch-20261118/verify.py",
+    "decomp/experiments/vcl-control-retained-calls-20261119/proof.json": "decomp/experiments/vcl-control-retained-calls-20261119/verify.py",
     "decomp/experiments/vcl-control-utilities-20261119/proof.json": "decomp/experiments/vcl-control-utilities-20261119/verify.py",
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-control-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-controls-20261116/proof.json": "decomp/experiments/vcl-controls-20261116/verify.py",
@@ -831,6 +832,7 @@
     "decomp/experiments/vcl-control-alignment-20261118/proof.json",
     "decomp/experiments/vcl-control-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-control-message-dispatch-20261118/proof.json",
+    "decomp/experiments/vcl-control-retained-calls-20261119/proof.json",
     "decomp/experiments/vcl-control-utilities-20261119/proof.json",
     "decomp/experiments/vcl-control-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-controls-20261116/proof.json",
@@ -24435,6 +24437,29 @@
     {
       "indexed_ranges": [
         [
+          4547532,
+          4547668
+        ],
+        [
+          4547708,
+          4547711
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-control-retained-calls-20261119/proof.json",
+        "recovered/project.json:set438"
+      ],
+      "ranges": [
+        [
+          4547532,
+          4547711
+        ]
+      ],
+      "va": 4547532
+    },
+    {
+      "indexed_ranges": [
+        [
           4547712,
           4548010
         ],
@@ -30741,6 +30766,25 @@
       "va": 4626896
     },
     {
+      "indexed_ranges": [
+        [
+          4627268,
+          4627359
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-control-retained-calls-20261119/proof.json",
+        "recovered/project.json:set438"
+      ],
+      "ranges": [
+        [
+          4627268,
+          4627359
+        ]
+      ],
+      "va": 4627268
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
@@ -33328,6 +33372,25 @@
         ]
       ],
       "va": 4648540
+    },
+    {
+      "indexed_ranges": [
+        [
+          4648568,
+          4648660
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-control-retained-calls-20261119/proof.json",
+        "recovered/project.json:set438"
+      ],
+      "ranges": [
+        [
+          4648568,
+          4648660
+        ]
+      ],
+      "va": 4648568
     },
     {
       "indexed_ranges": [
@@ -228908,11 +228971,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.00591807578794,
-    "full_proved_bytes": 1242113,
-    "indexed_bytes": 1169108,
-    "outside_index_bytes": 73005,
-    "unique_bodies": 12231,
-    "unique_indexed_bodies": 11427
+    "byte_percentage": 39.01666122836272,
+    "full_proved_bytes": 1242475,
+    "indexed_bytes": 1169430,
+    "outside_index_bytes": 73045,
+    "unique_bodies": 12234,
+    "unique_indexed_bodies": 11430
   }
 }

@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свежий MAP, тип `TReader` и две подтверждённые привязки retained-вызовов позволили установить три метода VCL на 362 байта. [Перечень и доказательства](../decomp/experiments/vcl-control-retained-calls-20261119/README.md).
+
 19 ноября 2026. Свежий MAP, ресурсные строки, полная таблица направлений ListView и независимая привязка `TGlyphCache` подтвердили четыре метода на 393 байта. [Перечень и доказательства](../decomp/experiments/vcl-control-utilities-20261119/README.md).
 
 19 ноября 2026. Обратный вызов `InitWndProc`, класс `THintAction` и принятый прямой вызов пера подтвердили четыре тела на 757 байтов. [Окна и подсказки](../decomp/experiments/vcl-window-creation-hints-20261119/README.md) · [Перо](../decomp/experiments/vcl-pen-handle-owner-20261119/README.md).

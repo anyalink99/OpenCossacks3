@@ -1,0 +1,89 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4547952,
+        "bytes": "e857feffff",
+        "caller": 4547712,
+        "caller_end": 4548199,
+        "prior_proof": "decomp/experiments/vcl-extended-dispatch-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4547668,
+          "start": 4547532
+        },
+        {
+          "end": 4547711,
+          "start": 4547708
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "74300c5f27391eaca2af9b88cb1eb9c2e399c43ef78417d26955ef8cb0fe1f67",
+      "native_upper": 4547712,
+      "size": 179,
+      "source": {
+        "declaration": "procedure ReadCols;\n  var\n    Reader: TReader;",
+        "end_line": 13669,
+        "file": "ComCtrls.pas",
+        "first_line": 13618
+      },
+      "symbol": "ComCtrls.ReadCols",
+      "va": 4547532
+    },
+    {
+      "caller": {
+        "at": 4631024,
+        "bytes": "e84ff1ffff",
+        "caller": 4630984,
+        "caller_end": 4631043,
+        "prior_proof": "decomp/experiments/terra-vcl-20261116-c/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4627359,
+          "start": 4627268
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "e16fdc0f7709b3f1508663f0dd7bf26cc95ed78cbc08355998f8c0d199f69827",
+      "native_upper": 4627360,
+      "size": 91,
+      "source": {
+        "declaration": "destructor TCustomCombo.Destroy;",
+        "end_line": 2423,
+        "file": "StdCtrls.pas",
+        "first_line": 2407
+      },
+      "symbol": "StdCtrls.TCustomCombo.Destroy",
+      "va": 4627268
+    },
+    {
+      "caller": {
+        "at": 4646778,
+        "bytes": "e8f9060000",
+        "caller": 4646752,
+        "caller_end": 4646887,
+        "prior_proof": "decomp/experiments/vcl-shared-controls-events-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4648660,
+          "start": 4648568
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "90d97ad1f537858e0c291716bb6d0ed45d58721b5ec8ad4be4754d1460083277",
+      "native_upper": 4648660,
+      "size": 92,
+      "source": {
+        "declaration": "function TWinHelpViewer.MakeWinHelpHappy: Boolean;\n\nvar\n  WndInfo: TWinHelpFinder;",
+        "end_line": 615,
+        "file": "WinHelpViewer.pas",
+        "first_line": 589
+      },
+      "symbol": "WinHelpViewer.TWinHelpViewer.MakeWinHelpHappy",
+      "va": 4648568
+    }
+  ]
+}
