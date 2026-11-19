@@ -1,0 +1,231 @@
+"""Prepare independently checked VCL142 operand identities before a family's first strict trial."""
+from collections import defaultdict
+import json
+from pathlib import Path
+import re
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+EXP = ROOT / 'decomp/experiments'
+sys.path.insert(0, str(EXP/'controls-paired-20261119'))
+sys.path.insert(0, str(EXP/'batch-storage-selection-20261119'))
+from trial import boundary_evidence, digest, forms, import_thunks, prepare, read, require, strict, symbols, v
+from witnesses import extra
+from bindings import additional
+from address_link import address_fields, readonly_literal
+
+
+def enum_table(body, images, mapped, idr):
+    """Recognize the register-parameter Delphi enum table passed to ShowWindow."""
+    symbol=body['symbol']
+    unit,_,method=symbol.partition('.')
+    if not re.fullmatch(r'\w+',unit): return
+    path=v.D/'recovered'/v.UNIT/(unit+'.pas')
+    if not path.is_file(): return
+    source=path.read_text(encoding='latin1')
+    matches=re.findall(r'^procedure '+re.escape(method)+r'\((\w+): (\w+)\);\s*const\s+'
+                       r'(\w+): array\[\2\] of Integer =\s*\(([^);]+)\);(.*?)^end;',source,re.M|re.S|re.I)
+    if len(matches)!=1: return
+    arg,enum,table,items,impl=matches[0]
+    if not re.search(r'\bShowWindow\(Handle, '+re.escape(table)+r'\['+re.escape(arg)+r'\]\)',impl,re.I): return
+    enums=re.findall(r'^\s*'+re.escape(enum)+r'\s*=\s*\((\w+(?:\s*,\s*\w+)+)\);',source,re.M|re.I)
+    items=[s.strip() for s in items.split(',')]
+    if len(enums)!=1 or len(enums[0].split(','))!=len(items) or not 2<=len(items)<=256: return
+    original=v.D/'reference/delphi7/Source/Rtl/Win/Windows.pas'
+    pins=read(EXP/'batch-storage-selection-20261119/inputs-sha256.json')
+    require(digest(original)==pins[original.relative_to(v.D).as_posix()],'Windows constants changed')
+    win=original.read_text(encoding='latin1')
+    values=[]
+    for item in items:
+        nums=re.findall(r'^\s*'+re.escape(item)+r'\s*=\s*(\d+);',win,re.M|re.I)
+        if len(nums)!=1 or not 0<=int(nums[0])<=2147483647: return
+        values.append(int(nums[0]))
+    data=struct.pack('<'+'i'*len(values),*values)
+    key=symbol.casefold()
+    if len(mapped[1,key])!=1 or idr[key]!={body['va']} or body['size']<60: return
+    pair=[]
+    for pe,entry in zip(images,(next(iter(mapped[1,key])),body['va'])):
+        code=v.image_bytes(pe,entry,60)
+        if (code[2:6]!=bytes.fromhex('8bda8bf0') or code[35:42]!=bytes.fromhex('33c08ac38b0485')
+                or code[46]!=0x50 or code[55]!=0xe8 or v.relocation_types(pe).get(entry+42)!=3): return
+        callee=entry+60+int.from_bytes(code[56:60],'little',signed=True)
+        if import_thunks(pe)(callee)!=(b'user32.dll',b'ShowWindow'): return
+        target=int.from_bytes(code[42:46],'little')
+        locations=[]
+        for sec in pe.sections:
+            raw=sec.get_data()
+            at=raw.find(data)
+            while at>=0:
+                locations.append(pe.OPTIONAL_HEADER.ImageBase+sec.VirtualAddress+at)
+                if len(locations)>1: return
+                at=raw.find(data,at+1)
+        if locations!=[target] or target%4: return
+        pair.append(target)
+    return (*pair,f'{unit}.{table}: {len(values)} Pascal enum values, full unique table and ShowWindow argument')
+
+
+def bodies_of(families):
+    by_va = {}
+    for family in families:
+        for body in family['bodies']:
+            at = body['va']
+            require(at not in by_va or body == by_va[at], 'Conflicting body at '+hex(at))
+            by_va[at] = body
+    return list(by_va.values())
+
+
+def opportunities(bodies, base, prepared, literal_pairs):
+    """Sole initial blocker, reach across consumers, and loss on removing one witnessed pair."""
+    required = {}
+    all_pairs = set()
+    conflicts = defaultdict(set)
+    for body in bodies:
+        for b in body['bindings']:
+            conflicts[b['compiled']].add(b['native'])
+    for b in bodies:
+        pairs = {(d['compiled'],d['native']) for d in b['bindings']}
+        require(b['symbol'] not in required, 'Repeated body name')
+        blocked = b['blocked'] or any(len(conflicts[ca])!=1 for ca,_ in pairs)
+        missing = {p for p in pairs if base.get(p[0])!=p[1] and p not in literal_pairs.get(b['symbol'],set())}
+        all_pairs.update(missing)
+        required[b['symbol']] = (b['size'],missing,blocked)
+    witnessed = {(ca,va) for ca,(va,_) in prepared.items()}
+    def counts(names):
+        names=sorted(names)
+        return dict(bodies=len(names),bytes=sum(required[n][0] for n in names),symbols=names)
+    rows=[]
+    for pair in sorted(all_pairs):
+        users=[n for n,(_,needs,_) in required.items() if pair in needs]
+        sole=[n for n in users if not required[n][2] and required[n][1]=={pair}]
+        marginal=[n for n in users if not required[n][2] and required[n][1]-{pair}<=witnessed]
+        proof=prepared.get(pair[0])
+        rows.append(dict(compiled=pair[0],native=pair[1],basis=proof[1] if pair in witnessed else None,
+                         consumers=counts(users),alone=counts(sole),with_other_witnesses=counts(marginal)))
+    rows.sort(key=lambda r:(-r['alone']['bytes'],-r['with_other_witnesses']['bytes'],r['native']))
+    ready=counts(n for n,(_,needs,blocked) in required.items() if not blocked and needs<=witnessed)
+    return dict(bindings=rows,ready=ready,blocked=sorted(set(required)-set(ready['symbols'])))
+
+
+def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen):
+    """Use on a verified carrier. Returned pairs go directly to the unchanged strict checker."""
+    family={'bodies':bodies}
+    base,_=boundary_evidence(family,images,entries,mapped,idr,frozen)
+    wanted={(d['compiled'],d['native']) for b in bodies for d in b['bindings']}
+    addresses={p[0] for p in wanted}
+    names={e['symbol'].casefold() for e in entries if e['segment']==2 and e['address'] in addresses}
+    prepared={}
+    gaps=[]
+    def collect(label,provider):
+        try: return provider()
+        except (ValueError,KeyError,AssertionError) as exc:
+            gaps.append(dict(provider=label,error=str(exc) or type(exc).__name__))
+            return {}
+    def add(ca,va,basis):
+        if (ca,va) not in wanted: return
+        require(base.get(ca,va)==va and prepared.get(ca,(va,None))[0]==va,'Conflicting checked identities')
+        if ca not in base: prepared[ca]=(va,basis)
+    # Select the original verifier's witness groups by MAP dependencies, independently of rank.
+    groups=[]
+    if 'controls.capturecontrol' in names: groups.append(1)
+    if names & {'controls.'+s for s in ('dragobject','activedrag','dragstartpos','dragcontrol',
+               'dragsavecursor','dragcapture','dragthreshold','dragimagelist','qualifyingsites')}: groups.append(2)
+    if names & {'controls.'+s for s in ('windowatom','controlatom','imm32dll','controlatomstring','windowatomstring')}:
+        groups.append(18)
+    for selector in groups or [0]:
+        found=collect('Controls group '+str(selector),
+                      lambda:extra(dict(family,rank=selector),images,mapped,idr,index))
+        for ca,(va,why) in found.items():
+            add(ca,va,why)
+    if names & {'comctrls.toolmenukeyhook','comctrls.menutoolbar2'}:
+        found=collect('ComCtrls hook',lambda:additional('ComCtrls',images,mapped,idr,index))
+        for ca,va in found.items():
+            add(ca,va,'Named hook constructor/release and toolbar Self assignment')
+    for b in bodies:
+        if any(any(s.get('index') and s.get('scale')==4 for s in d['storage_sites']) for d in b['bindings']):
+            table=enum_table(b,images,mapped,idr)
+            if table: add(*table)
+    # Read-only literal operands may pass strict proof without a symbol binding.
+    # Inspect the same operand and width in both carriers; keep this fact local to its caller.
+    literals=defaultdict(set)
+    unresolved=wanted-set(base.items())-{(ca,va) for ca,(va,_) in prepared.items()}
+    for b in bodies:
+        targets=unresolved & {(d['compiled'],d['native']) for d in b['bindings']}
+        if not targets: continue
+        key=b['symbol'].casefold()
+        if len(mapped[1,key])!=1 or idr[key]!={b['va']}: continue
+        fields=[]
+        for pe,at in zip(images,(next(iter(mapped[1,key])),b['va'])):
+            ins=v.decode(v.image_bytes(pe,at,b['size']),at)
+            fields.append({f.offset:f for f in address_fields(ins,at,pe)})
+        valid=defaultdict(list)
+        for off,l in fields[0].items():
+            r=fields[1].get(off)
+            if not r: continue
+            pair=l.target,r.target
+            if pair not in targets: continue
+            match=l.literal_read and r.literal_read and l.kind==r.kind=='image_memory' and l.read_width==r.read_width
+            a=readonly_literal(images[0],l.target,l.read_width) if match else None
+            valid[pair].append(a is not None and a==readonly_literal(images[1],r.target,r.read_width))
+        literals[b['symbol']]={p for p,checks in valid.items() if all(checks)}
+    plan=opportunities(bodies,base,prepared,literals)
+    plan['unresolved_providers']=gaps
+    return base,prepared,plan
+
+
+class Carrier:
+    def __init__(self,home,receipt):
+        require(digest(home/'producer.json')==receipt,'Producer receipt differs')
+        native,self.index,m,pins=v.s.base.p.inputs()
+        self.frozen=read(forms.FROZEN)
+        require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
+        built,self.entries,_,_=prepare(home,m,self.frozen['sources'],False)
+        self.images=(built,native)
+        self.mapped,self.idr=symbols(self.entries)
+        self.map_text=(home/v.UNIT/'build'/(v.ENTRY+'.map')).read_text()
+        self.bounds={}
+        self.sources=v.source_entries()
+
+    def plan(self,bodies):
+        return prepare_first_trial(bodies,self.images,self.entries,self.mapped,self.idr,self.index,self.frozen)
+
+    def prove(self,b,pairs):
+        name=b['symbol']
+        impl=[s for s in self.sources.get(name.lower(),[]) if not re.search(r'\bforward\s*;',s,re.I)]
+        require(len(impl)==1 and not re.search(r'\b(?:asm|assembler)\b',impl[0],re.I),'Unresolved Pascal implementation')
+        unit=name.partition('.')[0]
+        if unit not in self.bounds:
+            self.bounds[unit]=v.code_symbols(self.map_text,self.images[0],unit,allow_methods=True)
+        # Read-only trial, with no installation or source credit. strict checks native ownership.
+        return strict(b,self.images,self.index,self.bounds[unit],self.mapped,self.idr,pairs,[])
+
+
+def run(a):
+    families=read(a.forecast)['families']
+    if a.rank:
+        families=[f for f in families if f['rank'] in a.rank]
+        require({f['rank'] for f in families}==set(a.rank),'Unknown family rank')
+    bodies=bodies_of(families)
+    # An already accepted body can be replayed read-only. Never mix its bytes with a
+    # different ledger owner's interval, even when the index and machine code match.
+    owners=read(ROOT/'recovery/accepted.json')['functions']
+    for body in bodies:
+        start,end=body['va'],body['va']+body['size']
+        overlaps=[o for o in owners if any(lo<end and start<hi for lo,hi in o['ranges'])]
+        require(not overlaps or (len(overlaps)==1 and overlaps[0]['va']==start and
+                overlaps[0]['ranges']==[[start,end]]),'Conflicting installed owner: '+body['symbol'])
+    carrier=Carrier(a.carrier.resolve(),a.receipt)
+    base,prepared,plan=carrier.plan(bodies)
+    plan['producer_sha256']=a.receipt
+    plan['source_credit']=0
+    if a.verify:
+        pairs={**base,**{ca:va for ca,(va,_) in prepared.items()}}
+        plan['verdicts']={}
+        for b in bodies:
+            try: verdict=carrier.prove(b,pairs)['status']
+            except (AssertionError,KeyError,ValueError) as exc: verdict=str(exc)
+            plan['verdicts'][b['symbol']]=verdict
+    print(json.dumps(plan,indent=2))
+    if a.verify and any(s!='full_pascal_exact' for s in plan['verdicts'].values()):
+        return 2
+    return 0

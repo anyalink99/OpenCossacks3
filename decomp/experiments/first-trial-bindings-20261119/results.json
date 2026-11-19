@@ -1,0 +1,2012 @@
+{
+  "families": [
+    {
+      "unit": "Controls",
+      "rank": 12,
+      "receipt": "853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458",
+      "bytes": 811,
+      "previous_attempts": 13,
+      "first_attempts": 6,
+      "bindings": [
+        {
+          "compiled": 5008276,
+          "native": 9437328,
+          "basis": "Controls.DragObject DragInit first parameter assignment",
+          "consumers": {
+            "bodies": 6,
+            "bytes": 811,
+            "symbols": [
+              "Controls.CancelDrag",
+              "Controls.CheckUndock",
+              "Controls.DoDragOver",
+              "Controls.DragInit",
+              "Controls.GetDropCtl",
+              "Controls.TControl.SendDockNotification"
+            ]
+          },
+          "alone": {
+            "bodies": 2,
+            "bytes": 158,
+            "symbols": [
+              "Controls.DoDragOver",
+              "Controls.TControl.SendDockNotification"
+            ]
+          },
+          "with_other_witnesses": {
+            "bodies": 6,
+            "bytes": 811,
+            "symbols": [
+              "Controls.CancelDrag",
+              "Controls.CheckUndock",
+              "Controls.DoDragOver",
+              "Controls.DragInit",
+              "Controls.GetDropCtl",
+              "Controls.TControl.SendDockNotification"
+            ]
+          }
+        },
+        {
+          "compiled": 5008304,
+          "native": 9437356,
+          "basis": "Controls.ActiveDrag four typed enum writes in DragInit",
+          "consumers": {
+            "bodies": 2,
+            "bytes": 482,
+            "symbols": [
+              "Controls.CheckUndock",
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 2,
+            "bytes": 482,
+            "symbols": [
+              "Controls.CheckUndock",
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 4207088,
+          "native": 4212036,
+          "basis": "frozen verifier operand in Classes.TThreadList.Create",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 4207532,
+          "native": 4212492,
+          "basis": "historical_explicit_ABI System.@IsClass",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 4815252,
+          "native": 4744324,
+          "basis": "matching VMT class, instance size and relocated reference",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 4825672,
+          "native": 4754720,
+          "basis": "matching VMT class, instance size and relocated reference",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 5008284,
+          "native": 9437336,
+          "basis": "Controls.DragCapture Capture result",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 5008288,
+          "native": 9437340,
+          "basis": "Controls.DragStartPos GetCursorPos POINT output",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 5008292,
+          "native": 9437344,
+          "basis": "Controls.DragStartPos POINT.Y copy after GetCursorPos",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 5008296,
+          "native": 9437348,
+          "basis": "Controls.DragSaveCursor GetCursor result",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 5008300,
+          "native": 9437352,
+          "basis": "Controls.DragThreshold third register parameter",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 5008308,
+          "native": 9437360,
+          "basis": "Controls.DragImageList GetDragImages virtual return and null test",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 5008316,
+          "native": 9437368,
+          "basis": "Controls.QualifyingSites TSiteList construction result",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 368,
+            "symbols": [
+              "Controls.DragInit"
+            ]
+          }
+        },
+        {
+          "compiled": 4296424,
+          "native": 4345168,
+          "basis": "frozen verifier operand in Controls.FreeDeviceContexts",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.GetDropCtl"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.GetDropCtl"
+            ]
+          }
+        },
+        {
+          "compiled": 4296516,
+          "native": 4345260,
+          "basis": "frozen verifier operand in Classes.TComponent.SetComponentIndex",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.GetDropCtl"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.GetDropCtl"
+            ]
+          }
+        },
+        {
+          "compiled": 5008272,
+          "native": 9437324,
+          "basis": "Controls.DragControl Self equality",
+          "consumers": {
+            "bodies": 2,
+            "bytes": 138,
+            "symbols": [
+              "Controls.CancelDrag",
+              "Controls.CheckUndock"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 2,
+            "bytes": 138,
+            "symbols": [
+              "Controls.CancelDrag",
+              "Controls.CheckUndock"
+            ]
+          }
+        },
+        {
+          "compiled": 4207644,
+          "native": 4212604,
+          "basis": "frozen verifier operand in Controls.TWinControl.SetUseDockManager",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 114,
+            "symbols": [
+              "Controls.CheckUndock"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 114,
+            "symbols": [
+              "Controls.CheckUndock"
+            ]
+          }
+        }
+      ],
+      "ready": {
+        "bodies": 6,
+        "bytes": 811,
+        "symbols": [
+          "Controls.CancelDrag",
+          "Controls.CheckUndock",
+          "Controls.DoDragOver",
+          "Controls.DragInit",
+          "Controls.GetDropCtl",
+          "Controls.TControl.SendDockNotification"
+        ]
+      },
+      "negative_controls": [
+        {
+          "symbol": "Controls.CancelDrag",
+          "compiled": 5008276,
+          "rejected_native": 9437332
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "compiled": 5008276,
+          "rejected_native": 9437332
+        },
+        {
+          "symbol": "Controls.DoDragOver",
+          "compiled": 5008276,
+          "rejected_native": 9437332
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008276,
+          "rejected_native": 9437332
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "compiled": 5008276,
+          "rejected_native": 9437332
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "compiled": 5008276,
+          "rejected_native": 9437332
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "compiled": 5008304,
+          "rejected_native": 9437360
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008304,
+          "rejected_native": 9437360
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 4207088,
+          "rejected_native": 4212040
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 4207532,
+          "rejected_native": 4212496
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 4815252,
+          "rejected_native": 4744328
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 4825672,
+          "rejected_native": 4754724
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008284,
+          "rejected_native": 9437340
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008288,
+          "rejected_native": 9437344
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008292,
+          "rejected_native": 9437348
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008296,
+          "rejected_native": 9437352
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008300,
+          "rejected_native": 9437356
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008308,
+          "rejected_native": 9437364
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "compiled": 5008316,
+          "rejected_native": 9437372
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "compiled": 4296424,
+          "rejected_native": 4345172
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "compiled": 4296516,
+          "rejected_native": 4345264
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "compiled": 5008272,
+          "rejected_native": 9437328
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "compiled": 5008272,
+          "rejected_native": 9437328
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "compiled": 4207644,
+          "rejected_native": 4212608
+        }
+      ]
+    },
+    {
+      "unit": "Controls",
+      "rank": 2,
+      "receipt": "d363ca9ba02e0036849336c774b129c086e7bf8d1ec874fbee3aaa624f4bd61e",
+      "bytes": 803,
+      "previous_attempts": 5,
+      "first_attempts": 2,
+      "bindings": [
+        {
+          "compiled": 5008304,
+          "native": 9437356,
+          "basis": "Controls.ActiveDrag four typed enum writes in DragInit",
+          "consumers": {
+            "bodies": 2,
+            "bytes": 803,
+            "symbols": [
+              "Controls.DragMessage",
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 1,
+            "bytes": 85,
+            "symbols": [
+              "Controls.DragMessage"
+            ]
+          },
+          "with_other_witnesses": {
+            "bodies": 2,
+            "bytes": 803,
+            "symbols": [
+              "Controls.DragMessage",
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 4207644,
+          "native": 4212604,
+          "basis": "frozen verifier operand in Controls.TWinControl.SetUseDockManager",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 4227492,
+          "native": 4242876,
+          "basis": "existing_pinned_RTL_catalog SysUtils.CompareMem",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 5003760,
+          "native": 9424220,
+          "basis": "frozen verifier operand in Dialogs.CenterWindow",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 5008272,
+          "native": 9437324,
+          "basis": "Controls.DragControl Self equality",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 5008276,
+          "native": 9437328,
+          "basis": "Controls.DragObject DragInit first parameter assignment",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 5008288,
+          "native": 9437340,
+          "basis": "Controls.DragStartPos GetCursorPos POINT output",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 5008292,
+          "native": 9437344,
+          "basis": "Controls.DragStartPos POINT.Y copy after GetCursorPos",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 5008300,
+          "native": 9437352,
+          "basis": "Controls.DragThreshold third register parameter",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        },
+        {
+          "compiled": 5008308,
+          "native": 9437360,
+          "basis": "Controls.DragImageList GetDragImages virtual return and null test",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 718,
+            "symbols": [
+              "Controls.DragTo"
+            ]
+          }
+        }
+      ],
+      "ready": {
+        "bodies": 2,
+        "bytes": 803,
+        "symbols": [
+          "Controls.DragMessage",
+          "Controls.DragTo"
+        ]
+      },
+      "negative_controls": [
+        {
+          "symbol": "Controls.DragMessage",
+          "compiled": 5008304,
+          "rejected_native": 9437360
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5008304,
+          "rejected_native": 9437360
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 4207644,
+          "rejected_native": 4212608
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 4227492,
+          "rejected_native": 4242880
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5003760,
+          "rejected_native": 9424224
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5008272,
+          "rejected_native": 9437328
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5008276,
+          "rejected_native": 9437332
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5008288,
+          "rejected_native": 9437344
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5008292,
+          "rejected_native": 9437348
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5008300,
+          "rejected_native": 9437356
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "compiled": 5008308,
+          "rejected_native": 9437364
+        }
+      ]
+    },
+    {
+      "unit": "Controls",
+      "rank": 1,
+      "receipt": "5b306e11dadfd7b0a36962eca6e2909501635bad29c66c832a52861b2f4020f5",
+      "bytes": 276,
+      "previous_attempts": 8,
+      "first_attempts": 3,
+      "bindings": [
+        {
+          "compiled": 5001976,
+          "native": 9387796,
+          "basis": "Controls.CaptureControl GetCaptureControl result and null test",
+          "consumers": {
+            "bodies": 3,
+            "bytes": 276,
+            "symbols": [
+              "Controls.SetCaptureControl",
+              "Controls.TGraphicControl.Destroy",
+              "Controls.TWinControl.IsControlMouseMsg"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 3,
+            "bytes": 276,
+            "symbols": [
+              "Controls.SetCaptureControl",
+              "Controls.TGraphicControl.Destroy",
+              "Controls.TWinControl.IsControlMouseMsg"
+            ]
+          }
+        },
+        {
+          "compiled": 4222816,
+          "native": 4231120,
+          "basis": "unique MAP and both complete frozen Win32 helper bodies",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.TWinControl.IsControlMouseMsg"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.TWinControl.IsControlMouseMsg"
+            ]
+          }
+        },
+        {
+          "compiled": 4222836,
+          "native": 4231140,
+          "basis": "unique MAP and both complete frozen Win32 helper bodies",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.TWinControl.IsControlMouseMsg"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 147,
+            "symbols": [
+              "Controls.TWinControl.IsControlMouseMsg"
+            ]
+          }
+        },
+        {
+          "compiled": 4207532,
+          "native": 4212492,
+          "basis": "historical_explicit_ABI System.@IsClass",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 66,
+            "symbols": [
+              "Controls.SetCaptureControl"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 66,
+            "symbols": [
+              "Controls.SetCaptureControl"
+            ]
+          }
+        },
+        {
+          "compiled": 4820416,
+          "native": 4749464,
+          "basis": "matching VMT class, instance size and relocated reference",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 66,
+            "symbols": [
+              "Controls.SetCaptureControl"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 66,
+            "symbols": [
+              "Controls.SetCaptureControl"
+            ]
+          }
+        },
+        {
+          "compiled": 4207136,
+          "native": 4212084,
+          "basis": "frozen verifier operand in Forms.TCustomForm.GetMonitor",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Controls.TGraphicControl.Destroy"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Controls.TGraphicControl.Destroy"
+            ]
+          }
+        },
+        {
+          "compiled": 4208084,
+          "native": 4213052,
+          "basis": "frozen verifier operand in System.TObject.Destroy",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Controls.TGraphicControl.Destroy"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Controls.TGraphicControl.Destroy"
+            ]
+          }
+        },
+        {
+          "compiled": 4208108,
+          "native": 4213076,
+          "basis": "frozen verifier operand in System.TObject.Destroy",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Controls.TGraphicControl.Destroy"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Controls.TGraphicControl.Destroy"
+            ]
+          }
+        }
+      ],
+      "ready": {
+        "bodies": 3,
+        "bytes": 276,
+        "symbols": [
+          "Controls.SetCaptureControl",
+          "Controls.TGraphicControl.Destroy",
+          "Controls.TWinControl.IsControlMouseMsg"
+        ]
+      },
+      "negative_controls": [
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "compiled": 5001976,
+          "rejected_native": 9387800
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "compiled": 5001976,
+          "rejected_native": 9387800
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "compiled": 5001976,
+          "rejected_native": 9387800
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "compiled": 4222816,
+          "rejected_native": 4231124
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "compiled": 4222836,
+          "rejected_native": 4231144
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "compiled": 4207532,
+          "rejected_native": 4212496
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "compiled": 4820416,
+          "rejected_native": 4749468
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "compiled": 4207136,
+          "rejected_native": 4212088
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "compiled": 4208084,
+          "rejected_native": 4213056
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "compiled": 4208108,
+          "rejected_native": 4213080
+        }
+      ]
+    },
+    {
+      "unit": "Controls",
+      "rank": 18,
+      "receipt": "35e770886027f22b2b39077c8ccdaa7f61343c10526718ecd8cd7aa16274f1aa",
+      "bytes": 336,
+      "previous_attempts": 8,
+      "first_attempts": 3,
+      "bindings": [
+        {
+          "compiled": 5008256,
+          "native": 9437308,
+          "basis": "Controls.WindowAtom AX store after GlobalAddAtomA",
+          "consumers": {
+            "bodies": 3,
+            "bytes": 336,
+            "symbols": [
+              "Controls.DoneControls",
+              "Controls.TWinControl.CreateHandle",
+              "Controls.TWinControl.WMDestroy"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 3,
+            "bytes": 336,
+            "symbols": [
+              "Controls.DoneControls",
+              "Controls.TWinControl.CreateHandle",
+              "Controls.TWinControl.WMDestroy"
+            ]
+          }
+        },
+        {
+          "compiled": 5008258,
+          "native": 9437310,
+          "basis": "Controls.ControlAtom AX store after GlobalAddAtomA",
+          "consumers": {
+            "bodies": 3,
+            "bytes": 336,
+            "symbols": [
+              "Controls.DoneControls",
+              "Controls.TWinControl.CreateHandle",
+              "Controls.TWinControl.WMDestroy"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 3,
+            "bytes": 336,
+            "symbols": [
+              "Controls.DoneControls",
+              "Controls.TWinControl.CreateHandle",
+              "Controls.TWinControl.WMDestroy"
+            ]
+          }
+        },
+        {
+          "compiled": 4207136,
+          "native": 4212084,
+          "basis": "frozen verifier operand in Forms.TCustomForm.GetMonitor",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 4210744,
+          "native": 4215808,
+          "basis": "frozen verifier operand in ComCtrls.TPageControl.InsertTab",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 5002084,
+          "native": 9387904,
+          "basis": "Controls.IMM32DLL InitIMM32 LoadLibraryA result and null test",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 5003304,
+          "native": 9422508,
+          "basis": "frozen verifier operand in Dialogs.CenterWindow",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 5003760,
+          "native": 9424220,
+          "basis": "frozen verifier operand in Dialogs.CenterWindow",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 5008244,
+          "native": 9437296,
+          "basis": "frozen named allocation in InitControls: Controls.Mouse",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 5008260,
+          "native": 9437312,
+          "basis": "Controls.WindowAtomString string supplying GlobalAddAtomA",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 5008264,
+          "native": 9437316,
+          "basis": "Controls.ControlAtomString string supplying GlobalAddAtomA",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        },
+        {
+          "compiled": 5008324,
+          "native": 9437376,
+          "basis": "frozen named allocation in InitControls: Controls.CanvasList",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 134,
+            "symbols": [
+              "Controls.DoneControls"
+            ]
+          }
+        }
+      ],
+      "ready": {
+        "bodies": 3,
+        "bytes": 336,
+        "symbols": [
+          "Controls.DoneControls",
+          "Controls.TWinControl.CreateHandle",
+          "Controls.TWinControl.WMDestroy"
+        ]
+      },
+      "negative_controls": [
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5008256,
+          "rejected_native": 9437312
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "compiled": 5008256,
+          "rejected_native": 9437312
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "compiled": 5008256,
+          "rejected_native": 9437312
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5008258,
+          "rejected_native": 9437314
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "compiled": 5008258,
+          "rejected_native": 9437314
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "compiled": 5008258,
+          "rejected_native": 9437314
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 4207136,
+          "rejected_native": 4212088
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 4210744,
+          "rejected_native": 4215812
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5002084,
+          "rejected_native": 9387908
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5003304,
+          "rejected_native": 9422512
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5003760,
+          "rejected_native": 9424224
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5008244,
+          "rejected_native": 9437300
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5008260,
+          "rejected_native": 9437316
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5008264,
+          "rejected_native": 9437320
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "compiled": 5008324,
+          "rejected_native": 9437380
+        }
+      ]
+    },
+    {
+      "unit": "ComCtrls",
+      "rank": 11,
+      "receipt": "648ad1a018d6c32009e770cc83eeaaf34370abc7e93870addfbac077dcaad924",
+      "bytes": 71,
+      "previous_attempts": 4,
+      "first_attempts": 2,
+      "bindings": [
+        {
+          "compiled": 5008160,
+          "native": 9437184,
+          "basis": "Named hook constructor/release and toolbar Self assignment",
+          "consumers": {
+            "bodies": 2,
+            "bytes": 71,
+            "symbols": [
+              "ComCtrls.InitToolMenuKeyHooks",
+              "ComCtrls.ReleaseToolMenuKeyHooks"
+            ]
+          },
+          "alone": {
+            "bodies": 1,
+            "bytes": 36,
+            "symbols": [
+              "ComCtrls.InitToolMenuKeyHooks"
+            ]
+          },
+          "with_other_witnesses": {
+            "bodies": 2,
+            "bytes": 71,
+            "symbols": [
+              "ComCtrls.InitToolMenuKeyHooks",
+              "ComCtrls.ReleaseToolMenuKeyHooks"
+            ]
+          }
+        },
+        {
+          "compiled": 5008136,
+          "native": 9437160,
+          "basis": "Named hook constructor/release and toolbar Self assignment",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 35,
+            "symbols": [
+              "ComCtrls.ReleaseToolMenuKeyHooks"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 35,
+            "symbols": [
+              "ComCtrls.ReleaseToolMenuKeyHooks"
+            ]
+          }
+        }
+      ],
+      "ready": {
+        "bodies": 2,
+        "bytes": 71,
+        "symbols": [
+          "ComCtrls.InitToolMenuKeyHooks",
+          "ComCtrls.ReleaseToolMenuKeyHooks"
+        ]
+      },
+      "negative_controls": [
+        {
+          "symbol": "ComCtrls.InitToolMenuKeyHooks",
+          "compiled": 5008160,
+          "rejected_native": 9437188
+        },
+        {
+          "symbol": "ComCtrls.ReleaseToolMenuKeyHooks",
+          "compiled": 5008160,
+          "rejected_native": 9437188
+        },
+        {
+          "symbol": "ComCtrls.ReleaseToolMenuKeyHooks",
+          "compiled": 5008136,
+          "rejected_native": 9437164
+        }
+      ]
+    },
+    {
+      "unit": "Forms",
+      "rank": 3,
+      "receipt": "d81fe5b9caa57e3bc6810d6587b47d74262d5aa1963478626406fab5dc02604d",
+      "bytes": 63,
+      "previous_attempts": 2,
+      "first_attempts": 1,
+      "bindings": [
+        {
+          "compiled": 5001584,
+          "native": 9387136,
+          "basis": "Forms.ShowCommands: 3 Pascal enum values, full unique table and ShowWindow argument",
+          "consumers": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Forms.TCustomForm.SetWindowState"
+            ]
+          },
+          "alone": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Forms.TCustomForm.SetWindowState"
+            ]
+          },
+          "with_other_witnesses": {
+            "bodies": 1,
+            "bytes": 63,
+            "symbols": [
+              "Forms.TCustomForm.SetWindowState"
+            ]
+          }
+        }
+      ],
+      "ready": {
+        "bodies": 1,
+        "bytes": 63,
+        "symbols": [
+          "Forms.TCustomForm.SetWindowState"
+        ]
+      },
+      "negative_controls": [
+        {
+          "symbol": "Forms.TCustomForm.SetWindowState",
+          "compiled": 5001584,
+          "rejected_native": 9387140
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "rep": 0,
+      "family": 0,
+      "arm": "previous",
+      "seconds": 8.156616099993698
+    },
+    {
+      "rep": 0,
+      "family": 0,
+      "arm": "first",
+      "seconds": 2.469660799994017
+    },
+    {
+      "rep": 0,
+      "family": 0,
+      "arm": "previous_shared",
+      "seconds": 2.5456293000024743
+    },
+    {
+      "rep": 0,
+      "family": 1,
+      "arm": "first",
+      "seconds": 2.3145860000076937
+    },
+    {
+      "rep": 0,
+      "family": 1,
+      "arm": "previous_shared",
+      "seconds": 2.412738700004411
+    },
+    {
+      "rep": 0,
+      "family": 1,
+      "arm": "previous",
+      "seconds": 7.688238300004741
+    },
+    {
+      "rep": 0,
+      "family": 2,
+      "arm": "previous_shared",
+      "seconds": 2.410897299996577
+    },
+    {
+      "rep": 0,
+      "family": 2,
+      "arm": "previous",
+      "seconds": 7.6100499000021955
+    },
+    {
+      "rep": 0,
+      "family": 2,
+      "arm": "first",
+      "seconds": 2.4391347999917343
+    },
+    {
+      "rep": 0,
+      "family": 3,
+      "arm": "previous",
+      "seconds": 10.21353480000107
+    },
+    {
+      "rep": 0,
+      "family": 3,
+      "arm": "first",
+      "seconds": 2.509531899995636
+    },
+    {
+      "rep": 0,
+      "family": 3,
+      "arm": "previous_shared",
+      "seconds": 2.525495800000499
+    },
+    {
+      "rep": 0,
+      "family": 4,
+      "arm": "first",
+      "seconds": 2.5300910000078147
+    },
+    {
+      "rep": 0,
+      "family": 4,
+      "arm": "previous_shared",
+      "seconds": 2.475205899987486
+    },
+    {
+      "rep": 0,
+      "family": 4,
+      "arm": "previous",
+      "seconds": 5.23623840000073
+    },
+    {
+      "rep": 0,
+      "family": 5,
+      "arm": "previous_shared",
+      "seconds": 2.5485921000072267
+    },
+    {
+      "rep": 0,
+      "family": 5,
+      "arm": "previous",
+      "seconds": 4.814556299999822
+    },
+    {
+      "rep": 0,
+      "family": 5,
+      "arm": "first",
+      "seconds": 2.340630399994552
+    },
+    {
+      "rep": 1,
+      "family": 0,
+      "arm": "first",
+      "seconds": 2.7170631000044523
+    },
+    {
+      "rep": 1,
+      "family": 0,
+      "arm": "previous_shared",
+      "seconds": 2.53690330000245
+    },
+    {
+      "rep": 1,
+      "family": 0,
+      "arm": "previous",
+      "seconds": 7.95325249999587
+    },
+    {
+      "rep": 1,
+      "family": 1,
+      "arm": "previous_shared",
+      "seconds": 2.4083047000021907
+    },
+    {
+      "rep": 1,
+      "family": 1,
+      "arm": "previous",
+      "seconds": 7.748846199989202
+    },
+    {
+      "rep": 1,
+      "family": 1,
+      "arm": "first",
+      "seconds": 2.4697148999985075
+    },
+    {
+      "rep": 1,
+      "family": 2,
+      "arm": "previous",
+      "seconds": 8.236391200000071
+    },
+    {
+      "rep": 1,
+      "family": 2,
+      "arm": "first",
+      "seconds": 2.682666299995617
+    },
+    {
+      "rep": 1,
+      "family": 2,
+      "arm": "previous_shared",
+      "seconds": 3.115530499999295
+    },
+    {
+      "rep": 1,
+      "family": 3,
+      "arm": "first",
+      "seconds": 2.69239209999796
+    },
+    {
+      "rep": 1,
+      "family": 3,
+      "arm": "previous_shared",
+      "seconds": 2.355143400011002
+    },
+    {
+      "rep": 1,
+      "family": 3,
+      "arm": "previous",
+      "seconds": 10.687089200000628
+    },
+    {
+      "rep": 1,
+      "family": 4,
+      "arm": "previous_shared",
+      "seconds": 2.527145300002303
+    },
+    {
+      "rep": 1,
+      "family": 4,
+      "arm": "previous",
+      "seconds": 5.324708900006954
+    },
+    {
+      "rep": 1,
+      "family": 4,
+      "arm": "first",
+      "seconds": 2.5476791999972193
+    },
+    {
+      "rep": 1,
+      "family": 5,
+      "arm": "previous",
+      "seconds": 4.750596199999563
+    },
+    {
+      "rep": 1,
+      "family": 5,
+      "arm": "first",
+      "seconds": 2.4200471000076504
+    },
+    {
+      "rep": 1,
+      "family": 5,
+      "arm": "previous_shared",
+      "seconds": 2.282749700010754
+    },
+    {
+      "rep": 2,
+      "family": 0,
+      "arm": "previous_shared",
+      "seconds": 2.581839399994351
+    },
+    {
+      "rep": 2,
+      "family": 0,
+      "arm": "previous",
+      "seconds": 8.335762800008524
+    },
+    {
+      "rep": 2,
+      "family": 0,
+      "arm": "first",
+      "seconds": 2.427959100008593
+    },
+    {
+      "rep": 2,
+      "family": 1,
+      "arm": "previous",
+      "seconds": 8.028494400001364
+    },
+    {
+      "rep": 2,
+      "family": 1,
+      "arm": "first",
+      "seconds": 2.3905017000070075
+    },
+    {
+      "rep": 2,
+      "family": 1,
+      "arm": "previous_shared",
+      "seconds": 2.633987499997602
+    },
+    {
+      "rep": 2,
+      "family": 2,
+      "arm": "first",
+      "seconds": 2.420006000000285
+    },
+    {
+      "rep": 2,
+      "family": 2,
+      "arm": "previous_shared",
+      "seconds": 2.379804199998034
+    },
+    {
+      "rep": 2,
+      "family": 2,
+      "arm": "previous",
+      "seconds": 7.9912573999899905
+    },
+    {
+      "rep": 2,
+      "family": 3,
+      "arm": "previous_shared",
+      "seconds": 2.5807025999965845
+    },
+    {
+      "rep": 2,
+      "family": 3,
+      "arm": "previous",
+      "seconds": 10.415056300000288
+    },
+    {
+      "rep": 2,
+      "family": 3,
+      "arm": "first",
+      "seconds": 2.3922661999968113
+    },
+    {
+      "rep": 2,
+      "family": 4,
+      "arm": "previous",
+      "seconds": 5.214360900004976
+    },
+    {
+      "rep": 2,
+      "family": 4,
+      "arm": "first",
+      "seconds": 2.506111199996667
+    },
+    {
+      "rep": 2,
+      "family": 4,
+      "arm": "previous_shared",
+      "seconds": 2.5076511000079336
+    },
+    {
+      "rep": 2,
+      "family": 5,
+      "arm": "first",
+      "seconds": 2.446029600003385
+    },
+    {
+      "rep": 2,
+      "family": 5,
+      "arm": "previous_shared",
+      "seconds": 2.3634588999993866
+    },
+    {
+      "rep": 2,
+      "family": 5,
+      "arm": "previous",
+      "seconds": 4.92899369999941
+    }
+  ],
+  "round_seconds": {
+    "previous": [
+      43.71923380000226,
+      44.70088419999229,
+      44.91392550000455
+    ],
+    "previous_shared": [
+      14.918559099998674,
+      15.225776900027995,
+      15.047443699993892
+    ],
+    "first": [
+      14.603634899991448,
+      15.529562700001406,
+      14.582873800012749
+    ]
+  },
+  "median_seconds": {
+    "previous": 44.70088419999229,
+    "previous_shared": 15.047443699993892,
+    "first": 14.603634899991448
+  }
+}
