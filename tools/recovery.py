@@ -61,6 +61,7 @@ def main(argv=None):
     first=commands.add_parser('prepare-bindings',help='Preview verified VCL bindings and their byte yield before strict trials')
     first.add_argument('--forecast',type=Path,required=True)
     first.add_argument('--carrier',type=Path,required=True)
+    first.add_argument('--family-evidence',action='store_true',help='Verify additional linked-family VCL witnesses')
     first.add_argument('--receipt',required=True)
     first.add_argument('--rank',type=int,action='append')
     first.add_argument('--verify',action='store_true')

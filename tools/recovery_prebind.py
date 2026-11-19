@@ -75,6 +75,25 @@ def bodies_of(families):
     return list(by_va.values())
 
 
+def family_priority(families, plan):
+    """Show immediate bytes and bytes waiting for exactly one independent binding per family."""
+    ready = set(plan["ready"]["symbols"])
+    remaining = [r for r in plan["bindings"] if r["basis"] is None]
+    ranking = []
+    for order, family in enumerate(families, 1):
+        sizes = {b["symbol"]:b["size"] for b in family["bodies"]}
+        last = []
+        for binding in remaining:
+            consumers = sorted(sizes.keys() & set(binding["with_other_witnesses"]["symbols"]))
+            if consumers:
+                last.append(dict(compiled=binding["compiled"],native=binding["native"],symbols=consumers,
+                                 bytes=sum(sizes[s] for s in consumers)))
+        last.sort(key=lambda r:(-r["bytes"],r["compiled"],r["native"]))
+        ranking.append(dict(rank=family.get("rank",order),ready_bytes=sum(sizes[s] for s in sizes.keys() & ready),
+                            best_remaining_bytes=last[0]["bytes"] if last else 0,last_bindings=last))
+    return sorted(ranking,key=lambda r:(-r["ready_bytes"],-r["best_remaining_bytes"],r["rank"]))
+
+
 def opportunities(bodies, base, prepared, literal_pairs):
     """Sole initial blocker, reach across consumers, and loss on removing one witnessed pair."""
     required = {}
@@ -107,7 +126,7 @@ def opportunities(bodies, base, prepared, literal_pairs):
     return dict(bindings=rows,ready=ready,blocked=sorted(set(required)-set(ready['symbols'])))
 
 
-def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen):
+def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, family_evidence=None):
     """Use on a verified carrier. Returned pairs go directly to the unchanged strict checker."""
     family={'bodies':bodies}
     base,_=boundary_evidence(family,images,entries,mapped,idr,frozen)
@@ -145,6 +164,9 @@ def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen):
         if any(any(s.get('index') and s.get('scale')==4 for s in d['storage_sites']) for d in b['bindings']):
             table=enum_table(b,images,mapped,idr)
             if table: add(*table)
+    if family_evidence is not None:
+        for ca, va, basis in family_evidence.discover(bodies, wanted, gaps):
+            add(ca, va, basis)
     # Read-only literal operands may pass strict proof without a symbol binding.
     # Inspect the same operand and width in both carriers; keep this fact local to its caller.
     literals=defaultdict(set)
@@ -186,8 +208,9 @@ class Carrier:
         self.bounds={}
         self.sources=v.source_entries()
 
-    def plan(self,bodies):
-        return prepare_first_trial(bodies,self.images,self.entries,self.mapped,self.idr,self.index,self.frozen)
+    def plan(self,bodies,family_evidence=None):
+        return prepare_first_trial(bodies,self.images,self.entries,self.mapped,self.idr,self.index,self.frozen,
+                                   family_evidence)
 
     def prove(self,b,pairs):
         name=b['symbol']
@@ -215,7 +238,13 @@ def run(a):
         require(not overlaps or (len(overlaps)==1 and overlaps[0]['va']==start and
                 overlaps[0]['ranges']==[[start,end]]),'Conflicting installed owner: '+body['symbol'])
     carrier=Carrier(a.carrier.resolve(),a.receipt)
-    base,prepared,plan=carrier.plan(bodies)
+    evidence=None
+    if getattr(a, 'family_evidence', False):
+        from recovery_family_evidence import FamilyEvidence
+        evidence=FamilyEvidence(carrier)
+    base,prepared,plan=carrier.plan(bodies,evidence)
+    if evidence is not None:
+        plan["family_priority"]=family_priority(families,plan)
     plan['producer_sha256']=a.receipt
     plan['source_credit']=0
     if a.verify:

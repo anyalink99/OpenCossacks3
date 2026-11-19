@@ -1,0 +1,11 @@
+{
+  "prediction_sha256": "658b7dead90211507dc9657b8f63c478248512c752ef08a1626ab4bfd87e6a60",
+  "development_ranks": [2, 10, 15, 16, 22, 29, 39],
+  "cross_unit_constructor_test": [13, 14],
+  "cutoffs": [3, 5, 10],
+  "wall_budgets_seconds": [5, 6, 7, 8],
+  "repetitions": 3,
+  "relatedness": "Shared compiled/native storage operand with an unresolved archived status and a decoded storage access in both families.",
+  "tie_break": "Prefer currently predicted ready bytes, then the greatest byte yield from closing one remaining operand, then historical rank.",
+  "timing": "One authenticated carrier per session in both arms. Start before reading the archived queue and opening the carrier. Charge global preflight once to ranked arms and restrict verified pairs to each decision. Historical and size-only orders plan locally as they go. End at the last verdict. The matched control splits each selected pair without changing family order. A separate test measures local preparation for every eligible edge, with no global preflight."
+}

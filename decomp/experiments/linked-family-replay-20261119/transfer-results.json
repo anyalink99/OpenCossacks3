@@ -1,0 +1,29 @@
+{
+  "rule_file_sha256": "3d653173a23b516ce5496ed8a00170d4abb1702d91951bebde18e2766e5e723f",
+  "cases": [
+    {
+      "symbol": "Controls.RegisterDockSite",
+      "phase": "development",
+      "old_refusal": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)",
+      "proof": "838144ecc1bafe9aa5086430ea89e4445453919b22e4ac85b58fb3ce195856b4",
+      "wrong_address_refusal": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)",
+      "bytes": 93
+    },
+    {
+      "symbol": "Graphics.GetClipboardFormats",
+      "phase": "transfer",
+      "old_refusal": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)",
+      "proof": "daa19d85c9dd11b75a1c27c50fdd0154aea5c0d07f6b1d221c356011058b6068",
+      "wrong_address_refusal": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)",
+      "bytes": 32
+    },
+    {
+      "symbol": "Graphics.GetFileFormats",
+      "phase": "transfer",
+      "old_refusal": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)",
+      "proof": "6f9e16099b6eebdc00b7a6aba13ec88c690100ec8c16e10e66c7bfbb8c29e185",
+      "wrong_address_refusal": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)",
+      "bytes": 32
+    }
+  ]
+}

@@ -1,0 +1,4953 @@
+{
+  "rows": [
+    {
+      "rank": 1,
+      "symbol": "Controls.InitWndProc",
+      "va": 4753580,
+      "size": 183,
+      "error": "Unresolved Pascal implementation",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "Unresolved Pascal implementation"
+    },
+    {
+      "rank": 2,
+      "symbol": "Controls.GetDockSiteAtPos",
+      "va": 4757084,
+      "size": 345,
+      "error": null,
+      "ready": true,
+      "proof": "9888aef06b6a201609ed5ef005c3d9bb43c7929c4e4f733484cafa134bd92714",
+      "added": [
+        {
+          "compiled": 5008312,
+          "native": 9437364,
+          "basis": "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+        }
+      ],
+      "pooled_proof": "9888aef06b6a201609ed5ef005c3d9bb43c7929c4e4f733484cafa134bd92714",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 2,
+      "symbol": "Controls.RegisterDockSite",
+      "va": 4757432,
+      "size": 93,
+      "error": null,
+      "ready": true,
+      "proof": "838144ecc1bafe9aa5086430ea89e4445453919b22e4ac85b58fb3ce195856b4",
+      "added": [
+        {
+          "compiled": 5008312,
+          "native": 9437364,
+          "basis": "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store"
+        }
+      ],
+      "pooled_proof": "838144ecc1bafe9aa5086430ea89e4445453919b22e4ac85b58fb3ce195856b4",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 3,
+      "symbol": "Forms.TCustomForm.InitAlphaBlending",
+      "va": 4692624,
+      "size": 41,
+      "error": null,
+      "ready": true,
+      "proof": "faf739a702555520c4a5ed29494a2feb4929f1e8e210b56ce1abd27ab8b70a4f",
+      "added": [
+        {
+          "compiled": 5001480,
+          "native": 9387032,
+          "basis": "Source & native Forms anchors for SetLayeredWindowAttributes"
+        }
+      ],
+      "pooled_proof": "faf739a702555520c4a5ed29494a2feb4929f1e8e210b56ce1abd27ab8b70a4f",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 4,
+      "symbol": "Controls.TWinControl.CMShowingChanged",
+      "va": 4790248,
+      "size": 40,
+      "error": null,
+      "ready": true,
+      "proof": "00adf2003a59cbe9b28d0418ee3682e76aca8629f340c164edf46816a830c5f3",
+      "added": [
+        {
+          "compiled": 5001980,
+          "native": 9387800,
+          "basis": "Boolean-indexed ShowFlags words derived from Windows.pas and passed to SetWindowPos"
+        }
+      ],
+      "pooled_proof": "00adf2003a59cbe9b28d0418ee3682e76aca8629f340c164edf46816a830c5f3",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 5,
+      "symbol": "Forms.RestoreFocusState",
+      "va": 4666284,
+      "size": 6,
+      "error": null,
+      "ready": true,
+      "proof": "ab21c7f1de5d3c078f6f24f40b38d5ccd2ce24d671d1a0f0fbe51405ce533d51",
+      "added": [
+        {
+          "compiled": 5001488,
+          "native": 9387040,
+          "basis": "Source & native Forms anchors for FocusCount"
+        }
+      ],
+      "pooled_proof": "ab21c7f1de5d3c078f6f24f40b38d5ccd2ce24d671d1a0f0fbe51405ce533d51",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 5,
+      "symbol": "Forms.SendFocusMessage",
+      "va": 4666924,
+      "size": 32,
+      "error": null,
+      "ready": true,
+      "proof": "7ab7e046e8124b829f1ac396d5ffdf85c05098d8fe109a5658a25640697ac108",
+      "added": [
+        {
+          "compiled": 5001488,
+          "native": 9387040,
+          "basis": "Source & native Forms anchors for FocusCount"
+        }
+      ],
+      "pooled_proof": "7ab7e046e8124b829f1ac396d5ffdf85c05098d8fe109a5658a25640697ac108",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 6,
+      "symbol": "Graphics.InternalDeletePalette",
+      "va": 4393624,
+      "size": 19,
+      "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+    },
+    {
+      "rank": 7,
+      "symbol": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+      "va": 4646444,
+      "size": 18,
+      "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+    },
+    {
+      "rank": 8,
+      "symbol": "Forms.TApplication.HookSynchronizeWakeup",
+      "va": 4709872,
+      "size": 16,
+      "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": "8b70c20c1a0f62cb6873ab091cb5669fe05e679efd34af45cba414fd227cd7c7",
+      "pooled_ready": true,
+      "pooled_error": null,
+      "shared_only": [
+        {
+          "compiled": 5003692,
+          "native": 9423912
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "va": 4709888,
+      "size": 13,
+      "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": "a167809cbe4cbc045c3c02a00bd9e256a78b0baefa2716e798d3435cb7f5b4eb",
+      "pooled_ready": true,
+      "pooled_error": null,
+      "shared_only": [
+        {
+          "compiled": 5003692,
+          "native": 9423912
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "symbol": "Controls.TControl.BeginDrag",
+      "va": 4768228,
+      "size": 194,
+      "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)"
+    },
+    {
+      "rank": 9,
+      "symbol": "Controls.TControl.Dragging",
+      "va": 4768428,
+      "size": 10,
+      "error": null,
+      "ready": true,
+      "proof": "bff7457db41bae73997e4974357bf55af04b59cfe1187f84b8b851687db6d644",
+      "added": [],
+      "pooled_proof": "bff7457db41bae73997e4974357bf55af04b59cfe1187f84b8b851687db6d644",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 10,
+      "symbol": "ComCtrls.ToolMenuKeyMsgHook",
+      "va": 4581244,
+      "size": 139,
+      "error": null,
+      "ready": true,
+      "proof": "5e0d6cf88a69d5e4dc3d086144af859895711aab39cb5c45a487f44c47705947",
+      "added": [
+        {
+          "compiled": 5008128,
+          "native": 9437152,
+          "basis": "Toolbar hook initialize/release ToolMenuHook"
+        }
+      ],
+      "pooled_proof": "5e0d6cf88a69d5e4dc3d086144af859895711aab39cb5c45a487f44c47705947",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 10,
+      "symbol": "ComCtrls.TToolBar.InitMenu",
+      "va": 4582796,
+      "size": 119,
+      "error": null,
+      "ready": true,
+      "proof": "c579a82f2066118feca6fee03bb6cd1bd3af16151dd50855410f2cce3908cbb2",
+      "added": [],
+      "pooled_proof": "c579a82f2066118feca6fee03bb6cd1bd3af16151dd50855410f2cce3908cbb2",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 11,
+      "symbol": "Controls.TWinControl.CreateSubClass",
+      "va": 4780252,
+      "size": 107,
+      "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c5678 -> 008fbff8 (image_memory)"
+    },
+    {
+      "rank": 12,
+      "symbol": "Dialogs.TCommonDialog.MessageHook",
+      "va": 4451064,
+      "size": 40,
+      "error": null,
+      "ready": true,
+      "proof": "a5b63c403ab3c0e6ec15b708e9f6c141e9161a7cb6bfa77d73046c7015a8b40a",
+      "added": [
+        {
+          "compiled": 5007996,
+          "native": 9436984,
+          "basis": "Typed call and storage anchors for Dialogs.HelpMsg"
+        }
+      ],
+      "pooled_proof": "a5b63c403ab3c0e6ec15b708e9f6c141e9161a7cb6bfa77d73046c7015a8b40a",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 13,
+      "symbol": "Graphics.GetClipboardFormats",
+      "va": 4410680,
+      "size": 32,
+      "error": null,
+      "ready": true,
+      "proof": "daa19d85c9dd11b75a1c27c50fdd0154aea5c0d07f6b1d221c356011058b6068",
+      "added": [
+        {
+          "compiled": 4999052,
+          "native": 9385156,
+          "basis": "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store"
+        }
+      ],
+      "pooled_proof": "daa19d85c9dd11b75a1c27c50fdd0154aea5c0d07f6b1d221c356011058b6068",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 14,
+      "symbol": "Graphics.GetFileFormats",
+      "va": 4410648,
+      "size": 32,
+      "error": null,
+      "ready": true,
+      "proof": "6f9e16099b6eebdc00b7a6aba13ec88c690100ec8c16e10e66c7bfbb8c29e185",
+      "added": [
+        {
+          "compiled": 4999056,
+          "native": 9385160,
+          "basis": "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store"
+        }
+      ],
+      "pooled_proof": "6f9e16099b6eebdc00b7a6aba13ec88c690100ec8c16e10e66c7bfbb8c29e185",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 15,
+      "symbol": "Controls.ObjectFromHWnd",
+      "va": 4753764,
+      "size": 49,
+      "error": null,
+      "ready": true,
+      "proof": "9e2ed2c65f1548633636fcf1d6deacafc2d87d8a584096f849a5af041497cf07",
+      "added": [
+        {
+          "compiled": 5008268,
+          "native": 9437320,
+          "basis": "RegisterWindowMessageA result, ObjectFromHWnd send and DefaultHandler comparison"
+        }
+      ],
+      "pooled_proof": "9e2ed2c65f1548633636fcf1d6deacafc2d87d8a584096f849a5af041497cf07",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 15,
+      "symbol": "Controls.TWinControl.DefaultHandler",
+      "va": 4783772,
+      "size": 262,
+      "error": null,
+      "ready": true,
+      "proof": "0ee89efb2e190e166d9e198628ccbe778b755dc4b619f72f0bb73cc3c30b448a",
+      "added": [
+        {
+          "compiled": 5008268,
+          "native": 9437320,
+          "basis": "RegisterWindowMessageA result, ObjectFromHWnd send and DefaultHandler comparison"
+        }
+      ],
+      "pooled_proof": "0ee89efb2e190e166d9e198628ccbe778b755dc4b619f72f0bb73cc3c30b448a",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 16,
+      "symbol": "Dialogs.DialogHook",
+      "va": 4450836,
+      "size": 103,
+      "error": null,
+      "ready": true,
+      "proof": "ae8b3ae421849e0cfaa7864b365d915fc3017619938d58ecd11fe95f6e3c0425",
+      "added": [
+        {
+          "compiled": 4999192,
+          "native": 9385304,
+          "basis": "Typed call and storage anchors for Dialogs.CreationControl"
+        }
+      ],
+      "pooled_proof": "ae8b3ae421849e0cfaa7864b365d915fc3017619938d58ecd11fe95f6e3c0425",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 16,
+      "symbol": "Dialogs.ExplorerHook",
+      "va": 4451564,
+      "size": 131,
+      "error": null,
+      "ready": true,
+      "proof": "a8cd3103e7309da033b4701d0b59aad63b96273b3954a0dd9cad485ee5ffed8c",
+      "added": [
+        {
+          "compiled": 4999192,
+          "native": 9385304,
+          "basis": "Typed call and storage anchors for Dialogs.CreationControl"
+        }
+      ],
+      "pooled_proof": "a8cd3103e7309da033b4701d0b59aad63b96273b3954a0dd9cad485ee5ffed8c",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 17,
+      "symbol": "Graphics.TBitmap.Create",
+      "va": 4419632,
+      "size": 104,
+      "error": "regex62_unregistered_segment",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "regex62_unregistered_segment"
+    },
+    {
+      "rank": 18,
+      "symbol": "Forms.SetVisible",
+      "va": 4707028,
+      "size": 90,
+      "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+    },
+    {
+      "rank": 19,
+      "symbol": "Mask.TCustomMaskEdit.Create",
+      "va": 6183056,
+      "size": 77,
+      "error": "regex62_unregistered_segment",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "regex62_unregistered_segment"
+    },
+    {
+      "rank": 20,
+      "symbol": "Dialogs.CallDefWndProc",
+      "va": 4454536,
+      "size": 59,
+      "error": null,
+      "ready": true,
+      "proof": "b3dbad004b051f0558574fb0f2e6c1ae013b258c5066b8d40934fcc19b91e1a3",
+      "added": [
+        {
+          "compiled": 4999196,
+          "native": 9385308,
+          "basis": "Typed call and storage anchors for Dialogs.WndProcPtrAtom"
+        }
+      ],
+      "pooled_proof": "b3dbad004b051f0558574fb0f2e6c1ae013b258c5066b8d40934fcc19b91e1a3",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 21,
+      "symbol": "Forms.TScreen.MonitorFromPoint",
+      "va": 4698532,
+      "size": 48,
+      "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+    },
+    {
+      "rank": 22,
+      "symbol": "Forms.DoFindWindow",
+      "va": 4666764,
+      "size": 97,
+      "error": null,
+      "ready": true,
+      "proof": "9c9505d9a2ab5524c3424950c27b5695268c145325bc906345e383bda805f2bd",
+      "added": [
+        {
+          "compiled": 5001492,
+          "native": 9387044,
+          "basis": "Source & native Forms anchors for TaskActiveWindow"
+        },
+        {
+          "compiled": 5001496,
+          "native": 9387048,
+          "basis": "Source & native Forms anchors for TaskFirstWindow"
+        },
+        {
+          "compiled": 5001500,
+          "native": 9387052,
+          "basis": "Source & native Forms anchors for TaskFirstTopMost"
+        }
+      ],
+      "pooled_proof": "9c9505d9a2ab5524c3424950c27b5695268c145325bc906345e383bda805f2bd",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 22,
+      "symbol": "Forms.FindTopMostWindow",
+      "va": 4666864,
+      "size": 58,
+      "error": null,
+      "ready": true,
+      "proof": "1920a5c1b83d68d63eca103550f328e75dcb2c9076c0dc91acccb4ec5faac06a",
+      "added": [
+        {
+          "compiled": 5001492,
+          "native": 9387044,
+          "basis": "Source & native Forms anchors for TaskActiveWindow"
+        },
+        {
+          "compiled": 5001496,
+          "native": 9387048,
+          "basis": "Source & native Forms anchors for TaskFirstWindow"
+        },
+        {
+          "compiled": 5001500,
+          "native": 9387052,
+          "basis": "Source & native Forms anchors for TaskFirstTopMost"
+        }
+      ],
+      "pooled_proof": "1920a5c1b83d68d63eca103550f328e75dcb2c9076c0dc91acccb4ec5faac06a",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 23,
+      "symbol": "Dialogs.TFindDialog.MessageHook",
+      "va": 4455632,
+      "size": 222,
+      "error": "unresolved_address_identity: 004c48f0 -> 008f35bc (image_immediate)",
+      "ready": false,
+      "proof": null,
+      "added": [
+        {
+          "compiled": 5008000,
+          "native": 9436988,
+          "basis": "Typed call and storage anchors for Dialogs.FindMsg"
+        }
+      ],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c48f0 -> 008f35bc (image_immediate)"
+    },
+    {
+      "rank": 24,
+      "symbol": "ComCtrls.FindButton",
+      "va": 4580232,
+      "size": 171,
+      "error": null,
+      "ready": true,
+      "proof": "b7a6095d55afc78e1611852e443ce3863791371a77c43723c3a8ca9e6f6c0100",
+      "added": [
+        {
+          "compiled": 5008132,
+          "native": 9437156,
+          "basis": "Toolbar hook initialize/release MenuToolBar"
+        },
+        {
+          "compiled": 5008140,
+          "native": 9437164,
+          "basis": "Toolbar hook initialize/release MenuButtonIndex"
+        }
+      ],
+      "pooled_proof": "b7a6095d55afc78e1611852e443ce3863791371a77c43723c3a8ca9e6f6c0100",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 25,
+      "symbol": "StdCtrls.TCustomMemo.CreateParams",
+      "va": 4625588,
+      "size": 100,
+      "error": "unresolved_address_identity: 004c4fcc -> 008f3af4 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c4fcc -> 008f3af4 (image_memory)"
+    },
+    {
+      "rank": 26,
+      "symbol": "ComCtrls.InitToolMenuHooks",
+      "va": 4581128,
+      "size": 53,
+      "error": null,
+      "ready": true,
+      "proof": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+      "added": [
+        {
+          "compiled": 5008128,
+          "native": 9437152,
+          "basis": "Toolbar hook initialize/release ToolMenuHook"
+        },
+        {
+          "compiled": 5008156,
+          "native": 9437180,
+          "basis": "Toolbar hook initialize/release StillModal"
+        },
+        {
+          "compiled": 5008148,
+          "native": 9437172,
+          "basis": "Toolbar hook initialize/release LastMousePos"
+        }
+      ],
+      "pooled_proof": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 27,
+      "symbol": "Controls.IsDelphiHandle",
+      "va": 4757616,
+      "size": 96,
+      "error": null,
+      "ready": true,
+      "proof": "580651765ba975b31b8996485e11501172d658d92744586830df9f62cdca10c2",
+      "added": [],
+      "pooled_proof": "580651765ba975b31b8996485e11501172d658d92744586830df9f62cdca10c2",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 28,
+      "symbol": "Controls.FindControl",
+      "va": 4753816,
+      "size": 90,
+      "error": null,
+      "ready": true,
+      "proof": "1ee4b760ddf6aaa0d7cc201eef4c1e92eb77830b75d6eb59a5ba733051ced44d",
+      "added": [],
+      "pooled_proof": "1ee4b760ddf6aaa0d7cc201eef4c1e92eb77830b75d6eb59a5ba733051ced44d",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 29,
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "va": 4581184,
+      "size": 59,
+      "error": null,
+      "ready": true,
+      "proof": "ff25f30c651dad3e2238d4e1c52fe94bf89076357d8136344396d22f1bce87be",
+      "added": [
+        {
+          "compiled": 5008128,
+          "native": 9437152,
+          "basis": "Toolbar hook initialize/release ToolMenuHook"
+        },
+        {
+          "compiled": 5008144,
+          "native": 9437168,
+          "basis": "Toolbar hook initialize/release LastMenuItem"
+        },
+        {
+          "compiled": 5008132,
+          "native": 9437156,
+          "basis": "Toolbar hook initialize/release MenuToolBar"
+        },
+        {
+          "compiled": 5008140,
+          "native": 9437164,
+          "basis": "Toolbar hook initialize/release MenuButtonIndex"
+        },
+        {
+          "compiled": 5000800,
+          "native": 9386528,
+          "basis": "Toolbar hook initialize/release InitDone"
+        }
+      ],
+      "pooled_proof": "ff25f30c651dad3e2238d4e1c52fe94bf89076357d8136344396d22f1bce87be",
+      "pooled_ready": true,
+      "pooled_error": null
+    },
+    {
+      "rank": 30,
+      "symbol": "ComCtrls.TTabStrings.Put",
+      "va": 4526464,
+      "size": 210,
+      "error": "regex62_handler_bound",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "regex62_handler_bound"
+    },
+    {
+      "rank": 31,
+      "symbol": "ComCtrls.UpdateColumnOrder",
+      "va": 4548596,
+      "size": 269,
+      "error": "regex62_frame_limit",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "regex62_frame_limit"
+    },
+    {
+      "rank": 32,
+      "symbol": "Controls.THintWindow.ActivateHint",
+      "va": 4798876,
+      "size": 473,
+      "error": "regex62_indirect_jump_or_call",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "regex62_indirect_jump_or_call"
+    },
+    {
+      "rank": 33,
+      "symbol": "Forms.TScreen.Create",
+      "va": 4693924,
+      "size": 342,
+      "error": "regex62_unregistered_segment",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "regex62_unregistered_segment"
+    },
+    {
+      "rank": 34,
+      "symbol": "Grids.NewStrItem",
+      "va": 6222864,
+      "size": 43,
+      "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+    },
+    {
+      "rank": 34,
+      "symbol": "Grids.DisposeStrItem",
+      "va": 6222908,
+      "size": 12,
+      "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+    },
+    {
+      "rank": 35,
+      "symbol": "Graphics.TFileFormatsList.Destroy",
+      "va": 5322524,
+      "size": 76,
+      "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+    },
+    {
+      "rank": 36,
+      "symbol": "ComCtrls.GetComCtlVersion",
+      "va": 4525352,
+      "size": 30,
+      "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+    },
+    {
+      "rank": 37,
+      "symbol": "Graphics.TFileFormatsList.Add",
+      "va": 4409132,
+      "size": 131,
+      "error": "regex62_handler_bound",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "regex62_handler_bound"
+    },
+    {
+      "rank": 38,
+      "symbol": "Forms.TApplication.CheckIniChange",
+      "va": 4700468,
+      "size": 87,
+      "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+    },
+    {
+      "rank": 39,
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "va": 4580404,
+      "size": 724,
+      "error": null,
+      "ready": true,
+      "proof": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0",
+      "added": [
+        {
+          "compiled": 5008128,
+          "native": 9437152,
+          "basis": "Toolbar hook initialize/release ToolMenuHook"
+        },
+        {
+          "compiled": 5008144,
+          "native": 9437168,
+          "basis": "Toolbar hook initialize/release LastMenuItem"
+        },
+        {
+          "compiled": 5008132,
+          "native": 9437156,
+          "basis": "Toolbar hook initialize/release MenuToolBar"
+        },
+        {
+          "compiled": 5008140,
+          "native": 9437164,
+          "basis": "Toolbar hook initialize/release MenuButtonIndex"
+        },
+        {
+          "compiled": 5000800,
+          "native": 9386528,
+          "basis": "Toolbar hook initialize/release InitDone"
+        },
+        {
+          "compiled": 5008156,
+          "native": 9437180,
+          "basis": "Toolbar hook initialize/release StillModal"
+        },
+        {
+          "compiled": 5008148,
+          "native": 9437172,
+          "basis": "Toolbar hook initialize/release LastMousePos"
+        },
+        {
+          "compiled": 5008152,
+          "native": 9437176,
+          "basis": "Windows POINT second coordinate of GetCursorPos output"
+        },
+        {
+          "compiled": 4913524,
+          "native": 4733372,
+          "basis": "Replayed retained dependency Menus.TMenuItem.GetParentMenu"
+        },
+        {
+          "compiled": 4222708,
+          "native": 4230948,
+          "basis": "Replayed retained dependency Windows.HiWord"
+        },
+        {
+          "compiled": 4917260,
+          "native": 4737152,
+          "basis": "Replayed FindItem with independently bound callback"
+        }
+      ],
+      "pooled_proof": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0",
+      "pooled_ready": true,
+      "pooled_error": null,
+      "cascade": [
+        {
+          "compiled": 5008144,
+          "native": 9437168
+        },
+        {
+          "compiled": 4913524,
+          "native": 4733372
+        },
+        {
+          "compiled": 5008128,
+          "native": 9437152
+        },
+        {
+          "compiled": 5000800,
+          "native": 9386528
+        },
+        {
+          "compiled": 4222708,
+          "native": 4230948
+        },
+        {
+          "compiled": 5008156,
+          "native": 9437180
+        },
+        {
+          "compiled": 5008132,
+          "native": 9437156
+        },
+        {
+          "compiled": 4917260,
+          "native": 4737152
+        },
+        {
+          "compiled": 5008148,
+          "native": 9437172
+        },
+        {
+          "compiled": 5008152,
+          "native": 9437176
+        },
+        {
+          "compiled": 5008140,
+          "native": 9437164
+        }
+      ],
+      "all_operands": [
+        {
+          "compiled": 4207532,
+          "native": 4212492,
+          "prepared": true,
+          "archive_names": [
+            "System.@IsClass"
+          ]
+        },
+        {
+          "compiled": 4207644,
+          "native": 4212604,
+          "prepared": true,
+          "archive_names": [
+            "System.@CallDynaInst"
+          ]
+        },
+        {
+          "compiled": 4219388,
+          "native": 4226652,
+          "prepared": true,
+          "archive_names": [
+            "Types.Point"
+          ]
+        },
+        {
+          "compiled": 4221244,
+          "native": 4229060,
+          "prepared": true,
+          "archive_names": [
+            "Windows.CallNextHookEx"
+          ]
+        },
+        {
+          "compiled": 4221884,
+          "native": 4229860,
+          "prepared": true,
+          "archive_names": [
+            "Windows.GetSubMenu"
+          ]
+        },
+        {
+          "compiled": 4222244,
+          "native": 4230308,
+          "prepared": true,
+          "archive_names": [
+            "Windows.PostMessage"
+          ]
+        },
+        {
+          "compiled": 4222708,
+          "native": 4230948,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 4533728,
+          "native": 4518020,
+          "prepared": true,
+          "archive_names": [
+            "TToolButton.cell"
+          ]
+        },
+        {
+          "compiled": 4640444,
+          "native": 4565212,
+          "prepared": true,
+          "archive_names": [
+            "ComCtrls.TToolButton.GetIndex"
+          ]
+        },
+        {
+          "compiled": 4655420,
+          "native": 4580232,
+          "prepared": true,
+          "archive_names": [
+            "ComCtrls.FindButton"
+          ]
+        },
+        {
+          "compiled": 4831460,
+          "native": 4760504,
+          "prepared": true,
+          "archive_names": [
+            "Controls.FindDragTarget"
+          ]
+        },
+        {
+          "compiled": 4836216,
+          "native": 4765260,
+          "prepared": true,
+          "archive_names": [
+            "Controls.TControl.ClientToScreen"
+          ]
+        },
+        {
+          "compiled": 4865328,
+          "native": 4793896,
+          "prepared": true,
+          "archive_names": [
+            "Controls.TWinControl.HandleAllocated"
+          ]
+        },
+        {
+          "compiled": 4900372,
+          "native": 4720100,
+          "prepared": true,
+          "archive_names": [
+            "TPopupMenu.cell"
+          ]
+        },
+        {
+          "compiled": 4912056,
+          "native": 4731904,
+          "prepared": true,
+          "archive_names": [
+            "Menus.TMenuItem.GetCount"
+          ]
+        },
+        {
+          "compiled": 4913524,
+          "native": 4733372,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 4917260,
+          "native": 4737152,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 4919216,
+          "native": 4739156,
+          "prepared": true,
+          "archive_names": [
+            "Menus.TMenu.IsRightToLeft"
+          ]
+        },
+        {
+          "compiled": 5000800,
+          "native": 9386528,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 5008128,
+          "native": 9437152,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 5008132,
+          "native": 9437156,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 5008140,
+          "native": 9437164,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 5008144,
+          "native": 9437168,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 5008148,
+          "native": 9437172,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 5008152,
+          "native": 9437176,
+          "prepared": true,
+          "archive_names": []
+        },
+        {
+          "compiled": 5008156,
+          "native": 9437180,
+          "prepared": true,
+          "archive_names": []
+        }
+      ],
+      "previous_open": [
+        {
+          "compiled": 4222708,
+          "native": 4230948,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 4913524,
+          "native": 4733372,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 4917260,
+          "native": 4737152,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5000800,
+          "native": 9386528,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5008128,
+          "native": 9437152,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5008132,
+          "native": 9437156,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5008140,
+          "native": 9437164,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5008144,
+          "native": 9437168,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5008148,
+          "native": 9437172,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5008152,
+          "native": 9437176,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        },
+        {
+          "compiled": 5008156,
+          "native": 9437180,
+          "basis": null,
+          "consumers": {
+            "bodies": 1,
+            "bytes": 724,
+            "symbols": [
+              "ComCtrls.ToolMenuGetMsgHook"
+            ]
+          },
+          "alone": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          },
+          "with_other_witnesses": {
+            "bodies": 0,
+            "bytes": 0,
+            "symbols": []
+          }
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "symbol": "Forms.TApplication.CreateHandle",
+      "va": 4699392,
+      "size": 417,
+      "error": "Missing unique native IDR name Forms.TApplication.CreateHandle",
+      "ready": false,
+      "proof": null,
+      "added": [],
+      "pooled_proof": null,
+      "pooled_ready": false,
+      "pooled_error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+    }
+  ],
+  "negative_controls": [
+    {
+      "symbol": "Controls.GetDockSiteAtPos",
+      "original": 9437364,
+      "wrong": 9437368,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Controls.RegisterDockSite",
+      "original": 9437364,
+      "wrong": 9437368,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.TCustomForm.InitAlphaBlending",
+      "original": 9387032,
+      "wrong": 9387036,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Controls.TWinControl.CMShowingChanged",
+      "original": 9387800,
+      "wrong": 9387804,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.RestoreFocusState",
+      "original": 9387040,
+      "wrong": 9387044,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.SendFocusMessage",
+      "original": 9387040,
+      "wrong": 9387044,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.TApplication.HookSynchronizeWakeup",
+      "original": 9423912,
+      "wrong": 9423916,
+      "kind": "pooled-only adjacent address"
+    },
+    {
+      "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "original": 9423912,
+      "wrong": 9423916,
+      "kind": "pooled-only adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuKeyMsgHook",
+      "original": 9437152,
+      "wrong": 9437156,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Dialogs.TCommonDialog.MessageHook",
+      "original": 9436984,
+      "wrong": 9436988,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Graphics.GetClipboardFormats",
+      "original": 9385156,
+      "wrong": 9385160,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Graphics.GetFileFormats",
+      "original": 9385160,
+      "wrong": 9385164,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Controls.ObjectFromHWnd",
+      "original": 9437320,
+      "wrong": 9437324,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Controls.TWinControl.DefaultHandler",
+      "original": 9437320,
+      "wrong": 9437324,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Dialogs.DialogHook",
+      "original": 9385304,
+      "wrong": 9436984,
+      "kind": "Dialogs.HelpMsg instead of CreationControl"
+    },
+    {
+      "symbol": "Dialogs.ExplorerHook",
+      "original": 9385304,
+      "wrong": 9436984,
+      "kind": "Dialogs.HelpMsg instead of CreationControl"
+    },
+    {
+      "symbol": "Dialogs.CallDefWndProc",
+      "original": 9385308,
+      "wrong": 9385312,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.DoFindWindow",
+      "original": 9387044,
+      "wrong": 9387048,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.DoFindWindow",
+      "original": 9387048,
+      "wrong": 9387052,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.DoFindWindow",
+      "original": 9387052,
+      "wrong": 9387056,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.FindTopMostWindow",
+      "original": 9387044,
+      "wrong": 9387048,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.FindTopMostWindow",
+      "original": 9387048,
+      "wrong": 9387052,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "Forms.FindTopMostWindow",
+      "original": 9387052,
+      "wrong": 9387056,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.FindButton",
+      "original": 9437156,
+      "wrong": 9437160,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.FindButton",
+      "original": 9437164,
+      "wrong": 9437168,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.InitToolMenuHooks",
+      "original": 9437152,
+      "wrong": 9437156,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.InitToolMenuHooks",
+      "original": 9437180,
+      "wrong": 9437184,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.InitToolMenuHooks",
+      "original": 9437172,
+      "wrong": 9437176,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "original": 9437152,
+      "wrong": 9437156,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "original": 9437168,
+      "wrong": 9437172,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "original": 9437156,
+      "wrong": 9437160,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "original": 9437164,
+      "wrong": 9437168,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "original": 9386528,
+      "wrong": 9386532,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9437152,
+      "wrong": 9437156,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9437168,
+      "wrong": 9437172,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9437156,
+      "wrong": 9437160,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9437164,
+      "wrong": 9437168,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9386528,
+      "wrong": 9386532,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9437180,
+      "wrong": 9437184,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9437172,
+      "wrong": 9437176,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 9437176,
+      "wrong": 9437180,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 4733372,
+      "wrong": 4733376,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 4230948,
+      "wrong": 4230952,
+      "kind": "adjacent address"
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "original": 4737152,
+      "wrong": 4737156,
+      "kind": "adjacent address"
+    }
+  ],
+  "donor_checks": [
+    {
+      "symbol": "Controls.GetDockSiteAtPos",
+      "removed": "Controls.QualifyingSites",
+      "failure": "unresolved_address_identity: 004c6bbc -> 009000b8 (image_memory)"
+    }
+  ],
+  "provider_errors": {},
+  "scores": {
+    "1": [
+      0,
+      183
+    ],
+    "2": [
+      438,
+      0
+    ],
+    "3": [
+      41,
+      0
+    ],
+    "4": [
+      40,
+      0
+    ],
+    "5": [
+      38,
+      0
+    ],
+    "6": [
+      0,
+      19
+    ],
+    "7": [
+      0,
+      18
+    ],
+    "8": [
+      29,
+      0
+    ],
+    "9": [
+      10,
+      0
+    ],
+    "10": [
+      258,
+      0
+    ],
+    "11": [
+      0,
+      107
+    ],
+    "12": [
+      40,
+      0
+    ],
+    "13": [
+      32,
+      0
+    ],
+    "14": [
+      32,
+      0
+    ],
+    "15": [
+      311,
+      0
+    ],
+    "16": [
+      234,
+      0
+    ],
+    "17": [
+      0,
+      104
+    ],
+    "18": [
+      0,
+      0
+    ],
+    "19": [
+      0,
+      77
+    ],
+    "20": [
+      59,
+      0
+    ],
+    "21": [
+      0,
+      0
+    ],
+    "22": [
+      155,
+      0
+    ],
+    "23": [
+      0,
+      222
+    ],
+    "24": [
+      171,
+      0
+    ],
+    "25": [
+      0,
+      0
+    ],
+    "26": [
+      53,
+      0
+    ],
+    "27": [
+      96,
+      0
+    ],
+    "28": [
+      90,
+      0
+    ],
+    "29": [
+      59,
+      0
+    ],
+    "30": [
+      0,
+      0
+    ],
+    "31": [
+      0,
+      0
+    ],
+    "32": [
+      0,
+      0
+    ],
+    "33": [
+      0,
+      0
+    ],
+    "34": [
+      0,
+      0
+    ],
+    "35": [
+      0,
+      0
+    ],
+    "36": [
+      0,
+      0
+    ],
+    "37": [
+      0,
+      0
+    ],
+    "38": [
+      0,
+      0
+    ],
+    "39": [
+      724,
+      0
+    ],
+    "40": [
+      0,
+      0
+    ]
+  },
+  "opportunities": [
+    {
+      "compiled": 5008268,
+      "native": 9437320,
+      "basis": "RegisterWindowMessageA result, ObjectFromHWnd send and DefaultHandler comparison",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 311,
+        "symbols": [
+          "Controls.ObjectFromHWnd",
+          "Controls.TWinControl.DefaultHandler"
+        ]
+      },
+      "alone": {
+        "bodies": 2,
+        "bytes": 311,
+        "symbols": [
+          "Controls.ObjectFromHWnd",
+          "Controls.TWinControl.DefaultHandler"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 311,
+        "symbols": [
+          "Controls.ObjectFromHWnd",
+          "Controls.TWinControl.DefaultHandler"
+        ]
+      }
+    },
+    {
+      "compiled": 4999192,
+      "native": 9385304,
+      "basis": "Typed call and storage anchors for Dialogs.CreationControl",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 234,
+        "symbols": [
+          "Dialogs.DialogHook",
+          "Dialogs.ExplorerHook"
+        ]
+      },
+      "alone": {
+        "bodies": 2,
+        "bytes": 234,
+        "symbols": [
+          "Dialogs.DialogHook",
+          "Dialogs.ExplorerHook"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 234,
+        "symbols": [
+          "Dialogs.DialogHook",
+          "Dialogs.ExplorerHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4999196,
+      "native": 9385308,
+      "basis": "Typed call and storage anchors for Dialogs.WndProcPtrAtom",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 59,
+        "symbols": [
+          "Dialogs.CallDefWndProc"
+        ]
+      },
+      "alone": {
+        "bodies": 1,
+        "bytes": 59,
+        "symbols": [
+          "Dialogs.CallDefWndProc"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 59,
+        "symbols": [
+          "Dialogs.CallDefWndProc"
+        ]
+      }
+    },
+    {
+      "compiled": 5001480,
+      "native": 9387032,
+      "basis": "Source & native Forms anchors for SetLayeredWindowAttributes",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 41,
+        "symbols": [
+          "Forms.TCustomForm.InitAlphaBlending"
+        ]
+      },
+      "alone": {
+        "bodies": 1,
+        "bytes": 41,
+        "symbols": [
+          "Forms.TCustomForm.InitAlphaBlending"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 41,
+        "symbols": [
+          "Forms.TCustomForm.InitAlphaBlending"
+        ]
+      }
+    },
+    {
+      "compiled": 5001980,
+      "native": 9387800,
+      "basis": "Boolean-indexed ShowFlags words derived from Windows.pas and passed to SetWindowPos",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 40,
+        "symbols": [
+          "Controls.TWinControl.CMShowingChanged"
+        ]
+      },
+      "alone": {
+        "bodies": 1,
+        "bytes": 40,
+        "symbols": [
+          "Controls.TWinControl.CMShowingChanged"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 40,
+        "symbols": [
+          "Controls.TWinControl.CMShowingChanged"
+        ]
+      }
+    },
+    {
+      "compiled": 5001488,
+      "native": 9387040,
+      "basis": "Source & native Forms anchors for FocusCount",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 38,
+        "symbols": [
+          "Forms.RestoreFocusState",
+          "Forms.SendFocusMessage"
+        ]
+      },
+      "alone": {
+        "bodies": 2,
+        "bytes": 38,
+        "symbols": [
+          "Forms.RestoreFocusState",
+          "Forms.SendFocusMessage"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 38,
+        "symbols": [
+          "Forms.RestoreFocusState",
+          "Forms.SendFocusMessage"
+        ]
+      }
+    },
+    {
+      "compiled": 5003692,
+      "native": 9423912,
+      "basis": "Source & native Forms anchors for WakeMainThread reference",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 29,
+        "symbols": [
+          "Forms.TApplication.HookSynchronizeWakeup",
+          "Forms.TApplication.UnhookSynchronizeWakeup"
+        ]
+      },
+      "alone": {
+        "bodies": 2,
+        "bytes": 29,
+        "symbols": [
+          "Forms.TApplication.HookSynchronizeWakeup",
+          "Forms.TApplication.UnhookSynchronizeWakeup"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 29,
+        "symbols": [
+          "Forms.TApplication.HookSynchronizeWakeup",
+          "Forms.TApplication.UnhookSynchronizeWakeup"
+        ]
+      }
+    },
+    {
+      "compiled": 5007508,
+      "native": 9436496,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 19,
+        "symbols": [
+          "Graphics.InternalDeletePalette"
+        ]
+      },
+      "alone": {
+        "bodies": 1,
+        "bytes": 19,
+        "symbols": [
+          "Graphics.InternalDeletePalette"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 19,
+        "symbols": [
+          "Graphics.InternalDeletePalette"
+        ]
+      }
+    },
+    {
+      "compiled": 5008272,
+      "native": 9437324,
+      "basis": "Controls.DragControl Self equality",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 204,
+        "symbols": [
+          "Controls.TControl.BeginDrag",
+          "Controls.TControl.Dragging"
+        ]
+      },
+      "alone": {
+        "bodies": 1,
+        "bytes": 10,
+        "symbols": [
+          "Controls.TControl.Dragging"
+        ]
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 10,
+        "symbols": [
+          "Controls.TControl.Dragging"
+        ]
+      }
+    },
+    {
+      "compiled": 4207644,
+      "native": 4212604,
+      "basis": "frozen verifier operand in Controls.TWinControl.SetUseDockManager",
+      "consumers": {
+        "bodies": 6,
+        "bytes": 1649,
+        "symbols": [
+          "ComCtrls.TToolBar.InitMenu",
+          "ComCtrls.ToolMenuGetMsgHook",
+          "ComCtrls.ToolMenuKeyMsgHook",
+          "Controls.GetDockSiteAtPos",
+          "Dialogs.TFindDialog.MessageHook",
+          "StdCtrls.TCustomMemo.CreateParams"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 4,
+        "bytes": 1327,
+        "symbols": [
+          "ComCtrls.TToolBar.InitMenu",
+          "ComCtrls.ToolMenuGetMsgHook",
+          "ComCtrls.ToolMenuKeyMsgHook",
+          "Controls.GetDockSiteAtPos"
+        ]
+      }
+    },
+    {
+      "compiled": 5008128,
+      "native": 9437152,
+      "basis": "Toolbar hook initialize/release ToolMenuHook",
+      "consumers": {
+        "bodies": 4,
+        "bytes": 975,
+        "symbols": [
+          "ComCtrls.InitToolMenuHooks",
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook",
+          "ComCtrls.ToolMenuKeyMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 4,
+        "bytes": 975,
+        "symbols": [
+          "ComCtrls.InitToolMenuHooks",
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook",
+          "ComCtrls.ToolMenuKeyMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5008132,
+      "native": 9437156,
+      "basis": "Toolbar hook initialize/release MenuToolBar",
+      "consumers": {
+        "bodies": 3,
+        "bytes": 954,
+        "symbols": [
+          "ComCtrls.FindButton",
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 3,
+        "bytes": 954,
+        "symbols": [
+          "ComCtrls.FindButton",
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5008140,
+      "native": 9437164,
+      "basis": "Toolbar hook initialize/release MenuButtonIndex",
+      "consumers": {
+        "bodies": 3,
+        "bytes": 954,
+        "symbols": [
+          "ComCtrls.FindButton",
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 3,
+        "bytes": 954,
+        "symbols": [
+          "ComCtrls.FindButton",
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5000800,
+      "native": 9386528,
+      "basis": "Toolbar hook initialize/release InitDone",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 783,
+        "symbols": [
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 783,
+        "symbols": [
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5008144,
+      "native": 9437168,
+      "basis": "Toolbar hook initialize/release LastMenuItem",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 783,
+        "symbols": [
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 783,
+        "symbols": [
+          "ComCtrls.ReleaseToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5008148,
+      "native": 9437172,
+      "basis": "Toolbar hook initialize/release LastMousePos",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 777,
+        "symbols": [
+          "ComCtrls.InitToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 777,
+        "symbols": [
+          "ComCtrls.InitToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5008156,
+      "native": 9437180,
+      "basis": "Toolbar hook initialize/release StillModal",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 777,
+        "symbols": [
+          "ComCtrls.InitToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 777,
+        "symbols": [
+          "ComCtrls.InitToolMenuHooks",
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4207532,
+      "native": 4212492,
+      "basis": "historical_explicit_ABI System.@IsClass",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 918,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook",
+          "Controls.TControl.BeginDrag"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4222708,
+      "native": 4230948,
+      "basis": "Replayed retained dependency Windows.HiWord",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4533728,
+      "native": 4518020,
+      "basis": "matching VMT class, instance size and relocated reference",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4900372,
+      "native": 4720100,
+      "basis": "matching VMT class, instance size and relocated reference",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4912056,
+      "native": 4731904,
+      "basis": "frozen_proven_source_boundary Menus.TMenuItem.GetCount",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4913524,
+      "native": 4733372,
+      "basis": "Replayed retained dependency Menus.TMenuItem.GetParentMenu",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4917260,
+      "native": 4737152,
+      "basis": "Replayed FindItem with independently bound callback",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5008152,
+      "native": 9437176,
+      "basis": "Windows POINT second coordinate of GetCursorPos output",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 724,
+        "symbols": [
+          "ComCtrls.ToolMenuGetMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5008312,
+      "native": 9437364,
+      "basis": "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 438,
+        "symbols": [
+          "Controls.GetDockSiteAtPos",
+          "Controls.RegisterDockSite"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 438,
+        "symbols": [
+          "Controls.GetDockSiteAtPos",
+          "Controls.RegisterDockSite"
+        ]
+      }
+    },
+    {
+      "compiled": 5003304,
+      "native": 9422508,
+      "basis": "frozen verifier operand in Dialogs.CenterWindow",
+      "consumers": {
+        "bodies": 3,
+        "bytes": 858,
+        "symbols": [
+          "Controls.GetDockSiteAtPos",
+          "Controls.THintWindow.ActivateHint",
+          "Dialogs.TCommonDialog.MessageHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 385,
+        "symbols": [
+          "Controls.GetDockSiteAtPos",
+          "Dialogs.TCommonDialog.MessageHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4296424,
+      "native": 4345168,
+      "basis": "frozen verifier operand in Controls.FreeDeviceContexts",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 421,
+        "symbols": [
+          "Controls.GetDockSiteAtPos",
+          "Graphics.TFileFormatsList.Destroy"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 345,
+        "symbols": [
+          "Controls.GetDockSiteAtPos"
+        ]
+      }
+    },
+    {
+      "compiled": 5008316,
+      "native": 9437368,
+      "basis": "Controls.QualifyingSites TSiteList construction result",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 345,
+        "symbols": [
+          "Controls.GetDockSiteAtPos"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 345,
+        "symbols": [
+          "Controls.GetDockSiteAtPos"
+        ]
+      }
+    },
+    {
+      "compiled": 5008136,
+      "native": 9437160,
+      "basis": "Named hook constructor/release and toolbar Self assignment",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 258,
+        "symbols": [
+          "ComCtrls.TToolBar.InitMenu",
+          "ComCtrls.ToolMenuKeyMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 258,
+        "symbols": [
+          "ComCtrls.TToolBar.InitMenu",
+          "ComCtrls.ToolMenuKeyMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4999408,
+      "native": 9385404,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 222,
+        "symbols": [
+          "Dialogs.TFindDialog.MessageHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 222,
+        "symbols": [
+          "Dialogs.TFindDialog.MessageHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4211960,
+      "native": 4217024,
+      "basis": "historical_explicit_ABI System.@LStrToPChar",
+      "consumers": {
+        "bodies": 4,
+        "bytes": 813,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put",
+          "Controls.FindControl",
+          "Controls.IsDelphiHandle",
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 186,
+        "symbols": [
+          "Controls.FindControl",
+          "Controls.IsDelphiHandle"
+        ]
+      }
+    },
+    {
+      "compiled": 5001784,
+      "native": 9387604,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 183,
+        "symbols": [
+          "Controls.InitWndProc"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 183,
+        "symbols": [
+          "Controls.InitWndProc"
+        ]
+      }
+    },
+    {
+      "compiled": 5001492,
+      "native": 9387044,
+      "basis": "Source & native Forms anchors for TaskActiveWindow",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 155,
+        "symbols": [
+          "Forms.DoFindWindow",
+          "Forms.FindTopMostWindow"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 155,
+        "symbols": [
+          "Forms.DoFindWindow",
+          "Forms.FindTopMostWindow"
+        ]
+      }
+    },
+    {
+      "compiled": 5001496,
+      "native": 9387048,
+      "basis": "Source & native Forms anchors for TaskFirstWindow",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 155,
+        "symbols": [
+          "Forms.DoFindWindow",
+          "Forms.FindTopMostWindow"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 155,
+        "symbols": [
+          "Forms.DoFindWindow",
+          "Forms.FindTopMostWindow"
+        ]
+      }
+    },
+    {
+      "compiled": 5001500,
+      "native": 9387052,
+      "basis": "Source & native Forms anchors for TaskFirstTopMost",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 155,
+        "symbols": [
+          "Forms.DoFindWindow",
+          "Forms.FindTopMostWindow"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 2,
+        "bytes": 155,
+        "symbols": [
+          "Forms.DoFindWindow",
+          "Forms.FindTopMostWindow"
+        ]
+      }
+    },
+    {
+      "compiled": 5008160,
+      "native": 9437184,
+      "basis": "Named hook constructor/release and toolbar Self assignment",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 139,
+        "symbols": [
+          "ComCtrls.ToolMenuKeyMsgHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 139,
+        "symbols": [
+          "ComCtrls.ToolMenuKeyMsgHook"
+        ]
+      }
+    },
+    {
+      "compiled": 5002872,
+      "native": 9420792,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 107,
+        "symbols": [
+          "Controls.TWinControl.CreateSubClass"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 107,
+        "symbols": [
+          "Controls.TWinControl.CreateSubClass"
+        ]
+      }
+    },
+    {
+      "compiled": 4998408,
+      "native": 9384508,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 104,
+        "symbols": [
+          "Graphics.TBitmap.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 104,
+        "symbols": [
+          "Graphics.TBitmap.Create"
+        ]
+      }
+    },
+    {
+      "compiled": 5008212,
+      "native": 9437236,
+      "basis": "frozen named allocation in InitControls: Forms.Application",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 97,
+        "symbols": [
+          "Forms.DoFindWindow"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 97,
+        "symbols": [
+          "Forms.DoFindWindow"
+        ]
+      }
+    },
+    {
+      "compiled": 5008256,
+      "native": 9437308,
+      "basis": "Controls.WindowAtom AX store after GlobalAddAtomA",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 279,
+        "symbols": [
+          "Controls.InitWndProc",
+          "Controls.IsDelphiHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 96,
+        "symbols": [
+          "Controls.IsDelphiHandle"
+        ]
+      }
+    },
+    {
+      "compiled": 5008260,
+      "native": 9437312,
+      "basis": "Controls.WindowAtomString string supplying GlobalAddAtomA",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 96,
+        "symbols": [
+          "Controls.IsDelphiHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 96,
+        "symbols": [
+          "Controls.IsDelphiHandle"
+        ]
+      }
+    },
+    {
+      "compiled": 4207088,
+      "native": 4212036,
+      "basis": "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store",
+      "consumers": {
+        "bodies": 3,
+        "bytes": 539,
+        "symbols": [
+          "Controls.RegisterDockSite",
+          "Forms.TScreen.Create",
+          "Graphics.TBitmap.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 93,
+        "symbols": [
+          "Controls.RegisterDockSite"
+        ]
+      }
+    },
+    {
+      "compiled": 4285968,
+      "native": 4334420,
+      "basis": "Lazy TList.Create in controls.registerdocksite, relocated nil check, class, constructor and store",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 435,
+        "symbols": [
+          "Controls.RegisterDockSite",
+          "Forms.TScreen.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 93,
+        "symbols": [
+          "Controls.RegisterDockSite"
+        ]
+      }
+    },
+    {
+      "compiled": 4296076,
+      "native": 4344740,
+      "basis": "frozen verifier operand in Classes.TComponent.FreeNotification",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 224,
+        "symbols": [
+          "Controls.RegisterDockSite",
+          "Graphics.TFileFormatsList.Add"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 93,
+        "symbols": [
+          "Controls.RegisterDockSite"
+        ]
+      }
+    },
+    {
+      "compiled": 4296152,
+      "native": 4344816,
+      "basis": "frozen verifier operand in Classes.TComponent.SetComponentIndex",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 93,
+        "symbols": [
+          "Controls.RegisterDockSite"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 93,
+        "symbols": [
+          "Controls.RegisterDockSite"
+        ]
+      }
+    },
+    {
+      "compiled": 4296516,
+      "native": 4345260,
+      "basis": "frozen verifier operand in Classes.TComponent.SetComponentIndex",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 93,
+        "symbols": [
+          "Controls.RegisterDockSite"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 93,
+        "symbols": [
+          "Controls.RegisterDockSite"
+        ]
+      }
+    },
+    {
+      "compiled": 5008258,
+      "native": 9437310,
+      "basis": "Controls.ControlAtom AX store after GlobalAddAtomA",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 273,
+        "symbols": [
+          "Controls.FindControl",
+          "Controls.InitWndProc"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 90,
+        "symbols": [
+          "Controls.FindControl"
+        ]
+      }
+    },
+    {
+      "compiled": 5008264,
+      "native": 9437316,
+      "basis": "Controls.ControlAtomString string supplying GlobalAddAtomA",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 90,
+        "symbols": [
+          "Controls.FindControl"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 90,
+        "symbols": [
+          "Controls.FindControl"
+        ]
+      }
+    },
+    {
+      "compiled": 5003764,
+      "native": 9424244,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 77,
+        "symbols": [
+          "Mask.TCustomMaskEdit.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 77,
+        "symbols": [
+          "Mask.TCustomMaskEdit.Create"
+        ]
+      }
+    },
+    {
+      "compiled": 5007996,
+      "native": 9436984,
+      "basis": "Typed call and storage anchors for Dialogs.HelpMsg",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 40,
+        "symbols": [
+          "Dialogs.TCommonDialog.MessageHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 40,
+        "symbols": [
+          "Dialogs.TCommonDialog.MessageHook"
+        ]
+      }
+    },
+    {
+      "compiled": 4356188,
+      "native": 4408636,
+      "basis": "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetFileFormats"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetFileFormats"
+        ]
+      }
+    },
+    {
+      "compiled": 4357620,
+      "native": 4410144,
+      "basis": "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetClipboardFormats"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetClipboardFormats"
+        ]
+      }
+    },
+    {
+      "compiled": 4999052,
+      "native": 9385156,
+      "basis": "Lazy TClipboardFormats.Create in graphics.getclipboardformats, relocated nil check, class, constructor and store",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetClipboardFormats"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetClipboardFormats"
+        ]
+      }
+    },
+    {
+      "compiled": 4999056,
+      "native": 9385160,
+      "basis": "Lazy TFileFormatsList.Create in graphics.getfileformats, relocated nil check, class, constructor and store",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetFileFormats"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 32,
+        "symbols": [
+          "Graphics.GetFileFormats"
+        ]
+      }
+    },
+    {
+      "compiled": 5008196,
+      "native": 9437216,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 18,
+        "symbols": [
+          "WinHelpViewer.TWinHelpViewer.GetViewerName"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 1,
+        "bytes": 18,
+        "symbols": [
+          "WinHelpViewer.TWinHelpViewer.GetViewerName"
+        ]
+      }
+    },
+    {
+      "compiled": 4208004,
+      "native": 4212972,
+      "basis": "frozen verifier operand in Classes.TThreadList.Create",
+      "consumers": {
+        "bodies": 3,
+        "bytes": 523,
+        "symbols": [
+          "Forms.TScreen.Create",
+          "Graphics.TBitmap.Create",
+          "Mask.TCustomMaskEdit.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4208084,
+      "native": 4213052,
+      "basis": "frozen verifier operand in System.TObject.Destroy",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 76,
+        "symbols": [
+          "Graphics.TFileFormatsList.Destroy"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4208092,
+      "native": 4213060,
+      "basis": "frozen verifier operand in Classes.TThreadList.Create",
+      "consumers": {
+        "bodies": 3,
+        "bytes": 523,
+        "symbols": [
+          "Forms.TScreen.Create",
+          "Graphics.TBitmap.Create",
+          "Mask.TCustomMaskEdit.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4208108,
+      "native": 4213076,
+      "basis": "frozen verifier operand in System.TObject.Destroy",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 76,
+        "symbols": [
+          "Graphics.TFileFormatsList.Destroy"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4209132,
+      "native": 4214100,
+      "basis": "frozen verifier operand in ComCtrls.TIconOptions.Create",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 611,
+        "symbols": [
+          "Controls.TControl.BeginDrag",
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4210744,
+      "native": 4215808,
+      "basis": "frozen verifier operand in ComCtrls.TPageControl.InsertTab",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 548,
+        "symbols": [
+          "Forms.TApplication.CreateHandle",
+          "Graphics.TFileFormatsList.Add"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4210780,
+      "native": 4215844,
+      "basis": "frozen verifier operand in StdCtrls.TCustomListBox.SetCount",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 210,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4210828,
+      "native": 4215892,
+      "basis": "frozen verifier operand in Forms.TApplication.GetCurrentHelpFile",
+      "consumers": {
+        "bodies": 3,
+        "bytes": 192,
+        "symbols": [
+          "Graphics.TFileFormatsList.Add",
+          "Grids.NewStrItem",
+          "WinHelpViewer.TWinHelpViewer.GetViewerName"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4211448,
+      "native": 4216512,
+      "basis": "frozen verifier operand in Menus.GetHotkey",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 473,
+        "symbols": [
+          "Controls.THintWindow.ActivateHint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4214240,
+      "native": 4220568,
+      "basis": null,
+      "consumers": {
+        "bodies": 2,
+        "bytes": 174,
+        "symbols": [
+          "Graphics.TFileFormatsList.Add",
+          "Grids.NewStrItem"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4214260,
+      "native": 4220588,
+      "basis": null,
+      "consumers": {
+        "bodies": 2,
+        "bytes": 88,
+        "symbols": [
+          "Graphics.TFileFormatsList.Destroy",
+          "Grids.DisposeStrItem"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4215408,
+      "native": 4222288,
+      "basis": "historical_explicit_ABI System.@DynArraySetLength",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 269,
+        "symbols": [
+          "ComCtrls.UpdateColumnOrder"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4218400,
+      "native": 4225760,
+      "basis": "frozen verifier operand in StdCtrls.TCustomListBox.SetCount",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 627,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put",
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4222836,
+      "native": 4231140,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 194,
+        "symbols": [
+          "Controls.TControl.BeginDrag"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4222972,
+      "native": 4231372,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4227696,
+      "native": 4243080,
+      "basis": "frozen_proven_source_boundary SysUtils.AnsiLowerCase",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 131,
+        "symbols": [
+          "Graphics.TFileFormatsList.Add"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4232296,
+      "native": 4251128,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 210,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4243296,
+      "native": 4263380,
+      "basis": "frozen_proven_source_boundary SysUtils.Exception.Create",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4243484,
+      "native": 4263568,
+      "basis": "frozen verifier operand in ComCtrls.TIconOptions.Create",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 194,
+        "symbols": [
+          "Controls.TControl.BeginDrag"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4245496,
+      "native": 4265588,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 30,
+        "symbols": [
+          "ComCtrls.GetComCtlVersion"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4247728,
+      "native": 4268172,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 87,
+        "symbols": [
+          "Forms.TApplication.CheckIniChange"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4285780,
+      "native": 4334232,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4285872,
+      "native": 4334324,
+      "basis": "frozen verifier operand in Forms.ValidParentForm",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 194,
+        "symbols": [
+          "Controls.TControl.BeginDrag"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4296044,
+      "native": 4344708,
+      "basis": "frozen_proven_source_boundary Classes.TList.Destroy",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 76,
+        "symbols": [
+          "Graphics.TFileFormatsList.Destroy"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4300740,
+      "native": 4349404,
+      "basis": "existing_pinned_RTL_catalog Classes.TCollection.GetCount",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 269,
+        "symbols": [
+          "ComCtrls.UpdateColumnOrder"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4331492,
+      "native": 4383680,
+      "basis": "frozen_proven_source_boundary Classes.TComponent.Create",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 342,
+        "symbols": [
+          "Forms.TScreen.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4335752,
+      "native": 4387940,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4338516,
+      "native": 4390624,
+      "basis": "matching VMT class, instance size and relocated reference",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 342,
+        "symbols": [
+          "Forms.TScreen.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4341148,
+      "native": 4392988,
+      "basis": "matching VMT class, instance size and relocated reference",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 104,
+        "symbols": [
+          "Graphics.TBitmap.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4356144,
+      "native": 4408592,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 131,
+        "symbols": [
+          "Graphics.TFileFormatsList.Add"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4356815,
+      "native": 4409263,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 131,
+        "symbols": [
+          "Graphics.TFileFormatsList.Add"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4356822,
+      "native": 4409270,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 131,
+        "symbols": [
+          "Graphics.TFileFormatsList.Add"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4380936,
+      "native": 4435704,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 269,
+        "symbols": [
+          "ComCtrls.UpdateColumnOrder"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4555504,
+      "native": 4525392,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 30,
+        "symbols": [
+          "ComCtrls.GetComCtlVersion"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4556786,
+      "native": 4526674,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 210,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4556793,
+      "native": 4526681,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 210,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4620168,
+      "native": 4548560,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 269,
+        "symbols": [
+          "ComCtrls.UpdateColumnOrder"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4620473,
+      "native": 4548865,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 269,
+        "symbols": [
+          "ComCtrls.UpdateColumnOrder"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4620480,
+      "native": 4548872,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 269,
+        "symbols": [
+          "ComCtrls.UpdateColumnOrder"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4620508,
+      "native": 4548900,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 269,
+        "symbols": [
+          "ComCtrls.UpdateColumnOrder"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4763076,
+      "native": 4660620,
+      "basis": "matching VMT class, instance size and relocated reference",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 194,
+        "symbols": [
+          "Controls.TControl.BeginDrag"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4804837,
+      "native": 4699809,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4804844,
+      "native": 4699816,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4870781,
+      "native": 4799349,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 473,
+        "symbols": [
+          "Controls.THintWindow.ActivateHint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4870788,
+      "native": 4799356,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 473,
+        "symbols": [
+          "Controls.THintWindow.ActivateHint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4356144,
+      "native": 5320408,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 76,
+        "symbols": [
+          "Graphics.TFileFormatsList.Destroy"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 4969380,
+      "native": 6222832,
+      "basis": null,
+      "consumers": {
+        "bodies": 2,
+        "bytes": 55,
+        "symbols": [
+          "Grids.DisposeStrItem",
+          "Grids.NewStrItem"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5000212,
+      "native": 9386152,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 210,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001164,
+      "native": 9386740,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 100,
+        "symbols": [
+          "StdCtrls.TCustomMemo.CreateParams"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001188,
+      "native": 9386764,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 100,
+        "symbols": [
+          "StdCtrls.TCustomMemo.CreateParams"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001204,
+      "native": 9386780,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 100,
+        "symbols": [
+          "StdCtrls.TCustomMemo.CreateParams"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001720,
+      "native": 9387272,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 48,
+        "symbols": [
+          "Forms.TScreen.MonitorFromPoint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001732,
+      "native": 9387284,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001736,
+      "native": 9387288,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001748,
+      "native": 9387300,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001768,
+      "native": 9387320,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001772,
+      "native": 9387324,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 90,
+        "symbols": [
+          "Forms.SetVisible"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001776,
+      "native": 9387328,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 90,
+        "symbols": [
+          "Forms.SetVisible"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5001780,
+      "native": 9387600,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 473,
+        "symbols": [
+          "Controls.THintWindow.ActivateHint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5002044,
+      "native": 9387864,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 473,
+        "symbols": [
+          "Controls.THintWindow.ActivateHint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5002692,
+      "native": 9420056,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5002760,
+      "native": 9420404,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 342,
+        "symbols": [
+          "Forms.TScreen.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5002776,
+      "native": 9420424,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 342,
+        "symbols": [
+          "Forms.TScreen.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5003044,
+      "native": 9421412,
+      "basis": "frozen verifier operand in ComCtrls.TCustomHotKey.AdjustHeight",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5003156,
+      "native": 9421848,
+      "basis": "frozen verifier operand in Forms.TCustomForm.GetMonitor",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 342,
+        "symbols": [
+          "Forms.TScreen.Create"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5003392,
+      "native": 9422772,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 194,
+        "symbols": [
+          "Controls.TControl.BeginDrag"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5003448,
+      "native": 9423008,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 417,
+        "symbols": [
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5003492,
+      "native": 9423224,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 210,
+        "symbols": [
+          "ComCtrls.TTabStrings.Put"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5003500,
+      "native": 9423260,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 48,
+        "symbols": [
+          "Forms.TScreen.MonitorFromPoint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5003760,
+      "native": 9424220,
+      "basis": "frozen verifier operand in Dialogs.CenterWindow",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 473,
+        "symbols": [
+          "Controls.THintWindow.ActivateHint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5006952,
+      "native": 9426536,
+      "basis": "Typed call and storage anchors for SysInit.HInstance",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 524,
+        "symbols": [
+          "Controls.TWinControl.CreateSubClass",
+          "Forms.TApplication.CreateHandle"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5008000,
+      "native": 9436988,
+      "basis": "Typed call and storage anchors for Dialogs.FindMsg",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 222,
+        "symbols": [
+          "Dialogs.TFindDialog.MessageHook"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5008124,
+      "native": 9437148,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 30,
+        "symbols": [
+          "ComCtrls.GetComCtlVersion"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5008216,
+      "native": 9437240,
+      "basis": "frozen named allocation in InitControls: Forms.Screen",
+      "consumers": {
+        "bodies": 1,
+        "bytes": 87,
+        "symbols": [
+          "Forms.TApplication.CheckIniChange"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5008224,
+      "native": 9437248,
+      "basis": null,
+      "consumers": {
+        "bodies": 1,
+        "bytes": 87,
+        "symbols": [
+          "Forms.TApplication.CheckIniChange"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    },
+    {
+      "compiled": 5008244,
+      "native": 9437296,
+      "basis": "frozen named allocation in InitControls: Controls.Mouse",
+      "consumers": {
+        "bodies": 2,
+        "bytes": 667,
+        "symbols": [
+          "Controls.TControl.BeginDrag",
+          "Controls.THintWindow.ActivateHint"
+        ]
+      },
+      "alone": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      },
+      "with_other_witnesses": {
+        "bodies": 0,
+        "bytes": 0,
+        "symbols": []
+      }
+    }
+  ],
+  "design": {
+    "prediction_sha256": "658b7dead90211507dc9657b8f63c478248512c752ef08a1626ab4bfd87e6a60",
+    "development_ranks": [
+      2,
+      10,
+      15,
+      16,
+      22,
+      29,
+      39
+    ],
+    "cross_unit_constructor_test": [
+      13,
+      14
+    ],
+    "cutoffs": [
+      3,
+      5,
+      10
+    ],
+    "wall_budgets_seconds": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "repetitions": 3,
+    "relatedness": "Shared compiled/native storage operand with an unresolved archived status and a decoded storage access in both families.",
+    "tie_break": "Prefer currently predicted ready bytes, then the greatest byte yield from closing one remaining operand, then historical rank.",
+    "timing": "One authenticated carrier per session in both arms. Start before reading the archived queue and opening the carrier. Charge global preflight once to ranked arms and restrict verified pairs to each decision. Historical and size-only orders plan locally as they go. End at the last verdict. The matched control splits each selected pair without changing family order. A separate test measures local preparation for every eligible edge, with no global preflight."
+  }
+}
