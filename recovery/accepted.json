@@ -434,6 +434,7 @@
     "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json": "decomp/experiments/vcl-menu-inherited-flags-20261119/verify.py",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json": "decomp/experiments/vcl-menu-property-data-20261119/verify.py",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json": "decomp/experiments/vcl-menu-published-accessors-20261119/verify.py",
+    "decomp/experiments/vcl-menu-resource-errors-20261119/proof.json": "decomp/experiments/vcl-menu-resource-errors-20261119/verify.py",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json": "decomp/experiments/vcl-menu-routing-registry-20261119/verify.py",
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-metafile-wmf-20261119/proof.json": "decomp/experiments/vcl-metafile-wmf-20261119/verify.py",
@@ -906,6 +907,7 @@
     "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json",
+    "decomp/experiments/vcl-menu-resource-errors-20261119/proof.json",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
     "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-metafile-wmf-20261119/proof.json",
@@ -41818,6 +41820,25 @@
       "va": 4724564
     },
     {
+      "indexed_ranges": [
+        [
+          4724980,
+          4725076
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-resource-errors-20261119/proof.json",
+        "recovered/project.json:set460"
+      ],
+      "ranges": [
+        [
+          4724980,
+          4725076
+        ]
+      ],
+      "va": 4724980
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
@@ -42038,6 +42059,25 @@
     {
       "indexed_ranges": [
         [
+          4731920,
+          4731955
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-resource-errors-20261119/proof.json",
+        "recovered/project.json:set460"
+      ],
+      "ranges": [
+        [
+          4731920,
+          4731955
+        ]
+      ],
+      "va": 4731920
+    },
+    {
+      "indexed_ranges": [
+        [
           4731956,
           4731974
         ]
@@ -42176,6 +42216,25 @@
         ]
       ],
       "va": 4732772
+    },
+    {
+      "indexed_ranges": [
+        [
+          4732824,
+          4732864
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-resource-errors-20261119/proof.json",
+        "recovered/project.json:set460"
+      ],
+      "ranges": [
+        [
+          4732824,
+          4732864
+        ]
+      ],
+      "va": 4732824
     },
     {
       "indexed_ranges": [
@@ -231319,11 +231378,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.11545152269174,
-    "full_proved_bytes": 1250479,
-    "indexed_bytes": 1172391,
+    "byte_percentage": 39.121156737257856,
+    "full_proved_bytes": 1250650,
+    "indexed_bytes": 1172562,
     "outside_index_bytes": 78088,
-    "unique_bodies": 12386,
-    "unique_indexed_bodies": 11460
+    "unique_bodies": 12389,
+    "unique_indexed_bodies": 11463
   }
 }
