@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свежий MAP, декларация перегрузки и независимая привязка класса `TControl` подтвердили 42 байта обновления направления меню от переданного контрола. [Доказательства](../decomp/experiments/vcl-menu-control-bidi-20261119/README.md).
+
 19 ноября 2026. Прямой вызов из принятого свойства и различение перегрузок по свежему MAP подтвердили 37 байтов `TMenu.ParentBiDiModeChanged`. [Доказательства](../decomp/experiments/vcl-menu-bidi-handler-20261119/README.md).
 
 19 ноября 2026. Опубликованное свойство Delphi и полный replay перегрузки `ParentBiDiModeChanged` подтвердили 14 внеиндексных байтов `TMenu.SetParentBiDiMode`. [Доказательства](../decomp/experiments/vcl-menu-bidi-20261119/README.md).
