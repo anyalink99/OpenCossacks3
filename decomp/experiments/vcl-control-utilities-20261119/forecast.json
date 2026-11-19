@@ -1,0 +1,107 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4403234,
+        "bytes": "e829ffffff",
+        "caller": 4403108,
+        "caller_end": 4403276,
+        "prior_proof": "decomp/experiments/terra-graphics-probe/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4403108,
+          "start": 4403024
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "6064e86c8d2c3a0cbd1fe519d1a49caded95bbaca9668bcbffddbe4226b51730",
+      "native_upper": 4403108,
+      "size": 84,
+      "source": {
+        "declaration": "procedure OutOfResources;",
+        "end_line": 2611,
+        "file": "Graphics.pas",
+        "first_line": 2606
+      },
+      "symbol": "Graphics.OutOfResources",
+      "va": 4403024
+    },
+    {
+      "caller": {
+        "at": 4474540,
+        "bytes": "e867ffffff",
+        "caller": 4474532,
+        "caller_end": 4474546,
+        "prior_proof": "decomp/experiments/script-services-91/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4474531,
+          "start": 4474392
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "ff7b43089ab4177ea23894855d4da157777a95a7a8c10a36d3000b0ef5cc076c",
+      "native_upper": 4474532,
+      "size": 139,
+      "source": {
+        "declaration": "procedure TTimer.UpdateTimer;",
+        "end_line": 1623,
+        "file": "ExtCtrls.pas",
+        "first_line": 1615
+      },
+      "symbol": "ExtCtrls.TTimer.UpdateTimer",
+      "va": 4474392
+    },
+    {
+      "caller": {
+        "at": 4486319,
+        "bytes": "e8a0ffffff",
+        "caller": 4486296,
+        "caller_end": 4486342,
+        "prior_proof": "decomp/experiments/vcl-shared-controls-events-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4486295,
+          "start": 4486228
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "e17f9669472b761a94824e5b07cf267429582f885173fc1a42a1e7b4b1937fd8",
+      "native_upper": 4486296,
+      "size": 67,
+      "source": {
+        "declaration": "procedure TButtonGlyph.Invalidate;\nvar\n  I: TButtonState;",
+        "end_line": 501,
+        "file": "Buttons.pas",
+        "first_line": 488
+      },
+      "symbol": "Buttons.TButtonGlyph.Invalidate",
+      "va": 4486228
+    },
+    {
+      "caller": {
+        "at": 4556706,
+        "bytes": "e8d5040000",
+        "caller": 4556516,
+        "caller_end": 4556823,
+        "prior_proof": "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "8b42225bb7727a7f72227b6ea307b64a527d3df7a4b0a3e8989f435316279bc9",
+      "native_upper": 4558052,
+      "size": 103,
+      "source": {
+        "declaration": "function TCustomListView.GetNearestItem(Point: TPoint;\n  Direction: TSearchDirection): TListItem;\nconst\n  Directions: array[TSearchDirection] of Integer = (VK_LEFT, VK_RIGHT,\n    VK_UP, VK_DOWN, 0);\nvar\n  Info: TLVFindInfo;\n  Index: Integer;",
+        "end_line": 15212,
+        "file": "ComCtrls.pas",
+        "first_line": 15192
+      },
+      "symbol": "ComCtrls.TCustomListView.GetNearestItem",
+      "va": 4557948
+    }
+  ]
+}
