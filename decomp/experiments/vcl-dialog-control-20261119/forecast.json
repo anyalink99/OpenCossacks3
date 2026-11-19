@@ -1,0 +1,168 @@
+{
+  "bodies": [
+    {
+      "declaration": "function TOpenDialog.Execute: Boolean;",
+      "native_bound": 4454031,
+      "native_chunks": [
+        {
+          "end": 4454031,
+          "start": 4454008
+        }
+      ],
+      "native_sha256": "32d5d75fdee3bc1b3daee4b434e656f152f31cc2ab75ba34b0d4fcca0c5b036e",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4397524,
+          4447740
+        ]
+      ],
+      "size": 23,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TOpenDialog.Execute",
+      "va": 4454008
+    },
+    {
+      "declaration": "function TSaveDialog.Execute: Boolean;",
+      "native_bound": 4454083,
+      "native_chunks": [
+        {
+          "end": 4454083,
+          "start": 4454060
+        }
+      ],
+      "native_sha256": "bdc7bf491da910b87b7236c417e6d3ecec0599058e3f5b035b6802c9484e4eb2",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4397532,
+          4447748
+        ]
+      ],
+      "size": 23,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TSaveDialog.Execute",
+      "va": 4454060
+    },
+    {
+      "declaration": "procedure InitGlobals;",
+      "native_bound": 4460385,
+      "native_chunks": [
+        {
+          "end": 4460385,
+          "start": 4460288
+        }
+      ],
+      "native_sha256": "38968bb44d6fb7f5a85672287881690814788055d6ba8bba78dee128abbee2f1",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4414368,
+          4460388
+        ],
+        [
+          "image_immediate",
+          4414384,
+          4460404
+        ],
+        [
+          "image_immediate",
+          4414404,
+          4460424
+        ],
+        [
+          "image_memory",
+          4999196,
+          9385308
+        ],
+        [
+          "image_memory",
+          5006952,
+          9426536
+        ],
+        [
+          "image_memory",
+          5007996,
+          9436984
+        ],
+        [
+          "image_memory",
+          5008000,
+          9436988
+        ]
+      ],
+      "size": 97,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.InitGlobals",
+      "va": 4460288
+    },
+    {
+      "declaration": "procedure WriteCols;",
+      "native_bound": 4539629,
+      "native_chunks": [
+        {
+          "end": 4539618,
+          "start": 4539388
+        },
+        {
+          "end": 4539629,
+          "start": 4539625
+        }
+      ],
+      "native_sha256": "d3a6a514a49f5908d2e29ef565ac1779956a4495d378c0ec97f03c80dd1163ac",
+      "open_bindings": [
+        [
+          "image_memory",
+          4288440,
+          4336892
+        ],
+        [
+          "image_memory",
+          4289432,
+          4338020
+        ],
+        [
+          "image_memory",
+          4611252,
+          4539632
+        ],
+        [
+          "image_memory",
+          4611256,
+          4539636
+        ]
+      ],
+      "size": 241,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.WriteCols",
+      "va": 4539388
+    },
+    {
+      "declaration": "procedure TWinControl.UpdateControlState;",
+      "native_bound": 4782678,
+      "native_chunks": [
+        {
+          "end": 4782678,
+          "start": 4782616
+        }
+      ],
+      "native_sha256": "6b2d453474d8d339818afc8b6621f864ed32e0cce61bd357516588334689f3e2",
+      "open_bindings": [
+        [
+          "image_memory",
+          4763076,
+          4660620
+        ],
+        [
+          "relative_branch",
+          4853664,
+          4782364
+        ]
+      ],
+      "size": 62,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.UpdateControlState",
+      "va": 4782616
+    }
+  ]
+}
