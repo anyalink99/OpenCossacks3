@@ -1,0 +1,137 @@
+{
+  "bodies": [
+    {
+      "bindings": [
+        {
+          "compiled": 4210828,
+          "names": [
+            "System.@LStrAsg"
+          ],
+          "native": 4215892,
+          "statuses": [
+            "recorded_pair"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4214240,
+          "names": [],
+          "native": 4220568,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4969380,
+          "names": [],
+          "native": 6222832,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 6222873,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        }
+      ],
+      "blocked": false,
+      "conflicting_compiled_targets": [],
+      "differing_observations": false,
+      "open_count": 2,
+      "size": 43,
+      "symbol": "Grids.NewStrItem",
+      "unmatched_offsets": [],
+      "va": 6222864
+    },
+    {
+      "bindings": [
+        {
+          "compiled": 4214260,
+          "names": [],
+          "native": 4220588,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 4969380,
+          "names": [],
+          "native": 6222832,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 6222910,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        }
+      ],
+      "blocked": false,
+      "conflicting_compiled_targets": [],
+      "differing_observations": false,
+      "open_count": 2,
+      "size": 12,
+      "symbol": "Grids.DisposeStrItem",
+      "unmatched_offsets": [],
+      "va": 6222908
+    },
+    {
+      "bindings": [
+        {
+          "compiled": 4210828,
+          "names": [
+            "System.@LStrAsg"
+          ],
+          "native": 4215892,
+          "statuses": [
+            "recorded_pair"
+          ],
+          "storage_sites": []
+        },
+        {
+          "compiled": 5008196,
+          "names": [],
+          "native": 9437216,
+          "statuses": [
+            "unresolved"
+          ],
+          "storage_sites": [
+            {
+              "access_bytes": 4,
+              "base": null,
+              "effect": "read",
+              "field_va": 4646451,
+              "index": null,
+              "scale": 1,
+              "segment": null
+            }
+          ]
+        }
+      ],
+      "blocked": false,
+      "conflicting_compiled_targets": [],
+      "differing_observations": false,
+      "open_count": 1,
+      "size": 18,
+      "symbol": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+      "unmatched_offsets": [],
+      "va": 4646444
+    }
+  ]
+}

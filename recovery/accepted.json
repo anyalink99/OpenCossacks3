@@ -405,6 +405,7 @@
     "decomp/experiments/vcl-listview-methods-20261118/proof.json": "decomp/experiments/vcl-listview-methods-20261118/verify.py",
     "decomp/experiments/vcl-listview-query-and-images-20261118/proof-semantic.json": "decomp/experiments/vcl-listview-query-and-images-20261118/listview-current-bindings/verify.py",
     "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json": "decomp/experiments/vcl-listview-workarea-paint-20261118/verify.py",
+    "decomp/experiments/vcl-managed-storage-20261119/proof.json": "decomp/experiments/vcl-managed-storage-20261119/verify.py",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json": "decomp/experiments/vcl-mdi-palette-20261118/verify.py",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json": "decomp/experiments/vcl-menu-focus-dispatch-20261119/verify.py",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json": "decomp/experiments/vcl-menu-routing-registry-20261119/verify.py",
@@ -841,6 +842,7 @@
     "decomp/experiments/vcl-listview-methods-20261118/proof.json",
     "decomp/experiments/vcl-listview-query-and-images-20261118/proof-semantic.json",
     "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json",
+    "decomp/experiments/vcl-managed-storage-20261119/proof.json",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
@@ -32917,6 +32919,25 @@
         ]
       ],
       "va": 4646404
+    },
+    {
+      "indexed_ranges": [
+        [
+          4646444,
+          4646462
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-managed-storage-20261119/proof.json",
+        "recovered/project.json:set424"
+      ],
+      "ranges": [
+        [
+          4646444,
+          4646462
+        ]
+      ],
+      "va": 4646444
     },
     {
       "indexed_ranges": [
@@ -93911,6 +93932,44 @@
         ]
       ],
       "va": 6222636
+    },
+    {
+      "indexed_ranges": [
+        [
+          6222864,
+          6222907
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-managed-storage-20261119/proof.json",
+        "recovered/project.json:set424"
+      ],
+      "ranges": [
+        [
+          6222864,
+          6222907
+        ]
+      ],
+      "va": 6222864
+    },
+    {
+      "indexed_ranges": [
+        [
+          6222908,
+          6222920
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-managed-storage-20261119/proof.json",
+        "recovered/project.json:set424"
+      ],
+      "ranges": [
+        [
+          6222908,
+          6222920
+        ]
+      ],
+      "va": 6222908
     },
     {
       "indexed_ranges": [
@@ -228170,11 +228229,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.83185898577967,
-    "full_proved_bytes": 1235878,
-    "indexed_bytes": 1163891,
+    "byte_percentage": 38.83429454521433,
+    "full_proved_bytes": 1235951,
+    "indexed_bytes": 1163964,
     "outside_index_bytes": 71987,
-    "unique_bodies": 12192,
-    "unique_indexed_bodies": 11399
+    "unique_bodies": 12195,
+    "unique_indexed_bodies": 11402
   }
 }

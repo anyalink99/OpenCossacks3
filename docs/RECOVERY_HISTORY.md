@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Полный RTTI записи `TStrItem` и финализация модуля `WinHelpViewer` подтвердили три операции с управляемыми значениями на 73 байта. [Перечень и доказательства](../decomp/experiments/vcl-managed-storage-20261119/README.md).
+
 19 ноября 2026. Свежие сборки Classes и SynEdit подтвердили три виртуальных метода и 603 байта вне прежнего индекса. [Classes](../decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/README.md) · [SynEdit](../decomp/experiments/synedit-stream-dispatch-off-index-20261119/README.md).
 
 19 ноября 2026. Внеиндексные слоты TJPEGImage и свежий MAP подтвердили семь методов палитры и потока на 425 байтов. [Перечень и доказательства](../decomp/experiments/vcl-jpeg-vmt-off-index-20261119/README.md).
