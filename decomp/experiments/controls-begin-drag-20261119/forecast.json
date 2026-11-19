@@ -1,0 +1,263 @@
+{
+  "family": {
+    "bodies": [
+      {
+        "bindings": [
+          {
+            "compiled": 4207532,
+            "names": [
+              "System.@IsClass"
+            ],
+            "native": 4212492,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4209132,
+            "names": [
+              "System.@RaiseExcept"
+            ],
+            "native": 4214100,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4221652,
+            "names": [
+              "Windows.GetCursorPos"
+            ],
+            "native": 4229604,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4222836,
+            "names": [],
+            "native": 4231140,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4243484,
+            "names": [
+              "SysUtils.Exception.CreateRes"
+            ],
+            "native": 4263568,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4285872,
+            "names": [],
+            "native": 4334324,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4768275,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          },
+          {
+            "compiled": 4763076,
+            "names": [
+              "TCustomForm.cell"
+            ],
+            "native": 4660620,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4768244,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          },
+          {
+            "compiled": 4830088,
+            "names": [
+              "Controls.DragInitControl"
+            ],
+            "native": 4759132,
+            "statuses": [
+              "candidate"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4836260,
+            "names": [
+              "Controls.TControl.ScreenToClient"
+            ],
+            "native": 4765304,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4842080,
+            "names": [
+              "Controls.TControl.Perform"
+            ],
+            "native": 4771056,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4842132,
+            "names": [
+              "Controls.TControl.CalcDockSizes"
+            ],
+            "native": 4771108,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 5003392,
+            "names": [],
+            "native": 9422772,
+            "statuses": [
+              "unresolved"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4768268,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          },
+          {
+            "compiled": 5008244,
+            "names": [
+              "Controls.Mouse"
+            ],
+            "native": 9437296,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4768388,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          },
+          {
+            "compiled": 5008272,
+            "names": [],
+            "native": 9437324,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4768298,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4768307,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "write",
+                "field_va": 4768317,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4768397,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          }
+        ],
+        "blocked": false,
+        "conflicting_compiled_targets": [],
+        "differing_observations": false,
+        "open_count": 4,
+        "size": 194,
+        "symbol": "Controls.TControl.BeginDrag",
+        "unmatched_offsets": [],
+        "va": 4768228
+      }
+    ],
+    "plan": {
+      "best_binding": null,
+      "nearest_path": [
+        0,
+        0
+      ],
+      "one_away_bodies": 0,
+      "one_away_bytes": 0,
+      "one_binding": [],
+      "previous_rank": 4,
+      "ready_bodies": 1,
+      "ready_bytes": 10,
+      "review_bytes": 10
+    },
+    "rank": 8,
+    "storage_va": 9437324
+  },
+  "selection": {
+    "archive": "decomp/experiments/official-vcl-142/excluded.json",
+    "coordination": "023b905a31e47838a3342e1ae607a3c9646059d3",
+    "head": "cc8d61cf23763a9bd1e9c6bf010839b3c70151f9",
+    "remote_main": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff"
+  }
+}

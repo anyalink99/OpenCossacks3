@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Запись результата конструктора TMouse в InitControls позволила закрыть оставшийся отказ BeginDrag на сохранённых DLL/MAP. Приняты 194 байта. [Доказательство](../decomp/experiments/controls-begin-drag-20261119/README.md).
+
 19 ноября 2026. Связи с полными таблицами Memo и видимости и со stub MultiMon проверены на одном носителе. Установлено четыре тела и 248 байтов. [Сценарии и доказательства](../decomp/experiments/vcl-window-control-tables-20261119/README.md).
 
 19 ноября 2026. Повторно использованы свидетельства установки и снятия menu hook ComCtrls. Три тела прошли полный replay, 283 новых байта. [Носитель и проверка](../decomp/experiments/comctrls-hook-lifecycle-20261119/README.md).
