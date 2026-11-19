@@ -404,6 +404,7 @@
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json": "decomp/experiments/vcl-mdi-palette-20261118/verify.py",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json": "decomp/experiments/vcl-menu-focus-dispatch-20261119/verify.py",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json": "decomp/experiments/vcl-menu-routing-registry-20261119/verify.py",
+    "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json": "decomp/experiments/vcl-resource-palette-controls-20261119/verify.py",
@@ -835,6 +836,7 @@
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json",
     "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+    "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json",
@@ -17268,6 +17270,34 @@
       "va": 4445572
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4445812,
+          4445934
+        ]
+      ],
+      "va": 4445812
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4445936,
+          4446033
+        ]
+      ],
+      "va": 4445936
+    },
+    {
       "indexed_ranges": [
         [
           4446036,
@@ -19210,6 +19240,20 @@
         ]
       ],
       "va": 4480052
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4481276,
+          4481342
+        ]
+      ],
+      "va": 4481276
     },
     {
       "indexed_ranges": [
@@ -39683,6 +39727,20 @@
       "va": 4724564
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4725748,
+          4725811
+        ]
+      ],
+      "va": 4725748
+    },
+    {
       "indexed_ranges": [
         [
           4730840,
@@ -39892,6 +39950,20 @@
       "va": 4731992
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4732104,
+          4732160
+        ]
+      ],
+      "va": 4732104
+    },
+    {
       "indexed_ranges": [
         [
           4732284,
@@ -40023,6 +40095,20 @@
         ]
       ],
       "va": 4733224
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4733268,
+          4733288
+        ]
+      ],
+      "va": 4733268
     },
     {
       "indexed_ranges": [
@@ -40494,6 +40580,20 @@
       "va": 4738752
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4738932,
+          4738955
+        ]
+      ],
+      "va": 4738932
+    },
+    {
       "indexed_ranges": [
         [
           4738956,
@@ -40530,6 +40630,20 @@
         ]
       ],
       "va": 4738980
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4739112,
+          4739155
+        ]
+      ],
+      "va": 4739112
     },
     {
       "indexed_ranges": [
@@ -40703,6 +40817,20 @@
       "va": 4740408
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4740452,
+          4740468
+        ]
+      ],
+      "va": 4740452
+    },
+    {
       "indexed_ranges": [
         [
           4741932,
@@ -40720,6 +40848,20 @@
         ]
       ],
       "va": 4741932
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set419"
+      ],
+      "ranges": [
+        [
+          4742128,
+          4742146
+        ]
+      ],
+      "va": 4742128
     },
     {
       "indexed_ranges": [
@@ -227410,10 +227552,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 38.7183552433591,
-    "full_proved_bytes": 1229295,
+    "full_proved_bytes": 1229819,
     "indexed_bytes": 1160489,
-    "outside_index_bytes": 68806,
-    "unique_bodies": 12145,
+    "outside_index_bytes": 69330,
+    "unique_bodies": 12155,
     "unique_indexed_bodies": 11386
   }
 }

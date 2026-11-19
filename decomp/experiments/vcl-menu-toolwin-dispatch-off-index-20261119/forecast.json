@@ -1,0 +1,242 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TToolWindow",
+        "compiled_cell": 4353274,
+        "compiled_vmt": 4353060,
+        "kind": "dmt",
+        "native_cell": 4444926,
+        "native_vmt": 4444712,
+        "selector": 131,
+        "width": 524
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "82d78f8e48f761bac729746e1129f26dab37a9b1640f73884b3ced49fde77e1f",
+      "native_upper": 4445936,
+      "size": 122,
+      "source": {
+        "declaration": "procedure TToolWindow.WMNCCalcSize(var Message: TWMNCCalcSize);\nvar\n  EdgeSize: Integer;",
+        "end_line": 169,
+        "file": "ToolWin.pas",
+        "first_line": 148
+      },
+      "source_path": "pascal-fast-vcl-129/ToolWin.pas",
+      "symbol": "ToolWin.TToolWindow.WMNCCalcSize",
+      "va": 4445812
+    },
+    {
+      "dispatch": {
+        "class_name": "TToolWindow",
+        "compiled_cell": 4353278,
+        "compiled_vmt": 4353060,
+        "kind": "dmt",
+        "native_cell": 4444930,
+        "native_vmt": 4444712,
+        "selector": 133,
+        "width": 524
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "b0db60d0fb236bd5e27382f3a8d6eabe10e221e2ca4fed4916e2b21d277d4f9e",
+      "native_upper": 4446036,
+      "size": 97,
+      "source": {
+        "declaration": "procedure TToolWindow.WMNCPaint(var Message: TMessage);\nvar\n  DC: HDC;",
+        "end_line": 182,
+        "file": "ToolWin.pas",
+        "first_line": 169
+      },
+      "source_path": "pascal-fast-vcl-129/ToolWin.pas",
+      "symbol": "ToolWin.TToolWindow.WMNCPaint",
+      "va": 4445936
+    },
+    {
+      "dispatch": {
+        "class_name": "TClipboard",
+        "compiled_vmt": 4357864,
+        "kind": "vmt",
+        "native_vmt": 4481200,
+        "slot": 16,
+        "width": 16
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "86f13879d42173d91b6aa24484aefc7bb4c93ba438bb92d0d50b9ba16016e67d",
+      "native_upper": 4481344,
+      "size": 66,
+      "source": {
+        "declaration": "procedure TClipboard.Clear;",
+        "end_line": 121,
+        "file": "Clipbrd.pas",
+        "first_line": 111
+      },
+      "source_path": "pascal-fast-vcl-129/Clipbrd.pas",
+      "symbol": "Clipbrd.TClipboard.Clear",
+      "va": 4481276
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_vmt": 4465632,
+        "kind": "vmt",
+        "native_vmt": 4718132,
+        "slot": 52,
+        "width": 172
+      },
+      "native_padding": "90",
+      "native_sha256": "95dd491ab3452fdada05edb072b1e0369e1c59092a963ceeaab86f5e6694306e",
+      "native_upper": 4725812,
+      "size": 63,
+      "source": {
+        "declaration": "procedure TMenuItem.DrawItem(ACanvas: TCanvas; ARect: TRect; Selected: Boolean);",
+        "end_line": 1059,
+        "file": "Menus.pas",
+        "first_line": 1053
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.DrawItem",
+      "va": 4725748
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4465754,
+        "compiled_vmt": 4465632,
+        "kind": "dmt",
+        "native_cell": 4718254,
+        "native_vmt": 4718132,
+        "selector": -3,
+        "width": 172
+      },
+      "native_padding": "",
+      "native_sha256": "86db501e7696e3b698c71d5643be6932c06b6d0da2b2ee99765286ffd7ca9461",
+      "native_upper": 4732160,
+      "size": 56,
+      "source": {
+        "declaration": "procedure TMenuItem.GetChildren(Proc: TGetChildProc; Root: TComponent);\nvar\n  I: Integer;",
+        "end_line": 1753,
+        "file": "Menus.pas",
+        "first_line": 1746
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.GetChildren",
+      "va": 4732104
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4465766,
+        "compiled_vmt": 4465632,
+        "kind": "dmt",
+        "native_cell": 4718266,
+        "native_vmt": 4718132,
+        "selector": -14,
+        "width": 172
+      },
+      "native_padding": "",
+      "native_sha256": "343eae5719c805faabb51ec48e9ea8c45a3a38e8a94c8baed20bf50698b32af4",
+      "native_upper": 4733288,
+      "size": 20,
+      "source": {
+        "declaration": "function TMenuItem.GetParentComponent: TComponent;",
+        "end_line": 1908,
+        "file": "Menus.pas",
+        "first_line": 1901
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.GetParentComponent",
+      "va": 4733268
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenu",
+        "compiled_vmt": 4466692,
+        "kind": "vmt",
+        "native_vmt": 4719192,
+        "slot": 48,
+        "width": 88
+      },
+      "native_padding": "90",
+      "native_sha256": "02fc8cde53663ae2773e9d42ca9c3f3e1b25d1d6251f62af59cb407e59ac759e",
+      "native_upper": 4738956,
+      "size": 23,
+      "source": {
+        "declaration": "procedure TMenu.DoChange(Source: TMenuItem; Rebuild: Boolean);",
+        "end_line": 2815,
+        "file": "Menus.pas",
+        "first_line": 2810
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.DoChange",
+      "va": 4738932
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenu",
+        "compiled_vmt": 4466692,
+        "kind": "vmt",
+        "native_vmt": 4719192,
+        "slot": 16,
+        "width": 88
+      },
+      "native_padding": "90",
+      "native_sha256": "c38b84c25aab719ee65328b887a5290924bd83ed0430284304ab108aa56ebd53",
+      "native_upper": 4739156,
+      "size": 43,
+      "source": {
+        "declaration": "procedure TMenu.Notification(AComponent: TComponent;\n  Operation: TOperation);",
+        "end_line": 2850,
+        "file": "Menus.pas",
+        "first_line": 2843
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.Notification",
+      "va": 4739112
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_vmt": 4466936,
+        "kind": "vmt",
+        "native_vmt": 4719436,
+        "slot": 52,
+        "width": 96
+      },
+      "native_padding": "",
+      "native_sha256": "adadbd32a29c9b33381e0f603464381defbf4d0f099c0ce5c9d3bcb947e0cae9",
+      "native_upper": 4740468,
+      "size": 16,
+      "source": {
+        "declaration": "function TMainMenu.GetHandle: HMENU;",
+        "end_line": 3135,
+        "file": "Menus.pas",
+        "first_line": 3128
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMainMenu.GetHandle",
+      "va": 4740452
+    },
+    {
+      "dispatch": {
+        "class_name": "TPopupMenu",
+        "compiled_vmt": 4467676,
+        "kind": "vmt",
+        "native_vmt": 4720176,
+        "slot": 60,
+        "width": 120
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "05e98a7e32a1517d2259d1c4c1421719ceeb19054bda4d979bdef4d657f4d8e5",
+      "native_upper": 4742148,
+      "size": 18,
+      "source": {
+        "declaration": "procedure TPopupMenu.DoPopup(Sender: TObject);",
+        "end_line": 3427,
+        "file": "Menus.pas",
+        "first_line": 3422
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TPopupMenu.DoPopup",
+      "va": 4742128
+    }
+  ]
+}
