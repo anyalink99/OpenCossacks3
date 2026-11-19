@@ -13,7 +13,8 @@ import uuid
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 SCRIPT=HERE.relative_to(ROOT).as_posix()+'/finalize.py'
-ROUTES={'tooling124':'decomp/experiments/validation-tooling-124/runner.py',
+ROUTES={'iteration126':'decomp/experiments/recovery-iteration-126/runner.py',
+        'tooling124':'decomp/experiments/validation-tooling-124/runner.py',
         'process123':'decomp/experiments/validation-process-123/runner.py'}
 
 
@@ -122,7 +123,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('check','metadata'))
     parser.add_argument('--base',default='origin/main')
-    parser.add_argument('--route',choices=sorted(ROUTES),default='tooling124')
+    parser.add_argument('--route',choices=sorted(ROUTES),default='iteration126')
     parser.add_argument('--format',choices=('text','json'),default='text')
     args=parser.parse_args()
     try:

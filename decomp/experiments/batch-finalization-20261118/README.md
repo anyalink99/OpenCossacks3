@@ -14,8 +14,9 @@ python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/bat
 if ($LASTEXITCODE -ne 0) { throw 'Finalization refused; inspect the retained stage log' }
 ```
 
-Commit the intended inputs first. The default route is tooling124; `--route
-process123` selects the earlier policy explicitly. `--base` defaults to the
+Commit the intended inputs first. The default route is iteration126, the same
+runner used to publish the sharded project. Use `--route tooling124` or
+`--route process123` for the corresponding historical policy. `--base` defaults to the
 synced `origin/main`. Compact output is the default; `--format json` gives the
 full preflight result. This command uses the configured core Python through
 guarded `run`.
