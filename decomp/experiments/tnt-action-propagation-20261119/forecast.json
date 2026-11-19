@@ -1,0 +1,143 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4708856,
+      "declaration": "procedure TntStdActn_AfterInherited_Assign(Action: TCustomAction; Source: TPersistent);",
+      "native_bound": 9306159,
+      "native_chunks": [
+        {
+          "end": 9306159,
+          "start": 9305864
+        }
+      ],
+      "native_names": [
+        "TntStdActns.sub_008DFF08"
+      ],
+      "native_sha256": "a839e6fec3150c86425948d9ad1cda0a9f63f869c837bc24309ef0b2359614a3",
+      "open_bindings": [
+        {
+          "compiled": 4679764,
+          "compiled_names": [
+            "tntactnlist.tntaction_afterinherited_assign"
+          ],
+          "kind": "relative_branch",
+          "native": 9276772,
+          "native_names": [
+            "TntActnList.sub_008D8D64"
+          ],
+          "offset": 13
+        },
+        {
+          "compiled": 4747424,
+          "compiled_names": [
+            "sysinit.ptrtonil"
+          ],
+          "kind": "image_memory",
+          "native": 9380024,
+          "native_names": [],
+          "offset": 21
+        },
+        {
+          "compiled": 4747424,
+          "compiled_names": [
+            "sysinit.ptrtonil"
+          ],
+          "kind": "image_memory",
+          "native": 9380024,
+          "native_names": [],
+          "offset": 129
+        },
+        {
+          "compiled": 4747424,
+          "compiled_names": [
+            "sysinit.ptrtonil"
+          ],
+          "kind": "image_memory",
+          "native": 9380024,
+          "native_names": [],
+          "offset": 173
+        },
+        {
+          "compiled": 4747424,
+          "compiled_names": [
+            "sysinit.ptrtonil"
+          ],
+          "kind": "image_memory",
+          "native": 9380024,
+          "native_names": [],
+          "offset": 250
+        }
+      ],
+      "size": 295,
+      "source_path": "pascal-fast-tnt-112/TntStdActns.pas",
+      "symbol": "TntStdActns.TntStdActn_AfterInherited_Assign",
+      "va": 9305864
+    },
+    {
+      "compiled_va": 4720332,
+      "declaration": "procedure TTntMenuItem.ActionChange(Sender: TObject; CheckDefaults: Boolean);",
+      "native_bound": 9315555,
+      "native_chunks": [],
+      "native_names": [
+        "TntMenus.TTntMenuItem.ActionChange"
+      ],
+      "native_sha256": "ca368495ce6b39a49254983a47e812914cbc7600e7f7711e47ffcbc58a9915bd",
+      "open_bindings": [
+        {
+          "compiled": 4571452,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4650532,
+          "native_names": [],
+          "offset": 38
+        },
+        {
+          "compiled": 4720544,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9315556,
+          "native_names": [],
+          "offset": 52
+        },
+        {
+          "compiled": 4251404,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 4271076,
+          "native_names": [
+            "sysutils.Supports"
+          ],
+          "offset": 59
+        },
+        {
+          "compiled": 4679324,
+          "compiled_names": [
+            "tntactnlist.tntaction_getcaption"
+          ],
+          "kind": "relative_branch",
+          "native": 9276332,
+          "native_names": [
+            "TntActnList.sub_008D8BAC"
+          ],
+          "offset": 99
+        },
+        {
+          "compiled": 4679608,
+          "compiled_names": [
+            "tntactnlist.tntaction_gethint"
+          ],
+          "kind": "relative_branch",
+          "native": 9276616,
+          "native_names": [
+            "TntActnList.sub_008D8CC8"
+          ],
+          "offset": 145
+        }
+      ],
+      "size": 211,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.TTntMenuItem.ActionChange",
+      "va": 9315344
+    }
+  ]
+}

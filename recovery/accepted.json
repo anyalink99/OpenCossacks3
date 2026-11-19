@@ -344,6 +344,7 @@
     "decomp/experiments/texture-users-86/edit-demo.json": "decomp/experiments/texture-users-86/edit_demo.py",
     "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json": "decomp/experiments/tnt-action-link-selection-20261118/verify.py",
+    "decomp/experiments/tnt-action-propagation-20261119/proof.json": "decomp/experiments/tnt-action-propagation-20261119/verify.py",
     "decomp/experiments/tnt-action-text-20261119/proof.json": "decomp/experiments/tnt-action-text-20261119/verify.py",
     "decomp/experiments/tnt-application-message-20261119/proof.json": "decomp/experiments/tnt-application-message-20261119/verify.py",
     "decomp/experiments/tnt-application-title-20261119/proof.json": "decomp/experiments/tnt-application-title-20261119/verify.py",
@@ -857,6 +858,7 @@
     "decomp/experiments/texture-users-86/edit-demo.json",
     "decomp/experiments/texture-users-86/proof.json",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
+    "decomp/experiments/tnt-action-propagation-20261119/proof.json",
     "decomp/experiments/tnt-action-text-20261119/proof.json",
     "decomp/experiments/tnt-application-message-20261119/proof.json",
     "decomp/experiments/tnt-application-title-20261119/proof.json",
@@ -231532,6 +231534,25 @@
     {
       "indexed_ranges": [
         [
+          9305864,
+          9306159
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-propagation-20261119/proof.json",
+        "recovered/project.json:set501"
+      ],
+      "ranges": [
+        [
+          9305864,
+          9306159
+        ]
+      ],
+      "va": 9305864
+    },
+    {
+      "indexed_ranges": [
+        [
           9306188,
           9306215
         ]
@@ -232475,6 +232496,20 @@
         ]
       ],
       "va": 9315336
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-propagation-20261119/proof.json",
+        "recovered/project.json:set501"
+      ],
+      "ranges": [
+        [
+          9315344,
+          9315555
+        ]
+      ],
+      "va": 9315344
     },
     {
       "indexed_ranges": [],
@@ -234863,11 +234898,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.58651540841662,
-    "full_proved_bytes": 1276282,
-    "indexed_bytes": 1186510,
-    "outside_index_bytes": 89772,
-    "unique_bodies": 12588,
-    "unique_indexed_bodies": 11582
+    "byte_percentage": 39.59635773763887,
+    "full_proved_bytes": 1276788,
+    "indexed_bytes": 1186805,
+    "outside_index_bytes": 89983,
+    "unique_bodies": 12590,
+    "unique_indexed_bodies": 11583
   }
 }
