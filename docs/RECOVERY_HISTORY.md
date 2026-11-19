@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свежий MAP и точный вызов `WriteStream` подтвердили два метода записи `TBitmap` на 16 байтов. [Доказательства](../decomp/experiments/vcl-bitmap-assign-stream-20261119/README.md).
+
 19 ноября 2026. Свежий MAP, ABI `TBitmap`, таблица форматов и полная ветка очистки палитры подтвердили 358 байтов `SetPixelFormat`, включая 18 байтов вне фиксированного индекса. [Доказательства](../decomp/experiments/vcl-bitmap-set-format-20261119/README.md).
 
 19 ноября 2026. Свежий Delphi MAP, ресурс `SScanLine` и класс `TResourceStream` подтвердили 197 байтов для строки DIB и загрузки bitmap из ресурса. [Доказательства](../decomp/experiments/vcl-bitmap-dib-transfer-20261119/README.md).

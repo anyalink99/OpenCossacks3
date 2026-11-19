@@ -1,0 +1,36 @@
+{
+  "bodies": [
+    {
+      "symbol": "Graphics.TBitmap.WriteData",
+      "va": 4425984,
+      "size": 8,
+      "native_chunks": [
+        {
+          "start": 4425984,
+          "end": 4425992
+        }
+      ],
+      "native_upper": 4425992,
+      "native_padding": "",
+      "native_sha256": "3ed277c25823385c475c636dd8c1530fd347b62b10c2295064ba102f2cbf2c1b",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "procedure TBitmap.WriteData(Stream: TStream);"
+    },
+    {
+      "symbol": "Graphics.TBitmap.SaveToStream",
+      "va": 4426740,
+      "size": 8,
+      "native_chunks": [
+        {
+          "start": 4426740,
+          "end": 4426748
+        }
+      ],
+      "native_upper": 4426748,
+      "native_padding": "",
+      "native_sha256": "7b8cf3b8690d2c30ff83d5894070b6db83c2bc7d8d821cdcc15b6f85710887fd",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "procedure TBitmap.SaveToStream(Stream: TStream);"
+    }
+  ]
+}

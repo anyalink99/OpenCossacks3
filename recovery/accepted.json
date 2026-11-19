@@ -373,6 +373,7 @@
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-application-exception-20261119/proof.json": "decomp/experiments/vcl-application-exception-20261119/verify.py",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/verify.py",
+    "decomp/experiments/vcl-bitmap-assign-stream-20261119/proof.json": "decomp/experiments/vcl-bitmap-assign-stream-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py",
     "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json": "decomp/experiments/vcl-bitmap-dib-transfer-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-pixel-format-20261119/verify.py",
@@ -840,6 +841,7 @@
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-application-exception-20261119/proof.json",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json",
+    "decomp/experiments/vcl-bitmap-assign-stream-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
     "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json",
@@ -15998,6 +16000,25 @@
     {
       "indexed_ranges": [
         [
+          4425984,
+          4425992
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-assign-stream-20261119/proof.json",
+        "recovered/project.json:set455"
+      ],
+      "ranges": [
+        [
+          4425984,
+          4425992
+        ]
+      ],
+      "va": 4425984
+    },
+    {
+      "indexed_ranges": [
+        [
           4425992,
           4426682
         ]
@@ -16032,6 +16053,25 @@
         ]
       ],
       "va": 4426688
+    },
+    {
+      "indexed_ranges": [
+        [
+          4426740,
+          4426748
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-assign-stream-20261119/proof.json",
+        "recovered/project.json:set455"
+      ],
+      "ranges": [
+        [
+          4426740,
+          4426748
+        ]
+      ],
+      "va": 4426740
     },
     {
       "indexed_ranges": [
@@ -231080,11 +231120,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.06930934874475,
-    "full_proved_bytes": 1248996,
-    "indexed_bytes": 1171008,
+    "byte_percentage": 39.069843169990705,
+    "full_proved_bytes": 1249012,
+    "indexed_bytes": 1171024,
     "outside_index_bytes": 77988,
-    "unique_bodies": 12375,
-    "unique_indexed_bodies": 11449
+    "unique_bodies": 12377,
+    "unique_indexed_bodies": 11451
   }
 }
