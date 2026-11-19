@@ -1,0 +1,57 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4642434,
+        "bytes": "e885feffff",
+        "caller": 4642412,
+        "caller_end": 4642457,
+        "prior_proof": "decomp/experiments/vcl-extended-dispatch-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "ca4ac6b740fa15e80aef7475b918b192de726e478a4ae9dce7cf6e7a436c7e59",
+      "native_upper": 4642412,
+      "size": 350,
+      "source": {
+        "declaration": "procedure PaintListBox;\n  var\n    DrawItemMsg: TWMDrawItem;\n    MeasureItemMsg: TWMMeasureItem;\n    DrawItemStruct: TDrawItemStruct;\n    MeasureItemStruct: TMeasureItemStruct;\n    R: TRect;\n    Y, I, H, W: Integer;",
+        "end_line": 4548,
+        "file": "StdCtrls.pas",
+        "first_line": 4488
+      },
+      "symbol": "StdCtrls.PaintListBox",
+      "va": 4642060
+    },
+    {
+      "caller": {
+        "at": 4535175,
+        "bytes": "e8b0940300",
+        "caller": 4535128,
+        "caller_end": 4535185,
+        "prior_proof": "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4770311,
+          "start": 4769852
+        },
+        {
+          "end": 4770330,
+          "start": 4770318
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "b2948edfe7852ab12e756e4f348ea789dd0ad0a27891bb752f60d25d716e83c5",
+      "native_upper": 4770332,
+      "size": 478,
+      "source": {
+        "declaration": "function TControl.ManualDock(NewDockSite: TWinControl; DropControl: TControl;\n  ControlSide: TAlign): Boolean;\nvar\n  R: TRect;\n  DockObject: TDragDockObject;\n  HostDockSiteHandle: THandle;",
+        "end_line": 4415,
+        "file": "Controls.pas",
+        "first_line": 4363
+      },
+      "symbol": "Controls.TControl.ManualDock",
+      "va": 4769852
+    }
+  ]
+}

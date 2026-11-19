@@ -396,6 +396,7 @@
     "decomp/experiments/vcl-extended-dispatch-20261119/proof.json": "decomp/experiments/vcl-extended-dispatch-20261119/verify.py",
     "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-form-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-form-messages-20261118/proof.json": "decomp/experiments/vcl-form-messages-20261118/verify.py",
+    "decomp/experiments/vcl-geometry-callers-20261119/proof.json": "decomp/experiments/vcl-geometry-callers-20261119/verify.py",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json": "decomp/experiments/vcl-graphics-grids-off-index-20261119/verify.py",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
@@ -841,6 +842,7 @@
     "decomp/experiments/vcl-extended-dispatch-20261119/proof.json",
     "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-form-messages-20261118/proof.json",
+    "decomp/experiments/vcl-geometry-callers-20261119/proof.json",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
@@ -32627,6 +32629,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-geometry-callers-20261119/proof.json",
+        "recovered/project.json:set433"
+      ],
+      "ranges": [
+        [
+          4642060,
+          4642410
+        ]
+      ],
+      "va": 4642060
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-extended-dispatch-20261119/proof.json",
         "recovered/project.json:set418"
       ],
@@ -44601,6 +44617,29 @@
         ]
       ],
       "va": 4769592
+    },
+    {
+      "indexed_ranges": [
+        [
+          4769852,
+          4770311
+        ],
+        [
+          4770318,
+          4770330
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-geometry-callers-20261119/proof.json",
+        "recovered/project.json:set433"
+      ],
+      "ranges": [
+        [
+          4769852,
+          4770330
+        ]
+      ],
+      "va": 4769852
     },
     {
       "indexed_ranges": [
@@ -228611,11 +228650,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.91840475527966,
-    "full_proved_bytes": 1238989,
-    "indexed_bytes": 1166485,
-    "outside_index_bytes": 72504,
-    "unique_bodies": 12216,
-    "unique_indexed_bodies": 11414
+    "byte_percentage": 38.93411911820738,
+    "full_proved_bytes": 1239817,
+    "indexed_bytes": 1166956,
+    "outside_index_bytes": 72861,
+    "unique_bodies": 12218,
+    "unique_indexed_bodies": 11415
   }
 }
