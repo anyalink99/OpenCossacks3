@@ -79,7 +79,7 @@ function coverage(recovered,total){return num(recovered)+' из '+num(total)+' �
 function describe(r){return categoryNames[r[0]][0]+' · '+coverage(r[4],r[3])}
 function select(key){selected=key;document.querySelectorAll('#rows tr').forEach(tr=>tr.dataset.active=tr.dataset.key===key);draw();note(describe(by[key]))}
 function action(el,txt,callback){el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',txt);const t=svg('title',{},el);t.textContent=txt;el.onpointerenter=el.onfocus=()=>note(txt);el.onclick=callback;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();callback()}}}
-$('rev').textContent='Локальный снимок · ревизия '+d.revision;
+$('rev').textContent=d.revision ? 'Локальный снимок · ревизия '+d.revision : 'Снимок покрытия · SHA-256 ledger '+d.ledger_sha256.slice(0,12);
 for(const [val,title] of [[pct(d.source,d.file),'покрытие'],[num(d.source)+' / '+num(d.file),'восстановлено байт EXE'],[num(d.entry_points),'точек входа']]){const div=cell('div','',$('stats'));cell('strong',val,div);cell('small',title,div)}
 for(const r of d.rows){const tr=cell('tr','',$('rows'));tr.dataset.key=r[0];const b=cell('button','',cell('td','',tr));const sw=cell('i','',b);sw.style.background=r[2];b.append(categoryNames[r[0]][0]);b.onclick=()=>select(r[0]);for(const v of [num(r[3]),pct(r[3],d.file),num(r[4]),pct(r[4],r[3])])cell('td',v,tr)}
 for(const v of ['Весь EXE',num(d.file),'100%',num(d.source),pct(d.source,d.file)])cell('td',v,$('total').rows[0]||$('total').insertRow());

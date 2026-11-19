@@ -294,15 +294,17 @@ def produce(physical, output, snapshot=None):
                   unbounded=len(api.keys()-bounded),scan_sites=sum(map(len,sites.values())))
     (output/'summary.json').write_text(json.dumps(report,ensure_ascii=False),encoding='utf-8')
     template = (HERE/'map.html').read_text(encoding='utf-8')
-    view_data = {key: value for key, value in report.items() if key != 'ledger_sha256'}
     # Keep data inside the script element even if a future label contains markup.
-    encoded = json.dumps(view_data,ensure_ascii=False).replace('<', r'\u003c')
-    page = template.replace('/*REPORT*/null',encoded)
+    def page(data, csv_links):
+        encoded = json.dumps(data,ensure_ascii=False).replace('<', r'\u003c')
+        return template.replace('/*REPORT*/null',encoded).replace('<!-- LOCAL_CSV_LINKS -->',csv_links)
     links = ('<p class="links"><a href="ranges.csv">Все интервалы CSV</a> · '
              '<a href="engine-api.csv">Обработчики и регистраторы CSV</a></p>')
-    (output/'map.html').write_text(page.replace('<!-- LOCAL_CSV_LINKS -->',links),encoding='utf-8',newline='\n')
+    (output/'map.html').write_text(page(report,links),encoding='utf-8',newline='\n')
     if snapshot:
-        snapshot.write_text(page.replace('<!-- LOCAL_CSV_LINKS -->',''),encoding='utf-8',newline='\n')
+        # The tracked page cannot contain the hash of its own commit.
+        stable = {key: value for key,value in report.items() if key != 'revision'}
+        snapshot.write_text(page(stable,''),encoding='utf-8',newline='\n')
     print(json.dumps({k:v for k,v in report.items() if k not in {'bins','bin_source','bin_details','rows'}},ensure_ascii=True))
 
 

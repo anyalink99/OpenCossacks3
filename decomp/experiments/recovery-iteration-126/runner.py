@@ -6,6 +6,7 @@ import sys
 
 from timing import Timings
 from proof_queue import run_proofs
+import coverage_map
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -15,7 +16,14 @@ growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = HERE.parent / 'archive-tooling-review-20261120' / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = HERE.parent / 'checkpoint-coverage-map' / 'reviewed-inputs.json'
+
+
+def compare_checkpoint_inputs(previous, current):
+    return coverage_map.compare_inputs(previous, current, growth.tooling, ROOT, legacy.compare)
+
+
+legacy.old.compare = compare_checkpoint_inputs
 SCRIPT = HERE.relative_to(ROOT).as_posix() + '/runner.py'
 process.SCRIPT = legacy.old.SCRIPT = SCRIPT
 EARLY = ('tools/test_native_catalog_cli.py',
@@ -41,7 +49,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                   HERE.relative_to(ROOT).as_posix() + '/test_iteration.py',
                   HERE.relative_to(ROOT).as_posix() + '/test_proof_queue.py', 'tools/test_recovery_knowledge.py',
                   'decomp/experiments/validation-phase-timings/test_phases.py',
-                  'decomp/experiments/snapshot-audit-711/test_audit.py')
+                  'decomp/experiments/snapshot-audit-711/test_audit.py',
+                  'decomp/experiments/checkpoint-coverage-map/test_coverage_map.py')
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)
@@ -65,6 +74,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
         legacy.old.roles.generated_output(ROOT)
         ledger = process.command([sys.executable, 'tools/recovery.py', 'ledger', '--check'], ROOT,
                                  logs/'ledger.log', timings, 'ledger')
+        coverage = coverage_map.verify(ROOT, head, len(image), ROOT/'.local/coverage-map',
+                                       logs/'coverage-map.log', timings, process)
         with timings.span('final_input_audit'):
             process.require(legacy.audit(ROOT, base, head) == audit, 'Checkpoint inputs changed')
         return dict(schema=126, route='iteration126', passed=True, complete=True, head=head,
@@ -72,7 +83,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                     historical=dict(mode='accepted-input-preservation', scripts=audit['historical'],
                                     historical_scripts_executed=False, authenticated_execution_certificate=False),
                     tooling_tests=tests, new_executions=actual, current_baseline=evidence,
-                    full_EXE_sha256=process.sha(image), ledger=ledger, runtime_tested=False, workers=workers,
+                    full_EXE_sha256=process.sha(image), ledger=ledger, coverage_map=coverage,
+                    runtime_tested=False, workers=workers,
                     fresh_proof_executions=sum(r['freshly_executed'] for r in actual),
                     reused_proof_certificates=sum(not r['freshly_executed'] for r in actual),
                     worker_mode=mode, timing_file=str(logs/'timings.json'))
@@ -86,4 +98,14 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
 process.execute = execute
 
 if __name__ == '__main__':
-    process.main()
+    from recovery_coordination import Refusal
+    try:
+        process.main()
+    except Refusal as error:
+        # The guard preserves the failed detached worktree and returns its path.
+        if error.code == 'validation_failed' and str(error).endswith(' (logs preserved)'):
+            work = Path(str(error).removesuffix(' (logs preserved)'))
+            replacement = work / '.local/coverage-map/update/index.html'
+            if replacement.is_file():
+                raise SystemExit(coverage_map.update_message(replacement)) from error
+        raise
