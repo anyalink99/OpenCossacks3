@@ -400,6 +400,7 @@
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json": "decomp/experiments/vcl-theme-detail-conversions-20261118/verify.py",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json": "decomp/experiments/vcl-winapi-dispatch-20261118/verify.py",
+    "decomp/experiments/vcl-window-control-tables-20261119/proof.json": "decomp/experiments/vcl-window-control-tables-20261119/verify.py",
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json": "decomp/experiments/vcl-window-lifecycle-20261118/verify.py",
     "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
     "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py",
@@ -810,6 +811,7 @@
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json",
+    "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
     "decomp/experiments/water-resources-84/edit-demo.json",
     "decomp/experiments/water-resources-84/proof.json",
@@ -28078,6 +28080,25 @@
     {
       "indexed_ranges": [
         [
+          4625588,
+          4625688
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+        "recovered/project.json:set397"
+      ],
+      "ranges": [
+        [
+          4625588,
+          4625688
+        ]
+      ],
+      "va": 4625588
+    },
+    {
+      "indexed_ranges": [
+        [
           4626048,
           4626055
         ]
@@ -34452,6 +34473,25 @@
     {
       "indexed_ranges": [
         [
+          4698532,
+          4698580
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+        "recovered/project.json:set397"
+      ],
+      "ranges": [
+        [
+          4698532,
+          4698580
+        ]
+      ],
+      "va": 4698532
+    },
+    {
+      "indexed_ranges": [
+        [
           4699824,
           4699920
         ]
@@ -35056,6 +35096,25 @@
         ]
       ],
       "va": 4706720
+    },
+    {
+      "indexed_ranges": [
+        [
+          4707028,
+          4707118
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+        "recovered/project.json:set397"
+      ],
+      "ranges": [
+        [
+          4707028,
+          4707118
+        ]
+      ],
+      "va": 4707028
     },
     {
       "indexed_ranges": [
@@ -40009,6 +40068,25 @@
         ]
       ],
       "va": 4768204
+    },
+    {
+      "indexed_ranges": [
+        [
+          4768428,
+          4768438
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+        "recovered/project.json:set397"
+      ],
+      "ranges": [
+        [
+          4768428,
+          4768438
+        ]
+      ],
+      "va": 4768428
     },
     {
       "indexed_ranges": [
@@ -222332,11 +222410,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.14112765734548,
-    "full_proved_bytes": 1196813,
-    "indexed_bytes": 1143188,
+    "byte_percentage": 38.14940188665774,
+    "full_proved_bytes": 1197061,
+    "indexed_bytes": 1143436,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11841,
-    "unique_indexed_bodies": 11235
+    "unique_bodies": 11845,
+    "unique_indexed_bodies": 11239
   }
 }
