@@ -1,0 +1,600 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TFont",
+        "compiled_cell": 4338626,
+        "compiled_vmt": 4338592,
+        "kind": "dmt",
+        "native_cell": 4390734,
+        "native_vmt": 4390700,
+        "selector": -3,
+        "width": 36
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "56acc5f0232c9c6461161924b3a628464476cffd91afdb5fbc311e192b1bf620",
+      "native_upper": 4396816,
+      "size": 26,
+      "source": {
+        "declaration": "procedure TFont.Changed;",
+        "end_line": 1489,
+        "file": "Graphics.pas",
+        "first_line": 1483
+      },
+      "symbol": "Graphics.TFont.Changed",
+      "va": 4396788
+    },
+    {
+      "dispatch": {
+        "class_name": "TPicture",
+        "compiled_vmt": 4340636,
+        "kind": "vmt",
+        "native_vmt": 4392476,
+        "slot": 0,
+        "width": 44
+      },
+      "native_padding": "",
+      "native_sha256": "ef6eaac16ef386882174cca1c1e2a91bc8e69c09811876eafb34548f3ef8e87e",
+      "native_upper": 4410876,
+      "size": 52,
+      "source": {
+        "declaration": "procedure TPicture.AssignTo(Dest: TPersistent);",
+        "end_line": 3688,
+        "file": "Graphics.pas",
+        "first_line": 3680
+      },
+      "symbol": "Graphics.TPicture.AssignTo",
+      "va": 4410824
+    },
+    {
+      "dispatch": {
+        "class_name": "TPicture",
+        "compiled_vmt": 4340636,
+        "kind": "vmt",
+        "native_vmt": 4392476,
+        "slot": 8,
+        "width": 44
+      },
+      "native_padding": "90",
+      "native_sha256": "0186b7c6f6ca9e2101c5239edf97ce4de727a71513330a30d60d05b8297c57a8",
+      "native_upper": 4411936,
+      "size": 91,
+      "source": {
+        "declaration": "procedure TPicture.Assign(Source: TPersistent);",
+        "end_line": 3848,
+        "file": "Graphics.pas",
+        "first_line": 3836
+      },
+      "symbol": "Graphics.TPicture.Assign",
+      "va": 4411844
+    },
+    {
+      "dispatch": {
+        "class_name": "TPicture",
+        "compiled_cell": 4340680,
+        "compiled_vmt": 4340636,
+        "kind": "dmt",
+        "native_cell": 4392520,
+        "native_vmt": 4392476,
+        "selector": -4,
+        "width": 44
+      },
+      "native_padding": "",
+      "native_sha256": "7c0fa1ce1ca13b05608c10a2679f20271fd58ab83d66c4676770ca907bb56f42",
+      "native_upper": 4412096,
+      "size": 40,
+      "source": {
+        "declaration": "procedure TPicture.Progress(Sender: TObject; Stage: TProgressStage;\n  PercentDone: Byte; RedrawNow: Boolean; const R: TRect; const Msg: string);",
+        "end_line": 3884,
+        "file": "Graphics.pas",
+        "first_line": 3878
+      },
+      "symbol": "Graphics.TPicture.Progress",
+      "va": 4412056
+    },
+    {
+      "dispatch": {
+        "class_name": "TMetafile",
+        "compiled_vmt": 4341000,
+        "kind": "vmt",
+        "native_vmt": 4392840,
+        "slot": 8,
+        "width": 48
+      },
+      "native_padding": "90",
+      "native_sha256": "0872c49b65862f7865cd2a1314f875dcd4cb424a67e9c7d9a509293f248871dc",
+      "native_upper": 4413048,
+      "size": 147,
+      "source": {
+        "declaration": "procedure TMetafile.Assign(Source: TPersistent);\nvar\n  Pal: HPalette;",
+        "end_line": 4081,
+        "file": "Graphics.pas",
+        "first_line": 4051
+      },
+      "symbol": "Graphics.TMetafile.Assign",
+      "va": 4412900
+    },
+    {
+      "dispatch": {
+        "class_name": "TMetafile",
+        "compiled_vmt": 4341000,
+        "kind": "vmt",
+        "native_vmt": 4392840,
+        "slot": 36,
+        "width": 48
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "145734123a741ba0eeea2d32f630f81fb1d427a0aad4d6cfd83d88ffb5088e54",
+      "native_upper": 4413440,
+      "size": 137,
+      "source": {
+        "declaration": "function TMetafile.GetPalette: HPALETTE;\nvar\n  LogPal: TMaxLogPalette;\n  Count: Integer;",
+        "end_line": 4216,
+        "file": "Graphics.pas",
+        "first_line": 4193
+      },
+      "symbol": "Graphics.TMetafile.GetPalette",
+      "va": 4413300
+    },
+    {
+      "dispatch": {
+        "class_name": "TMetafile",
+        "compiled_vmt": 4341000,
+        "kind": "vmt",
+        "native_vmt": 4392840,
+        "slot": 84,
+        "width": 48
+      },
+      "native_padding": "90",
+      "native_sha256": "fa8388a35fa865e851f3b9bc1b0be3c6d93166121a372aa4a02e341dfca28e1b",
+      "native_upper": 4413624,
+      "size": 83,
+      "source": {
+        "declaration": "procedure TMetafile.LoadFromStream(Stream: TStream);",
+        "end_line": 4246,
+        "file": "Graphics.pas",
+        "first_line": 4236
+      },
+      "symbol": "Graphics.TMetafile.LoadFromStream",
+      "va": 4413540
+    },
+    {
+      "dispatch": {
+        "class_name": "TMetafile",
+        "compiled_vmt": 4341000,
+        "kind": "vmt",
+        "native_vmt": 4392840,
+        "slot": 88,
+        "width": 48
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "a8cf9332cb496632a0dcffdbffff1bfecb32c883010d62e90c5a1909af2c2566",
+      "native_upper": 4414588,
+      "size": 25,
+      "source": {
+        "declaration": "procedure TMetafile.SaveToStream(Stream: TStream);",
+        "end_line": 4369,
+        "file": "Graphics.pas",
+        "first_line": 4360
+      },
+      "symbol": "Graphics.TMetafile.SaveToStream",
+      "va": 4414560
+    },
+    {
+      "dispatch": {
+        "class_name": "TBitmap",
+        "compiled_vmt": 4341320,
+        "kind": "vmt",
+        "native_vmt": 4393160,
+        "slot": 108,
+        "width": 60
+      },
+      "native_padding": "",
+      "native_sha256": "21ab3b4b85f6efec403ca8de9e598c91885f643c01475f154587eb347a879551",
+      "native_upper": 4425036,
+      "size": 312,
+      "source": {
+        "declaration": "procedure TBitmap.SetHandleType(Value: TBitmapHandleType);\nvar\n  DIB: TDIBSection;\n  AHandle: HBITMAP;\n  NewPalette: HPALETTE;\n  DoCopy: Boolean;",
+        "end_line": 6111,
+        "file": "Graphics.pas",
+        "first_line": 6054
+      },
+      "symbol": "Graphics.TBitmap.SetHandleType",
+      "va": 4424724
+    },
+    {
+      "dispatch": {
+        "class_name": "TBitmap",
+        "compiled_vmt": 4341320,
+        "kind": "vmt",
+        "native_vmt": 4393160,
+        "slot": 64,
+        "width": 60
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "2525159fa4bbf822895c362ed951423692f77ffe6cb74e455b2912531db77259",
+      "native_upper": 4425984,
+      "size": 81,
+      "source": {
+        "declaration": "procedure TBitmap.SetWidth(Value: Integer);\nvar\n  DIB: TDIBSection;",
+        "end_line": 6294,
+        "file": "Graphics.pas",
+        "first_line": 6278
+      },
+      "symbol": "Graphics.TBitmap.SetWidth",
+      "va": 4425900
+    },
+    {
+      "dispatch": {
+        "class_name": "TIcon",
+        "compiled_vmt": 4341644,
+        "kind": "vmt",
+        "native_vmt": 4393484,
+        "slot": 8,
+        "width": 52
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "fb1f2b8e9ed008d6046280a76808275a471f6436443618054b2365ac04500849",
+      "native_upper": 4427208,
+      "size": 93,
+      "source": {
+        "declaration": "procedure TIcon.Assign(Source: TPersistent);",
+        "end_line": 6507,
+        "file": "Graphics.pas",
+        "first_line": 6490
+      },
+      "symbol": "Graphics.TIcon.Assign",
+      "va": 4427112
+    },
+    {
+      "dispatch": {
+        "class_name": "TIcon",
+        "compiled_vmt": 4341644,
+        "kind": "vmt",
+        "native_vmt": 4393484,
+        "slot": 88,
+        "width": 52
+      },
+      "native_padding": "",
+      "native_sha256": "2a9ba8ebaac7159e3f5e5788a9ce0802e636ea728eca2bcb4a6efc3b08908890",
+      "native_upper": 4428072,
+      "size": 40,
+      "source": {
+        "declaration": "procedure TIcon.SaveToStream(Stream: TStream);",
+        "end_line": 6676,
+        "file": "Graphics.pas",
+        "first_line": 6670
+      },
+      "symbol": "Graphics.TIcon.SaveToStream",
+      "va": 4428032
+    },
+    {
+      "dispatch": {
+        "class_name": "TInplaceEdit",
+        "compiled_cell": 4937390,
+        "compiled_vmt": 4937100,
+        "kind": "dmt",
+        "native_cell": 6191402,
+        "native_vmt": 6191112,
+        "selector": 770,
+        "width": 584
+      },
+      "native_padding": "",
+      "native_sha256": "03557aa20ea6b519b4eeeb13f9b97b435baace3402d5bb24d1345ce58416cf78",
+      "native_upper": 6198092,
+      "size": 32,
+      "source": {
+        "declaration": "procedure TInplaceEdit.WMPaste(var Message);",
+        "end_line": 1017,
+        "file": "Grids.pas",
+        "first_line": 1011
+      },
+      "symbol": "Grids.TInplaceEdit.WMPaste",
+      "va": 6198060
+    },
+    {
+      "dispatch": {
+        "class_name": "TInplaceEdit",
+        "compiled_cell": 4937394,
+        "compiled_vmt": 4937100,
+        "kind": "dmt",
+        "native_cell": 6191406,
+        "native_vmt": 6191112,
+        "selector": 768,
+        "width": 584
+      },
+      "native_padding": "",
+      "native_sha256": "006e124c51a472f596a24f15a8028b78aaa3c4492c49c3097b136fec4d085bc8",
+      "native_upper": 6198156,
+      "size": 32,
+      "source": {
+        "declaration": "procedure TInplaceEdit.WMCut(var Message);",
+        "end_line": 1029,
+        "file": "Grids.pas",
+        "first_line": 1023
+      },
+      "symbol": "Grids.TInplaceEdit.WMCut",
+      "va": 6198124
+    },
+    {
+      "dispatch": {
+        "class_name": "TInplaceEdit",
+        "compiled_cell": 4937414,
+        "compiled_vmt": 4937100,
+        "kind": "dmt",
+        "native_cell": 6191426,
+        "native_vmt": 6191112,
+        "selector": -70,
+        "width": 584
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "ea3ce77b535514746a9b2da4f5090696921091cbd55a624ba9c6064dc01d4ac6",
+      "native_upper": 6199468,
+      "size": 229,
+      "source": {
+        "declaration": "procedure TInplaceEdit.KeyPress(var Key: Char);\nvar\n  Selection: TSelection;",
+        "end_line": 1157,
+        "file": "Grids.pas",
+        "first_line": 1131
+      },
+      "symbol": "Grids.TInplaceEdit.KeyPress",
+      "va": 6199236
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomGrid",
+        "compiled_cell": 4938496,
+        "compiled_vmt": 4938120,
+        "kind": "dmt",
+        "native_cell": 6192508,
+        "native_vmt": 6192132,
+        "selector": 8,
+        "width": 660
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "29f5abbb7c3fb30e78626c0d01be52b7e9782c3a0ef0d5ba96ce7ea28263d343",
+      "native_upper": 6220628,
+      "size": 73,
+      "source": {
+        "declaration": "procedure TCustomGrid.WMKillFocus(var Msg: TWMKillFocus);",
+        "end_line": 3926,
+        "file": "Grids.pas",
+        "first_line": 3918
+      },
+      "symbol": "Grids.TCustomGrid.WMKillFocus",
+      "va": 6220552
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomGrid",
+        "compiled_cell": 4938504,
+        "compiled_vmt": 4938120,
+        "kind": "dmt",
+        "native_cell": 6192516,
+        "native_vmt": 6192132,
+        "selector": 132,
+        "width": 660
+      },
+      "native_padding": "",
+      "native_sha256": "f9038ef297d6434775e2a6b0bee9295f3e3bc3f5b99972bfad39db32ae2bfcca",
+      "native_upper": 6220736,
+      "size": 68,
+      "source": {
+        "declaration": "procedure TCustomGrid.WMNCHitTest(var Msg: TWMNCHitTest);",
+        "end_line": 3938,
+        "file": "Grids.pas",
+        "first_line": 3932
+      },
+      "symbol": "Grids.TCustomGrid.WMNCHitTest",
+      "va": 6220668
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomGrid",
+        "compiled_cell": 4938512,
+        "compiled_vmt": 4938120,
+        "kind": "dmt",
+        "native_cell": 6192524,
+        "native_vmt": 6192132,
+        "selector": 7,
+        "width": 660
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "d820792684e70a44d085ec4bcce8b36a79ed503f29cabe1ab2ec6e7900913db3",
+      "native_upper": 6220984,
+      "size": 73,
+      "source": {
+        "declaration": "procedure TCustomGrid.WMSetFocus(var Msg: TWMSetFocus);",
+        "end_line": 3977,
+        "file": "Grids.pas",
+        "first_line": 3967
+      },
+      "symbol": "Grids.TCustomGrid.WMSetFocus",
+      "va": 6220908
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomGrid",
+        "compiled_cell": 4938516,
+        "compiled_vmt": 4938120,
+        "kind": "dmt",
+        "native_cell": 6192528,
+        "native_vmt": 6192132,
+        "selector": 5,
+        "width": 660
+      },
+      "native_padding": "90",
+      "native_sha256": "a92f6c0192225c763ed043b1424fd80018478b24b1c8242fd86fe3c6bd9eb9d3",
+      "native_upper": 6221028,
+      "size": 43,
+      "source": {
+        "declaration": "procedure TCustomGrid.WMSize(var Msg: TWMSize);",
+        "end_line": 3984,
+        "file": "Grids.pas",
+        "first_line": 3977
+      },
+      "symbol": "Grids.TCustomGrid.WMSize",
+      "va": 6220984
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomGrid",
+        "compiled_cell": 4938472,
+        "compiled_vmt": 4938120,
+        "kind": "dmt",
+        "native_cell": 6192484,
+        "native_vmt": 6192132,
+        "selector": -20455,
+        "width": 660
+      },
+      "native_padding": "",
+      "native_sha256": "ade5e58edfc98d5ccfa8c9f578338116945c304ea48152c0fcaa191da2bfa641",
+      "native_upper": 6222352,
+      "size": 28,
+      "source": {
+        "declaration": "procedure TCustomGrid.CMShowingChanged(var Message: TMessage);",
+        "end_line": 4210,
+        "file": "Grids.pas",
+        "first_line": 4202
+      },
+      "symbol": "Grids.TCustomGrid.CMShowingChanged",
+      "va": 6222324
+    },
+    {
+      "dispatch": {
+        "class_name": "TStringSparseList",
+        "compiled_vmt": 4969728,
+        "kind": "vmt",
+        "native_vmt": 6223180,
+        "slot": 32,
+        "width": 32
+      },
+      "native_padding": "",
+      "native_sha256": "505a1fa4e64bb8ec734ef0322de39368eb0e9ef39bfe4b5a1d16af8c48c8d37a",
+      "native_upper": 6225484,
+      "size": 104,
+      "source": {
+        "declaration": "procedure TStringSparseList.Put(Index: Integer; const S: String);\nvar\n  p: PStrItem;\n  obj: TObject;",
+        "end_line": 4802,
+        "file": "Grids.pas",
+        "first_line": 4787
+      },
+      "symbol": "Grids.TStringSparseList.Put",
+      "va": 6225380
+    },
+    {
+      "dispatch": {
+        "class_name": "TStringSparseList",
+        "compiled_vmt": 4969728,
+        "kind": "vmt",
+        "native_vmt": 6223180,
+        "slot": 72,
+        "width": 32
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "9284906e9de01617fe0fd90873af17ac0db037aa66d2f3cf398d33f98a8397c0",
+      "native_upper": 6225616,
+      "size": 45,
+      "source": {
+        "declaration": "procedure TStringSparseList.Delete(Index: Integer);\nvar\n  p: PStrItem;",
+        "end_line": 4829,
+        "file": "Grids.pas",
+        "first_line": 4819
+      },
+      "symbol": "Grids.TStringSparseList.Delete",
+      "va": 6225568
+    },
+    {
+      "dispatch": {
+        "class_name": "TStringSparseList",
+        "compiled_vmt": 4969728,
+        "kind": "vmt",
+        "native_vmt": 6223180,
+        "slot": 96,
+        "width": 32
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "4def78d119cd3df39ea113afd8b8d6aa2314985b3172f5d8ae5412ef9d47163f",
+      "native_upper": 6225672,
+      "size": 41,
+      "source": {
+        "declaration": "procedure TStringSparseList.Insert(Index: Integer; const S: String);",
+        "end_line": 4840,
+        "file": "Grids.pas",
+        "first_line": 4834
+      },
+      "symbol": "Grids.TStringSparseList.Insert",
+      "va": 6225628
+    },
+    {
+      "dispatch": {
+        "class_name": "TStringSparseList",
+        "compiled_vmt": 4969728,
+        "kind": "vmt",
+        "native_vmt": 6223180,
+        "slot": 68,
+        "width": 32
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "b21ce7eabb8473a35ba5dfdf458233f0df134c75732a3f2eb25d6510c15368d4",
+      "native_upper": 6225720,
+      "size": 33,
+      "source": {
+        "declaration": "procedure TStringSparseList.Clear;\n\n  function  ClearItem(TheIndex: Integer; TheItem: Pointer): Integer; far;",
+        "end_line": 4860,
+        "file": "Grids.pas",
+        "first_line": 4840
+      },
+      "symbol": "Grids.TStringSparseList.Clear",
+      "va": 6225684
+    },
+    {
+      "dispatch": {
+        "class_name": "TStringGrid",
+        "compiled_cell": 4942622,
+        "compiled_vmt": 4942380,
+        "kind": "dmt",
+        "native_cell": 6196634,
+        "native_vmt": 6196392,
+        "selector": -86,
+        "width": 748
+      },
+      "native_padding": "",
+      "native_sha256": "e9ba5c743f4efd52106f3994155914b159901b5a5b32eb8cb396c85ef622fe3d",
+      "native_upper": 6227148,
+      "size": 56,
+      "source": {
+        "declaration": "procedure TStringGrid.ColumnMoved(FromIndex, ToIndex: Longint);\n\n  function MoveColData(Index: Integer; ARow: TStringSparseList): Integer; far;",
+        "end_line": 5053,
+        "file": "Grids.pas",
+        "first_line": 5039
+      },
+      "symbol": "Grids.TStringGrid.ColumnMoved",
+      "va": 6227092
+    },
+    {
+      "dispatch": {
+        "class_name": "TStringGrid",
+        "compiled_cell": 4942634,
+        "compiled_vmt": 4942380,
+        "kind": "dmt",
+        "native_cell": 6196646,
+        "native_vmt": 6196392,
+        "selector": -87,
+        "width": 748
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "6fe92094dc770f03e7f8962359d2249324c27411699aefdd58273f1c2d1eaf8a",
+      "native_upper": 6227196,
+      "size": 46,
+      "source": {
+        "declaration": "procedure TStringGrid.RowMoved(FromIndex, ToIndex: Longint);",
+        "end_line": 5060,
+        "file": "Grids.pas",
+        "first_line": 5053
+      },
+      "symbol": "Grids.TStringGrid.RowMoved",
+      "va": 6227148
+    }
+  ]
+}
