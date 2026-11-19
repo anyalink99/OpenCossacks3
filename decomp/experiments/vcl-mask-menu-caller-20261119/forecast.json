@@ -1,0 +1,88 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4739750,
+        "bytes": "e81dfeffff",
+        "caller": 4739504,
+        "caller_end": 4739880,
+        "prior_proof": "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4739485,
+          "start": 4739272
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "cc7e14691d92b6789b2c11043a70be09e281c85b7421953b47093734e2e4adc8",
+      "native_upper": 4739504,
+      "size": 230,
+      "source": {
+        "declaration": "function IsInitialChar(Menu: HMENU; State: Word; I: Integer; C: Char): Boolean;\n  var\n    Item: TMenuItem;",
+        "end_line": 2984,
+        "file": "Menus.pas",
+        "first_line": 2882
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.IsInitialChar",
+      "va": 4739272
+    },
+    {
+      "caller": {
+        "at": 6188118,
+        "bytes": "e8dde1ffff",
+        "caller": 6188084,
+        "caller_end": 6188153,
+        "prior_proof": "decomp/experiments/vcl-grid-mask-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6180930,
+          "start": 6180408
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "b5677c8274f164786c2dfa0cf6df0d63bda5b89ec17b4b5501411f6241245858",
+      "native_upper": 6180948,
+      "size": 537,
+      "source": {
+        "declaration": "function MaskDoFormatText(const EditMask: string; const Value: string;\n  Blank: Char): string;\nvar\n  I: Integer;\n  Offset, MaskOffset: Integer;\n  CType: TMaskCharType;\n  Dir: TMaskDirectives;",
+        "end_line": 215,
+        "file": "MaskUtils.pas",
+        "first_line": 154
+      },
+      "source_path": "pascal-fast-vcl-129/MaskUtils.pas",
+      "symbol": "MaskUtils.MaskDoFormatText",
+      "va": 6180408
+    },
+    {
+      "caller": {
+        "at": 6184104,
+        "bytes": "e893f7ffff",
+        "caller": 6184012,
+        "caller_end": 6184271,
+        "prior_proof": "decomp/experiments/vcl-grid-mask-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6182406,
+          "start": 6181952
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "6a11fd87aedbce3521519957d80965f66ac67654792c81d8f3558151c85989e3",
+      "native_upper": 6182424,
+      "size": 470,
+      "source": {
+        "declaration": "function PadInputLiterals(const EditMask: String; const Value: string;\n  Blank: Char): string;\nvar\n  J: Integer;\n  LastLiteral, EndSubFld: Integer;\n  Offset, MaskOffset: Integer;\n  CType: TMaskCharType;\n  MaxChars: Integer;",
+        "end_line": 436,
+        "file": "MaskUtils.pas",
+        "first_line": 383
+      },
+      "source_path": "pascal-fast-vcl-129/MaskUtils.pas",
+      "symbol": "MaskUtils.PadInputLiterals",
+      "va": 6181952
+    }
+  ]
+}

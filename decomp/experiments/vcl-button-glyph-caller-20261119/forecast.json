@@ -1,0 +1,27 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4491753,
+        "bytes": "e8daeaffff",
+        "caller": 4491744,
+        "caller_end": 4491767,
+        "prior_proof": "decomp/experiments/terra-vcl-20261116-c/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "2dcc297ee34feb0cc0bf80407d5fcd0fc7b9e4bf848b7d700cbfdf1dadb3709d",
+      "native_upper": 4486464,
+      "size": 118,
+      "source": {
+        "declaration": "procedure TButtonGlyph.SetGlyph(Value: TBitmap);\nvar\n  Glyphs: Integer;",
+        "end_line": 529,
+        "file": "Buttons.pas",
+        "first_line": 511
+      },
+      "source_path": "pascal-terra-libraries-20261116/Buttons.pas",
+      "symbol": "Buttons.TButtonGlyph.SetGlyph",
+      "va": 4486344
+    }
+  ]
+}
