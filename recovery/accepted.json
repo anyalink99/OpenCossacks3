@@ -368,6 +368,7 @@
     "decomp/experiments/validation-history-85/proof.json": "decomp/experiments/validation-history-85/verify.py",
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/verify.py",
+    "decomp/experiments/vcl-application-exception-20261119/proof.json": "decomp/experiments/vcl-application-exception-20261119/verify.py",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json": "decomp/experiments/vcl-button-glyph-caller-20261119/verify.py",
@@ -821,6 +822,7 @@
     "decomp/experiments/validation-history-85/proof.json",
     "decomp/experiments/validation-policy-80/proof.json",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
+    "decomp/experiments/vcl-application-exception-20261119/proof.json",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json",
@@ -38977,6 +38979,20 @@
         ]
       ],
       "va": 4704624
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-application-exception-20261119/proof.json",
+        "recovered/project.json:set441"
+      ],
+      "ranges": [
+        [
+          4704644,
+          4704786
+        ]
+      ],
+      "va": 4704644
     },
     {
       "indexed_ranges": [
@@ -229070,10 +229086,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.031141129659176,
-    "full_proved_bytes": 1243154,
+    "full_proved_bytes": 1243296,
     "indexed_bytes": 1169864,
-    "outside_index_bytes": 73290,
-    "unique_bodies": 12239,
+    "outside_index_bytes": 73432,
+    "unique_bodies": 12240,
     "unique_indexed_bodies": 11434
   }
 }

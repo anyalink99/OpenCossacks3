@@ -1,0 +1,27 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4692319,
+        "bytes": "e820300000",
+        "caller": 4692312,
+        "caller_end": 4692327,
+        "prior_proof": "decomp/experiments/terra-vcl-20261116-b/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "fe9c58c59ef45f8b1e8fdea952f97fee6a3cbdfa72ef2e3bb143a334ea85bda4",
+      "native_upper": 4704788,
+      "size": 142,
+      "source": {
+        "declaration": "procedure TApplication.HandleException(Sender: TObject);",
+        "end_line": 7005,
+        "file": "Forms.pas",
+        "first_line": 6991
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TApplication.HandleException",
+      "va": 4704644
+    }
+  ]
+}
