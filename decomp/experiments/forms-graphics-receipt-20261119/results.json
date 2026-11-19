@@ -1,0 +1,168 @@
+{
+  "before": "fa9c8fd7bae11aa96ab876b96dc31c9f1126cfc4",
+  "after": "1400f65007352fe8cca7253bfa52322daaea932c",
+  "only_changed": "notes.md",
+  "receipt_sha256": "d591e5002184f8a5d1ba3940522bf298cb10dfa72685adc41c24b5595b5c9791",
+  "proofs": {
+    "Forms.HintGetMsgHook": "32de934f523185303e91c6e07f2a81862df0ce5d5ef4f602d12ebd15a432c98d",
+    "Forms.HookHintHooks": "8c907b30bc90ec0bf434ee82d884ed0613e3434059d23ac267fbb68ccf139ee5",
+    "Forms.UnhookHintHooks": "6b91791aacbbd5628276e7a584d25cf4339a60958529d1a1bd38c666550b2233",
+    "Graphics.TFont.Create": "e9a42dd0eb61b83f964e152bd2c12b971b09e43ca47527cbfcd9112fbaff1c24",
+    "Graphics.InitScreenLogPixels": "38afb2730b8f7016e91b1cdda18e25bcaee1e9d74ac80ed76b3688b06273412d",
+    "Graphics.InitDefFontData": "535c2f6383bf0241031e26c6de61d6e4e2be90501fd10622decb5ccaad2130b1"
+  },
+  "proved_bytes": 504,
+  "source_credit": 0,
+  "setup_seconds": 0.8230733999953372,
+  "first_producer_seconds": 6.540582600006019,
+  "samples": [
+    {
+      "repeat": {
+        "wall": 5.219438499989337,
+        "prepare": 4.267593100012164,
+        "inside": 4.810751100012567,
+        "compiler_launches": 0,
+        "strict_trials": 0
+      },
+      "fresh": {
+        "wall": 6.431417200001306,
+        "prepare": 4.023138300006394,
+        "inside": 5.88933070001076,
+        "compiler_launches": 1,
+        "strict_trials": 6
+      }
+    },
+    {
+      "fresh": {
+        "wall": 6.188153600000078,
+        "prepare": 3.874733400007244,
+        "inside": 5.692407800001092,
+        "compiler_launches": 1,
+        "strict_trials": 6
+      },
+      "repeat": {
+        "wall": 4.959668600000441,
+        "prepare": 4.075614000001224,
+        "inside": 4.56256440001016,
+        "compiler_launches": 0,
+        "strict_trials": 0
+      }
+    },
+    {
+      "repeat": {
+        "wall": 4.548402700005681,
+        "prepare": 3.669471400004113,
+        "inside": 4.140393800000311,
+        "compiler_launches": 0,
+        "strict_trials": 0
+      },
+      "fresh": {
+        "wall": 6.079213400007575,
+        "prepare": 3.801166599994758,
+        "inside": 5.590091499994742,
+        "compiler_launches": 1,
+        "strict_trials": 6
+      }
+    },
+    {
+      "fresh": {
+        "wall": 5.79327939999348,
+        "prepare": 3.6891870999970706,
+        "inside": 5.323484099993948,
+        "compiler_launches": 1,
+        "strict_trials": 6
+      },
+      "repeat": {
+        "wall": 4.5941611000016565,
+        "prepare": 3.689091100008227,
+        "inside": 4.196389300006558,
+        "compiler_launches": 0,
+        "strict_trials": 0
+      }
+    },
+    {
+      "repeat": {
+        "wall": 4.5460844000044744,
+        "prepare": 3.663476300003822,
+        "inside": 4.148477399998228,
+        "compiler_launches": 0,
+        "strict_trials": 0
+      },
+      "fresh": {
+        "wall": 5.975869900008547,
+        "prepare": 3.911664999992354,
+        "inside": 5.5150442000012845,
+        "compiler_launches": 1,
+        "strict_trials": 6
+      }
+    },
+    {
+      "fresh": {
+        "wall": 6.0158769999979995,
+        "prepare": 3.9031055999948876,
+        "inside": 5.554659799992805,
+        "compiler_launches": 1,
+        "strict_trials": 6
+      },
+      "repeat": {
+        "wall": 4.571573799999896,
+        "prepare": 3.6215947000018787,
+        "inside": 4.136076599999797,
+        "compiler_launches": 0,
+        "strict_trials": 0
+      }
+    }
+  ],
+  "medians": {
+    "repeat": 4.582867450000776,
+    "fresh": 6.047545200002787
+  },
+  "repeat_pair_wins": 6,
+  "substitutions": {
+    "inputs/vcl/Forms.pas": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Installed source differs: Forms.pas\"}",
+      "compiler_launches": 0
+    },
+    "inputs/graphics/Graphics.pas": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Installed source differs: Graphics.pas\"}",
+      "compiler_launches": 0
+    },
+    "inputs/lib/WINDOWS.DCU": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Compiler dependency changed: lib/WINDOWS.DCU\"}",
+      "compiler_launches": 0
+    },
+    "inputs/include2/SecondTrace.inc": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Compiler include changed: include2/SecondTrace.inc\"}",
+      "compiler_launches": 0
+    },
+    "inputs/vcl/CONTROLS.RES": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Installed source differs: CONTROLS.RES\"}",
+      "compiler_launches": 0
+    },
+    "receipts/receipt/VCLProbe142.dll": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Changed saved product: VCLProbe142.dll\"}",
+      "compiler_launches": 0
+    },
+    "receipts/receipt/VCLProbe142.map": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Changed saved product: VCLProbe142.map\"}",
+      "compiler_launches": 0
+    },
+    "receipts/receipt/graphics/Graphics.dcu": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Changed saved product: graphics/Graphics.dcu\"}",
+      "compiler_launches": 0
+    },
+    "receipts/receipt/proofs.json": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Changed saved product: proofs.json\"}",
+      "compiler_launches": 0
+    },
+    "receipts/receipt/receipt.json": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Untrusted saved receipt\"}",
+      "compiler_launches": 0
+    },
+    "higher priority DCU": {
+      "reason": "{\"status\": \"refused\", \"code\": \"setup_error\", \"message\": \"Unexpected search-path inputs: graphics/Windows.dcu\"}",
+      "compiler_launches": 0
+    }
+  },
+  "restored": true
+}

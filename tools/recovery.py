@@ -60,6 +60,8 @@ def main(argv=None):
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
     archive=commands.add_parser('archive-evidence',help='Query the verified VCL and GLScene archive')
     archive.add_argument('options',nargs=argparse.REMAINDER)
+    vcl=commands.add_parser('vcl-receipt',help='Trace Delphi inputs and repeat the six installed Forms/Graphics proofs')
+    vcl.add_argument('options',nargs=argparse.REMAINDER)
     first=commands.add_parser('prepare-bindings',help='Preview verified VCL bindings and their byte yield before strict trials')
     first.add_argument('--forecast',type=Path,required=True)
     first.add_argument('--carrier',type=Path,required=True)
@@ -126,6 +128,10 @@ def main(argv=None):
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         from recovery_archive_evidence import main as archive_evidence
         return archive_evidence(args.options)
+    if args.action=='vcl-receipt':
+        if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
+        from recovery_vcl_receipt import main as vcl_receipt
+        return vcl_receipt(args.options)
     if args.action=='prepare-bindings':
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         from recovery_prebind import run as prepare_bindings

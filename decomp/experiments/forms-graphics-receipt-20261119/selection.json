@@ -1,0 +1,404 @@
+{
+  "ordered_dependencies": [
+    {
+      "kind": "dpr",
+      "path": "pascal-vcl-142/VCLProbe142.dpr",
+      "sha256": "0e095aee0aff58a2c082df7df089ea3645bfd2304c78f21a75be54b48cd8bf6e"
+    },
+    {
+      "kind": "inc",
+      "path": "include1/FirstTrace.inc",
+      "sha256": "4351d2082a35e86f65a7f6cf53c9765fdf4acf0a6e3a544bd1b392fac14c5ed9"
+    },
+    {
+      "kind": "inc",
+      "path": "include2/SecondTrace.inc",
+      "sha256": "6776a289e8226c6fa9186e9b13ee5c5ad41853cda577ddf3bf6a7cb91d720a69"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/OLECONST.DCU",
+      "sha256": "70973dc9265414c1f6e27ed33b38384778ae84b91ad4a47c49493d9e21c3a1d3"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/COMOBJ.DCU",
+      "sha256": "ba32dfa3424e3fcff216fc8c6b43bbebea97c7b739a01cb0cce0637f25563143"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/COMCONST.DCU",
+      "sha256": "b1bebe82bd132856e4a2c82eea3b9d1a50a1ee20cef27559323c76d83080c693"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/MaskUtils.dcu",
+      "sha256": "c699ae1d632a098dfe60c1644505b8c0ee5abb794e47e035b3bc39adb384731b"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/MENUS.DCU",
+      "sha256": "b534baf134f565334e6d614652a9fd8babfea402e4e5e1efa9b639ceef00ef46"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/ACTNLIST.DCU",
+      "sha256": "5d9bc54c75d5c8a807419d8d1fb76592ddc4f937d5d879798005e1f996bbc1fe"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/IMGLIST.DCU",
+      "sha256": "ab06511bc05ebfdced732de4074ce5e05ae809bba9769e673e6d06579f130fec"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/STDACTNS.DCU",
+      "sha256": "0569dbf699297c2d9e840f066f542abeb95fb555c4e4f319ef6219f4e3369106"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/CLIPBRD.DCU",
+      "sha256": "ebe66fcc835d3898304106d0ef27eefdcf566307c9f853bd6cbd71b6caa43924"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/STRUTILS.DCU",
+      "sha256": "ba827d151cf165bc6459c061ec303bec46a05d87c930c2e40b13758566e837d7"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/EXTACTNS.DCU",
+      "sha256": "e6d9b05607fdd13e3c287de51e44fae07a1dbb23541e0d097ba3fc36e8528eaf"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/MAPI.DCU",
+      "sha256": "e08d315ff6fa580c56b49f0af6f417832dfdeb11c71dfaffaf7245c6452e5ebb"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/DLGS.DCU",
+      "sha256": "4382d806f581f3d9b409f68a4f25ee4b7ef1b72ecde32f4ddc1e4da7a2fbe7a4"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/REGISTRY.DCU",
+      "sha256": "138cba06acfc18ee3ad1b2735cce625585b53c52af9942b5f54e8d812961b20a"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/INIFILES.DCU",
+      "sha256": "4b77c2c2d7d1824c59ab0bccee75513a2da449e459cd68417b01636c7311305f"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/COMSTRS.DCU",
+      "sha256": "82237c4ae55c73fb17fd41c5c17fb277072989b53ea5834b2a2d45710d182d3d"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/ListActns.dcu",
+      "sha256": "da772590ddc56b2665aacfce8b076e2d3a0f38baa45885423c7b5b3f7d370dd1"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/TOOLWIN.DCU",
+      "sha256": "fa66a77965de57af9223fa676421bcd7fae408b33c55ed623cc520405f1c62d8"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/RICHEDIT.DCU",
+      "sha256": "11f8081e0f49122e1c27b9e6bf540fdc1bb3635e2a2bf8ce5b1e170001ab6c22"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/COMMDLG.DCU",
+      "sha256": "d5de599b0d8ca05c48cf49d8bfb5e1f708fb13e0c2da7761757f0698e03d8700"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/SHLOBJ.DCU",
+      "sha256": "2d45e1163965ac34d70a56b7bc01b52b18c18744ded169b9550497b1e6ab9953"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/SHELLAPI.DCU",
+      "sha256": "b8dadeb5b3b6155e8efe0b96fedd2bb847f12e50114274ef981fb62070b75a86"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/REGSTR.DCU",
+      "sha256": "abcb0ebc71874f945106ecf52fdb9fb66ce40ff67abdff7ca4fb885271deebd7"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/WININET.DCU",
+      "sha256": "6041f49b750b6658b141ff1882534e14bfc371f0d790f3a4a6551142130db5a0"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/URLMON.DCU",
+      "sha256": "dcbce9dd5da4a80a5581b2ceb154ebe97a30580c0c129107b08b434a653eb4b8"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/FLATSB.DCU",
+      "sha256": "179ed128fda8b45331cfbd05e5825360ff43663a54e5bb9504c9f26c9a6dccbd"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/PRINTERS.DCU",
+      "sha256": "b4a556cc601b0e0bd6b10a6520a4e9661e7bc045e4a97ea8fbcecbed900e1c04"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/WINSPOOL.DCU",
+      "sha256": "ac6a7a23d34e97d08b230483f31cc42a059508bbd9a0e141a86027bb455157c7"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/HelpIntfs.dcu",
+      "sha256": "c256d5de46613d6d187bdf7275ddea2b623d0468c2b8728f4beeae8d11bcebb6"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/IMM.DCU",
+      "sha256": "e0e488f457a823cfd9769e68cbe6006bc20ab591369c9e53bffc77f8d6311f99"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/COMMCTRL.DCU",
+      "sha256": "e540b1a177cac10fdd9ac18cf708b9bfcfe8f6ec95c27db084de4c9b0e731f50"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/CONTNRS.DCU",
+      "sha256": "1e7f3c4afb419d9ca8a56aa712c824714a6733ded1002f1e5f943e9e872dbe08"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/MATH.DCU",
+      "sha256": "e7eb0cc384aa8af57616fab2c14d8639f19bf6418df611bc8b7b51281b15a18e"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/CONSTS.DCU",
+      "sha256": "73bfef9f0754208a357591aab79c4ca4cc45b4712bf60a2ed66d3bd5ff8beedc"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/CLASSES.DCU",
+      "sha256": "f44ed77792cfb7c5838e8bac0a36a3f2eefa23617dc3afa673784096fe385dc5"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/TYPINFO.DCU",
+      "sha256": "08cf5618ea785d157e0bf622b6554a691c76ecf98f1df51ab0a0d6ee07a08d73"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/RTLConsts.dcu",
+      "sha256": "584318170a1c6efd57e768759f6d953b9af6f66c9bb6de007946f99304375ff1"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/VARIANTS.DCU",
+      "sha256": "aa863d936b6548f4112a4aec3d23fdc2860ec63fb80f9ec321df01af50c62adb"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/VARUTILS.DCU",
+      "sha256": "92a2cbb3dc131c9be756ef782f0e0b43780dd33cf667e172da34903cc3781fcd"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/ACTIVEX.DCU",
+      "sha256": "1637176b7aec9c09aba084d09e891915f1ae56684c90dc0c30564f2dd17de34f"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/MESSAGES.DCU",
+      "sha256": "b2aae28cc15286ce53ad434b0266d7e88ae255cf4627ed7b06a4d77468e8d9e5"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/SYSUTILS.DCU",
+      "sha256": "afe8eef7208a311dc77a82cee9b7e699490c6221f16bfae5223b9180698b1321"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/SYSCONST.DCU",
+      "sha256": "749fa0b549a8e6fc7fedc05c16f03060e10d9338537d6eaaadf32664117251f2"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/WINDOWS.DCU",
+      "sha256": "59004e008fcc0f59bdf85dc9b49b44e7d672ddd14ef4118102ea51abcdcd859b"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/TYPES.DCU",
+      "sha256": "d034df5b7991031a673c17960b3d606766162d1871e9680a8692d8b5ab0d5a96"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/MultiMon.dcu",
+      "output_sha256": "1363dfebd1f7a013c8b790b473d847ae23ccfd78d025dd072604ca8c63b3bcef",
+      "path": "vcl/MultiMon.pas",
+      "sha256": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/SyncObjs.dcu",
+      "output_sha256": "aaff8df8802dd62628e1c6c4b158189a34cc0559ddd0431fdbc4d46b9236cf0f",
+      "path": "vcl/SyncObjs.pas",
+      "sha256": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/UxTheme.dcu",
+      "output_sha256": "ab7f99151ec0fad9e62eb3382c7fad6c717b337835b66024cbf8990238375015",
+      "path": "vcl/UxTheme.pas",
+      "sha256": "ab4120bddfd3155706e2f8f5cd95ee7705dce3e0a3c7960dfa7b80b30b5f8237"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/Themes.dcu",
+      "output_sha256": "0a85f8b8a11ea50fcffa505ebd2dd37047ffd5e4e7327361f03f87426ddfd159",
+      "path": "vcl/Themes.pas",
+      "sha256": "784afb5b38b6008d9d06c1588a91a15617eb9a1c170a74cc19f1eef56ba15246"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/ExtDlgs.dcu",
+      "output_sha256": "954bbe4652e5f6f4cf163ff259c7cf53a9361b2ec0e23ad008818415b24e3a31",
+      "path": "vcl/ExtDlgs.pas",
+      "sha256": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/OleServer.dcu",
+      "output_sha256": "ca8c06a6c19b268148f94146f8b53a7bd6f74a420b614e1fa116215467194746",
+      "path": "vcl/OleServer.pas",
+      "sha256": "908b0615365d1f37534ac761a625287ad7b909be3120cfe7f05adf277f23a106"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/WinHelpViewer.dcu",
+      "output_sha256": "244d5fd1ddfde2e864e5b87c3c76ebee212acdd7da602818af001a728fd10a93",
+      "path": "vcl/WinHelpViewer.pas",
+      "sha256": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/AppEvnts.dcu",
+      "output_sha256": "82529f7343d5a52a78e536ccd0d4117044629d875ccf66323e25bb18f99f8800",
+      "path": "vcl/AppEvnts.pas",
+      "sha256": "83c6b240ecd459d5ab5a9d8b14f9acf1d06c6260bdc875d486df108a3233dc79"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/Buttons.dcu",
+      "output_sha256": "69d40f9933744ab6ba6e5218f00ea05a298b0bd1311c0aa6af0cae7c972c86d6",
+      "path": "vcl/Buttons.pas",
+      "sha256": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/Mask.dcu",
+      "output_sha256": "3e28e9892805078f73257bde02bd4dad0de73e538d27dfd41e85574378180d27",
+      "path": "vcl/Mask.pas",
+      "sha256": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/Grids.dcu",
+      "output_sha256": "3d164b538f1ef4dff810fc9ada9bf0313ae187193132ab1f53affc0f5a3b37f3",
+      "path": "vcl/Grids.pas",
+      "sha256": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/ExtCtrls.dcu",
+      "output_sha256": "1ec8b0a72f158f06f4f278cef4b69be13bb07164879ae542afb84ebe603bd8cf",
+      "path": "vcl/ExtCtrls.pas",
+      "sha256": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/Dialogs.dcu",
+      "output_sha256": "995a868869d224e043ebab5cd226a1b9ce7066456d6e8b6db07c19256afd8d40",
+      "path": "vcl/Dialogs.pas",
+      "sha256": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/ComCtrls.dcu",
+      "output_sha256": "97a1599e99660d765ca3c1e1ddd28e5c13802ab1526334343a5f7130c82b5266",
+      "path": "vcl/ComCtrls.pas",
+      "sha256": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/StdCtrls.dcu",
+      "output_sha256": "c8a251a00976c26906635ea2c4ba1268f3d469eb73f61e11725ed12069a06f07",
+      "path": "vcl/StdCtrls.pas",
+      "sha256": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/Forms.dcu",
+      "output_sha256": "73d525bc7489c22a044f285d0fae893d1421530451524f0fbca38c71f2ccc6cc",
+      "path": "vcl/Forms.pas",
+      "sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "vcl/Controls.dcu",
+      "output_sha256": "8c79a1ba92367f6d37e26094956a8ea84017d56845e72b6488997790bbdfe7c1",
+      "path": "vcl/Controls.pas",
+      "sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97"
+    },
+    {
+      "kind": "compiled_pas",
+      "output": "graphics/Graphics.dcu",
+      "output_sha256": "a41b65c03d8dbc1008a771cbea554d5e7460ce07f3ad2c699ac67b57b65608e0",
+      "path": "graphics/Graphics.pas",
+      "sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/SYSINIT.DCU",
+      "sha256": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f"
+    },
+    {
+      "kind": "library_dcu",
+      "path": "lib/SYSTEM.DCU",
+      "sha256": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a"
+    }
+  ],
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "flags": [
+    "-B",
+    "-Q",
+    "-GD",
+    "-Ebuild",
+    "-Nbuild",
+    "-U../graphics;../vcl;../../inputs/lib",
+    "-I../include1;../include2",
+    "-R../graphics;../vcl",
+    "-$O+",
+    "-$R-",
+    "-$Q-",
+    "-$B-",
+    "-$C-",
+    "--depends",
+    "VCLProbe142.dpr"
+  ],
+  "counts": {
+    "dpr": 1,
+    "inc": 2,
+    "library_dcu": 47,
+    "compiled_pas": 18
+  }
+}
