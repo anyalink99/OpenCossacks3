@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Восстановлены примитивы выделения и длины UTF‑16 и конструктор `TTntFileStream`. [Доказательства](../decomp/experiments/tnt-file-primitives-20261119/README.md).
+
 19 ноября 2026. Восстановлены семь методов `TWideStrings` для текста и файловых потоков. [Доказательства](../decomp/experiments/tnt-wide-text-20261119/README.md).
 
 19 ноября 2026. Установлены DefineProperties и ReadData. Подтверждены обе ветки finally, включая 348 байтов тела вне индекса. [Доказательства](../decomp/experiments/tnt-wide-stream-20261119/README.md).

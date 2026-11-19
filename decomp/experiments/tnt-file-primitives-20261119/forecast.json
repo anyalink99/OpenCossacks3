@@ -1,0 +1,69 @@
+{
+  "bodies": [
+    {
+      "declaration": "function WStrNew(const Str: PWideChar): PWideChar;",
+      "native_bound": 9256686,
+      "native_chunks": [
+        {
+          "end": 9256686,
+          "start": 9256644
+        }
+      ],
+      "native_sha256": "e4ff743abeb1d22273bf845833ca81c4cba222a00ed577927dd47dd81a0fff7f",
+      "size": 42,
+      "source_path": "pascal-fast-tnt-112/TntWideStrUtils.pas",
+      "symbol": "TntWideStrUtils.WStrNew",
+      "va": 9256644
+    },
+    {
+      "declaration": "function WStrLen(Str: PWideChar): Cardinal;",
+      "native_bound": 9256709,
+      "native_chunks": [
+        {
+          "end": 9256709,
+          "start": 9256688
+        }
+      ],
+      "native_sha256": "cafd2e0d5c6103443e8b7059d7aba895b87da611d569e2b71cc659d0674054fb",
+      "size": 21,
+      "source_path": "pascal-fast-tnt-112/TntWideStrUtils.pas",
+      "symbol": "TntWideStrUtils.WStrLen",
+      "va": 9256688
+    },
+    {
+      "declaration": "constructor TTntFileStream.Create(const FileName: WideString; Mode: Word);",
+      "frames": [
+        [
+          52,
+          "64ff32"
+        ],
+        [
+          55,
+          "648922"
+        ],
+        [
+          297,
+          "648910"
+        ],
+        [
+          376,
+          "648f0500000000"
+        ]
+      ],
+      "native_bound": 9261984,
+      "native_chunks": [
+        {
+          "end": 9261944,
+          "start": 9261588
+        }
+      ],
+      "native_end": 9261984,
+      "native_sha256": "f75510e48a936ca0f786db6ad4e618dc3b3a694ad1c5711e586e6a7d3f42eedb",
+      "normalized_sha256": "d8e7abcbbfc8cdbbe1fbb87527d5048c8494c20bb6c9da7e074ee3039c4efb0f",
+      "size": 396,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntFileStream.Create",
+      "va": 9261588
+    }
+  ]
+}
