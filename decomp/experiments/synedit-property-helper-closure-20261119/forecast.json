@@ -1,0 +1,196 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TSynGutter",
+        "compiled_cell": 4563411,
+        "compiled_vmt": 4563012,
+        "index": -2147483648,
+        "native_cell": 9058687,
+        "native_vmt": 9058288,
+        "property": "RightOffset",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "SynEditMiscClasses",
+        "width": 84
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "ad0142d0f24c80337d924b5338a85a7ec7ea5f9923c99a8c172b375a9207a247",
+      "native_upper": 9061744,
+      "size": 37,
+      "source": {
+        "declaration": "procedure TSynGutter.SetRightOffset(Value: integer);",
+        "end_line": 664,
+        "file": "SynEditMiscClasses.pas",
+        "first_line": 655
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.SetRightOffset",
+      "va": 9061704
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4594413,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9089013,
+        "native_vmt": 9086604,
+        "property": "ScrollBars",
+        "property_type": [
+          3,
+          "TScrollStyle"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "a19338491e6acdab7aa89fc3d0b97ff1fa512706e4e578162e171feb391bea46",
+      "native_upper": 9113432,
+      "size": 33,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetScrollBars(const Value: TScrollStyle);",
+        "end_line": 4046,
+        "file": "SynEdit.pas",
+        "first_line": 4036
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetScrollBars",
+      "va": 9113396
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4594287,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088887,
+        "native_vmt": 9086604,
+        "property": "RightEdgeColor",
+        "property_type": [
+          1,
+          "TColor"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "2a188c8d7bf9900cdb84919bd46ae348ca42214f25918e5b021eb93d896562f5",
+      "native_upper": 9130612,
+      "size": 93,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetRightEdgeColor(Value: TColor);\nvar\n  nX: integer;\n  rcInval: TRect;",
+        "end_line": 6189,
+        "file": "SynEdit.pas",
+        "first_line": 6172
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetRightEdgeColor",
+      "va": 9130516
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4594107,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088707,
+        "native_vmt": 9086604,
+        "property": "MaxUndo",
+        "property_type": [
+          1,
+          "Integer"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "1e4f740c8df821898a9aa3477b7d20b1857eecc56f5f18115332b7792f49875e",
+      "native_upper": 9130664,
+      "size": 40,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetMaxUndo(const Value: Integer);",
+        "end_line": 6203,
+        "file": "SynEdit.pas",
+        "first_line": 6194
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetMaxUndo",
+      "va": 9130624
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4593922,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088522,
+        "native_vmt": 9086604,
+        "property": "InsertCaret",
+        "property_type": [
+          3,
+          "TSynEditCaretType"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "a596d8281b66035cdc9e0f744a3c8ed980679ce2273596553ea4a10e9a4432a6",
+      "native_upper": 9131300,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetInsertCaret(const Value: TSynEditCaretType);",
+        "end_line": 6349,
+        "file": "SynEdit.pas",
+        "first_line": 6340
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetInsertCaret",
+      "va": 9131280
+    },
+    {
+      "dispatch": {
+        "class_name": "TSynEdit",
+        "compiled_cell": 4594175,
+        "compiled_vmt": 4592004,
+        "index": -2147483648,
+        "native_cell": 9088775,
+        "native_vmt": 9086604,
+        "property": "OverwriteCaret",
+        "property_type": [
+          3,
+          "TSynEditCaretType"
+        ],
+        "role": "set",
+        "unit": "SynEdit",
+        "width": 1080
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "53d8bedfe1065056be171411175f5fb770d990d7bcd0d52b524dde2b46c9adb3",
+      "native_upper": 9131320,
+      "size": 20,
+      "source": {
+        "declaration": "procedure TCustomSynEdit.SetOverwriteCaret(const Value: TSynEditCaretType);",
+        "end_line": 6358,
+        "file": "SynEdit.pas",
+        "first_line": 6349
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetOverwriteCaret",
+      "va": 9131300
+    }
+  ]
+}

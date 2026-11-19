@@ -322,6 +322,7 @@
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
+    "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json": "decomp/experiments/synedit-published-accessors-20261119/verify.py",
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
@@ -781,6 +782,7 @@
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
+    "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json",
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
@@ -217164,6 +217166,20 @@
       "va": 9061664
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
+        "recovered/project.json:set447"
+      ],
+      "ranges": [
+        [
+          9061704,
+          9061741
+        ]
+      ],
+      "va": 9061704
+    },
+    {
       "indexed_ranges": [
         [
           9061744,
@@ -220283,6 +220299,20 @@
       "va": 9113232
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
+        "recovered/project.json:set447"
+      ],
+      "ranges": [
+        [
+          9113396,
+          9113429
+        ]
+      ],
+      "va": 9113396
+    },
+    {
       "indexed_ranges": [
         [
           9114336,
@@ -220778,6 +220808,20 @@
       "va": 9130496
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
+        "recovered/project.json:set447"
+      ],
+      "ranges": [
+        [
+          9130516,
+          9130609
+        ]
+      ],
+      "va": 9130516
+    },
+    {
       "indexed_ranges": [
         [
           9130612,
@@ -220794,6 +220838,20 @@
         ]
       ],
       "va": 9130612
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
+        "recovered/project.json:set447"
+      ],
+      "ranges": [
+        [
+          9130624,
+          9130664
+        ]
+      ],
+      "va": 9130624
     },
     {
       "indexed_ranges": [
@@ -220884,6 +220942,34 @@
         ]
       ],
       "va": 9130968
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
+        "recovered/project.json:set447"
+      ],
+      "ranges": [
+        [
+          9131280,
+          9131300
+        ]
+      ],
+      "va": 9131280
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
+        "recovered/project.json:set447"
+      ],
+      "ranges": [
+        [
+          9131300,
+          9131320
+        ]
+      ],
+      "va": 9131300
     },
     {
       "indexed_ranges": [
@@ -230807,10 +230893,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.04445329698011,
-    "full_proved_bytes": 1247669,
+    "full_proved_bytes": 1247912,
     "indexed_bytes": 1170263,
-    "outside_index_bytes": 77406,
-    "unique_bodies": 12359,
+    "outside_index_bytes": 77649,
+    "unique_bodies": 12365,
     "unique_indexed_bodies": 11443
   }
 }
