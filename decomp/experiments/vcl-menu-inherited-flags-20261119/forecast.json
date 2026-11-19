@@ -1,0 +1,60 @@
+{
+  "bodies": [
+    {
+      "symbol": "Menus.TMenuItem.InternalRethinkLines",
+      "va": 4736232,
+      "size": 327,
+      "native_chunks": [
+        {
+          "start": 4736232,
+          "end": 4736559
+        }
+      ],
+      "native_sha256": "a357656a3f8d25e7726a612631c0568121600e5a2e75fcc48d989b0890561239",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "function TMenuItem.InternalRethinkLines(ForceRethink: Boolean): Boolean;"
+    },
+    {
+      "symbol": "Menus.TMenuItem.GetAutoHotkeys",
+      "va": 4736576,
+      "size": 44,
+      "native_chunks": [
+        {
+          "start": 4736576,
+          "end": 4736620
+        }
+      ],
+      "native_sha256": "89cbb28988c290e03237aef0d6566fdce6cb795af934c9d3a759662679b4d42b",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "function TMenuItem.GetAutoHotkeys: Boolean;"
+    },
+    {
+      "symbol": "Menus.TMenuItem.GetAutoLineReduction",
+      "va": 4736620,
+      "size": 44,
+      "native_chunks": [
+        {
+          "start": 4736620,
+          "end": 4736664
+        }
+      ],
+      "native_sha256": "3dd7227252a9dfb5b7ae4cbe9844d5820584efa725a05a8071f2b3fc3f88dc62",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "function TMenuItem.GetAutoLineReduction: Boolean;"
+    },
+    {
+      "symbol": "Menus.TMenu.GetHandle",
+      "va": 4736904,
+      "size": 9,
+      "native_chunks": [
+        {
+          "start": 4736904,
+          "end": 4736913
+        }
+      ],
+      "native_sha256": "12c41f9cef98cce19e28b23788a2630f07c029e7dc4a41b0a2c9e42e865937c4",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "function TMenu.GetHandle: HMENU;"
+    }
+  ]
+}
