@@ -65,6 +65,8 @@ def main(argv=None):
     first.add_argument('--receipt',required=True)
     first.add_argument('--rank',type=int,action='append')
     first.add_argument('--verify',action='store_true')
+    first.add_argument('--last-dependency',action='store_true',
+                       help='Verify ready bodies, then retry consumers as their final checked binding arrives')
     review=commands.add_parser('review-refusals',help='Review archived VCL and Actions refusals and replay supported proofs')
     review.add_argument('--symbol',action='append')
     review.add_argument('--list',type=Path,help='Text file with one qualified symbol per line')

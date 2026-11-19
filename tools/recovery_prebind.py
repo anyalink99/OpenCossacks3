@@ -1,10 +1,12 @@
 """Prepare independently checked VCL142 operand identities before a family's first strict trial."""
 from collections import defaultdict
+import hashlib
 import json
 from pathlib import Path
 import re
 import struct
 import sys
+from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / 'decomp/experiments'
@@ -123,7 +125,8 @@ def opportunities(bodies, base, prepared, literal_pairs):
                          consumers=counts(users),alone=counts(sole),with_other_witnesses=counts(marginal)))
     rows.sort(key=lambda r:(-r['alone']['bytes'],-r['with_other_witnesses']['bytes'],r['native']))
     ready=counts(n for n,(_,needs,blocked) in required.items() if not blocked and needs<=witnessed)
-    return dict(bindings=rows,ready=ready,blocked=sorted(set(required)-set(ready['symbols'])))
+    return dict(bindings=rows,ready=ready,blocked=sorted(set(required)-set(ready['symbols'])),
+                ineligible=sorted(n for n,(_,_,blocked) in required.items() if blocked))
 
 
 def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, family_evidence=None):
@@ -197,16 +200,26 @@ def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, fam
 
 class Carrier:
     def __init__(self,home,receipt):
+        started=perf_counter()
         require(digest(home/'producer.json')==receipt,'Producer receipt differs')
         native,self.index,m,pins=v.s.base.p.inputs()
         self.frozen=read(forms.FROZEN)
         require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
-        built,self.entries,_,_=prepare(home,m,self.frozen['sources'],False)
+        native_done=perf_counter()
+        built,self.entries,controls_bounds,_=prepare(home,m,self.frozen['sources'],False)
+        artifacts_done=perf_counter()
         self.images=(built,native)
         self.mapped,self.idr=symbols(self.entries)
         self.map_text=(home/v.UNIT/'build'/(v.ENTRY+'.map')).read_text()
-        self.bounds={}
+        self.bounds={'Controls':controls_bounds}
+        self.bound_index=None
         self.sources=v.source_entries()
+        self.timings=dict(native_inputs=native_done-started,saved_artifacts=artifacts_done-native_done,
+                          symbols_and_sources=perf_counter()-artifacts_done)
+
+    def index_bounds(self):
+        from recovery_map_bounds import MapBounds
+        self.bound_index=MapBounds(self.map_text,self.images[0],self.entries)
 
     def plan(self,bodies,family_evidence=None):
         return prepare_first_trial(bodies,self.images,self.entries,self.mapped,self.idr,self.index,self.frozen,
@@ -218,12 +231,75 @@ class Carrier:
         require(len(impl)==1 and not re.search(r'\b(?:asm|assembler)\b',impl[0],re.I),'Unresolved Pascal implementation')
         unit=name.partition('.')[0]
         if unit not in self.bounds:
-            self.bounds[unit]=v.code_symbols(self.map_text,self.images[0],unit,allow_methods=True)
+            self.bounds[unit]=(self.bound_index.for_unit(unit) if self.bound_index is not None else
+                               v.code_symbols(self.map_text,self.images[0],unit,allow_methods=True))
         # Read-only trial, with no installation or source credit. strict checks native ownership.
         return strict(b,self.images,self.index,self.bounds[unit],self.mapped,self.idr,pairs,[])
 
 
+def verify_queue(carrier, bodies, plan, pairs, providers):
+    from recovery_yield import LastDependency
+    by_name={b['symbol']:b for b in bodies}
+    needs={name:set() for name in by_name if name not in plan['ineligible']}
+    for binding in plan['bindings']:
+        if binding['basis'] is None:
+            for name in binding['consumers']['symbols']:
+                if name in needs:
+                    needs[name].add((binding['compiled'],binding['native']))
+    queue=LastDependency(needs)
+    verdicts={name:'ineligible' for name in plan['ineligible']}
+    attempts=[]
+    events=[]
+    started=perf_counter()
+
+    def prove(name):
+        body=by_name[name]
+        try:
+            proof=carrier.prove(body,pairs)
+        except (AssertionError,KeyError,ValueError) as exc:
+            verdicts[name]=str(exc) or type(exc).__name__
+            fingerprint=None
+        else:
+            verdicts[name]=proof['status']
+            encoded=json.dumps(proof,sort_keys=True,separators=(',', ':')).encode()
+            fingerprint=hashlib.sha256(encoded).hexdigest()
+        attempts.append(dict(symbol=name,seconds=perf_counter()-started,proof_sha256=fingerprint))
+
+    for name in plan['ready']['symbols']:
+        prove(name)
+    for label,provider in providers:
+        if not queue.dependents:
+            break
+        begin=perf_counter()
+        try:
+            # A generator can fail after yielding its first row. Validate the whole group first.
+            found=list(provider())
+        except (AssertionError,KeyError,ValueError) as exc:
+            events.append(dict(provider=label,seconds=perf_counter()-begin,error=str(exc) or type(exc).__name__))
+            continue
+        arrivals={}
+        for ca,va,basis in found:
+            require(pairs.get(ca,va)==va and arrivals.get(ca,va)==va,'Conflicting independently checked bindings')
+            arrivals[ca]=va
+        event=dict(provider=label,seconds=perf_counter()-begin,facts=[])
+        for ca,va,basis in found:
+            if (ca,va) not in queue.dependents:
+                continue
+            pairs[ca]=va
+            affected,ready=queue.arrive((ca,va))
+            event['facts'].append(dict(compiled=ca,native=va,basis=basis,consumers=affected,ready=ready))
+            for name in ready:
+                prove(name)
+        events.append(event)
+    remaining={n:sorted(gaps) for n,gaps in queue.waiting.items() if gaps}
+    verdicts.update({n:'waiting_for_bindings' for n in remaining})
+    require(set(verdicts)==set(by_name),'Missing queue disposition')
+    return verdicts,dict(attempts=attempts,providers=events,remaining=remaining,seconds=perf_counter()-started)
+
+
 def run(a):
+    started=perf_counter()
+    queued=getattr(a,'last_dependency',False)
     families=read(a.forecast)['families']
     if a.rank:
         families=[f for f in families if f['rank'] in a.rank]
@@ -237,9 +313,11 @@ def run(a):
         overlaps=[o for o in owners if any(lo<end and start<hi for lo,hi in o['ranges'])]
         require(not overlaps or (len(overlaps)==1 and overlaps[0]['va']==start and
                 overlaps[0]['ranges']==[[start,end]]),'Conflicting installed owner: '+body['symbol'])
+    ledger_done=perf_counter()
     carrier=Carrier(a.carrier.resolve(),a.receipt)
+    carrier_done=perf_counter()
     evidence=None
-    if getattr(a, 'family_evidence', False):
+    if queued or getattr(a, 'family_evidence', False):
         from recovery_family_evidence import FamilyEvidence
         evidence=FamilyEvidence(carrier)
     base,prepared,plan=carrier.plan(bodies,evidence)
@@ -247,7 +325,19 @@ def run(a):
         plan["family_priority"]=family_priority(families,plan)
     plan['producer_sha256']=a.receipt
     plan['source_credit']=0
-    if a.verify:
+    if queued:
+        from recovery_queue_witnesses import JOBS, Witnesses
+        from functools import partial
+        planned=perf_counter()
+        carrier.index_bounds()
+        indexed=perf_counter()
+        witnesses=Witnesses(carrier)
+        providers=((job,partial(witnesses.get,job)) for job in JOBS)
+        pairs=base | {ca:va for ca,(va,_) in prepared.items()}
+        plan['verdicts'],plan['queue']=verify_queue(carrier,bodies,plan,pairs,providers)
+        plan['timings']=dict(ledger_and_forecast=ledger_done-started,carrier=carrier.timings,
+                             initial_plan=planned-carrier_done,map_index=indexed-planned,total=perf_counter()-started)
+    elif a.verify:
         pairs={**base,**{ca:va for ca,(va,_) in prepared.items()}}
         plan['verdicts']={}
         for b in bodies:
@@ -255,6 +345,6 @@ def run(a):
             except (AssertionError,KeyError,ValueError) as exc: verdict=str(exc)
             plan['verdicts'][b['symbol']]=verdict
     print(json.dumps(plan,indent=2))
-    if a.verify and any(s!='full_pascal_exact' for s in plan['verdicts'].values()):
+    if (a.verify or queued) and any(s!='full_pascal_exact' for s in plan['verdicts'].values()):
         return 2
     return 0
