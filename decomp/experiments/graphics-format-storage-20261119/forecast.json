@@ -1,0 +1,659 @@
+{
+  "families": [
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4210744,
+              "names": [
+                "System.@LStrClr"
+              ],
+              "native": 4215808,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4210828,
+              "names": [
+                "System.@LStrAsg"
+              ],
+              "native": 4215892,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4214240,
+              "names": [],
+              "native": 4220568,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4227696,
+              "names": [
+                "SysUtils.AnsiLowerCase"
+              ],
+              "native": 4243080,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4296076,
+              "names": [
+                "Classes.TList.Add"
+              ],
+              "native": 4344740,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4356144,
+              "names": [],
+              "native": 4408592,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4409170,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 4356815,
+              "names": [],
+              "native": 4409263,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4409158
+                }
+              ]
+            },
+            {
+              "compiled": 4356822,
+              "names": [],
+              "native": 4409270,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": null,
+                  "effect": "address",
+                  "field_va": 4409250
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 5,
+          "size": 131,
+          "symbol": "Graphics.TFileFormatsList.Add",
+          "unmatched_offsets": [],
+          "va": 4409132
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          1,
+          5
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 18,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 36,
+      "storage_va": 4408592
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4207088,
+              "names": [
+                "System.TObject.Create"
+              ],
+              "native": 4212036,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4208004,
+              "names": [
+                "System.@ClassCreate"
+              ],
+              "native": 4212972,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4208092,
+              "names": [
+                "System.@AfterConstruction"
+              ],
+              "native": 4213060,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4341148,
+              "names": [
+                "TBitmapImage.cell"
+              ],
+              "native": 4392988,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4419670,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 4355308,
+              "names": [
+                "Graphics.TGraphic.Create"
+              ],
+              "native": 4407756,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4364176,
+              "names": [
+                "Graphics.TSharedImage.Reference"
+              ],
+              "native": 4416904,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4998408,
+              "names": [],
+              "native": 9384508,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 1,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4419693,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 104,
+          "symbol": "Graphics.TBitmap.Create",
+          "unmatched_offsets": [],
+          "va": 4419632
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          3
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 20,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 18,
+      "storage_va": 9384508
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4208084,
+              "names": [
+                "System.@ClassDestroy"
+              ],
+              "native": 4213052,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4208108,
+              "names": [
+                "System.@BeforeDestruction"
+              ],
+              "native": 4213076,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4214260,
+              "names": [],
+              "native": 4220588,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4296044,
+              "names": [
+                "Classes.TList.Destroy"
+              ],
+              "native": 4344708,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4296424,
+              "names": [
+                "Classes.TList.Get"
+              ],
+              "native": 4345168,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4356144,
+              "names": [],
+              "native": 5320408,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 5322559,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 76,
+          "symbol": "Graphics.TFileFormatsList.Destroy",
+          "unmatched_offsets": [],
+          "va": 5322524
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          1,
+          3
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 27,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 34,
+      "storage_va": 5320408
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4357620,
+              "names": [
+                "TClipboardFormats.cell"
+              ],
+              "native": 4410144,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4410692,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 4357716,
+              "names": [
+                "Graphics.TClipboardFormats.Create"
+              ],
+              "native": 4410240,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4999052,
+              "names": [],
+              "native": 9385156,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4410682,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4410702,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4410707,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 2,
+          "size": 32,
+          "symbol": "Graphics.GetClipboardFormats",
+          "unmatched_offsets": [],
+          "va": 4410680
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          2
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 35,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 13,
+      "storage_va": 9385156
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4356188,
+              "names": [
+                "TFileFormatsList.cell"
+              ],
+              "native": 4408636,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4410660,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            },
+            {
+              "compiled": 4356300,
+              "names": [
+                "Graphics.TFileFormatsList.Create"
+              ],
+              "native": 4408748,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4999056,
+              "names": [],
+              "native": 9385160,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4410650,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "write",
+                  "field_va": 4410670,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                },
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4410675,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 2,
+          "size": 32,
+          "symbol": "Graphics.GetFileFormats",
+          "unmatched_offsets": [],
+          "va": 4410648
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          2
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 36,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 14,
+      "storage_va": 9385160
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4220676,
+              "names": [
+                "Windows.DeleteObject"
+              ],
+              "native": 4228420,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5007508,
+              "names": [],
+              "native": 9436496,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4393630,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 1,
+          "size": 19,
+          "symbol": "Graphics.InternalDeletePalette",
+          "unmatched_offsets": [],
+          "va": 4393624
+        }
+      ],
+      "plan": {
+        "best_binding": {
+          "bodies": 1,
+          "bytes": 19,
+          "compiled": 4220676,
+          "consumers": [
+            4393624
+          ],
+          "has_lead": true,
+          "native": 4228420
+        },
+        "nearest_path": [
+          0,
+          1
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 19,
+        "one_binding": [
+          {
+            "bodies": 1,
+            "bytes": 19,
+            "compiled": 4220676,
+            "consumers": [
+              4393624
+            ],
+            "has_lead": true,
+            "native": 4228420
+          }
+        ],
+        "previous_rank": 38,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 19
+      },
+      "rank": 5,
+      "storage_va": 9436496
+    }
+  ],
+  "selection": {
+    "archive": "decomp/experiments/official-vcl-142/excluded.json",
+    "coordination": "023b905a31e47838a3342e1ae607a3c9646059d3",
+    "head": "cc8d61cf23763a9bd1e9c6bf010839b3c70151f9",
+    "remote_main": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff"
+  }
+}
