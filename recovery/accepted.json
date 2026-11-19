@@ -407,6 +407,7 @@
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json": "decomp/experiments/vcl-standard-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json": "decomp/experiments/vcl-theme-detail-conversions-20261118/verify.py",
+    "decomp/experiments/vcl-themed-button-paint-20261119/proof.json": "decomp/experiments/vcl-themed-button-paint-20261119/verify.py",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json": "decomp/experiments/vcl-winapi-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json": "decomp/experiments/vcl-window-control-tables-20261119/verify.py",
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json": "decomp/experiments/vcl-window-lifecycle-20261118/verify.py",
@@ -826,6 +827,7 @@
     "decomp/experiments/vcl-standard-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json",
+    "decomp/experiments/vcl-themed-button-paint-20261119/proof.json",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
@@ -19015,6 +19017,25 @@
     {
       "indexed_ranges": [
         [
+          4488000,
+          4488353
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-themed-button-paint-20261119/proof.json",
+        "recovered/project.json:set406"
+      ],
+      "ranges": [
+        [
+          4488000,
+          4488353
+        ]
+      ],
+      "va": 4488000
+    },
+    {
+      "indexed_ranges": [
+        [
           4488356,
           4488578
         ]
@@ -24783,6 +24804,25 @@
         ]
       ],
       "va": 4562740
+    },
+    {
+      "indexed_ranges": [
+        [
+          4563232,
+          4563875
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-themed-button-paint-20261119/proof.json",
+        "recovered/project.json:set406"
+      ],
+      "ranges": [
+        [
+          4563232,
+          4563875
+        ]
+      ],
+      "va": 4563232
     },
     {
       "indexed_ranges": [
@@ -224535,11 +224575,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.494250411542815,
-    "full_proved_bytes": 1207397,
-    "indexed_bytes": 1153772,
+    "byte_percentage": 38.52748078410334,
+    "full_proved_bytes": 1208393,
+    "indexed_bytes": 1154768,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11956,
-    "unique_indexed_bodies": 11350
+    "unique_bodies": 11958,
+    "unique_indexed_bodies": 11352
   }
 }

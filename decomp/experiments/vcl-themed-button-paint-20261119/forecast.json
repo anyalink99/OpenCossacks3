@@ -1,0 +1,30 @@
+{
+  "bodies": [
+    {
+      "native_sha256": "51f9f8574d047b7cfa913e854ad434e75d088ac0523b5ce2a913c7277903f16a",
+      "size": 643,
+      "source": {
+        "declaration": "procedure TToolButton.Paint;\nconst\n  XorColor = $00FFD8CE;\n  DropDownWidth = 14;\nvar\n  R: TRect;\n  Details: TThemedElementDetails;",
+        "end_line": 16456,
+        "file": "ComCtrls.pas",
+        "first_line": 16383
+      },
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolButton.Paint",
+      "va": 4563232
+    },
+    {
+      "native_sha256": "49738ae659162ce1168b84dfd52f7de747e07caf7778ab0e1e0b1b1b27dffdd5",
+      "size": 353,
+      "source": {
+        "declaration": "procedure TButtonGlyph.DrawButtonGlyph(Canvas: TCanvas; const GlyphPos: TPoint;\n  State: TButtonState; Transparent: Boolean);\nvar\n  Index: Integer;\n  Details: TThemedElementDetails;\n  R: TRect;\n  Button: TThemedButton;",
+        "end_line": 717,
+        "file": "Buttons.pas",
+        "first_line": 674
+      },
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TButtonGlyph.DrawButtonGlyph",
+      "va": 4488000
+    }
+  ]
+}
