@@ -1,0 +1,53 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4395904,
+        "bytes": "e827000000",
+        "caller": 4395896,
+        "caller_end": 4395929,
+        "prior_proof": "decomp/experiments/terra-graphics-probe/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4395961,
+          "start": 4395948
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "6b82ca596a43484d28d40559c4b34ff5cf6ef04485717d11b85821a4a2bf87cb",
+      "native_upper": 4395964,
+      "size": 13,
+      "source": {
+        "declaration": "function IdentToColor(const Ident: string; var Color: Longint): Boolean;",
+        "end_line": 1378,
+        "file": "Graphics.pas",
+        "first_line": 1371
+      },
+      "symbol": "Graphics.IdentToColor",
+      "va": 4395948
+    },
+    {
+      "caller": {
+        "at": 4790786,
+        "bytes": "e845adffff",
+        "caller": 4790748,
+        "caller_end": 4790840,
+        "prior_proof": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "2af905a3a9133a13293144be73a58447f35f424fd37476abbfe0071744f53d5f",
+      "native_upper": 4769852,
+      "size": 238,
+      "source": {
+        "declaration": "procedure TControl.DoDragMsg(var DragMsg: TCMDrag);\nvar\n  S: TObject;\n  Accepts, IsDockOp: Boolean;",
+        "end_line": 4363,
+        "file": "Controls.pas",
+        "first_line": 4329
+      },
+      "symbol": "Controls.TControl.DoDragMsg",
+      "va": 4769612
+    }
+  ]
+}
