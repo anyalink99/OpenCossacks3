@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Внеиндексные слоты VMT и DMT подтвердили 31 метод ComCtrls. Одна свежая компиляция и replay добавили 3 056 уникальных байтов. [Перечень и доказательства](../decomp/experiments/vcl-common-dispatch-off-index-20261119/README.md).
+
 19 ноября 2026. Сверка VMT и DMT и независимых соседних границ дала 34 редактируемых тела StdCtrls вне фиксированного индекса. После свежей компиляции и полного replay установлены 3 077 байтов. [Границы и доказательства](../decomp/experiments/vcl-standard-dispatch-off-index-20261119/README.md).
 
 19 ноября 2026. Удалось доказать полную таблицу FindOptions и инициализацию MainInstance. Повтор на сохранённых DLL/MAP закрыл два отказа Dialogs и Controls и добавил 329 байтов. [Доказательства](../decomp/experiments/vcl-dialog-flags-main-instance-20261119/README.md).
