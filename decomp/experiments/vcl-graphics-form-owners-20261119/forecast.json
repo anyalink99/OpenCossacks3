@@ -1,0 +1,139 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4398418,
+        "bytes": "e889ffffff",
+        "caller": 4398392,
+        "caller_end": 4398429,
+        "prior_proof": "decomp/experiments/script-services-91/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4398384,
+          "start": 4398304
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "d14dba574fc02199b626719fabe7b4dd7a54ec17c7f0e07f53feb2130eb4fb2c",
+      "native_upper": 4398384,
+      "size": 80,
+      "source": {
+        "declaration": "procedure TPen.SetData(const PenData: TPenData);",
+        "end_line": 1732,
+        "file": "Graphics.pas",
+        "first_line": 1722
+      },
+      "symbol": "Graphics.TPen.SetData",
+      "va": 4398304
+    },
+    {
+      "caller": {
+        "at": 4399198,
+        "bytes": "e859ffffff",
+        "caller": 4399160,
+        "caller_end": 4399209,
+        "prior_proof": "decomp/experiments/script-services-91/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4399116,
+          "start": 4399036
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "3e8cce3a7031fd51de79fafae16e26632bf23f193231e22fb836a46b6d66e7b8",
+      "native_upper": 4399116,
+      "size": 80,
+      "source": {
+        "declaration": "procedure TBrush.SetData(const BrushData: TBrushData);",
+        "end_line": 1881,
+        "file": "Graphics.pas",
+        "first_line": 1871
+      },
+      "symbol": "Graphics.TBrush.SetData",
+      "va": 4399036
+    },
+    {
+      "caller": {
+        "at": 4476585,
+        "bytes": "e85ed1feff",
+        "caller": 4476500,
+        "caller_end": 4476623,
+        "prior_proof": "decomp/experiments/vcl-retained-window-storage-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4399149,
+          "start": 4399116
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "0e40280a227823902bce8d4ab20b2ea07b1cbcfa5e70dd48d189ed884df71bc1",
+      "native_upper": 4399152,
+      "size": 33,
+      "source": {
+        "declaration": "procedure TBrush.SetBitmap(Value: TBitmap);\nvar\n  BrushData: TBrushData;",
+        "end_line": 1895,
+        "file": "Graphics.pas",
+        "first_line": 1886
+      },
+      "symbol": "Graphics.TBrush.SetBitmap",
+      "va": 4399116
+    },
+    {
+      "caller": {
+        "at": 4674613,
+        "bytes": "e8e2150000",
+        "caller": 4674472,
+        "caller_end": 4674738,
+        "prior_proof": "decomp/experiments/terra-vcl-20261116-b/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4680674,
+          "start": 4680220
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "923b424d5292180620b54bb524ddd5927e1f2e14a4b63cc45caeed8325d4c5cd",
+      "native_upper": 4680688,
+      "size": 468,
+      "source": {
+        "declaration": "procedure TCustomForm.SetMenu(Value: TMainMenu);\nvar\n  I: Integer;",
+        "end_line": 3464,
+        "file": "Forms.pas",
+        "first_line": 3429
+      },
+      "symbol": "Forms.TCustomForm.SetMenu",
+      "va": 4680220
+    },
+    {
+      "caller": {
+        "at": 6203587,
+        "bytes": "e8d4fdffff",
+        "caller": 6203524,
+        "caller_end": 6203666,
+        "prior_proof": "decomp/experiments/vcl-grid-mask-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6203521,
+          "start": 6203036
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "35bd6576b74054169e6733cf6ecf9275be1ed0512e55989b35360747849381f1",
+      "native_upper": 6203524,
+      "size": 485,
+      "source": {
+        "declaration": "procedure DrawAxisLines(const AxisInfo: TGridAxisDrawInfo;\n      Cell, MajorIndex: Integer; UseOnColor: Boolean);\n    var\n      Line: Integer;\n      LogBrush: TLOGBRUSH;\n      Index: Integer;\n      Points: PIntArray;\n      StopMajor, StartMinor, StopMinor, StopIndex: Integer;\n      LineIncr: Integer;",
+        "end_line": 1836,
+        "file": "Grids.pas",
+        "first_line": 1765
+      },
+      "symbol": "Grids.DrawAxisLines",
+      "va": 6203036
+    }
+  ]
+}
