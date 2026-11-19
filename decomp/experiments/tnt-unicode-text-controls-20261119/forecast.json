@@ -1,0 +1,334 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4707404,
+      "declaration": "procedure TTntCustomLabel.DoDrawText(var Rect: TRect; Flags: Integer);",
+      "native_bound": 9304518,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomLabel.DoDrawText"
+      ],
+      "native_sha256": "95ad87f94058b88495d0d06f993be5b353fef44eacfc4c02972b113315e3600e",
+      "open_bindings": [
+        {
+          "compiled": 4706740,
+          "compiled_names": [
+            "tntstdctrls.tntlabel_dodrawtext"
+          ],
+          "kind": "relative_branch",
+          "native": 9303748,
+          "native_names": [
+            "TntStdCtrls.sub_008DF6C4"
+          ],
+          "offset": 52
+        }
+      ],
+      "size": 106,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomLabel.DoDrawText",
+      "va": 9304412
+    },
+    {
+      "compiled_va": 4696520,
+      "declaration": "procedure TTntCustomEdit.SetPasswordChar(const Value: WideChar);",
+      "native_bound": 9293542,
+      "native_chunks": [
+        {
+          "end": 9293542,
+          "start": 9293528
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.TTntEdit.SetPasswordChar"
+      ],
+      "native_sha256": "9a7f9870da00e6181b675b7915a15ff0aa13a7fd014d5e075c2ad5a1ab208ac9",
+      "open_bindings": [
+        {
+          "compiled": 4696176,
+          "compiled_names": [
+            "tntstdctrls.tntcustomedit_setpasswordchar"
+          ],
+          "kind": "relative_branch",
+          "native": 9293184,
+          "native_names": [
+            "TntStdCtrls.sub_008DCD80"
+          ],
+          "offset": 9
+        }
+      ],
+      "size": 14,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomEdit.SetPasswordChar",
+      "va": 9293528
+    },
+    {
+      "compiled_va": 4705936,
+      "declaration": "function TntCustomListBox_LBGetTextLen(ListBox: TCustomListBox; OnData: TLBGetWideDataEvent; var Message: TMessage): Boolean;",
+      "native_bound": 9303122,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.sub_008DF3A0"
+      ],
+      "native_sha256": "ab7462f9ec3e508fda9bc60233a76ca0afd24cb673287532f062fc8ced81d258",
+      "open_bindings": [
+        {
+          "compiled": 4705528,
+          "compiled_names": [
+            "tntstdctrls.tntcustomlistbox_getownerdata"
+          ],
+          "kind": "relative_branch",
+          "native": 9302536,
+          "native_names": [
+            "TntStdCtrls.sub_008DF208"
+          ],
+          "offset": 64
+        },
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 73
+        }
+      ],
+      "size": 178,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCustomListBox_LBGetTextLen",
+      "va": 9302944
+    },
+    {
+      "compiled_va": 4696176,
+      "declaration": "procedure TntCustomEdit_SetPasswordChar(Edit: TCustomEdit; var FPasswordChar: WideChar; const Value: WideChar);",
+      "native_bound": 9293397,
+      "native_chunks": [
+        {
+          "end": 9293343,
+          "start": 9293184
+        },
+        {
+          "end": 9293397,
+          "start": 9293392
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.sub_008DCD80"
+      ],
+      "native_sha256": "a156eba9394121226813329774efe1ec7a106cdd0c5c365d1cb842c434aff670",
+      "open_bindings": [
+        {
+          "compiled": 4696132,
+          "compiled_names": [
+            "tntstdctrls.tntcustomedit_getpasswordchar"
+          ],
+          "kind": "relative_branch",
+          "native": 9293140,
+          "native_names": [
+            "TntStdCtrls.sub_008DCD54"
+          ],
+          "offset": 22
+        },
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 42
+        },
+        {
+          "compiled": 4696120,
+          "compiled_names": [
+            "tntstdctrls.widechartoansichar"
+          ],
+          "kind": "relative_branch",
+          "native": 9293128,
+          "native_names": [
+            "TntStdCtrls.sub_008DCD48"
+          ],
+          "offset": 119
+        }
+      ],
+      "size": 213,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCustomEdit_SetPasswordChar",
+      "va": 9293184
+    },
+    {
+      "compiled_va": 4697492,
+      "declaration": "procedure TTntComboBoxStrings.Insert(Index: Integer; const S: WideString);",
+      "native_bound": 9294690,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.sub_008DD2A4"
+      ],
+      "native_sha256": "7fa00db08983c04cc4eee32f3216b8629134e90cb98e15c90c840d1c12da9161",
+      "open_bindings": [
+        {
+          "compiled": 4751952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420512,
+          "native_names": [],
+          "offset": 120
+        },
+        {
+          "compiled": 4219112,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 125
+        },
+        {
+          "compiled": 4286988,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4334232,
+          "native_names": [],
+          "offset": 135
+        }
+      ],
+      "size": 190,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntComboBoxStrings.Insert",
+      "va": 9294500
+    },
+    {
+      "compiled_va": 4697304,
+      "declaration": "function TTntComboBoxStrings.Add(const S: WideString): Integer;",
+      "native_bound": 9294498,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.sub_008DD1E8"
+      ],
+      "native_sha256": "b88e908625d6e966cb0898c265c464eac5e740bf29d3eae82b822357281c2c2f",
+      "open_bindings": [
+        {
+          "compiled": 4751952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420512,
+          "native_names": [],
+          "offset": 115
+        },
+        {
+          "compiled": 4219112,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 120
+        },
+        {
+          "compiled": 4286988,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4334232,
+          "native_names": [],
+          "offset": 130
+        }
+      ],
+      "size": 186,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntComboBoxStrings.Add",
+      "va": 9294312
+    },
+    {
+      "compiled_va": 4696748,
+      "declaration": "function TD7PatchedComboBoxStrings.Add(const S: string): Integer;",
+      "native_bound": 9293885,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TD7PatchedComboBoxStrings.Add"
+      ],
+      "native_sha256": "ae952ead8d174ee793ae8a5e76eb5d43e59d8705d969d33142258b8a618b2adb",
+      "open_bindings": [
+        {
+          "compiled": 4751952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420512,
+          "native_names": [],
+          "offset": 64
+        },
+        {
+          "compiled": 4219112,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 69
+        },
+        {
+          "compiled": 4286988,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4334232,
+          "native_names": [],
+          "offset": 79
+        }
+      ],
+      "size": 129,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TD7PatchedComboBoxStrings.Add",
+      "va": 9293756
+    },
+    {
+      "compiled_va": 4696880,
+      "declaration": "procedure TD7PatchedComboBoxStrings.Insert(Index: Integer; const S: string);",
+      "native_bound": 9294016,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TD7PatchedComboBoxStrings.Insert"
+      ],
+      "native_sha256": "d223c9f1aa5b22051bbc63b607b031b1b670a21634379e5b7fbaf00dd7d04eee",
+      "open_bindings": [
+        {
+          "compiled": 4751952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420512,
+          "native_names": [],
+          "offset": 64
+        },
+        {
+          "compiled": 4219112,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 69
+        },
+        {
+          "compiled": 4286988,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4334232,
+          "native_names": [],
+          "offset": 79
+        }
+      ],
+      "size": 128,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TD7PatchedComboBoxStrings.Insert",
+      "va": 9293888
+    }
+  ]
+}
