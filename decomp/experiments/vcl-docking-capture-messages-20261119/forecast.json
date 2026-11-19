@@ -1,0 +1,82 @@
+{
+  "bodies": [
+    {
+      "native_sha256": "7ca1f73c998bb04ff6fa19131ac439df0653bf4d1f47135048a31ee2dd656252",
+      "size": 408,
+      "source": {
+        "declaration": "function ValidDockTarget(Target: TWinControl): Boolean;\n  var\n    Info: TCheckTargetInfo;\n    Control: TWinControl;\n    R1, R2: TRect;",
+        "end_line": 2460,
+        "file": "Controls.pas",
+        "first_line": 2406
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.ValidDockTarget",
+      "va": 4756608
+    },
+    {
+      "native_sha256": "824a9e42058ae07a97549e68e0530b9b42f1b709159ce8437d9881987c7e716e",
+      "size": 355,
+      "source": {
+        "declaration": "procedure TWinControl.WndProc(var Message: TMessage);\nvar\n  Form: TCustomForm;",
+        "end_line": 6345,
+        "file": "Controls.pas",
+        "first_line": 6306
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.WndProc",
+      "va": 4783416
+    },
+    {
+      "native_sha256": "c0ee5869b98d75417948d05aa12a89e6fab5c01096d63fed44b301c09d71ada0",
+      "size": 77,
+      "source": {
+        "declaration": "function DragFindTarget(const Pos: TPoint; var Handle: HWND;\n  DragKind: TDragKind; Client: TControl): Pointer;",
+        "end_line": 2569,
+        "file": "Controls.pas",
+        "first_line": 2554
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.DragFindTarget",
+      "va": 4757756
+    },
+    {
+      "native_sha256": "957a607c621df725d5b516e9c4806de0acac9df0b9815450b5a5ef2d07031c52",
+      "size": 71,
+      "source": {
+        "declaration": "function TDockZone.GetLimitBegin: Integer;\nvar\n  CheckZone: TDockZone;",
+        "end_line": 9008,
+        "file": "Controls.pas",
+        "first_line": 8997
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockZone.GetLimitBegin",
+      "va": 4801040
+    },
+    {
+      "native_sha256": "7e6673e80edb031d4da02d20c40286daa7b1da570c4c554fdc8f775c12ace996",
+      "size": 71,
+      "source": {
+        "declaration": "function TDockZone.GetLimitSize: Integer;\nvar\n  CheckZone: TDockZone;",
+        "end_line": 9019,
+        "file": "Controls.pas",
+        "first_line": 9008
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockZone.GetLimitSize",
+      "va": 4801112
+    },
+    {
+      "native_sha256": "5ba29ea271b65a7a27a22b65fa8f1a4db3954060a0da21cc1eee66f6ad75ec67",
+      "size": 40,
+      "source": {
+        "declaration": "function GetCaptureControl: TControl;",
+        "end_line": 1924,
+        "file": "Controls.pas",
+        "first_line": 1917
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.GetCaptureControl",
+      "va": 4754612
+    }
+  ]
+}

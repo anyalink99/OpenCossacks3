@@ -377,6 +377,7 @@
     "decomp/experiments/vcl-controls-20261116/proof.json": "decomp/experiments/vcl-controls-20261116/verify.py",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json": "decomp/experiments/vcl-dialog-messages-20261118/verify.py",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json": "decomp/experiments/vcl-dialogs-window-lookup-20261119/verify.py",
+    "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json": "decomp/experiments/vcl-docking-capture-messages-20261119/verify.py",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json": "decomp/experiments/vcl-drag-cursor-20261118/verify.py",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json": "decomp/experiments/vcl-edit-button-and-window-events-20261118/verify.py",
     "decomp/experiments/vcl-event-and-grid-dispatch-20261119/proof.json": "decomp/experiments/vcl-event-and-grid-dispatch-20261119/verify.py",
@@ -797,6 +798,7 @@
     "decomp/experiments/vcl-controls-20261116/proof.json",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json",
+    "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
     "decomp/experiments/vcl-event-and-grid-dispatch-20261119/proof.json",
@@ -38737,6 +38739,25 @@
     {
       "indexed_ranges": [
         [
+          4754612,
+          4754652
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
+        "recovered/project.json:set407"
+      ],
+      "ranges": [
+        [
+          4754612,
+          4754652
+        ]
+      ],
+      "va": 4754612
+    },
+    {
+      "indexed_ranges": [
+        [
           4754652,
           4754718
         ]
@@ -39136,6 +39157,25 @@
     {
       "indexed_ranges": [
         [
+          4756608,
+          4757016
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
+        "recovered/project.json:set407"
+      ],
+      "ranges": [
+        [
+          4756608,
+          4757016
+        ]
+      ],
+      "va": 4756608
+    },
+    {
+      "indexed_ranges": [
+        [
           4757016,
           4757081
         ]
@@ -39227,6 +39267,25 @@
         ]
       ],
       "va": 4757616
+    },
+    {
+      "indexed_ranges": [
+        [
+          4757756,
+          4757833
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
+        "recovered/project.json:set407"
+      ],
+      "ranges": [
+        [
+          4757756,
+          4757833
+        ]
+      ],
+      "va": 4757756
     },
     {
       "indexed_ranges": [
@@ -43649,6 +43708,25 @@
     {
       "indexed_ranges": [
         [
+          4783416,
+          4783771
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
+        "recovered/project.json:set407"
+      ],
+      "ranges": [
+        [
+          4783416,
+          4783771
+        ]
+      ],
+      "va": 4783416
+    },
+    {
+      "indexed_ranges": [
+        [
           4783772,
           4784034
         ]
@@ -46816,6 +46894,44 @@
         ]
       ],
       "va": 4800988
+    },
+    {
+      "indexed_ranges": [
+        [
+          4801040,
+          4801111
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
+        "recovered/project.json:set407"
+      ],
+      "ranges": [
+        [
+          4801040,
+          4801111
+        ]
+      ],
+      "va": 4801040
+    },
+    {
+      "indexed_ranges": [
+        [
+          4801112,
+          4801183
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
+        "recovered/project.json:set407"
+      ],
+      "ranges": [
+        [
+          4801112,
+          4801183
+        ]
+      ],
+      "va": 4801112
     },
     {
       "indexed_ranges": [
@@ -224575,11 +224691,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.52748078410334,
-    "full_proved_bytes": 1208393,
-    "indexed_bytes": 1154768,
+    "byte_percentage": 38.56157861618853,
+    "full_proved_bytes": 1209415,
+    "indexed_bytes": 1155790,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11958,
-    "unique_indexed_bodies": 11352
+    "unique_bodies": 11964,
+    "unique_indexed_bodies": 11358
   }
 }
