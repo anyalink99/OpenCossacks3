@@ -1,0 +1,27 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TSynEditStringList",
+        "compiled_vmt": 4570948,
+        "kind": "vmt",
+        "native_vmt": 9065344,
+        "slot": 120,
+        "width": 96
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "af0ea1a4ba10df2921d2b05124df4ff9a7596f8b13487d7322229dd3ea1e63fd",
+      "native_upper": 9070080,
+      "size": 354,
+      "source": {
+        "declaration": "procedure TSynEditStringList.SaveToStream(Stream: TStream);\nvar\n  S, S1: string;\n  I, L, Size: Integer;\n  P: PChar;\n  LineEndLength: Integer;",
+        "end_line": 984,
+        "file": "SynEditTextBuffer.pas",
+        "first_line": 939
+      },
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "symbol": "SynEditTextBuffer.TSynEditStringList.SaveToStream",
+      "va": 9069724
+    }
+  ]
+}

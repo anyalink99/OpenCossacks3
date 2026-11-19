@@ -1,0 +1,50 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TInterfacedPersistent",
+        "compiled_vmt": 4265312,
+        "kind": "vmt",
+        "native_vmt": 4335040,
+        "slot": 12,
+        "width": 12
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "851291079487be128e7438770f83e890bd92338c16c853cb29e8c999b940c1c1",
+      "native_upper": 4348148,
+      "size": 38,
+      "source": {
+        "declaration": "function TInterfacedPersistent.QueryInterface(const IID: TGUID;\n  out Obj): HResult;\nconst\n  E_NOINTERFACE = HResult($80004002);",
+        "end_line": 3557,
+        "file": "Classes.pas",
+        "first_line": 3548
+      },
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TInterfacedPersistent.QueryInterface",
+      "va": 4348108
+    },
+    {
+      "dispatch": {
+        "class_name": "TStrings",
+        "compiled_vmt": 4266132,
+        "kind": "vmt",
+        "native_vmt": 4335860,
+        "slot": 88,
+        "width": 16
+      },
+      "native_padding": "90",
+      "native_sha256": "f38b94c9dd7615758321838e84fffc2e160d831da303d24d143521dbe9fd3f9b",
+      "native_upper": 4353296,
+      "size": 211,
+      "source": {
+        "declaration": "function TStrings.IndexOfName(const Name: string): Integer;\nvar\n  P: Integer;\n  S: string;",
+        "end_line": 4247,
+        "file": "Classes.pas",
+        "first_line": 4233
+      },
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStrings.IndexOfName",
+      "va": 4353084
+    }
+  ]
+}

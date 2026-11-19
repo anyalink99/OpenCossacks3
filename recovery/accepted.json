@@ -231,6 +231,7 @@
     "decomp/experiments/render-settings-62/edit-demo.json": "decomp/experiments/render-settings-62/edit_demo.py",
     "decomp/experiments/render-settings-62/proof.json": "decomp/experiments/render-settings-62/verify.py",
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json": "decomp/experiments/rtl-class-collection-methods-20261118/verify.py",
+    "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json": "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/verify.py",
     "decomp/experiments/rtl-core-20261116/proof.json": "decomp/experiments/script-diagnostics-integration-20261116/verify.py",
     "decomp/experiments/rtl-math-collections-20261119/proof.json": "decomp/experiments/rtl-math-collections-20261119/verify.py",
     "decomp/experiments/rtl-streaming-20261116/proof.json": "decomp/experiments/rtl-streaming-20261116/verify.py",
@@ -321,6 +322,7 @@
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
+    "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
     "decomp/experiments/terra-classes-20261116/proof.json": "decomp/experiments/terra-classes-20261116/verify.py",
     "decomp/experiments/terra-classes-tls-20261116/proof.json": "decomp/experiments/terra-classes-tls-20261116/verify.py",
@@ -665,6 +667,7 @@
     "decomp/experiments/render-settings-62/edit-demo.json",
     "decomp/experiments/render-settings-62/proof.json",
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json",
+    "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json",
     "decomp/experiments/rtl-core-20261116/proof.json",
     "decomp/experiments/rtl-math-collections-20261119/proof.json",
     "decomp/experiments/rtl-streaming-20261116/proof.json",
@@ -755,6 +758,7 @@
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
+    "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
     "decomp/experiments/terra-classes-20261116/proof.json",
     "decomp/experiments/terra-classes-tls-20261116/proof.json",
@@ -6889,6 +6893,20 @@
       "va": 4347784
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json",
+        "recovered/project.json:set422"
+      ],
+      "ranges": [
+        [
+          4348108,
+          4348146
+        ]
+      ],
+      "va": 4348108
+    },
+    {
       "indexed_ranges": [
         [
           4348400,
@@ -7721,6 +7739,20 @@
         ]
       ],
       "va": 4352944
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json",
+        "recovered/project.json:set422"
+      ],
+      "ranges": [
+        [
+          4353084,
+          4353295
+        ]
+      ],
+      "va": 4353084
     },
     {
       "indexed_ranges": [
@@ -215517,6 +215549,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
+        "recovered/project.json:set423"
+      ],
+      "ranges": [
+        [
+          9069724,
+          9070078
+        ]
+      ],
+      "va": 9069724
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/synedit-source-methods-20261118/proof.json",
         "recovered/project.json:set355"
       ],
@@ -228125,10 +228171,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 38.83185898577967,
-    "full_proved_bytes": 1235275,
+    "full_proved_bytes": 1235878,
     "indexed_bytes": 1163891,
-    "outside_index_bytes": 71384,
-    "unique_bodies": 12189,
+    "outside_index_bytes": 71987,
+    "unique_bodies": 12192,
     "unique_indexed_bodies": 11399
   }
 }

@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свежие сборки Classes и SynEdit подтвердили три виртуальных метода и 603 байта вне прежнего индекса. [Classes](../decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/README.md) · [SynEdit](../decomp/experiments/synedit-stream-dispatch-off-index-20261119/README.md).
+
 19 ноября 2026. Внеиндексные слоты TJPEGImage и свежий MAP подтвердили семь методов палитры и потока на 425 байтов. [Перечень и доказательства](../decomp/experiments/vcl-jpeg-vmt-off-index-20261119/README.md).
 
 19 ноября 2026. Проверка прямых вызовов в ранее принятых нативных CFG помогла установить 27 вспомогательных тел VCL на 5 031 байт. [Перечень и доказательства](../decomp/experiments/vcl-direct-call-closure-20261119/README.md).
