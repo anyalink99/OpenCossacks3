@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Принято 339 байт TTntPopupList.WndProc. Подтверждены виртуальный слот, возврат VCL PopupList и обновление подсказки. [Доказательства](../decomp/experiments/tnt-popup-dispatch-20261119/README.md).
+
 19 ноября 2026. Принято два тела TNT на 506 байт. Подтверждены VMT, слабые ссылки на классы, IID и передача Unicode-свойств. [Доказательства](../decomp/experiments/tnt-action-propagation-20261119/README.md).
 
 19 ноября 2026. Принято четыре тела TNT на 200 байт. Подтверждены VMT, параметры Win32 и stdcall; ProcessMessage остаётся в базовом образе. [Доказательства](../decomp/experiments/tnt-application-message-20261119/README.md).

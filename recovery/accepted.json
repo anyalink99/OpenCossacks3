@@ -356,6 +356,7 @@
     "decomp/experiments/tnt-list-box-access-20261119/proof.json": "decomp/experiments/tnt-list-box-access-20261119/verify.py",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json": "decomp/experiments/tnt-list-control-dispatch-20261118/verify.py",
     "decomp/experiments/tnt-menu-draw-measure-20261119/proof.json": "decomp/experiments/tnt-menu-draw-measure-20261119/verify.py",
+    "decomp/experiments/tnt-popup-dispatch-20261119/proof.json": "decomp/experiments/tnt-popup-dispatch-20261119/verify.py",
     "decomp/experiments/tnt-stored-hint-20261119/proof.json": "decomp/experiments/tnt-stored-hint-20261119/verify.py",
     "decomp/experiments/tnt-stream-resource-20261119/proof.json": "decomp/experiments/tnt-stream-resource-20261119/verify.py",
     "decomp/experiments/tnt-string-list-20261119/proof.json": "decomp/experiments/tnt-string-list-20261119/verify.py",
@@ -870,6 +871,7 @@
     "decomp/experiments/tnt-list-box-access-20261119/proof.json",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json",
     "decomp/experiments/tnt-menu-draw-measure-20261119/proof.json",
+    "decomp/experiments/tnt-popup-dispatch-20261119/proof.json",
     "decomp/experiments/tnt-stored-hint-20261119/proof.json",
     "decomp/experiments/tnt-stream-resource-20261119/proof.json",
     "decomp/experiments/tnt-string-list-20261119/proof.json",
@@ -232514,6 +232516,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/tnt-popup-dispatch-20261119/proof.json",
+        "recovered/project.json:set502"
+      ],
+      "ranges": [
+        [
+          9315572,
+          9315911
+        ]
+      ],
+      "va": 9315572
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/ui-unicode-20261116c/proof.json",
         "recovered/project.json:set233"
       ],
@@ -234899,10 +234915,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.59635773763887,
-    "full_proved_bytes": 1276788,
+    "full_proved_bytes": 1277127,
     "indexed_bytes": 1186805,
-    "outside_index_bytes": 89983,
-    "unique_bodies": 12590,
+    "outside_index_bytes": 90322,
+    "unique_bodies": 12591,
     "unique_indexed_bodies": 11583
   }
 }

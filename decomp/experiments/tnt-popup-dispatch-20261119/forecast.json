@@ -1,0 +1,104 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4720560,
+      "declaration": "procedure TTntPopupList.WndProc(var Message: TMessage);",
+      "native_bound": 9315911,
+      "native_chunks": [],
+      "native_names": [
+        "TntMenus.TTntPopupList.WndProc"
+      ],
+      "native_sha256": "006ef8af1a2f482c40389e85cb68c872c1dd92080d5c42a06c70fb8fbd809c8c",
+      "open_bindings": [
+        {
+          "compiled": 4752404,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422340,
+          "native_names": [],
+          "offset": 60
+        },
+        {
+          "compiled": 4716272,
+          "compiled_names": [
+            "tntmenus.fixmenubidiproblem"
+          ],
+          "kind": "relative_branch",
+          "native": 9311284,
+          "native_names": [
+            "TntMenus.sub_008E1434"
+          ],
+          "offset": 94
+        },
+        {
+          "compiled": 4715540,
+          "compiled_names": [
+            "tntmenus.widegetmenuitemhint"
+          ],
+          "kind": "relative_branch",
+          "native": 9310552,
+          "native_names": [
+            "TntMenus.sub_008E1158"
+          ],
+          "offset": 234
+        },
+        {
+          "compiled": 4722992,
+          "compiled_names": [
+            "tntcontrols.widegetlonghint"
+          ],
+          "kind": "relative_branch",
+          "native": 9318004,
+          "native_names": [
+            "TntControls.sub_008E2E74"
+          ],
+          "offset": 245
+        },
+        {
+          "compiled": 4752128,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421104,
+          "native_names": [],
+          "offset": 253
+        },
+        {
+          "compiled": 4711944,
+          "compiled_names": [
+            "tntforms.ttntapplication.sethint"
+          ],
+          "kind": "relative_branch",
+          "native": 9306956,
+          "native_names": [
+            "TntForms.sub_008E034C"
+          ],
+          "offset": 260
+        },
+        {
+          "compiled": 4752128,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421104,
+          "native_names": [],
+          "offset": 275
+        },
+        {
+          "compiled": 4711944,
+          "compiled_names": [
+            "tntforms.ttntapplication.sethint"
+          ],
+          "kind": "relative_branch",
+          "native": 9306956,
+          "native_names": [
+            "TntForms.sub_008E034C"
+          ],
+          "offset": 284
+        }
+      ],
+      "size": 339,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.TTntPopupList.WndProc",
+      "va": 9315572
+    }
+  ]
+}
