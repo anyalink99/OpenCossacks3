@@ -1,9 +1,59 @@
 # Recovery toolchain improvement roadmap
 
-Status: proposed work, assessed on 17 November 2026 against Cossacks commit
+The original proposal was assessed on 17 November 2026 against Cossacks commit
 `81f0c940e0f3c2cf1bda71e2ef50eb588a50dbfd`, incorporating the LEGIE and six-repository
 assessments at the pinned revisions in the linked research reports. Implementation
 planning was expanded against documentation checkpoint `141c13cf`.
+
+## Implementation status
+
+**19 November 2026 · local `main` through `88c0e1f7`.** Of the 24 numbered
+packages, **7 are usable in a verified scope (29.2%)**, **14 are partial (58.3%)**
+and **3 have no demonstrated implementation (12.5%)**. Thus 21/24 (87.5%) have
+some implementation and 17/24 still have work to reach a verified deliverable.
+Each ID counts once. The percentages measure package counts. The work packages
+vary in size, and the evidence does not support an estimate of remaining hours.
+For installed source coverage see [recovery progress](../PROGRESS.md).
+
+“Ready” means the named capability has a reproducible working example within
+the scope shown. “Partial” means an implemented part can be used, with a
+specific acceptance criterion still open. “Open” means the proposed increment
+lacks a demonstrated implementation. Update the row and totals when new evidence
+changes that verdict.
+
+| ID | Status | What works today | Remaining criterion or verified limit |
+| ---: | --- | --- | --- |
+| 1 | Ready | Saved failures show the first visible divergence, decoded instructions, register/stack operands, calls and available CFG evidence. [Diagnostics](../decomp/experiments/failure-diagnostics-20261117/README.md) | Older archives can lack bytes or graph sides. The report identifies the missing evidence. |
+| 2 | Partial | One query links a VCL refusal to Delphi findings, source and a suggested check. [Lookup and instruction trials](../decomp/experiments/precompile-ranking-20261118/README.md) | Extend the demonstrated symptom-to-control mapping beyond the covered cases and verify each compiler explanation. |
+| 3 | Open | The [carrier inspector](../decomp/experiments/batch-carrier-20261118/README.md) can inspect emitted layout. | Demonstrate opt-in declaration emission preserving member order, properties and padding, with VMT, ABI and full-body checks. |
+| 4 | Partial | Saved Forms/Graphics retries authenticate their compiler context, source and DLL/MAP. The Actions route forecasts selected MAP requirements. [Carrier evidence](../decomp/experiments/shared-batch-proof-20261118/README.md) | Record the actual transitive PAS/DCU selection, directives and resolution order. Click/SetDown archives lack a producer receipt linking all required DCUs to their DLL/MAP. |
+| 5 | Open | Two narrowly scoped workbench cases are specified below. | Reproduce declaring-unit wildcard-resource resolution and switch-order cases. Record the regression result and fix each confirmed defect. |
+| 6 | Open | This investigation is conditional on an observed compiler instability. | Reproduce a concrete case while varying source order and fresh/cached compilation under a fixed profile. |
+| 7 | Partial | The candidate packet previews names and provenance. [Evidence packet](../decomp/experiments/candidate-evidence-20261117/README.md) | Demonstrate preview and apply for names, types and comments on an owned Ghidra copy, preserving independent edits as conflicts. |
+| 8 | Ready | The mixed EXE generates the four-byte initializer for `TransformMath.EPSILON2` from Pascal. A poisoned original and an edited value were tested. [Data proof](../decomp/experiments/source-data-79/README.md) | The demonstrated removal covers this initializer. Other globals and tables need their own ownership and initialization proofs. |
+| 9 | Ready | One address query joins ownership, source, acceptance, claims and prior attempts. Four navigation comparisons needed four commands versus eight previously. [Paired cases](../decomp/experiments/compact-summary-20261117/README.md) | Claims describe the observed state. Unresolved identities remain visible in the packet. |
+| 10 | Partial | Family previews expose known calls, storage dependencies and missing bindings before compilation. [Dependency ranking](../decomp/experiments/precompile-ranking-20261118/README.md) | Produce a module-wide graph including VMT/RTTI, initialization, runtime boundaries and unresolved indirect edges. |
+| 11 | Partial | A common carrier preserves successful siblings after one refusal. Mixed review checks VCL and Actions archives and resumes partial results. [Harness and evaluation](../decomp/experiments/shared-batch-proof-20261118/README.md) | Demonstrate the manifest-driven route on a new batch from fresh compilation through a checked installation proposal. |
+| 12 | Ready | Batched historical Git reads and authenticated inventories remove duplicate work. Forms/Graphics retries reuse parsed inputs and detect changed inputs. [Audit](../decomp/experiments/recovery-iteration-126/README.md) · [Retry measurements](../decomp/experiments/shared-batch-proof-20261118/README.md) | Reuse is bounded by the input identities and the live checks of that route. |
+| 13 | Partial | Exact-input resume works. Changed inputs invalidate a saved retry, and ownership is checked on reuse. [Replay controls](../decomp/experiments/shared-batch-proof-20261118/README.md) | Establish complete transitive proof inputs, then demonstrate reuse across an unrelated commit and refusal after a relevant change. |
+| 14 | Ready | Forms and Graphics share preparation and one Delphi compile for six bodies. An injected refusal preserves five valid siblings. [Shared carrier](../decomp/experiments/shared-batch-proof-20261118/README.md) | Demonstrated on these two connected families. Each new batch still requires fresh compilation and strict per-body proof. |
+| 15 | Partial | On 11 snapshots, dependency ranking moved SetDown from 31st to 24th (27th by size), but moved Forms and Graphics from 1st to 9th. The existing selector remains the default. [Comparison](../decomp/experiments/precompile-ranking-20261118/README.md) | Measure attempts and accepted bytes per hour prospectively on comparable new families, including failed attempts. |
+| 16 | Partial | The runner supports one to four isolated workers. The recorded benchmark used two. [Worker benchmark](../decomp/experiments/validation-process-123/README.md) | Compare 1, 2 and 4 workers on identical jobs and hardware, including checkout and proof contention. |
+| 17 | Ready | Reports derive stage times, attempts, refusals, cache outcomes and accepted-byte counts from recorded work. The review journal can link a later trial to its changed fact. [Batch reporting](../decomp/experiments/recovery-iteration-126/README.md) · [Trial journal](../decomp/experiments/shared-batch-proof-20261118/README.md) | Whole-EXE and batch timings have separate scopes. Missing observations remain explicit. |
+| 18 | Ready | A repeatable Pascal edit changes the ray/plane threshold in a built EXE and exercises the mapped branch and helper. [Edit and behavior fixture](../decomp/experiments/source-data-79/README.md) | The fixture covers the selected API path. Natural GUI behavior for Forms and Graphics remains unverified. |
+| 19 | Partial | Archived lookups identify the Delphi distribution, exact source and license path. [Versioned lookup](../decomp/experiments/precompile-ranking-20261118/README.md) | Extend declaration search across library revisions and distinguish local adaptations and established native linkage for each candidate. |
+| 20 | Partial | Decoded storage references expose access direction and width, including BSS. Instruction evidence narrows Pascal candidates on VCL archives. [Forms](../decomp/experiments/forms-hints-20261118/README.md) · [Operand trials](../decomp/experiments/precompile-ranking-20261118/README.md) | Add text-to-referrer queries with encoding and explicitly unresolved aliases or indirect accesses. |
+| 21 | Partial | The Graphics DPI case identifies a state writer and the API supplying its value. [Graphics evidence](../decomp/experiments/graphics-dpi-20261118/README.md) | Report established values, predicates and callers together, with separate evidence for runtime observations. |
+| 22 | Partial | Both `DownMessage` entries, order and reachable indices are established. [SetDown proof](../decomp/experiments/vcl-setdown-20261118/README.md) | Generate the table from Pascal and prove removal of its eight original bytes from the mixed build. |
+| 23 | Partial | [Camera contracts](../decomp/toolchain/c3/camera_contract.py) check sizes, offsets and ownership boundaries. The [carrier inspector](../decomp/experiments/batch-carrier-20261118/README.md) reads properties and virtual slots. | Replace one shared declaration across consumers and recheck each affected compilation context, layout, ABI and body. |
+| 24 | Partial | Saved-carrier checks reuse proven call pairs and distinguish unresolved targets and interior storage references. [Binding reuse](../decomp/experiments/shared-batch-proof-20261118/README.md) · [Storage analysis](../decomp/experiments/precompile-ranking-20261118/README.md) | Extend the inventory across modules to duplicate storage, aliases, uninstalled code and initialization ownership. |
+
+The latest mixed review had **20 strict passes across 26 archived bodies**.
+Two bodies still needed callee bindings, one was outside its original claim and
+three lacked a matching DCU receipt. The full review took 22.73 s and its resume
+took 8.32 s. The Actions Dispatch command median fell from 4.67 s to 2.69 s.
+These measurements cover archive replay. Accepted new bytes per hour remains
+the open throughput measurement in item 15. [Recorded outcomes and timings](../decomp/experiments/shared-batch-proof-20261118/mixed-review-results.json)
 
 The objective is to shorten the complete recovery cycle: candidate selection,
 evidence gathering, source reconstruction, strict proof, installation and aggregate
@@ -28,7 +78,7 @@ reuse from remaining name-projection and database-provenance work.
 to priorities, existing code entry points, bounded pilots and decision gates.
 Its proposed record contracts and validation cases are not implemented features.
 
-## Next implementation checkpoint
+## Original implementation checkpoint
 
 Begin with three outputs from saved evidence: one candidate packet, one detailed
 failed-proof explanation and one module's type/binding inventory. Extend the
@@ -67,8 +117,8 @@ instead of introducing competing ledgers, caches or definitions of acceptance.
 
 ## Work packages informed by Space Rangers
 
-All entries below are proposed increments. Numbers are stable references, not an
-instruction to execute every item serially.
+The tables below preserve the original acceptance criteria and stable IDs.
+Current results are recorded in [Implementation status](#implementation-status).
 
 | ID | Deliverable | Acceptance criteria and boundaries |
 | --- | --- | --- |
