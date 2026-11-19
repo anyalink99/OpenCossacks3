@@ -1,0 +1,212 @@
+{
+  "bodies": [
+    {
+      "native_sha256": "7811e94032b283ea9ef971cc2ae14904a3d1941e752539a9898951187a2c72e0",
+      "size": 376,
+      "source": {
+        "declaration": "procedure TMenu.ProcessMenuChar(var Message: TWMMenuChar);\nvar\n  C, I, First, Hilite, Next: Integer;\n  State: Word;\n\n  function IsAccelChar(Menu: HMENU; State: Word; I: Integer; C: Char): Boolean;\n  var\n    Item: TMenuItem;\n    Id: UINT;",
+        "end_line": 2984,
+        "file": "Menus.pas",
+        "first_line": 2855
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.ProcessMenuChar",
+      "va": 4739504
+    },
+    {
+      "native_sha256": "b302c7fc1b8f03f645670f3f54897505702857a064cd77cf0b200c2a6515e20f",
+      "size": 167,
+      "source": {
+        "declaration": "function TMenu.DoGetMenuString(Menu: HMENU; ItemID: UINT; Str: PChar;\n  MaxCount: Integer; Flag: UINT): Integer;\nvar\n  Item: TMenuItem;\n  State: Word;",
+        "end_line": 3018,
+        "file": "Menus.pas",
+        "first_line": 2984
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.DoGetMenuString",
+      "va": 4739880
+    },
+    {
+      "native_sha256": "6aa09dc50681b76fc655e2782b6544c8317788cbae152363144ede4f09b54d98",
+      "size": 130,
+      "source": {
+        "declaration": "function TMenu.UpdateImage: Boolean;\nvar\n  Image: array[0..511] of Char;\n\n  procedure BuildImage(Menu: HMENU);\n  var\n    P, ImageEnd: PChar;\n    I, C: Integer;\n    State: Word;",
+        "end_line": 2768,
+        "file": "Menus.pas",
+        "first_line": 2713
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.UpdateImage",
+      "va": 4738604
+    },
+    {
+      "native_sha256": "e676aeb20554d6e9f16900dd9b8f3f8f1ae9171d69989ce72be2897730fca039",
+      "size": 118,
+      "source": {
+        "declaration": "function TRegistry.ReadString(const Name: string): string;\nvar\n  Len: Integer;\n  RegData: TRegDataType;",
+        "end_line": 494,
+        "file": "Registry.pas",
+        "first_line": 477
+      },
+      "source_path": "pascal-fast-vcl-129/Registry.pas",
+      "symbol": "Registry.TRegistry.ReadString",
+      "va": 4498620
+    },
+    {
+      "native_sha256": "b785a91d12d2aa0cde54ac61d14018fc91e2036ac794e305d44401fd6943e456",
+      "size": 90,
+      "source": {
+        "declaration": "function IsAccelChar(Menu: HMENU; State: Word; I: Integer; C: Char): Boolean;\n  var\n    Item: TMenuItem;\n    Id: UINT;",
+        "end_line": 2882,
+        "file": "Menus.pas",
+        "first_line": 2860
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.IsAccelChar",
+      "va": 4739180
+    },
+    {
+      "native_sha256": "2f4a546bd16995151bf6bbc5e6dc0eb18ed080777ee129de2d58f3da3ae02ed2",
+      "size": 88,
+      "source": {
+        "declaration": "procedure TMainMenu.MenuChanged(Sender: TObject; Source: TMenuItem; Rebuild: Boolean);\nvar\n  NeedUpdate: Boolean;",
+        "end_line": 3108,
+        "file": "Menus.pas",
+        "first_line": 3093
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMainMenu.MenuChanged",
+      "va": 4740264
+    },
+    {
+      "native_sha256": "3ca359d4cdb77e17815970991ac1f21d1ac8376bae65089e4aad347b30b749b9",
+      "size": 81,
+      "source": {
+        "declaration": "procedure TMenuItem.Notification(AComponent: TComponent;\n  Operation: TOperation);",
+        "end_line": 2047,
+        "file": "Menus.pas",
+        "first_line": 2034
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.Notification",
+      "va": 4734164
+    },
+    {
+      "native_sha256": "8d8fe5eac9a1ef3f9a7cad963aa95232e971c2e7f05ba718e95c8106be670b13",
+      "size": 65,
+      "source": {
+        "declaration": "procedure TMenuItem.SetGroupIndex(Value: Byte);",
+        "end_line": 1670,
+        "file": "Menus.pas",
+        "first_line": 1659
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetGroupIndex",
+      "va": 4731812
+    },
+    {
+      "native_sha256": "6ed5708bc0d1c32b5af64487aa3bcd39472ce1892eba974af6650e761f85b907",
+      "size": 47,
+      "source": {
+        "declaration": "function FindPopupControl(const Pos: TPoint): TControl;\nvar\n  Window: TWinControl;",
+        "end_line": 449,
+        "file": "Menus.pas",
+        "first_line": 436
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.FindPopupControl",
+      "va": 4721036
+    },
+    {
+      "native_sha256": "75d19d28c273cf5968757f4bce004c990676db8abb94baf446a1ac1a957e02fa",
+      "size": 46,
+      "source": {
+        "declaration": "function IfHotkeyAvailable(const AHotkey: string): Boolean;\n  var\n    At: Integer;",
+        "end_line": 2107,
+        "file": "Menus.pas",
+        "first_line": 2098
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.IfHotkeyAvailable",
+      "va": 4734424
+    },
+    {
+      "native_sha256": "16db56f0951a150e5db5f9b57a8c7210b1b6603999ed711af67124169142bfc7",
+      "size": 45,
+      "source": {
+        "declaration": "function TRegistry.ReadInteger(const Name: string): Integer;\nvar\n  RegData: TRegDataType;",
+        "end_line": 507,
+        "file": "Registry.pas",
+        "first_line": 499
+      },
+      "source_path": "pascal-fast-vcl-129/Registry.pas",
+      "symbol": "Registry.TRegistry.ReadInteger",
+      "va": 4498760
+    },
+    {
+      "native_sha256": "c186aa84725f6d3369d24afe4a688957d826bc31b918dc8f4237fc158f8f8121",
+      "size": 44,
+      "source": {
+        "declaration": "procedure TClipboard.Close;",
+        "end_line": 148,
+        "file": "Clipbrd.pas",
+        "first_line": 130
+      },
+      "source_path": "pascal-fast-vcl-129/Clipbrd.pas",
+      "symbol": "Clipbrd.TClipboard.Close",
+      "va": 4481372
+    },
+    {
+      "native_sha256": "6a12eb759f480f346ca2c4791f42f5b777765db291cbaa83d228d1700cb1dc3a",
+      "size": 27,
+      "source": {
+        "declaration": "procedure TMainMenu.Merge(Menu: TMainMenu);",
+        "end_line": 3115,
+        "file": "Menus.pas",
+        "first_line": 3108
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMainMenu.Merge",
+      "va": 4740352
+    },
+    {
+      "native_sha256": "df2d5e77c11ccab6ea83d6ae5444e1e55bf06a662d02a75d2afdeb2828a509a1",
+      "size": 26,
+      "source": {
+        "declaration": "procedure TMainMenu.Unmerge(Menu: TMainMenu);",
+        "end_line": 3121,
+        "file": "Menus.pas",
+        "first_line": 3115
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMainMenu.Unmerge",
+      "va": 4740380
+    },
+    {
+      "native_sha256": "792be19d4cac1400481a15f1547e0dcb3d209d14ec8dc0d194790b259a01b336",
+      "size": 26,
+      "source": {
+        "declaration": "procedure TPopupList.Remove(Popup: TPopupMenu);",
+        "end_line": 3405,
+        "file": "Menus.pas",
+        "first_line": 3392
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TPopupList.Remove",
+      "va": 4741932
+    },
+    {
+      "native_sha256": "adbbd4a0e8af6397b31f933af5269007b12d5a73d69be1540cf2c0363139c60b",
+      "size": 19,
+      "source": {
+        "declaration": "procedure TRegistry.WriteInteger(const Name: string; Value: Integer);",
+        "end_line": 499,
+        "file": "Registry.pas",
+        "first_line": 494
+      },
+      "source_path": "pascal-fast-vcl-129/Registry.pas",
+      "symbol": "Registry.TRegistry.WriteInteger",
+      "va": 4498740
+    }
+  ]
+}

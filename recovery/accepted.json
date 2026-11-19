@@ -394,6 +394,7 @@
     "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json": "decomp/experiments/vcl-listview-workarea-paint-20261118/verify.py",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json": "decomp/experiments/vcl-mdi-palette-20261118/verify.py",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json": "decomp/experiments/vcl-menu-focus-dispatch-20261119/verify.py",
+    "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json": "decomp/experiments/vcl-menu-routing-registry-20261119/verify.py",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py",
@@ -810,6 +811,7 @@
     "decomp/experiments/vcl-listview-workarea-paint-20261118/proof.json",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json",
+    "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
@@ -18667,6 +18669,25 @@
     {
       "indexed_ranges": [
         [
+          4481372,
+          4481416
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4481372,
+          4481416
+        ]
+      ],
+      "va": 4481372
+    },
+    {
+      "indexed_ranges": [
+        [
           4481508,
           4481540
         ]
@@ -19506,6 +19527,63 @@
         ]
       ],
       "va": 4498580
+    },
+    {
+      "indexed_ranges": [
+        [
+          4498620,
+          4498738
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4498620,
+          4498738
+        ]
+      ],
+      "va": 4498620
+    },
+    {
+      "indexed_ranges": [
+        [
+          4498740,
+          4498759
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4498740,
+          4498759
+        ]
+      ],
+      "va": 4498740
+    },
+    {
+      "indexed_ranges": [
+        [
+          4498760,
+          4498805
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4498760,
+          4498805
+        ]
+      ],
+      "va": 4498760
     },
     {
       "indexed_ranges": [
@@ -36658,6 +36736,25 @@
     {
       "indexed_ranges": [
         [
+          4721036,
+          4721083
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4721036,
+          4721083
+        ]
+      ],
+      "va": 4721036
+    },
+    {
+      "indexed_ranges": [
+        [
           4721124,
           4721180
         ]
@@ -37215,6 +37312,25 @@
     {
       "indexed_ranges": [
         [
+          4731812,
+          4731877
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4731812,
+          4731877
+        ]
+      ],
+      "va": 4731812
+    },
+    {
+      "indexed_ranges": [
+        [
           4731880,
           4731894
         ]
@@ -37699,6 +37815,44 @@
     {
       "indexed_ranges": [
         [
+          4734164,
+          4734245
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4734164,
+          4734245
+        ]
+      ],
+      "va": 4734164
+    },
+    {
+      "indexed_ranges": [
+        [
+          4734424,
+          4734470
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4734424,
+          4734470
+        ]
+      ],
+      "va": 4734424
+    },
+    {
+      "indexed_ranges": [
+        [
           4734472,
           4734601
         ]
@@ -37851,6 +38005,25 @@
     {
       "indexed_ranges": [
         [
+          4738604,
+          4738734
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4738604,
+          4738734
+        ]
+      ],
+      "va": 4738604
+    },
+    {
+      "indexed_ranges": [
+        [
           4738752,
           4738864
         ],
@@ -37931,6 +38104,63 @@
     {
       "indexed_ranges": [
         [
+          4739180,
+          4739270
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4739180,
+          4739270
+        ]
+      ],
+      "va": 4739180
+    },
+    {
+      "indexed_ranges": [
+        [
+          4739504,
+          4739880
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4739504,
+          4739880
+        ]
+      ],
+      "va": 4739504
+    },
+    {
+      "indexed_ranges": [
+        [
+          4739880,
+          4740047
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4739880,
+          4740047
+        ]
+      ],
+      "va": 4739880
+    },
+    {
+      "indexed_ranges": [
+        [
           4740048,
           4740066
         ]
@@ -37950,6 +38180,63 @@
     {
       "indexed_ranges": [
         [
+          4740264,
+          4740352
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4740264,
+          4740352
+        ]
+      ],
+      "va": 4740264
+    },
+    {
+      "indexed_ranges": [
+        [
+          4740352,
+          4740379
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4740352,
+          4740379
+        ]
+      ],
+      "va": 4740352
+    },
+    {
+      "indexed_ranges": [
+        [
+          4740380,
+          4740406
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4740380,
+          4740406
+        ]
+      ],
+      "va": 4740380
+    },
+    {
+      "indexed_ranges": [
+        [
           4740408,
           4740450
         ]
@@ -37965,6 +38252,25 @@
         ]
       ],
       "va": 4740408
+    },
+    {
+      "indexed_ranges": [
+        [
+          4741932,
+          4741958
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-routing-registry-20261119/proof.json",
+        "recovered/project.json:set403"
+      ],
+      "ranges": [
+        [
+          4741932,
+          4741958
+        ]
+      ],
+      "va": 4741932
     },
     {
       "indexed_ranges": [
@@ -223902,11 +224208,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.38244822434372,
-    "full_proved_bytes": 1204046,
-    "indexed_bytes": 1150421,
+    "byte_percentage": 38.42899076422517,
+    "full_proved_bytes": 1205441,
+    "indexed_bytes": 1151816,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11923,
-    "unique_indexed_bodies": 11317
+    "unique_bodies": 11939,
+    "unique_indexed_bodies": 11333
   }
 }
