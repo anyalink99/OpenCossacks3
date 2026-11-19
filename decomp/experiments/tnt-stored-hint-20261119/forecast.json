@@ -1,0 +1,900 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4741656,
+          9331364
+        ],
+        [
+          4741692,
+          9331400
+        ]
+      ],
+      "compiled_va": 4741684,
+      "declaration": "function TTntSpeedButton.IsCaptionStored: Boolean;",
+      "native_bound": 9331398,
+      "native_chunks": [],
+      "native_names": [
+        "TntButtons.TTntSpeedButton.IsStoredCaption"
+      ],
+      "native_sha256": "1f190c9db05919cdc5a9df4e194dd19c9aa1c803f92e5443a15db34bdd0c24eb",
+      "open_bindings": [
+        {
+          "compiled": 4721776,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_iscaptionstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9316788,
+          "native_names": [
+            "TntControls.sub_008E29B4"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TTntSpeedButton.IsCaptionStored",
+      "va": 9331392
+    },
+    {
+      "anchors": [
+        [
+          4741712,
+          9331420
+        ],
+        [
+          4741728,
+          9331436
+        ]
+      ],
+      "compiled_va": 4741720,
+      "declaration": "function TTntSpeedButton.IsHintStored: Boolean;",
+      "native_bound": 9331434,
+      "native_chunks": [],
+      "native_names": [
+        "TntButtons.TTntSpeedButton.IsStoredHint"
+      ],
+      "native_sha256": "e38f8d582c458b319fea29d570ccb27ee7143829c8b59f5afd3c196022ebadea",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TTntSpeedButton.IsHintStored",
+      "va": 9331428
+    },
+    {
+      "anchors": [
+        [
+          4742048,
+          9331756
+        ],
+        [
+          4743272,
+          9332980
+        ]
+      ],
+      "compiled_va": 4743248,
+      "declaration": "function TTntSpeedButton.GetActionLinkClass: TControlActionLinkClass;",
+      "native_bound": 9332977,
+      "native_chunks": [
+        {
+          "end": 9332977,
+          "start": 9332956
+        }
+      ],
+      "native_names": [
+        "TntButtons.TTntSpeedButton.sub_004489CC"
+      ],
+      "native_sha256": "22cd470ad489e80fe271efa52b0f44fffa68c1fe1695c3fe7d27a88280ca4388",
+      "open_bindings": [
+        {
+          "compiled": 4398364,
+          "compiled_names": [
+            "buttons.tspeedbutton.getactionlinkclass"
+          ],
+          "kind": "relative_branch",
+          "native": 4491724,
+          "native_names": [
+            "Buttons.TSpeedButton.sub_004489CC"
+          ],
+          "offset": 6
+        },
+        {
+          "compiled": 4680108,
+          "compiled_names": [
+            "tntactnlist.tntcontrol_getactionlinkclass"
+          ],
+          "kind": "relative_branch",
+          "native": 9277116,
+          "native_names": [
+            "TntActnList.sub_008D8EBC"
+          ],
+          "offset": 15
+        }
+      ],
+      "size": 21,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TTntSpeedButton.GetActionLinkClass",
+      "va": 9332956
+    },
+    {
+      "anchors": [
+        [
+          4736824,
+          9336372
+        ],
+        [
+          4736844,
+          9336392
+        ]
+      ],
+      "compiled_va": 4736836,
+      "declaration": "function TTntTabSheet.IsCaptionStored: Boolean;",
+      "native_bound": 9336390,
+      "native_chunks": [],
+      "native_names": [
+        "TntComCtrls.TTntTabSheet.IsStoredCaption"
+      ],
+      "native_sha256": "1a3084534a05985f43748cb91d14b3287b87fdee581c7352a41e0363aa12a5fb",
+      "open_bindings": [
+        {
+          "compiled": 4721776,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_iscaptionstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9316788,
+          "native_names": [
+            "TntControls.sub_008E29B4"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "symbol": "TntComCtrls.TTntTabSheet.IsCaptionStored",
+      "va": 9336384
+    },
+    {
+      "anchors": [
+        [
+          4736872,
+          9336420
+        ],
+        [
+          4736908,
+          9336456
+        ]
+      ],
+      "compiled_va": 4736900,
+      "declaration": "function TTntTabSheet.IsHintStored: Boolean;",
+      "native_bound": 9336454,
+      "native_chunks": [],
+      "native_names": [
+        "TntComCtrls.TTntTabSheet.IsStoredHint"
+      ],
+      "native_sha256": "9c3cbd390cb0edde0842944fff2b5cd5e41d750c99739f31f72416e57df2f012",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "symbol": "TntComCtrls.TTntTabSheet.IsHintStored",
+      "va": 9336448
+    },
+    {
+      "anchors": [
+        [
+          4737300,
+          9336848
+        ],
+        [
+          4737336,
+          9336884
+        ]
+      ],
+      "compiled_va": 4737328,
+      "declaration": "function TTntPageControl.IsHintStored: Boolean;",
+      "native_bound": 9336882,
+      "native_chunks": [],
+      "native_names": [
+        "TntComCtrls.TTntPageControl.IsStoredHint"
+      ],
+      "native_sha256": "0c05d6c9674c5bbbc1ef8ce658aecfe15dd05d1ca2b63d9a6ff7f94f29826efe",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "symbol": "TntComCtrls.TTntPageControl.IsHintStored",
+      "va": 9336876
+    },
+    {
+      "anchors": [
+        [
+          4738656,
+          9338204
+        ],
+        [
+          4738716,
+          9338264
+        ]
+      ],
+      "compiled_va": 4738692,
+      "declaration": "function TTntPageControl.GetActionLinkClass: TControlActionLinkClass;",
+      "native_bound": 9338261,
+      "native_chunks": [
+        {
+          "end": 9338261,
+          "start": 9338240
+        }
+      ],
+      "native_names": [
+        "TntComCtrls.TTntPageControl.sub_0048DB30"
+      ],
+      "native_sha256": "d63b858e07b5eb09953bb8fa86d93d711906acecfd6c85d865a06b74d19d61e7",
+      "open_bindings": [
+        {
+          "compiled": 4552696,
+          "compiled_names": [
+            "controls.twincontrol.getactionlinkclass"
+          ],
+          "kind": "relative_branch",
+          "native": 4795956,
+          "native_names": [
+            "Controls.TWinControl.sub_0048DB30"
+          ],
+          "offset": 6
+        },
+        {
+          "compiled": 4680108,
+          "compiled_names": [
+            "tntactnlist.tntcontrol_getactionlinkclass"
+          ],
+          "kind": "relative_branch",
+          "native": 9277116,
+          "native_names": [
+            "TntActnList.sub_008D8EBC"
+          ],
+          "offset": 15
+        }
+      ],
+      "size": 21,
+      "source_path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "symbol": "TntComCtrls.TTntPageControl.GetActionLinkClass",
+      "va": 9338240
+    },
+    {
+      "anchors": [
+        [
+          4727044,
+          9322056
+        ],
+        [
+          4727084,
+          9322096
+        ]
+      ],
+      "compiled_va": 4727056,
+      "declaration": "function TTntCustomHintWindow.GetCaption: TWideCaption;",
+      "native_bound": 9322086,
+      "native_chunks": [
+        {
+          "end": 9322086,
+          "start": 9322068
+        }
+      ],
+      "native_names": [
+        "TntControls.sub_008E3E54"
+      ],
+      "native_sha256": "965c5dc9f24ba890798f0c6b5838cd7a3a3f0672ec37ba522d1b97dbd82ccd7b",
+      "open_bindings": [
+        {
+          "compiled": 4721956,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_gettext"
+          ],
+          "kind": "relative_branch",
+          "native": 9316968,
+          "native_names": [
+            "TntControls.sub_008E2A68"
+          ],
+          "offset": 11
+        }
+      ],
+      "size": 18,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.TTntCustomHintWindow.GetCaption",
+      "va": 9322068
+    },
+    {
+      "anchors": [
+        [
+          4727044,
+          9322056
+        ],
+        [
+          4727084,
+          9322096
+        ]
+      ],
+      "compiled_va": 4727076,
+      "declaration": "procedure TTntCustomHintWindow.SetCaption(const Value: TWideCaption);",
+      "native_bound": 9322094,
+      "native_chunks": [
+        {
+          "end": 9322094,
+          "start": 9322088
+        }
+      ],
+      "native_names": [
+        "TntControls.sub_008E3E68"
+      ],
+      "native_sha256": "eaa010330e2e7cc941f78ce77991aaf3871ed48210fb5b6cfbaa0c0bd34cc3c5",
+      "open_bindings": [
+        {
+          "compiled": 4722324,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_settext"
+          ],
+          "kind": "relative_branch",
+          "native": 9317336,
+          "native_names": [
+            "TntControls.sub_008E2BD8"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.TTntCustomHintWindow.SetCaption",
+      "va": 9322088
+    },
+    {
+      "compiled_va": 4727824,
+      "declaration": "function TntHintWindow_CalcHintRect(HintWindow: TTntCustomHintWindow; MaxWidth: Integer; const AHint: WideString): TRect;",
+      "native_bound": 9322928,
+      "native_chunks": [
+        {
+          "end": 9322928,
+          "start": 9322836
+        }
+      ],
+      "native_names": [
+        "TntControls.sub_008E4154"
+      ],
+      "native_sha256": "a4b4eb53eeaa242414c5bfdfeb579b23728b0654e9f01a4f87d647b9405463c0",
+      "open_bindings": [
+        {
+          "compiled": 4291776,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 27
+        },
+        {
+          "compiled": 4343596,
+          "compiled_names": [
+            "tntwindows.tnt_drawtextw"
+          ],
+          "kind": "relative_branch",
+          "native": 9256072,
+          "native_names": [
+            "_Unit445.sub_008D3C88"
+          ],
+          "offset": 72
+        }
+      ],
+      "size": 92,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.TntHintWindow_CalcHintRect",
+      "va": 9322836
+    },
+    {
+      "compiled_va": 4727916,
+      "declaration": "function TTntCustomHintWindow.CalcHintRect(MaxWidth: Integer; const AHint: AnsiString; AData: Pointer): TRect;",
+      "native_bound": 9323070,
+      "native_chunks": [
+        {
+          "end": 9323070,
+          "start": 9322928
+        }
+      ],
+      "native_names": [
+        "TntControls.sub_008E41B0"
+      ],
+      "native_sha256": "d226ca7c6a01117161a1e8db9166a3673dd09f3abb9f6a2518bea0c250bb63ee",
+      "open_bindings": [
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 39
+        },
+        {
+          "compiled": 4726536,
+          "compiled_names": [
+            "tntcontrols.datapointstohintinfofortnt"
+          ],
+          "kind": "relative_branch",
+          "native": 9321548,
+          "native_names": [
+            "TntControls.sub_008E3C4C"
+          ],
+          "offset": 51
+        },
+        {
+          "compiled": 4556144,
+          "compiled_names": [
+            "controls.thintwindow.calchintrect"
+          ],
+          "kind": "relative_branch",
+          "native": 4799404,
+          "native_names": [
+            "Controls.sub_00493BAC"
+          ],
+          "offset": 72
+        },
+        {
+          "compiled": 4726624,
+          "compiled_names": [
+            "tntcontrols.extracttnthintcaption"
+          ],
+          "kind": "relative_branch",
+          "native": 9321636,
+          "native_names": [
+            "TntControls.sub_008E3CA4"
+          ],
+          "offset": 84
+        },
+        {
+          "compiled": 4727824,
+          "compiled_names": [
+            "tntcontrols.tnthintwindow_calchintrect"
+          ],
+          "kind": "relative_branch",
+          "native": 9322836,
+          "native_names": [
+            "TntControls.sub_008E4154"
+          ],
+          "offset": 100
+        }
+      ],
+      "size": 142,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.TTntCustomHintWindow.CalcHintRect",
+      "va": 9322928
+    },
+    {
+      "anchors": [
+        [
+          4696556,
+          9293564
+        ],
+        [
+          4696572,
+          9293580
+        ]
+      ],
+      "compiled_va": 4696564,
+      "declaration": "function TTntCustomEdit.IsHintStored: Boolean;",
+      "native_bound": 9293578,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomEdit.IsStoredHint"
+      ],
+      "native_sha256": "1d11736454ecf0bdddeacedde55c16c78c177b3f0b1c4b71da83113c50785d91",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomEdit.IsHintStored",
+      "va": 9293572
+    },
+    {
+      "anchors": [
+        [
+          4702776,
+          9299784
+        ],
+        [
+          4702832,
+          9299840
+        ]
+      ],
+      "compiled_va": 4702824,
+      "declaration": "function TTntCustomComboBox.IsHintStored: Boolean;",
+      "native_bound": 9299838,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomComboBox.IsStoredHint"
+      ],
+      "native_sha256": "d7292652c0132f7509dbbc20a4edc2b1f31abbde5b4f102f5b254e2ef5fc2a2f",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.IsHintStored",
+      "va": 9299832
+    },
+    {
+      "anchors": [
+        [
+          4706444,
+          9303452
+        ],
+        [
+          4706536,
+          9303544
+        ]
+      ],
+      "compiled_va": 4706528,
+      "declaration": "function TTntCustomListBox.IsHintStored: Boolean;",
+      "native_bound": 9303542,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomListBox.IsStoredHint"
+      ],
+      "native_sha256": "378222796dd516cb92b0bfb93713ef3622a45c31db5d7ab4740e3295a42ead33",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomListBox.IsHintStored",
+      "va": 9303536
+    },
+    {
+      "anchors": [
+        [
+          4707236,
+          9304244
+        ],
+        [
+          4707328,
+          9304336
+        ]
+      ],
+      "compiled_va": 4707320,
+      "declaration": "function TTntCustomLabel.IsCaptionStored: Boolean;",
+      "native_bound": 9304334,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntLabel.IsStoredCaption"
+      ],
+      "native_sha256": "dea5f95350e32b4281ddd9e4e78b0c849453d03faf6a30ec4fd9d22b5a6a107d",
+      "open_bindings": [
+        {
+          "compiled": 4721776,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_iscaptionstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9316788,
+          "native_names": [
+            "TntControls.sub_008E29B4"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomLabel.IsCaptionStored",
+      "va": 9304328
+    },
+    {
+      "anchors": [
+        [
+          4707404,
+          9304412
+        ],
+        [
+          4707520,
+          9304528
+        ]
+      ],
+      "compiled_va": 4707512,
+      "declaration": "function TTntCustomLabel.IsHintStored: Boolean;",
+      "native_bound": 9304526,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomLabel.IsStoredHint"
+      ],
+      "native_sha256": "b9f23c5a141d233a0fc5bb6b3fe7e0a83b76fb7d730be94874881b5a81ba8d8a",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomLabel.IsHintStored",
+      "va": 9304520
+    },
+    {
+      "anchors": [
+        [
+          4707832,
+          9304840
+        ],
+        [
+          4707848,
+          9304856
+        ]
+      ],
+      "compiled_va": 4707840,
+      "declaration": "function TTntButton.IsCaptionStored: Boolean;",
+      "native_bound": 9304854,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntButton.IsStoredCaption"
+      ],
+      "native_sha256": "9f8aa44275bc3d9097cd1b0e3b37f73623f22bbd70fc7321413bc9ea216a428d",
+      "open_bindings": [
+        {
+          "compiled": 4721776,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_iscaptionstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9316788,
+          "native_names": [
+            "TntControls.sub_008E29B4"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntButton.IsCaptionStored",
+      "va": 9304848
+    },
+    {
+      "anchors": [
+        [
+          4707868,
+          9304876
+        ],
+        [
+          4707884,
+          9304892
+        ]
+      ],
+      "compiled_va": 4707876,
+      "declaration": "function TTntButton.IsHintStored: Boolean;",
+      "native_bound": 9304890,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntButton.IsStoredHint"
+      ],
+      "native_sha256": "7936eedcabeecf11bfc70ed8e4a3176e7e7d7fd78ac9a9b23483c3b0416739a9",
+      "open_bindings": [
+        {
+          "compiled": 4722632,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_ishintstored"
+          ],
+          "kind": "relative_branch",
+          "native": 9317644,
+          "native_names": [
+            "TntControls.sub_008E2D0C"
+          ],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntButton.IsHintStored",
+      "va": 9304884
+    },
+    {
+      "anchors": [
+        [
+          4707912,
+          9304920
+        ],
+        [
+          4707972,
+          9304980
+        ]
+      ],
+      "compiled_va": 4707948,
+      "declaration": "function TTntButton.GetActionLinkClass: TControlActionLinkClass;",
+      "native_bound": 9304977,
+      "native_chunks": [
+        {
+          "end": 9304977,
+          "start": 9304956
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.TTntButton.sub_0046B94C"
+      ],
+      "native_sha256": "f36346ba6709ed79f7f48f7f2041ee27b5689da57071168d5b6b17e11239a738",
+      "open_bindings": [
+        {
+          "compiled": 4488000,
+          "compiled_names": [
+            "stdctrls.tbuttoncontrol.getactionlinkclass"
+          ],
+          "kind": "relative_branch",
+          "native": 4634956,
+          "native_names": [
+            "StdCtrls.TButtonControl.sub_0046B94C"
+          ],
+          "offset": 6
+        },
+        {
+          "compiled": 4680108,
+          "compiled_names": [
+            "tntactnlist.tntcontrol_getactionlinkclass"
+          ],
+          "kind": "relative_branch",
+          "native": 9277116,
+          "native_names": [
+            "TntActnList.sub_008D8EBC"
+          ],
+          "offset": 15
+        }
+      ],
+      "size": 21,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntButton.GetActionLinkClass",
+      "va": 9304956
+    },
+    {
+      "compiled_va": 4727084,
+      "declaration": "procedure TTntCustomHintWindow.Paint;",
+      "native_bound": 9322290,
+      "native_chunks": [],
+      "native_names": [
+        "TntControls.TTntCustomHintWindow.Paint"
+      ],
+      "native_sha256": "d4a1a875211346a3f62c494c40aa20d8d655af5a850530b92008378a50f12b4a",
+      "open_bindings": [
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 38
+        },
+        {
+          "compiled": 4752812,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9424220,
+          "native_names": [],
+          "offset": 75
+        },
+        {
+          "compiled": 4727056,
+          "compiled_names": [
+            "tntcontrols.ttntcustomhintwindow.getcaption"
+          ],
+          "kind": "relative_branch",
+          "native": 9322068,
+          "native_names": [
+            "TntControls.sub_008E3E54"
+          ],
+          "offset": 127
+        },
+        {
+          "compiled": 4343596,
+          "compiled_names": [
+            "tntwindows.tnt_drawtextw"
+          ],
+          "kind": "relative_branch",
+          "native": 9256072,
+          "native_names": [
+            "_Unit445.sub_008D3C88"
+          ],
+          "offset": 156
+        }
+      ],
+      "size": 194,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.TTntCustomHintWindow.Paint",
+      "va": 9322096
+    },
+    {
+      "compiled_va": 4727532,
+      "declaration": "procedure TTntCustomHintWindow.ActivateHintData(Rect: TRect; const AHint: AnsiString; AData: Pointer);",
+      "native_bound": 9322834,
+      "native_chunks": [],
+      "native_sha256": "20d7472278e1ff799ff42f9ef787c91419b5d58b8dda36807491583064709856",
+      "size": 290,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.TTntCustomHintWindow.ActivateHintData",
+      "va": 9322544
+    }
+  ]
+}
