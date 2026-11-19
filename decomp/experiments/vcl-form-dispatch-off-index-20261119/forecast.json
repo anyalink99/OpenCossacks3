@@ -1,0 +1,698 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TControlScrollBar",
+        "compiled_vmt": 4756068,
+        "kind": "vmt",
+        "native_vmt": 4656084,
+        "slot": 8,
+        "width": 72
+      },
+      "native_padding": "90",
+      "native_sha256": "66ec62f101b9f2652439d6acd3265df87931f94b12c8d5ff8f83d0fed88e695d",
+      "native_upper": 4667952,
+      "size": 79,
+      "source": {
+        "declaration": "procedure TControlScrollBar.Assign(Source: TPersistent);",
+        "end_line": 1671,
+        "file": "Forms.pas",
+        "first_line": 1658
+      },
+      "symbol": "Forms.TControlScrollBar.Assign",
+      "va": 4667872
+    },
+    {
+      "dispatch": {
+        "class_name": "TScrollingWinControl",
+        "compiled_cell": 4756982,
+        "compiled_vmt": 4756736,
+        "kind": "dmt",
+        "native_cell": 4656998,
+        "native_vmt": 4656752,
+        "selector": -64,
+        "width": 540
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "3738a60fc74c449b6e1584546045915b28f2f3cb30aaf2264239d42cfd498f22",
+      "native_upper": 4671288,
+      "size": 278,
+      "source": {
+        "declaration": "procedure TScrollingWinControl.DoFlipChildren;\nvar\n  Loop: Integer;\n  TheWidth: Integer;\n  ScrollBarActive: Boolean;\n  FlippedList: TList;",
+        "end_line": 2145,
+        "file": "Forms.pas",
+        "first_line": 2109
+      },
+      "symbol": "Forms.TScrollingWinControl.DoFlipChildren",
+      "va": 4671008
+    },
+    {
+      "dispatch": {
+        "class_name": "TScrollingWinControl",
+        "compiled_cell": 4756966,
+        "compiled_vmt": 4756736,
+        "kind": "dmt",
+        "native_cell": 4656982,
+        "native_vmt": 4656752,
+        "selector": 276,
+        "width": 540
+      },
+      "native_padding": "",
+      "native_sha256": "d3d00b43da9f9cce58944b64f9d78836163cef309e27f3eb40017f18851640a8",
+      "native_upper": 4672488,
+      "size": 36,
+      "source": {
+        "declaration": "procedure TScrollingWinControl.WMHScroll(var Message: TWMHScroll);",
+        "end_line": 2320,
+        "file": "Forms.pas",
+        "first_line": 2313
+      },
+      "symbol": "Forms.TScrollingWinControl.WMHScroll",
+      "va": 4672452
+    },
+    {
+      "dispatch": {
+        "class_name": "TScrollingWinControl",
+        "compiled_cell": 4756970,
+        "compiled_vmt": 4756736,
+        "kind": "dmt",
+        "native_cell": 4656986,
+        "native_vmt": 4656752,
+        "selector": 277,
+        "width": 540
+      },
+      "native_padding": "",
+      "native_sha256": "72ea045da5792c0064ec25448c67fe9c79c1a23535fcec6e35450ab7f6d16b3b",
+      "native_upper": 4672524,
+      "size": 36,
+      "source": {
+        "declaration": "procedure TScrollingWinControl.WMVScroll(var Message: TWMVScroll);",
+        "end_line": 2327,
+        "file": "Forms.pas",
+        "first_line": 2320
+      },
+      "symbol": "Forms.TScrollingWinControl.WMVScroll",
+      "va": 4672488
+    },
+    {
+      "dispatch": {
+        "class_name": "TScrollBox",
+        "compiled_cell": 4757574,
+        "compiled_vmt": 4757352,
+        "kind": "dmt",
+        "native_cell": 4657590,
+        "native_vmt": 4657368,
+        "selector": -20464,
+        "width": 548
+      },
+      "native_padding": "",
+      "native_sha256": "e55c7f6ae5e548ffa1c44de0120dcf7b9ce159f6960a7dc211c7eea84fbf396d",
+      "native_upper": 4673028,
+      "size": 44,
+      "source": {
+        "declaration": "procedure TScrollBox.CMCtl3DChanged(var Message: TMessage);",
+        "end_line": 2404,
+        "file": "Forms.pas",
+        "first_line": 2396
+      },
+      "symbol": "Forms.TScrollBox.CMCtl3DChanged",
+      "va": 4672984
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763734,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661278,
+        "native_vmt": 4660696,
+        "selector": -20,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "fa12b2cc59ff4fd71d63a3ec0cad5dfcd2be6e14cc0d999f262b3315e987e376",
+      "native_upper": 4675828,
+      "size": 125,
+      "source": {
+        "declaration": "procedure TCustomForm.ChangeScale(M, D: Integer);\nvar\n  PriorHeight: Integer;",
+        "end_line": 2815,
+        "file": "Forms.pas",
+        "first_line": 2800
+      },
+      "symbol": "Forms.TCustomForm.ChangeScale",
+      "va": 4675700
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763710,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661254,
+        "native_vmt": 4660696,
+        "selector": -20419,
+        "width": 760
+      },
+      "native_padding": "90",
+      "native_sha256": "671190c25a19b0ba41d7e06340f7a7eadf081627fef1026b40bd7983ca8ac8a8",
+      "native_upper": 4679084,
+      "size": 135,
+      "source": {
+        "declaration": "procedure TCustomForm.CMParentBiDiModeChanged(var Message: TMessage);",
+        "end_line": 3231,
+        "file": "Forms.pas",
+        "first_line": 3211
+      },
+      "symbol": "Forms.TCustomForm.CMParentBiDiModeChanged",
+      "va": 4678948
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763674,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661218,
+        "native_vmt": 4660696,
+        "selector": -20467,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "622403554fc76d8725b48d2a43ecef68976ade1fabadb719ac1735e32e2eaf79",
+      "native_upper": 4680884,
+      "size": 33,
+      "source": {
+        "declaration": "procedure TCustomForm.CMColorChanged(var Message: TMessage);",
+        "end_line": 3506,
+        "file": "Forms.pas",
+        "first_line": 3500
+      },
+      "symbol": "Forms.TCustomForm.CMColorChanged",
+      "va": 4680848
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763562,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661106,
+        "native_vmt": 4660696,
+        "selector": 39,
+        "width": 760
+      },
+      "native_padding": "90",
+      "native_sha256": "3f3df39baaeb45190b3820118028947d2f00c5f2662a8a99b141f42a7e3819a8",
+      "native_upper": 4685492,
+      "size": 95,
+      "source": {
+        "declaration": "procedure TCustomForm.WMIconEraseBkgnd(var Message: TWMIconEraseBkgnd);",
+        "end_line": 4030,
+        "file": "Forms.pas",
+        "first_line": 4022
+      },
+      "symbol": "Forms.TCustomForm.WMIconEraseBkgnd",
+      "va": 4685396
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763570,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661114,
+        "native_vmt": 4660696,
+        "selector": 129,
+        "width": 760
+      },
+      "native_padding": "90",
+      "native_sha256": "1963e1abdf7612673aac5387d34e61319cbd26dee82ba6e32e5da28c6eec7e3b",
+      "native_upper": 4685872,
+      "size": 51,
+      "source": {
+        "declaration": "procedure TCustomForm.WMNCCreate(var Message: TWMNCCreate);\n\n  procedure ModifySystemMenu;\n  var\n    SysMenu: HMENU;",
+        "end_line": 4084,
+        "file": "Forms.pas",
+        "first_line": 4044
+      },
+      "symbol": "Forms.TCustomForm.WMNCCreate",
+      "va": 4685820
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763578,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661122,
+        "native_vmt": 4660696,
+        "selector": 2,
+        "width": 760
+      },
+      "native_padding": "",
+      "native_sha256": "7111ee9fc78a84110bfbce54c2ac47bc6632f4e47398d752ed0c1090811e288f",
+      "native_upper": 4686112,
+      "size": 96,
+      "source": {
+        "declaration": "procedure TCustomForm.WMDestroy(var Message: TWMDestroy);",
+        "end_line": 4111,
+        "file": "Forms.pas",
+        "first_line": 4100
+      },
+      "symbol": "Forms.TCustomForm.WMDestroy",
+      "va": 4686016
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763582,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661126,
+        "native_vmt": 4660696,
+        "selector": 273,
+        "width": 760
+      },
+      "native_padding": "",
+      "native_sha256": "db52d4f31f8bd7a237b1b9e24ca5d8322133fe46b397d5a8861df74fcbd03de3",
+      "native_upper": 4686164,
+      "size": 52,
+      "source": {
+        "declaration": "procedure TCustomForm.WMCommand(var Message: TWMCommand);",
+        "end_line": 4118,
+        "file": "Forms.pas",
+        "first_line": 4111
+      },
+      "symbol": "Forms.TCustomForm.WMCommand",
+      "va": 4686112
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763586,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661130,
+        "native_vmt": 4660696,
+        "selector": 279,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "b3b8ca6fa6eb9aac829729fab0d7b091f9645798c2d83992e636d0b5d8ca49f9",
+      "native_upper": 4686188,
+      "size": 21,
+      "source": {
+        "declaration": "procedure TCustomForm.WMInitMenuPopup(var Message: TWMInitMenuPopup);",
+        "end_line": 4123,
+        "file": "Forms.pas",
+        "first_line": 4118
+      },
+      "symbol": "Forms.TCustomForm.WMInitMenuPopup",
+      "va": 4686164
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763590,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661134,
+        "native_vmt": 4660696,
+        "selector": 288,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "57a7f94744cdfde3c51fd7d8b6c1b17fd5ba9146b8b41f77e5175df1f3923217",
+      "native_upper": 4686244,
+      "size": 53,
+      "source": {
+        "declaration": "procedure TCustomForm.WMMenuChar(var Message: TWMMenuChar);",
+        "end_line": 4137,
+        "file": "Forms.pas",
+        "first_line": 4123
+      },
+      "symbol": "Forms.TCustomForm.WMMenuChar",
+      "va": 4686188
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763594,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661138,
+        "native_vmt": 4660696,
+        "selector": 287,
+        "width": 760
+      },
+      "native_padding": "",
+      "native_sha256": "cb396a3ebe211d6f0734eef2955d2acfe9faa66ecc99e314b5b6541a32e09f97",
+      "native_upper": 4686412,
+      "size": 168,
+      "source": {
+        "declaration": "procedure TCustomForm.WMMenuSelect(var Message: TWMMenuSelect);\nvar\n  MenuItem: TMenuItem;\n  ID: Integer;\n  FindKind: TFindItemKind;",
+        "end_line": 4164,
+        "file": "Forms.pas",
+        "first_line": 4137
+      },
+      "symbol": "Forms.TCustomForm.WMMenuSelect",
+      "va": 4686244
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763598,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661142,
+        "native_vmt": 4660696,
+        "selector": 6,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "b3274780866eb5c152e19671f66a98da5eb0a40e36b969be07c5365bbdac1306",
+      "native_upper": 4686444,
+      "size": 29,
+      "source": {
+        "declaration": "procedure TCustomForm.WMActivate(var Message: TWMActivate);",
+        "end_line": 4170,
+        "file": "Forms.pas",
+        "first_line": 4164
+      },
+      "symbol": "Forms.TCustomForm.WMActivate",
+      "va": 4686412
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763606,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661150,
+        "native_vmt": 4660696,
+        "selector": 17,
+        "width": 760
+      },
+      "native_padding": "",
+      "native_sha256": "75ee964b333d81df69ab347eeddabb8a8e1c3ce44caf1e17ecfa01e0e4f34a4e",
+      "native_upper": 4686552,
+      "size": 44,
+      "source": {
+        "declaration": "procedure TCustomForm.WMQueryEndSession(var Message: TWMQueryEndSession);",
+        "end_line": 4189,
+        "file": "Forms.pas",
+        "first_line": 4184
+      },
+      "symbol": "Forms.TCustomForm.WMQueryEndSession",
+      "va": 4686508
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763618,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661162,
+        "native_vmt": 4660696,
+        "selector": 546,
+        "width": 760
+      },
+      "native_padding": "",
+      "native_sha256": "cc084ed38c0dbb51e280844f2e678aaa0a945bb0231739f21bd636a61332a613",
+      "native_upper": 4687020,
+      "size": 88,
+      "source": {
+        "declaration": "procedure TCustomForm.WMMDIActivate(var Message: TWMMDIActivate);\nvar\n  IsActive: Boolean;",
+        "end_line": 4258,
+        "file": "Forms.pas",
+        "first_line": 4244
+      },
+      "symbol": "Forms.TCustomForm.WMMDIActivate",
+      "va": 4686932
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763622,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661166,
+        "native_vmt": 4660696,
+        "selector": 40,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "bb3375338404a1f31ace031a8540ee313c11a0f99c22eeb629c29d9a2784f3ec",
+      "native_upper": 4687064,
+      "size": 41,
+      "source": {
+        "declaration": "procedure TCustomForm.WMNextDlgCtl(var Message: TWMNextDlgCtl);",
+        "end_line": 4266,
+        "file": "Forms.pas",
+        "first_line": 4258
+      },
+      "symbol": "Forms.TCustomForm.WMNextDlgCtl",
+      "va": 4687020
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763630,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661174,
+        "native_vmt": 4660696,
+        "selector": 83,
+        "width": 760
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "8f23abf014db85bc452d1bf5c855c8abb190b30d91ec438612b26a72c7b8158e",
+      "native_upper": 4687616,
+      "size": 350,
+      "source": {
+        "declaration": "procedure TCustomForm.WMHelp(var Message: TWMHelp);\n\n  function GetMenuHelpContext(Menu: TMenu): Integer;",
+        "end_line": 4350,
+        "file": "Forms.pas",
+        "first_line": 4272
+      },
+      "symbol": "Forms.TCustomForm.WMHelp",
+      "va": 4687264
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763642,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661186,
+        "native_vmt": 4660696,
+        "selector": 70,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "6989b072c07380618f57a2af8f1aa0b1aa915b702a6fedbfc5acb2a900f3ecec",
+      "native_upper": 4687960,
+      "size": 181,
+      "source": {
+        "declaration": "procedure TCustomForm.WMWindowPosChanging(var Message: TWMWindowPosChanging);\n\n  procedure HandleEdge(var Edge: Integer; SnapToEdge: Integer;\n    SnapDistance: Integer = 0);",
+        "end_line": 4392,
+        "file": "Forms.pas",
+        "first_line": 4371
+      },
+      "symbol": "Forms.TCustomForm.WMWindowPosChanging",
+      "va": 4687776
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763670,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661214,
+        "native_vmt": 4660696,
+        "selector": -20475,
+        "width": 760
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "e04d63f60602456236884a4ef923aad31cd1752a0a5b04523b96a99ea20ad2c6",
+      "native_upper": 4688188,
+      "size": 154,
+      "source": {
+        "declaration": "procedure TCustomForm.CMDialogKey(var Message: TCMDialogKey);",
+        "end_line": 4432,
+        "file": "Forms.pas",
+        "first_line": 4406
+      },
+      "symbol": "Forms.TCustomForm.CMDialogKey",
+      "va": 4688032
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763694,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661238,
+        "native_vmt": 4660696,
+        "selector": -20451,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "d4faaae4ba99348ba501dc63e4b9e69bfcb93d5ecdd319443888faa64614e61c",
+      "native_upper": 4689620,
+      "size": 29,
+      "source": {
+        "declaration": "procedure TCustomForm.CMIconChanged(var Message: TMessage);",
+        "end_line": 4564,
+        "file": "Forms.pas",
+        "first_line": 4559
+      },
+      "symbol": "Forms.TCustomForm.CMIconChanged",
+      "va": 4689588
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763702,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661246,
+        "native_vmt": 4660696,
+        "selector": -20462,
+        "width": 760
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "40ba389f33cfe266d0b971db0bd86e14b38f1ddb91299b2c99d3c07f12d6b8c1",
+      "native_upper": 4689708,
+      "size": 78,
+      "source": {
+        "declaration": "procedure TCustomForm.CMTextChanged(var Message: TMessage);",
+        "end_line": 4577,
+        "file": "Forms.pas",
+        "first_line": 4569
+      },
+      "symbol": "Forms.TCustomForm.CMTextChanged",
+      "va": 4689628
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomForm",
+        "compiled_cell": 4763714,
+        "compiled_vmt": 4763152,
+        "kind": "dmt",
+        "native_cell": 4661258,
+        "native_vmt": 4660696,
+        "selector": -20472,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "d37d9dfb5907d8f6007f6243c177c8ee87e48f2b472224de5e5bd5567164834a",
+      "native_upper": 4689824,
+      "size": 105,
+      "source": {
+        "declaration": "procedure TCustomForm.CMParentFontChanged(var Message: TMessage);\nvar\n  F: TFont;",
+        "end_line": 4600,
+        "file": "Forms.pas",
+        "first_line": 4582
+      },
+      "symbol": "Forms.TCustomForm.CMParentFontChanged",
+      "va": 4689716
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomDockForm",
+        "compiled_cell": 4769524,
+        "compiled_vmt": 4769232,
+        "kind": "dmt",
+        "native_cell": 4665248,
+        "native_vmt": 4664956,
+        "selector": -65,
+        "width": 760
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "eecc5e6dda41d813eb6ba407a7834a26e0493d90b90b92ae0fd70c931ca6bdcb",
+      "native_upper": 4693028,
+      "size": 30,
+      "source": {
+        "declaration": "procedure TCustomDockForm.DoRemoveDockClient(Client: TControl);",
+        "end_line": 5203,
+        "file": "Forms.pas",
+        "first_line": 5197
+      },
+      "symbol": "Forms.TCustomDockForm.DoRemoveDockClient",
+      "va": 4692996
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomDockForm",
+        "compiled_cell": 4769500,
+        "compiled_vmt": 4769232,
+        "kind": "dmt",
+        "native_cell": 4665224,
+        "native_vmt": 4664956,
+        "selector": 161,
+        "width": 760
+      },
+      "native_padding": "8d4000",
+      "native_sha256": "a89c03dc5517b91209fc774d355c4e48536e172af1a286540950847857c41589",
+      "native_upper": 4693340,
+      "size": 149,
+      "source": {
+        "declaration": "procedure TCustomDockForm.WMNCLButtonDown(var Message: TWMNCLButtonDown);",
+        "end_line": 5243,
+        "file": "Forms.pas",
+        "first_line": 5226
+      },
+      "symbol": "Forms.TCustomDockForm.WMNCLButtonDown",
+      "va": 4693188
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomDockForm",
+        "compiled_cell": 4769504,
+        "compiled_vmt": 4769232,
+        "kind": "dmt",
+        "native_cell": 4665228,
+        "native_vmt": 4664956,
+        "selector": -20436,
+        "width": 760
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "f92b9a840910cbd2099050e47f63daba902cb15016bdcb8e15c63d2a8a762b9b",
+      "native_upper": 4693428,
+      "size": 86,
+      "source": {
+        "declaration": "procedure TCustomDockForm.CMControlListChange(var Message: TMessage);",
+        "end_line": 5254,
+        "file": "Forms.pas",
+        "first_line": 5243
+      },
+      "symbol": "Forms.TCustomDockForm.CMControlListChange",
+      "va": 4693340
+    },
+    {
+      "dispatch": {
+        "class_name": "TCustomDockForm",
+        "compiled_cell": 4769508,
+        "compiled_vmt": 4769232,
+        "kind": "dmt",
+        "native_cell": 4665232,
+        "native_vmt": 4664956,
+        "selector": -20414,
+        "width": 760
+      },
+      "native_padding": "8bc0",
+      "native_sha256": "3b29503a99ee245d3caadffbc31da9a205e3b13c3a37e3b34c14cc707c17184a",
+      "native_upper": 4693640,
+      "size": 210,
+      "source": {
+        "declaration": "procedure TCustomDockForm.CMDockNotification(var Message: TCMDockNotification);\nvar\n  S: string;\n  I: Integer;",
+        "end_line": 5278,
+        "file": "Forms.pas",
+        "first_line": 5254
+      },
+      "symbol": "Forms.TCustomDockForm.CMDockNotification",
+      "va": 4693428
+    }
+  ]
+}
