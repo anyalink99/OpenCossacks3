@@ -1,0 +1,79 @@
+{
+  "families": [
+    {
+      "bodies": [
+        {
+          "native_sha256": "050910c95d6c6156e84dc5b17dd7ca763467f1e8a654df8f7f4b2c516b9c4b63",
+          "size": 43,
+          "source": {
+            "declaration": "function SetRoundMode(const RoundMode: TFPURoundingMode): TFPURoundingMode;\nvar\n  CtlWord: Word;",
+            "end_line": 2129,
+            "file": "Math.pas",
+            "first_line": 2120
+          },
+          "source_path": "pascal-fast-rtl-108/Math.pas",
+          "symbol": "Math.SetRoundMode",
+          "va": 4432880
+        },
+        {
+          "native_sha256": "c71b7c3810763f8f9d1004168042f8447b6a902791659357ff88064d6124af89",
+          "size": 30,
+          "source": {
+            "declaration": "function DegToRad(const Degrees: Extended): Extended;",
+            "end_line": 497,
+            "file": "Math.pas",
+            "first_line": 492
+          },
+          "source_path": "pascal-fast-rtl-108/Math.pas",
+          "symbol": "Math.DegToRad",
+          "va": 4431648
+        },
+        {
+          "native_sha256": "05e1dd6875a022f4d14ed5c86363d673bd5aec40ebb8b70ae71a2f8e31f8d579",
+          "size": 30,
+          "source": {
+            "declaration": "function RadToDeg(const Radians: Extended): Extended;",
+            "end_line": 502,
+            "file": "Math.pas",
+            "first_line": 497
+          },
+          "source_path": "pascal-fast-rtl-108/Math.pas",
+          "symbol": "Math.RadToDeg",
+          "va": 4431692
+        }
+      ],
+      "carrier": "pascal-fast-rtl-108"
+    },
+    {
+      "bodies": [
+        {
+          "native_sha256": "172db55ecfb147b147f0f54d6a6f1dcbdb3c967f94880ccf0f77825bd540a4e2",
+          "size": 81,
+          "source": {
+            "declaration": "procedure TComponent.SetComponentIndex(Value: Integer);\nvar\n  I, Count: Integer;",
+            "end_line": 10088,
+            "file": "Classes.pas",
+            "first_line": 10067
+          },
+          "source_path": "pascal-fast-rtl-123/Classes.pas",
+          "symbol": "Classes.TComponent.SetComponentIndex",
+          "va": 4385268
+        },
+        {
+          "native_sha256": "f8c4dae49590c96524bdccfc33834cbc43d72f3b01414461cc4ad869797c4122",
+          "size": 25,
+          "source": {
+            "declaration": "function TCollection.Insert(Index: Integer): TCollectionItem;",
+            "end_line": 3873,
+            "file": "Classes.pas",
+            "first_line": 3867
+          },
+          "source_path": "pascal-fast-rtl-123/Classes.pas",
+          "symbol": "Classes.TCollection.Insert",
+          "va": 4349916
+        }
+      ],
+      "carrier": "pascal-list-ownership"
+    }
+  ]
+}

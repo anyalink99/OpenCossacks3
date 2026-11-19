@@ -1,0 +1,214 @@
+{
+  "claim": "Delphi Math conversions and Classes collection ownership.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLProbe108.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "050910c95d6c6156e84dc5b17dd7ca763467f1e8a654df8f7f4b2c516b9c4b63",
+      "file_offset": 235504,
+      "indexed_bytes": 43,
+      "instructions": 18,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f9b3da4e7b3ceab495acacfff46530ad67ebf39c4e4a40d7352579ad363b504c",
+        "compiled_va": 4248984,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          5,
+          2,
+          2,
+          4,
+          2,
+          2,
+          3,
+          3,
+          5,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "050910c95d6c6156e84dc5b17dd7ca763467f1e8a654df8f7f4b2c516b9c4b63",
+        "native_va": 4432880,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4204512,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0390fcff",
+            "native_target": 4207612,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204496,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dc8ffcff",
+            "native_target": 4207596,
+            "offset": 28,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "Math.SetRoundMode",
+      "name": "SetRoundMode",
+      "size": 43,
+      "unit": "Math",
+      "va": 4432880
+    },
+    {
+      "baseline_sha256": "c71b7c3810763f8f9d1004168042f8447b6a902791659357ff88064d6124af89",
+      "file_offset": 234272,
+      "indexed_bytes": 30,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d267c0c4476333ef191f2a6ae70e18e7e399e455a25df28b6e480909c85c797c",
+        "compiled_va": 4240032,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          6,
+          2,
+          3,
+          1,
+          3,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "c71b7c3810763f8f9d1004168042f8447b6a902791659357ff88064d6124af89",
+        "native_va": 4431648,
+        "patches": [
+          {
+            "access_width": 10,
+            "compiled_target": 4240064,
+            "dependency": {
+              "sha256": "59768c6f56cf8adedf2c47aa7dc875017768fbf4b6816536f38660ee93f8595d",
+              "size": 10,
+              "va": 4240064
+            },
+            "evidence": "readonly_literal_59768c6f56cf8adedf2c47aa7dc875017768fbf4b6816536f38660ee93f8595d",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "409f4300",
+            "native_target": 4431680,
+            "offset": 11,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "Math.DegToRad",
+      "name": "DegToRad",
+      "size": 30,
+      "unit": "Math",
+      "va": 4431648
+    },
+    {
+      "baseline_sha256": "05e1dd6875a022f4d14ed5c86363d673bd5aec40ebb8b70ae71a2f8e31f8d579",
+      "file_offset": 234316,
+      "indexed_bytes": 30,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "4560350dde5432f0313a6bbf54e96699e1ec3287c118621258fab63d2434cdd9",
+        "compiled_va": 4240076,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          6,
+          2,
+          3,
+          1,
+          3,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "05e1dd6875a022f4d14ed5c86363d673bd5aec40ebb8b70ae71a2f8e31f8d579",
+        "native_va": 4431692,
+        "patches": [
+          {
+            "access_width": 10,
+            "compiled_target": 4240108,
+            "dependency": {
+              "sha256": "6fd0ac341b48a859893f1d4d815dd4c74f8b92cd70c177b9587ae406f391bd2d",
+              "size": 10,
+              "va": 4240108
+            },
+            "evidence": "readonly_literal_6fd0ac341b48a859893f1d4d815dd4c74f8b92cd70c177b9587ae406f391bd2d",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "6c9f4300",
+            "native_target": 4431724,
+            "offset": 11,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "Math.RadToDeg",
+      "name": "RadToDeg",
+      "size": 30,
+      "unit": "Math",
+      "va": 4431692
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "rtl-math-collections-20261119-fast-rtl-108",
+  "origin": "recovered_pascal",
+  "output_image": "RTLProbe108.dll",
+  "source_directory": "pascal-fast-rtl-108",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-108/Math.pas",
+      "sha256": "11da494bbfb6c89e3906c7b31f66290c5fc0045eb4a1627f13b29fc2e219ebb7"
+    },
+    {
+      "path": "pascal-fast-rtl-108/RTLProbe108.dpr",
+      "sha256": "939b7017beca86b9f34802f568e4718710ab1ae395625e552516f692e2eadf0b"
+    },
+    {
+      "path": "pascal-fast-rtl-108/StrUtils.pas",
+      "sha256": "4856d56f382ffcab34b2bee6be2aa5a7d53a903865d83cb2e8f00cec67bb0a4b"
+    },
+    {
+      "path": "pascal-fast-rtl-108/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    }
+  ]
+}
