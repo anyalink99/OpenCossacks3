@@ -376,6 +376,7 @@
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py",
     "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json": "decomp/experiments/vcl-bitmap-dib-transfer-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-pixel-format-20261119/verify.py",
+    "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-set-format-20261119/verify.py",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json": "decomp/experiments/vcl-button-glyph-caller-20261119/verify.py",
     "decomp/experiments/vcl-click-20261118/proof.json": "decomp/experiments/vcl-click-20261118/verify.py",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
@@ -842,6 +843,7 @@
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
     "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json",
+    "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json",
     "decomp/experiments/vcl-click-20261118/proof.json",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
@@ -15936,6 +15938,29 @@
         ]
       ],
       "va": 4425120
+    },
+    {
+      "indexed_ranges": [
+        [
+          4425460,
+          4425793
+        ],
+        [
+          4425811,
+          4425818
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json",
+        "recovered/project.json:set454"
+      ],
+      "ranges": [
+        [
+          4425460,
+          4425818
+        ]
+      ],
+      "va": 4425460
     },
     {
       "indexed_ranges": [
@@ -231055,11 +231080,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.05796564726827,
-    "full_proved_bytes": 1248638,
-    "indexed_bytes": 1170668,
-    "outside_index_bytes": 77970,
-    "unique_bodies": 12374,
-    "unique_indexed_bodies": 11448
+    "byte_percentage": 39.06930934874475,
+    "full_proved_bytes": 1248996,
+    "indexed_bytes": 1171008,
+    "outside_index_bytes": 77988,
+    "unique_bodies": 12375,
+    "unique_indexed_bodies": 11449
   }
 }
