@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свежий Pascal, прямой вызов и полная таблица обработчиков JPEG подтвердили 322 байта `TJPEGImage.ReadStream`, включая семь вне исходных диапазонов. [Перечень и доказательства](../decomp/experiments/vcl-jpeg-stream-storage-20261119/README.md).
+
 19 ноября 2026. Свежая сборка и повторное доказательство границы `FreeNotification` подтвердили три метода VCL на 182 байта, включая 38 вне фиксированного индекса. [Перечень и доказательства](../decomp/experiments/vcl-notification-callers-20261119/README.md).
 
 19 ноября 2026. Свидетельства ABI `GetFileVersion` закрыли привязку кэша версии Common Controls. Свежий Pascal и прямые вызовы подтвердили ещё три JPEG-метода. Установлены 202 байта, в том числе 40 за границами старого индекса. [Версия Common Controls](../decomp/experiments/vcl-common-controls-version-20261119/README.md) · [JPEG](../decomp/experiments/vcl-jpeg-native-callers-20261119/README.md).

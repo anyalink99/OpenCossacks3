@@ -403,6 +403,7 @@
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json": "decomp/experiments/vcl-jpeg-image-methods-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json": "decomp/experiments/vcl-jpeg-native-callers-20261119/verify.py",
+    "decomp/experiments/vcl-jpeg-stream-storage-20261119/proof.json": "decomp/experiments/vcl-jpeg-stream-storage-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json": "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/verify.py",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json": "decomp/experiments/vcl-listview-drag-images-20261118/verify.py",
@@ -847,6 +848,7 @@
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json",
+    "decomp/experiments/vcl-jpeg-stream-storage-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json",
@@ -62856,6 +62858,29 @@
         ]
       ],
       "va": 5062872
+    },
+    {
+      "indexed_ranges": [
+        [
+          5062912,
+          5063202
+        ],
+        [
+          5063209,
+          5063234
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-jpeg-stream-storage-20261119/proof.json",
+        "recovered/project.json:set432"
+      ],
+      "ranges": [
+        [
+          5062912,
+          5063234
+        ]
+      ],
+      "va": 5062912
     },
     {
       "indexed_ranges": [],
@@ -228586,11 +228611,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.90789514949998,
-    "full_proved_bytes": 1238667,
-    "indexed_bytes": 1166170,
-    "outside_index_bytes": 72497,
-    "unique_bodies": 12215,
-    "unique_indexed_bodies": 11413
+    "byte_percentage": 38.91840475527966,
+    "full_proved_bytes": 1238989,
+    "indexed_bytes": 1166485,
+    "outside_index_bytes": 72504,
+    "unique_bodies": 12216,
+    "unique_indexed_bodies": 11414
   }
 }

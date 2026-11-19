@@ -1,0 +1,36 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 5062791,
+        "bytes": "e874000000",
+        "caller": 5062764,
+        "caller_end": 5062799,
+        "prior_proof": "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 5063202,
+          "start": 5062912
+        },
+        {
+          "end": 5063234,
+          "start": 5063209
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "770514c730950a641cd88ff26e8dd414831b07f376e4c35dcff6e1409020e646",
+      "native_upper": 5063236,
+      "size": 322,
+      "source": {
+        "declaration": "procedure TJPEGImage.ReadStream(Size: Longint; Stream: TStream);\nvar\n  jerr: jpeg_error_mgr;\n  cinfo: jpeg_decompress_struct;",
+        "end_line": 1817,
+        "file": "jpeg.pas",
+        "first_line": 1778
+      },
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "symbol": "jpeg.TJPEGImage.ReadStream",
+      "va": 5062912
+    }
+  ]
+}
