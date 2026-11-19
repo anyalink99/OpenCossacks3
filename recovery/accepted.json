@@ -450,6 +450,7 @@
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-property-constants-20261119/proof.json": "decomp/experiments/vcl-property-constants-20261119/verify.py",
     "decomp/experiments/vcl-published-accessors-20261119/proof.json": "decomp/experiments/vcl-published-accessors-20261119/verify.py",
+    "decomp/experiments/vcl-registry-data-contract-20261119/proof.json": "decomp/experiments/vcl-registry-data-contract-20261119/verify.py",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json": "decomp/experiments/vcl-resource-palette-controls-20261119/verify.py",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json": "decomp/experiments/vcl-retained-window-storage-20261119/verify.py",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py",
@@ -927,6 +928,7 @@
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-property-constants-20261119/proof.json",
     "decomp/experiments/vcl-published-accessors-20261119/proof.json",
+    "decomp/experiments/vcl-registry-data-contract-20261119/proof.json",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
@@ -20791,6 +20793,25 @@
     {
       "indexed_ranges": [
         [
+          4496992,
+          4497036
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-registry-data-contract-20261119/proof.json",
+        "recovered/project.json:set465"
+      ],
+      "ranges": [
+        [
+          4496992,
+          4497036
+        ]
+      ],
+      "va": 4496992
+    },
+    {
+      "indexed_ranges": [
+        [
           4497036,
           4497056
         ]
@@ -20863,6 +20884,25 @@
         ]
       ],
       "va": 4497444
+    },
+    {
+      "indexed_ranges": [
+        [
+          4498196,
+          4498299
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-registry-data-contract-20261119/proof.json",
+        "recovered/project.json:set465"
+      ],
+      "ranges": [
+        [
+          4498196,
+          4498299
+        ]
+      ],
+      "va": 4498196
     },
     {
       "indexed_ranges": [
@@ -20958,6 +20998,44 @@
         ]
       ],
       "va": 4498760
+    },
+    {
+      "indexed_ranges": [
+        [
+          4498808,
+          4498911
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-registry-data-contract-20261119/proof.json",
+        "recovered/project.json:set465"
+      ],
+      "ranges": [
+        [
+          4498808,
+          4498911
+        ]
+      ],
+      "va": 4498808
+    },
+    {
+      "indexed_ranges": [
+        [
+          4498912,
+          4499027
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-registry-data-contract-20261119/proof.json",
+        "recovered/project.json:set465"
+      ],
+      "ranges": [
+        [
+          4498912,
+          4499027
+        ]
+      ],
+      "va": 4498912
     },
     {
       "indexed_ranges": [
@@ -231557,11 +231635,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.15485420340858,
-    "full_proved_bytes": 1251660,
-    "indexed_bytes": 1173572,
+    "byte_percentage": 39.16703200058186,
+    "full_proved_bytes": 1252025,
+    "indexed_bytes": 1173937,
     "outside_index_bytes": 78088,
-    "unique_bodies": 12398,
-    "unique_indexed_bodies": 11472
+    "unique_bodies": 12402,
+    "unique_indexed_bodies": 11476
   }
 }
