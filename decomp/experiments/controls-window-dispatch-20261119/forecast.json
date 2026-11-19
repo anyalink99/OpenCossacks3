@@ -1,0 +1,317 @@
+{
+  "families": [
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4220076,
+              "names": [
+                "Windows.GetCurrentProcessId"
+              ],
+              "native": 4227644,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221996,
+              "names": [
+                "Windows.GetWindowThreadProcessId"
+              ],
+              "native": 4229988,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222364,
+              "names": [
+                "Windows.SendMessage"
+              ],
+              "native": 4230444,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5008268,
+              "names": [],
+              "native": 9437320,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4753794,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 49,
+          "symbol": "Controls.ObjectFromHWnd",
+          "unmatched_offsets": [],
+          "va": 4753764
+        },
+        {
+          "bindings": [
+            {
+              "compiled": 4221044,
+              "names": [
+                "Windows.SetBkColor"
+              ],
+              "native": 4228852,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221116,
+              "names": [
+                "Windows.SetTextColor"
+              ],
+              "native": 4228932,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221252,
+              "names": [
+                "Windows.CallWindowProc"
+              ],
+              "native": 4229068,
+              "statuses": [
+                "native_only"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222364,
+              "names": [
+                "Windows.SendMessage"
+              ],
+              "native": 4230444,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4344040,
+              "names": [
+                "Graphics.ColorToRGB"
+              ],
+              "native": 4395880,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4347348,
+              "names": [
+                "Graphics.TBrush.GetColor"
+              ],
+              "native": 4399152,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4347408,
+              "names": [
+                "Graphics.TBrush.GetHandle"
+              ],
+              "native": 4399212,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4836352,
+              "names": [
+                "Controls.TControl.SendDockNotification"
+              ],
+              "native": 4765396,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4842080,
+              "names": [
+                "Controls.TControl.Perform"
+              ],
+              "native": 4771056,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4842688,
+              "names": [
+                "Controls.TControl.DefaultHandler"
+              ],
+              "native": 4771664,
+              "statuses": [
+                "candidate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5008268,
+              "names": [],
+              "native": 9437320,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 4,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4783953,
+                  "index": null,
+                  "scale": 1,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 3,
+          "size": 262,
+          "symbol": "Controls.TWinControl.DefaultHandler",
+          "unmatched_offsets": [],
+          "va": 4783772
+        }
+      ],
+      "plan": {
+        "best_binding": null,
+        "nearest_path": [
+          0,
+          3
+        ],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "one_binding": [],
+        "previous_rank": 1,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 0
+      },
+      "rank": 15,
+      "storage_va": 9437320
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4222524,
+              "names": [
+                "Windows.SetWindowPos"
+              ],
+              "native": 4230660,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5001980,
+              "names": [],
+              "native": 9387800,
+              "statuses": [
+                "unresolved"
+              ],
+              "storage_sites": [
+                {
+                  "access_bytes": 2,
+                  "base": null,
+                  "effect": "read",
+                  "field_va": 4790260,
+                  "index": "edx",
+                  "scale": 2,
+                  "segment": null
+                }
+              ]
+            }
+          ],
+          "blocked": false,
+          "conflicting_compiled_targets": [],
+          "differing_observations": false,
+          "open_count": 1,
+          "size": 40,
+          "symbol": "Controls.TWinControl.CMShowingChanged",
+          "unmatched_offsets": [],
+          "va": 4790248
+        }
+      ],
+      "plan": {
+        "best_binding": {
+          "bodies": 1,
+          "bytes": 40,
+          "compiled": 5001980,
+          "consumers": [
+            4790248
+          ],
+          "has_lead": true,
+          "native": 9387800
+        },
+        "nearest_path": [
+          0,
+          1
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 40,
+        "one_binding": [
+          {
+            "bodies": 1,
+            "bytes": 40,
+            "compiled": 5001980,
+            "consumers": [
+              4790248
+            ],
+            "has_lead": true,
+            "native": 9387800
+          }
+        ],
+        "previous_rank": 33,
+        "ready_bodies": 0,
+        "ready_bytes": 0,
+        "review_bytes": 40
+      },
+      "rank": 3,
+      "storage_va": 9387800
+    }
+  ],
+  "selection": {
+    "archive": "decomp/experiments/official-vcl-142/excluded.json",
+    "coordination": "023b905a31e47838a3342e1ae607a3c9646059d3",
+    "head": "cc8d61cf23763a9bd1e9c6bf010839b3c70151f9",
+    "remote_main": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff"
+  }
+}

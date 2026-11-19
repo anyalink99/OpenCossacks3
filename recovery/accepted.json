@@ -58,6 +58,7 @@
     "decomp/experiments/control-action-hints-20261118/proof.json": "decomp/experiments/control-action-hints-20261118/verify.py",
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
+    "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -462,6 +463,7 @@
     "decomp/experiments/control-action-hints-20261118/proof.json",
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
+    "decomp/experiments/controls-window-dispatch-20261119/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -36957,6 +36959,25 @@
     {
       "indexed_ranges": [
         [
+          4753764,
+          4753813
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+        "recovered/project.json:set391"
+      ],
+      "ranges": [
+        [
+          4753764,
+          4753813
+        ]
+      ],
+      "va": 4753764
+    },
+    {
+      "indexed_ranges": [
+        [
           4753908,
           4753947
         ]
@@ -41888,6 +41909,25 @@
     {
       "indexed_ranges": [
         [
+          4783772,
+          4784034
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+        "recovered/project.json:set391"
+      ],
+      "ranges": [
+        [
+          4783772,
+          4784034
+        ]
+      ],
+      "va": 4783772
+    },
+    {
+      "indexed_ranges": [
+        [
           4784036,
           4784087
         ]
@@ -43141,6 +43181,25 @@
         ]
       ],
       "va": 4790200
+    },
+    {
+      "indexed_ranges": [
+        [
+          4790248,
+          4790288
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+        "recovered/project.json:set391"
+      ],
+      "ranges": [
+        [
+          4790248,
+          4790288
+        ]
+      ],
+      "va": 4790248
     },
     {
       "indexed_ranges": [
@@ -221864,11 +221923,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.08250741177436,
-    "full_proved_bytes": 1195056,
-    "indexed_bytes": 1141431,
+    "byte_percentage": 38.094218115357435,
+    "full_proved_bytes": 1195407,
+    "indexed_bytes": 1141782,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11817,
-    "unique_indexed_bodies": 11211
+    "unique_bodies": 11820,
+    "unique_indexed_bodies": 11214
   }
 }
