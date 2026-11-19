@@ -345,6 +345,7 @@
     "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json": "decomp/experiments/tnt-action-link-selection-20261118/verify.py",
     "decomp/experiments/tnt-atom-init-20261119/proof.json": "decomp/experiments/tnt-atom-init-20261119/verify.py",
+    "decomp/experiments/tnt-combo-keyboard-20261119/proof.json": "decomp/experiments/tnt-combo-keyboard-20261119/verify.py",
     "decomp/experiments/tnt-file-helpers-20261119/proof.json": "decomp/experiments/tnt-file-helpers-20261119/verify.py",
     "decomp/experiments/tnt-file-primitives-20261119/proof.json": "decomp/experiments/tnt-file-primitives-20261119/verify.py",
     "decomp/experiments/tnt-glyph-layout-20261119/proof.json": "decomp/experiments/tnt-glyph-layout-20261119/verify.py",
@@ -849,6 +850,7 @@
     "decomp/experiments/texture-users-86/proof.json",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
     "decomp/experiments/tnt-atom-init-20261119/proof.json",
+    "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
     "decomp/experiments/tnt-file-helpers-20261119/proof.json",
     "decomp/experiments/tnt-file-primitives-20261119/proof.json",
     "decomp/experiments/tnt-glyph-layout-20261119/proof.json",
@@ -229318,6 +229320,25 @@
     {
       "indexed_ranges": [
         [
+          9295324,
+          9295469
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9295324,
+          9295469
+        ]
+      ],
+      "va": 9295324
+    },
+    {
+      "indexed_ranges": [
+        [
           9295472,
           9295609
         ]
@@ -229352,6 +229373,20 @@
         ]
       ],
       "va": 9295612
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9296084,
+          9296221
+        ]
+      ],
+      "va": 9296084
     },
     {
       "indexed_ranges": [
@@ -229489,6 +229524,25 @@
     {
       "indexed_ranges": [
         [
+          9296992,
+          9297116
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9296992,
+          9297116
+        ]
+      ],
+      "va": 9296992
+    },
+    {
+      "indexed_ranges": [
+        [
           9297116,
           9297124
         ]
@@ -229504,6 +229558,25 @@
         ]
       ],
       "va": 9297116
+    },
+    {
+      "indexed_ranges": [
+        [
+          9297124,
+          9297236
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9297124,
+          9297236
+        ]
+      ],
+      "va": 9297124
     },
     {
       "indexed_ranges": [
@@ -229561,6 +229634,43 @@
         ]
       ],
       "va": 9297516
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9297980,
+          9298384
+        ]
+      ],
+      "va": 9297980
+    },
+    {
+      "indexed_ranges": [
+        [
+          9298384,
+          9298736
+        ],
+        [
+          9298743,
+          9298770
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9298384,
+          9298786
+        ]
+      ],
+      "va": 9298384
     },
     {
       "indexed_ranges": [],
@@ -229634,6 +229744,20 @@
       "va": 9299004
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9299112,
+          9299234
+        ]
+      ],
+      "va": 9299112
+    },
+    {
       "indexed_ranges": [
         [
           9299300,
@@ -229651,6 +229775,34 @@
         ]
       ],
       "va": 9299300
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9299384,
+          9299437
+        ]
+      ],
+      "va": 9299384
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9299440,
+          9299497
+        ]
+      ],
+      "va": 9299440
     },
     {
       "indexed_ranges": [
@@ -229761,6 +229913,20 @@
       "va": 9299776
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9299784,
+          9299824
+        ]
+      ],
+      "va": 9299784
+    },
+    {
       "indexed_ranges": [
         [
           9299824,
@@ -229852,6 +230018,20 @@
         ]
       ],
       "va": 9299868
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9299900,
+          9299935
+        ]
+      ],
+      "va": 9299900
     },
     {
       "indexed_ranges": [
@@ -231997,6 +232177,25 @@
     {
       "indexed_ranges": [
         [
+          9318316,
+          9318332
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+        "recovered/project.json:set492"
+      ],
+      "ranges": [
+        [
+          9318316,
+          9318332
+        ]
+      ],
+      "va": 9318316
+    },
+    {
+      "indexed_ranges": [
+        [
           9318520,
           9318650
         ]
@@ -233766,11 +233965,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.50991205962249,
-    "full_proved_bytes": 1267438,
-    "indexed_bytes": 1184214,
-    "outside_index_bytes": 83224,
-    "unique_bodies": 12519,
-    "unique_indexed_bodies": 11561
+    "byte_percentage": 39.535802390051174,
+    "full_proved_bytes": 1269085,
+    "indexed_bytes": 1184990,
+    "outside_index_bytes": 84095,
+    "unique_bodies": 12531,
+    "unique_indexed_bodies": 11566
   }
 }

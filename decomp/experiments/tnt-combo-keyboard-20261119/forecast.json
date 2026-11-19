@@ -1,0 +1,495 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4699076,
+      "declaration": "function TntCombo_CNCommand(Combo: TCustomComboBox; Items: TTntStrings; var Message: TWMCommand): Boolean;",
+      "native_bound": 9296221,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.sub_008DD8D4"
+      ],
+      "native_sha256": "a897051a90109d8f302eb1669920e7559a7e248ff804d8e3be69666c8235abe6",
+      "open_bindings": [
+        {
+          "compiled": 4722324,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_settext"
+          ],
+          "kind": "relative_branch",
+          "native": 9317336,
+          "native_names": [
+            "TntControls.sub_008E2BD8"
+          ],
+          "offset": 73
+        }
+      ],
+      "size": 137,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCombo_CNCommand",
+      "va": 9296084
+    },
+    {
+      "compiled_va": 4700116,
+      "declaration": "procedure TntComboBox_CopySelection(Items: TTntStrings; ItemIndex: Integer;",
+      "native_bound": 9297236,
+      "native_chunks": [
+        {
+          "end": 9297236,
+          "start": 9297124
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.sub_008DDCE4"
+      ],
+      "native_sha256": "ab6b7af3e2ddc9478fb114cb9a34098468e823d092ca0e0555409bdad1bc78cc",
+      "open_bindings": [
+        {
+          "compiled": 4728060,
+          "compiled_names": [
+            "tntcontrols.widelistcontrol_additem"
+          ],
+          "kind": "relative_branch",
+          "native": 9323072,
+          "native_names": [
+            "TntControls.sub_008E4240"
+          ],
+          "offset": 72
+        }
+      ],
+      "size": 112,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntComboBox_CopySelection",
+      "va": 9297124
+    },
+    {
+      "compiled_va": 4723304,
+      "declaration": "procedure SetWideCharForWMCharMsg(var Message: TWMChar; Ch: WideChar);",
+      "native_bound": 9318332,
+      "native_chunks": [
+        {
+          "end": 9318332,
+          "start": 9318316
+        }
+      ],
+      "native_names": [
+        "TntControls.sub_008E2FAC"
+      ],
+      "native_sha256": "3032a54db5b47ecc1b74e3e82a4f9f9d1302c97d6b97353c42cf91790a0b4e75",
+      "open_bindings": [
+        {
+          "compiled": 4723176,
+          "compiled_names": [
+            "tntcontrols.makewmcharmsgsafeforansi"
+          ],
+          "kind": "relative_branch",
+          "native": 9318188,
+          "native_names": [
+            "TntControls.sub_008E2F2C"
+          ],
+          "offset": 11
+        }
+      ],
+      "size": 16,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.SetWideCharForWMCharMsg",
+      "va": 9318316
+    },
+    {
+      "compiled_va": 4702432,
+      "declaration": "procedure TTntCustomComboBox.WMChar(var Message: TWMChar);",
+      "native_bound": 9299497,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomComboBox.WMChar"
+      ],
+      "native_sha256": "f1263fb8ce1e61049daf331cc3a4f474eb1f31903b359c0c322beab277907981",
+      "open_bindings": [
+        {
+          "compiled": 4702724,
+          "compiled_names": [
+            "tntstdctrls.ttntcustomcombobox.getitems"
+          ],
+          "kind": "relative_branch",
+          "native": 9299732,
+          "native_names": [
+            "TntStdCtrls.TTntComboBox.GetItems"
+          ],
+          "offset": 23
+        },
+        {
+          "compiled": 4700972,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_autosearchkeypress"
+          ],
+          "kind": "relative_branch",
+          "native": 9297980,
+          "native_names": [
+            "TntStdCtrls.sub_008DE03C"
+          ],
+          "offset": 34
+        }
+      ],
+      "size": 57,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.WMChar",
+      "va": 9299440
+    },
+    {
+      "compiled_va": 4702376,
+      "declaration": "procedure TTntCustomComboBox.DoEditCharMsg(var Message: TWMChar);",
+      "native_bound": 9299437,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.sub_008DE5B8"
+      ],
+      "native_sha256": "528f322ba569c3671cda2121c36b1d5bc7f047a686dbb06cb446dffc9e130cae",
+      "open_bindings": [
+        {
+          "compiled": 4702724,
+          "compiled_names": [
+            "tntstdctrls.ttntcustomcombobox.getitems"
+          ],
+          "kind": "relative_branch",
+          "native": 9299732,
+          "native_names": [
+            "TntStdCtrls.TTntComboBox.GetItems"
+          ],
+          "offset": 34
+        },
+        {
+          "compiled": 4701376,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_autocompletekeypress"
+          ],
+          "kind": "relative_branch",
+          "native": 9298384,
+          "native_names": [
+            "TntStdCtrls.sub_008DE1D0"
+          ],
+          "offset": 45
+        }
+      ],
+      "size": 53,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.DoEditCharMsg",
+      "va": 9299384
+    },
+    {
+      "compiled_va": 4702776,
+      "declaration": "procedure TTntCustomComboBox.CNCommand(var Message: TWMCommand);",
+      "native_bound": 9299824,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomComboBox.CNCommand"
+      ],
+      "native_sha256": "6af5f571c32897c1cd962f782e5ba9f20e97a4f231ba62e886454ab043fdfad1",
+      "open_bindings": [
+        {
+          "compiled": 4702724,
+          "compiled_names": [
+            "tntstdctrls.ttntcustomcombobox.getitems"
+          ],
+          "kind": "relative_branch",
+          "native": 9299732,
+          "native_names": [
+            "TntStdCtrls.TTntComboBox.GetItems"
+          ],
+          "offset": 9
+        },
+        {
+          "compiled": 4699076,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_cncommand"
+          ],
+          "kind": "relative_branch",
+          "native": 9296084,
+          "native_names": [
+            "TntStdCtrls.sub_008DD8D4"
+          ],
+          "offset": 20
+        }
+      ],
+      "size": 40,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.CNCommand",
+      "va": 9299784
+    },
+    {
+      "compiled_va": 4702892,
+      "declaration": "procedure TTntCustomComboBox.CopySelection(Destination: TCustomListControl);",
+      "native_bound": 9299935,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomComboBox.CopySelection"
+      ],
+      "native_sha256": "acfccbc342282d1dd6fda478807ef565868c8a5ea571640e152a63596642bf63",
+      "open_bindings": [
+        {
+          "compiled": 4702724,
+          "compiled_names": [
+            "tntstdctrls.ttntcustomcombobox.getitems"
+          ],
+          "kind": "relative_branch",
+          "native": 9299732,
+          "native_names": [
+            "TntStdCtrls.TTntComboBox.GetItems"
+          ],
+          "offset": 20
+        },
+        {
+          "compiled": 4700116,
+          "compiled_names": [
+            "tntstdctrls.tntcombobox_copyselection"
+          ],
+          "kind": "relative_branch",
+          "native": 9297124,
+          "native_names": [
+            "TntStdCtrls.sub_008DDCE4"
+          ],
+          "offset": 28
+        }
+      ],
+      "size": 35,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.CopySelection",
+      "va": 9299900
+    },
+    {
+      "compiled_va": 4702104,
+      "declaration": "procedure TTntCustomComboBox.DestroyWnd;",
+      "native_bound": 9299234,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.TTntCustomComboBox.DestroyWnd"
+      ],
+      "native_sha256": "1ffe3f3fba9c02050a2c30d0f08a2cd0584549028399d3f058471d93ad3398b1",
+      "open_bindings": [
+        {
+          "compiled": 4702724,
+          "compiled_names": [
+            "tntstdctrls.ttntcustomcombobox.getitems"
+          ],
+          "kind": "relative_branch",
+          "native": 9299732,
+          "native_names": [
+            "TntStdCtrls.TTntComboBox.GetItems"
+          ],
+          "offset": 53
+        },
+        {
+          "compiled": 4698316,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_beforeinherited_destroywnd"
+          ],
+          "kind": "relative_branch",
+          "native": 9295324,
+          "native_names": [
+            "TntStdCtrls.sub_008DD5DC"
+          ],
+          "offset": 68
+        },
+        {
+          "compiled": 4721856,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_setstoredtext"
+          ],
+          "kind": "relative_branch",
+          "native": 9316868,
+          "native_names": [
+            "TntControls.sub_008E2A04"
+          ],
+          "offset": 85
+        }
+      ],
+      "size": 122,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.DestroyWnd",
+      "va": 9299112
+    },
+    {
+      "compiled_va": 4698316,
+      "declaration": "procedure TntCombo_BeforeInherited_DestroyWnd(Combo: TCustomComboBox;",
+      "native_bound": 9295469,
+      "native_chunks": [
+        {
+          "end": 9295469,
+          "start": 9295324
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.sub_008DD5DC"
+      ],
+      "native_sha256": "fd94b8025b33099c919ea791070780ad374f11e1ab2610940c1a866723e97536",
+      "open_bindings": [
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 29
+        },
+        {
+          "compiled": 4721956,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_gettext"
+          ],
+          "kind": "relative_branch",
+          "native": 9316968,
+          "native_names": [
+            "TntControls.sub_008E2A68"
+          ],
+          "offset": 44
+        },
+        {
+          "compiled": 4661532,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9258540,
+          "native_names": [],
+          "offset": 73
+        },
+        {
+          "compiled": 4665836,
+          "compiled_names": [
+            "tntclasses.ttntstrings.create"
+          ],
+          "kind": "relative_branch",
+          "native": 9262844,
+          "native_names": [
+            "TntClasses.TTntStringList.Create"
+          ],
+          "offset": 78
+        }
+      ],
+      "size": 145,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCombo_BeforeInherited_DestroyWnd",
+      "va": 9295324
+    },
+    {
+      "compiled_va": 4699984,
+      "declaration": "procedure TntCombo_DropDown_PreserveSelection(Combo: TCustomComboBox);",
+      "native_bound": 9297116,
+      "native_chunks": [
+        {
+          "end": 9297116,
+          "start": 9296992
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.sub_008DDC60"
+      ],
+      "native_sha256": "c01afc547c8f01c4394fab0b7000434cd359a86b40c022db13cadc4caf0b3639",
+      "open_bindings": [
+        {
+          "compiled": 4721956,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_gettext"
+          ],
+          "kind": "relative_branch",
+          "native": 9316968,
+          "native_names": [
+            "TntControls.sub_008E2A68"
+          ],
+          "offset": 30
+        },
+        {
+          "compiled": 4699216,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_getselstart"
+          ],
+          "kind": "relative_branch",
+          "native": 9296224,
+          "native_names": [
+            "TntStdCtrls.sub_008DD960"
+          ],
+          "offset": 37
+        },
+        {
+          "compiled": 4699528,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_getsellength"
+          ],
+          "kind": "relative_branch",
+          "native": 9296536,
+          "native_names": [
+            "TntStdCtrls.sub_008DDA98"
+          ],
+          "offset": 46
+        },
+        {
+          "compiled": 4722324,
+          "compiled_names": [
+            "tntcontrols.tntcontrol_settext"
+          ],
+          "kind": "relative_branch",
+          "native": 9317336,
+          "native_names": [
+            "TntControls.sub_008E2BD8"
+          ],
+          "offset": 67
+        },
+        {
+          "compiled": 4699372,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_setselstart"
+          ],
+          "kind": "relative_branch",
+          "native": 9296380,
+          "native_names": [
+            "TntStdCtrls.sub_008DD9FC"
+          ],
+          "offset": 76
+        },
+        {
+          "compiled": 4699628,
+          "compiled_names": [
+            "tntstdctrls.tntcombo_setsellength"
+          ],
+          "kind": "relative_branch",
+          "native": 9296636,
+          "native_names": [
+            "TntStdCtrls.sub_008DDAFC"
+          ],
+          "offset": 85
+        }
+      ],
+      "size": 124,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCombo_DropDown_PreserveSelection",
+      "va": 9296992
+    },
+    {
+      "compiled_va": 4700972,
+      "declaration": "procedure TntCombo_AutoSearchKeyPress(Combo: TCustomComboBox;",
+      "native_bound": 9298384,
+      "native_chunks": [],
+      "native_sha256": "be1745d40c5ee462d154d88a597da75f4904f4135db88f09a795644a1a390453",
+      "size": 404,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCombo_AutoSearchKeyPress",
+      "va": 9297980
+    },
+    {
+      "compiled_va": 4701376,
+      "declaration": "procedure TntCombo_AutoCompleteKeyPress(Combo: TCustomComboBox;",
+      "native_bound": 9298786,
+      "native_chunks": [
+        {
+          "end": 9298736,
+          "start": 9298384
+        },
+        {
+          "end": 9298770,
+          "start": 9298743
+        }
+      ],
+      "native_sha256": "39f12b0c093da56420b7877b1f626c16e3d57ad35ea2351832518b7815b51907",
+      "size": 402,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCombo_AutoCompleteKeyPress",
+      "va": 9298384
+    }
+  ]
+}
