@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Свежий Delphi MAP и совпадение полных веток `finally` подтвердили 436 байтов трёх именованных методов VCL, включая 44 байта вне фиксированного индекса. [Доказательства](../decomp/experiments/vcl-named-finally-20261119/README.md).
+
 19 ноября 2026. Свежий MAP и две вложенные ветки `finally` подтвердили 328 байтов `TMetafile.WriteWMFStream`, включая 39 байтов вне фиксированного индекса. [Доказательства](../decomp/experiments/vcl-metafile-wmf-20261119/README.md).
 
 19 ноября 2026. Свежий MAP и точный вызов `WriteStream` подтвердили два метода записи `TBitmap` на 16 байтов. [Доказательства](../decomp/experiments/vcl-bitmap-assign-stream-20261119/README.md).

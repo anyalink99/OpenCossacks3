@@ -1,0 +1,64 @@
+{
+  "bodies": [
+    {
+      "native_chunks": [
+        {
+          "end": 4417283,
+          "start": 4417108
+        },
+        {
+          "end": 4417296,
+          "start": 4417290
+        }
+      ],
+      "native_sha256": "93ed7239e09ae8b688c0b3d4ae1579f1637f299b3d9792e64b6bf19109e4dd6d",
+      "size": 188,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.UpdateDIBColorTable",
+      "va": 4417108,
+      "native_upper": 4417296,
+      "native_padding": "",
+      "declaration": "procedure UpdateDIBColorTable(DIBHandle: HBITMAP; Pal: HPalette;"
+    },
+    {
+      "native_chunks": [
+        {
+          "end": 4429155,
+          "start": 4429080
+        },
+        {
+          "end": 4429199,
+          "start": 4429185
+        }
+      ],
+      "native_sha256": "80678cc9f3a1114b6eebe500739b1ab1b723fbd1e0f0b3f54388db56b1920542",
+      "size": 119,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPatternManager.FreePatterns",
+      "va": 4429080,
+      "native_upper": 4429200,
+      "native_padding": "90",
+      "declaration": "procedure TPatternManager.FreePatterns;"
+    },
+    {
+      "native_chunks": [
+        {
+          "end": 4801817,
+          "start": 4801704
+        },
+        {
+          "end": 4801833,
+          "start": 4801824
+        }
+      ],
+      "native_sha256": "0a94b949b489b8338c9d978ba96c835e7b824eb5f19ce8206a81450e32dcc3cc",
+      "size": 129,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockZone.SetControlName",
+      "va": 4801704,
+      "native_upper": 4801836,
+      "native_padding": "8d4000",
+      "declaration": "function TDockZone.SetControlName(const Value: string): Boolean;"
+    }
+  ]
+}
