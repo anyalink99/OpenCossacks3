@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import threading
@@ -111,7 +112,25 @@ def expanded_manifest_digest(root, head, parts, signatures, raw, verified):
     return verified[key]
 
 
-def working_snapshot(root, head, tracked, timings, phase, verified=None):
+def snapshot_file(root, name, checked):
+    """Check every leaf and its ancestors. Directory checks expire after each scan."""
+    relative = Path(name)
+    require(relative.parts and not relative.anchor and '..' not in relative.parts, 'Unsafe input path')
+    target = root / relative
+    path = target
+    while path not in checked:
+        info = path.lstat()
+        require(not stat.S_ISLNK(info.st_mode) and not (getattr(info, 'st_file_attributes', 0) & 0x400),
+                'Linked input: ' + name)
+        if path != target:
+            checked.add(path)
+        if path == root:
+            break
+        path = path.parent
+    return target
+
+
+def working_snapshot(root, head, tracked, timings, phase, verified=None, blob_ids=None):
     """Hash actual bytes, including compiler/libs. Do not trust size or mtime."""
     result = {}
     checked = set()
@@ -122,19 +141,26 @@ def working_snapshot(root, head, tracked, timings, phase, verified=None):
     directory = prefix + legacy.manifest.DIRECTORY + '/'
     with timings.span(phase, files=len(tracked)):
         for name, identity in tracked.items():
-            data = legacy.old.safe_file(root, name, checked).read_bytes()
+            data = snapshot_file(root, name, checked).read_bytes()
             if name in legacy.old.DOCS:
                 continue
-            actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
-            require(actual == identity, 'Worker input differs from committed snapshot: ' + name)
-            result[name] = sha(data)
+            digest = sha(data)
+            # Only a prior full Git check in this pool populates this mapping.
+            # A different worker still has to reproduce the SHA-256 from fresh bytes.
+            if blob_ids is None or blob_ids.get(digest) != identity:
+                blob = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0')
+                blob.update(data)
+                require(blob.hexdigest() == identity, 'Worker input differs from committed snapshot: ' + name)
+                if blob_ids is not None:
+                    blob_ids[digest] = identity
+            result[name] = digest
             if name == index or name.startswith(directory):
                 parts[name[len(prefix):]] = data
                 signatures.append((name, identity, result[name]))
         project = root / 'decomp/recovered/project.json'
         if project.exists():
             name = 'decomp/recovered/project.json'
-            raw = legacy.old.safe_file(root, name, checked).read_bytes()
+            raw = snapshot_file(root, name, checked).read_bytes()
             if index in tracked:
                 result[name] = expanded_manifest_digest(root, head, parts, signatures, raw,
                                                        verified if verified is not None else {})

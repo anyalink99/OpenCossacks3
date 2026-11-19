@@ -40,7 +40,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
         suites = (*legacy.TESTS, EARLY[-1], 'decomp/experiments/validation-process-123/test_process.py',
                   HERE.relative_to(ROOT).as_posix() + '/test_iteration.py',
                   HERE.relative_to(ROOT).as_posix() + '/test_proof_queue.py', 'tools/test_recovery_knowledge.py',
-                  'decomp/experiments/validation-phase-timings/test_phases.py')
+                  'decomp/experiments/validation-phase-timings/test_phases.py',
+                  'decomp/experiments/snapshot-audit-711/test_audit.py')
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)

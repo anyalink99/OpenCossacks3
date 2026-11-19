@@ -131,6 +131,7 @@ class Workers:
             self.toolchain, self.toolchain_error = None, str(error)
         self.snapshot_lock = threading.Lock()
         self.verified_manifests = {}
+        self.verified_blob_ids = {}
         self.before = self.snapshot(self.root, head, self.tracked, 'parent_snapshot_hash')
         self.store_lock = threading.Lock()
 
@@ -138,7 +139,8 @@ class Workers:
         # Concurrent whole-tree scans contend on Windows. Other lanes may
         # compile, set up their checkout or use Git while this scan runs.
         with self.snapshot_lock:
-            return working_snapshot(work, head, tracked, self.timings, phase, self.verified_manifests)
+            return working_snapshot(work, head, tracked, self.timings, phase,
+                                    self.verified_manifests, self.verified_blob_ids)
 
     def path(self, index, script):
         name = 'w' + str(index) if self.mode == 'pool' else 'f-' + sha(script.encode())[:12]
