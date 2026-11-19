@@ -124,14 +124,24 @@ impl BuildState {
         // as a build input (D7 ships design-time PAS files with absent resources).
         let mut pending = generated
             .iter()
-            .filter(|p| matches!(ext(p).as_str(), "pas" | "inc" | "dpr"))
-            .cloned()
+            .filter(|p| matches!(ext(p).as_str(), "pas" | "dpr"))
+            .map(|p| (p.clone(), p.clone()))
             .collect::<Vec<_>>();
         let mut visited = BTreeSet::new();
-        while let Some(path) = pending.pop() {
-            if !visited.insert(path.clone()) {
+        // Keep the old conservative inventory of dependencies of otherwise
+        // unattached includes. Only trace a wildcard when its owner is known.
+        let mut includes = generated.iter().filter(|p| ext(p) == "inc");
+        let mut traced_paths = BTreeSet::new();
+        loop {
+            let next = pending.pop().or_else(|| {
+                let path = includes.find(|p| !traced_paths.contains(*p))?;
+                Some((path.clone(), path.clone()))
+            });
+            let Some((path, unit)) = next else { break };
+            if !visited.insert((path.clone(), unit.clone())) {
                 continue;
             }
+            traced_paths.insert(path.clone());
             let text = String::from_utf8_lossy(&fs::read(&path)?).into_owned();
             let tokens = scan(&text, &path.to_string_lossy())?;
             let mut dependencies = Vec::new();
@@ -140,7 +150,7 @@ impl BuildState {
                     && pair[1].kind == Kind::String
                     && pair[1].value.to_lowercase().ends_with(".pas")
                 {
-                    dependencies.push((pair[1].value.clone(), true));
+                    dependencies.push((pair[1].value.clone(), true, true));
                 }
             }
             for token in tokens.iter().filter(|t| t.kind == Kind::Directive) {
@@ -152,15 +162,28 @@ impl BuildState {
                     command.to_uppercase().as_str(),
                     "I" | "INCLUDE" | "R" | "RESOURCE" | "L" | "LINK"
                 ) {
+                    let resource = matches!(command.to_ascii_uppercase().as_str(), "R" | "RESOURCE");
+                    let basename = if resource {
+                        // DCC keeps the Pascal unit name even inside a textual include.
+                        // Relative lookup across distinct include/resource directories
+                        // requires a search trace to disambiguate.
+                        if name.contains('*') && (ext(&unit) == "inc" || path.parent() != unit.parent()) {
+                            return Ok(None);
+                        }
+                        &unit
+                    } else {
+                        source
+                    };
                     dependencies.push((
                         name.trim()
                             .trim_matches(['\'', '"'])
-                            .replace('*', &source.file_stem().unwrap().to_string_lossy()),
+                            .replace('*', &basename.file_stem().unwrap().to_string_lossy()),
                         matches!(command.to_uppercase().as_str(), "I" | "INCLUDE"),
+                        false,
                     ));
                 }
             }
-            for (name, include) in dependencies {
+            for (name, follow, starts_unit) in dependencies {
                 let target = path.parent().unwrap().join(name.replace('\\', "/"));
                 let Ok(target) = target.canonicalize() else {
                     return Ok(None);
@@ -169,8 +192,9 @@ impl BuildState {
                     return Ok(None);
                 }
                 paths.insert(target.clone());
-                if include {
-                    pending.push(target);
+                if follow {
+                    let declaring_unit = if starts_unit { target.clone() } else { unit.clone() };
+                    pending.push((target, declaring_unit));
                 }
             }
         }
@@ -263,6 +287,43 @@ pub(super) fn compile(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn wildcard_resource_tracks_the_unit_even_when_a_project_resource_exists() -> Result<()> {
+        let root = std::env::temp_dir().join(format!("unit-resource-{}", std::process::id()));
+        for dir in ["cache", "lib", "bin", "source"] {
+            fs::create_dir_all(root.join(dir))?;
+        }
+        fs::write(root.join("project.toml"), "[project]\ncache='cache'\n[compiler]\nexecutable='bin/DCC32.EXE'\nlibrary='lib'\nwine='/usr/bin/true'\n")?;
+        fs::write(root.join("bin/DCC32.EXE"), b"compiler")?;
+        let tc = Toolchain::load(&root, None)?;
+        let cache = tc.root.join("cache");
+        let source = cache.join("Pilot.dpr");
+        fs::write(&source, "program Pilot; uses Panel in '../source/Panel.pas'; begin end.")?;
+        fs::write(tc.root.join("source/Panel.pas"), "unit Panel; interface implementation {$I PanelData.inc} end.")?;
+        fs::write(tc.root.join("source/PanelData.inc"), "{$R *.res}")?;
+        fs::write(tc.root.join("source/PanelData.res"), b"wrong include basename")?;
+        fs::write(tc.root.join("source/Pilot.res"), b"wrong")?;
+        fs::write(cache.join("Standalone.inc"), "{$R ../source/Extra.res}")?;
+        let extra = tc.root.join("source/Extra.res");
+        fs::write(&extra, b"extra")?;
+        let resource = tc.root.join("source/Panel.res");
+        assert!(BuildState::inputs(&tc, &source, &cache)?.is_none());
+        fs::write(&resource, b"panel")?;
+        let before = BuildState::inputs(&tc, &source, &cache)?.unwrap();
+        assert!(before.contains_key(&resource.canonicalize()?));
+        assert!(before.contains_key(&extra.canonicalize()?));
+        let mut saved = state();
+        saved.inputs = before;
+        fs::write(tc.root.join("source/Pilot.res"), b"unrelated edit")?;
+        let unchanged = BuildState::inputs(&tc, &source, &cache)?.unwrap();
+        assert!(matches!(saved.plan(&unchanged, &saved.outputs), Plan::Reuse));
+        fs::write(&resource, b"other")?;
+        let changed = BuildState::inputs(&tc, &source, &cache)?.unwrap();
+        assert!(matches!(saved.plan(&changed, &saved.outputs), Plan::Rebuild));
+        fs::remove_dir_all(root)?;
+        Ok(())
+    }
 
     fn state() -> BuildState {
         BuildState {

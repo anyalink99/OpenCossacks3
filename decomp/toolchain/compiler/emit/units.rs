@@ -2,6 +2,38 @@ use super::*;
 use serde::Serialize;
 use std::{fs, path::PathBuf};
 
+fn unit_directives(settings: &Value) -> String {
+    // Preserve the workbench defaults for unconfigured switches. Delphi applies
+    // repeated switches from left to right; an explicit unit directive wins over the CLI.
+    let mut switches = [b'O', b'R', b'Q', b'B'].map(|key| (key, b'-'));
+    let mut alignment = "A8".to_owned();
+    for flag in array(&settings["compiler"], "flags").iter().filter_map(Value::as_str) {
+        let Some(option) = flag.strip_prefix("-$") else { continue };
+        let option = option.to_ascii_uppercase();
+        if matches!(option.as_str(), "A+" | "A-" | "A1" | "A2" | "A4" | "A8") {
+            alignment = option;
+        } else if let [key, sign @ (b'+' | b'-')] = option.as_bytes() {
+            if let Some((_, value)) = switches.iter_mut().find(|(name, _)| name == key) {
+                *value = *sign;
+            }
+        }
+    }
+    let mut result = String::new();
+    for (key, sign) in switches {
+        result.push_str(&format!("{{${}{}}}", char::from(key), char::from(sign)));
+    }
+    result.push_str(&format!("{{${alignment}}}"));
+    result
+}
+
+#[test]
+fn ordered_directives_preserve_defaults_and_apply_the_last_value() {
+    assert_eq!(unit_directives(&json!({})), "{$O-}{$R-}{$Q-}{$B-}{$A8}");
+    assert_eq!(unit_directives(&json!({"compiler":{"flags":[
+        "-B", "-$O+", "-$o-", "-$B+", "-$Q+", "-$R-", "-$R+", "-$A-", "-$A4"
+    ]}})), "{$O-}{$R+}{$Q+}{$B+}{$A4}");
+}
+
 #[derive(Default, Clone)]
 struct Unit {
     name: String,
@@ -587,11 +619,7 @@ impl Emitter<'_> {
                 .collect::<BTreeSet<_>>();
             let mut text = vec![
                 format!("unit {};", unit.name),
-                if array(&self.project.settings["compiler"], "flags").iter().any(|f| f.as_str() == Some("-$O+")) {
-                    "{$O+}{$R-}{$Q-}{$B-}{$A8}".into()
-                } else {
-                    "{$O-}{$R-}{$Q-}{$B-}{$A8}".into()
-                },
+                unit_directives(&self.project.settings),
                 "interface".into(),
             ];
             if !interface_uses.is_empty() {

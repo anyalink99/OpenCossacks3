@@ -1,0 +1,35 @@
+{
+  "dcc_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "cases": [
+    {
+      "flags": [
+        "-$O+",
+        "-$O-",
+        "-$R-",
+        "-$R+",
+        "-$Q+",
+        "-$B+",
+        "-$A8",
+        "-$A1"
+      ],
+      "resource": "UNIT",
+      "switch_mask_and_record_size": "14 5"
+    },
+    {
+      "flags": [
+        "-$O-",
+        "-$O+",
+        "-$R+",
+        "-$R-",
+        "-$Q-",
+        "-$B-",
+        "-$A1",
+        "-$A4"
+      ],
+      "resource": "EDIT",
+      "switch_mask_and_record_size": "1 8"
+    }
+  ],
+  "missing_declaring_unit_resource_refused": true,
+  "nested_include_resource": "UNIT"
+}

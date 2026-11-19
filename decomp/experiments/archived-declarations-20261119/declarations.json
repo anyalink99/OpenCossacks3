@@ -1,0 +1,41 @@
+{
+  "TBasicAction": {
+    "name": "TBasicAction",
+    "form": "class(TComponent)",
+    "members": [
+      "private",
+      "FActionComponent: TComponent;",
+      "FOnChange: TNotifyEvent;",
+      "FOnExecute: TNotifyEvent;",
+      "FOnUpdate: TNotifyEvent;",
+      "procedure SetActionComponent(const Value: TComponent);",
+      "protected",
+      "FClients: TList;",
+      "procedure Change; virtual;",
+      "procedure SetOnExecute(Value: TNotifyEvent); virtual;",
+      "property OnChange: TNotifyEvent read FOnChange write FOnChange;",
+      "procedure Notification(AComponent: TComponent; Operation: TOperation); override;",
+      "public",
+      "constructor Create(AOwner: TComponent); override;",
+      "destructor Destroy; override;",
+      "function HandlesTarget(Target: TObject): Boolean; virtual;",
+      "procedure UpdateTarget(Target: TObject); virtual;",
+      "procedure ExecuteTarget(Target: TObject); virtual;",
+      "function Execute: Boolean; dynamic;",
+      "procedure RegisterChanges(Value: TBasicActionLink);",
+      "procedure UnRegisterChanges(Value: TBasicActionLink);",
+      "function Update: Boolean; virtual;",
+      "property ActionComponent: TComponent read FActionComponent write SetActionComponent;",
+      "property OnExecute: TNotifyEvent read FOnExecute write SetOnExecute;",
+      "property OnUpdate: TNotifyEvent read FOnUpdate write FOnUpdate;"
+    ]
+  },
+  "TCell": {
+    "name": "TCell",
+    "form": "packed record",
+    "members": [
+      "A, B, C: Integer;",
+      "Dirty: Boolean;"
+    ]
+  }
+}

@@ -62,6 +62,9 @@ def main(argv=None):
     archive.add_argument('options',nargs=argparse.REMAINDER)
     vcl=commands.add_parser('vcl-receipt',help='Trace Delphi inputs and repeat the six installed Forms/Graphics proofs')
     vcl.add_argument('options',nargs=argparse.REMAINDER)
+    decl=commands.add_parser('emit-declaration',help='Emit an ordered Pascal declaration for an archive carrier')
+    decl.add_argument('spec',type=Path)
+    decl.add_argument('name')
     first=commands.add_parser('prepare-bindings',help='Preview verified VCL bindings and their byte yield before strict trials')
     first.add_argument('--forecast',type=Path,required=True)
     first.add_argument('--carrier',type=Path,required=True)
@@ -132,6 +135,10 @@ def main(argv=None):
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         from recovery_vcl_receipt import main as vcl_receipt
         return vcl_receipt(args.options)
+    if args.action=='emit-declaration':
+        from recovery_declaration import emit
+        print(emit(json.loads(args.spec.read_bytes())[args.name]))
+        return 0
     if args.action=='prepare-bindings':
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         from recovery_prebind import run as prepare_bindings
