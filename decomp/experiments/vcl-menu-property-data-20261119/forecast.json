@@ -1,0 +1,332 @@
+{
+  "bodies": [
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4466075,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718575,
+        "native_vmt": 4718132,
+        "property": "Checked",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [
+        {
+          "end": 4731690,
+          "start": 4731608
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "caca7545b8afa25dc7278e6b56c94b4ad65e8f79c96ada1c848162efab098f3c",
+      "native_upper": 4731692,
+      "size": 82,
+      "source": {
+        "declaration": "procedure TMenuItem.SetChecked(Value: Boolean);",
+        "end_line": 1642,
+        "file": "Menus.pas",
+        "first_line": 1630
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetChecked",
+      "va": 4731608
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4466183,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718683,
+        "native_vmt": 4718132,
+        "property": "Enabled",
+        "property_type": [
+          3,
+          "Boolean"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [
+        {
+          "end": 4731811,
+          "start": 4731692
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "036de3234e1eaf8647e686dac8c55eb0da55979c7400442b9ba9242ae0bfaad4",
+      "native_upper": 4731812,
+      "size": 119,
+      "source": {
+        "declaration": "procedure TMenuItem.SetEnabled(Value: Boolean);",
+        "end_line": 1659,
+        "file": "Menus.pas",
+        "first_line": 1642
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetEnabled",
+      "va": 4731692
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4465976,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718476,
+        "native_vmt": 4718132,
+        "property": "Bitmap",
+        "property_type": [
+          7,
+          "TBitmap"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "bb7e04283514b5d603d00eba9ba429046d6f2f42f08ad067684ce1ffd736a04c",
+      "native_upper": 4733224,
+      "size": 49,
+      "source": {
+        "declaration": "procedure TMenuItem.SetBitmap(Value: TBitmap);",
+        "end_line": 1893,
+        "file": "Menus.pas",
+        "first_line": 1886
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetBitmap",
+      "va": 4733172
+    },
+    {
+      "dispatch": {
+        "class_name": "TMenuItem",
+        "compiled_cell": 4466109,
+        "compiled_vmt": 4465632,
+        "index": -2147483648,
+        "native_cell": 4718609,
+        "native_vmt": 4718132,
+        "property": "SubMenuImages",
+        "property_type": [
+          7,
+          "TCustomImageList"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 172
+      },
+      "native_chunks": [
+        {
+          "end": 4734306,
+          "start": 4734248
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "e6492f93b8695f2e63f837497f8a5b133878513871f98502cfc3dcd2ec744242",
+      "native_upper": 4734308,
+      "size": 58,
+      "source": {
+        "declaration": "procedure TMenuItem.SetSubMenuImages(Value: TCustomImageList);",
+        "end_line": 2059,
+        "file": "Menus.pas",
+        "first_line": 2047
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetSubMenuImages",
+      "va": 4734248
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_cell": 4467202,
+        "compiled_vmt": 4466936,
+        "index": -2147483648,
+        "native_cell": 4719702,
+        "native_vmt": 4719436,
+        "property": "Images",
+        "property_type": [
+          7,
+          "TCustomImageList"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 96
+      },
+      "native_chunks": [
+        {
+          "end": 4739110,
+          "start": 4739052
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "17f1165426f644ead41349d6c91b45b6ef8c5bb9f18181a135adcf15822aea13",
+      "native_upper": 4739112,
+      "size": 58,
+      "source": {
+        "declaration": "procedure TMenu.SetImages(Value: TCustomImageList);",
+        "end_line": 2843,
+        "file": "Menus.pas",
+        "first_line": 2831
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.SetImages",
+      "va": 4739052
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_cell": 4467045,
+        "compiled_vmt": 4466936,
+        "index": -2147483648,
+        "native_cell": 4719545,
+        "native_vmt": 4719436,
+        "property": "AutoHotkeys",
+        "property_type": [
+          3,
+          "TMenuAutoFlag"
+        ],
+        "role": "get",
+        "unit": "Menus",
+        "width": 96
+      },
+      "native_chunks": [
+        {
+          "end": 4740182,
+          "start": 4740168
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "5b84b1e4ca1e4c9fa79b034c2fc5e64ea70d23bb5443d9b7173dd33f902a95a6",
+      "native_upper": 4740184,
+      "size": 14,
+      "source": {
+        "declaration": "function TMenu.GetAutoHotkeys: TMenuAutoFlag;",
+        "end_line": 3066,
+        "file": "Menus.pas",
+        "first_line": 3061
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.GetAutoHotkeys",
+      "va": 4740168
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_cell": 4467049,
+        "compiled_vmt": 4466936,
+        "index": -2147483648,
+        "native_cell": 4719549,
+        "native_vmt": 4719436,
+        "property": "AutoHotkeys",
+        "property_type": [
+          3,
+          "TMenuAutoFlag"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 96
+      },
+      "native_chunks": [
+        {
+          "end": 4740200,
+          "start": 4740184
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "745f4c4ec9f9f13ff57f034b73923b4bc8d7101ee92b47a1e2f89eba17abb573",
+      "native_upper": 4740200,
+      "size": 16,
+      "source": {
+        "declaration": "procedure TMenu.SetAutoHotkeys(const Value: TMenuAutoFlag);",
+        "end_line": 3071,
+        "file": "Menus.pas",
+        "first_line": 3066
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.SetAutoHotkeys",
+      "va": 4740184
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_cell": 4467083,
+        "compiled_vmt": 4466936,
+        "index": -2147483648,
+        "native_cell": 4719583,
+        "native_vmt": 4719436,
+        "property": "AutoLineReduction",
+        "property_type": [
+          3,
+          "TMenuAutoFlag"
+        ],
+        "role": "get",
+        "unit": "Menus",
+        "width": 96
+      },
+      "native_chunks": [
+        {
+          "end": 4740214,
+          "start": 4740200
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "337ba84a113521ba998ee558298c2480ce98b1366b521096ee2028e3ea2803fb",
+      "native_upper": 4740216,
+      "size": 14,
+      "source": {
+        "declaration": "function TMenu.GetAutoLineReduction: TMenuAutoFlag;",
+        "end_line": 3076,
+        "file": "Menus.pas",
+        "first_line": 3071
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.GetAutoLineReduction",
+      "va": 4740200
+    },
+    {
+      "dispatch": {
+        "class_name": "TMainMenu",
+        "compiled_cell": 4467087,
+        "compiled_vmt": 4466936,
+        "index": -2147483648,
+        "native_cell": 4719587,
+        "native_vmt": 4719436,
+        "property": "AutoLineReduction",
+        "property_type": [
+          3,
+          "TMenuAutoFlag"
+        ],
+        "role": "set",
+        "unit": "Menus",
+        "width": 96
+      },
+      "native_chunks": [
+        {
+          "end": 4740232,
+          "start": 4740216
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "e1835a615d239ec56e6c0cd416e6bb420c7818f26206839fd96a2b4e6c671e73",
+      "native_upper": 4740232,
+      "size": 16,
+      "source": {
+        "declaration": "procedure TMenu.SetAutoLineReduction(const Value: TMenuAutoFlag);",
+        "end_line": 3083,
+        "file": "Menus.pas",
+        "first_line": 3076
+      },
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.SetAutoLineReduction",
+      "va": 4740216
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Таблицы флагов Win32, данные `dwPlatformId`, класс `TBitmap` и полный replay `FreeNotification` подтвердили девять методов меню на 426 байтов. [Перечень и доказательства](../decomp/experiments/vcl-menu-property-data-20261119/README.md).
+
 19 ноября 2026. Свежая сборка, опубликованные свойства и независимые привязки таблиц, исключений и уведомления подтвердили десять тел на 962 байта. [Перечень и доказательства](../decomp/experiments/vcl-property-constants-20261119/README.md).
 
 19 ноября 2026. Опубликованные свойства Delphi, три свежих MAP и полные CFG подтвердили сто методов SynEdit и VCL на 2 985 уникальных байтов. [SynEdit](../decomp/experiments/synedit-published-accessors-20261119/README.md) · [Контролы](../decomp/experiments/vcl-published-accessors-20261119/README.md) · [Меню](../decomp/experiments/vcl-menu-published-accessors-20261119/README.md).
