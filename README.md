@@ -15,6 +15,12 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 Опубликованный checkpoint17 ноября:1 137 784 байта. Учтён весь файл,
 включая данные, метаданные, ресурсы и неизвестные остатки; сборка остаётся смешанной.
 
+[Карта покрытия EXE](decomp/experiments/semantic-coverage-map/index.html) показывает восстановленные байты по подсистемам и смещениям в файле. Скачайте HTML и откройте его в браузере. Чтобы обновить карту по запросу, запустите из корня настроенного проекта:
+
+```powershell
+python decomp/experiments/semantic-coverage-map/build.py .local/coverage-map --snapshot decomp/experiments/semantic-coverage-map/index.html
+```
+
 Этап ds/TDS и TX64 добавил **55 уникальных тел /4166 байт** в основной сборке.
 Результат общего checkpoint сохраняется в локальном guarded receipt.
 Source-edit и engine runtime нового этапа pending; ограниченный CPU fixture пройден.
