@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import json
+import re
 
 from dependencies import Evidence
 from snapshot import Snapshot, datasets, decision, selector
@@ -151,23 +152,30 @@ def main():
     ap.add_argument('--order', choices=('dependencies','selector','carrier'), default='dependencies',
                     help='Show both ranks and the binding analysis in the requested order')
     ap.add_argument('--json', action='store_true', help='Include each body, target pair and decoded storage access')
+    ap.add_argument('--run-id', help='Saved carrier directory name for carrier order')
+    ap.add_argument('--receipt', help='Expected SHA256 of that producer receipt')
     args = ap.parse_args()
     if args.limit < 1:
         ap.error('limit must be positive')
+    if bool(args.run_id)!=bool(args.receipt) or (args.run_id and
+            (args.order!='carrier' or not re.fullmatch(r'[a-f0-9]{32}',args.run_id))):
+        ap.error('Use --order carrier with a run ID and its receipt SHA256')
     snap = Snapshot(decision(args.snapshot))
     plans, inputs = rank_dependencies(snap, snap.ranking())
     if args.order == 'carrier':
         from refusal_review import review, carrier_priority
         from vcl_trial_replay import RUN, RECEIPT
         names = [b['symbol'] for p in plans for b in p['bodies']]
-        diagnostic = review(names,args.snapshot,RUN,RECEIPT,snap=snap)
+        run=RUN.parent/args.run_id if args.run_id else RUN
+        diagnostic = review(names,args.snapshot,run,args.receipt or RECEIPT,snap=snap,diagnose_storage=True)
         by_symbol = {r['symbol']:r for r in diagnostic['cases']}
         for p in plans:
             rows = [by_symbol[b['symbol']] for b in p['bodies'] if b['symbol'] in by_symbol
                     and by_symbol[b['symbol']]['va']==b['va']]
             p['carrier'] = carrier_priority(rows)
             p['carrier']['checks'] = [dict(symbol=r['symbol'],action=r['action'],next_check=r['next_check'],
-                                           last_recorded_obstacle=r['last_recorded_obstacle'],witness=r['witness']) for r in rows]
+                                           last_recorded_obstacle=r['last_recorded_obstacle'],witness=r['witness'],
+                                           storage_diagnostic=r.get('storage_diagnostic')) for r in rows]
             p['dependency_rank'] = p['rank']
         plans.sort(key=lambda p:(-p['plan']['review_bytes'],-p['carrier']['witnessed'],-p['carrier']['named'],
                                  -p['carrier']['named_bytes'],p['dependency_rank']))

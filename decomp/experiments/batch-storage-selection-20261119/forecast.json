@@ -1,0 +1,370 @@
+{
+  "recorded": "2026-11-19T04:23:06.141500+02:00",
+  "refs": {
+    "head": "d6a267c462bd6e52711ecf2ef5ceee847496a9b5",
+    "remote_main": "75bdc9a951fa13e59601b5e21c08deadaa8cb566",
+    "coordination": "7d5a2ce2bedfb2a7b168f35f12f3263c813edcfe",
+    "archive": "decomp/experiments/official-vcl-142/excluded.json"
+  },
+  "rule": "50-100 total bytes on VCL142. First by current selector, first nonoverlapping by dependency rank. Same harness and fresh carrier per family. Clock separately from first work on that family through final strict verdict, including refused attempts and engineering time. Report shared harness and installation separately.",
+  "eligible": 42,
+  "pool": [
+    {
+      "storage": 9387136,
+      "selector": 30,
+      "dependency": 3,
+      "bytes": 63
+    },
+    {
+      "storage": 9437184,
+      "selector": 1,
+      "dependency": 11,
+      "bytes": 71
+    },
+    {
+      "storage": 9387324,
+      "selector": 25,
+      "dependency": 20,
+      "bytes": 90
+    },
+    {
+      "storage": 9424244,
+      "selector": 28,
+      "dependency": 21,
+      "bytes": 77
+    },
+    {
+      "storage": 9385308,
+      "selector": 31,
+      "dependency": 22,
+      "bytes": 59
+    },
+    {
+      "storage": 9386740,
+      "selector": 23,
+      "dependency": 27,
+      "bytes": 100
+    },
+    {
+      "storage": 9437180,
+      "selector": 33,
+      "dependency": 28,
+      "bytes": 53
+    },
+    {
+      "storage": 9437312,
+      "selector": 24,
+      "dependency": 29,
+      "bytes": 96
+    },
+    {
+      "storage": 9437316,
+      "selector": 26,
+      "dependency": 30,
+      "bytes": 90
+    },
+    {
+      "storage": 9437152,
+      "selector": 32,
+      "dependency": 31,
+      "bytes": 59
+    },
+    {
+      "storage": 6222832,
+      "selector": 8,
+      "dependency": 36,
+      "bytes": 55
+    },
+    {
+      "storage": 5320408,
+      "selector": 29,
+      "dependency": 37,
+      "bytes": 76
+    },
+    {
+      "storage": 9437248,
+      "selector": 27,
+      "dependency": 40,
+      "bytes": 87
+    }
+  ],
+  "families": [
+    {
+      "arm": "selector",
+      "storage_va": 9437184,
+      "plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [],
+        "one_away_bodies": 0,
+        "one_away_bytes": 0,
+        "best_binding": null,
+        "review_bytes": 0,
+        "nearest_path": [
+          0,
+          2
+        ],
+        "previous_rank": 1
+      },
+      "bodies": [
+        {
+          "va": 4581384,
+          "symbol": "ComCtrls.InitToolMenuKeyHooks",
+          "size": 36,
+          "bindings": [
+            {
+              "compiled": 4220084,
+              "native": 4227652,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.GetCurrentThreadId"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222540,
+              "native": 4230692,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.SetWindowsHookEx"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4656432,
+              "native": 4581244,
+              "statuses": [
+                "candidate"
+              ],
+              "names": [
+                "ComCtrls.ToolMenuKeyMsgHook"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4581402,
+                  "effect": "address",
+                  "access_bytes": null
+                }
+              ]
+            },
+            {
+              "compiled": 5008160,
+              "native": 9437184,
+              "statuses": [
+                "candidate"
+              ],
+              "names": [
+                "ToolMenuKeyHook"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4581386,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4581415,
+                  "effect": "write",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            }
+          ],
+          "open_count": 2,
+          "blocked": false,
+          "unmatched_offsets": [],
+          "differing_observations": false,
+          "conflicting_compiled_targets": []
+        },
+        {
+          "va": 4581420,
+          "symbol": "ComCtrls.ReleaseToolMenuKeyHooks",
+          "size": 35,
+          "bindings": [
+            {
+              "compiled": 4222612,
+              "native": 4230796,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.UnhookWindowsHookEx"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5008136,
+              "native": 9437160,
+              "statuses": [
+                "unresolved"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4581450,
+                  "effect": "write",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "compiled": 5008160,
+              "native": 9437184,
+              "statuses": [
+                "candidate"
+              ],
+              "names": [
+                "ToolMenuKeyHook"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4581422,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4581430,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4581443,
+                  "effect": "write",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            }
+          ],
+          "open_count": 2,
+          "blocked": false,
+          "unmatched_offsets": [],
+          "differing_observations": false,
+          "conflicting_compiled_targets": []
+        }
+      ],
+      "rank": 11
+    },
+    {
+      "arm": "dependencies",
+      "storage_va": 9387136,
+      "plan": {
+        "ready_bytes": 0,
+        "ready_bodies": 0,
+        "one_binding": [
+          {
+            "compiled": 5001584,
+            "native": 9387136,
+            "bodies": 1,
+            "bytes": 63,
+            "consumers": [
+              4681040
+            ],
+            "has_lead": true
+          }
+        ],
+        "one_away_bodies": 1,
+        "one_away_bytes": 63,
+        "best_binding": {
+          "compiled": 5001584,
+          "native": 9387136,
+          "bodies": 1,
+          "bytes": 63,
+          "consumers": [
+            4681040
+          ],
+          "has_lead": true
+        },
+        "review_bytes": 63,
+        "nearest_path": [
+          0,
+          1
+        ],
+        "previous_rank": 30
+      },
+      "bodies": [
+        {
+          "va": 4681040,
+          "symbol": "Forms.TCustomForm.SetWindowState",
+          "size": 63,
+          "bindings": [
+            {
+              "compiled": 4222572,
+              "native": 4230748,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.ShowWindow"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4864556,
+              "native": 4793124,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Controls.TWinControl.GetHandle"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5001584,
+              "native": 9387136,
+              "statuses": [
+                "unresolved"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4681082,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": "eax",
+                  "segment": null,
+                  "scale": 4
+                }
+              ]
+            }
+          ],
+          "open_count": 1,
+          "blocked": false,
+          "unmatched_offsets": [],
+          "differing_observations": false,
+          "conflicting_compiled_targets": []
+        }
+      ],
+      "rank": 3
+    }
+  ]
+}

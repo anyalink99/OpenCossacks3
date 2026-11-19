@@ -1,4 +1,5 @@
 """Exercise the public review command on recorded success, partial refusal and stale inputs."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -10,18 +11,19 @@ from lookup_refusal import HERE, ROOT
 from vcl_trial_replay import RUN, RECEIPT
 
 
-def command(*options, status=0, env=None):
-    proc = subprocess.run([sys.executable,str(ROOT/'tools/recovery.py'),'review-refusals',*options],
+def command(*options, run=RUN, receipt=RECEIPT, status=0, env=None):
+    proc = subprocess.run([sys.executable,str(ROOT/'tools/recovery.py'),'review-refusals',
+                           '--run-id',run.name,'--receipt',receipt,*options],
                           text=True,capture_output=True,env=env,cwd=ROOT)
     assert proc.returncode==status, (proc.stderr,proc.stdout[-1500:])
     return json.loads(proc.stdout or proc.stderr)
 
 
-def partial_resume(rows):
+def partial_resume(rows, carrier, receipt):
     worker = HERE/'refusal_replay_worker.py'
     cases = [dict(symbol=r['symbol'],va=r['va'],entry=r['diagnostic']['compiled_entry'],size=r['size']) for r in rows]
     def run(selection,resume=None):
-        request = dict(cases=selection,run=RUN.name,receipt=RECEIPT,resume=resume)
+        request = dict(cases=selection,run=carrier.name,receipt=receipt,resume=resume)
         result = subprocess.check_output([sys.executable,str(worker)],input=json.dumps(request),text=True)
         return json.loads(result)
     # Break only one caller's proposed identity. Preserve valid evidence for its sibling.
@@ -35,13 +37,15 @@ def partial_resume(rows):
                 verified_after_correction=second['verified_now'],compiler_launches=first['compiler_launches']+second['compiler_launches'])
 
 
-def controls():
+def controls(carrier=RUN, receipt=RECEIPT):
+    from functools import partial
+    review = partial(command,run=carrier,receipt=receipt)
     frozen = json.loads((HERE/'vcl-trial-results.json').read_bytes())
     with TemporaryDirectory(dir=ROOT/'.local') as tmp:
         listing = Path(tmp)/'names.txt'
         names = [r['symbol'] for r in frozen['cases']]
         listing.write_text('\n'.join(names+['Forms.NoSuchArchivedRoutine',names[0]]),encoding='utf-8')
-        result = command('--list',str(listing),'--replay','--from-scenario','missing')
+        result = review('--list',str(listing),'--replay','--from-scenario','missing')
     assert len(result['cases'])==len(names)==18 and len(result['skipped'])==1
     actual = {r['symbol']:r for r in result['cases']}
     for r in frozen['cases']:
@@ -55,16 +59,16 @@ def controls():
     assert first['status']=='passed' and first['verified_now']==['Forms.HintGetMsgHook']
     assert sum(v['via']=='producer scenario' for v in first['bodies'].values())==4
     symbol = 'Forms.HookHintHooks'
-    resumed = command('--symbol',symbol,'--replay','--resume',first['state_sha256'])['strict']
+    resumed = review('--symbol',symbol,'--replay','--resume',first['state_sha256'])['strict']
     assert resumed['verified_now']==[] and resumed['bodies'][symbol]['via']=='resume'
     prior = json.loads((ROOT/'.local/refusal-review/strict'/(resumed['state_sha256']+'.json')).read_bytes())
     assert set(prior['bodies'])==set(first['bodies'])
-    changed = command('--symbol',symbol,'--replay','--resume',resumed['state_sha256'],status=2,
+    changed = review('--symbol',symbol,'--replay','--resume',resumed['state_sha256'],status=2,
                       env={**os.environ,'DCC_REFUSAL_REVIEW_CONTROL':'different'})['strict']
     assert changed['status']=='context changed' and 'compiler_environment_sha256' in changed['reason']
-    bad = command('--symbol',symbol,'--receipt','0'*64,status=2)
+    bad = review('--symbol',symbol,'--receipt','0'*64,status=2)
     assert 'Input differs:' in bad['message']
-    repaired = partial_resume([actual['Forms.HintGetMsgHook'],actual['Graphics.TFont.Create']])
+    repaired = partial_resume([actual['Forms.HintGetMsgHook'],actual['Graphics.TFont.Create']],carrier,receipt)
     return dict(compatible_carrier_rows=len(actual),missing_symbol_isolated=len(result['skipped']),partial_resume_control=repaired,
                 ownership_conflict=wrong['symbol'],partial_scenario_replayed=first['verified_now'],
                 partial_scenario_reused=[s for s,v in first['bodies'].items() if v['via']=='producer scenario'],
@@ -74,4 +78,8 @@ def controls():
 
 
 if __name__=='__main__':
-    print(json.dumps(controls(),indent=2))
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--run-id',default=RUN.name)
+    parser.add_argument('--receipt',default=RECEIPT)
+    args=parser.parse_args()
+    print(json.dumps(controls(RUN.parent/args.run_id,args.receipt),indent=2))

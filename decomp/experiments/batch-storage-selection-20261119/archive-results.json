@@ -1,0 +1,79 @@
+{
+  "producer": "853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458",
+  "results": [
+    {
+      "symbol": "Controls.SetCaptureControl",
+      "compiled": 5001976,
+      "native": 9387796,
+      "storage": "Controls.CaptureControl",
+      "declaration": [
+        {
+          "name": "CaptureControl",
+          "line": 1915,
+          "type": "TControl"
+        }
+      ],
+      "readers": [
+        {
+          "reader": "Controls.GetCaptureControl",
+          "at": 4754646,
+          "basis": "named result returned from relocated cell"
+        }
+      ],
+      "strict": "passed",
+      "wrong_address": "rejected",
+      "source_credit": 0
+    },
+    {
+      "symbol": "Graphics.InitScreenLogPixels",
+      "compiled": 5007516,
+      "native": 9436504,
+      "storage": "Graphics.ScreenLogPixels",
+      "declaration": [
+        {
+          "name": "ScreenLogPixels",
+          "line": 1054,
+          "type": "Integer"
+        }
+      ],
+      "readers": [
+        {
+          "reader": "Graphics.TFont.Create",
+          "at": 4396714,
+          "basis": "named read and source assignment from matching import",
+          "producer": [
+            {
+              "api": "GetDeviceCaps",
+              "store_va": 4428210
+            }
+          ]
+        },
+        {
+          "reader": "Graphics.InitDefFontData",
+          "at": 4428321,
+          "basis": "named read and source assignment from matching import",
+          "producer": [
+            {
+              "api": "GetDeviceCaps",
+              "store_va": 4428210
+            }
+          ]
+        },
+        {
+          "reader": "Graphics.InitDefFontData",
+          "at": 4428381,
+          "basis": "named read and source assignment from matching import",
+          "producer": [
+            {
+              "api": "GetDeviceCaps",
+              "store_va": 4428210
+            }
+          ]
+        }
+      ],
+      "strict": "passed",
+      "wrong_address": "rejected",
+      "source_credit": 0
+    }
+  ]
+}

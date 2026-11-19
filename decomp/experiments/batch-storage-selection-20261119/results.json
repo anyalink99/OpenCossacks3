@@ -1,0 +1,158 @@
+{
+  "forecast_sha256": "080b0149cbcdfbb2e0f573fd8eb16a0cba8e63f4fe78bd0316da2fccb36d79dc",
+  "families": [
+    {
+      "arm": "selector",
+      "bytes": 71,
+      "wall_seconds": 218.94787979125977,
+      "accepted_bytes_per_hour": 1167.401119589208,
+      "compiler_launches": 1,
+      "tool_seconds": 9.647646599987638,
+      "first_work": 1795055319.887865,
+      "accepted": 1795055538.8357449,
+      "proof_attempts": 4,
+      "producer_sha256": "648ad1a018d6c32009e770cc83eeaaf34370abc7e93870addfbac077dcaad924",
+      "passes": [
+        {
+          "receipt_sha256": "667b0343f08b48c0781a5b06cff50efea05df24b99418874bc1596f30e384a0e",
+          "attempted": [
+            "ComCtrls.InitToolMenuKeyHooks",
+            "ComCtrls.ReleaseToolMenuKeyHooks"
+          ],
+          "results": {
+            "ComCtrls.InitToolMenuKeyHooks": {
+              "status": "refused",
+              "error": "unresolved_address_identity: 004c6b20 -> 00900000 (image_memory)",
+              "diagnostic": "corroborated_candidate"
+            },
+            "ComCtrls.ReleaseToolMenuKeyHooks": {
+              "status": "refused",
+              "error": "unresolved_address_identity: 004c6b20 -> 00900000 (image_memory)",
+              "diagnostic": "corroborated_candidate"
+            }
+          }
+        },
+        {
+          "receipt_sha256": "e5828cfd362ef036c1ac13af4fc73b31800d5b32543a4c6b130d386b4f2a8f04",
+          "attempted": [
+            "ComCtrls.InitToolMenuKeyHooks",
+            "ComCtrls.ReleaseToolMenuKeyHooks"
+          ],
+          "results": {
+            "ComCtrls.InitToolMenuKeyHooks": {
+              "status": "passed",
+              "error": null,
+              "diagnostic": null
+            },
+            "ComCtrls.ReleaseToolMenuKeyHooks": {
+              "status": "passed",
+              "error": null,
+              "diagnostic": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "arm": "dependencies",
+      "bytes": 63,
+      "wall_seconds": 48.99192023277283,
+      "accepted_bytes_per_hour": 4629.334774436615,
+      "compiler_launches": 1,
+      "tool_seconds": 6.7251900999835925,
+      "first_work": 1795055553.6418333,
+      "accepted": 1795055602.6337535,
+      "proof_attempts": 2,
+      "producer_sha256": "d81fe5b9caa57e3bc6810d6587b47d74262d5aa1963478626406fab5dc02604d",
+      "passes": [
+        {
+          "receipt_sha256": "b0f20e70c792da0da659311835caf64e231dea8f9727f1657331288c3eae2535",
+          "attempted": [
+            "Forms.TCustomForm.SetWindowState"
+          ],
+          "results": {
+            "Forms.TCustomForm.SetWindowState": {
+              "status": "refused",
+              "error": "unresolved_address_identity: 004c5170 -> 008f3c80 (image_memory)",
+              "diagnostic": "unresolved"
+            }
+          }
+        },
+        {
+          "receipt_sha256": "49c0e1422086b45e99125995ba60e4edb8eabbbf92ae233809c232c4f06797a8",
+          "attempted": [
+            "Forms.TCustomForm.SetWindowState"
+          ],
+          "results": {
+            "Forms.TCustomForm.SetWindowState": {
+              "status": "passed",
+              "error": null,
+              "diagnostic": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "from_forecast_to_last_pass_seconds": 616.4922535419464,
+  "from_forecast_to_last_pass_bytes_per_hour": 782.4915840036217,
+  "shared_review": {
+    "receipt": "f7c86c64250590da3fa0762784f33a8406e8765302d260fcf402912c9dc6c0ff",
+    "report": "98d52305ba9707ebb46792b02a4c75e6142159b9dfa1c6de4ba65b38928b7adf",
+    "strict": {
+      "status": "passed",
+      "state_sha256": "70334be35274abb2424648398f8b1c10bd2c6f4b20d2c3feb22451eea825b308",
+      "bodies": {
+        "Forms.HookHintHooks": {
+          "status": "passed",
+          "via": "producer scenario",
+          "size": 115,
+          "proof_sha256": "4488bc1c1207f3739dce3b5c77f35b0722283da1184e6379985698c083002106"
+        },
+        "Forms.UnhookHintHooks": {
+          "status": "passed",
+          "via": "producer scenario",
+          "size": 92,
+          "proof_sha256": "4388ba57d51d98d723879c7ef6c68a0214ff78c6736ad3a12e7c40039297c3a9"
+        },
+        "Forms.HintGetMsgHook": {
+          "status": "passed",
+          "via": "strict replay",
+          "size": 65,
+          "proof_sha256": "9013477a4bbd6a604f8de6983bf492ed949e8ad4eb6abccb89ada118d82805c5"
+        },
+        "Graphics.InitDefFontData": {
+          "status": "passed",
+          "via": "producer scenario",
+          "size": 95,
+          "proof_sha256": "fea5aa5aec83ee2681dc51485c0d106167021991e312c8f966201f9918fe5ff9"
+        },
+        "Graphics.TFont.Create": {
+          "status": "passed",
+          "via": "producer scenario",
+          "size": 84,
+          "proof_sha256": "82d1a654a00d968c7045d9fb61f9ded18832a5e6b9310f938a82063aedc0a54f"
+        },
+        "Graphics.InitScreenLogPixels": {
+          "status": "passed",
+          "via": "producer scenario",
+          "size": 53,
+          "proof_sha256": "fe14eb85e1ca297d833c7322764b9f2ccdf4047d1f16febdb84ce8220d6d3852"
+        }
+      },
+      "verified_now": [
+        "Forms.HintGetMsgHook"
+      ],
+      "compiler_launches": 0
+    },
+    "diagnoses": {
+      "Forms.HookHintHooks": "corroborated_candidate",
+      "Forms.UnhookHintHooks": "corroborated_candidate",
+      "Forms.HintGetMsgHook": "corroborated_candidate",
+      "Graphics.InitDefFontData": "corroborated_candidate",
+      "Graphics.TFont.Create": "corroborated_candidate",
+      "Graphics.InitScreenLogPixels": "corroborated_reader_candidate",
+      "Controls.SetCaptureControl": "corroborated_reader_candidate"
+    }
+  }
+}

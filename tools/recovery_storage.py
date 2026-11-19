@@ -133,9 +133,21 @@ class Archive:
         self.built=load_pe(artifact(build/output))
         self.entries=map_entries(artifact(build/output.with_suffix('.map')).decode('latin1'),self.built)
         self.sources=receipt['context']['copied_inputs']
-        self.ref=read(D/'reference/delphi7/manifest.json')
         self.native=load_pe(checked(D/'game/cossacks.exe',old.IMAGE))
         self.index=json.loads(checked(D/'reference/native_ranges.json',old.INDEX))
+        self.index_sources()
+
+    @classmethod
+    def from_verified(cls, *, folder, sources, built, native, index, entries):
+        """Use objects already authenticated by the running batch proof."""
+        self=cls.__new__(cls)
+        self.folder,self.sources,self.built=folder,sources,built
+        self.native,self.index,self.entries=native,index,entries
+        self.index_sources()
+        return self
+
+    def index_sources(self):
+        self.ref=read(D/'reference/delphi7/manifest.json')
         self.names=defaultdict(set)
         self.reverse=defaultdict(set)
         for row in self.entries:
@@ -306,6 +318,64 @@ class Archive:
                     source_credit=0)
 
 
+    def diagnose_pair(self,symbol,ca,va):
+        """Add independent readers when the consumer is the only known writer."""
+        q=self.query(symbol,ca,va)
+        q['reader_witnesses']=[]
+        if (q['status']!='unresolved' or len(q['candidates'])!=1 or not q['consumer_site']
+                or q['paired_targets']!=[ca] or q['reverse_targets']!=[va]
+                or not writable(self.built,ca) or not writable(self.native,va)):
+            return q
+        c,=q['candidates']
+        name=c['symbol']
+        if (len(c['declarations'])!=1 or c['source']['status']!='exact'
+                or self.names[2,name.casefold()]!={ca}):
+            return q
+        unit,_,short=name.partition('.')
+        _,routines,_=self.source(unit)
+        direct=[s for s in q['sites'] if s.get('compiled_target')==ca
+                and not any(s.get(k) for k in ('base','index','segment')) and s.get('owner')]
+        readers=[s for s in direct if s['effect']=='read' and s['owner'].casefold()!=symbol.casefold()
+                 and s['owner'].partition('.')[0].casefold()==unit.casefold()]
+        writer=symbol.partition('.')[2].casefold()
+        imports=[]
+        for s in direct:
+            if (s['owner'].casefold()!=symbol.casefold() or s['effect']!='write'
+                    or s['value']['kind']!='import_result'): continue
+            api=s['value']['api']
+            stmt=assignments(routines.get(writer,[]),unit,unit,short)
+            if not any(re.match(r'(?:\w+\.)?'+re.escape(api)+r'\s*\(',r['rhs'],re.I) for r in stmt): continue
+            # Check the adjacent direct call and import thunk in the compiled image too.
+            at=s['compiled_instruction_va']-5
+            call=image_bytes(self.built,at,5)
+            identity=import_thunks(self.built)(at+5+int.from_bytes(call[1:],'little',signed=True)) if call[0]==0xe8 else None
+            if identity==(s['value']['dll'].encode(),api.encode()):
+                imports.append(dict(api=api,store_va=s['instruction_va']))
+        for s in readers:
+            bodies=routines.get(s['owner'].partition('.')[2].casefold(),[])
+            lines=[line for body in bodies for _,line in body]
+            if not any(re.search(r'\b'+re.escape(short)+r'\b',line,re.I) for line in lines): continue
+            returned=any(re.search(r'\bResult\s*:=\s*'+re.escape(short)+r'\s*;',line,re.I) for line in lines)
+            if (returned and s['access_bytes']==4 and all(
+                    image_bytes(pe,at,6)==b'\xa1'+addr.to_bytes(4,'little')+b'\xc3'
+                    for pe,at,addr in ((self.native,s['instruction_va'],va),(self.built,s['compiled_instruction_va'],ca)))):
+                q['reader_witnesses'].append(dict(reader=s['owner'],at=s['instruction_va'],basis='named result returned from relocated cell'))
+            elif imports:
+                q['reader_witnesses'].append(dict(reader=s['owner'],at=s['instruction_va'],
+                    basis='named read and source assignment from matching import',producer=imports))
+        if q['reader_witnesses']:
+            q['status']='corroborated_reader_candidate'
+        return q
+
+
+def failure_diagnostic(archive,symbol,ca,va):
+    q=archive.diagnose_pair(symbol,ca,va)
+    return {k:q[k] for k in ('status','map_names','candidates','reader_witnesses','consumer_site',
+                              'paired_targets','reverse_targets','source_credit')} | {
+        'compiled':ca,'native':va,'next_check':('strict body replay with independently checked binding'
+            if q['status'].startswith('corroborated_') else 'resolve competing or missing source/native witness')}
+
+
 def refused_pairs():
     archive=EXP/'official-vcl-142/excluded.json'
     entries=read(ROOT/'recovery/knowledge.json')['refusals']
@@ -331,7 +401,7 @@ def main():
         pairs=refused_pairs().get(a.symbol,[])
         if len(pairs)!=1: p.error('Expected one archived refusal for this symbol; provide both addresses')
         a.compiled,a.native=pairs[0]
-    print(json.dumps(Archive(a.carrier,a.receipt_sha256).query(a.symbol,a.compiled,a.native),indent=2))
+    print(json.dumps(Archive(a.carrier,a.receipt_sha256).diagnose_pair(a.symbol,a.compiled,a.native),indent=2))
 
 
 if __name__=='__main__':

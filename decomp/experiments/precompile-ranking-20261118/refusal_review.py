@@ -168,7 +168,7 @@ def decisions(snap, snapshot, cases, checks, entries, map_text, built, native, r
     return dict(families=families,cases=ordered)
 
 
-def review(symbols, snapshot, run, receipt_hash, *, snap=None):
+def review(symbols, snapshot, run, receipt_hash, *, snap=None, diagnose_storage=False):
     if snap is None:
         snap = Snapshot(decision(snapshot))
     cohort = json.loads(MANIFEST.read_bytes())
@@ -177,6 +177,16 @@ def review(symbols, snapshot, run, receipt_hash, *, snap=None):
     result = dict(snapshot=snap.selection, skipped=skipped, source_credit=0,receipt_sha256=receipt_hash)
     def analyze(checks,entries,map_text,built,native,receipt,archive):
         result.update(decisions(snap,snapshot,cases,checks,entries,map_text,built,native,receipt,archive))
+        storage=[r for r in result['cases'] if r['kind']=='image_memory']
+        if diagnose_storage and storage:
+            from recovery_storage import Archive, failure_diagnostic
+            context=receipt['compilation_context']
+            tool=Archive.from_verified(folder=run/context['settings']['source_directory'],
+                    sources=context['copied_inputs'],built=built,native=native,index=json.loads(
+                        read_pinned(ROOT/'decomp/reference/native_ranges.json',receipt['pins']['index_sha256'])),
+                    entries=entries)
+            for r in storage:
+                r['storage_diagnostic']=failure_diagnostic(tool,r['symbol'],r['compiled'],r['native'])
     _,result['target_queries'],_ = inspect_carrier(cohort,dict(cases=cases),run=run,receipt_hash=receipt_hash,
                                                   analyze=analyze,native_data=snap.image)
     return result
@@ -184,7 +194,7 @@ def review(symbols, snapshot, run, receipt_hash, *, snap=None):
 
 def vcl_review(args,symbols):
     run = RUN.parent/args.run_id
-    result = review(symbols,args.snapshot,run,args.receipt)
+    result = review(symbols,args.snapshot,run,args.receipt,diagnose_storage=True)
     profiles = {s for f in json.loads((SHARED/'batch.json').read_bytes())['families'] for s in f['profiles']}
     selected = []
     for r in result['cases']:
