@@ -1,0 +1,868 @@
+{
+  "forecast_sha256": "658b7dead90211507dc9657b8f63c478248512c752ef08a1626ab4bfd87e6a60",
+  "receipt": "853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458",
+  "summary": {
+    "single": {
+      "first": 2.629144799997448,
+      "last": 2.629144799997448,
+      "wall": 2.827280500001507,
+      "attempts": 1,
+      "size": 53,
+      "bytes_hour": 67485.3450161377,
+      "carrier_seconds": 2.2128590999927837,
+      "wall_range": [
+        2.7949615999968955,
+        3.015177700013737
+      ],
+      "direct_wall": 2.7965792000031797,
+      "direct_bytes_hour": 68226.21007829245,
+      "direct_range": [
+        2.6946693000063533,
+        2.874755600001663
+      ]
+    },
+    "separate": {
+      "first": 2.6952926000085426,
+      "last": 5.781183699989924,
+      "wall": 5.998708599989186,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 466300.36338238575,
+      "carrier_seconds": 4.490663100004895,
+      "wall_range": [
+        5.7945343000028515,
+        7.262167699998827
+      ],
+      "direct_wall": 5.872461499995552,
+      "direct_bytes_hour": 476324.9618583483,
+      "direct_range": [
+        5.765721600007964,
+        6.126704400012386
+      ]
+    },
+    "grouped": {
+      "first": 2.8734001999982866,
+      "last": 2.9267754000029527,
+      "wall": 3.126398899999913,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 894703.4877731303,
+      "carrier_seconds": 2.2225361000018893,
+      "wall_range": [
+        3.086197800002992,
+        3.2040806000004523
+      ],
+      "direct_wall": 3.1201907000067877,
+      "direct_bytes_hour": 896483.6668457204,
+      "direct_range": [
+        3.005919700008235,
+        3.246228700008942
+      ]
+    }
+  },
+  "traces": [
+    {
+      "mode": "single",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.02209150000999216,
+            "carrier": {
+              "native_inputs": 1.2921377000020584,
+              "saved_artifacts": 0.9435143000009703,
+              "symbols_and_sources": 0.05099399999016896
+            },
+            "initial_plan": 0.04440380001324229,
+            "map_index": 0.013538899991544895,
+            "total": 2.435589400003664
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        }
+      ],
+      "opens": {
+        "exe": 1,
+        "index": 2,
+        "dll": 2,
+        "map": 3
+      },
+      "carrier_seconds": 2.2866459999931976,
+      "first": 2.651246199995512,
+      "last": 2.651246199995512,
+      "wall": 2.890602500003297,
+      "attempts": 1,
+      "size": 53,
+      "bytes_hour": 66007.00027062952
+    },
+    {
+      "mode": "separate",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.02062530000694096,
+            "carrier": {
+              "native_inputs": 1.2799834000034025,
+              "saved_artifacts": 1.1883463999984087,
+              "symbols_and_sources": 0.057079000005614944
+            },
+            "initial_plan": 0.048279399998136796,
+            "map_index": 0.014023700001416728,
+            "total": 2.713240400000359
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        },
+        {
+          "ranks": [
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.020679200009908527,
+            "carrier": {
+              "native_inputs": 1.2849334999918938,
+              "saved_artifacts": 1.054247000007308,
+              "symbols_and_sources": 0.05832729999383446
+            },
+            "initial_plan": 0.350879999998142,
+            "map_index": 0.01337440000497736,
+            "total": 2.931059800001094
+          },
+          "proofs": {
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {
+        "exe": 2,
+        "index": 4,
+        "dll": 4,
+        "map": 6
+      },
+      "carrier_seconds": 4.9229166000004625,
+      "first": 2.9755920999887167,
+      "last": 6.327534600000945,
+      "wall": 6.5434061999985715,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 427483.7774858927
+    },
+    {
+      "mode": "grouped",
+      "calls": [
+        {
+          "ranks": [
+            26,
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.03202509999391623,
+            "carrier": {
+              "native_inputs": 1.6774198999919463,
+              "saved_artifacts": 1.1479837000078987,
+              "symbols_and_sources": 0.07712000000174157
+            },
+            "initial_plan": 0.3142331999988528,
+            "map_index": 0.020291699998779222,
+            "total": 3.4056386000011116
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {
+        "exe": 1,
+        "index": 2,
+        "dll": 2,
+        "map": 3
+      },
+      "carrier_seconds": 2.9025236000015866,
+      "first": 3.646332500007702,
+      "last": 3.7083110000094166,
+      "wall": 3.9823096000036458,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 702406.4628218357
+    }
+  ],
+  "samples": [
+    {
+      "mode": "single",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.029794899994158186,
+            "carrier": {
+              "native_inputs": 1.350702600000659,
+              "saved_artifacts": 0.9394258999964222,
+              "symbols_and_sources": 0.049641100005828775
+            },
+            "initial_plan": 0.04823020000185352,
+            "map_index": 0.014063199996598996,
+            "total": 2.501111299992772
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.33976960000291,
+      "first": 2.7994206000003032,
+      "last": 2.7994206000003032,
+      "wall": 3.015177700013737,
+      "attempts": 1,
+      "size": 53,
+      "bytes_hour": 63279.85246081208
+    },
+    {
+      "mode": "separate",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.023944200002006255,
+            "carrier": {
+              "native_inputs": 1.3004561999987345,
+              "saved_artifacts": 0.961688099996536,
+              "symbols_and_sources": 0.05003870000655297
+            },
+            "initial_plan": 0.04624640000110958,
+            "map_index": 0.014471000002231449,
+            "total": 2.4661983999976655
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        },
+        {
+          "ranks": [
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.023161800010711886,
+            "carrier": {
+              "native_inputs": 1.298185600011493,
+              "saved_artifacts": 0.9362289999990026,
+              "symbols_and_sources": 0.050665799994021654
+            },
+            "initial_plan": 0.3027374000084819,
+            "map_index": 0.014332799997646362,
+            "total": 2.7415842000045814
+          },
+          "proofs": {
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 4.597263400006341,
+      "first": 2.6952926000085426,
+      "last": 5.8675691000098595,
+      "wall": 6.075729900010629,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 460389.1295422969
+    },
+    {
+      "mode": "grouped",
+      "calls": [
+        {
+          "ranks": [
+            26,
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.0266842999990331,
+            "carrier": {
+              "native_inputs": 1.2563529999897582,
+              "saved_artifacts": 0.9138251999975182,
+              "symbols_and_sources": 0.05004860000917688
+            },
+            "initial_plan": 0.3119571999995969,
+            "map_index": 0.017461099996580742,
+            "total": 2.71245629999612
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.2202267999964533,
+      "first": 2.896431900007883,
+      "last": 2.959327000004123,
+      "wall": 3.2040806000004523,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 873011.7463335989
+    },
+    {
+      "mode": "separate",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.026497099999687634,
+            "carrier": {
+              "native_inputs": 1.3234529000037583,
+              "saved_artifacts": 0.9349498999945354,
+              "symbols_and_sources": 0.050512500005424954
+            },
+            "initial_plan": 0.04438789999403525,
+            "map_index": 0.013388399995164946,
+            "total": 2.4645509999973
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        },
+        {
+          "ranks": [
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.02451889999792911,
+            "carrier": {
+              "native_inputs": 1.2651608000014676,
+              "saved_artifacts": 0.8684928000002401,
+              "symbols_and_sources": 0.0480941999994684
+            },
+            "initial_plan": 0.2555424999882234,
+            "map_index": 0.014411000011023134,
+            "total": 2.603237799994531
+          },
+          "proofs": {
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 4.490663100004895,
+      "first": 2.7323044999939157,
+      "last": 5.781183699989924,
+      "wall": 5.998708599989186,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 466300.36338238575
+    },
+    {
+      "mode": "grouped",
+      "calls": [
+        {
+          "ranks": [
+            26,
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.02516960000502877,
+            "carrier": {
+              "native_inputs": 1.2496710999985225,
+              "saved_artifacts": 0.9341323999979068,
+              "symbols_and_sources": 0.047514899997622706
+            },
+            "initial_plan": 0.28003359999274835,
+            "map_index": 0.014792800007853657,
+            "total": 2.668307800006005
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.231318399994052,
+      "first": 2.857778000005055,
+      "last": 2.9040481000120053,
+      "wall": 3.0887580000126036,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 905606.719590394
+    },
+    {
+      "mode": "single",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.020326500001829118,
+            "carrier": {
+              "native_inputs": 1.2210901999933412,
+              "saved_artifacts": 0.8961792000045534,
+              "symbols_and_sources": 0.04806680000911001
+            },
+            "initial_plan": 0.06984799999918323,
+            "map_index": 0.016252700006589293,
+            "total": 2.343515500004287
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.1653362000070047,
+      "first": 2.5756230000115465,
+      "last": 2.5756230000115465,
+      "wall": 2.811676199999056,
+      "attempts": 1,
+      "size": 53,
+      "bytes_hour": 67859.8766102811
+    },
+    {
+      "mode": "grouped",
+      "calls": [
+        {
+          "ranks": [
+            26,
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.027197299990803003,
+            "carrier": {
+              "native_inputs": 1.2395811000023969,
+              "saved_artifacts": 0.9342176000063773,
+              "symbols_and_sources": 0.048737399993115105
+            },
+            "initial_plan": 0.2652634999976726,
+            "map_index": 0.013869400005205534,
+            "total": 2.655775799998082
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.2225361000018893,
+      "first": 2.8734001999982866,
+      "last": 2.9267754000029527,
+      "wall": 3.126398899999913,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 894703.4877731303
+    },
+    {
+      "mode": "single",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.020893200009595603,
+            "carrier": {
+              "native_inputs": 1.2905375999980606,
+              "saved_artifacts": 0.8737099999998463,
+              "symbols_and_sources": 0.048611499994876795
+            },
+            "initial_plan": 0.04414869999163784,
+            "map_index": 0.013610400012112223,
+            "total": 2.359285500002443
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.2128590999927837,
+      "first": 2.5857102000009036,
+      "last": 2.5857102000009036,
+      "wall": 2.7949615999968955,
+      "attempts": 1,
+      "size": 53,
+      "bytes_hour": 68265.69638746089
+    },
+    {
+      "mode": "separate",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.022390300000552088,
+            "carrier": {
+              "native_inputs": 1.2344046999933198,
+              "saved_artifacts": 0.8866280000074767,
+              "symbols_and_sources": 0.04920290000154637
+            },
+            "initial_plan": 0.045869499997934327,
+            "map_index": 0.013595000011264347,
+            "total": 2.322156599999289
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        },
+        {
+          "ranks": [
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.0254760000098031,
+            "carrier": {
+              "native_inputs": 1.239976500000921,
+              "saved_artifacts": 0.8580063999979757,
+              "symbols_and_sources": 0.050471499998820946
+            },
+            "initial_plan": 0.28165570000419393,
+            "map_index": 0.014698099999804981,
+            "total": 2.6048738999961643
+          },
+          "proofs": {
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 4.3186900000000605,
+      "first": 2.5481627999979537,
+      "last": 5.5894818999950076,
+      "wall": 5.7945343000028515,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 482730.76923517796
+    },
+    {
+      "mode": "single",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.025622400004067458,
+            "carrier": {
+              "native_inputs": 1.2736204999964684,
+              "saved_artifacts": 0.8872490000067046,
+              "symbols_and_sources": 0.047336699994048104
+            },
+            "initial_plan": 0.04726239999581594,
+            "map_index": 0.013930899993283674,
+            "total": 2.3750088000088
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.208206199997221,
+      "first": 2.629144799997448,
+      "last": 2.629144799997448,
+      "wall": 2.827280500001507,
+      "attempts": 1,
+      "size": 53,
+      "bytes_hour": 67485.3450161377
+    },
+    {
+      "mode": "separate",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.022884499994688667,
+            "carrier": {
+              "native_inputs": 1.2637060999986716,
+              "saved_artifacts": 1.0918611999950372,
+              "symbols_and_sources": 0.05083500000182539
+            },
+            "initial_plan": 0.04778339999029413,
+            "map_index": 0.014789600012591109,
+            "total": 2.5777248999947915
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        },
+        {
+          "ranks": [
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.019985400009318255,
+            "carrier": {
+              "native_inputs": 1.2647613000008278,
+              "saved_artifacts": 0.9365725999959977,
+              "symbols_and_sources": 0.04855479999969248
+            },
+            "initial_plan": 0.26130539999576285,
+            "map_index": 0.013549099996453151,
+            "total": 2.6544699000078253
+          },
+          "proofs": {
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 4.656290999992052,
+      "first": 2.8231558999978006,
+      "last": 7.0636487000010675,
+      "wall": 7.262167699998827,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 385174.2503826305
+    },
+    {
+      "mode": "grouped",
+      "calls": [
+        {
+          "ranks": [
+            26,
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.026561100006802008,
+            "carrier": {
+              "native_inputs": 1.2369580999948084,
+              "saved_artifacts": 0.9232925000105752,
+              "symbols_and_sources": 0.04806210000242572
+            },
+            "initial_plan": 0.2980366999981925,
+            "map_index": 0.013834700002917089,
+            "total": 2.660475900003803
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.2083127000078093,
+      "first": 2.8416442000016104,
+      "last": 2.8873342000006232,
+      "wall": 3.086197800002992,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 906357.9787391748
+    },
+    {
+      "mode": "separate",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.023313300000154413,
+            "carrier": {
+              "native_inputs": 1.2804585999983829,
+              "saved_artifacts": 0.9483670000045095,
+              "symbols_and_sources": 0.0488208000024315
+            },
+            "initial_plan": 0.045523699998739175,
+            "map_index": 0.013910199995734729,
+            "total": 2.4275702000013553
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        },
+        {
+          "ranks": [
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.025847900004009716,
+            "carrier": {
+              "native_inputs": 1.225262500011013,
+              "saved_artifacts": 0.8795218000013847,
+              "symbols_and_sources": 0.06095259998983238
+            },
+            "initial_plan": 0.2627064000116661,
+            "map_index": 0.013831599993864074,
+            "total": 2.582522600001539
+          },
+          "proofs": {
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 4.443383300007554,
+      "first": 2.65935270000773,
+      "last": 5.721522200008621,
+      "wall": 5.936014899998554,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 471225.23226831545
+    },
+    {
+      "mode": "grouped",
+      "calls": [
+        {
+          "ranks": [
+            26,
+            39
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.022395899999537505,
+            "carrier": {
+              "native_inputs": 1.2984083999908762,
+              "saved_artifacts": 0.9333551000017906,
+              "symbols_and_sources": 0.049525599999469705
+            },
+            "initial_plan": 0.2969613000022946,
+            "map_index": 0.013456000000587665,
+            "total": 2.73027080000611
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab",
+            "ComCtrls.ToolMenuGetMsgHook": "a2ac5ce787c09aaccfdbfb6e7a0417e4322f5d10842b50c9406a1d88febee3a0"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.2812890999921365,
+      "first": 2.9110366000095382,
+      "last": 2.959089900003164,
+      "wall": 3.1683549000008497,
+      "attempts": 2,
+      "size": 777,
+      "bytes_hour": 882855.6422133297
+    },
+    {
+      "mode": "single",
+      "calls": [
+        {
+          "ranks": [
+            26
+          ],
+          "timings": {
+            "ledger_and_forecast": 0.024775900004897267,
+            "carrier": {
+              "native_inputs": 1.2915321000036784,
+              "saved_artifacts": 0.9104013000032865,
+              "symbols_and_sources": 0.04854160000104457
+            },
+            "initial_plan": 0.05305970000335947,
+            "map_index": 0.015672299996367656,
+            "total": 2.433680700007244
+          },
+          "proofs": {
+            "ComCtrls.InitToolMenuHooks": "ab36b1aed9a242ed74b2642ac4a36c458125c8a76cff3f1194118e5a4c4348ab"
+          }
+        }
+      ],
+      "opens": {},
+      "carrier_seconds": 2.2504750000080094,
+      "first": 2.661376400006702,
+      "last": 2.661376400006702,
+      "wall": 2.877015799997025,
+      "attempts": 1,
+      "size": 53,
+      "bytes_hour": 66318.7181663018
+    }
+  ],
+  "controls": {
+    "held": "Dialogs.TFindDialog.MessageHook",
+    "unchanged_siblings": 10,
+    "wrong_receipt": "Producer receipt differs",
+    "clean_copy": 2,
+    "changed_map": "Changed DLL/MAP/DCU"
+  },
+  "direct_samples": [
+    {
+      "mode": "single",
+      "wall": 2.7965792000031797,
+      "bytes_hour": 68226.21007829245
+    },
+    {
+      "mode": "separate",
+      "wall": 6.126704400012386,
+      "bytes_hour": 456558.6679837769
+    },
+    {
+      "mode": "grouped",
+      "wall": 3.1201907000067877,
+      "bytes_hour": 896483.6668457204
+    },
+    {
+      "mode": "separate",
+      "wall": 5.765721600007964,
+      "bytes_hour": 485143.09119540843
+    },
+    {
+      "mode": "grouped",
+      "wall": 3.045421600007103,
+      "bytes_hour": 918493.5182680376
+    },
+    {
+      "mode": "single",
+      "wall": 2.8198794000054477,
+      "bytes_hour": 67662.46811818669
+    },
+    {
+      "mode": "grouped",
+      "wall": 3.005919700008235,
+      "bytes_hour": 930563.7805269172
+    },
+    {
+      "mode": "single",
+      "wall": 2.6946693000063533,
+      "bytes_hour": 70806.46222508645
+    },
+    {
+      "mode": "separate",
+      "wall": 5.872461499995552,
+      "bytes_hour": 476324.9618583483
+    },
+    {
+      "mode": "single",
+      "wall": 2.874755600001663,
+      "bytes_hour": 66370.85949146064
+    },
+    {
+      "mode": "separate",
+      "wall": 5.996163300005719,
+      "bytes_hour": 466498.302338986
+    },
+    {
+      "mode": "grouped",
+      "wall": 3.246228700008942,
+      "bytes_hour": 861676.8128481813
+    },
+    {
+      "mode": "separate",
+      "wall": 5.802301900010207,
+      "bytes_hour": 482084.53269125475
+    },
+    {
+      "mode": "grouped",
+      "wall": 3.1281013999978313,
+      "bytes_hour": 894216.5365873176
+    },
+    {
+      "mode": "single",
+      "wall": 2.762734400006593,
+      "bytes_hour": 69062.01334429566
+    }
+  ]
+}

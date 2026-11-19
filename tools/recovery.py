@@ -63,7 +63,8 @@ def main(argv=None):
     first.add_argument('--carrier',type=Path,required=True)
     first.add_argument('--family-evidence',action='store_true',help='Verify additional linked-family VCL witnesses')
     first.add_argument('--receipt',required=True)
-    first.add_argument('--rank',type=int,action='append')
+    first.add_argument('--rank',type=int,action='append',metavar='N',
+                       help='Select a forecast family. Repeat --rank for multiple families on one verified carrier')
     first.add_argument('--verify',action='store_true')
     first.add_argument('--last-dependency',action='store_true',
                        help='Verify ready bodies, then retry consumers as their final checked binding arrives')
