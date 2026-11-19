@@ -345,6 +345,7 @@
     "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json": "decomp/experiments/tnt-action-link-selection-20261118/verify.py",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json": "decomp/experiments/tnt-list-control-dispatch-20261118/verify.py",
+    "decomp/experiments/tnt-unicode-registration-20261119/proof.json": "decomp/experiments/tnt-unicode-registration-20261119/verify.py",
     "decomp/experiments/tnt-unicode-window-20261119/proof.json": "decomp/experiments/tnt-unicode-window-20261119/verify.py",
     "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json": "decomp/experiments/tnt-wide-controls-and-classes-20261118/verify.py",
     "decomp/experiments/tx64-command-buffer-20261117/proof.json": "decomp/experiments/tx64-command-buffer-20261117/verify.py",
@@ -831,6 +832,7 @@
     "decomp/experiments/texture-users-86/proof.json",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json",
+    "decomp/experiments/tnt-unicode-registration-20261119/proof.json",
     "decomp/experiments/tnt-unicode-window-20261119/proof.json",
     "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
     "decomp/experiments/tx64-command-buffer-20261117/proof.json",
@@ -230898,6 +230900,53 @@
       "va": 9319816
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-unicode-registration-20261119/proof.json",
+        "recovered/project.json:set474"
+      ],
+      "ranges": [
+        [
+          9320352,
+          9320429
+        ]
+      ],
+      "va": 9320352
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-unicode-registration-20261119/proof.json",
+        "recovered/project.json:set474"
+      ],
+      "ranges": [
+        [
+          9320532,
+          9320686
+        ]
+      ],
+      "va": 9320532
+    },
+    {
+      "indexed_ranges": [
+        [
+          9320688,
+          9321058
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-unicode-registration-20261119/proof.json",
+        "recovered/project.json:set474"
+      ],
+      "ranges": [
+        [
+          9320688,
+          9321072
+        ]
+      ],
+      "va": 9320688
+    },
+    {
       "indexed_ranges": [
         [
           9321096,
@@ -232054,11 +232103,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.23352610953078,
-    "full_proved_bytes": 1254055,
-    "indexed_bytes": 1175930,
-    "outside_index_bytes": 78125,
-    "unique_bodies": 12423,
-    "unique_indexed_bodies": 11497
+    "byte_percentage": 39.24587072584342,
+    "full_proved_bytes": 1254670,
+    "indexed_bytes": 1176300,
+    "outside_index_bytes": 78370,
+    "unique_bodies": 12426,
+    "unique_indexed_bodies": 11498
   }
 }

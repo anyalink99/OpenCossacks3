@@ -1,0 +1,39 @@
+{
+  "bodies": [
+    {
+      "symbol": "TntControls.SubClassUnicodeControl",
+      "va": 9320352,
+      "size": 77,
+      "native_sha256": "599667cbf9f6bcbe05eab8feee796b86c826942a5b64479291f66514f3b85c30",
+      "native_chunks": [],
+      "native_bound": 9320504,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure SubClassUnicodeControl(Control: TWinControl; Params_Caption: PAnsiChar; IDEWindow: Boolean = False);"
+    },
+    {
+      "symbol": "TntControls.InitWndProcW",
+      "va": 9320532,
+      "size": 154,
+      "native_sha256": "b9492f2ec2ceb79f5ecf1caf8174d9edafedef5b5e6dd13c68e52d15a2301141",
+      "native_chunks": [],
+      "native_bound": 9320688,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "function InitWndProcW(HWindow: HWnd; Message, WParam, LParam: Longint): Longint; stdcall;"
+    },
+    {
+      "symbol": "TntControls.RegisterUnicodeClass",
+      "va": 9320688,
+      "size": 384,
+      "native_sha256": "201f2807098d90f56627f367dfc36ebe7386d98c1c7d0fc260be793b5cc233c4",
+      "native_chunks": [
+        {
+          "start": 9320688,
+          "end": 9321058
+        }
+      ],
+      "native_bound": 9321096,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure RegisterUnicodeClass(Params: TCreateParams; out WideWinClassName: WideString; IDEWindow: Boolean = False);"
+    }
+  ]
+}
