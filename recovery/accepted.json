@@ -56,6 +56,7 @@
     "decomp/experiments/contained-action-parenting-20261118/proof.json": "decomp/experiments/contained-action-parenting-20261118/verify.py",
     "decomp/experiments/contained-action-streaming-20261118/proof.json": "decomp/experiments/contained-action-streaming-20261118/verify.py",
     "decomp/experiments/control-action-hints-20261118/proof.json": "decomp/experiments/control-action-hints-20261118/verify.py",
+    "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
@@ -459,6 +460,7 @@
     "decomp/experiments/contained-action-parenting-20261118/proof.json",
     "decomp/experiments/contained-action-streaming-20261118/proof.json",
     "decomp/experiments/control-action-hints-20261118/proof.json",
+    "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
@@ -37445,6 +37447,44 @@
         ]
       ],
       "va": 4757016
+    },
+    {
+      "indexed_ranges": [
+        [
+          4757084,
+          4757429
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/controls-dock-sites-20261119/proof.json",
+        "recovered/project.json:set390"
+      ],
+      "ranges": [
+        [
+          4757084,
+          4757429
+        ]
+      ],
+      "va": 4757084
+    },
+    {
+      "indexed_ranges": [
+        [
+          4757432,
+          4757525
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/controls-dock-sites-20261119/proof.json",
+        "recovered/project.json:set390"
+      ],
+      "ranges": [
+        [
+          4757432,
+          4757525
+        ]
+      ],
+      "va": 4757432
     },
     {
       "indexed_ranges": [
@@ -221824,11 +221864,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.06789405516642,
-    "full_proved_bytes": 1194618,
-    "indexed_bytes": 1140993,
+    "byte_percentage": 38.08250741177436,
+    "full_proved_bytes": 1195056,
+    "indexed_bytes": 1141431,
     "outside_index_bytes": 53625,
-    "unique_bodies": 11815,
-    "unique_indexed_bodies": 11209
+    "unique_bodies": 11817,
+    "unique_indexed_bodies": 11211
   }
 }

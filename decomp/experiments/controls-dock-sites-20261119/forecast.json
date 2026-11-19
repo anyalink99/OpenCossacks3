@@ -1,0 +1,416 @@
+{
+  "family": {
+    "bodies": [
+      {
+        "bindings": [
+          {
+            "compiled": 4207644,
+            "names": [
+              "System.@CallDynaInst"
+            ],
+            "native": 4212604,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4221732,
+            "names": [
+              "Windows.GetKeyState"
+            ],
+            "native": 4229692,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4222108,
+            "names": [
+              "Windows.IsWindowVisible"
+            ],
+            "native": 4230140,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4222260,
+            "names": [
+              "Windows.PtInRect"
+            ],
+            "native": 4230332,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4296424,
+            "names": [
+              "Classes.TList.Get"
+            ],
+            "native": 4345168,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4825868,
+            "names": [
+              "Controls.TSiteList.AddSite"
+            ],
+            "native": 4754916,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4826012,
+            "names": [
+              "Controls.TSiteList.GetTopSite"
+            ],
+            "native": 4755060,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4827564,
+            "names": [
+              "Controls.ValidDockTarget"
+            ],
+            "native": 4756608,
+            "statuses": [
+              "candidate"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4827972,
+            "names": [
+              "Controls.IsSiteChildOfClient"
+            ],
+            "native": 4757016,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4859228,
+            "names": [
+              "Controls.TWinControl.GetVisibleDockClientCount"
+            ],
+            "native": 4787796,
+            "statuses": [
+              "native_only"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4864556,
+            "names": [
+              "Controls.TWinControl.GetHandle"
+            ],
+            "native": 4793124,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 5003304,
+            "names": [],
+            "native": 9422508,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757137,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          },
+          {
+            "compiled": 5008312,
+            "names": [],
+            "native": 9437364,
+            "statuses": [
+              "unresolved"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757110,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757166,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757188,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          },
+          {
+            "compiled": 5008316,
+            "names": [],
+            "native": 9437368,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757156,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757353,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757371,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757382,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          }
+        ],
+        "blocked": false,
+        "conflicting_compiled_targets": [],
+        "differing_observations": false,
+        "open_count": 8,
+        "size": 345,
+        "symbol": "Controls.GetDockSiteAtPos",
+        "unmatched_offsets": [],
+        "va": 4757084
+      },
+      {
+        "bindings": [
+          {
+            "compiled": 4207088,
+            "names": [
+              "System.TObject.Create"
+            ],
+            "native": 4212036,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4285968,
+            "names": [
+              "TList.cell"
+            ],
+            "native": 4334420,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757455,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          },
+          {
+            "compiled": 4296076,
+            "names": [
+              "Classes.TList.Add"
+            ],
+            "native": 4344740,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4296152,
+            "names": [
+              "Classes.TList.Delete"
+            ],
+            "native": 4344816,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 4296516,
+            "names": [
+              "Classes.TList.IndexOf"
+            ],
+            "native": 4345260,
+            "statuses": [
+              "recorded_pair"
+            ],
+            "storage_sites": []
+          },
+          {
+            "compiled": 5008312,
+            "names": [],
+            "native": 9437364,
+            "statuses": [
+              "unresolved"
+            ],
+            "storage_sites": [
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757445,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "write",
+                "field_va": 4757465,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757474,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757493,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              },
+              {
+                "access_bytes": 4,
+                "base": null,
+                "effect": "read",
+                "field_va": 4757512,
+                "index": null,
+                "scale": 1,
+                "segment": null
+              }
+            ]
+          }
+        ],
+        "blocked": false,
+        "conflicting_compiled_targets": [],
+        "differing_observations": false,
+        "open_count": 1,
+        "size": 93,
+        "symbol": "Controls.RegisterDockSite",
+        "unmatched_offsets": [],
+        "va": 4757432
+      }
+    ],
+    "plan": {
+      "best_binding": {
+        "bodies": 1,
+        "bytes": 93,
+        "compiled": 5008312,
+        "consumers": [
+          4757432
+        ],
+        "has_lead": true,
+        "native": 9437364
+      },
+      "nearest_path": [
+        0,
+        1
+      ],
+      "one_away_bodies": 1,
+      "one_away_bytes": 93,
+      "one_binding": [
+        {
+          "bodies": 1,
+          "bytes": 93,
+          "compiled": 5008312,
+          "consumers": [
+            4757432
+          ],
+          "has_lead": true,
+          "native": 9437364
+        }
+      ],
+      "previous_rank": 1,
+      "ready_bodies": 0,
+      "ready_bytes": 0,
+      "review_bytes": 93
+    },
+    "rank": 2,
+    "storage_va": 9437364
+  },
+  "order": "selector",
+  "selection": {
+    "archive": "decomp/experiments/official-vcl-142/excluded.json",
+    "coordination": "0a4646354d653cd422683fc0a9eb0caa8e7652e3",
+    "head": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff",
+    "remote_main": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff"
+  }
+}
