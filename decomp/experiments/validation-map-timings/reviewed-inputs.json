@@ -1,5 +1,5 @@
 {
-  "schema": 128,
+  "schema": 129,
   "files": {
     "decomp/experiments/validation-process-123/workers.py": {
       "before": "446467955b305aeb42ffab77f787e928d10be3b3",
@@ -50,8 +50,8 @@
       "after": "a37384172d3f2a80349199a8cfe9de41b9a0ceb5"
     },
     "tools/recovery.py": {
-      "before": "4dacd2be61f58db52e22ce10af9cbd9c61506c07",
-      "after": "456202fa94eacd5e0ff1ed8d97499dd6d54cc565"
+      "before": "456202fa94eacd5e0ff1ed8d97499dd6d54cc565",
+      "after": "61112e4c6707cfe781bf7e6426fb2d53e8f2b8c5"
     },
     "tools/recovery_attempt.py": {
       "before": null,
@@ -91,7 +91,7 @@
     },
     "decomp/experiments/recovery-iteration-126/runner.py": {
       "before": "062a19cb9b40b5f7b37737cad83a3c85b1904c9d",
-      "after": "96d5b58d3f5d0240cd6b45a0f0fce9e7bb8699d8"
+      "after": "a9721bf00e45fbc386de41a0118461dfcf1ca77c"
     },
     "decomp/recovered/README.md": {
       "before": "e4976b956f4c686fbc88324fe3d4a76b3f340bb3",
@@ -112,6 +112,50 @@
     "recovery/knowledge.json": {
       "before": null,
       "after": "6b25c4b42e92c2a42bf0888cfe8f9b3a8bb8e3c5"
+    },
+    "decomp/experiments/recovery-iteration-126/proof_queue.py": {
+      "before": null,
+      "after": "a0b734a929ac3dd3d287d455403d1facc1af20fa"
+    },
+    "decomp/experiments/recovery-iteration-126/test_proof_queue.py": {
+      "before": null,
+      "after": "6615117bfa103ff3ac8e8083a8c18ac4581358c1"
+    },
+    "decomp/experiments/batch-preparation-20261118/README.md": {
+      "before": "defd937c17442ba00a474fd3c5221d60f5298bc4",
+      "after": "8a2973fab4142caefdaef4101eb9b6a1d35389bb"
+    },
+    "decomp/experiments/batch-preparation-20261118/map_reachability.py": {
+      "before": null,
+      "after": "277ad4a49f38adb7dee8210fc324ab436ab8e104"
+    },
+    "decomp/experiments/batch-preparation-20261118/map_requirements.py": {
+      "before": null,
+      "after": "4359c5c7182cd860c63f0369714a05debfccf4d2"
+    },
+    "decomp/experiments/batch-preparation-20261118/property_tables.py": {
+      "before": null,
+      "after": "d61972d6072da93f4fbf9e073cf5ba70fdf09482"
+    },
+    "decomp/experiments/batch-preparation-20261118/test_map_requirements.py": {
+      "before": null,
+      "after": "aa86b0af43f5cdedd5e089e6771a400cc95f099e"
+    },
+    "decomp/experiments/batch-preparation-20261118/test_property_tables.py": {
+      "before": null,
+      "after": "1bc8d3b1c3164c2ac7729df8519aa159c5c55bab"
+    },
+    "tools/recovery_trial.py": {
+      "before": null,
+      "after": "ecdb985b2c8f0249f3e9d3654c8d755d404eadf5"
+    },
+    "tools/test_recovery_trial.py": {
+      "before": null,
+      "after": "1bd167fab7e226eda20b460afb1635d58f596c2c"
+    },
+    "docs/RECOVERY_TOOLCHAIN_ROADMAP.md": {
+      "before": "cdd632962a089a3d84c853feae26273564861b07",
+      "after": "af593e63ade27458cc4dad73d95a5299d508cfb5"
     }
   }
 }

@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from timing import Timings
+from proof_queue import run_proofs
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -37,7 +38,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
 
     def perform():
         suites = (*legacy.TESTS, EARLY[-1], 'decomp/experiments/validation-process-123/test_process.py',
-                  HERE.relative_to(ROOT).as_posix() + '/test_iteration.py', 'tools/test_recovery_knowledge.py',
+                  HERE.relative_to(ROOT).as_posix() + '/test_iteration.py',
+                  HERE.relative_to(ROOT).as_posix() + '/test_proof_queue.py', 'tools/test_recovery_knowledge.py',
                   'decomp/experiments/validation-phase-timings/test_phases.py')
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
@@ -46,7 +48,7 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
         if before['audit']['new']:
             with timings.span('new_proofs'):
                 pool = process.Workers(ROOT, state, head, base, timings, mode, resume)
-                actual = pool.run(before['audit']['new'], workers, nonce)
+                actual = run_proofs(pool, before['audit']['new'], workers, nonce, logs, timings)
         process.command([sys.executable, str(HERE/'profile_baseline.py'), '--cache', str(cache),
                          '--workers', str(workers), '--nonce', nonce],
                         ROOT, logs/'baseline.log', timings, 'canonical_whole_exe')
