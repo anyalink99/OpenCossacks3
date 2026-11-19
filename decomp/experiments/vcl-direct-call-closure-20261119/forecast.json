@@ -1,0 +1,691 @@
+{
+  "bodies": [
+    {
+      "caller": {
+        "at": 4428233,
+        "bytes": "e8bea3ffff",
+        "caller": 4428192,
+        "caller_end": 4428245,
+        "prior_proof": "decomp/experiments/graphics-dpi-20261118/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4404873,
+          "start": 4404620
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "33da62b39316d320f2178069800740cc9a2f4b4fb780ac494a04928c021d1a39",
+      "native_upper": 4404900,
+      "size": 277,
+      "source": {
+        "declaration": "function CreateSystemPalette(const Entries: array of TColor): HPALETTE;\nvar\n  DC: HDC;\n  SysPalSize: Integer;\n  Pal: TMaxLogPalette;",
+        "end_line": 2866,
+        "file": "Graphics.pas",
+        "first_line": 2830
+      },
+      "symbol": "Graphics.CreateSystemPalette",
+      "va": 4404620
+    },
+    {
+      "caller": {
+        "at": 4413591,
+        "bytes": "e880010000",
+        "caller": 4413540,
+        "caller_end": 4413623,
+        "prior_proof": "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4414347,
+          "start": 4413980
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "eef05a0995fb91be591e8bca23231024a07d451836f28758608d51c60c14c9e7",
+      "native_upper": 4414364,
+      "size": 381,
+      "source": {
+        "declaration": "procedure TMetafile.ReadWMFStream(Stream: TStream; Length: Longint);\nvar\n  WMF: TMetafileHeader;\n  BitMem: Pointer;\n  MFP: TMetaFilePict;\n  EMFHeader: TEnhMetaheader;",
+        "end_line": 4346,
+        "file": "Graphics.pas",
+        "first_line": 4297
+      },
+      "symbol": "Graphics.TMetafile.ReadWMFStream",
+      "va": 4413980
+    },
+    {
+      "caller": {
+        "at": 4528089,
+        "bytes": "e8f6040000",
+        "caller": 4528068,
+        "caller_end": 4528096,
+        "prior_proof": "decomp/experiments/vcl-controls-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4529599,
+          "start": 4529364
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "a2fbca0389afc3d42e52fd29ec306f5f4ea43bb73bd02b2965bd2a6bf51a0abd",
+      "native_upper": 4529616,
+      "size": 249,
+      "source": {
+        "declaration": "procedure TCustomTabControl.UpdateTabImages;\nvar\n  I: Integer;\n  TCItem: TTCItem;",
+        "end_line": 4515,
+        "file": "ComCtrls.pas",
+        "first_line": 4499
+      },
+      "symbol": "ComCtrls.TCustomTabControl.UpdateTabImages",
+      "va": 4529364
+    },
+    {
+      "caller": {
+        "at": 4536617,
+        "bytes": "e866feffff",
+        "caller": 4536604,
+        "caller_end": 4536623,
+        "prior_proof": "decomp/experiments/vcl-controls-20261116/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "563ea6ccb390a24cffba654b03b23509375d8264cdf4e60049c0f6433f46de99",
+      "native_upper": 4536604,
+      "size": 390,
+      "source": {
+        "declaration": "procedure TTrackBar.SetParams(APosition, AMin, AMax: Integer);",
+        "end_line": 10147,
+        "file": "ComCtrls.pas",
+        "first_line": 10114
+      },
+      "symbol": "ComCtrls.TTrackBar.SetParams",
+      "va": 4536212
+    },
+    {
+      "caller": {
+        "at": 4541902,
+        "bytes": "e8b1080000",
+        "caller": 4541896,
+        "caller_end": 4541908,
+        "prior_proof": "decomp/experiments/vcl-event-and-grid-dispatch-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4544517,
+          "start": 4544132
+        },
+        {
+          "end": 4544584,
+          "start": 4544578
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "a778a6b7f404ecd4bb27ea4a0028387c26867154f02401754c2af98598a7c110",
+      "native_upper": 4544584,
+      "size": 452,
+      "source": {
+        "declaration": "procedure TListItems.SetUpdateState(Updating: Boolean);\nvar\n  i: Integer;",
+        "end_line": 13273,
+        "file": "ComCtrls.pas",
+        "first_line": 13224
+      },
+      "symbol": "ComCtrls.TListItems.SetUpdateState",
+      "va": 4544132
+    },
+    {
+      "caller": {
+        "at": 4556626,
+        "bytes": "e8ed030000",
+        "caller": 4556516,
+        "caller_end": 4556823,
+        "prior_proof": "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "90",
+      "native_sha256": "6273b1a3fa79dd6a51a9a435c1903ad5e59a214bb4faccb7f12f16be2bb78a1d",
+      "native_upper": 4557704,
+      "size": 67,
+      "source": {
+        "declaration": "procedure TCustomListView.SetDropTarget(Value: TListItem);",
+        "end_line": 15145,
+        "file": "ComCtrls.pas",
+        "first_line": 15135
+      },
+      "symbol": "ComCtrls.TCustomListView.SetDropTarget",
+      "va": 4557636
+    },
+    {
+      "caller": {
+        "at": 4571943,
+        "bytes": "e898ebffff",
+        "caller": 4571892,
+        "caller_end": 4571957,
+        "prior_proof": "decomp/experiments/vcl-controls-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4567003,
+          "start": 4566724
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "7d9f0eded51701b7fb088eb7c5f532d21b58ba52442517385ed796e033d2ee99",
+      "native_upper": 4567096,
+      "size": 371,
+      "source": {
+        "declaration": "procedure TToolBar.CreateButtons(NewWidth, NewHeight: Integer);\n\n  function ToolButtonVisible: Boolean;\n  var\n    I: Integer;\n    Control: TControl;",
+        "end_line": 16963,
+        "file": "ComCtrls.pas",
+        "first_line": 16893
+      },
+      "symbol": "ComCtrls.TToolBar.CreateButtons",
+      "va": 4566724
+    },
+    {
+      "caller": {
+        "at": 4563185,
+        "bytes": "e876100000",
+        "caller": 4562740,
+        "caller_end": 4563232,
+        "prior_proof": "decomp/experiments/vcl-controls-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4567510,
+          "start": 4567404
+        },
+        {
+          "end": 4567522,
+          "start": 4567517
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "ef433782c4ad0f6e63b7d9d0c29e6c7ff101cd089fc3e6672aad995b6230d34b",
+      "native_upper": 4567524,
+      "size": 118,
+      "source": {
+        "declaration": "procedure TToolBar.RepositionButtons(Index: Integer);\nvar\n  I: Integer;",
+        "end_line": 17011,
+        "file": "ComCtrls.pas",
+        "first_line": 16998
+      },
+      "symbol": "ComCtrls.TToolBar.RepositionButtons",
+      "va": 4567404
+    },
+    {
+      "caller": {
+        "at": 4570993,
+        "bytes": "e88efeffff",
+        "caller": 4570880,
+        "caller_end": 4571001,
+        "prior_proof": "decomp/experiments/vcl-controls-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4570734,
+          "start": 4570628
+        },
+        {
+          "end": 4570878,
+          "start": 4570741
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "38b01ae69c8038cd8714fe0ff9d4b7ff59c0373ec4c015b1d12e997eed19a5da",
+      "native_upper": 4570880,
+      "size": 250,
+      "source": {
+        "declaration": "procedure TToolBar.LoadImages(AImages: TCustomImageList);\nvar\n  AddBitmap: TTBAddBitmap;\n  ReplaceBitmap: TTBReplaceBitmap;\n  NewHandle: HBITMAP;\n\n  function GetImageBitmap(ImageList: TCustomImageList): HBITMAP;\n  var\n    I: Integer;\n    Bitmap: TBitmap;\n    R: TRect;",
+        "end_line": 17512,
+        "file": "ComCtrls.pas",
+        "first_line": 17448
+      },
+      "symbol": "ComCtrls.TToolBar.LoadImages",
+      "va": 4570628
+    },
+    {
+      "caller": {
+        "at": 4562855,
+        "bytes": "e8fc260000",
+        "caller": 4562740,
+        "caller_end": 4563232,
+        "prior_proof": "decomp/experiments/vcl-controls-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4573021,
+          "start": 4572840
+        },
+        {
+          "end": 4573039,
+          "start": 4573028
+        }
+      ],
+      "native_padding": "90",
+      "native_sha256": "73f7f2db16b96177ccb4cae5f680fd252b570cb20dc200256a70959c583a2fde",
+      "native_upper": 4573040,
+      "size": 199,
+      "source": {
+        "declaration": "function TToolBar.ReorderButton(OldIndex, ALeft, ATop: Integer): Integer;\nvar\n  Control: TControl;",
+        "end_line": 17811,
+        "file": "ComCtrls.pas",
+        "first_line": 17789
+      },
+      "symbol": "ComCtrls.TToolBar.ReorderButton",
+      "va": 4572840
+    },
+    {
+      "caller": {
+        "at": 4643846,
+        "bytes": "e891fdffff",
+        "caller": 4643456,
+        "caller_end": 4643917,
+        "prior_proof": "decomp/experiments/vcl-standard-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "18f023fbed8c43a47a1cacc3cd909e73a00d728b311a0de16f388fc22a857059",
+      "native_upper": 4643456,
+      "size": 228,
+      "source": {
+        "declaration": "procedure FindString;\n  var\n    Idx: Integer;",
+        "end_line": 4713,
+        "file": "StdCtrls.pas",
+        "first_line": 4653
+      },
+      "symbol": "StdCtrls.FindString",
+      "va": 4643228
+    },
+    {
+      "caller": {
+        "at": 4670935,
+        "bytes": "e8dc010000",
+        "caller": 4670880,
+        "caller_end": 4670942,
+        "prior_proof": "decomp/experiments/vcl-retained-window-storage-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 4671651,
+          "start": 4671416
+        },
+        {
+          "end": 4671661,
+          "start": 4671658
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "3c1ee97fb9b20ff810975e8a9b27f7d3895d4d11a76dd355bbadb93167b95bae",
+      "native_upper": 4671664,
+      "size": 245,
+      "source": {
+        "declaration": "procedure TScrollingWinControl.UpdateScrollBars;",
+        "end_line": 2202,
+        "file": "Forms.pas",
+        "first_line": 2177
+      },
+      "symbol": "Forms.TScrollingWinControl.UpdateScrollBars",
+      "va": 4671416
+    },
+    {
+      "caller": {
+        "at": 4689610,
+        "bytes": "e825caffff",
+        "caller": 4689588,
+        "caller_end": 4689617,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "63c296ac552b2758dbc58c21d8917dd9e82c4888251b3af55a4367b11120a120",
+      "native_upper": 4675920,
+      "size": 89,
+      "source": {
+        "declaration": "procedure TCustomForm.IconChanged(Sender: TObject);",
+        "end_line": 2825,
+        "file": "Forms.pas",
+        "first_line": 2815
+      },
+      "symbol": "Forms.TCustomForm.IconChanged",
+      "va": 4675828
+    },
+    {
+      "caller": {
+        "at": 4675734,
+        "bytes": "e8b5000000",
+        "caller": 4675700,
+        "caller_end": 4675825,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "a76f9e0f02935e09077a653505a9a6eb958de9a74d1a821dae57a2ccdd95e09a",
+      "native_upper": 4675936,
+      "size": 14,
+      "source": {
+        "declaration": "function TCustomForm.IsClientSizeStored: Boolean;",
+        "end_line": 2830,
+        "file": "Forms.pas",
+        "first_line": 2825
+      },
+      "symbol": "Forms.TCustomForm.IsClientSizeStored",
+      "va": 4675920
+    },
+    {
+      "caller": {
+        "at": 4686435,
+        "bytes": "e8ccf7ffff",
+        "caller": 4686412,
+        "caller_end": 4686441,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "",
+      "native_sha256": "a2f0d2372b877fa7775d021a8d7001af7b5b7593f6356aaf34c414d34cb01187",
+      "native_upper": 4684440,
+      "size": 100,
+      "source": {
+        "declaration": "procedure TCustomForm.SetActive(Value: Boolean);",
+        "end_line": 3909,
+        "file": "Forms.pas",
+        "first_line": 3895
+      },
+      "symbol": "Forms.TCustomForm.SetActive",
+      "va": 4684340
+    },
+    {
+      "caller": {
+        "at": 4687339,
+        "bytes": "e844ffffff",
+        "caller": 4687264,
+        "caller_end": 4687614,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "6a15ff031875ea601b4aea69632ef746a364e3da0835b94a8df1d52a2bcbf1e4",
+      "native_upper": 4687212,
+      "size": 53,
+      "source": {
+        "declaration": "function ControlHasHelp(const Control: TWinControl) : Boolean;",
+        "end_line": 4292,
+        "file": "Forms.pas",
+        "first_line": 4283
+      },
+      "symbol": "Forms.ControlHasHelp",
+      "va": 4687156
+    },
+    {
+      "caller": {
+        "at": 4687368,
+        "bytes": "e85fffffff",
+        "caller": 4687264,
+        "caller_end": 4687614,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "99cdbec1f1e2a8e173ac290ac36da4e469179a214fbfa7241675188e15218ed5",
+      "native_upper": 4687264,
+      "size": 50,
+      "source": {
+        "declaration": "procedure GetHelpInfo(const Control: TWinControl; var HType: THelpType; var ContextID: Integer; var Keyword: String);",
+        "end_line": 4350,
+        "file": "Forms.pas",
+        "first_line": 4292
+      },
+      "symbol": "Forms.GetHelpInfo",
+      "va": 4687212
+    },
+    {
+      "caller": {
+        "at": 4687865,
+        "bytes": "e876ffffff",
+        "caller": 4687776,
+        "caller_end": 4687957,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "4ab94f6355c394e233999f39eac1c64ee8f56ab02ec28906bce13c5250bdb3d4",
+      "native_upper": 4687776,
+      "size": 42,
+      "source": {
+        "declaration": "procedure HandleEdge(var Edge: Integer; SnapToEdge: Integer;\n    SnapDistance: Integer = 0);",
+        "end_line": 4392,
+        "file": "Forms.pas",
+        "first_line": 4373
+      },
+      "symbol": "Forms.HandleEdge",
+      "va": 4687732
+    },
+    {
+      "caller": {
+        "at": 4687834,
+        "bytes": "e895170000",
+        "caller": 4687776,
+        "caller_end": 4687957,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "ccd17a9688cd9e83bd651a9b6dceefb019bde170f9d977c608ca46d6e2819664",
+      "native_upper": 4693924,
+      "size": 46,
+      "source": {
+        "declaration": "function TMonitor.GetWorkareaRect: TRect;\nvar\n  MonInfo: TMonitorInfo;",
+        "end_line": 5336,
+        "file": "Forms.pas",
+        "first_line": 5327
+      },
+      "symbol": "Forms.TMonitor.GetWorkareaRect",
+      "va": 4693876
+    },
+    {
+      "caller": {
+        "at": 4775323,
+        "bytes": "e83cffffff",
+        "caller": 4775192,
+        "caller_end": 4775367,
+        "prior_proof": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "44d8c6f9ec5f5eeeb5e4895a29ca4ad3acf65927d3f7ebd69390b93bd3eff109",
+      "native_upper": 4775192,
+      "size": 57,
+      "source": {
+        "declaration": "function MinVar(const Data: array of Double): Integer;\n  var\n    I: Integer;",
+        "end_line": 5183,
+        "file": "Controls.pas",
+        "first_line": 5147
+      },
+      "symbol": "Controls.MinVar",
+      "va": 4775132
+    },
+    {
+      "caller": {
+        "at": 4687055,
+        "bytes": "e884a30100",
+        "caller": 4687020,
+        "caller_end": 4687061,
+        "prior_proof": "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "4ed8a5e582b995c1c46a282f9ecd37ddf6b33e0de073d288b98811ef9f613a68",
+      "native_upper": 4794500,
+      "size": 42,
+      "source": {
+        "declaration": "procedure TWinControl.SelectNext(CurControl: TWinControl;\n  GoForward, CheckTabStop: Boolean);",
+        "end_line": 8052,
+        "file": "Controls.pas",
+        "first_line": 8044
+      },
+      "symbol": "Controls.TWinControl.SelectNext",
+      "va": 4794456
+    },
+    {
+      "caller": {
+        "at": 6199391,
+        "bytes": "e804c3ffff",
+        "caller": 6199236,
+        "caller_end": 6199465,
+        "prior_proof": "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8d4000",
+      "native_sha256": "c7c3b76ae45f6fe93e76e4e55368875a3b05b24b11da040ba0173bed3629d06c",
+      "native_upper": 6183864,
+      "size": 77,
+      "source": {
+        "declaration": "function TCustomMaskEdit.GetTextLen: Integer;",
+        "end_line": 273,
+        "file": "Mask.pas",
+        "first_line": 268
+      },
+      "symbol": "Mask.TCustomMaskEdit.GetTextLen",
+      "va": 6183784
+    },
+    {
+      "caller": {
+        "at": 6183493,
+        "bytes": "e826090000",
+        "caller": 6183444,
+        "caller_end": 6183504,
+        "prior_proof": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6186293,
+          "start": 6185840
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "4d28d3c2a00634b1a2725f307ab7db6e576a5381b7e2d93d15ea594bedbab1da",
+      "native_upper": 6186312,
+      "size": 469,
+      "source": {
+        "declaration": "function TCustomMaskEdit.CharKeys(var CharCode: Char): Boolean;\nvar\n  SelStart, SelStop : Integer;\n  Txt: string;\n  CharMsg: TMsg;",
+        "end_line": 549,
+        "file": "Mask.pas",
+        "first_line": 501
+      },
+      "symbol": "Mask.TCustomMaskEdit.CharKeys",
+      "va": 6185840
+    },
+    {
+      "caller": {
+        "at": 6183338,
+        "bytes": "e8010f0000",
+        "caller": 6183140,
+        "caller_end": 6183361,
+        "prior_proof": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6187452,
+          "start": 6187184
+        }
+      ],
+      "native_padding": "8bc0",
+      "native_sha256": "935a806af970717b27dfe2e00de37e0a060ff3e228667e0a508d271e65bfa89c",
+      "native_upper": 6187468,
+      "size": 282,
+      "source": {
+        "declaration": "procedure TCustomMaskEdit.DeleteKeys(CharCode: Word);\nvar\n  SelStart, SelStop : Integer;\n  NuSelStart: Integer;\n  Str: string;",
+        "end_line": 728,
+        "file": "Mask.pas",
+        "first_line": 695
+      },
+      "symbol": "Mask.TCustomMaskEdit.DeleteKeys",
+      "va": 6187184
+    },
+    {
+      "caller": {
+        "at": 6208185,
+        "bytes": "e876170000",
+        "caller": 6207796,
+        "caller_end": 6208219,
+        "prior_proof": "decomp/experiments/vcl-grid-mask-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6214466,
+          "start": 6214196
+        },
+        {
+          "end": 6214524,
+          "start": 6214520
+        }
+      ],
+      "native_padding": "",
+      "native_sha256": "f262a29116b4a62ca4e837f9f3d3b729916e0cac57eddf82ad8134a1b72b3be4",
+      "native_upper": 6214524,
+      "size": 328,
+      "source": {
+        "declaration": "procedure TCustomGrid.UpdateScrollRange;\nvar\n  MaxTopLeft, OldTopLeft: TGridCoord;\n  DrawInfo: TGridDrawInfo;\n  OldScrollBars: TScrollStyle;\n  Updated: Boolean;\n\n  procedure DoUpdate;",
+        "end_line": 3156,
+        "file": "Grids.pas",
+        "first_line": 3047
+      },
+      "symbol": "Grids.TCustomGrid.UpdateScrollRange",
+      "va": 6214196
+    },
+    {
+      "caller": {
+        "at": 6201775,
+        "bytes": "e898460000",
+        "caller": 6201768,
+        "caller_end": 6201781,
+        "prior_proof": "decomp/experiments/vcl-grid-mask-20261116/proof.json"
+      },
+      "native_chunks": [
+        {
+          "end": 6219947,
+          "start": 6219852
+        },
+        {
+          "end": 6219957,
+          "start": 6219954
+        }
+      ],
+      "native_padding": "8d4000",
+      "native_sha256": "3de98826c41e80d31873582bb60543ad157f24dc3672dbcb1a8c9b691463bb30",
+      "native_upper": 6219960,
+      "size": 105,
+      "source": {
+        "declaration": "procedure TCustomGrid.HideEdit;",
+        "end_line": 3851,
+        "file": "Grids.pas",
+        "first_line": 3839
+      },
+      "symbol": "Grids.TCustomGrid.HideEdit",
+      "va": 6219852
+    },
+    {
+      "caller": {
+        "at": 6227167,
+        "bytes": "e838f6ffff",
+        "caller": 6227148,
+        "caller_end": 6227194,
+        "prior_proof": "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json"
+      },
+      "native_chunks": [],
+      "native_padding": "8bc0",
+      "native_sha256": "24d7f32ea1abbc6b0802ac1319f6e36b71f3df7d7d22a00060f83abb1cfd3da5",
+      "native_upper": 6224720,
+      "size": 50,
+      "source": {
+        "declaration": "procedure TSparseList.Move(CurIndex, NewIndex: Integer);\nvar\n  Item: Pointer;",
+        "end_line": 4689,
+        "file": "Grids.pas",
+        "first_line": 4677
+      },
+      "symbol": "Grids.TSparseList.Move",
+      "va": 6224668
+    }
+  ]
+}

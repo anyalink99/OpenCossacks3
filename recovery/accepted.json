@@ -381,6 +381,7 @@
     "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json": "decomp/experiments/vcl-dialog-flags-main-instance-20261119/verify.py",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json": "decomp/experiments/vcl-dialog-messages-20261118/verify.py",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json": "decomp/experiments/vcl-dialogs-window-lookup-20261119/verify.py",
+    "decomp/experiments/vcl-direct-call-closure-20261119/proof.json": "decomp/experiments/vcl-direct-call-closure-20261119/verify.py",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json": "decomp/experiments/vcl-docking-capture-messages-20261119/verify.py",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json": "decomp/experiments/vcl-drag-cursor-20261118/verify.py",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json": "decomp/experiments/vcl-edit-button-and-window-events-20261118/verify.py",
@@ -813,6 +814,7 @@
     "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json",
     "decomp/experiments/vcl-dialog-messages-20261118/proof.json",
     "decomp/experiments/vcl-dialogs-window-lookup-20261119/proof.json",
+    "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
@@ -13976,6 +13978,25 @@
     {
       "indexed_ranges": [
         [
+          4404620,
+          4404873
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4404620,
+          4404897
+        ]
+      ],
+      "va": 4404620
+    },
+    {
+      "indexed_ranges": [
+        [
           4405052,
           4405213
         ]
@@ -14773,6 +14794,25 @@
         ]
       ],
       "va": 4413772
+    },
+    {
+      "indexed_ranges": [
+        [
+          4413980,
+          4414347
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4413980,
+          4414361
+        ]
+      ],
+      "va": 4413980
     },
     {
       "indexed_ranges": [],
@@ -21390,6 +21430,25 @@
       "va": 4529324
     },
     {
+      "indexed_ranges": [
+        [
+          4529364,
+          4529599
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4529364,
+          4529613
+        ]
+      ],
+      "va": 4529364
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json",
@@ -22550,6 +22609,20 @@
         ]
       ],
       "va": 4536080
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4536212,
+          4536602
+        ]
+      ],
+      "va": 4536212
     },
     {
       "indexed_ranges": [
@@ -23908,6 +23981,29 @@
     {
       "indexed_ranges": [
         [
+          4544132,
+          4544517
+        ],
+        [
+          4544578,
+          4544584
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4544132,
+          4544584
+        ]
+      ],
+      "va": 4544132
+    },
+    {
+      "indexed_ranges": [
+        [
           4544584,
           4544601
         ]
@@ -25116,6 +25212,20 @@
       "va": 4557600
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4557636,
+          4557703
+        ]
+      ],
+      "va": 4557636
+    },
+    {
       "indexed_ranges": [
         [
           4558052,
@@ -26208,6 +26318,48 @@
     {
       "indexed_ranges": [
         [
+          4566724,
+          4567003
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4566724,
+          4567095
+        ]
+      ],
+      "va": 4566724
+    },
+    {
+      "indexed_ranges": [
+        [
+          4567404,
+          4567510
+        ],
+        [
+          4567517,
+          4567522
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4567404,
+          4567522
+        ]
+      ],
+      "va": 4567404
+    },
+    {
+      "indexed_ranges": [
+        [
           4567524,
           4567740
         ]
@@ -26511,6 +26663,29 @@
     {
       "indexed_ranges": [
         [
+          4570628,
+          4570734
+        ],
+        [
+          4570741,
+          4570878
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4570628,
+          4570878
+        ]
+      ],
+      "va": 4570628
+    },
+    {
+      "indexed_ranges": [
+        [
           4570880,
           4571001
         ]
@@ -26810,6 +26985,29 @@
         ]
       ],
       "va": 4572496
+    },
+    {
+      "indexed_ranges": [
+        [
+          4572840,
+          4573021
+        ],
+        [
+          4573028,
+          4573039
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4572840,
+          4573039
+        ]
+      ],
+      "va": 4572840
     },
     {
       "indexed_ranges": [
@@ -32372,6 +32570,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4643228,
+          4643456
+        ]
+      ],
+      "va": 4643228
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-standard-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set413"
       ],
@@ -34551,6 +34763,29 @@
       "va": 4671400
     },
     {
+      "indexed_ranges": [
+        [
+          4671416,
+          4671651
+        ],
+        [
+          4671658,
+          4671661
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4671416,
+          4671661
+        ]
+      ],
+      "va": 4671416
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
@@ -34823,6 +35058,34 @@
         ]
       ],
       "va": 4675700
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4675828,
+          4675917
+        ]
+      ],
+      "va": 4675828
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4675920,
+          4675934
+        ]
+      ],
+      "va": 4675920
     },
     {
       "indexed_ranges": [
@@ -35691,6 +35954,20 @@
       "va": 4684260
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4684340,
+          4684440
+        ]
+      ],
+      "va": 4684340
+    },
+    {
       "indexed_ranges": [
         [
           4684440,
@@ -36140,6 +36417,34 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4687156,
+          4687209
+        ]
+      ],
+      "va": 4687156
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4687212,
+          4687262
+        ]
+      ],
+      "va": 4687212
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set415"
       ],
@@ -36164,6 +36469,20 @@
         ]
       ],
       "va": 4687616
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4687732,
+          4687774
+        ]
+      ],
+      "va": 4687732
     },
     {
       "indexed_ranges": [],
@@ -36886,6 +37205,20 @@
         ]
       ],
       "va": 4693828
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4693876,
+          4693922
+        ]
+      ],
+      "va": 4693876
     },
     {
       "indexed_ranges": [
@@ -45172,6 +45505,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4775132,
+          4775189
+        ]
+      ],
+      "va": 4775132
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json",
         "recovered/project.json:set417"
       ],
@@ -48514,6 +48861,20 @@
         ]
       ],
       "va": 4794188
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          4794456,
+          4794498
+        ]
+      ],
+      "va": 4794456
     },
     {
       "indexed_ranges": [
@@ -89171,6 +89532,20 @@
       "va": 6183764
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          6183784,
+          6183861
+        ]
+      ],
+      "va": 6183784
+    },
+    {
       "indexed_ranges": [
         [
           6183864,
@@ -89446,6 +89821,25 @@
     {
       "indexed_ranges": [
         [
+          6185840,
+          6186293
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          6185840,
+          6186309
+        ]
+      ],
+      "va": 6185840
+    },
+    {
+      "indexed_ranges": [
+        [
           6186312,
           6186786
         ]
@@ -89556,6 +89950,25 @@
         ]
       ],
       "va": 6186976
+    },
+    {
+      "indexed_ranges": [
+        [
+          6187184,
+          6187452
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          6187184,
+          6187466
+        ]
+      ],
+      "va": 6187184
     },
     {
       "indexed_ranges": [],
@@ -92114,6 +92527,29 @@
     {
       "indexed_ranges": [
         [
+          6214196,
+          6214466
+        ],
+        [
+          6214520,
+          6214524
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          6214196,
+          6214524
+        ]
+      ],
+      "va": 6214196
+    },
+    {
+      "indexed_ranges": [
+        [
           6214524,
           6214539
         ]
@@ -92579,6 +93015,29 @@
         ]
       ],
       "va": 6219660
+    },
+    {
+      "indexed_ranges": [
+        [
+          6219852,
+          6219947
+        ],
+        [
+          6219954,
+          6219957
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          6219852,
+          6219957
+        ]
+      ],
+      "va": 6219852
     },
     {
       "indexed_ranges": [
@@ -93548,6 +94007,20 @@
         ]
       ],
       "va": 6224396
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
+        "recovered/project.json:set420"
+      ],
+      "ranges": [
+        [
+          6224668,
+          6224718
+        ]
+      ],
+      "va": 6224668
     },
     {
       "indexed_ranges": [
@@ -227551,11 +228024,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 38.7183552433591,
-    "full_proved_bytes": 1229819,
-    "indexed_bytes": 1160489,
-    "outside_index_bytes": 69330,
-    "unique_bodies": 12155,
-    "unique_indexed_bodies": 11386
+    "byte_percentage": 38.83185898577967,
+    "full_proved_bytes": 1234850,
+    "indexed_bytes": 1163891,
+    "outside_index_bytes": 70959,
+    "unique_bodies": 12182,
+    "unique_indexed_bodies": 11399
   }
 }
