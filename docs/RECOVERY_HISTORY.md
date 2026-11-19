@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Полный переход GetParentMenu и проверки FindItem и HiWord позволили закрыть отказ ToolMenuGetMsgHook на сохранённых DLL/MAP. Установлены 724 байта. [Доказательство](../decomp/experiments/comctrls-toolbar-message-hook-20261119/README.md).
+
 19 ноября 2026. После проверки владения во всех слоях и свежей сборки ListActionProbe установлены семь методов меню и фокуса, 269 байтов. Повтор на той же DLL подтвердил прямые вызовы и две ячейки таблицы сообщений. [Доказательства](../decomp/experiments/vcl-menu-focus-dispatch-20261119/README.md).
 
 19 ноября 2026. Архивный поиск полных совпадений и свежий общий носитель подтвердили 22 функции AppEvnts, Grids, ComCtrls и OleServer, 497 байтов. [Отбор и доказательства](../decomp/experiments/vcl-event-and-grid-dispatch-20261119/README.md).
