@@ -1,0 +1,317 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4711704,
+      "declaration": "destructor TTntApplication.Destroy;",
+      "native_bound": 9306779,
+      "native_chunks": [],
+      "native_names": [
+        "TntForms.TTntApplication.Destroy"
+      ],
+      "native_sha256": "058b333e3506d812d2c15cc3030173d67b01b6c099dd94e156ade3afac021a2b",
+      "open_bindings": [
+        {
+          "compiled": 4713480,
+          "compiled_names": [
+            "tntforms.ttntapplication.wndproc"
+          ],
+          "kind": "image_immediate",
+          "native": 9308492,
+          "native_names": [],
+          "offset": 21
+        },
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 26
+        }
+      ],
+      "size": 63,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.TTntApplication.Destroy",
+      "va": 9306716
+    },
+    {
+      "anchors": [
+        [
+          4711944,
+          9306956
+        ],
+        [
+          4712384,
+          9307396
+        ]
+      ],
+      "compiled_va": 4711972,
+      "declaration": "function TTntApplication.GetTitle: WideString;",
+      "native_bound": 9307177,
+      "native_chunks": [
+        {
+          "end": 9307177,
+          "start": 9306984
+        }
+      ],
+      "native_names": [],
+      "native_sha256": "e62af1608fad9d8f2ba32401fee951c3b53fff3fada7dbaf3b81cd3514df470d",
+      "open_bindings": [
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 27
+        },
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 41
+        },
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 57
+        },
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 96
+        },
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 134
+        },
+        {
+          "compiled": 4670176,
+          "compiled_names": [
+            "tntclasses.getsyncedwidestring"
+          ],
+          "kind": "relative_branch",
+          "native": 9267184,
+          "native_names": [
+            "TntClasses.sub_008D67F0"
+          ],
+          "offset": 154
+        }
+      ],
+      "size": 193,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.TTntApplication.GetTitle",
+      "va": 9306984
+    },
+    {
+      "anchors": [
+        [
+          4711944,
+          9306956
+        ],
+        [
+          4712384,
+          9307396
+        ]
+      ],
+      "compiled_va": 4712168,
+      "declaration": "procedure TTntApplication.SetAnsiApplicationTitle(const Value: AnsiString);",
+      "native_bound": 9307193,
+      "native_chunks": [],
+      "native_names": [],
+      "native_sha256": "54811251ec5f106cb3983b7d73a27eb9fd0154293a3cee82b3ee937b8c1fb894",
+      "open_bindings": [
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 1
+        }
+      ],
+      "size": 13,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.TTntApplication.SetAnsiApplicationTitle",
+      "va": 9307180
+    },
+    {
+      "anchors": [
+        [
+          4711944,
+          9306956
+        ],
+        [
+          4712384,
+          9307396
+        ]
+      ],
+      "compiled_va": 4712184,
+      "declaration": "procedure TTntApplication.SetTitle(const Value: WideString);",
+      "native_bound": 9307395,
+      "native_chunks": [],
+      "native_names": [],
+      "native_sha256": "7987e033232f16eea848555b3292027b546ad2771dc54d24df68a4e07147ae81",
+      "open_bindings": [
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 28
+        },
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 41
+        },
+        {
+          "compiled": 4711972,
+          "compiled_names": [
+            "tntforms.ttntapplication.gettitle"
+          ],
+          "kind": "relative_branch",
+          "native": 9306984,
+          "native_names": [],
+          "offset": 56
+        },
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 97
+        },
+        {
+          "compiled": 4712168,
+          "compiled_names": [
+            "tntforms.ttntapplication.setansiapplicationtitle"
+          ],
+          "kind": "image_immediate",
+          "native": 9307180,
+          "native_names": [],
+          "offset": 124
+        },
+        {
+          "compiled": 4752440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422508,
+          "native_names": [],
+          "offset": 132
+        },
+        {
+          "compiled": 4670280,
+          "compiled_names": [
+            "tntclasses.setsyncedwidestring"
+          ],
+          "kind": "relative_branch",
+          "native": 9267288,
+          "native_names": [
+            "TntClasses.sub_008D6858"
+          ],
+          "offset": 152
+        }
+      ],
+      "size": 199,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.TTntApplication.SetTitle",
+      "va": 9307196
+    },
+    {
+      "anchors": [
+        [
+          4713160,
+          9308172
+        ],
+        [
+          4713932,
+          9308944
+        ]
+      ],
+      "compiled_va": 4713480,
+      "declaration": "function TTntApplication.WndProc(var Message: TMessage): Boolean;",
+      "native_bound": 9308808,
+      "native_chunks": [],
+      "native_names": [],
+      "native_sha256": "57b53b765e4ea4a4b9aa0d9e051bcab8b8a4127a16fa6ab7bc2a8fa323f5b24a",
+      "open_bindings": [
+        {
+          "compiled": 4751968,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420568,
+          "native_names": [],
+          "offset": 51
+        },
+        {
+          "compiled": 4712184,
+          "compiled_names": [
+            "tntforms.ttntapplication.settitle"
+          ],
+          "kind": "relative_branch",
+          "native": 9307196,
+          "native_names": [],
+          "offset": 80
+        },
+        {
+          "compiled": 4496604,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4645408,
+          "native_names": [],
+          "offset": 116
+        },
+        {
+          "compiled": 4711768,
+          "compiled_names": [
+            "tntforms.ttntapplication.gethint"
+          ],
+          "kind": "relative_branch",
+          "native": 9306780,
+          "native_names": [],
+          "offset": 132
+        },
+        {
+          "compiled": 4708604,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9305612,
+          "native_names": [],
+          "offset": 176
+        },
+        {
+          "compiled": 4711768,
+          "compiled_names": [
+            "tntforms.ttntapplication.gethint"
+          ],
+          "kind": "relative_branch",
+          "native": 9306780,
+          "native_names": [],
+          "offset": 194
+        }
+      ],
+      "size": 316,
+      "source_path": "pascal-fast-tnt-112/TntForms.pas",
+      "symbol": "TntForms.TTntApplication.WndProc",
+      "va": 9308492
+    }
+  ]
+}
