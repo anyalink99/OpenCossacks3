@@ -205,7 +205,12 @@ class Carrier:
         raw_receipt=(home/'producer.json').read_bytes()
         require(hashlib.sha256(raw_receipt).hexdigest()==receipt,'Producer receipt differs')
         producer=json.loads(raw_receipt)
-        native,self.index,m,pins=v.s.base.p.inputs()
+        from recovery_pe_index import load_indexed_pe
+        # The frozen input reader imports its PE loader. Isolate the substitution to this instance
+        # so its original image/hash/manifest checks and other verifier modules stay intact.
+        native_reader=v.load('_prebind_native_inputs',Path(v.s.base.p.__file__))
+        native_reader.load_pe=load_indexed_pe
+        native,self.index,m,pins=native_reader.inputs()
         self.frozen=read(forms.FROZEN)
         require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
         native_done=perf_counter()
@@ -222,7 +227,7 @@ class Carrier:
             if path in (dll,map_path):
                 kept[path]=data
         require(hashes==producer['artifacts'],'Changed DLL/MAP/DCU')
-        built=v.load_pe(kept[dll])
+        built=load_indexed_pe(kept[dll])
         # Match read_text() decoding and universal newlines on the verified byte snapshot.
         with io.TextIOWrapper(io.BytesIO(kept[map_path])) as source:
             self.map_text=source.read()
