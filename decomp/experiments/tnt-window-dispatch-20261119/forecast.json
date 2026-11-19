@@ -1,0 +1,59 @@
+{
+  "bodies": [
+    {
+      "symbol": "TntControls.TWinControlTrap.IsInSubclassChain",
+      "va": 9319988,
+      "size": 102,
+      "native_sha256": "0ed2e8f37ed8aefe778f05ea667b44f7ec4743ec4de4596ab3a67fe4158a1d0c",
+      "native_chunks": [
+        {
+          "start": 9319988,
+          "end": 9320090
+        }
+      ],
+      "native_bound": 9320092,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "function TWinControlTrap.IsInSubclassChain(Control: TWinControl): Boolean;"
+    },
+    {
+      "symbol": "TntControls.TWinControlTrap.WindowProc",
+      "va": 9320092,
+      "size": 157,
+      "native_sha256": "1d9e94b93057e4e92f890072a1c85bd6a3c5b13d19ad63a0acb5b04226b2f856",
+      "native_chunks": [],
+      "native_bound": 9320252,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure TWinControlTrap.WindowProc(var Message: TMessage);"
+    },
+    {
+      "symbol": "TntControls.MakeWMCharMsgSafeForAnsi",
+      "va": 9318188,
+      "size": 47,
+      "native_sha256": "3bb7e439252d324311f4d7928401731485ef99b979d28e7aba54fcb575b9c4ee",
+      "native_chunks": [
+        {
+          "start": 9318188,
+          "end": 9318235
+        }
+      ],
+      "native_bound": 9318236,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure MakeWMCharMsgSafeForAnsi(var Message: TMessage);"
+    },
+    {
+      "symbol": "TntControls.TWinControlTrap.UnSubClassUnicodeControl",
+      "va": 9319028,
+      "size": 189,
+      "native_sha256": "f7bcd1207d492d36db5ed0deb26fc14dbc8911366292f47419f11fb74be95ff8",
+      "native_chunks": [
+        {
+          "start": 9319028,
+          "end": 9319217
+        }
+      ],
+      "native_bound": 9319217,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure TWinControlTrap.UnSubClassUnicodeControl;"
+    }
+  ]
+}
