@@ -1,0 +1,1009 @@
+{
+  "strategy": "seed",
+  "eager": false,
+  "initial": {
+    "Graphics.InternalDeletePalette": [
+      [
+        5007508,
+        9436496
+      ]
+    ],
+    "WinHelpViewer.TWinHelpViewer.GetViewerName": [
+      [
+        5008196,
+        9437216
+      ]
+    ],
+    "Controls.TControl.BeginDrag": [
+      [
+        4222836,
+        4231140
+      ],
+      [
+        5003392,
+        9422772
+      ]
+    ],
+    "Controls.TWinControl.CreateSubClass": [
+      [
+        5002872,
+        9420792
+      ]
+    ],
+    "Forms.SetVisible": [
+      [
+        5001772,
+        9387324
+      ],
+      [
+        5001776,
+        9387328
+      ]
+    ],
+    "Forms.TScreen.MonitorFromPoint": [
+      [
+        5001720,
+        9387272
+      ],
+      [
+        5003500,
+        9423260
+      ]
+    ],
+    "Dialogs.TFindDialog.MessageHook": [
+      [
+        4999408,
+        9385404
+      ]
+    ],
+    "StdCtrls.TCustomMemo.CreateParams": [
+      [
+        5001164,
+        9386740
+      ],
+      [
+        5001188,
+        9386764
+      ],
+      [
+        5001204,
+        9386780
+      ]
+    ],
+    "Grids.NewStrItem": [
+      [
+        4214240,
+        4220568
+      ],
+      [
+        4969380,
+        6222832
+      ]
+    ],
+    "Grids.DisposeStrItem": [
+      [
+        4214260,
+        4220588
+      ],
+      [
+        4969380,
+        6222832
+      ]
+    ],
+    "ComCtrls.GetComCtlVersion": [
+      [
+        4245496,
+        4265588
+      ],
+      [
+        4555504,
+        4525392
+      ],
+      [
+        5008124,
+        9437148
+      ]
+    ]
+  },
+  "forecasts": [
+    {
+      "chosen": "flags",
+      "options": [
+        {
+          "rank": 6,
+          "job": "palette",
+          "score": {
+            "size": 19,
+            "ready": 0,
+            "last": 19,
+            "expected_bytes": 6.333333333333333,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 95.0
+          }
+        },
+        {
+          "rank": 7,
+          "job": "managed",
+          "score": {
+            "size": 18,
+            "ready": 0,
+            "last": 18,
+            "expected_bytes": 6.0,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 90.0
+          }
+        },
+        {
+          "rank": 9,
+          "job": "drag",
+          "score": {
+            "size": 194,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 27.714285714285715,
+            "work_units": 8,
+            "estimated_seconds": 8.0,
+            "bytes_min": 207.85714285714286
+          }
+        },
+        {
+          "rank": 11,
+          "job": "flags",
+          "score": {
+            "size": 107,
+            "ready": 0,
+            "last": 107,
+            "expected_bytes": 35.666666666666664,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 535.0
+          }
+        },
+        {
+          "rank": 18,
+          "job": "tables",
+          "score": {
+            "size": 90,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 18.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 180.0
+          }
+        },
+        {
+          "rank": 21,
+          "job": "tables",
+          "score": {
+            "size": 48,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 9.6,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 96.0
+          }
+        },
+        {
+          "rank": 23,
+          "job": "flags",
+          "score": {
+            "size": 222,
+            "ready": 0,
+            "last": 222,
+            "expected_bytes": 74.0,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 1110.0
+          }
+        },
+        {
+          "rank": 25,
+          "job": "tables",
+          "score": {
+            "size": 100,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 14.285714285714286,
+            "work_units": 8,
+            "estimated_seconds": 8.0,
+            "bytes_min": 107.14285714285715
+          }
+        },
+        {
+          "rank": 34,
+          "job": "managed",
+          "score": {
+            "size": 55,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 7.857142857142858,
+            "work_units": 13,
+            "estimated_seconds": 13.0,
+            "bytes_min": 36.26373626373626
+          }
+        },
+        {
+          "rank": 36,
+          "job": "version",
+          "score": {
+            "size": 30,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 3.3333333333333335,
+            "work_units": 10,
+            "estimated_seconds": 10.0,
+            "bytes_min": 20.0
+          }
+        }
+      ]
+    },
+    {
+      "chosen": "drag",
+      "options": [
+        {
+          "rank": 6,
+          "job": "palette",
+          "score": {
+            "size": 19,
+            "ready": 0,
+            "last": 19,
+            "expected_bytes": 6.333333333333333,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 95.0
+          }
+        },
+        {
+          "rank": 7,
+          "job": "managed",
+          "score": {
+            "size": 18,
+            "ready": 0,
+            "last": 18,
+            "expected_bytes": 6.0,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 90.0
+          }
+        },
+        {
+          "rank": 9,
+          "job": "drag",
+          "score": {
+            "size": 194,
+            "ready": 0,
+            "last": 194,
+            "expected_bytes": 64.66666666666667,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 970.0000000000001
+          }
+        },
+        {
+          "rank": 18,
+          "job": "tables",
+          "score": {
+            "size": 90,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 18.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 180.0
+          }
+        },
+        {
+          "rank": 21,
+          "job": "tables",
+          "score": {
+            "size": 48,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 9.6,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 96.0
+          }
+        },
+        {
+          "rank": 25,
+          "job": "tables",
+          "score": {
+            "size": 100,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 14.285714285714286,
+            "work_units": 8,
+            "estimated_seconds": 8.0,
+            "bytes_min": 107.14285714285715
+          }
+        },
+        {
+          "rank": 34,
+          "job": "managed",
+          "score": {
+            "size": 55,
+            "ready": 0,
+            "last": 55,
+            "expected_bytes": 18.333333333333336,
+            "work_units": 5,
+            "estimated_seconds": 5.0,
+            "bytes_min": 220.00000000000006
+          }
+        },
+        {
+          "rank": 36,
+          "job": "version",
+          "score": {
+            "size": 30,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 6.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "chosen": "palette",
+      "options": [
+        {
+          "rank": 6,
+          "job": "palette",
+          "score": {
+            "size": 19,
+            "ready": 0,
+            "last": 19,
+            "expected_bytes": 6.333333333333333,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 95.0
+          }
+        },
+        {
+          "rank": 7,
+          "job": "managed",
+          "score": {
+            "size": 18,
+            "ready": 0,
+            "last": 18,
+            "expected_bytes": 6.0,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 90.0
+          }
+        },
+        {
+          "rank": 18,
+          "job": "tables",
+          "score": {
+            "size": 90,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 18.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 180.0
+          }
+        },
+        {
+          "rank": 21,
+          "job": "tables",
+          "score": {
+            "size": 48,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 9.6,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 96.0
+          }
+        },
+        {
+          "rank": 25,
+          "job": "tables",
+          "score": {
+            "size": 100,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 14.285714285714286,
+            "work_units": 8,
+            "estimated_seconds": 8.0,
+            "bytes_min": 107.14285714285715
+          }
+        },
+        {
+          "rank": 34,
+          "job": "managed",
+          "score": {
+            "size": 55,
+            "ready": 0,
+            "last": 55,
+            "expected_bytes": 18.333333333333336,
+            "work_units": 5,
+            "estimated_seconds": 5.0,
+            "bytes_min": 220.00000000000006
+          }
+        },
+        {
+          "rank": 36,
+          "job": "version",
+          "score": {
+            "size": 30,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 6.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "chosen": "managed",
+      "options": [
+        {
+          "rank": 7,
+          "job": "managed",
+          "score": {
+            "size": 18,
+            "ready": 0,
+            "last": 18,
+            "expected_bytes": 6.0,
+            "work_units": 4,
+            "estimated_seconds": 4.0,
+            "bytes_min": 90.0
+          }
+        },
+        {
+          "rank": 18,
+          "job": "tables",
+          "score": {
+            "size": 90,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 18.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 180.0
+          }
+        },
+        {
+          "rank": 21,
+          "job": "tables",
+          "score": {
+            "size": 48,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 9.6,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 96.0
+          }
+        },
+        {
+          "rank": 25,
+          "job": "tables",
+          "score": {
+            "size": 100,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 14.285714285714286,
+            "work_units": 8,
+            "estimated_seconds": 8.0,
+            "bytes_min": 107.14285714285715
+          }
+        },
+        {
+          "rank": 34,
+          "job": "managed",
+          "score": {
+            "size": 55,
+            "ready": 0,
+            "last": 55,
+            "expected_bytes": 18.333333333333336,
+            "work_units": 5,
+            "estimated_seconds": 5.0,
+            "bytes_min": 220.00000000000006
+          }
+        },
+        {
+          "rank": 36,
+          "job": "version",
+          "score": {
+            "size": 30,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 6.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "chosen": "tables",
+      "options": [
+        {
+          "rank": 18,
+          "job": "tables",
+          "score": {
+            "size": 90,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 18.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 180.0
+          }
+        },
+        {
+          "rank": 21,
+          "job": "tables",
+          "score": {
+            "size": 48,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 9.6,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 96.0
+          }
+        },
+        {
+          "rank": 25,
+          "job": "tables",
+          "score": {
+            "size": 100,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 14.285714285714286,
+            "work_units": 8,
+            "estimated_seconds": 8.0,
+            "bytes_min": 107.14285714285715
+          }
+        },
+        {
+          "rank": 36,
+          "job": "version",
+          "score": {
+            "size": 30,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 6.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "chosen": "version",
+      "options": [
+        {
+          "rank": 36,
+          "job": "version",
+          "score": {
+            "size": 30,
+            "ready": 0,
+            "last": 0,
+            "expected_bytes": 6.0,
+            "work_units": 6,
+            "estimated_seconds": 6.0,
+            "bytes_min": 60.0
+          }
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "job": "flags",
+      "witness_seconds": 0.15260719999787398,
+      "at": 5.293623599995044,
+      "facts": [
+        {
+          "compiled": 5002872,
+          "native": 9420792,
+          "basis": "MainInstance host startup and GetClassInfoA callback",
+          "affected": [
+            "Controls.TWinControl.CreateSubClass"
+          ],
+          "ready": [
+            "Controls.TWinControl.CreateSubClass"
+          ]
+        },
+        {
+          "compiled": 4999408,
+          "native": 9385404,
+          "basis": "FindOptions complete TFindOption DWORD array",
+          "affected": [
+            "Dialogs.TFindDialog.MessageHook"
+          ],
+          "ready": [
+            "Dialogs.TFindDialog.MessageHook"
+          ]
+        },
+        {
+          "compiled": 4214240,
+          "native": 4220568,
+          "basis": "Unique supplemental IDR and MAP system.@new",
+          "affected": [
+            "Grids.NewStrItem"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 4214260,
+          "native": 4220588,
+          "basis": "Unique supplemental IDR and MAP system.@dispose",
+          "affected": [
+            "Grids.DisposeStrItem"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 4222836,
+          "native": 4231140,
+          "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+          "affected": [
+            "Controls.TControl.BeginDrag"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 4245496,
+          "native": 4265588,
+          "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+          "affected": [
+            "ComCtrls.GetComCtlVersion"
+          ],
+          "ready": []
+        }
+      ]
+    },
+    {
+      "job": "drag",
+      "witness_seconds": 0.06825890000618529,
+      "at": 5.376500500002294,
+      "facts": [
+        {
+          "compiled": 5003392,
+          "native": 9422772,
+          "basis": "Complete SCannotDragForm resource text and module",
+          "affected": [
+            "Controls.TControl.BeginDrag"
+          ],
+          "ready": [
+            "Controls.TControl.BeginDrag"
+          ]
+        }
+      ]
+    },
+    {
+      "job": "palette",
+      "witness_seconds": 0.1014149999973597,
+      "at": 5.634125299999141,
+      "facts": [
+        {
+          "compiled": 5007508,
+          "native": 9436496,
+          "basis": "System palette allocation and preserved-handle guard",
+          "affected": [
+            "Graphics.InternalDeletePalette"
+          ],
+          "ready": [
+            "Graphics.InternalDeletePalette"
+          ]
+        }
+      ]
+    },
+    {
+      "job": "managed",
+      "witness_seconds": 0.017633800001931377,
+      "at": 5.872697600003448,
+      "facts": [
+        {
+          "compiled": 4969380,
+          "native": 6222832,
+          "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+          "affected": [
+            "Grids.NewStrItem",
+            "Grids.DisposeStrItem"
+          ],
+          "ready": [
+            "Grids.NewStrItem",
+            "Grids.DisposeStrItem"
+          ]
+        },
+        {
+          "compiled": 5008196,
+          "native": 9437216,
+          "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+          "affected": [
+            "WinHelpViewer.TWinHelpViewer.GetViewerName"
+          ],
+          "ready": [
+            "WinHelpViewer.TWinHelpViewer.GetViewerName"
+          ]
+        }
+      ]
+    },
+    {
+      "job": "tables",
+      "witness_seconds": 0.08101929999247659,
+      "at": 6.267913000003318,
+      "facts": [
+        {
+          "compiled": 5001164,
+          "native": 9386740,
+          "basis": "Typed VCL storage witness for Memo.Alignments",
+          "affected": [
+            "StdCtrls.TCustomMemo.CreateParams"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 5001188,
+          "native": 9386764,
+          "basis": "Typed VCL storage witness for Memo.ScrollBar",
+          "affected": [
+            "StdCtrls.TCustomMemo.CreateParams"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 5001204,
+          "native": 9386780,
+          "basis": "Typed VCL storage witness for Memo.WordWraps",
+          "affected": [
+            "StdCtrls.TCustomMemo.CreateParams"
+          ],
+          "ready": [
+            "StdCtrls.TCustomMemo.CreateParams"
+          ]
+        },
+        {
+          "compiled": 5001772,
+          "native": 9387324,
+          "basis": "Typed VCL storage witness for Forms.AppVisible",
+          "affected": [
+            "Forms.SetVisible"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 5001776,
+          "native": 9387328,
+          "basis": "Typed VCL storage witness for Forms.ShowFlags",
+          "affected": [
+            "Forms.SetVisible"
+          ],
+          "ready": [
+            "Forms.SetVisible"
+          ]
+        },
+        {
+          "compiled": 5001720,
+          "native": 9387272,
+          "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+          "affected": [
+            "Forms.TScreen.MonitorFromPoint"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 5003500,
+          "native": 9423260,
+          "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+          "affected": [
+            "Forms.TScreen.MonitorFromPoint"
+          ],
+          "ready": [
+            "Forms.TScreen.MonitorFromPoint"
+          ]
+        }
+      ]
+    },
+    {
+      "job": "version",
+      "witness_seconds": 0.15501159999985248,
+      "at": 6.861532299997634,
+      "facts": [
+        {
+          "compiled": 5008124,
+          "native": 9437148,
+          "basis": "ComCtlVersion writable DWORD cache",
+          "affected": [
+            "ComCtrls.GetComCtlVersion"
+          ],
+          "ready": []
+        },
+        {
+          "compiled": 4555504,
+          "native": 4525392,
+          "basis": "Pinned immutable Delphi DLL name",
+          "affected": [
+            "ComCtrls.GetComCtlVersion"
+          ],
+          "ready": [
+            "ComCtrls.GetComCtlVersion"
+          ]
+        }
+      ]
+    }
+  ],
+  "startup": 4.830967399990186,
+  "wall": 6.861534399999073,
+  "attempts": [
+    {
+      "name": "Controls.TWinControl.CreateSubClass",
+      "error": null,
+      "provisional": false,
+      "at": 5.1888497000036296,
+      "seconds": 0.20517310001014266
+    },
+    {
+      "name": "Dialogs.TFindDialog.MessageHook",
+      "error": null,
+      "provisional": false,
+      "at": 5.293608199994196,
+      "seconds": 0.10474670000257902
+    },
+    {
+      "name": "Controls.TControl.BeginDrag",
+      "error": null,
+      "provisional": false,
+      "at": 5.376496199998655,
+      "seconds": 0.014544799996656366
+    },
+    {
+      "name": "Graphics.InternalDeletePalette",
+      "error": null,
+      "provisional": false,
+      "at": 5.634121299997787,
+      "seconds": 0.15614479999931064
+    },
+    {
+      "name": "Grids.NewStrItem",
+      "error": null,
+      "provisional": false,
+      "at": 5.786406200000783,
+      "seconds": 0.13458990000071935
+    },
+    {
+      "name": "Grids.DisposeStrItem",
+      "error": null,
+      "provisional": false,
+      "at": 5.791544499996235,
+      "seconds": 0.005134199993335642
+    },
+    {
+      "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+      "error": null,
+      "provisional": false,
+      "at": 5.872693700002856,
+      "seconds": 0.08114170000771992
+    },
+    {
+      "name": "StdCtrls.TCustomMemo.CreateParams",
+      "error": null,
+      "provisional": false,
+      "at": 6.10270629999286,
+      "seconds": 0.1489402000006521
+    },
+    {
+      "name": "Forms.SetVisible",
+      "error": null,
+      "provisional": false,
+      "at": 6.26037340000039,
+      "seconds": 0.1576554000057513
+    },
+    {
+      "name": "Forms.TScreen.MonitorFromPoint",
+      "error": null,
+      "provisional": false,
+      "at": 6.2679094999912195,
+      "seconds": 0.007524799992097542
+    },
+    {
+      "name": "ComCtrls.GetComCtlVersion",
+      "error": null,
+      "provisional": false,
+      "at": 6.86152759999095,
+      "seconds": 0.43856619999860413
+    }
+  ],
+  "passed": {
+    "Controls.TWinControl.CreateSubClass": "0ca21c441e6026afb9150f4948252e00ba768226f04870866d77459090ae744f",
+    "Dialogs.TFindDialog.MessageHook": "fd84ef69677ea492858262faeca3572e83246f649d5a8c4f2a850f0d1e41275b",
+    "Controls.TControl.BeginDrag": "40519882778e691d9e34e07b5dc8441215e9cc394acfb8def347be54f6f687b0",
+    "Graphics.InternalDeletePalette": "6e318dc15b8551a729d369282a801769a51e6acca79911f6ae33a4d058f0da55",
+    "Grids.NewStrItem": "85a934854f0a22f4ec9da74a6118d500950ec08f7c99ee53f644d405613a4dbd",
+    "Grids.DisposeStrItem": "9aedd8d5548aac1419c570cb73515434fce67e5b9f196ea6e163c4b9e3a4dac6",
+    "WinHelpViewer.TWinHelpViewer.GetViewerName": "b611b7c49a3bb9cbaef4bb74760924d0b3f129ee36a24457e3953972c42d41ce",
+    "StdCtrls.TCustomMemo.CreateParams": "9b93a5429996a4c0bf973c9374bb1cbec50d949e4bf8540743536e93229fd1e9",
+    "Forms.SetVisible": "d5fb905a7985e62747d86c963ca730b63cddbfb59c024dda860fb93364c5aa91",
+    "Forms.TScreen.MonitorFromPoint": "643a3f746d7386e85225001f80c4d3b6d065cd408a6802780339dd383b4aa990",
+    "ComCtrls.GetComCtlVersion": "c8cdf4e4134ae8126f23638b777e1e6db298803e82f38abd6ec3176df6807f7f"
+  },
+  "remaining": {},
+  "exhaustive": {
+    "Graphics.InternalDeletePalette": {
+      "proof": "6e318dc15b8551a729d369282a801769a51e6acca79911f6ae33a4d058f0da55",
+      "error": null
+    },
+    "WinHelpViewer.TWinHelpViewer.GetViewerName": {
+      "proof": "b611b7c49a3bb9cbaef4bb74760924d0b3f129ee36a24457e3953972c42d41ce",
+      "error": null
+    },
+    "Controls.TControl.BeginDrag": {
+      "proof": "40519882778e691d9e34e07b5dc8441215e9cc394acfb8def347be54f6f687b0",
+      "error": null
+    },
+    "Controls.TWinControl.CreateSubClass": {
+      "proof": "0ca21c441e6026afb9150f4948252e00ba768226f04870866d77459090ae744f",
+      "error": null
+    },
+    "Forms.SetVisible": {
+      "proof": "d5fb905a7985e62747d86c963ca730b63cddbfb59c024dda860fb93364c5aa91",
+      "error": null
+    },
+    "Forms.TScreen.MonitorFromPoint": {
+      "proof": "643a3f746d7386e85225001f80c4d3b6d065cd408a6802780339dd383b4aa990",
+      "error": null
+    },
+    "Dialogs.TFindDialog.MessageHook": {
+      "proof": "fd84ef69677ea492858262faeca3572e83246f649d5a8c4f2a850f0d1e41275b",
+      "error": null
+    },
+    "StdCtrls.TCustomMemo.CreateParams": {
+      "proof": "9b93a5429996a4c0bf973c9374bb1cbec50d949e4bf8540743536e93229fd1e9",
+      "error": null
+    },
+    "Grids.NewStrItem": {
+      "proof": "85a934854f0a22f4ec9da74a6118d500950ec08f7c99ee53f644d405613a4dbd",
+      "error": null
+    },
+    "Grids.DisposeStrItem": {
+      "proof": "9aedd8d5548aac1419c570cb73515434fce67e5b9f196ea6e163c4b9e3a4dac6",
+      "error": null
+    },
+    "ComCtrls.GetComCtlVersion": {
+      "proof": "c8cdf4e4134ae8126f23638b777e1e6db298803e82f38abd6ec3176df6807f7f",
+      "error": null
+    }
+  },
+  "negatives": [
+    {
+      "symbol": "Controls.TControl.BeginDrag",
+      "compiled": 4222836,
+      "native": 4231140,
+      "wrong": 4231144,
+      "error": "unresolved_address_identity: 00406f74 -> 00408fe4 (relative_branch)"
+    },
+    {
+      "symbol": "Controls.TControl.BeginDrag",
+      "compiled": 5003392,
+      "native": 9422772,
+      "wrong": 9422776,
+      "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)"
+    },
+    {
+      "symbol": "Dialogs.TFindDialog.MessageHook",
+      "compiled": 4999408,
+      "native": 9385404,
+      "wrong": 9385408,
+      "error": "unresolved_address_identity: 004c48f0 -> 008f35bc (image_immediate)"
+    }
+  ]
+}

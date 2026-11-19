@@ -1,0 +1,5345 @@
+{
+  "seconds_per_unit": 0.06816633750167966,
+  "medians": {
+    "seed": {
+      "seconds": 6.274523699990823,
+      "first": 4.721486099995673,
+      "last": 6.274517400001059,
+      "attempts": 11,
+      "bytes_hour": 506620.12799547624,
+      "startup": 4.354039300000295,
+      "witness_seconds": 0.5089622000232339
+    },
+    "eager": {
+      "seconds": 6.292788799997652,
+      "first": 4.64724859999842,
+      "last": 6.292783400000189,
+      "attempts": 20,
+      "bytes_hour": 505149.6404902682,
+      "startup": 4.318276899997727,
+      "witness_seconds": 0.5281246999802534
+    },
+    "size": {
+      "seconds": 6.440331000005244,
+      "first": 4.7793106000026455,
+      "last": 6.440325400006259,
+      "attempts": 11,
+      "bytes_hour": 493577.1158341724,
+      "startup": 4.403089800005546,
+      "witness_seconds": 0.5648539999965578
+    },
+    "ready": {
+      "seconds": 6.588556700007757,
+      "first": 4.878191600000719,
+      "last": 6.588549899999634,
+      "attempts": 11,
+      "bytes_hour": 482472.89121701836,
+      "startup": 4.526103299998795,
+      "witness_seconds": 0.542503900025622
+    },
+    "rate": {
+      "seconds": 6.63392959999328,
+      "first": 4.974942300003022,
+      "last": 6.633923500005039,
+      "attempts": 11,
+      "bytes_hour": 479173.0078056933,
+      "startup": 4.626650399994105,
+      "witness_seconds": 0.5719244999927469
+    }
+  },
+  "samples": [
+    {
+      "rep": 0,
+      "mode": "seed",
+      "seconds": 6.547388599996339,
+      "first": 4.861207800000557,
+      "last": 6.547382599994307,
+      "attempts": 11,
+      "bytes_hour": 485506.5422574395,
+      "startup": 4.354039300000295,
+      "witness_seconds": 0.5596013000322273,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.16340270001091994,
+          "at": 4.983878300001379,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.054928199999267235,
+          "at": 5.054566899998463,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.10015440000279341,
+          "at": 5.312480599997798,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.01758230000268668,
+          "at": 5.573815199997625,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08418570000503678,
+          "at": 5.973871299996972,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.13934800001152325,
+          "at": 6.547386999998707,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.861207800000557,
+          "seconds": 0.34367430000565946
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.983864399997401,
+          "seconds": 0.12264590000268072
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.054561199998716,
+          "seconds": 0.0156901000009384
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.312476799997967,
+          "seconds": 0.15767620000406168
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.478004099990358,
+          "seconds": 0.14788160000171047
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.485060199993313,
+          "seconds": 0.007049799998640083
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.573809900000924,
+          "seconds": 0.08873980000498705
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.805577799997991,
+          "seconds": 0.1475271000090288
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.966922699997667,
+          "seconds": 0.16133420000551268
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.973867599997902,
+          "seconds": 0.006935199999134056
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.547382599994307,
+          "seconds": 0.4341347000008682
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "palette",
+        "managed",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 0,
+      "mode": "eager",
+      "seconds": 7.004739500000142,
+      "first": 5.208453400002327,
+      "last": 7.004734000001918,
+      "attempts": 20,
+      "bytes_hour": 453807.0259429256,
+      "startup": 4.841586599999573,
+      "witness_seconds": 0.5647752000077162,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.13553450000472367,
+          "at": 5.904326699994272,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.054843999998411164,
+          "at": 5.972003199989558,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.12109309999505058,
+          "at": 6.30106810000143,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.0328122000064468,
+          "at": 6.431043499993393,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08060539999860339,
+          "at": 6.853331699996488,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.1398860000044806,
+          "at": 7.004738100004033,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 5.208453400002327,
+          "seconds": 0.23125950001121964
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 5.315761899997597,
+          "seconds": 0.1072967000072822
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+          "provisional": false,
+          "at": 5.446810199995525,
+          "seconds": 0.13103999999293592
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+          "provisional": false,
+          "at": 5.451834099992993,
+          "seconds": 0.005015000002458692
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)",
+          "provisional": false,
+          "at": 5.462564799992833,
+          "seconds": 0.010724099993240088
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)",
+          "provisional": false,
+          "at": 5.904322799993679,
+          "seconds": 0.44175079998967703
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.971998699998949,
+          "seconds": 0.012754600000334904
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 6.301063399994746,
+          "seconds": 0.2079098999965936
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 6.342167099996004,
+          "seconds": 0.008228399994550273
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 6.3477974999987055,
+          "seconds": 0.00562490000447724
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 6.431039100003545,
+          "seconds": 0.0832327000098303
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": "unresolved_address_identity: 004c4ff4 -> 008f3b1c (image_memory)",
+          "provisional": false,
+          "at": 6.656063899994479,
+          "seconds": 0.1443732000043383
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": "unresolved_address_identity: 004c4ff4 -> 008f3b1c (image_memory)",
+          "provisional": false,
+          "at": 6.663479700000607,
+          "seconds": 0.007406999997328967
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 6.671581799993874,
+          "seconds": 0.008095099998172373
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": "unresolved_address_identity: 004c5230 -> 008f3d40 (image_memory)",
+          "provisional": false,
+          "at": 6.831103099990287,
+          "seconds": 0.15951399999903515
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 6.839749799997662,
+          "seconds": 0.008637299994006753
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": "unresolved_address_identity: 004c58ec -> 008fc99c (image_memory)",
+          "provisional": false,
+          "at": 6.84648069999821,
+          "seconds": 0.006722599995555356
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 6.853328199998941,
+          "seconds": 0.006839199995738454
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": true,
+          "at": 6.999170499999309,
+          "seconds": 0.005928099999437109
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 7.004734000001918,
+          "seconds": 0.005556000003707595
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "palette",
+        "managed",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 0,
+      "mode": "size",
+      "seconds": 6.440331000005244,
+      "first": 4.787970200006384,
+      "last": 6.440325400006259,
+      "attempts": 11,
+      "bytes_hour": 493577.1158341724,
+      "startup": 4.421095099998638,
+      "witness_seconds": 0.5959151999995811,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.14289319999807049,
+          "at": 4.892312800002401,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.06965680001303554,
+          "at": 4.977743900002679,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.0940033999941079,
+          "at": 5.384839200007264,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.01715390000026673,
+          "at": 5.630543599996599,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.1391202999948291,
+          "at": 6.14084069999808,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.13308759999927133,
+          "at": 6.440329799996107,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.787970200006384,
+          "seconds": 0.22391030000289902
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.892299700004514,
+          "seconds": 0.10431900000548922
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 4.977734700005385,
+          "seconds": 0.01569440000457689
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.221395700005814,
+          "seconds": 0.14954179999767803
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.377823900009389,
+          "seconds": 0.15641860000323504
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.384836199998972,
+          "seconds": 0.007001399993896484
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.544169300002977,
+          "seconds": 0.14212980000593234
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.549681800010148,
+          "seconds": 0.005508900008862838
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.6305388000037055,
+          "seconds": 0.08084850000159349
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.140836699996726,
+          "seconds": 0.3711373999976786
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 6.440325400006259,
+          "seconds": 0.1663711000001058
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "tables",
+        "managed",
+        "version",
+        "palette"
+      ]
+    },
+    {
+      "rep": 0,
+      "mode": "ready",
+      "seconds": 6.298465400002897,
+      "first": 4.672696699999506,
+      "last": 6.298459400000866,
+      "attempts": 11,
+      "bytes_hour": 504694.3657098661,
+      "startup": 4.340382300011697,
+      "witness_seconds": 0.5148202999989735,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.13240219998988323,
+          "at": 4.77656030000071,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.04775399999925867,
+          "at": 4.836945000002743,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.01676900000893511,
+          "at": 5.073486200009938,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.09933450000244193,
+          "at": 5.344650300001376,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08219210000243038,
+          "at": 5.75535450001189,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.13636849999602418,
+          "at": 6.2984638000052655,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.672696699999506,
+          "seconds": 0.19984439999097958
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.776547000001301,
+          "seconds": 0.10383949999231845
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 4.836942000009003,
+          "seconds": 0.012556200003018603
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 4.986851500012563,
+          "seconds": 0.13307560000976082
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 4.992325400002301,
+          "seconds": 0.005469999989145435
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.073481700004777,
+          "seconds": 0.08114799999748357
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.344646300000022,
+          "seconds": 0.17177439999068156
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.57205870001053,
+          "seconds": 0.14516630000434816
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.748439900009544,
+          "seconds": 0.17637040000408888
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.755350700012059,
+          "seconds": 0.006900400010636076
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.298459400000866,
+          "seconds": 0.4067071999888867
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "managed",
+        "palette",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 0,
+      "mode": "rate",
+      "seconds": 7.019883999993908,
+      "first": 5.221716299987747,
+      "last": 7.019878299994161,
+      "attempts": 11,
+      "bytes_hour": 452827.9954487508,
+      "startup": 4.850328599990462,
+      "witness_seconds": 0.5975533000018913,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.1323670999991009,
+          "at": 5.3256546999909915,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.060388500001863576,
+          "at": 5.4003823999955785,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.017975099995965138,
+          "at": 5.63807369999995,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08179419999942183,
+          "at": 6.027746199993999,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.13304790000256617,
+          "at": 6.371885599990492,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.1719805000029737,
+          "at": 7.0198822999955155,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 5.221716299987747,
+          "seconds": 0.23895239998819306
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 5.3256406000000425,
+          "seconds": 0.10391380000510253
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.400378699996509,
+          "seconds": 0.014266400001361035
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.551907199987909,
+          "seconds": 0.13348359998781234
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.557274199993117,
+          "seconds": 0.0053629000030923635
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.63806929999555,
+          "seconds": 0.08078610000666231
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.864589899996645,
+          "seconds": 0.14466499999980442
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 6.020519499987131,
+          "seconds": 0.15591799998946954
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 6.027741999991122,
+          "seconds": 0.0072093999915523455
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 6.371880999999121,
+          "seconds": 0.2110516000102507
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 7.019878299994161,
+          "seconds": 0.4759766000061063
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "managed",
+        "tables",
+        "palette",
+        "version"
+      ]
+    },
+    {
+      "rep": 1,
+      "mode": "rate",
+      "seconds": 6.63392959999328,
+      "first": 4.974942300003022,
+      "last": 6.633923500005039,
+      "attempts": 11,
+      "bytes_hour": 479173.0078056933,
+      "startup": 4.626650399994105,
+      "witness_seconds": 0.5719244999927469,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.14477689999330323,
+          "at": 5.0793006000021705,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.05247809999855235,
+          "at": 5.144254500002717,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.01719349999621045,
+          "at": 5.388312900002347,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08021700000972487,
+          "at": 5.791889899992384,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.11686559999361634,
+          "at": 6.072702899997239,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.16039340000133961,
+          "at": 6.633928399998695,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.974942300003022,
+          "seconds": 0.20343890000367537
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 5.079287100001238,
+          "seconds": 0.10433280000870582
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.144250800003647,
+          "seconds": 0.012402000007568859
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.301763700001175,
+          "seconds": 0.1402527000027476
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.307232999999542,
+          "seconds": 0.0054650999954901636
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.388308599998709,
+          "seconds": 0.08106650000263471
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.6149918000010075,
+          "seconds": 0.14640910000889562
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.784321500002989,
+          "seconds": 0.1693197999993572
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.79188589999103,
+          "seconds": 0.0075523999985307455
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 6.072698000003584,
+          "seconds": 0.1639059000008274
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.633923500005039,
+          "seconds": 0.40079850000620354
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "managed",
+        "tables",
+        "palette",
+        "version"
+      ]
+    },
+    {
+      "rep": 1,
+      "mode": "ready",
+      "seconds": 6.588556700007757,
+      "first": 4.921563800002332,
+      "last": 6.588549899999634,
+      "attempts": 11,
+      "bytes_hour": 482472.89121701836,
+      "startup": 4.557509400008712,
+      "witness_seconds": 0.542503900025622,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.13547900000412483,
+          "at": 5.0301846000074875,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.05581660001189448,
+          "at": 5.100218700012192,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.022351799998432398,
+          "at": 5.372609100013506,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.10161450000305194,
+          "at": 5.640420800002175,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08370139999897219,
+          "at": 6.076572700010729,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.14354060000914615,
+          "at": 6.588555100010126,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.921563800002332,
+          "seconds": 0.2284998999966774
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 5.030169000005117,
+          "seconds": 0.10859410000557546
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.1002146000100765,
+          "seconds": 0.014138300000922754
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.274605500002508,
+          "seconds": 0.15196730000025127
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.280472900005407,
+          "seconds": 0.005862999998498708
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.372603700001491,
+          "seconds": 0.0921226999926148
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.640416000009282,
+          "seconds": 0.1661389000073541
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.888645300001372,
+          "seconds": 0.16447259999404196
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 6.068606100001489,
+          "seconds": 0.1799501999921631
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 6.076568500007852,
+          "seconds": 0.007950600003823638
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.588549899999634,
+          "seconds": 0.36840519998804666
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "managed",
+        "palette",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 1,
+      "mode": "size",
+      "seconds": 6.1154666999937035,
+      "first": 4.548454999996466,
+      "last": 6.115460499990149,
+      "attempts": 11,
+      "bytes_hour": 519796.7965393831,
+      "startup": 4.217035199995735,
+      "witness_seconds": 0.5395932999963406,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.13328439999895636,
+          "at": 4.652864599993336,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.051730099992710166,
+          "at": 4.7214463999989675,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.09355869999853894,
+          "at": 5.121526100003393,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.01676450000377372,
+          "at": 5.352339799996116,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.1357607999962056,
+          "at": 5.853516599992872,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.10849480000615586,
+          "at": 6.115465499999118,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.548454999996466,
+          "seconds": 0.19806480000261217
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.652825899989693,
+          "seconds": 0.10436019999906421
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 4.721441899993806,
+          "seconds": 0.01676939999742899
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 4.959736499993596,
+          "seconds": 0.14466669999819715
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.114146199994138,
+          "seconds": 0.15439969999715686
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.12152299999434,
+          "seconds": 0.007366999998339452
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.268280499993125,
+          "seconds": 0.12994400000025053
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.273514799991972,
+          "seconds": 0.005230700000538491
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.3523358999955235,
+          "seconds": 0.0788133000023663
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 5.853512599991518,
+          "seconds": 0.3653760000015609
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 6.115460499990149,
+          "seconds": 0.15341889999399427
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "tables",
+        "managed",
+        "version",
+        "palette"
+      ]
+    },
+    {
+      "rep": 1,
+      "mode": "eager",
+      "seconds": 6.267816999999923,
+      "first": 4.619275600009132,
+      "last": 6.2678119000047445,
+      "attempts": 20,
+      "bytes_hour": 507162.2225090553,
+      "startup": 4.287258299998939,
+      "witness_seconds": 0.5281246999802534,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.12986929999897256,
+          "at": 5.261007699999027,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.06025339999177959,
+          "at": 5.335281599996961,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.10222450000583194,
+          "at": 5.589629299996886,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.017417199996998534,
+          "at": 5.699416400006157,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08036049999645911,
+          "at": 6.118507400009548,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.1379997999902116,
+          "at": 6.267815800005337,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.619275600009132,
+          "seconds": 0.20208410000486765
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.724215000009281,
+          "seconds": 0.10492800000065472
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+          "provisional": false,
+          "at": 4.861826699998346,
+          "seconds": 0.13760259999253321
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+          "provisional": false,
+          "at": 4.868136799996137,
+          "seconds": 0.006302099995082244
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)",
+          "provisional": false,
+          "at": 4.879402200007462,
+          "seconds": 0.011255800010985695
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)",
+          "provisional": false,
+          "at": 5.26100420000148,
+          "seconds": 0.38159299999824725
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.335277699996368,
+          "seconds": 0.013945599988801405
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.5896247000055155,
+          "seconds": 0.1520569999993313
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.613928599996143,
+          "seconds": 0.006825099990237504
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.619522499997402,
+          "seconds": 0.005589099993812852
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.699412000001757,
+          "seconds": 0.07988140000088606
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": "unresolved_address_identity: 004c4ff4 -> 008f3b1c (image_memory)",
+          "provisional": false,
+          "at": 5.922944300007657,
+          "seconds": 0.14312410001002718
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": "unresolved_address_identity: 004c4ff4 -> 008f3b1c (image_memory)",
+          "provisional": false,
+          "at": 5.93043839999882,
+          "seconds": 0.007486000002245419
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.938705900000059,
+          "seconds": 0.008259800000814721
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": "unresolved_address_identity: 004c5230 -> 008f3d40 (image_memory)",
+          "provisional": false,
+          "at": 6.096546500004479,
+          "seconds": 0.1578326000017114
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 6.10515070000838,
+          "seconds": 0.008595700011937879
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": "unresolved_address_identity: 004c58ec -> 008fc99c (image_memory)",
+          "provisional": false,
+          "at": 6.11169350000273,
+          "seconds": 0.00653529999544844
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 6.118503600009717,
+          "seconds": 0.006802500007324852
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": true,
+          "at": 6.262359900007141,
+          "seconds": 0.005824899999424815
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.2678119000047445,
+          "seconds": 0.00544409999565687
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "palette",
+        "managed",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 1,
+      "mode": "seed",
+      "seconds": 6.0434830999874976,
+      "first": 4.494341699988581,
+      "last": 6.043476899998495,
+      "attempts": 11,
+      "bytes_hour": 525988.0680408581,
+      "startup": 4.173888499994064,
+      "witness_seconds": 0.5089622000232339,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.12442220000957604,
+          "at": 4.599085399997421,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.0520983000023989,
+          "at": 4.664471699987189,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.09891070000594482,
+          "at": 4.9140105999977095,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.017017400008626282,
+          "at": 5.151210899988655,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08047640000586398,
+          "at": 5.537757899990538,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.13603719999082386,
+          "at": 6.043481699991389,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.494341699988581,
+          "seconds": 0.19596379999711644
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.599071399992681,
+          "seconds": 0.10471879999386147
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 4.664467899987358,
+          "seconds": 0.013217699990491383
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 4.9140063999948325,
+          "seconds": 0.15056320000439882
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.065930099997786,
+          "seconds": 0.1348446000047261
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.071310699990136,
+          "seconds": 0.005376599990995601
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.151206800001091,
+          "seconds": 0.07988780000596307
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.375141399999848,
+          "seconds": 0.14340939999965485
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.53051549999509,
+          "seconds": 0.15536239999346435
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.537754099990707,
+          "seconds": 0.007226799993077293
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.043476899998495,
+          "seconds": 0.36965480000071693
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "palette",
+        "managed",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 2,
+      "mode": "size",
+      "seconds": 6.487819300004048,
+      "first": 4.7793106000026455,
+      "last": 6.487813600004301,
+      "attempts": 11,
+      "bytes_hour": 489964.32437599124,
+      "startup": 4.403089800005546,
+      "witness_seconds": 0.5648539999965578,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.13684189999185037,
+          "at": 4.888482599999406,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.05084960001113359,
+          "at": 4.952753600009601,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.0858719999960158,
+          "at": 5.372564899997087,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.016641700000036508,
+          "at": 5.612009999997099,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.16170050000073388,
+          "at": 6.195283799999743,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.11294829999678768,
+          "at": 6.4878178000071784,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.7793106000026455,
+          "seconds": 0.23928090000117663
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.888467900003889,
+          "seconds": 0.1091457000002265
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 4.952749900010531,
+          "seconds": 0.013348300009965897
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.2048328000091715,
+          "seconds": 0.16614060000574682
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.365529700007755,
+          "seconds": 0.160685700000613
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.372561199998017,
+          "seconds": 0.007021799989161082
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.522670799997286,
+          "seconds": 0.1334142999985488
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.527986700006295,
+          "seconds": 0.005311700006132014
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.6120055000064895,
+          "seconds": 0.08401140000205487
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.1952799999999115,
+          "seconds": 0.4215325999975903
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 6.487813600004301,
+          "seconds": 0.17955469999287743
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "tables",
+        "managed",
+        "version",
+        "palette"
+      ]
+    },
+    {
+      "rep": 2,
+      "mode": "ready",
+      "seconds": 6.689830400006031,
+      "first": 4.878191600000719,
+      "last": 6.689823399996385,
+      "attempts": 11,
+      "bytes_hour": 475168.99681001395,
+      "startup": 4.526103299998795,
+      "witness_seconds": 0.5794945000234293,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.14221289999841247,
+          "at": 4.984640599999693,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.05456200000480749,
+          "at": 5.05197610000323,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.02680980000877753,
+          "at": 5.309250699996483,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.11306519999925513,
+          "at": 5.591048400005093,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08066740000504069,
+          "at": 6.0161225000047125,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.16217720000713598,
+          "at": 6.689828699993086,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.878191600000719,
+          "seconds": 0.20980389999749605
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.984626899997238,
+          "seconds": 0.10642379999626428
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.051972800007206,
+          "seconds": 0.012700600011157803
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.222061499996926,
+          "seconds": 0.14321529999142513
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.227654500005883,
+          "seconds": 0.005588900006841868
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.30924679999589,
+          "seconds": 0.08158389999880455
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.591044300002977,
+          "seconds": 0.1686762000026647
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.814295899996068,
+          "seconds": 0.1425328999903286
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 6.004364199994598,
+          "seconds": 0.1900574999890523
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 6.0161183000018355,
+          "seconds": 0.011742700007744133
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.689823399996385,
+          "seconds": 0.5114921999920625
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "managed",
+        "palette",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 2,
+      "mode": "rate",
+      "seconds": 6.44309030000295,
+      "first": 4.816594299991266,
+      "last": 6.443084699989413,
+      "attempts": 11,
+      "bytes_hour": 493365.7378662758,
+      "startup": 4.47376219999569,
+      "witness_seconds": 0.5361147999938112,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.127615399993374,
+          "at": 4.927175299992086,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.05043930000101682,
+          "at": 4.991227099992102,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.017833799996878952,
+          "at": 5.240573699993547,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.08706370000436436,
+          "at": 5.66015859998879,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.11255619999428745,
+          "at": 5.9343720999895595,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.14060640000388958,
+          "at": 6.443089099993813,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.816594299991266,
+          "seconds": 0.21514220000244677
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.9271621999942,
+          "seconds": 0.11055739999574143
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 4.991223799996078,
+          "seconds": 0.013542700005928054
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.152385800000047,
+          "seconds": 0.1432626000023447
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.15794889999961,
+          "seconds": 0.0055598000035388395
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.240569999994477,
+          "seconds": 0.08261280000442639
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.483056799988844,
+          "seconds": 0.15536729998711962
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.652955899990047,
+          "seconds": 0.1698889999970561
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.660154999990482,
+          "seconds": 0.007188599993241951
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.934367900001234,
+          "seconds": 0.1616204000019934
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.443084699989413,
+          "seconds": 0.3680764999880921
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "managed",
+        "tables",
+        "palette",
+        "version"
+      ]
+    },
+    {
+      "rep": 2,
+      "mode": "seed",
+      "seconds": 6.274523699990823,
+      "first": 4.721486099995673,
+      "last": 6.274517400001059,
+      "attempts": 11,
+      "bytes_hour": 506620.12799547624,
+      "startup": 4.389848399994662,
+      "witness_seconds": 0.5075791000126628,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.12840159999905154,
+          "at": 4.825229699999909,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.052228200001991354,
+          "at": 4.89114609999524,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.0929558000061661,
+          "at": 5.136080800002674,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.016306000004988164,
+          "at": 5.367033599992283,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.07957339999848045,
+          "at": 5.756397699995432,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.1381141000019852,
+          "at": 6.274522099993192,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.721486099995673,
+          "seconds": 0.20316960000491235
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.825215199991362,
+          "seconds": 0.10371879999001976
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 4.891142699998454,
+          "seconds": 0.013621699996292591
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.136077200004365,
+          "seconds": 0.15191760000016075
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.2826648999907775,
+          "seconds": 0.13022469999850728
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.287836299990886,
+          "seconds": 0.005167099996469915
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.36702969999169,
+          "seconds": 0.07918570000038017
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.591189400001895,
+          "seconds": 0.144539300003089
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 5.749439599996549,
+          "seconds": 0.15823939999972936
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 5.756393799994839,
+          "seconds": 0.006943300002603792
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.274517400001059,
+          "seconds": 0.3799784000002546
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "palette",
+        "managed",
+        "tables",
+        "version"
+      ]
+    },
+    {
+      "rep": 2,
+      "mode": "eager",
+      "seconds": 6.292788799997652,
+      "first": 4.64724859999842,
+      "last": 6.292783400000189,
+      "attempts": 20,
+      "bytes_hour": 505149.6404902682,
+      "startup": 4.318276899997727,
+      "witness_seconds": 0.5162345999997342,
+      "events": [
+        {
+          "job": "flags",
+          "witness_seconds": 0.1218174999958137,
+          "at": 5.273369100003038,
+          "facts": [
+            {
+              "compiled": 5002872,
+              "native": 9420792,
+              "basis": "MainInstance host startup and GetClassInfoA callback",
+              "affected": [
+                "Controls.TWinControl.CreateSubClass"
+              ],
+              "ready": [
+                "Controls.TWinControl.CreateSubClass"
+              ]
+            },
+            {
+              "compiled": 4999408,
+              "native": 9385404,
+              "basis": "FindOptions complete TFindOption DWORD array",
+              "affected": [
+                "Dialogs.TFindDialog.MessageHook"
+              ],
+              "ready": [
+                "Dialogs.TFindDialog.MessageHook"
+              ]
+            },
+            {
+              "compiled": 4214240,
+              "native": 4220568,
+              "basis": "Unique supplemental IDR and MAP system.@new",
+              "affected": [
+                "Grids.NewStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4214260,
+              "native": 4220588,
+              "basis": "Unique supplemental IDR and MAP system.@dispose",
+              "affected": [
+                "Grids.DisposeStrItem"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4222836,
+              "native": 4231140,
+              "basis": "Unique supplemental IDR and MAP windows.pointtosmallpoint",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4245496,
+              "native": 4265588,
+              "basis": "Unique supplemental IDR and MAP sysutils.getfileversion",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            }
+          ]
+        },
+        {
+          "job": "drag",
+          "witness_seconds": 0.0679731999989599,
+          "at": 5.35402850000537,
+          "facts": [
+            {
+              "compiled": 5003392,
+              "native": 9422772,
+              "basis": "Complete SCannotDragForm resource text and module",
+              "affected": [
+                "Controls.TControl.BeginDrag"
+              ],
+              "ready": [
+                "Controls.TControl.BeginDrag"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "palette",
+          "witness_seconds": 0.09095329999399837,
+          "at": 5.6129389999987325,
+          "facts": [
+            {
+              "compiled": 5007508,
+              "native": 9436496,
+              "basis": "System palette allocation and preserved-handle guard",
+              "affected": [
+                "Graphics.InternalDeletePalette"
+              ],
+              "ready": [
+                "Graphics.InternalDeletePalette"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "managed",
+          "witness_seconds": 0.016436000005342066,
+          "at": 5.7219851999980165,
+          "facts": [
+            {
+              "compiled": 4969380,
+              "native": 6222832,
+              "basis": "Unique relocated TStrItem RTTI and two typed consumers",
+              "affected": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ],
+              "ready": [
+                "Grids.NewStrItem",
+                "Grids.DisposeStrItem"
+              ]
+            },
+            {
+              "compiled": 5008196,
+              "native": 9437216,
+              "basis": "Unit finalization uniquely clears WinHelpViewer.ViewerName",
+              "affected": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ],
+              "ready": [
+                "WinHelpViewer.TWinHelpViewer.GetViewerName"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "tables",
+          "witness_seconds": 0.0805980000004638,
+          "at": 6.142648599998211,
+          "facts": [
+            {
+              "compiled": 5001164,
+              "native": 9386740,
+              "basis": "Typed VCL storage witness for Memo.Alignments",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001188,
+              "native": 9386764,
+              "basis": "Typed VCL storage witness for Memo.ScrollBar",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001204,
+              "native": 9386780,
+              "basis": "Typed VCL storage witness for Memo.WordWraps",
+              "affected": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ],
+              "ready": [
+                "StdCtrls.TCustomMemo.CreateParams"
+              ]
+            },
+            {
+              "compiled": 5001772,
+              "native": 9387324,
+              "basis": "Typed VCL storage witness for Forms.AppVisible",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5001776,
+              "native": 9387328,
+              "basis": "Typed VCL storage witness for Forms.ShowFlags",
+              "affected": [
+                "Forms.SetVisible"
+              ],
+              "ready": [
+                "Forms.SetVisible"
+              ]
+            },
+            {
+              "compiled": 5001720,
+              "native": 9387272,
+              "basis": "Typed VCL storage witness for Forms.MonitorDefaultFlags",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 5003500,
+              "native": 9423260,
+              "basis": "Typed VCL storage witness for MultiMon.MonitorFromPoint reference",
+              "affected": [
+                "Forms.TScreen.MonitorFromPoint"
+              ],
+              "ready": [
+                "Forms.TScreen.MonitorFromPoint"
+              ]
+            }
+          ]
+        },
+        {
+          "job": "version",
+          "witness_seconds": 0.13845660000515636,
+          "at": 6.292787300000782,
+          "facts": [
+            {
+              "compiled": 5008124,
+              "native": 9437148,
+              "basis": "ComCtlVersion writable DWORD cache",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": []
+            },
+            {
+              "compiled": 4555504,
+              "native": 4525392,
+              "basis": "Pinned immutable Delphi DLL name",
+              "affected": [
+                "ComCtrls.GetComCtlVersion"
+              ],
+              "ready": [
+                "ComCtrls.GetComCtlVersion"
+              ]
+            }
+          ]
+        }
+      ],
+      "trials": [
+        {
+          "name": "Controls.TWinControl.CreateSubClass",
+          "error": null,
+          "provisional": false,
+          "at": 4.64724859999842,
+          "seconds": 0.20708389999344945
+        },
+        {
+          "name": "Dialogs.TFindDialog.MessageHook",
+          "error": null,
+          "provisional": false,
+          "at": 4.7512274000037,
+          "seconds": 0.1039675000065472
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+          "provisional": false,
+          "at": 4.882853800008888,
+          "seconds": 0.1316174000094179
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)",
+          "provisional": false,
+          "at": 4.887824200006435,
+          "seconds": 0.004961800004821271
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)",
+          "provisional": false,
+          "at": 4.898855899999035,
+          "seconds": 0.011026799998944625
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)",
+          "provisional": false,
+          "at": 5.273365700006252,
+          "seconds": 0.374502400009078
+        },
+        {
+          "name": "Controls.TControl.BeginDrag",
+          "error": null,
+          "provisional": false,
+          "at": 5.3540248000063,
+          "seconds": 0.012588600002345629
+        },
+        {
+          "name": "Graphics.InternalDeletePalette",
+          "error": null,
+          "provisional": false,
+          "at": 5.6129344000073615,
+          "seconds": 0.16789510000671726
+        },
+        {
+          "name": "Grids.NewStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.636297700009891,
+          "seconds": 0.006866800002171658
+        },
+        {
+          "name": "Grids.DisposeStrItem",
+          "error": null,
+          "provisional": false,
+          "at": 5.641589999999269,
+          "seconds": 0.005288000000291504
+        },
+        {
+          "name": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "error": null,
+          "provisional": false,
+          "at": 5.721980400005123,
+          "seconds": 0.0803825000039069
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": "unresolved_address_identity: 004c4ff4 -> 008f3b1c (image_memory)",
+          "provisional": false,
+          "at": 5.949223300005542,
+          "seconds": 0.14659580000443384
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": "unresolved_address_identity: 004c4ff4 -> 008f3b1c (image_memory)",
+          "provisional": false,
+          "at": 5.957045900009689,
+          "seconds": 0.007813500007614493
+        },
+        {
+          "name": "StdCtrls.TCustomMemo.CreateParams",
+          "error": null,
+          "provisional": false,
+          "at": 5.965131900011329,
+          "seconds": 0.008077400008914992
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": "unresolved_address_identity: 004c5230 -> 008f3d40 (image_memory)",
+          "provisional": false,
+          "at": 6.1199216000095475,
+          "seconds": 0.15478250000160187
+        },
+        {
+          "name": "Forms.SetVisible",
+          "error": null,
+          "provisional": false,
+          "at": 6.1289510000060545,
+          "seconds": 0.00901920000615064
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": "unresolved_address_identity: 004c58ec -> 008fc99c (image_memory)",
+          "provisional": false,
+          "at": 6.135691500006942,
+          "seconds": 0.0067306999990250915
+        },
+        {
+          "name": "Forms.TScreen.MonitorFromPoint",
+          "error": null,
+          "provisional": false,
+          "at": 6.142644100007601,
+          "seconds": 0.006943200001842342
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": true,
+          "at": 6.286940400008461,
+          "seconds": 0.005808200003230013
+        },
+        {
+          "name": "ComCtrls.GetComCtlVersion",
+          "error": null,
+          "provisional": false,
+          "at": 6.292783400000189,
+          "seconds": 0.005834600000525825
+        }
+      ],
+      "order": [
+        "flags",
+        "drag",
+        "palette",
+        "managed",
+        "tables",
+        "version"
+      ]
+    }
+  ],
+  "proofs": {
+    "Graphics.InternalDeletePalette": {
+      "path": "decomp/experiments/graphics-format-storage-20261119/proof.json",
+      "size": 19,
+      "full_proof": "6e318dc15b8551a729d369282a801769a51e6acca79911f6ae33a4d058f0da55",
+      "core": "6e318dc15b8551a729d369282a801769a51e6acca79911f6ae33a4d058f0da55",
+      "source_owner_checked": false
+    },
+    "WinHelpViewer.TWinHelpViewer.GetViewerName": {
+      "path": "decomp/experiments/vcl-managed-storage-20261119/proof.json",
+      "size": 18,
+      "full_proof": "efe463da5afeaf0a4fa16232d8fe3d75f7fdbdbae6ae27571579f4a27cb730b2",
+      "core": "b611b7c49a3bb9cbaef4bb74760924d0b3f129ee36a24457e3953972c42d41ce",
+      "source_owner_checked": true
+    },
+    "Controls.TControl.BeginDrag": {
+      "path": "decomp/experiments/controls-begin-drag-20261119/proof.json",
+      "size": 194,
+      "full_proof": "40519882778e691d9e34e07b5dc8441215e9cc394acfb8def347be54f6f687b0",
+      "core": "40519882778e691d9e34e07b5dc8441215e9cc394acfb8def347be54f6f687b0",
+      "source_owner_checked": false
+    },
+    "Controls.TWinControl.CreateSubClass": {
+      "path": "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json",
+      "size": 107,
+      "full_proof": "b7c932b9effaf2a1c1d6b82c68501dbfeb9ab22eb90454790ffa5d9197b5d20c",
+      "core": "0ca21c441e6026afb9150f4948252e00ba768226f04870866d77459090ae744f",
+      "source_owner_checked": true
+    },
+    "Forms.SetVisible": {
+      "path": "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+      "size": 90,
+      "full_proof": "d5fb905a7985e62747d86c963ca730b63cddbfb59c024dda860fb93364c5aa91",
+      "core": "d5fb905a7985e62747d86c963ca730b63cddbfb59c024dda860fb93364c5aa91",
+      "source_owner_checked": false
+    },
+    "Forms.TScreen.MonitorFromPoint": {
+      "path": "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+      "size": 48,
+      "full_proof": "643a3f746d7386e85225001f80c4d3b6d065cd408a6802780339dd383b4aa990",
+      "core": "643a3f746d7386e85225001f80c4d3b6d065cd408a6802780339dd383b4aa990",
+      "source_owner_checked": false
+    },
+    "Dialogs.TFindDialog.MessageHook": {
+      "path": "decomp/experiments/vcl-dialog-flags-main-instance-20261119/proof.json",
+      "size": 222,
+      "full_proof": "3c780363b4e6a5b0f623c85927ae15c80a12bb3c346113c0c10e936b0678d3a2",
+      "core": "fd84ef69677ea492858262faeca3572e83246f649d5a8c4f2a850f0d1e41275b",
+      "source_owner_checked": true
+    },
+    "StdCtrls.TCustomMemo.CreateParams": {
+      "path": "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
+      "size": 100,
+      "full_proof": "9b93a5429996a4c0bf973c9374bb1cbec50d949e4bf8540743536e93229fd1e9",
+      "core": "9b93a5429996a4c0bf973c9374bb1cbec50d949e4bf8540743536e93229fd1e9",
+      "source_owner_checked": false
+    },
+    "Grids.NewStrItem": {
+      "path": "decomp/experiments/vcl-managed-storage-20261119/proof.json",
+      "size": 43,
+      "full_proof": "163e5a43a39d57fe8a70216a5aafcc867bf941f8a715802d06e3a1c35ab81c62",
+      "core": "85a934854f0a22f4ec9da74a6118d500950ec08f7c99ee53f644d405613a4dbd",
+      "source_owner_checked": true
+    },
+    "Grids.DisposeStrItem": {
+      "path": "decomp/experiments/vcl-managed-storage-20261119/proof.json",
+      "size": 12,
+      "full_proof": "11e557c6e7d0623fd8ddb9309e08f48ce21fce2679492a74960db15efef1dedc",
+      "core": "9aedd8d5548aac1419c570cb73515434fce67e5b9f196ea6e163c4b9e3a4dac6",
+      "source_owner_checked": true
+    },
+    "ComCtrls.GetComCtlVersion": {
+      "path": "decomp/experiments/vcl-common-controls-version-20261119/proof.json",
+      "size": 30,
+      "full_proof": "3b347ad3e5a7093a9726d55a9593bf819771d53dc597c0e753e37120f8e9dc60",
+      "core": "c8cdf4e4134ae8126f23638b777e1e6db298803e82f38abd6ec3176df6807f7f",
+      "source_owner_checked": true
+    }
+  }
+}

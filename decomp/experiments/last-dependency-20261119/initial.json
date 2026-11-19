@@ -1,0 +1,349 @@
+{
+  "options": [
+    {
+      "rank": 6,
+      "job": "palette",
+      "score": {
+        "size": 19,
+        "ready": 0,
+        "last": 19,
+        "expected_bytes": 6.333333333333333,
+        "work_units": 4,
+        "estimated_seconds": 4.0,
+        "bytes_min": 95.0
+      },
+      "bodies": [
+        {
+          "symbol": "Graphics.InternalDeletePalette",
+          "va": 4393624,
+          "size": 19,
+          "open": [
+            [
+              5007508,
+              9436496
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "job": "managed",
+      "score": {
+        "size": 18,
+        "ready": 0,
+        "last": 18,
+        "expected_bytes": 6.0,
+        "work_units": 4,
+        "estimated_seconds": 4.0,
+        "bytes_min": 90.0
+      },
+      "bodies": [
+        {
+          "symbol": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+          "va": 4646444,
+          "size": 18,
+          "open": [
+            [
+              5008196,
+              9437216
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "job": "drag",
+      "score": {
+        "size": 194,
+        "ready": 0,
+        "last": 0,
+        "expected_bytes": 27.714285714285715,
+        "work_units": 8,
+        "estimated_seconds": 8.0,
+        "bytes_min": 207.85714285714286
+      },
+      "bodies": [
+        {
+          "symbol": "Controls.TControl.BeginDrag",
+          "va": 4768228,
+          "size": 194,
+          "open": [
+            [
+              4222836,
+              4231140
+            ],
+            [
+              5003392,
+              9422772
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "job": "flags",
+      "score": {
+        "size": 107,
+        "ready": 0,
+        "last": 107,
+        "expected_bytes": 35.666666666666664,
+        "work_units": 4,
+        "estimated_seconds": 4.0,
+        "bytes_min": 535.0
+      },
+      "bodies": [
+        {
+          "symbol": "Controls.TWinControl.CreateSubClass",
+          "va": 4780252,
+          "size": 107,
+          "open": [
+            [
+              5002872,
+              9420792
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "job": "tables",
+      "score": {
+        "size": 90,
+        "ready": 0,
+        "last": 0,
+        "expected_bytes": 18.0,
+        "work_units": 6,
+        "estimated_seconds": 6.0,
+        "bytes_min": 180.0
+      },
+      "bodies": [
+        {
+          "symbol": "Forms.SetVisible",
+          "va": 4707028,
+          "size": 90,
+          "open": [
+            [
+              5001772,
+              9387324
+            ],
+            [
+              5001776,
+              9387328
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "job": "tables",
+      "score": {
+        "size": 48,
+        "ready": 0,
+        "last": 0,
+        "expected_bytes": 9.6,
+        "work_units": 6,
+        "estimated_seconds": 6.0,
+        "bytes_min": 96.0
+      },
+      "bodies": [
+        {
+          "symbol": "Forms.TScreen.MonitorFromPoint",
+          "va": 4698532,
+          "size": 48,
+          "open": [
+            [
+              5001720,
+              9387272
+            ],
+            [
+              5003500,
+              9423260
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "job": "flags",
+      "score": {
+        "size": 222,
+        "ready": 0,
+        "last": 222,
+        "expected_bytes": 74.0,
+        "work_units": 4,
+        "estimated_seconds": 4.0,
+        "bytes_min": 1110.0
+      },
+      "bodies": [
+        {
+          "symbol": "Dialogs.TFindDialog.MessageHook",
+          "va": 4455632,
+          "size": 222,
+          "open": [
+            [
+              4999408,
+              9385404
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "job": "tables",
+      "score": {
+        "size": 100,
+        "ready": 0,
+        "last": 0,
+        "expected_bytes": 14.285714285714286,
+        "work_units": 8,
+        "estimated_seconds": 8.0,
+        "bytes_min": 107.14285714285715
+      },
+      "bodies": [
+        {
+          "symbol": "StdCtrls.TCustomMemo.CreateParams",
+          "va": 4625588,
+          "size": 100,
+          "open": [
+            [
+              5001164,
+              9386740
+            ],
+            [
+              5001188,
+              9386764
+            ],
+            [
+              5001204,
+              9386780
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "job": "managed",
+      "score": {
+        "size": 55,
+        "ready": 0,
+        "last": 0,
+        "expected_bytes": 7.857142857142858,
+        "work_units": 13,
+        "estimated_seconds": 13.0,
+        "bytes_min": 36.26373626373626
+      },
+      "bodies": [
+        {
+          "symbol": "Grids.NewStrItem",
+          "va": 6222864,
+          "size": 43,
+          "open": [
+            [
+              4214240,
+              4220568
+            ],
+            [
+              4969380,
+              6222832
+            ]
+          ]
+        },
+        {
+          "symbol": "Grids.DisposeStrItem",
+          "va": 6222908,
+          "size": 12,
+          "open": [
+            [
+              4214260,
+              4220588
+            ],
+            [
+              4969380,
+              6222832
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "job": "version",
+      "score": {
+        "size": 30,
+        "ready": 0,
+        "last": 0,
+        "expected_bytes": 3.3333333333333335,
+        "work_units": 10,
+        "estimated_seconds": 10.0,
+        "bytes_min": 20.0
+      },
+      "bodies": [
+        {
+          "symbol": "ComCtrls.GetComCtlVersion",
+          "va": 4525352,
+          "size": 30,
+          "open": [
+            [
+              4245496,
+              4265588
+            ],
+            [
+              4555504,
+              4525392
+            ],
+            [
+              5008124,
+              9437148
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "orders": {
+    "size": [
+      23,
+      9,
+      11,
+      25,
+      18,
+      34,
+      21,
+      36,
+      6,
+      7
+    ],
+    "ready": [
+      23,
+      11,
+      6,
+      7,
+      9,
+      18,
+      21,
+      25,
+      34,
+      36
+    ],
+    "rate": [
+      23,
+      11,
+      9,
+      18,
+      25,
+      21,
+      6,
+      7,
+      34,
+      36
+    ]
+  }
+}

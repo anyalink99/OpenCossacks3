@@ -1,0 +1,4796 @@
+{
+  "forecast_sha256": "f67089afe35bec8be3d8bce66eb3f8e168daf2d0542c81daa948f6150adef14e",
+  "snapshots": [
+    {
+      "label": "vcl121-124",
+      "eligible": 0,
+      "observed_bytes": 4096,
+      "later_sha": "c1bebe238d8eebed6cf3652f04ab9c5b80edf282ffdfadee6518fa85b97bc853",
+      "historical_window": null,
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        }
+      }
+    },
+    {
+      "label": "vcl124-127",
+      "eligible": 0,
+      "observed_bytes": 1355,
+      "later_sha": "341cbd104ad4a36e39b94c70b90ef74c3a365012797a3f2f0c0c570a8920ef5b",
+      "historical_window": null,
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        }
+      }
+    },
+    {
+      "label": "vcl127-130",
+      "eligible": 0,
+      "observed_bytes": 2037,
+      "later_sha": "61d6f4d63c5a7a5ad65ad328511dab9babbfe121690e9c7b6cd6ccfd6c6fcad5",
+      "historical_window": null,
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        }
+      }
+    },
+    {
+      "label": "vcl130-133",
+      "eligible": 0,
+      "observed_bytes": 1299,
+      "later_sha": "71a5b83cf747185ca1cff0624b86adcb1b0928b9b29659bce4db83a3f16352a8",
+      "historical_window": null,
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        }
+      }
+    },
+    {
+      "label": "vcl133-136",
+      "eligible": 2,
+      "observed_bytes": 1997,
+      "later_sha": "8a8569a24363cc10e3957f57331c2e0433b64e534b8b71477b42772fde9ba8bb",
+      "historical_window": null,
+      "policies": {
+        "size": {
+          "top": {
+            "3": 110,
+            "5": 110,
+            "10": 110
+          },
+          "observed_ranks": [
+            1,
+            2
+          ],
+          "projected_budget": {
+            "5": 110,
+            "7": 110,
+            "10": 110
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9386572,
+              "observed": [
+                4590652
+              ],
+              "unique_bytes": 64,
+              "estimated_seconds": 0.408998025010078
+            },
+            {
+              "position": 2,
+              "storage": 9421640,
+              "observed": [
+                4590760
+              ],
+              "unique_bytes": 110,
+              "estimated_seconds": 0.6816633750167966
+            }
+          ]
+        },
+        "ready": {
+          "top": {
+            "3": 110,
+            "5": 110,
+            "10": 110
+          },
+          "observed_ranks": [
+            1,
+            2
+          ],
+          "projected_budget": {
+            "5": 110,
+            "7": 110,
+            "10": 110
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9421640,
+              "observed": [
+                4590760
+              ],
+              "unique_bytes": 46,
+              "estimated_seconds": 0.27266535000671865
+            },
+            {
+              "position": 2,
+              "storage": 9386572,
+              "observed": [
+                4590652
+              ],
+              "unique_bytes": 110,
+              "estimated_seconds": 0.6816633750167966
+            }
+          ]
+        },
+        "rate": {
+          "top": {
+            "3": 110,
+            "5": 110,
+            "10": 110
+          },
+          "observed_ranks": [
+            1,
+            2
+          ],
+          "projected_budget": {
+            "5": 110,
+            "7": 110,
+            "10": 110
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9421640,
+              "observed": [
+                4590760
+              ],
+              "unique_bytes": 46,
+              "estimated_seconds": 0.27266535000671865
+            },
+            {
+              "position": 2,
+              "storage": 9386572,
+              "observed": [
+                4590652
+              ],
+              "unique_bytes": 110,
+              "estimated_seconds": 0.6816633750167966
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "vcl136-139",
+      "eligible": 0,
+      "observed_bytes": 100,
+      "later_sha": "d0ef65b73ba0ab239f60a758b68e3ca7add06c6c299879c6555f70cf789047a4",
+      "historical_window": null,
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": []
+        }
+      }
+    },
+    {
+      "label": "vcl139-142",
+      "eligible": 1,
+      "observed_bytes": 575,
+      "later_sha": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+      "historical_window": null,
+      "policies": {
+        "size": {
+          "top": {
+            "3": 71,
+            "5": 71,
+            "10": 71
+          },
+          "observed_ranks": [
+            1
+          ],
+          "projected_budget": {
+            "5": 71,
+            "7": 71,
+            "10": 71
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9420864,
+              "observed": [
+                4811844,
+                4811872
+              ],
+              "unique_bytes": 71,
+              "estimated_seconds": 0.408998025010078
+            }
+          ]
+        },
+        "ready": {
+          "top": {
+            "3": 71,
+            "5": 71,
+            "10": 71
+          },
+          "observed_ranks": [
+            1
+          ],
+          "projected_budget": {
+            "5": 71,
+            "7": 71,
+            "10": 71
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9420864,
+              "observed": [
+                4811844,
+                4811872
+              ],
+              "unique_bytes": 71,
+              "estimated_seconds": 0.408998025010078
+            }
+          ]
+        },
+        "rate": {
+          "top": {
+            "3": 71,
+            "5": 71,
+            "10": 71
+          },
+          "observed_ranks": [
+            1
+          ],
+          "projected_budget": {
+            "5": 71,
+            "7": 71,
+            "10": 71
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9420864,
+              "observed": [
+                4811844,
+                4811872
+              ],
+              "unique_bytes": 71,
+              "estimated_seconds": 0.408998025010078
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "click",
+      "eligible": 49,
+      "observed_bytes": 12,
+      "later_sha": "e1c34b15e9cfef9bdc5617a7124c0b34959a79b7093711572ead89c9d445c951",
+      "historical_window": {
+        "claim_to_local_commit_seconds": 1410.6,
+        "observed_bytes_per_wall_hour": 30.6
+      },
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 2,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.635310950114217
+            },
+            {
+              "position": 3,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.157465437676365
+            },
+            {
+              "position": 4,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.520792187709958
+            },
+            {
+              "position": 5,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 9.611453587736833
+            },
+            {
+              "position": 6,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 12.0654417377973
+            },
+            {
+              "position": 7,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 13.428768487830894
+            },
+            {
+              "position": 8,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.132926925372885
+            },
+            {
+              "position": 9,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.746423962888002
+            },
+            {
+              "position": 10,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.49625367540648
+            },
+            {
+              "position": 11,
+              "storage": 9437260,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 17.791414087938392
+            },
+            {
+              "position": 12,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 18.950241825466946
+            },
+            {
+              "position": 13,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 19.90457055049046
+            },
+            {
+              "position": 14,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 20.38173491300222
+            },
+            {
+              "position": 15,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 21.336063638025735
+            },
+            {
+              "position": 16,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 22.01772701304253
+            },
+            {
+              "position": 17,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 23.108388413069406
+            },
+            {
+              "position": 18,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 23.790051788086203
+            },
+            {
+              "position": 19,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 24.40354882560132
+            },
+            {
+              "position": 20,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 24.948879525614757
+            },
+            {
+              "position": 21,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 25.766875575634913
+            },
+            {
+              "position": 22,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.65303796315675
+            },
+            {
+              "position": 23,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.993869650665147
+            },
+            {
+              "position": 24,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 27.402867675675225
+            },
+            {
+              "position": 25,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 28.01636471319034
+            },
+            {
+              "position": 26,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 28.766194425708818
+            },
+            {
+              "position": 27,
+              "storage": 9386480,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 29.175192450718896
+            },
+            {
+              "position": 28,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 29.652356813230654
+            },
+            {
+              "position": 29,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 30.40218652574913
+            },
+            {
+              "position": 30,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 31.152016238267606
+            },
+            {
+              "position": 31,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 31.629180600779364
+            },
+            {
+              "position": 32,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 32.24267763829448
+            },
+            {
+              "position": 33,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 32.8561746758096
+            },
+            {
+              "position": 34,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 33.12884002581632
+            },
+            {
+              "position": 35,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 33.537838050826394
+            },
+            {
+              "position": 36,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 34.42400043834823
+            },
+            {
+              "position": 37,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 35.310162825870066
+            },
+            {
+              "position": 38,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 35.92365986338518
+            },
+            {
+              "position": 39,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 36.40082422589694
+            },
+            {
+              "position": 40,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 36.67348957590366
+            },
+            {
+              "position": 41,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 36.94615492591038
+            },
+            {
+              "position": 42,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 37.286986613418776
+            },
+            {
+              "position": 43,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 37.627818300927174
+            },
+            {
+              "position": 44,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 37.96864998843557
+            },
+            {
+              "position": 45,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 38.30948167594397
+            },
+            {
+              "position": 46,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 38.99114505096077
+            },
+            {
+              "position": 47,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 39.400143075970846
+            },
+            {
+              "position": 48,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 39.740974763479244
+            },
+            {
+              "position": 49,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 40.01364011348596
+            }
+          ]
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.9086574500470306
+            },
+            {
+              "position": 2,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 3,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 4,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 5,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.067485187575585
+            },
+            {
+              "position": 6,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.3401505375823035
+            },
+            {
+              "position": 7,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.7491485625923815
+            },
+            {
+              "position": 8,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.430811937609178
+            },
+            {
+              "position": 9,
+              "storage": 9437260,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 5.725972350141092
+            },
+            {
+              "position": 10,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 6.680301075164607
+            },
+            {
+              "position": 11,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.293798112679724
+            },
+            {
+              "position": 12,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 10.02045161274691
+            },
+            {
+              "position": 13,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 11.724610050288902
+            },
+            {
+              "position": 14,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 12.474439762807378
+            },
+            {
+              "position": 15,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 13.565101162834253
+            },
+            {
+              "position": 16,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 14.17859820034937
+            },
+            {
+              "position": 17,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.132926925372885
+            },
+            {
+              "position": 18,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.610091287884643
+            },
+            {
+              "position": 19,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.4280873379048
+            },
+            {
+              "position": 20,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 17.314249725426635
+            },
+            {
+              "position": 21,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 19.836404212988782
+            },
+            {
+              "position": 22,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 21.199730963022375
+            },
+            {
+              "position": 23,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 23.653719113082843
+            },
+            {
+              "position": 24,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 25.017045863116437
+            },
+            {
+              "position": 25,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.17587360064499
+            },
+            {
+              "position": 26,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.857536975661787
+            },
+            {
+              "position": 27,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 27.948198375688662
+            },
+            {
+              "position": 28,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 28.56169541320378
+            },
+            {
+              "position": 29,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 29.107026113217216
+            },
+            {
+              "position": 30,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 29.993188500739052
+            },
+            {
+              "position": 31,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 30.33402018824745
+            },
+            {
+              "position": 32,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 30.74301821325753
+            },
+            {
+              "position": 33,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 31.356515250772645
+            },
+            {
+              "position": 34,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 32.10634496329112
+            },
+            {
+              "position": 35,
+              "storage": 9386480,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 32.5153429883012
+            },
+            {
+              "position": 36,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 32.99250735081296
+            },
+            {
+              "position": 37,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 33.74233706333143
+            },
+            {
+              "position": 38,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 34.49216677584991
+            },
+            {
+              "position": 39,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 34.96933113836167
+            },
+            {
+              "position": 40,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 35.582828175876784
+            },
+            {
+              "position": 41,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 35.99182620088686
+            },
+            {
+              "position": 42,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 36.8779885884087
+            },
+            {
+              "position": 43,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 37.491485625923815
+            },
+            {
+              "position": 44,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 37.96864998843557
+            },
+            {
+              "position": 45,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 38.30948167594397
+            },
+            {
+              "position": 46,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 38.65031336345237
+            },
+            {
+              "position": 47,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 38.99114505096077
+            },
+            {
+              "position": 48,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 39.672808425977564
+            },
+            {
+              "position": 49,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 40.01364011348596
+            }
+          ]
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 0.613497037515117
+            },
+            {
+              "position": 2,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.0906614000268746
+            },
+            {
+              "position": 3,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.840491112545351
+            },
+            {
+              "position": 4,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 5,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 6,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.408316875083983
+            },
+            {
+              "position": 7,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.817314900094061
+            },
+            {
+              "position": 8,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.08998025010078
+            },
+            {
+              "position": 9,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.3626456001074985
+            },
+            {
+              "position": 10,
+              "storage": 9386480,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.7716436251175764
+            },
+            {
+              "position": 11,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 5.316974325131014
+            },
+            {
+              "position": 12,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 6.407635725157888
+            },
+            {
+              "position": 13,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.089299100174685
+            },
+            {
+              "position": 14,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.702796137689802
+            },
+            {
+              "position": 15,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.0436278251982
+            },
+            {
+              "position": 16,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.997956550221716
+            },
+            {
+              "position": 17,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 9.679619925238512
+            },
+            {
+              "position": 18,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 12.406273425305699
+            },
+            {
+              "position": 19,
+              "storage": 9437260,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 13.701433837837612
+            },
+            {
+              "position": 20,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 14.17859820034937
+            },
+            {
+              "position": 21,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 14.519429887857768
+            },
+            {
+              "position": 22,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.4280873379048
+            },
+            {
+              "position": 23,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.837085362914877
+            },
+            {
+              "position": 24,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 17.314249725426635
+            },
+            {
+              "position": 25,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 17.92774676294175
+            },
+            {
+              "position": 26,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 18.26857845045015
+            },
+            {
+              "position": 27,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 18.609410137958548
+            },
+            {
+              "position": 28,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 19.427406187978704
+            },
+            {
+              "position": 29,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 19.700071537985423
+            },
+            {
+              "position": 30,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 21.404229975527414
+            },
+            {
+              "position": 31,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 22.01772701304253
+            },
+            {
+              "position": 32,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 22.42672503805261
+            },
+            {
+              "position": 33,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 23.790051788086203
+            },
+            {
+              "position": 34,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 24.26721615059796
+            },
+            {
+              "position": 35,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 24.880713188113077
+            },
+            {
+              "position": 36,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.03954092564163
+            },
+            {
+              "position": 37,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.38037261315003
+            },
+            {
+              "position": 38,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 27.743699363183623
+            },
+            {
+              "position": 39,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 28.834360763210498
+            },
+            {
+              "position": 40,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 29.584190475728974
+            },
+            {
+              "position": 41,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 30.47035286325081
+            },
+            {
+              "position": 42,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 31.220182575769286
+            },
+            {
+              "position": 43,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 31.970012288287762
+            },
+            {
+              "position": 44,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 32.58350932580288
+            },
+            {
+              "position": 45,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 33.469671713324715
+            },
+            {
+              "position": 46,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 35.99182620088686
+            },
+            {
+              "position": 47,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 36.8779885884087
+            },
+            {
+              "position": 48,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 37.559651963425495
+            },
+            {
+              "position": 49,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 40.01364011348596
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "setdown",
+      "eligible": 49,
+      "observed_bytes": 94,
+      "later_sha": "2fec7e65ad212a53aba8036f8cac6ce32dd5ed5bf78de2da5d72d38f8d1d00a1",
+      "historical_window": {
+        "claim_to_local_commit_seconds": 562.0,
+        "observed_bytes_per_wall_hour": 602.1
+      },
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [
+            27
+          ],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 2,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.635310950114217
+            },
+            {
+              "position": 3,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.157465437676365
+            },
+            {
+              "position": 4,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.520792187709958
+            },
+            {
+              "position": 5,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 9.611453587736833
+            },
+            {
+              "position": 6,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 12.0654417377973
+            },
+            {
+              "position": 7,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 13.428768487830894
+            },
+            {
+              "position": 8,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.132926925372885
+            },
+            {
+              "position": 9,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.746423962888002
+            },
+            {
+              "position": 10,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.49625367540648
+            },
+            {
+              "position": 11,
+              "storage": 9437260,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 17.791414087938392
+            },
+            {
+              "position": 12,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 18.950241825466946
+            },
+            {
+              "position": 13,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 19.90457055049046
+            },
+            {
+              "position": 14,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 20.38173491300222
+            },
+            {
+              "position": 15,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 21.336063638025735
+            },
+            {
+              "position": 16,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 22.01772701304253
+            },
+            {
+              "position": 17,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 23.108388413069406
+            },
+            {
+              "position": 18,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 23.790051788086203
+            },
+            {
+              "position": 19,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 24.40354882560132
+            },
+            {
+              "position": 20,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 24.948879525614757
+            },
+            {
+              "position": 21,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 25.766875575634913
+            },
+            {
+              "position": 22,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.65303796315675
+            },
+            {
+              "position": 23,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.993869650665147
+            },
+            {
+              "position": 24,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 27.402867675675225
+            },
+            {
+              "position": 25,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 28.01636471319034
+            },
+            {
+              "position": 26,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 28.766194425708818
+            },
+            {
+              "position": 27,
+              "storage": 9386480,
+              "observed": [
+                4564456
+              ],
+              "unique_bytes": 94,
+              "estimated_seconds": 29.175192450718896
+            },
+            {
+              "position": 28,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 29.652356813230654
+            },
+            {
+              "position": 29,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 30.40218652574913
+            },
+            {
+              "position": 30,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 31.152016238267606
+            },
+            {
+              "position": 31,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 31.629180600779364
+            },
+            {
+              "position": 32,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 32.24267763829448
+            },
+            {
+              "position": 33,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 32.8561746758096
+            },
+            {
+              "position": 34,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 33.12884002581632
+            },
+            {
+              "position": 35,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 33.537838050826394
+            },
+            {
+              "position": 36,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 34.42400043834823
+            },
+            {
+              "position": 37,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 35.310162825870066
+            },
+            {
+              "position": 38,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 35.92365986338518
+            },
+            {
+              "position": 39,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 36.40082422589694
+            },
+            {
+              "position": 40,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 36.67348957590366
+            },
+            {
+              "position": 41,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 36.94615492591038
+            },
+            {
+              "position": 42,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 37.286986613418776
+            },
+            {
+              "position": 43,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 37.627818300927174
+            },
+            {
+              "position": 44,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 37.96864998843557
+            },
+            {
+              "position": 45,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 38.30948167594397
+            },
+            {
+              "position": 46,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 38.99114505096077
+            },
+            {
+              "position": 47,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 39.400143075970846
+            },
+            {
+              "position": 48,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 39.740974763479244
+            },
+            {
+              "position": 49,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 40.01364011348596
+            }
+          ]
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [
+            35
+          ],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.9086574500470306
+            },
+            {
+              "position": 2,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 3,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 4,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 5,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.067485187575585
+            },
+            {
+              "position": 6,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.3401505375823035
+            },
+            {
+              "position": 7,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.7491485625923815
+            },
+            {
+              "position": 8,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.430811937609178
+            },
+            {
+              "position": 9,
+              "storage": 9437260,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 5.725972350141092
+            },
+            {
+              "position": 10,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 6.680301075164607
+            },
+            {
+              "position": 11,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.293798112679724
+            },
+            {
+              "position": 12,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 10.02045161274691
+            },
+            {
+              "position": 13,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 11.724610050288902
+            },
+            {
+              "position": 14,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 12.474439762807378
+            },
+            {
+              "position": 15,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 13.565101162834253
+            },
+            {
+              "position": 16,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 14.17859820034937
+            },
+            {
+              "position": 17,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.132926925372885
+            },
+            {
+              "position": 18,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.610091287884643
+            },
+            {
+              "position": 19,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.4280873379048
+            },
+            {
+              "position": 20,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 17.314249725426635
+            },
+            {
+              "position": 21,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 19.836404212988782
+            },
+            {
+              "position": 22,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 21.199730963022375
+            },
+            {
+              "position": 23,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 23.653719113082843
+            },
+            {
+              "position": 24,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 25.017045863116437
+            },
+            {
+              "position": 25,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.17587360064499
+            },
+            {
+              "position": 26,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 26.857536975661787
+            },
+            {
+              "position": 27,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 27.948198375688662
+            },
+            {
+              "position": 28,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 28.56169541320378
+            },
+            {
+              "position": 29,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 29.107026113217216
+            },
+            {
+              "position": 30,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 29.993188500739052
+            },
+            {
+              "position": 31,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 30.33402018824745
+            },
+            {
+              "position": 32,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 30.74301821325753
+            },
+            {
+              "position": 33,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 31.356515250772645
+            },
+            {
+              "position": 34,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 32.10634496329112
+            },
+            {
+              "position": 35,
+              "storage": 9386480,
+              "observed": [
+                4564456
+              ],
+              "unique_bytes": 94,
+              "estimated_seconds": 32.5153429883012
+            },
+            {
+              "position": 36,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 32.99250735081296
+            },
+            {
+              "position": 37,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 33.74233706333143
+            },
+            {
+              "position": 38,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 34.49216677584991
+            },
+            {
+              "position": 39,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 34.96933113836167
+            },
+            {
+              "position": 40,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 35.582828175876784
+            },
+            {
+              "position": 41,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 35.99182620088686
+            },
+            {
+              "position": 42,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 36.8779885884087
+            },
+            {
+              "position": 43,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 37.491485625923815
+            },
+            {
+              "position": 44,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 37.96864998843557
+            },
+            {
+              "position": 45,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 38.30948167594397
+            },
+            {
+              "position": 46,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 38.65031336345237
+            },
+            {
+              "position": 47,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 38.99114505096077
+            },
+            {
+              "position": 48,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 39.672808425977564
+            },
+            {
+              "position": 49,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 40.01364011348596
+            }
+          ]
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 94
+          },
+          "observed_ranks": [
+            10
+          ],
+          "projected_budget": {
+            "5": 94,
+            "7": 94,
+            "10": 94
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 0.613497037515117
+            },
+            {
+              "position": 2,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.0906614000268746
+            },
+            {
+              "position": 3,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.840491112545351
+            },
+            {
+              "position": 4,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 5,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 6,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.408316875083983
+            },
+            {
+              "position": 7,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.817314900094061
+            },
+            {
+              "position": 8,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.08998025010078
+            },
+            {
+              "position": 9,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.3626456001074985
+            },
+            {
+              "position": 10,
+              "storage": 9386480,
+              "observed": [
+                4564456
+              ],
+              "unique_bytes": 94,
+              "estimated_seconds": 4.7716436251175764
+            },
+            {
+              "position": 11,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 5.316974325131014
+            },
+            {
+              "position": 12,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 6.407635725157888
+            },
+            {
+              "position": 13,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 7.089299100174685
+            },
+            {
+              "position": 14,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 7.702796137689802
+            },
+            {
+              "position": 15,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 8.0436278251982
+            },
+            {
+              "position": 16,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 8.997956550221716
+            },
+            {
+              "position": 17,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 9.679619925238512
+            },
+            {
+              "position": 18,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 12.406273425305699
+            },
+            {
+              "position": 19,
+              "storage": 9437260,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 13.701433837837612
+            },
+            {
+              "position": 20,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 14.17859820034937
+            },
+            {
+              "position": 21,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 14.519429887857768
+            },
+            {
+              "position": 22,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 16.4280873379048
+            },
+            {
+              "position": 23,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 16.837085362914877
+            },
+            {
+              "position": 24,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 17.314249725426635
+            },
+            {
+              "position": 25,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 17.92774676294175
+            },
+            {
+              "position": 26,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 18.26857845045015
+            },
+            {
+              "position": 27,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 18.609410137958548
+            },
+            {
+              "position": 28,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 19.427406187978704
+            },
+            {
+              "position": 29,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 19.700071537985423
+            },
+            {
+              "position": 30,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 21.404229975527414
+            },
+            {
+              "position": 31,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 22.01772701304253
+            },
+            {
+              "position": 32,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 22.42672503805261
+            },
+            {
+              "position": 33,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 23.790051788086203
+            },
+            {
+              "position": 34,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 24.26721615059796
+            },
+            {
+              "position": 35,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 24.880713188113077
+            },
+            {
+              "position": 36,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 26.03954092564163
+            },
+            {
+              "position": 37,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 26.38037261315003
+            },
+            {
+              "position": 38,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 27.743699363183623
+            },
+            {
+              "position": 39,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 28.834360763210498
+            },
+            {
+              "position": 40,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 29.584190475728974
+            },
+            {
+              "position": 41,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 30.47035286325081
+            },
+            {
+              "position": 42,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 31.220182575769286
+            },
+            {
+              "position": 43,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 31.970012288287762
+            },
+            {
+              "position": 44,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 32.58350932580288
+            },
+            {
+              "position": 45,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 33.469671713324715
+            },
+            {
+              "position": 46,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 35.99182620088686
+            },
+            {
+              "position": 47,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 36.8779885884087
+            },
+            {
+              "position": 48,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 37.559651963425495
+            },
+            {
+              "position": 49,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 94,
+              "estimated_seconds": 40.01364011348596
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "forms",
+      "eligible": 48,
+      "observed_bytes": 272,
+      "later_sha": "ca5f5d1b666756c6daf6a2dd3d639929f34ba786ac78100eced53dea96b836d7",
+      "historical_window": {
+        "claim_to_local_commit_seconds": 409.8,
+        "observed_bytes_per_wall_hour": 2389.5
+      },
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [
+            11
+          ],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 2,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.635310950114217
+            },
+            {
+              "position": 3,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.089299100174685
+            },
+            {
+              "position": 4,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.452625850208278
+            },
+            {
+              "position": 5,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 9.543287250235153
+            },
+            {
+              "position": 6,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 11.99727540029562
+            },
+            {
+              "position": 7,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 13.360602150329214
+            },
+            {
+              "position": 8,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.064760587871206
+            },
+            {
+              "position": 9,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.678257625386323
+            },
+            {
+              "position": 10,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.4280873379048
+            },
+            {
+              "position": 11,
+              "storage": 9437260,
+              "observed": [
+                4698120,
+                4698188,
+                4698304
+              ],
+              "unique_bytes": 272,
+              "estimated_seconds": 17.723247750436713
+            },
+            {
+              "position": 12,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 18.882075487965267
+            },
+            {
+              "position": 13,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 19.768237875487102
+            },
+            {
+              "position": 14,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 20.24540223799886
+            },
+            {
+              "position": 15,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 21.199730963022375
+            },
+            {
+              "position": 16,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 21.881394338039172
+            },
+            {
+              "position": 17,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 22.972055738066047
+            },
+            {
+              "position": 18,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 23.653719113082843
+            },
+            {
+              "position": 19,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 24.26721615059796
+            },
+            {
+              "position": 20,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 24.812546850611398
+            },
+            {
+              "position": 21,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 25.630542900631553
+            },
+            {
+              "position": 22,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 26.51670528815339
+            },
+            {
+              "position": 23,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 26.857536975661787
+            },
+            {
+              "position": 24,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 27.266535000671865
+            },
+            {
+              "position": 25,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 27.880032038186982
+            },
+            {
+              "position": 26,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 28.62986175070546
+            },
+            {
+              "position": 27,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 29.107026113217216
+            },
+            {
+              "position": 28,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 29.856855825735693
+            },
+            {
+              "position": 29,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 30.60668553825417
+            },
+            {
+              "position": 30,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 31.083849900765927
+            },
+            {
+              "position": 31,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 31.697346938281044
+            },
+            {
+              "position": 32,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 32.31084397579616
+            },
+            {
+              "position": 33,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 32.58350932580288
+            },
+            {
+              "position": 34,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 32.99250735081296
+            },
+            {
+              "position": 35,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 33.87866973833479
+            },
+            {
+              "position": 36,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 34.76483212585663
+            },
+            {
+              "position": 37,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 35.378329163371745
+            },
+            {
+              "position": 38,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 35.8554935258835
+            },
+            {
+              "position": 39,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 36.12815887589022
+            },
+            {
+              "position": 40,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 36.40082422589694
+            },
+            {
+              "position": 41,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 36.74165591340534
+            },
+            {
+              "position": 42,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 37.08248760091374
+            },
+            {
+              "position": 43,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 37.423319288422135
+            },
+            {
+              "position": 44,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 37.764150975930534
+            },
+            {
+              "position": 45,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 38.44581435094733
+            },
+            {
+              "position": 46,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 38.85481237595741
+            },
+            {
+              "position": 47,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 39.19564406346581
+            },
+            {
+              "position": 48,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 39.468309413472525
+            }
+          ]
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 272
+          },
+          "observed_ranks": [
+            9
+          ],
+          "projected_budget": {
+            "5": 0,
+            "7": 272,
+            "10": 272
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.9086574500470306
+            },
+            {
+              "position": 2,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 3,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 4,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 5,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.067485187575585
+            },
+            {
+              "position": 6,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.3401505375823035
+            },
+            {
+              "position": 7,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.7491485625923815
+            },
+            {
+              "position": 8,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.430811937609178
+            },
+            {
+              "position": 9,
+              "storage": 9437260,
+              "observed": [
+                4698120,
+                4698188,
+                4698304
+              ],
+              "unique_bytes": 272,
+              "estimated_seconds": 5.725972350141092
+            },
+            {
+              "position": 10,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 6.680301075164607
+            },
+            {
+              "position": 11,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 7.293798112679724
+            },
+            {
+              "position": 12,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 10.02045161274691
+            },
+            {
+              "position": 13,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 11.724610050288902
+            },
+            {
+              "position": 14,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 12.474439762807378
+            },
+            {
+              "position": 15,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 13.565101162834253
+            },
+            {
+              "position": 16,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 14.17859820034937
+            },
+            {
+              "position": 17,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 15.064760587871206
+            },
+            {
+              "position": 18,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 15.541924950382963
+            },
+            {
+              "position": 19,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 16.35992100040312
+            },
+            {
+              "position": 20,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 17.246083387924955
+            },
+            {
+              "position": 21,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 19.700071537985423
+            },
+            {
+              "position": 22,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 21.063398288019016
+            },
+            {
+              "position": 23,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 23.517386438079484
+            },
+            {
+              "position": 24,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 24.880713188113077
+            },
+            {
+              "position": 25,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 26.03954092564163
+            },
+            {
+              "position": 26,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 26.721204300658428
+            },
+            {
+              "position": 27,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 27.811865700685303
+            },
+            {
+              "position": 28,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 28.42536273820042
+            },
+            {
+              "position": 29,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 28.970693438213857
+            },
+            {
+              "position": 30,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 29.856855825735693
+            },
+            {
+              "position": 31,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 30.19768751324409
+            },
+            {
+              "position": 32,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 30.60668553825417
+            },
+            {
+              "position": 33,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 31.220182575769286
+            },
+            {
+              "position": 34,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 31.970012288287762
+            },
+            {
+              "position": 35,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 32.44717665079952
+            },
+            {
+              "position": 36,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 33.197006363317996
+            },
+            {
+              "position": 37,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 33.94683607583647
+            },
+            {
+              "position": 38,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 34.42400043834823
+            },
+            {
+              "position": 39,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 35.03749747586335
+            },
+            {
+              "position": 40,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 35.446495500873425
+            },
+            {
+              "position": 41,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 36.33265788839526
+            },
+            {
+              "position": 42,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 36.94615492591038
+            },
+            {
+              "position": 43,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 37.423319288422135
+            },
+            {
+              "position": 44,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 37.764150975930534
+            },
+            {
+              "position": 45,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 38.10498266343893
+            },
+            {
+              "position": 46,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 38.44581435094733
+            },
+            {
+              "position": 47,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 39.12747772596413
+            },
+            {
+              "position": 48,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 39.468309413472525
+            }
+          ]
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [
+            18
+          ],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 0.613497037515117
+            },
+            {
+              "position": 2,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.0906614000268746
+            },
+            {
+              "position": 3,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.840491112545351
+            },
+            {
+              "position": 4,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 5,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 6,
+              "storage": 9436504,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.408316875083983
+            },
+            {
+              "position": 7,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.817314900094061
+            },
+            {
+              "position": 8,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.08998025010078
+            },
+            {
+              "position": 9,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.3626456001074985
+            },
+            {
+              "position": 10,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.907976300120936
+            },
+            {
+              "position": 11,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 5.794138687642771
+            },
+            {
+              "position": 12,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 6.884800087669646
+            },
+            {
+              "position": 13,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.566463462686443
+            },
+            {
+              "position": 14,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.17996050020156
+            },
+            {
+              "position": 15,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.520792187709958
+            },
+            {
+              "position": 16,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 9.202455562726755
+            },
+            {
+              "position": 17,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 11.929109062793941
+            },
+            {
+              "position": 18,
+              "storage": 9437260,
+              "observed": [
+                4698120,
+                4698188,
+                4698304
+              ],
+              "unique_bytes": 272,
+              "estimated_seconds": 13.224269475325855
+            },
+            {
+              "position": 19,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 13.701433837837612
+            },
+            {
+              "position": 20,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 14.04226552534601
+            },
+            {
+              "position": 21,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 15.950922975393041
+            },
+            {
+              "position": 22,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 16.35992100040312
+            },
+            {
+              "position": 23,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 16.837085362914877
+            },
+            {
+              "position": 24,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 17.450582400429994
+            },
+            {
+              "position": 25,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 17.791414087938392
+            },
+            {
+              "position": 26,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 18.13224577544679
+            },
+            {
+              "position": 27,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 18.950241825466946
+            },
+            {
+              "position": 28,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 19.222907175473665
+            },
+            {
+              "position": 29,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 20.927065613015657
+            },
+            {
+              "position": 30,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 21.540562650530774
+            },
+            {
+              "position": 31,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 21.94956067554085
+            },
+            {
+              "position": 32,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 23.312887425574445
+            },
+            {
+              "position": 33,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 23.790051788086203
+            },
+            {
+              "position": 34,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 24.40354882560132
+            },
+            {
+              "position": 35,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 25.562376563129874
+            },
+            {
+              "position": 36,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 25.903208250638272
+            },
+            {
+              "position": 37,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 27.266535000671865
+            },
+            {
+              "position": 38,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 28.35719640069874
+            },
+            {
+              "position": 39,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 29.107026113217216
+            },
+            {
+              "position": 40,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 29.993188500739052
+            },
+            {
+              "position": 41,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 30.74301821325753
+            },
+            {
+              "position": 42,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 31.492847925776005
+            },
+            {
+              "position": 43,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 32.10634496329112
+            },
+            {
+              "position": 44,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 32.99250735081296
+            },
+            {
+              "position": 45,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 35.446495500873425
+            },
+            {
+              "position": 46,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 36.33265788839526
+            },
+            {
+              "position": 47,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 37.01432126341206
+            },
+            {
+              "position": 48,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 272,
+              "estimated_seconds": 39.468309413472525
+            }
+          ]
+        }
+      }
+    },
+    {
+      "label": "graphics",
+      "eligible": 47,
+      "observed_bytes": 232,
+      "later_sha": "5e318ef907246877b6428817dd353d8ae1e2fa805f070b2c76bbea0d575b3267",
+      "historical_window": {
+        "claim_to_local_commit_seconds": 368.9,
+        "observed_bytes_per_wall_hour": 2263.7
+      },
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "observed_ranks": [
+            14
+          ],
+          "projected_budget": {
+            "5": 0,
+            "7": 0,
+            "10": 0
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 2,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.635310950114217
+            },
+            {
+              "position": 3,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 7.021132762673005
+            },
+            {
+              "position": 4,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 8.384459512706599
+            },
+            {
+              "position": 5,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 9.475120912733473
+            },
+            {
+              "position": 6,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 11.929109062793941
+            },
+            {
+              "position": 7,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 13.292435812827534
+            },
+            {
+              "position": 8,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 14.996594250369526
+            },
+            {
+              "position": 9,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 15.610091287884643
+            },
+            {
+              "position": 10,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 16.35992100040312
+            },
+            {
+              "position": 11,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 17.518748737931674
+            },
+            {
+              "position": 12,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 18.33674478795183
+            },
+            {
+              "position": 13,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 18.813909150463587
+            },
+            {
+              "position": 14,
+              "storage": 9436504,
+              "observed": [
+                4396664,
+                4428192,
+                4428316
+              ],
+              "unique_bytes": 232,
+              "estimated_seconds": 19.768237875487102
+            },
+            {
+              "position": 15,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 20.4499012505039
+            },
+            {
+              "position": 16,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 21.540562650530774
+            },
+            {
+              "position": 17,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 22.22222602554757
+            },
+            {
+              "position": 18,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 22.835723063062687
+            },
+            {
+              "position": 19,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 23.381053763076125
+            },
+            {
+              "position": 20,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 24.19904981309628
+            },
+            {
+              "position": 21,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 25.085212200618116
+            },
+            {
+              "position": 22,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 25.426043888126515
+            },
+            {
+              "position": 23,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 25.835041913136592
+            },
+            {
+              "position": 24,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 26.44853895065171
+            },
+            {
+              "position": 25,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 27.198368663170186
+            },
+            {
+              "position": 26,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 27.675533025681943
+            },
+            {
+              "position": 27,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 28.42536273820042
+            },
+            {
+              "position": 28,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 29.175192450718896
+            },
+            {
+              "position": 29,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 29.652356813230654
+            },
+            {
+              "position": 30,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 30.26585385074577
+            },
+            {
+              "position": 31,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 30.74301821325753
+            },
+            {
+              "position": 32,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 31.015683563264247
+            },
+            {
+              "position": 33,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 31.424681588274325
+            },
+            {
+              "position": 34,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 32.24267763829448
+            },
+            {
+              "position": 35,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 33.12884002581632
+            },
+            {
+              "position": 36,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 33.674170725829754
+            },
+            {
+              "position": 37,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 34.15133508834151
+            },
+            {
+              "position": 38,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 34.42400043834823
+            },
+            {
+              "position": 39,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 34.69666578835495
+            },
+            {
+              "position": 40,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 35.03749747586335
+            },
+            {
+              "position": 41,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 35.378329163371745
+            },
+            {
+              "position": 42,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 35.719160850880144
+            },
+            {
+              "position": 43,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 36.05999253838854
+            },
+            {
+              "position": 44,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 36.74165591340534
+            },
+            {
+              "position": 45,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 37.15065393841542
+            },
+            {
+              "position": 46,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 37.491485625923815
+            },
+            {
+              "position": 47,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 37.764150975930534
+            }
+          ]
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 232
+          },
+          "observed_ranks": [
+            9
+          ],
+          "projected_budget": {
+            "5": 0,
+            "7": 232,
+            "10": 232
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.9086574500470306
+            },
+            {
+              "position": 2,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 3,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 4,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.7266535000671865
+            },
+            {
+              "position": 5,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.067485187575585
+            },
+            {
+              "position": 6,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.3401505375823035
+            },
+            {
+              "position": 7,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 3.7491485625923815
+            },
+            {
+              "position": 8,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 4.430811937609178
+            },
+            {
+              "position": 9,
+              "storage": 9436504,
+              "observed": [
+                4396664,
+                4428192,
+                4428316
+              ],
+              "unique_bytes": 232,
+              "estimated_seconds": 5.385140662632693
+            },
+            {
+              "position": 10,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 5.862305025144451
+            },
+            {
+              "position": 11,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 8.588958525211638
+            },
+            {
+              "position": 12,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 10.29311696275363
+            },
+            {
+              "position": 13,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 11.042946675272105
+            },
+            {
+              "position": 14,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 12.13360807529898
+            },
+            {
+              "position": 15,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 12.747105112814097
+            },
+            {
+              "position": 16,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 13.565101162834253
+            },
+            {
+              "position": 17,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 14.04226552534601
+            },
+            {
+              "position": 18,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 14.860261575366167
+            },
+            {
+              "position": 19,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 15.746423962888002
+            },
+            {
+              "position": 20,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 18.13224577544679
+            },
+            {
+              "position": 21,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 19.495572525480384
+            },
+            {
+              "position": 22,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 21.94956067554085
+            },
+            {
+              "position": 23,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 23.312887425574445
+            },
+            {
+              "position": 24,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 24.471715163103
+            },
+            {
+              "position": 25,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 25.153378538119796
+            },
+            {
+              "position": 26,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 26.24403993814667
+            },
+            {
+              "position": 27,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 26.857536975661787
+            },
+            {
+              "position": 28,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 27.402867675675225
+            },
+            {
+              "position": 29,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 28.28903006319706
+            },
+            {
+              "position": 30,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 28.62986175070546
+            },
+            {
+              "position": 31,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 29.038859775715537
+            },
+            {
+              "position": 32,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 29.652356813230654
+            },
+            {
+              "position": 33,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 30.40218652574913
+            },
+            {
+              "position": 34,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 30.879350888260888
+            },
+            {
+              "position": 35,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 31.629180600779364
+            },
+            {
+              "position": 36,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 32.37901031329784
+            },
+            {
+              "position": 37,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 32.8561746758096
+            },
+            {
+              "position": 38,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 33.469671713324715
+            },
+            {
+              "position": 39,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 33.87866973833479
+            },
+            {
+              "position": 40,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 34.69666578835495
+            },
+            {
+              "position": 41,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 35.241996488368386
+            },
+            {
+              "position": 42,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 35.719160850880144
+            },
+            {
+              "position": 43,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 36.05999253838854
+            },
+            {
+              "position": 44,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 36.40082422589694
+            },
+            {
+              "position": 45,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 36.74165591340534
+            },
+            {
+              "position": 46,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 37.423319288422135
+            },
+            {
+              "position": 47,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 37.764150975930534
+            }
+          ]
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 232
+          },
+          "observed_ranks": [
+            6
+          ],
+          "projected_budget": {
+            "5": 232,
+            "7": 232,
+            "10": 232
+          },
+          "curve": [
+            {
+              "position": 1,
+              "storage": 9437320,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 0.613497037515117
+            },
+            {
+              "position": 2,
+              "storage": 9385304,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.0906614000268746
+            },
+            {
+              "position": 3,
+              "storage": 9387796,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 1.840491112545351
+            },
+            {
+              "position": 4,
+              "storage": 9420792,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.1813228000537492
+            },
+            {
+              "position": 5,
+              "storage": 9387136,
+              "observed": [],
+              "unique_bytes": 0,
+              "estimated_seconds": 2.453988150060468
+            },
+            {
+              "position": 6,
+              "storage": 9436504,
+              "observed": [
+                4396664,
+                4428192,
+                4428316
+              ],
+              "unique_bytes": 232,
+              "estimated_seconds": 3.408316875083983
+            },
+            {
+              "position": 7,
+              "storage": 9384508,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 3.817314900094061
+            },
+            {
+              "position": 8,
+              "storage": 9437160,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 4.635310950114217
+            },
+            {
+              "position": 9,
+              "storage": 9387032,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 4.907976300120936
+            },
+            {
+              "position": 10,
+              "storage": 9387800,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 5.180641650127654
+            },
+            {
+              "position": 11,
+              "storage": 9437156,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 5.725972350141092
+            },
+            {
+              "position": 12,
+              "storage": 9437184,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 6.203136712652849
+            },
+            {
+              "position": 13,
+              "storage": 9437364,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 7.293798112679724
+            },
+            {
+              "position": 14,
+              "storage": 9437324,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 7.975461487696521
+            },
+            {
+              "position": 15,
+              "storage": 9387604,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 8.588958525211638
+            },
+            {
+              "position": 16,
+              "storage": 9387040,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 8.929790212720036
+            },
+            {
+              "position": 17,
+              "storage": 9436988,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 9.611453587736833
+            },
+            {
+              "position": 18,
+              "storage": 9437328,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 12.338107087804019
+            },
+            {
+              "position": 19,
+              "storage": 9387324,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 12.815271450315777
+            },
+            {
+              "position": 20,
+              "storage": 9436984,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 13.156103137824175
+            },
+            {
+              "position": 21,
+              "storage": 9437356,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 15.064760587871206
+            },
+            {
+              "position": 22,
+              "storage": 9385308,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 15.473758612881284
+            },
+            {
+              "position": 23,
+              "storage": 9424244,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 15.950922975393041
+            },
+            {
+              "position": 24,
+              "storage": 9385156,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 16.29175466290144
+            },
+            {
+              "position": 25,
+              "storage": 9385160,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 16.632586350409838
+            },
+            {
+              "position": 26,
+              "storage": 9387044,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 17.450582400429994
+            },
+            {
+              "position": 27,
+              "storage": 9437216,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 17.723247750436713
+            },
+            {
+              "position": 28,
+              "storage": 9437310,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 19.427406187978704
+            },
+            {
+              "position": 29,
+              "storage": 9386740,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 20.04090322549382
+            },
+            {
+              "position": 30,
+              "storage": 9423912,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 20.4499012505039
+            },
+            {
+              "position": 31,
+              "storage": 9387600,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 21.813228000537492
+            },
+            {
+              "position": 32,
+              "storage": 9387272,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 22.29039236304925
+            },
+            {
+              "position": 33,
+              "storage": 5320408,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 22.903889400564367
+            },
+            {
+              "position": 34,
+              "storage": 4548560,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 24.06271713809292
+            },
+            {
+              "position": 35,
+              "storage": 9436496,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 24.40354882560132
+            },
+            {
+              "position": 36,
+              "storage": 9437180,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 24.948879525614757
+            },
+            {
+              "position": 37,
+              "storage": 9420404,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 26.31220627564835
+            },
+            {
+              "position": 38,
+              "storage": 9386152,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 27.402867675675225
+            },
+            {
+              "position": 39,
+              "storage": 9437312,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 28.1526973881937
+            },
+            {
+              "position": 40,
+              "storage": 4408592,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 29.038859775715537
+            },
+            {
+              "position": 41,
+              "storage": 9437316,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 29.788689488234013
+            },
+            {
+              "position": 42,
+              "storage": 9437248,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 30.53851920075249
+            },
+            {
+              "position": 43,
+              "storage": 9437168,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 32.92434101331128
+            },
+            {
+              "position": 44,
+              "storage": 6222832,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 33.81050340083311
+            },
+            {
+              "position": 45,
+              "storage": 9437152,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 34.62849945085327
+            },
+            {
+              "position": 46,
+              "storage": 9437148,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 35.310162825870066
+            },
+            {
+              "position": 47,
+              "storage": 9423008,
+              "observed": [],
+              "unique_bytes": 232,
+              "estimated_seconds": 37.764150975930534
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
