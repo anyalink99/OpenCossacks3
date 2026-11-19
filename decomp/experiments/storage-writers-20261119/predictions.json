@@ -1,0 +1,1974 @@
+{
+  "producer_sha256": "853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458",
+  "setup_seconds": 1.201926599998842,
+  "rows": [
+    {
+      "consumer": "Controls.DoDragOver",
+      "compiled_target": 5008276,
+      "native_target": 9437328,
+      "map_names": [
+        "Controls.DragObject"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.DragObject",
+          "declarations": [
+            {
+              "name": "DragObject",
+              "line": 2033,
+              "type": "TDragObject"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4758776,
+              "value": {
+                "kind": "register",
+                "register": "esi"
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2686,
+                  "rhs": "ADragObject"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760110,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760296,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008276
+      ],
+      "reverse_targets": [
+        9437328
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4755450,
+        4755480
+      ],
+      "source_credit": 0,
+      "readers": [
+        4756608,
+        4757756,
+        4757836,
+        4757896,
+        4758044,
+        4758764,
+        4759584,
+        4759700,
+        4760428,
+        4765396
+      ],
+      "writers": [
+        4758764,
+        4759700
+      ],
+      "seconds": 0.03871120000258088,
+      "elapsed": 1.240640899995924
+    },
+    {
+      "consumer": "Controls.GetDropCtl",
+      "compiled_target": 5008276,
+      "native_target": 9437328,
+      "map_names": [
+        "Controls.DragObject"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.DragObject",
+          "declarations": [
+            {
+              "name": "DragObject",
+              "line": 2033,
+              "type": "TDragObject"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4758776,
+              "value": {
+                "kind": "register",
+                "register": "esi"
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2686,
+                  "rhs": "ADragObject"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760110,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760296,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008276
+      ],
+      "reverse_targets": [
+        9437328
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4755450,
+        4755480
+      ],
+      "source_credit": 0,
+      "readers": [
+        4756608,
+        4757756,
+        4757836,
+        4757896,
+        4758044,
+        4758764,
+        4759584,
+        4759700,
+        4760428,
+        4765396
+      ],
+      "writers": [
+        4758764,
+        4759700
+      ],
+      "seconds": 0.00026599998818710446,
+      "elapsed": 1.2409093999885954
+    },
+    {
+      "consumer": "Controls.DragInit",
+      "compiled_target": 5008276,
+      "native_target": 9437328,
+      "map_names": [
+        "Controls.DragObject"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.DragObject",
+          "declarations": [
+            {
+              "name": "DragObject",
+              "line": 2033,
+              "type": "TDragObject"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760110,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760296,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008276
+      ],
+      "reverse_targets": [
+        9437328
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4755450,
+        4755480
+      ],
+      "source_credit": 0,
+      "readers": [
+        4756608,
+        4757756,
+        4757836,
+        4757896,
+        4758044,
+        4758764,
+        4759584,
+        4759700,
+        4760428,
+        4765396
+      ],
+      "writers": [
+        4758764,
+        4759700
+      ],
+      "seconds": 0.00021579999884124845,
+      "elapsed": 1.241125699991244
+    },
+    {
+      "consumer": "Controls.CheckUndock",
+      "compiled_target": 5008276,
+      "native_target": 9437328,
+      "map_names": [
+        "Controls.DragObject"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.DragObject",
+          "declarations": [
+            {
+              "name": "DragObject",
+              "line": 2033,
+              "type": "TDragObject"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4758776,
+              "value": {
+                "kind": "register",
+                "register": "esi"
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2686,
+                  "rhs": "ADragObject"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760110,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760296,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008276
+      ],
+      "reverse_targets": [
+        9437328
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4755450,
+        4755480
+      ],
+      "source_credit": 0,
+      "readers": [
+        4756608,
+        4757756,
+        4757836,
+        4757896,
+        4758044,
+        4758764,
+        4759584,
+        4759700,
+        4760428,
+        4765396
+      ],
+      "writers": [
+        4758764,
+        4759700
+      ],
+      "seconds": 0.000258400003076531,
+      "elapsed": 1.2413845999981277
+    },
+    {
+      "consumer": "Controls.CancelDrag",
+      "compiled_target": 5008276,
+      "native_target": 9437328,
+      "map_names": [
+        "Controls.DragObject"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.DragObject",
+          "declarations": [
+            {
+              "name": "DragObject",
+              "line": 2033,
+              "type": "TDragObject"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4758776,
+              "value": {
+                "kind": "register",
+                "register": "esi"
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2686,
+                  "rhs": "ADragObject"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760110,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760296,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008276
+      ],
+      "reverse_targets": [
+        9437328
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4755450,
+        4755480
+      ],
+      "source_credit": 0,
+      "readers": [
+        4756608,
+        4757756,
+        4757836,
+        4757896,
+        4758044,
+        4758764,
+        4759584,
+        4759700,
+        4760428,
+        4765396
+      ],
+      "writers": [
+        4758764,
+        4759700
+      ],
+      "seconds": 0.0002823999966494739,
+      "elapsed": 1.2416679999878397
+    },
+    {
+      "consumer": "Controls.TControl.SendDockNotification",
+      "compiled_target": 5008276,
+      "native_target": 9437328,
+      "map_names": [
+        "Controls.DragObject"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.DragObject",
+          "declarations": [
+            {
+              "name": "DragObject",
+              "line": 2033,
+              "type": "TDragObject"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4758776,
+              "value": {
+                "kind": "register",
+                "register": "esi"
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2686,
+                  "rhs": "ADragObject"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760110,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragDone",
+              "instruction_va": 4760296,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2834,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 2857,
+                  "rhs": "nil"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008276
+      ],
+      "reverse_targets": [
+        9437328
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4755450,
+        4755480
+      ],
+      "source_credit": 0,
+      "readers": [
+        4756608,
+        4757756,
+        4757836,
+        4757896,
+        4758044,
+        4758764,
+        4759584,
+        4759700,
+        4760428,
+        4765396
+      ],
+      "writers": [
+        4758764,
+        4759700
+      ],
+      "seconds": 0.0002558999985922128,
+      "elapsed": 1.241924599991762
+    },
+    {
+      "consumer": "Controls.DragMessage",
+      "compiled_target": 5008304,
+      "native_target": 9437356,
+      "map_names": [
+        "Controls.ActiveDrag"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.ActiveDrag",
+          "declarations": [
+            {
+              "name": "ActiveDrag",
+              "line": 2039,
+              "type": "TDragOperation"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragTo",
+              "instruction_va": 4758197,
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": {
+                "branch_va": 4758195,
+                "branch": "jne",
+                "skipped_if_taken_to": 4758211
+              },
+              "assignment_candidates": [
+                {
+                  "line": 2620,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2625,
+                  "rhs": "dopDock"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragTo",
+              "instruction_va": 4758223,
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2620,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2625,
+                  "rhs": "dopDock"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4758992,
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": {
+                "branch_va": 4758990,
+                "branch": "je",
+                "skipped_if_taken_to": 4759008
+              },
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4759008,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4759021,
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": {
+                "branch_va": 4759019,
+                "branch": "je",
+                "skipped_if_taken_to": 4759030
+              },
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4759030,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008304
+      ],
+      "reverse_targets": [
+        9437356
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4760410
+      ],
+      "source_credit": 0,
+      "readers": [
+        4757528,
+        4758044,
+        4758764,
+        4759584,
+        4759700
+      ],
+      "writers": [
+        4758044,
+        4758764
+      ],
+      "seconds": 0.013704500001040287,
+      "elapsed": 1.2556294999958482
+    },
+    {
+      "consumer": "Controls.DragTo",
+      "compiled_target": 5008304,
+      "native_target": 9437356,
+      "map_names": [
+        "Controls.ActiveDrag"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.ActiveDrag",
+          "declarations": [
+            {
+              "name": "ActiveDrag",
+              "line": 2039,
+              "type": "TDragOperation"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4758992,
+              "value": {
+                "kind": "constant",
+                "value": 2
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": {
+                "branch_va": 4758990,
+                "branch": "je",
+                "skipped_if_taken_to": 4759008
+              },
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4759008,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4759021,
+              "value": {
+                "kind": "constant",
+                "value": 1
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": {
+                "branch_va": 4759019,
+                "branch": "je",
+                "skipped_if_taken_to": 4759030
+              },
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.DragInit",
+              "instruction_va": 4759030,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 2705,
+                  "rhs": "dopDock"
+                },
+                {
+                  "line": 2708,
+                  "rhs": "dopNone"
+                },
+                {
+                  "line": 2712,
+                  "rhs": "dopDrag"
+                },
+                {
+                  "line": 2713,
+                  "rhs": "dopNone"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008304
+      ],
+      "reverse_targets": [
+        9437356
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4760410
+      ],
+      "source_credit": 0,
+      "readers": [
+        4757528,
+        4758044,
+        4758764,
+        4759584,
+        4759700
+      ],
+      "writers": [
+        4758044,
+        4758764
+      ],
+      "seconds": 0.00018599999020807445,
+      "elapsed": 1.2558175999874948
+    },
+    {
+      "consumer": "Controls.SetCaptureControl",
+      "compiled_target": 5001976,
+      "native_target": 9387796,
+      "map_names": [
+        "Controls.CaptureControl"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.CaptureControl",
+          "declarations": [
+            {
+              "name": "CaptureControl",
+              "line": 1915,
+              "type": "TControl"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": []
+        }
+      ],
+      "status": "unresolved",
+      "paired_targets": [
+        5001976
+      ],
+      "reverse_targets": [
+        9387796
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4754612,
+        4783268,
+        4783416,
+        4797896
+      ],
+      "writers": [
+        4754652
+      ],
+      "seconds": 0.00852669999585487,
+      "elapsed": 1.2643453999917256
+    },
+    {
+      "consumer": "Controls.TWinControl.IsControlMouseMsg",
+      "compiled_target": 5001976,
+      "native_target": 9387796,
+      "map_names": [
+        "Controls.CaptureControl"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.CaptureControl",
+          "declarations": [
+            {
+              "name": "CaptureControl",
+              "line": 1915,
+              "type": "TControl"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.SetCaptureControl",
+              "instruction_va": 4754662,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 2,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 1927,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 1933,
+                  "rhs": "Control"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.SetCaptureControl",
+              "instruction_va": 4754694,
+              "value": {
+                "kind": "register",
+                "register": "ebx"
+              },
+              "indexed_caller_count": 2,
+              "fallthrough_condition": {
+                "branch_va": 4754692,
+                "branch": "je",
+                "skipped_if_taken_to": 4754716
+              },
+              "assignment_candidates": [
+                {
+                  "line": 1927,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 1933,
+                  "rhs": "Control"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5001976
+      ],
+      "reverse_targets": [
+        9387796
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4754612,
+        4783268,
+        4783416,
+        4797896
+      ],
+      "writers": [
+        4754652
+      ],
+      "seconds": 0.00029290000384207815,
+      "elapsed": 1.264640599998529
+    },
+    {
+      "consumer": "Controls.TGraphicControl.Destroy",
+      "compiled_target": 5001976,
+      "native_target": 9387796,
+      "map_names": [
+        "Controls.CaptureControl"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.CaptureControl",
+          "declarations": [
+            {
+              "name": "CaptureControl",
+              "line": 1915,
+              "type": "TControl"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.SetCaptureControl",
+              "instruction_va": 4754662,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 2,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 1927,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 1933,
+                  "rhs": "Control"
+                }
+              ]
+            },
+            {
+              "owner": "Controls.SetCaptureControl",
+              "instruction_va": 4754694,
+              "value": {
+                "kind": "register",
+                "register": "ebx"
+              },
+              "indexed_caller_count": 2,
+              "fallthrough_condition": {
+                "branch_va": 4754692,
+                "branch": "je",
+                "skipped_if_taken_to": 4754716
+              },
+              "assignment_candidates": [
+                {
+                  "line": 1927,
+                  "rhs": "nil"
+                },
+                {
+                  "line": 1933,
+                  "rhs": "Control"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5001976
+      ],
+      "reverse_targets": [
+        9387796
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4754612,
+        4783268,
+        4783416,
+        4797896
+      ],
+      "writers": [
+        4754652
+      ],
+      "seconds": 5.080000846646726e-05,
+      "elapsed": 1.2646920999977738
+    },
+    {
+      "consumer": "Controls.TWinControl.CreateHandle",
+      "compiled_target": 5008258,
+      "native_target": 9437310,
+      "map_names": [
+        "Controls.ControlAtom"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.ControlAtom",
+          "declarations": [
+            {
+              "name": "ControlAtom",
+              "line": 1726,
+              "type": "TAtom"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.InitControls",
+              "instruction_va": 4813290,
+              "value": {
+                "kind": "import_result",
+                "dll": "kernel32.dll",
+                "api": "GlobalAddAtomA",
+                "register": "ax"
+              },
+              "indexed_caller_count": 0,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 10918,
+                  "rhs": "GlobalAddAtom(PChar(ControlAtomString))"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008258
+      ],
+      "reverse_targets": [
+        9437310
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4753580,
+        4753816,
+        4782020,
+        4789624,
+        4812984
+      ],
+      "writers": [
+        4813120
+      ],
+      "seconds": 0.009523099986836314,
+      "elapsed": 1.2742156999884173
+    },
+    {
+      "consumer": "Controls.TWinControl.WMDestroy",
+      "compiled_target": 5008258,
+      "native_target": 9437310,
+      "map_names": [
+        "Controls.ControlAtom"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.ControlAtom",
+          "declarations": [
+            {
+              "name": "ControlAtom",
+              "line": 1726,
+              "type": "TAtom"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.InitControls",
+              "instruction_va": 4813290,
+              "value": {
+                "kind": "import_result",
+                "dll": "kernel32.dll",
+                "api": "GlobalAddAtomA",
+                "register": "ax"
+              },
+              "indexed_caller_count": 0,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 10918,
+                  "rhs": "GlobalAddAtom(PChar(ControlAtomString))"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008258
+      ],
+      "reverse_targets": [
+        9437310
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4753580,
+        4753816,
+        4782020,
+        4789624,
+        4812984
+      ],
+      "writers": [
+        4813120
+      ],
+      "seconds": 4.92000108351931e-05,
+      "elapsed": 1.2742666999984067
+    },
+    {
+      "consumer": "Controls.DoneControls",
+      "compiled_target": 5008258,
+      "native_target": 9437310,
+      "map_names": [
+        "Controls.ControlAtom"
+      ],
+      "candidates": [
+        {
+          "symbol": "Controls.ControlAtom",
+          "declarations": [
+            {
+              "name": "ControlAtom",
+              "line": 1726,
+              "type": "TAtom"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Controls.pas",
+            "compiled_source_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "reference": "Source/Vcl/Controls.pas",
+            "reference_sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Controls.InitControls",
+              "instruction_va": 4813290,
+              "value": {
+                "kind": "import_result",
+                "dll": "kernel32.dll",
+                "api": "GlobalAddAtomA",
+                "register": "ax"
+              },
+              "indexed_caller_count": 0,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 10918,
+                  "rhs": "GlobalAddAtom(PChar(ControlAtomString))"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008258
+      ],
+      "reverse_targets": [
+        9437310
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4753580,
+        4753816,
+        4782020,
+        4789624,
+        4812984
+      ],
+      "writers": [
+        4813120
+      ],
+      "seconds": 4.1000006604008377e-05,
+      "elapsed": 1.2743082999950275
+    },
+    {
+      "consumer": "Forms.HintGetMsgHook",
+      "compiled_target": 5008236,
+      "native_target": 9437260,
+      "map_names": [
+        "Forms.HintHook"
+      ],
+      "candidates": [
+        {
+          "symbol": "Forms.HintHook",
+          "declarations": [
+            {
+              "name": "HintHook",
+              "line": 6074,
+              "type": "HHOOK"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Forms.pas",
+            "compiled_source_sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+            "reference": "Source/Vcl/Forms.pas",
+            "reference_sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Forms.HookHintHooks",
+              "instruction_va": 4698233,
+              "value": {
+                "kind": "import_result",
+                "dll": "user32.dll",
+                "api": "SetWindowsHookExA",
+                "register": "eax"
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 6090,
+                  "rhs": "SetWindowsHookEx(WH_GETMESSAGE, @HintGetMsgHook, 0, GetCurrentThreadID)"
+                }
+              ]
+            },
+            {
+              "owner": "Forms.UnhookHintHooks",
+              "instruction_va": 4698326,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 6101,
+                  "rhs": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008236
+      ],
+      "reverse_targets": [
+        9437260
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4698120,
+        4698188,
+        4698304
+      ],
+      "writers": [
+        4698188,
+        4698304
+      ],
+      "seconds": 0.02029919999768026,
+      "elapsed": 1.2946080999972764
+    },
+    {
+      "consumer": "Forms.HookHintHooks",
+      "compiled_target": 5008236,
+      "native_target": 9437260,
+      "map_names": [
+        "Forms.HintHook"
+      ],
+      "candidates": [
+        {
+          "symbol": "Forms.HintHook",
+          "declarations": [
+            {
+              "name": "HintHook",
+              "line": 6074,
+              "type": "HHOOK"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Forms.pas",
+            "compiled_source_sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+            "reference": "Source/Vcl/Forms.pas",
+            "reference_sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Forms.UnhookHintHooks",
+              "instruction_va": 4698326,
+              "value": {
+                "kind": "constant",
+                "value": 0
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 6101,
+                  "rhs": "0"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008236
+      ],
+      "reverse_targets": [
+        9437260
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4698120,
+        4698188,
+        4698304
+      ],
+      "writers": [
+        4698188,
+        4698304
+      ],
+      "seconds": 3.5599994589574635e-05,
+      "elapsed": 1.2946457999933045
+    },
+    {
+      "consumer": "Forms.UnhookHintHooks",
+      "compiled_target": 5008236,
+      "native_target": 9437260,
+      "map_names": [
+        "Forms.HintHook"
+      ],
+      "candidates": [
+        {
+          "symbol": "Forms.HintHook",
+          "declarations": [
+            {
+              "name": "HintHook",
+              "line": 6074,
+              "type": "HHOOK"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Forms.pas",
+            "compiled_source_sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+            "reference": "Source/Vcl/Forms.pas",
+            "reference_sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Forms.HookHintHooks",
+              "instruction_va": 4698233,
+              "value": {
+                "kind": "import_result",
+                "dll": "user32.dll",
+                "api": "SetWindowsHookExA",
+                "register": "eax"
+              },
+              "indexed_caller_count": 1,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 6090,
+                  "rhs": "SetWindowsHookEx(WH_GETMESSAGE, @HintGetMsgHook, 0, GetCurrentThreadID)"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5008236
+      ],
+      "reverse_targets": [
+        9437260
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [],
+      "source_credit": 0,
+      "readers": [
+        4698120,
+        4698188,
+        4698304
+      ],
+      "writers": [
+        4698188,
+        4698304
+      ],
+      "seconds": 3.1799994758330286e-05,
+      "elapsed": 1.2946781999926316
+    },
+    {
+      "consumer": "Graphics.TFont.Create",
+      "compiled_target": 5007516,
+      "native_target": 9436504,
+      "map_names": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "candidates": [
+        {
+          "symbol": "Graphics.ScreenLogPixels",
+          "declarations": [
+            {
+              "name": "ScreenLogPixels",
+              "line": 1054,
+              "type": "Integer"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Graphics.pas",
+            "compiled_source_sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+            "reference": "Source/Vcl/Graphics.pas",
+            "reference_sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Graphics.InitScreenLogPixels",
+              "instruction_va": 4428210,
+              "value": {
+                "kind": "import_result",
+                "dll": "gdi32.dll",
+                "api": "GetDeviceCaps",
+                "register": "eax"
+              },
+              "indexed_caller_count": 0,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 6725,
+                  "rhs": "GetDeviceCaps(DC, LOGPIXELSY)"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5007516
+      ],
+      "reverse_targets": [
+        9436504
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4413278,
+        4413518,
+        4414670,
+        4414910
+      ],
+      "source_credit": 0,
+      "readers": [
+        4396664,
+        4428316
+      ],
+      "writers": [
+        4428192
+      ],
+      "seconds": 0.018249599990667775,
+      "elapsed": 1.3129286999901524
+    },
+    {
+      "consumer": "Graphics.InitScreenLogPixels",
+      "compiled_target": 5007516,
+      "native_target": 9436504,
+      "map_names": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "candidates": [
+        {
+          "symbol": "Graphics.ScreenLogPixels",
+          "declarations": [
+            {
+              "name": "ScreenLogPixels",
+              "line": 1054,
+              "type": "Integer"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Graphics.pas",
+            "compiled_source_sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+            "reference": "Source/Vcl/Graphics.pas",
+            "reference_sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": []
+        }
+      ],
+      "status": "unresolved",
+      "paired_targets": [
+        5007516
+      ],
+      "reverse_targets": [
+        9436504
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4413278,
+        4413518,
+        4414670,
+        4414910
+      ],
+      "source_credit": 0,
+      "readers": [
+        4396664,
+        4428316
+      ],
+      "writers": [
+        4428192
+      ],
+      "seconds": 1.2300006346777081e-05,
+      "elapsed": 1.312943400000222
+    },
+    {
+      "consumer": "Graphics.InitDefFontData",
+      "compiled_target": 5007516,
+      "native_target": 9436504,
+      "map_names": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "candidates": [
+        {
+          "symbol": "Graphics.ScreenLogPixels",
+          "declarations": [
+            {
+              "name": "ScreenLogPixels",
+              "line": 1054,
+              "type": "Integer"
+            }
+          ],
+          "source": {
+            "status": "exact",
+            "file": "Graphics.pas",
+            "compiled_source_sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+            "reference": "Source/Vcl/Graphics.pas",
+            "reference_sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+            "distribution": "Borland Delphi 7 Enterprise, English",
+            "license": "decomp/reference/delphi7/license.txt"
+          },
+          "other_writers": [
+            {
+              "owner": "Graphics.InitScreenLogPixels",
+              "instruction_va": 4428210,
+              "value": {
+                "kind": "import_result",
+                "dll": "gdi32.dll",
+                "api": "GetDeviceCaps",
+                "register": "eax"
+              },
+              "indexed_caller_count": 0,
+              "fallthrough_condition": null,
+              "assignment_candidates": [
+                {
+                  "line": 6725,
+                  "rhs": "GetDeviceCaps(DC, LOGPIXELSY)"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "status": "corroborated_candidate",
+      "paired_targets": [
+        5007516
+      ],
+      "reverse_targets": [
+        9436504
+      ],
+      "consumer_site": true,
+      "unresolved_fields": [
+        4413278,
+        4413518,
+        4414670,
+        4414910
+      ],
+      "source_credit": 0,
+      "readers": [
+        4396664,
+        4428316
+      ],
+      "writers": [
+        4428192
+      ],
+      "seconds": 3.619999915827066e-05,
+      "elapsed": 1.312980199989397
+    }
+  ]
+}

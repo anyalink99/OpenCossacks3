@@ -1,0 +1,341 @@
+{
+  "prediction_sha256": "926c8af5f5230eb55557a6abd8521bfcd18d949f749a912a22762f7326823328",
+  "rows": [
+    {
+      "symbol": "Controls.DoDragOver",
+      "name": "Controls.DragObject",
+      "old_address": 9437328,
+      "old_rank": null,
+      "map_only": [
+        "Controls.DragObject"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 2,
+      "native_readers": 10,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0028950999985681847,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.GetDropCtl",
+      "name": "Controls.DragObject",
+      "old_address": 9437328,
+      "old_rank": null,
+      "map_only": [
+        "Controls.DragObject"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 2,
+      "native_readers": 10,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.002920499988249503,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.DragInit",
+      "name": "Controls.DragObject",
+      "old_address": 9437328,
+      "old_rank": null,
+      "map_only": [
+        "Controls.DragObject"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 10,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.007082500000251457,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.CheckUndock",
+      "name": "Controls.DragObject",
+      "old_address": 9437328,
+      "old_rank": null,
+      "map_only": [
+        "Controls.DragObject"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 2,
+      "native_readers": 10,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0019927999965148047,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.CancelDrag",
+      "name": "Controls.DragObject",
+      "old_address": 9437328,
+      "old_rank": null,
+      "map_only": [
+        "Controls.DragObject"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 2,
+      "native_readers": 10,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0005485000001499429,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.TControl.SendDockNotification",
+      "name": "Controls.DragObject",
+      "old_address": 9437328,
+      "old_rank": null,
+      "map_only": [
+        "Controls.DragObject"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 2,
+      "native_readers": 10,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0016008999955374748,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.DragMessage",
+      "name": "Controls.ActiveDrag",
+      "old_address": 9437356,
+      "old_rank": 4,
+      "map_only": [
+        "Controls.ActiveDrag"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 2,
+      "native_readers": 5,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.002827599993906915,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.DragTo",
+      "name": "Controls.ActiveDrag",
+      "old_address": null,
+      "old_rank": null,
+      "map_only": [
+        "Controls.ActiveDrag"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 5,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.015925400002743118,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.SetCaptureControl",
+      "name": "Controls.CaptureControl",
+      "old_address": 9387796,
+      "old_rank": null,
+      "map_only": [
+        "Controls.CaptureControl"
+      ],
+      "new_rank": 1,
+      "status": "unresolved",
+      "other_writer_count": 0,
+      "native_readers": 4,
+      "native_writers": 1,
+      "strict_attempts": 0
+    },
+    {
+      "symbol": "Controls.TWinControl.IsControlMouseMsg",
+      "name": "Controls.CaptureControl",
+      "old_address": 9387796,
+      "old_rank": null,
+      "map_only": [
+        "Controls.CaptureControl"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 4,
+      "native_writers": 1,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0033101000008173287,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.TGraphicControl.Destroy",
+      "name": "Controls.CaptureControl",
+      "old_address": 9387796,
+      "old_rank": null,
+      "map_only": [
+        "Controls.CaptureControl"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 4,
+      "native_writers": 1,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0010403999913251027,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.TWinControl.CreateHandle",
+      "name": "Controls.ControlAtom",
+      "old_address": 9437310,
+      "old_rank": 3,
+      "map_only": [
+        "Controls.ControlAtom"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 5,
+      "native_writers": 1,
+      "strict_attempts": 1,
+      "strict_seconds": 0.002688799999305047,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.TWinControl.WMDestroy",
+      "name": "Controls.ControlAtom",
+      "old_address": 9437310,
+      "old_rank": 3,
+      "map_only": [
+        "Controls.ControlAtom"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 5,
+      "native_writers": 1,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0009010000067064539,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Controls.DoneControls",
+      "name": "Controls.ControlAtom",
+      "old_address": 9437310,
+      "old_rank": 3,
+      "map_only": [
+        "Controls.ControlAtom"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 5,
+      "native_writers": 1,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0017662000027485192,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Forms.HintGetMsgHook",
+      "name": "Forms.HintHook",
+      "old_address": null,
+      "old_rank": null,
+      "map_only": [
+        "Forms.HintHook"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 2,
+      "native_readers": 3,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.001265900005819276,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Forms.HookHintHooks",
+      "name": "Forms.HintHook",
+      "old_address": null,
+      "old_rank": null,
+      "map_only": [
+        "Forms.HintHook"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 3,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.001568099993164651,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Forms.UnhookHintHooks",
+      "name": "Forms.HintHook",
+      "old_address": null,
+      "old_rank": null,
+      "map_only": [
+        "Forms.HintHook"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 3,
+      "native_writers": 2,
+      "strict_attempts": 1,
+      "strict_seconds": 0.001285000005736947,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Graphics.TFont.Create",
+      "name": "Graphics.ScreenLogPixels",
+      "old_address": null,
+      "old_rank": null,
+      "map_only": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 2,
+      "native_writers": 1,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0016659000102663413,
+      "wrong_target_control": "rejected"
+    },
+    {
+      "symbol": "Graphics.InitScreenLogPixels",
+      "name": "Graphics.ScreenLogPixels",
+      "old_address": null,
+      "old_rank": null,
+      "map_only": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "new_rank": 1,
+      "status": "unresolved",
+      "other_writer_count": 0,
+      "native_readers": 2,
+      "native_writers": 1,
+      "strict_attempts": 0
+    },
+    {
+      "symbol": "Graphics.InitDefFontData",
+      "name": "Graphics.ScreenLogPixels",
+      "old_address": null,
+      "old_rank": null,
+      "map_only": [
+        "Graphics.ScreenLogPixels"
+      ],
+      "new_rank": 1,
+      "status": "corroborated_candidate",
+      "other_writer_count": 1,
+      "native_readers": 2,
+      "native_writers": 1,
+      "strict_attempts": 1,
+      "strict_seconds": 0.0015980999887688085,
+      "wrong_target_control": "rejected"
+    }
+  ]
+}

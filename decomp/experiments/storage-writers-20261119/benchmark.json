@@ -1,0 +1,99 @@
+{
+  "samples": [
+    {
+      "mode": "old",
+      "setup_seconds": 1.123019699996803,
+      "first_strict_seconds": 1.1290737999952398,
+      "total_seconds": 1.1387392999895383,
+      "strict_attempts": 8,
+      "strict_passes": 3
+    },
+    {
+      "mode": "map",
+      "setup_seconds": 1.2878142000117805,
+      "first_strict_seconds": 1.289473299999372,
+      "total_seconds": 1.3136481000110507,
+      "strict_attempts": 13,
+      "strict_passes": 13
+    },
+    {
+      "mode": "writers",
+      "setup_seconds": 1.3007361000054516,
+      "first_strict_seconds": 1.3497077000065474,
+      "total_seconds": 1.4108477999980096,
+      "strict_attempts": 12,
+      "strict_passes": 12
+    },
+    {
+      "mode": "map",
+      "setup_seconds": 1.4546652999997605,
+      "first_strict_seconds": 1.4566451999999117,
+      "total_seconds": 1.4836207999906037,
+      "strict_attempts": 13,
+      "strict_passes": 13
+    },
+    {
+      "mode": "writers",
+      "setup_seconds": 1.3655117999878712,
+      "first_strict_seconds": 1.4035420999862254,
+      "total_seconds": 1.4633316999970702,
+      "strict_attempts": 12,
+      "strict_passes": 12
+    },
+    {
+      "mode": "old",
+      "setup_seconds": 1.3549870000133524,
+      "first_strict_seconds": 1.359941600007005,
+      "total_seconds": 1.3653186000010464,
+      "strict_attempts": 8,
+      "strict_passes": 3
+    },
+    {
+      "mode": "writers",
+      "setup_seconds": 1.1889808000123594,
+      "first_strict_seconds": 1.2233427000028314,
+      "total_seconds": 1.276341400007368,
+      "strict_attempts": 12,
+      "strict_passes": 12
+    },
+    {
+      "mode": "old",
+      "setup_seconds": 1.348470400000224,
+      "first_strict_seconds": 1.3532209999975748,
+      "total_seconds": 1.3586524999991525,
+      "strict_attempts": 8,
+      "strict_passes": 3
+    },
+    {
+      "mode": "map",
+      "setup_seconds": 1.6344168000068748,
+      "first_strict_seconds": 1.6361791000090307,
+      "total_seconds": 1.6602817000093637,
+      "strict_attempts": 13,
+      "strict_passes": 13
+    }
+  ],
+  "medians": {
+    "old": {
+      "setup_seconds": 1.348470400000224,
+      "first_strict_seconds": 1.3532209999975748,
+      "total_seconds": 1.3586524999991525,
+      "strict_attempts": 8,
+      "strict_passes": 3
+    },
+    "map": {
+      "setup_seconds": 1.4546652999997605,
+      "first_strict_seconds": 1.4566451999999117,
+      "total_seconds": 1.4836207999906037,
+      "strict_attempts": 13,
+      "strict_passes": 13
+    },
+    "writers": {
+      "setup_seconds": 1.3007361000054516,
+      "first_strict_seconds": 1.3497077000065474,
+      "total_seconds": 1.4108477999980096,
+      "strict_attempts": 12,
+      "strict_passes": 12
+    }
+  }
+}
