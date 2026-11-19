@@ -15,7 +15,7 @@ sys.path.insert(0, str(EXP/'controls-paired-20261119'))
 sys.path.insert(0, str(EXP/'batch-storage-selection-20261119'))
 from trial import boundary_evidence, compilation_context, digest, forms, import_thunks, products, read, require, strict, symbols, v
 from witnesses import extra as frozen_controls_extra
-from recovery_controls_witnesses import with_metadata_snapshot
+from recovery_controls_witnesses import with_metadata_snapshot, with_proof_snapshots
 from bindings import additional
 from address_link import address_fields, readonly_literal
 from recovery_native_ranges import NativeInputRoot, NativeOwners
@@ -163,6 +163,7 @@ def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, fam
     if names & {'controls.'+s for s in ('windowatom','controlatom','imm32dll','controlatomstring','windowatomstring')}:
         groups.append(18)
     check_controls=with_metadata_snapshot(frozen_controls_extra) if groups else frozen_controls_extra
+    check_controls=with_proof_snapshots(check_controls)
     for selector in groups or [0]:
         found=collect('Controls group '+str(selector),
                       lambda:extra(dict(family,rank=selector),images,mapped,idr,index,check_controls))

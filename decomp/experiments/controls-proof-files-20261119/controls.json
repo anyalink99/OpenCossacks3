@@ -1,0 +1,1617 @@
+{
+  "profile": {
+    "medians": {
+      "before": {
+        "decomp/experiments/official-vcl-142/proof.json": {
+          "read_s": 0.001221300000906922,
+          "reads": 2,
+          "decode_s": 0.02540259998932015,
+          "decodes": 2
+        },
+        "decomp/experiments/fast-classes-103/proof.json": {
+          "read_s": 0.0028630999877350405,
+          "reads": 10,
+          "decode_s": 0.05420780002896208,
+          "decodes": 10,
+          "search_s": 0.00033900000562425703,
+          "searches": 10
+        },
+        "decomp/experiments/official-vcl-107/proof.json": {
+          "read_s": 0.012652999968850054,
+          "reads": 26,
+          "decode_s": 0.2189889999863226,
+          "decodes": 26,
+          "search_s": 0.0013351999659789726,
+          "searches": 26
+        },
+        "decomp/experiments/fast-vcl-109/proof.json": {
+          "read_s": 0.004682600003434345,
+          "reads": 6,
+          "decode_s": 0.06906820001313463,
+          "decodes": 6,
+          "search_s": 0.0003351999766891822,
+          "searches": 6
+        },
+        "decomp/experiments/fast-sysutils-106/proof.json": {
+          "read_s": 0.0005375999899115413,
+          "reads": 2,
+          "decode_s": 0.0023846999974921346,
+          "decodes": 2,
+          "search_s": 3.980001201853156e-05,
+          "searches": 2
+        },
+        "decomp/experiments/official-vcl-110/proof.json": {
+          "read_s": 0.002044200024101883,
+          "reads": 4,
+          "decode_s": 0.04196100002445746,
+          "decodes": 4,
+          "search_s": 0.00016220001270994544,
+          "searches": 4
+        },
+        "decomp/experiments/official-vcl-114/proof.json": {
+          "read_s": 0.0021908000053372234,
+          "reads": 2,
+          "decode_s": 0.023284600014449097,
+          "decodes": 2,
+          "search_s": 7.480000203941017e-05,
+          "searches": 2
+        },
+        "decomp/experiments/fast-vcl-117/proof.json": {
+          "read_s": 0.0015237000188790262,
+          "reads": 4,
+          "decode_s": 0.02300509999622591,
+          "decodes": 4,
+          "search_s": 0.0001412999990861863,
+          "searches": 4
+        },
+        "decomp/experiments/official-vcl-121/proof.json": {
+          "read_s": 0.01823630002036225,
+          "reads": 8,
+          "decode_s": 0.23705860001791734,
+          "decodes": 8,
+          "search_s": 0.0005875999922864139,
+          "searches": 8
+        },
+        "decomp/experiments/fast-rtl-123/proof.json": {
+          "read_s": 0.0015737999929115176,
+          "reads": 4,
+          "decode_s": 0.02235889999428764,
+          "decodes": 4,
+          "search_s": 0.00016460000188089907,
+          "searches": 4
+        },
+        "decomp/experiments/official-vcl-124/proof.json": {
+          "read_s": 0.004888400013442151,
+          "reads": 2,
+          "decode_s": 0.06649400001333561,
+          "decodes": 2,
+          "search_s": 0.00010380000458098948,
+          "searches": 2
+        }
+      },
+      "after": {
+        "decomp/experiments/official-vcl-142/proof.json": {
+          "read_s": 0.0012131999974371865,
+          "reads": 2,
+          "decode_s": 0.022963699986576103,
+          "decodes": 2
+        },
+        "decomp/experiments/fast-classes-103/proof.json": {
+          "read_s": 0.0027365999994799495,
+          "reads": 10,
+          "decode_s": 0.051025599997956306,
+          "decodes": 10,
+          "search_s": 0.0003237000055378303,
+          "searches": 10
+        },
+        "decomp/experiments/official-vcl-107/proof.json": {
+          "read_s": 0.007906899962108582,
+          "reads": 26,
+          "decode_s": 0.006649100003414787,
+          "decodes": 1,
+          "search_s": 0.0008908000017981976,
+          "searches": 26
+        },
+        "decomp/experiments/fast-vcl-109/proof.json": {
+          "read_s": 0.004301400011172518,
+          "reads": 6,
+          "decode_s": 0.059432299982290715,
+          "decodes": 6,
+          "search_s": 0.00029659998835995793,
+          "searches": 6
+        },
+        "decomp/experiments/fast-sysutils-106/proof.json": {
+          "read_s": 0.00047110000741668046,
+          "reads": 2,
+          "decode_s": 0.002246700008981861,
+          "decodes": 2,
+          "search_s": 3.229999856557697e-05,
+          "searches": 2
+        },
+        "decomp/experiments/official-vcl-110/proof.json": {
+          "read_s": 0.0015657999756513163,
+          "reads": 4,
+          "decode_s": 0.03820999998424668,
+          "decodes": 4,
+          "search_s": 0.00012290000449866056,
+          "searches": 4
+        },
+        "decomp/experiments/official-vcl-114/proof.json": {
+          "read_s": 0.0017067000007955357,
+          "reads": 2,
+          "decode_s": 0.021401499994681217,
+          "decodes": 2,
+          "search_s": 7.169999298639596e-05,
+          "searches": 2
+        },
+        "decomp/experiments/fast-vcl-117/proof.json": {
+          "read_s": 0.0014122999855317175,
+          "reads": 4,
+          "decode_s": 0.021606499984045513,
+          "decodes": 4,
+          "search_s": 0.0001053000014508143,
+          "searches": 4
+        },
+        "decomp/experiments/official-vcl-121/proof.json": {
+          "read_s": 0.013577099976828322,
+          "reads": 8,
+          "decode_s": 0.03000110000721179,
+          "decodes": 1,
+          "search_s": 0.0005552999937208369,
+          "searches": 8
+        },
+        "decomp/experiments/fast-rtl-123/proof.json": {
+          "read_s": 0.0012583999923663214,
+          "reads": 4,
+          "decode_s": 0.020811399997910485,
+          "decodes": 4,
+          "search_s": 9.99999901978299e-05,
+          "searches": 4
+        },
+        "decomp/experiments/official-vcl-124/proof.json": {
+          "read_s": 0.0038385000079870224,
+          "reads": 2,
+          "decode_s": 0.05994010000722483,
+          "decodes": 2,
+          "search_s": 8.800000068731606e-05,
+          "searches": 2
+        }
+      }
+    },
+    "selected": {
+      "official-vcl-107": [
+        {
+          "rank": 2,
+          "symbol": "Controls.TSiteList.GetTopSite",
+          "va": 4755060,
+          "size": 99,
+          "native_sha256": "102232d3833652a28f9f502749d9ecd30d2760134c01908457fdf24bf101ec50",
+          "row_sha256": "ae07dcfcb325f7656599842c8c77eae6b3f74df326bedab0da62de9087411d99"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TControl.ClientToScreen",
+          "va": 4765260,
+          "size": 44,
+          "native_sha256": "91c639e9d00318d86d485e7908b0636ec17dfa008565c3ea9e58624e04a76bd3",
+          "row_sha256": "47cbfbc46c02d7d6a8f38851e07c0a54ed0116c97cb72037ed0bcd75000f2a42"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TControl.ScreenToClient",
+          "va": 4765304,
+          "size": 44,
+          "native_sha256": "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb",
+          "row_sha256": "b74d937d34cc51b1c9fa1bde6be398147e6c05a5a3f59f7a4067279e4e7b4196"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TControl.Perform",
+          "va": 4771056,
+          "size": 49,
+          "native_sha256": "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce",
+          "row_sha256": "4d3ef4561eea13a75a6ba87ec7fa10829a328008b66fd0bcc02d8da76e657c8b"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TControl.CalcDockSizes",
+          "va": 4771108,
+          "size": 112,
+          "native_sha256": "a1fd945d25c7c854486f0f28beadd4ba4f07e9f5f6b6f3cad6c51fe732b82468",
+          "row_sha256": "fa0eaee6d5da007dd398d9b0caec8535dc05bb0f214936907f2887240302b1c2"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TWinControl.GetVisibleDockClientCount",
+          "va": 4787796,
+          "size": 58,
+          "native_sha256": "c2536e9e0a85c73ca72f0b4de4823bfdb7e49d9fbc07f3c828b8a7d4a00822e0",
+          "row_sha256": "69166fdc1a5a508da83c79a4b116bdd0a9feafb5fe753e358ab15584fe873658"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TWinControl.GetHandle",
+          "va": 4793124,
+          "size": 18,
+          "native_sha256": "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d",
+          "row_sha256": "1868a7aa386849766adb121a07762f378023f3eec55583b75871cea32dcf311d"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TWinControl.HandleAllocated",
+          "va": 4793896,
+          "size": 11,
+          "native_sha256": "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc",
+          "row_sha256": "8102425bc684121399f81c6badb136206b71d5b76be78c67e814bb0c480cda5f"
+        },
+        {
+          "rank": 2,
+          "symbol": "Graphics.ColorToRGB",
+          "va": 4395880,
+          "size": 16,
+          "native_sha256": "4faa5a719d4cd0f7945bd073ab577b7171bae78d0b01574df37a148ef16e80b3",
+          "row_sha256": "8aa96d52fe68098cd0915dbe02fffc329e27efe5e1549e009a881bf22fd31038"
+        },
+        {
+          "rank": 2,
+          "symbol": "Graphics.TGraphic.Create",
+          "va": 4407756,
+          "size": 53,
+          "native_sha256": "8c7394720c7d7aefe2e9c291cd8168151d12b6c3f91be3da68452d5ed7fd215e",
+          "row_sha256": "938e215ef022c72adfb188ef96b3279058858adc0bcf2fb8d52ef208ad69ded1"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.IsSiteChildOfClient",
+          "va": 4757016,
+          "size": 65,
+          "native_sha256": "2b74f404ea1217f45bd8390bff736eb8d54d61039a1b57bd3a45c4e4553f75ee",
+          "row_sha256": "244bdb46564783d1e5cbabb23a149f4e73d721822ab0ab2516bee12a151dbef5"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TControl.UpdateBoundsRect",
+          "va": 4771220,
+          "size": 34,
+          "native_sha256": "9517a4998bc80b1cf43571c13e63ef786b1cfa4f40fd18a97fe18468fd0dc1f6",
+          "row_sha256": "18748a5fb66da95f464b553e7ac3409cbadb6567e165bf8ce15db26504c77401"
+        },
+        {
+          "rank": 2,
+          "symbol": "Controls.TControl.SetText",
+          "va": 4766564,
+          "size": 97,
+          "native_sha256": "1d07de706f4d5d5a3fa382643a332b9bc36c1899419def0f4dc2df62255070a7",
+          "row_sha256": "5e4c2b49a66da29c36d9d7be31c512b4735d202fa1fdc8505d4418e8968fc789"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TSiteList.GetTopSite",
+          "va": 4755060,
+          "size": 99,
+          "native_sha256": "102232d3833652a28f9f502749d9ecd30d2760134c01908457fdf24bf101ec50",
+          "row_sha256": "ae07dcfcb325f7656599842c8c77eae6b3f74df326bedab0da62de9087411d99"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TControl.ClientToScreen",
+          "va": 4765260,
+          "size": 44,
+          "native_sha256": "91c639e9d00318d86d485e7908b0636ec17dfa008565c3ea9e58624e04a76bd3",
+          "row_sha256": "47cbfbc46c02d7d6a8f38851e07c0a54ed0116c97cb72037ed0bcd75000f2a42"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TControl.ScreenToClient",
+          "va": 4765304,
+          "size": 44,
+          "native_sha256": "fc56ccfcd64279bdba4539cc75dbfdfedf1394ba595375f99ebc01af34250cdb",
+          "row_sha256": "b74d937d34cc51b1c9fa1bde6be398147e6c05a5a3f59f7a4067279e4e7b4196"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TControl.Perform",
+          "va": 4771056,
+          "size": 49,
+          "native_sha256": "270f7a5afa0c11bdb64832e8dd8e73f3490299a079a062338f84ed4b63795dce",
+          "row_sha256": "4d3ef4561eea13a75a6ba87ec7fa10829a328008b66fd0bcc02d8da76e657c8b"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TControl.CalcDockSizes",
+          "va": 4771108,
+          "size": 112,
+          "native_sha256": "a1fd945d25c7c854486f0f28beadd4ba4f07e9f5f6b6f3cad6c51fe732b82468",
+          "row_sha256": "fa0eaee6d5da007dd398d9b0caec8535dc05bb0f214936907f2887240302b1c2"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TWinControl.GetVisibleDockClientCount",
+          "va": 4787796,
+          "size": 58,
+          "native_sha256": "c2536e9e0a85c73ca72f0b4de4823bfdb7e49d9fbc07f3c828b8a7d4a00822e0",
+          "row_sha256": "69166fdc1a5a508da83c79a4b116bdd0a9feafb5fe753e358ab15584fe873658"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TWinControl.GetHandle",
+          "va": 4793124,
+          "size": 18,
+          "native_sha256": "67363202b5fb11e5d601bebe4b8511803fcbfa5ccfb2fe20688bf5197c51f47d",
+          "row_sha256": "1868a7aa386849766adb121a07762f378023f3eec55583b75871cea32dcf311d"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TWinControl.HandleAllocated",
+          "va": 4793896,
+          "size": 11,
+          "native_sha256": "48d78dbb4c0e686059006a814c86f770c97c0a48a40919358339d50bd6afcecc",
+          "row_sha256": "8102425bc684121399f81c6badb136206b71d5b76be78c67e814bb0c480cda5f"
+        },
+        {
+          "rank": 18,
+          "symbol": "Graphics.ColorToRGB",
+          "va": 4395880,
+          "size": 16,
+          "native_sha256": "4faa5a719d4cd0f7945bd073ab577b7171bae78d0b01574df37a148ef16e80b3",
+          "row_sha256": "8aa96d52fe68098cd0915dbe02fffc329e27efe5e1549e009a881bf22fd31038"
+        },
+        {
+          "rank": 18,
+          "symbol": "Graphics.TGraphic.Create",
+          "va": 4407756,
+          "size": 53,
+          "native_sha256": "8c7394720c7d7aefe2e9c291cd8168151d12b6c3f91be3da68452d5ed7fd215e",
+          "row_sha256": "938e215ef022c72adfb188ef96b3279058858adc0bcf2fb8d52ef208ad69ded1"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.IsSiteChildOfClient",
+          "va": 4757016,
+          "size": 65,
+          "native_sha256": "2b74f404ea1217f45bd8390bff736eb8d54d61039a1b57bd3a45c4e4553f75ee",
+          "row_sha256": "244bdb46564783d1e5cbabb23a149f4e73d721822ab0ab2516bee12a151dbef5"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TControl.UpdateBoundsRect",
+          "va": 4771220,
+          "size": 34,
+          "native_sha256": "9517a4998bc80b1cf43571c13e63ef786b1cfa4f40fd18a97fe18468fd0dc1f6",
+          "row_sha256": "18748a5fb66da95f464b553e7ac3409cbadb6567e165bf8ce15db26504c77401"
+        },
+        {
+          "rank": 18,
+          "symbol": "Controls.TControl.SetText",
+          "va": 4766564,
+          "size": 97,
+          "native_sha256": "1d07de706f4d5d5a3fa382643a332b9bc36c1899419def0f4dc2df62255070a7",
+          "row_sha256": "5e4c2b49a66da29c36d9d7be31c512b4735d202fa1fdc8505d4418e8968fc789"
+        }
+      ],
+      "official-vcl-121": [
+        {
+          "rank": 2,
+          "symbol": "ComCtrls.TabControlError",
+          "va": 4525736,
+          "size": 24,
+          "native_sha256": "652f3df865d34ea5d16a3436786fbafd9bb061f19e78e175bfdbeaf721b8ea89",
+          "row_sha256": "29e879a85faab05c7982a03f9ea5cbd903be1e59d61648a98610e9fb46b8e918"
+        },
+        {
+          "rank": 2,
+          "symbol": "ComCtrls.TToolButton.GetIndex",
+          "va": 4565212,
+          "size": 27,
+          "native_sha256": "f16483bc4c2a19cfdff47abae1b1af352f195b88b272e09acb17c7fd27c44a61",
+          "row_sha256": "7a2f94c7b776702ae6738e284fac5eedd280a42b77edf2a629d958424294b2e1"
+        },
+        {
+          "rank": 2,
+          "symbol": "ComCtrls.TToolBar.GetButton",
+          "va": 4570132,
+          "size": 22,
+          "native_sha256": "d34893b60864c97e0513bb158f6fa01703e66cea6118a330a882b4bdd3c36533",
+          "row_sha256": "a6b8f8313825e8ea81dd1bde81f6d8edac2ca1de11298f423a88e38b8ccd581d"
+        },
+        {
+          "rank": 2,
+          "symbol": "ComCtrls.TToolBar.GetButtonCount",
+          "va": 4570156,
+          "size": 10,
+          "native_sha256": "8f577a6c45a6d909b0672ab933c22ab2e1d52e130677d5387dd617d0df76cd73",
+          "row_sha256": "942ea7f34888b3da740a8289cd05c1b012e10113875d90a17f5338f9c2f235c5"
+        },
+        {
+          "rank": 18,
+          "symbol": "ComCtrls.TabControlError",
+          "va": 4525736,
+          "size": 24,
+          "native_sha256": "652f3df865d34ea5d16a3436786fbafd9bb061f19e78e175bfdbeaf721b8ea89",
+          "row_sha256": "29e879a85faab05c7982a03f9ea5cbd903be1e59d61648a98610e9fb46b8e918"
+        },
+        {
+          "rank": 18,
+          "symbol": "ComCtrls.TToolButton.GetIndex",
+          "va": 4565212,
+          "size": 27,
+          "native_sha256": "f16483bc4c2a19cfdff47abae1b1af352f195b88b272e09acb17c7fd27c44a61",
+          "row_sha256": "7a2f94c7b776702ae6738e284fac5eedd280a42b77edf2a629d958424294b2e1"
+        },
+        {
+          "rank": 18,
+          "symbol": "ComCtrls.TToolBar.GetButton",
+          "va": 4570132,
+          "size": 22,
+          "native_sha256": "d34893b60864c97e0513bb158f6fa01703e66cea6118a330a882b4bdd3c36533",
+          "row_sha256": "a6b8f8313825e8ea81dd1bde81f6d8edac2ca1de11298f423a88e38b8ccd581d"
+        },
+        {
+          "rank": 18,
+          "symbol": "ComCtrls.TToolBar.GetButtonCount",
+          "va": 4570156,
+          "size": 10,
+          "native_sha256": "8f577a6c45a6d909b0672ab933c22ab2e1d52e130677d5387dd617d0df76cd73",
+          "row_sha256": "942ea7f34888b3da740a8289cd05c1b012e10113875d90a17f5338f9c2f235c5"
+        }
+      ]
+    },
+    "samples": {
+      "before": [
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.001221300000906922,
+              "reads": 2,
+              "decode_s": 0.022237100012716837,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.0028630999877350405,
+              "reads": 10,
+              "decode_s": 0.0543700999696739,
+              "decodes": 10,
+              "search_s": 0.0005328000115696341,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.012652999968850054,
+              "reads": 26,
+              "decode_s": 0.2431159999978263,
+              "decodes": 26,
+              "search_s": 0.0013679000112460926,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.0039074999949662015,
+              "reads": 6,
+              "decode_s": 0.06123109998588916,
+              "decodes": 6,
+              "search_s": 0.0003225000255042687,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.00048099999548867345,
+              "reads": 2,
+              "decode_s": 0.002166999998735264,
+              "decodes": 2,
+              "search_s": 3.070000093430281e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.002044200024101883,
+              "reads": 4,
+              "decode_s": 0.047250600007828325,
+              "decodes": 4,
+              "search_s": 0.00016220001270994544,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.001959999994141981,
+              "reads": 2,
+              "decode_s": 0.026410799997393042,
+              "decodes": 2,
+              "search_s": 7.650000043213367e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.0015237000188790262,
+              "reads": 4,
+              "decode_s": 0.022853500020573847,
+              "decodes": 4,
+              "search_s": 0.0001412999990861863,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.019102700040093623,
+              "reads": 8,
+              "decode_s": 0.27762689998780843,
+              "decodes": 8,
+              "search_s": 0.0007928999839350581,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0018217000033473596,
+              "reads": 4,
+              "decode_s": 0.022958499990636483,
+              "decodes": 4,
+              "search_s": 0.00016460000188089907,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.004387600012705661,
+              "reads": 2,
+              "decode_s": 0.07763379999960307,
+              "decodes": 2,
+              "search_s": 9.840000711847097e-05,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.17425260011805221,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.001262500009033829,
+              "reads": 2,
+              "decode_s": 0.09501640000962652,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.0026917000068351626,
+              "reads": 10,
+              "decode_s": 0.04934879997745156,
+              "decodes": 10,
+              "search_s": 0.0003211000293958932,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.012059500004397705,
+              "reads": 26,
+              "decode_s": 0.18054520001169294,
+              "decodes": 26,
+              "search_s": 0.0011707000230671838,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.005706099997041747,
+              "reads": 6,
+              "decode_s": 0.06906820001313463,
+              "decodes": 6,
+              "search_s": 0.0004167999868514016,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.0007906999817350879,
+              "reads": 2,
+              "decode_s": 0.004992999995010905,
+              "decodes": 2,
+              "search_s": 6.19000056758523e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.0029353999852901325,
+              "reads": 4,
+              "decode_s": 0.05104979999305215,
+              "decodes": 4,
+              "search_s": 0.0005603000172413886,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.0018225999956484884,
+              "reads": 2,
+              "decode_s": 0.022327699974994175,
+              "decodes": 2,
+              "search_s": 7.779999577905983e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.0014195000112522393,
+              "reads": 4,
+              "decode_s": 0.02300509999622591,
+              "decodes": 4,
+              "search_s": 0.0001334000116912648,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.01781840001058299,
+              "reads": 8,
+              "decode_s": 0.2297149000223726,
+              "decodes": 8,
+              "search_s": 0.0005875999922864139,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.001520300007541664,
+              "reads": 4,
+              "decode_s": 0.02047780000430066,
+              "decodes": 4,
+              "search_s": 0.00012719997903332114,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.006565000003320165,
+              "reads": 2,
+              "decode_s": 0.08856509998440742,
+              "decodes": 2,
+              "search_s": 0.00020280000171624124,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.21436539983551484,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.0011309999827062711,
+              "reads": 2,
+              "decode_s": 0.024441699992166832,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.0033115000114776194,
+              "reads": 10,
+              "decode_s": 0.05420780002896208,
+              "decodes": 10,
+              "search_s": 0.00033900000562425703,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.012888599958387204,
+              "reads": 26,
+              "decode_s": 0.1940939999767579,
+              "decodes": 26,
+              "search_s": 0.0013351999659789726,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.005952199979219586,
+              "reads": 6,
+              "decode_s": 0.0680115000141086,
+              "decodes": 6,
+              "search_s": 0.00031380000291392207,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.000532599980942905,
+              "reads": 2,
+              "decode_s": 0.0021069000067654997,
+              "decodes": 2,
+              "search_s": 2.580000727903098e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.0017879000079119578,
+              "reads": 4,
+              "decode_s": 0.038885700021637604,
+              "decodes": 4,
+              "search_s": 0.00015210000856313854,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.002323699984117411,
+              "reads": 2,
+              "decode_s": 0.022008899977663532,
+              "decodes": 2,
+              "search_s": 7.350000669248402e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.001658199995290488,
+              "reads": 4,
+              "decode_s": 0.024239500009571202,
+              "decodes": 4,
+              "search_s": 0.00010920000204350799,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.016135699988808483,
+              "reads": 8,
+              "decode_s": 0.22594890001346357,
+              "decodes": 8,
+              "search_s": 0.0005021999822929502,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0014448999863816425,
+              "reads": 4,
+              "decode_s": 0.018084499999531545,
+              "decodes": 4,
+              "search_s": 0.00011060001270379871,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.004888400013442151,
+              "reads": 2,
+              "decode_s": 0.05852229999436531,
+              "decodes": 2,
+              "search_s": 9.729998419061303e-05,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.18767220005975105,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.001173099983134307,
+              "reads": 2,
+              "decode_s": 0.02540259998932015,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.0022838999866507947,
+              "reads": 10,
+              "decode_s": 0.04719729999487754,
+              "decodes": 10,
+              "search_s": 0.00024190000840462744,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.012532700042356737,
+              "reads": 26,
+              "decode_s": 0.24730060002184473,
+              "decodes": 26,
+              "search_s": 0.0011759999906644225,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.004144599995925091,
+              "reads": 6,
+              "decode_s": 0.07683499998529442,
+              "decodes": 6,
+              "search_s": 0.0003351999766891822,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.0005375999899115413,
+              "reads": 2,
+              "decode_s": 0.0026922000106424093,
+              "decodes": 2,
+              "search_s": 5.15999854542315e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.0017318000027444214,
+              "reads": 4,
+              "decode_s": 0.037895699992077425,
+              "decodes": 4,
+              "search_s": 0.00012829998740926385,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.0021908000053372234,
+              "reads": 2,
+              "decode_s": 0.027996400007396005,
+              "decodes": 2,
+              "search_s": 7.480000203941017e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.0013330999936442822,
+              "reads": 4,
+              "decode_s": 0.020327300007920712,
+              "decodes": 4,
+              "search_s": 0.00019469999824650586,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.01823630002036225,
+              "reads": 8,
+              "decode_s": 0.23705860001791734,
+              "decodes": 8,
+              "search_s": 0.0005191999953240156,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0015737999929115176,
+              "reads": 4,
+              "decode_s": 0.02235889999428764,
+              "decodes": 4,
+              "search_s": 0.000271699987933971,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.004420700002810918,
+              "reads": 2,
+              "decode_s": 0.06275449998793192,
+              "decodes": 2,
+              "search_s": 0.00010380000458098948,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.1862111998925684,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.0012845000019297004,
+              "reads": 2,
+              "decode_s": 0.027528499995241873,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.004476400019484572,
+              "reads": 10,
+              "decode_s": 0.05649999999150168,
+              "decodes": 10,
+              "search_s": 0.0005270999681670219,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.015531600030953996,
+              "reads": 26,
+              "decode_s": 0.2189889999863226,
+              "decodes": 26,
+              "search_s": 0.0014215000119293109,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.004682600003434345,
+              "reads": 6,
+              "decode_s": 0.1292999000143027,
+              "decodes": 6,
+              "search_s": 0.0004524999822024256,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.0007144999981392175,
+              "reads": 2,
+              "decode_s": 0.0023846999974921346,
+              "decodes": 2,
+              "search_s": 3.980001201853156e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.005137800006195903,
+              "reads": 4,
+              "decode_s": 0.04196100002445746,
+              "decodes": 4,
+              "search_s": 0.00020280001626815647,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.0029233999812277034,
+              "reads": 2,
+              "decode_s": 0.023284600014449097,
+              "decodes": 2,
+              "search_s": 7.429999823216349e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.002229400022770278,
+              "reads": 4,
+              "decode_s": 0.023195900008431636,
+              "decodes": 4,
+              "search_s": 0.00024199998006224632,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.02185499999905005,
+              "reads": 8,
+              "decode_s": 0.24433280000812374,
+              "decodes": 8,
+              "search_s": 0.0006382999563356861,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0025977000186685473,
+              "reads": 4,
+              "decode_s": 0.029625399998622015,
+              "decodes": 4,
+              "search_s": 0.00024750000739004463,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.006417700002202764,
+              "reads": 2,
+              "decode_s": 0.06649400001333561,
+              "decodes": 2,
+              "search_s": 0.00018420000560581684,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.19665789992723148,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        }
+      ],
+      "after": [
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.0014735000004293397,
+              "reads": 2,
+              "decode_s": 0.022963699986576103,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.002240699963294901,
+              "reads": 10,
+              "decode_s": 0.04707979997328948,
+              "decodes": 10,
+              "search_s": 0.0002865999995265156,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.006997899996349588,
+              "reads": 26,
+              "decode_s": 0.006167900006403215,
+              "decodes": 1,
+              "search_s": 0.0007777999417157844,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.0036087000189581886,
+              "reads": 6,
+              "decode_s": 0.05712519999360666,
+              "decodes": 6,
+              "search_s": 0.00028969997947569937,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.00047110000741668046,
+              "reads": 2,
+              "decode_s": 0.0022027999948477373,
+              "decodes": 2,
+              "search_s": 3.88999906135723e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.0015549000090686604,
+              "reads": 4,
+              "decode_s": 0.03820999998424668,
+              "decodes": 4,
+              "search_s": 0.00014140001439955086,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.0017067000007955357,
+              "reads": 2,
+              "decode_s": 0.021389000001363456,
+              "decodes": 2,
+              "search_s": 7.169999298639596e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.001252100002602674,
+              "reads": 4,
+              "decode_s": 0.02326059997722041,
+              "decodes": 4,
+              "search_s": 0.00011169999197591096,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.013365999999223277,
+              "reads": 8,
+              "decode_s": 0.03000110000721179,
+              "decodes": 1,
+              "search_s": 0.0006056999845895916,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.001365000003715977,
+              "reads": 4,
+              "decode_s": 0.08219479999388568,
+              "decodes": 4,
+              "search_s": 0.00013390000094659626,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.004291599994758144,
+              "reads": 2,
+              "decode_s": 0.0596159999986412,
+              "decodes": 2,
+              "search_s": 8.610001532360911e-05,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.1989326000912115,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.0012180000048829243,
+              "reads": 2,
+              "decode_s": 0.0258989999856567,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.003318899980513379,
+              "reads": 10,
+              "decode_s": 0.04936360001738649,
+              "decodes": 10,
+              "search_s": 0.0003124999930150807,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.009006499967654236,
+              "reads": 26,
+              "decode_s": 0.00730650000332389,
+              "decodes": 1,
+              "search_s": 0.0010001000191550702,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.0035331999824848026,
+              "reads": 6,
+              "decode_s": 0.0575539999990724,
+              "decodes": 6,
+              "search_s": 0.00029299999005161226,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.00048499999684281647,
+              "reads": 2,
+              "decode_s": 0.0021622000058414415,
+              "decodes": 2,
+              "search_s": 2.8700000257231295e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.001903999989735894,
+              "reads": 4,
+              "decode_s": 0.041024100020877086,
+              "decodes": 4,
+              "search_s": 0.00012070000229869038,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.001303799988818355,
+              "reads": 2,
+              "decode_s": 0.021401499994681217,
+              "decodes": 2,
+              "search_s": 6.810000922996551e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.0014122999855317175,
+              "reads": 4,
+              "decode_s": 0.023352599993813783,
+              "decodes": 4,
+              "search_s": 0.00011019999510608613,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.013832799988449551,
+              "reads": 8,
+              "decode_s": 0.03263800000422634,
+              "decodes": 1,
+              "search_s": 0.0005346999823814258,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0012497999996412545,
+              "reads": 4,
+              "decode_s": 0.020811399997910485,
+              "decodes": 4,
+              "search_s": 0.00012360000982880592,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.005331599997589365,
+              "reads": 2,
+              "decode_s": 0.07009560000733472,
+              "decodes": 2,
+              "search_s": 0.00010489999840501696,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.21139409980969504,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.0012018999987049028,
+              "reads": 2,
+              "decode_s": 0.020885000005364418,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.003069399972446263,
+              "reads": 10,
+              "decode_s": 0.056233699986478314,
+              "decodes": 10,
+              "search_s": 0.0003297999792266637,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.0071755000099074095,
+              "reads": 26,
+              "decode_s": 0.006649100003414787,
+              "decodes": 1,
+              "search_s": 0.0006815999804530293,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.004301400011172518,
+              "reads": 6,
+              "decode_s": 0.059432299982290715,
+              "decodes": 6,
+              "search_s": 0.0003625000099418685,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.00046630001452285796,
+              "reads": 2,
+              "decode_s": 0.0024702999944565818,
+              "decodes": 2,
+              "search_s": 2.7599991881288588e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.0015657999756513163,
+              "reads": 4,
+              "decode_s": 0.033133300006738864,
+              "decodes": 4,
+              "search_s": 0.00012290000449866056,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.0015817999956198037,
+              "reads": 2,
+              "decode_s": 0.019065499989665113,
+              "decodes": 2,
+              "search_s": 5.6599994422867894e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.000990900007309392,
+              "reads": 4,
+              "decode_s": 0.019209200007026084,
+              "decodes": 4,
+              "search_s": 8.410000009462237e-05,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.012045199997373857,
+              "reads": 8,
+              "decode_s": 0.024441000001388602,
+              "decodes": 1,
+              "search_s": 0.0004989000153727829,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0010117000056197867,
+              "reads": 4,
+              "decode_s": 0.0239789000042947,
+              "decodes": 4,
+              "search_s": 8.960001287050545e-05,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.0033565999910933897,
+              "reads": 2,
+              "decode_s": 0.0527313999918988,
+              "decodes": 2,
+              "search_s": 8.800000068731606e-05,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.1680466000107117,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.001182899999548681,
+              "reads": 2,
+              "decode_s": 0.02025649999268353,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.002727299972320907,
+              "reads": 10,
+              "decode_s": 0.05282919999444857,
+              "decodes": 10,
+              "search_s": 0.0003237000055378303,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.007906899962108582,
+              "reads": 26,
+              "decode_s": 0.0068322000006446615,
+              "decodes": 1,
+              "search_s": 0.0009019999270094559,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.004423100006533787,
+              "reads": 6,
+              "decode_s": 0.07448799998383038,
+              "decodes": 6,
+              "search_s": 0.00029659998835995793,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.00041730001976247877,
+              "reads": 2,
+              "decode_s": 0.0023778999893693253,
+              "decodes": 2,
+              "search_s": 3.549997927621007e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.00153570000838954,
+              "reads": 4,
+              "decode_s": 0.03954369998245966,
+              "decodes": 4,
+              "search_s": 0.00011380000796634704,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.0025865000061457977,
+              "reads": 2,
+              "decode_s": 0.0289106999989599,
+              "decodes": 2,
+              "search_s": 7.240001286845654e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.0015252999874064699,
+              "reads": 4,
+              "decode_s": 0.021049500006483868,
+              "decodes": 4,
+              "search_s": 0.0001053000014508143,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.013577099976828322,
+              "reads": 8,
+              "decode_s": 0.022848099994007498,
+              "decodes": 1,
+              "search_s": 0.0005552999937208369,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0012583999923663214,
+              "reads": 4,
+              "decode_s": 0.017143499993835576,
+              "decodes": 4,
+              "search_s": 9.699999645818025e-05,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.0038385000079870224,
+              "reads": 2,
+              "decode_s": 0.0634023000166053,
+              "decodes": 2,
+              "search_s": 8.22000001790002e-05,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.17402690008748323,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        },
+        {
+          "files": {
+            "decomp/experiments/official-vcl-142/proof.json": {
+              "read_s": 0.0012131999974371865,
+              "reads": 2,
+              "decode_s": 0.024255200012703426,
+              "decodes": 2
+            },
+            "decomp/experiments/fast-classes-103/proof.json": {
+              "read_s": 0.0027365999994799495,
+              "reads": 10,
+              "decode_s": 0.051025599997956306,
+              "decodes": 10,
+              "search_s": 0.0003391999925952405,
+              "searches": 10
+            },
+            "decomp/experiments/official-vcl-107/proof.json": {
+              "read_s": 0.00980149999668356,
+              "reads": 26,
+              "decode_s": 0.006184200014104135,
+              "decodes": 1,
+              "search_s": 0.0008908000017981976,
+              "searches": 26
+            },
+            "decomp/experiments/fast-vcl-109/proof.json": {
+              "read_s": 0.004894099984085187,
+              "reads": 6,
+              "decode_s": 0.06615250000322703,
+              "decodes": 6,
+              "search_s": 0.00032300000020768493,
+              "searches": 6
+            },
+            "decomp/experiments/fast-sysutils-106/proof.json": {
+              "read_s": 0.0005264000064926222,
+              "reads": 2,
+              "decode_s": 0.002246700008981861,
+              "decodes": 2,
+              "search_s": 3.229999856557697e-05,
+              "searches": 2
+            },
+            "decomp/experiments/official-vcl-110/proof.json": {
+              "read_s": 0.0018885999743361026,
+              "reads": 4,
+              "decode_s": 0.035489500005496666,
+              "decodes": 4,
+              "search_s": 0.0001528000138932839,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-114/proof.json": {
+              "read_s": 0.0018500999867683277,
+              "reads": 2,
+              "decode_s": 0.023126300002331845,
+              "decodes": 2,
+              "search_s": 7.37999944249168e-05,
+              "searches": 2
+            },
+            "decomp/experiments/fast-vcl-117/proof.json": {
+              "read_s": 0.0015045999898575246,
+              "reads": 4,
+              "decode_s": 0.021606499984045513,
+              "decodes": 4,
+              "search_s": 0.00010380000458098948,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-121/proof.json": {
+              "read_s": 0.015600999991875142,
+              "reads": 8,
+              "decode_s": 0.03178599999228027,
+              "decodes": 1,
+              "search_s": 0.0006279000081121922,
+              "searches": 8
+            },
+            "decomp/experiments/fast-rtl-123/proof.json": {
+              "read_s": 0.0014169000060064718,
+              "reads": 4,
+              "decode_s": 0.019886199981556274,
+              "decodes": 4,
+              "search_s": 9.99999901978299e-05,
+              "searches": 4
+            },
+            "decomp/experiments/official-vcl-124/proof.json": {
+              "read_s": 0.0037967000098433346,
+              "reads": 2,
+              "decode_s": 0.05994010000722483,
+              "decodes": 2,
+              "search_s": 9.859999408945441e-05,
+              "searches": 2
+            }
+          },
+          "classes": {
+            "seconds": 0.18935679996502586,
+            "calls": 476
+          },
+          "group_sha256": {
+            "2": "772ca99570f05cc6c1c5e3215c938f7c261472c1b7bb9e3cb301fd4a96e1996b",
+            "18": "56b6f8f39ef89bcfdc1d7bbdc68355a260b487044c2cf384ddb8b3af3877d8ef"
+          }
+        }
+      ]
+    }
+  },
+  "changes": {
+    "official-vcl-121": {
+      "symbol": "ComCtrls.TabControlError",
+      "va": 4525736,
+      "original_row_sha256": "29e879a85faab05c7982a03f9ea5cbd903be1e59d61648a98610e9fb46b8e918",
+      "results": {
+        "intact": {
+          "count": 81,
+          "bindings_sha256": "8e2b4c6f09a92dffe9b8846b74abdd76e6f8598ede79b9d11d15f3588687929b"
+        },
+        "same_size_hash": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "wrong_symbol": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "wrong_va": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "wrong_size": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "removed": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "later_valid_duplicate": {
+          "count": 81,
+          "bindings_sha256": "8e2b4c6f09a92dffe9b8846b74abdd76e6f8598ede79b9d11d15f3588687929b"
+        },
+        "other_archive": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "truncated": {
+          "error": "JSONDecodeError",
+          "message": "Expecting ',' delimiter: line 343817 column 3 (char 7378415)"
+        },
+        "restored": {
+          "count": 81,
+          "bindings_sha256": "8e2b4c6f09a92dffe9b8846b74abdd76e6f8598ede79b9d11d15f3588687929b"
+        }
+      }
+    },
+    "official-vcl-107": {
+      "symbol": "Controls.TSiteList.GetTopSite",
+      "va": 4755060,
+      "original_row_sha256": "ae07dcfcb325f7656599842c8c77eae6b3f74df326bedab0da62de9087411d99",
+      "results": {
+        "intact": {
+          "count": 81,
+          "bindings_sha256": "8e2b4c6f09a92dffe9b8846b74abdd76e6f8598ede79b9d11d15f3588687929b"
+        },
+        "same_size_hash": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "wrong_symbol": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "wrong_va": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "wrong_size": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "removed": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "later_valid_duplicate": {
+          "count": 81,
+          "bindings_sha256": "8e2b4c6f09a92dffe9b8846b74abdd76e6f8598ede79b9d11d15f3588687929b"
+        },
+        "other_archive": {
+          "error": "ValueError",
+          "message": "No matching frozen body"
+        },
+        "truncated": {
+          "error": "JSONDecodeError",
+          "message": "Unterminated string starting at: line 106947 column 7 (char 2225894)"
+        },
+        "restored": {
+          "count": 81,
+          "bindings_sha256": "8e2b4c6f09a92dffe9b8846b74abdd76e6f8598ede79b9d11d15f3588687929b"
+        }
+      }
+    }
+  },
+  "cli": {
+    "one": {
+      "plan_sha256": "e85ae59f2acd0b26f62fa128db24925827f5ff33bc866bacb3c370e0d56bc13a",
+      "bindings": 3,
+      "witnessed": 3,
+      "verdicts": 1,
+      "gaps": []
+    },
+    "two": {
+      "plan_sha256": "9f92c7f87a9735925bfda4658dfef29e1a53d1bf230267e4ec83121db800b008",
+      "bindings": 16,
+      "witnessed": 16,
+      "verdicts": 2,
+      "gaps": []
+    },
+    "queue": {
+      "plan_sha256": "ecd28c0460731ace965554e94ad988455b8a3f0dc0dc3d492fac82ebff503499",
+      "bindings": 132,
+      "witnessed": 77,
+      "verdicts": 49,
+      "gaps": []
+    }
+  },
+  "queue_substitutions": {
+    "official-vcl-121": {
+      "matches": 36,
+      "waiting": 11,
+      "ineligible": 2,
+      "gaps": [
+        {
+          "provider": "Controls group 18",
+          "error": "No matching frozen body"
+        }
+      ],
+      "plan_sha256": "2700f894cb67ded3544c1d9f57bbc73b759c6f62d0e8e8a458c33d7ff8f3c8bd"
+    },
+    "official-vcl-107": {
+      "matches": 36,
+      "waiting": 11,
+      "ineligible": 2,
+      "gaps": [
+        {
+          "provider": "Controls group 18",
+          "error": "No matching frozen body"
+        }
+      ],
+      "plan_sha256": "2700f894cb67ded3544c1d9f57bbc73b759c6f62d0e8e8a458c33d7ff8f3c8bd"
+    }
+  },
+  "small_reads": {
+    "one": {
+      "official-vcl-121": 0,
+      "official-vcl-107": 0
+    },
+    "two": {
+      "official-vcl-121": 1,
+      "official-vcl-107": 2
+    }
+  },
+  "native_bytes": {
+    "official-vcl-121": {
+      "symbol": "ComCtrls.TabControlError",
+      "matched_restored": true,
+      "error": "No matching frozen body"
+    },
+    "official-vcl-107": {
+      "symbol": "Controls.TSiteList.GetTopSite",
+      "matched_restored": true,
+      "error": "No matching frozen body"
+    }
+  },
+  "retained_python_bytes": {
+    "before": 699,
+    "after": 27475377
+  }
+}
