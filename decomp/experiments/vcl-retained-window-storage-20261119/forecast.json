@@ -1,0 +1,186 @@
+{
+  "bodies": [
+    {
+      "native_sha256": "36941be8a738a732a58b81266ad445d7af8531b10632ac0be7f870701e282c75",
+      "size": 448,
+      "source": {
+        "declaration": "procedure FreeThemeLibrary;",
+        "end_line": 2509,
+        "file": "UxTheme.pas",
+        "first_line": 2444
+      },
+      "source_path": "pascal-vcl-142/UxTheme.pas",
+      "symbol": "UxTheme.FreeThemeLibrary",
+      "va": 4441932
+    },
+    {
+      "native_sha256": "313a7943893afd63523f1d18abbdab7154936a1ba12274ff3d13ce8a45a5d9fe",
+      "size": 236,
+      "source": {
+        "declaration": "procedure TWinControl.SetIme;\nvar\n  I: Integer;\n  HandleToSet: HKL;",
+        "end_line": 6838,
+        "file": "Controls.pas",
+        "first_line": 6815
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.SetIme",
+      "va": 4786856
+    },
+    {
+      "native_sha256": "bc8fa537846799941915d37d7f871d2de84f3aa9c7f3c3fc15626d60ccbdae9a",
+      "size": 181,
+      "source": {
+        "declaration": "procedure TWinControl.SetDockSite(Value: Boolean);",
+        "end_line": 6971,
+        "file": "Controls.pas",
+        "first_line": 6949
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.SetDockSite",
+      "va": 4787968
+    },
+    {
+      "native_sha256": "fe7b320d047eeeedbb98248354baae7d77744239d62df691f2e80cc93d886e2a",
+      "size": 178,
+      "source": {
+        "declaration": "function FindReplaceWndProc(Wnd: HWND; Msg, WParam, LParam: Longint): Longint; stdcall;\n\n  function CallDefWndProc: Longint;",
+        "end_line": 1634,
+        "file": "Dialogs.pas",
+        "first_line": 1604
+      },
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.FindReplaceWndProc",
+      "va": 4454596
+    },
+    {
+      "native_sha256": "d165e7ae583571a18c79489deb6c617a512e3a2c6ff31622d84c257f8c2b252a",
+      "size": 166,
+      "source": {
+        "declaration": "procedure TCustomForm.MergeMenu(MergeState: Boolean);\nvar\n  AMergeMenu: TMainMenu;",
+        "end_line": 3935,
+        "file": "Forms.pas",
+        "first_line": 3917
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.MergeMenu",
+      "va": 4684520
+    },
+    {
+      "native_sha256": "c473b185a28f0afe2eac6c49bc41929d55de1b36885e8a80f8205e7b4b8b8205",
+      "size": 149,
+      "source": {
+        "declaration": "procedure TWinControl.ResetIme;",
+        "end_line": 6849,
+        "file": "Controls.pas",
+        "first_line": 6838
+      },
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.ResetIme",
+      "va": 4787092
+    },
+    {
+      "native_sha256": "b6937d6d1aa5357367ee0efb6c815244f7eb09ce8b2a6463e901844d12a46e13",
+      "size": 123,
+      "source": {
+        "declaration": "procedure TSplitter.AllocateLineDC;",
+        "end_line": 2960,
+        "file": "ExtCtrls.pas",
+        "first_line": 2940
+      },
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TSplitter.AllocateLineDC",
+      "va": 4476500
+    },
+    {
+      "native_sha256": "7ed078247db321b44dd5395568b69fbc33ef95bfba0a38f8b55565dbed9b0922",
+      "size": 93,
+      "source": {
+        "declaration": "procedure ValidateHintWindow(HintClass: THintWindowClass);",
+        "end_line": 7473,
+        "file": "Forms.pas",
+        "first_line": 7463
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.ValidateHintWindow",
+      "va": 4708208
+    },
+    {
+      "native_sha256": "9dbfa3a6667a246caafe0bd51eff72f641b5d097405943c88f4fa91088f3a95f",
+      "size": 80,
+      "source": {
+        "declaration": "procedure TFont.SetData(const FontData: TFontData);",
+        "end_line": 1528,
+        "file": "Graphics.pas",
+        "first_line": 1518
+      },
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TFont.SetData",
+      "va": 4397052
+    },
+    {
+      "native_sha256": "957ae2e9856b41665b16624fd738116c4292a9757974ef28216c67b1af832abb",
+      "size": 62,
+      "source": {
+        "declaration": "procedure TScrollingWinControl.CreateWnd;",
+        "end_line": 2098,
+        "file": "Forms.pas",
+        "first_line": 2086
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TScrollingWinControl.CreateWnd",
+      "va": 4670880
+    },
+    {
+      "native_sha256": "c378e4e15dd24d2bed97e1e2916c044a9aef382a838d1a6c8035e309be5b734e",
+      "size": 58,
+      "source": {
+        "declaration": "function GetTopWindow(Wnd: THandle; var ReturnVar: THandle):Bool; stdcall;\nvar\n  Test: TWinControl;",
+        "end_line": 1705,
+        "file": "Dialogs.pas",
+        "first_line": 1692
+      },
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.GetTopWindow",
+      "va": 4455192
+    },
+    {
+      "native_sha256": "fa6405d31c3e73668dfc59165f7bb31c071194f6ef95dce722bcea711a0873b0",
+      "size": 26,
+      "source": {
+        "declaration": "function TCustomForm.GetIconHandle: HICON;",
+        "end_line": 3968,
+        "file": "Forms.pas",
+        "first_line": 3962
+      },
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.GetIconHandle",
+      "va": 4684892
+    },
+    {
+      "native_sha256": "10a65891087bb1a0c8d622f6725631b47a6c04d1d45e59ad098a60cd6357c160",
+      "size": 25,
+      "source": {
+        "declaration": "function FindWinHelp: TWinHelpFinder;",
+        "end_line": 557,
+        "file": "WinHelpViewer.pas",
+        "first_line": 546
+      },
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.FindWinHelp",
+      "va": 4648372
+    },
+    {
+      "native_sha256": "aa9b31321ba7aa344fa1a98309ea1efde38855609b52add0b29c458ce95b3409",
+      "size": 18,
+      "source": {
+        "declaration": "procedure TOpenPictureDialog.DoClose;",
+        "end_line": 184,
+        "file": "ExtDlgs.pas",
+        "first_line": 177
+      },
+      "source_path": "pascal-vcl-142/ExtDlgs.pas",
+      "symbol": "ExtDlgs.TOpenPictureDialog.DoClose",
+      "va": 4495544
+    }
+  ]
+}
