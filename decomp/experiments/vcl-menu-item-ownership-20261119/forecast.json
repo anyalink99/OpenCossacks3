@@ -1,0 +1,46 @@
+{
+  "bodies": [
+    {
+      "symbol": "Menus.TMenuItem.MergeWith",
+      "va": 4724652,
+      "size": 57,
+      "native_chunks": [
+        {
+          "end": 4724709,
+          "start": 4724652
+        }
+      ],
+      "native_sha256": "d577c68f401a64462e4c39163c115a0f8e65349374498b68566f611504362ca9",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "procedure TMenuItem.MergeWith(Menu: TMenuItem);"
+    },
+    {
+      "symbol": "Menus.TMenuItem.Insert",
+      "va": 4732300,
+      "size": 179,
+      "native_chunks": [
+        {
+          "end": 4732479,
+          "start": 4732300
+        }
+      ],
+      "native_sha256": "dc6dfd323fc3aafb297ccb783116cb7523167fa5ce1cc7b34582a3290165a7db",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "procedure TMenuItem.Insert(Index: Integer; Item: TMenuItem);"
+    },
+    {
+      "symbol": "Menus.TMenuItem.Delete",
+      "va": 4732480,
+      "size": 115,
+      "native_chunks": [
+        {
+          "end": 4732595,
+          "start": 4732480
+        }
+      ],
+      "native_sha256": "423481811e549c4177d4e1a06575ea4b42f2e9cf457aa3666bc5a85249860ef5",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "procedure TMenuItem.Delete(Index: Integer);"
+    }
+  ]
+}
