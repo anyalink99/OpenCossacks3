@@ -1,0 +1,79 @@
+{
+  "bodies": [
+    {
+      "symbol": "TntWideStrings.TWideStrings.Add",
+      "va": 9268408,
+      "size": 35,
+      "native_chunks": [],
+      "native_bound": 9268444,
+      "native_sha256": "fe2f3c759f73dbffa60730cb22e168c26b8c533ff86427235fba0dd832096545",
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "declaration": "function TWideStrings.Add(const S: WideString): Integer;"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.GetTextW",
+      "va": 9270328,
+      "size": 82,
+      "native_chunks": [
+        {
+          "start": 9270328,
+          "end": 9270397
+        }
+      ],
+      "native_bound": 9270412,
+      "native_sha256": "27da525437c5cb6ac97b14c9929e4446b6bed7a44ff3606b3ebaaa5e69161633",
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "declaration": "function TWideStrings.GetTextW: PWideChar;"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.GetTextStr",
+      "va": 9270412,
+      "size": 289,
+      "native_chunks": [],
+      "native_bound": 9270716,
+      "native_sha256": "1b11bdd2a9cfb22989ea8bb96093f0c4839829b1b050df931364bb7c448f3924",
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "declaration": "function TWideStrings.GetTextStr: WideString;"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.LoadFromFile",
+      "va": 9271168,
+      "size": 83,
+      "native_chunks": [],
+      "native_bound": 9271252,
+      "native_sha256": "27f7553ee2291424ace2ebc7d9f355a469ca80ef778d155ffabb11603a718a3c",
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "declaration": "procedure TWideStrings.LoadFromFile(const FileName: WideString);"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.SaveToFile",
+      "va": 9272020,
+      "size": 86,
+      "native_chunks": [],
+      "native_bound": 9272108,
+      "native_sha256": "9e5c4b2a6089bffad9dbe182c6f9da617e65eb986586415db02be3a72058aa64",
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "declaration": "procedure TWideStrings.SaveToFile(const FileName: WideString);"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.SaveToStream",
+      "va": 9272108,
+      "size": 98,
+      "native_chunks": [],
+      "native_bound": 9272208,
+      "native_sha256": "8e41e77b879080297745bc582a674125f138d3e05c83c6011f9ee871f0a67e6d",
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "declaration": "procedure TWideStrings.SaveToStream(Stream: TStream);"
+    },
+    {
+      "symbol": "TntWideStrings.TWideStrings.SetTextW",
+      "va": 9272264,
+      "size": 79,
+      "native_chunks": [],
+      "native_bound": 9272344,
+      "native_sha256": "b9a743dc6de6dcc2918def9708f719bb5ac104f3d085d2905443dd53b4ec50c4",
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "declaration": "procedure TWideStrings.SetTextW(const Text: PWideChar);"
+    }
+  ]
+}
