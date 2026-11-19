@@ -345,6 +345,7 @@
     "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json": "decomp/experiments/tnt-action-link-selection-20261118/verify.py",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json": "decomp/experiments/tnt-list-control-dispatch-20261118/verify.py",
+    "decomp/experiments/tnt-trap-creation-20261119/proof.json": "decomp/experiments/tnt-trap-creation-20261119/verify.py",
     "decomp/experiments/tnt-unicode-registration-20261119/proof.json": "decomp/experiments/tnt-unicode-registration-20261119/verify.py",
     "decomp/experiments/tnt-unicode-window-20261119/proof.json": "decomp/experiments/tnt-unicode-window-20261119/verify.py",
     "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json": "decomp/experiments/tnt-wide-controls-and-classes-20261118/verify.py",
@@ -835,6 +836,7 @@
     "decomp/experiments/texture-users-86/proof.json",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json",
+    "decomp/experiments/tnt-trap-creation-20261119/proof.json",
     "decomp/experiments/tnt-unicode-registration-20261119/proof.json",
     "decomp/experiments/tnt-unicode-window-20261119/proof.json",
     "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
@@ -230766,6 +230768,25 @@
     {
       "indexed_ranges": [
         [
+          9318068,
+          9318116
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-trap-creation-20261119/proof.json",
+        "recovered/project.json:set478"
+      ],
+      "ranges": [
+        [
+          9318068,
+          9318116
+        ]
+      ],
+      "va": 9318068
+    },
+    {
+      "indexed_ranges": [
+        [
           9318116,
           9318164
         ]
@@ -230857,6 +230878,25 @@
         ]
       ],
       "va": 9318264
+    },
+    {
+      "indexed_ranges": [
+        [
+          9318520,
+          9318650
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-trap-creation-20261119/proof.json",
+        "recovered/project.json:set478"
+      ],
+      "ranges": [
+        [
+          9318520,
+          9318650
+        ]
+      ],
+      "va": 9318520
     },
     {
       "indexed_ranges": [],
@@ -232303,11 +232343,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.27059332229658,
-    "full_proved_bytes": 1255988,
-    "indexed_bytes": 1177041,
+    "byte_percentage": 39.2765320836578,
+    "full_proved_bytes": 1256166,
+    "indexed_bytes": 1177219,
     "outside_index_bytes": 78947,
-    "unique_bodies": 12437,
-    "unique_indexed_bodies": 11506
+    "unique_bodies": 12439,
+    "unique_indexed_bodies": 11508
   }
 }
