@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Опубликованное свойство Delphi и полный replay перегрузки `ParentBiDiModeChanged` подтвердили 14 внеиндексных байтов `TMenu.SetParentBiDiMode`. [Доказательства](../decomp/experiments/vcl-menu-bidi-20261119/README.md).
+
 19 ноября 2026. Свежая компиляция SynEdit и точный replay трёх ранее принятых тел подтвердили нативные вызовы в свойствах на 307 внеиндексных байтов. [Перечень и доказательства](../decomp/experiments/synedit-archived-property-calls-20261119/README.md).
 
 19 ноября 2026. Свежая сборка SynEdit, опубликованные свойства и полный replay сохранённых вспомогательных вызовов подтвердили шесть методов на 243 внеиндексных байта. [Перечень и доказательства](../decomp/experiments/synedit-property-helper-closure-20261119/README.md).

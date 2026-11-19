@@ -423,6 +423,7 @@
     "decomp/experiments/vcl-managed-storage-20261119/proof.json": "decomp/experiments/vcl-managed-storage-20261119/verify.py",
     "decomp/experiments/vcl-mask-menu-caller-20261119/proof.json": "decomp/experiments/vcl-mask-menu-caller-20261119/verify.py",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json": "decomp/experiments/vcl-mdi-palette-20261118/verify.py",
+    "decomp/experiments/vcl-menu-bidi-20261119/proof.json": "decomp/experiments/vcl-menu-bidi-20261119/verify.py",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json": "decomp/experiments/vcl-menu-focus-dispatch-20261119/verify.py",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json": "decomp/experiments/vcl-menu-property-data-20261119/verify.py",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json": "decomp/experiments/vcl-menu-published-accessors-20261119/verify.py",
@@ -884,6 +885,7 @@
     "decomp/experiments/vcl-managed-storage-20261119/proof.json",
     "decomp/experiments/vcl-mask-menu-caller-20261119/proof.json",
     "decomp/experiments/vcl-mdi-palette-20261118/proof.json",
+    "decomp/experiments/vcl-menu-bidi-20261119/proof.json",
     "decomp/experiments/vcl-menu-focus-dispatch-20261119/proof.json",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json",
@@ -42777,6 +42779,20 @@
         ]
       ],
       "va": 4740048
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-bidi-20261119/proof.json",
+        "recovered/project.json:set449"
+      ],
+      "ranges": [
+        [
+          4740068,
+          4740082
+        ]
+      ],
+      "va": 4740068
     },
     {
       "indexed_ranges": [
@@ -230937,10 +230953,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.04445329698011,
-    "full_proved_bytes": 1248219,
+    "full_proved_bytes": 1248233,
     "indexed_bytes": 1170263,
-    "outside_index_bytes": 77956,
-    "unique_bodies": 12368,
+    "outside_index_bytes": 77970,
+    "unique_bodies": 12369,
     "unique_indexed_bodies": 11443
   }
 }
