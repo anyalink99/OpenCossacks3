@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Восстановлена классическая и тематическая отрисовка `TSpeedButton.Paint`. [Доказательства](../decomp/experiments/vcl-speed-button-paint-20261119/README.md).
+
 19 ноября 2026. Восстановлены семь тел отрисовки кнопок в `TntButtons`. [Доказательства](../decomp/experiments/tnt-glyph-layout-20261119/README.md).
 
 19 ноября 2026. Восстановлены пять тел из `Dialogs`, `ComCtrls` и `Controls`. [Доказательства](../decomp/experiments/vcl-dialog-control-20261119/README.md).
