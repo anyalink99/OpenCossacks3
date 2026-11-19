@@ -1,0 +1,228 @@
+{
+  "base": "837b45ad",
+  "excluded": [
+    [
+      "Grids.TSparsePointerArray.ForAll",
+      "inline ASM"
+    ],
+    [
+      "Grids.StackAlloc",
+      "inline ASM"
+    ],
+    [
+      "Grids.StackFree",
+      "inline ASM"
+    ],
+    [
+      "OleServer.TServerEventDispatch.GetTypeInfo",
+      "COM status stub"
+    ],
+    [
+      "Graphics.GetHashCode",
+      "inline ASM"
+    ],
+    [
+      "OleServer.TServerEventDispatch.GetTypeInfoCount",
+      "COM status stub"
+    ],
+    [
+      "Forms.FindScanline",
+      "inline ASM"
+    ]
+  ],
+  "families": [
+    {
+      "bodies": [
+        {
+          "bindings": [],
+          "size": 41,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoSettingChange",
+          "va": 9242812
+        },
+        {
+          "bindings": [],
+          "size": 37,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoShowHint",
+          "va": 9242772
+        },
+        {
+          "bindings": [],
+          "size": 32,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoHelp",
+          "va": 9242504
+        },
+        {
+          "bindings": [],
+          "size": 27,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoRestore",
+          "va": 9242716
+        },
+        {
+          "bindings": [],
+          "size": 27,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoShortcut",
+          "va": 9242744
+        },
+        {
+          "bindings": [],
+          "size": 27,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoModalBegin",
+          "va": 9242856
+        },
+        {
+          "bindings": [],
+          "size": 27,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoModalEnd",
+          "va": 9242884
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoActionExecute",
+          "va": 9242376
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoActionUpdate",
+          "va": 9242396
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoActivate",
+          "va": 9242416
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoDeactivate",
+          "va": 9242436
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoIdle",
+          "va": 9242656
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoMessage",
+          "va": 9242676
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "AppEvnts.TCustomApplicationEvents.DoMinimize",
+          "va": 9242696
+        }
+      ],
+      "unit": "AppEvnts"
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4615752,
+              "mechanism": "observed strict replay refusal",
+              "native": 4544132
+            }
+          ],
+          "size": 12,
+          "symbol": "ComCtrls.TSubItems.SetUpdateState",
+          "va": 4541896
+        }
+      ],
+      "unit": "ComCtrls"
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4960744,
+              "mechanism": "observed strict replay refusal",
+              "native": 6214196
+            },
+            {
+              "compiled": 4966620,
+              "mechanism": "Unique MAP and IDR for TCustomGrid.UpdateEdit",
+              "native": 6220072
+            }
+          ],
+          "size": 19,
+          "symbol": "Grids.TCustomGrid.ColWidthsChanged",
+          "va": 6221932
+        },
+        {
+          "bindings": [
+            {
+              "compiled": 4960744,
+              "mechanism": "observed strict replay refusal",
+              "native": 6214196
+            },
+            {
+              "compiled": 4966620,
+              "mechanism": "Unique MAP and IDR for TCustomGrid.UpdateEdit",
+              "native": 6220072
+            }
+          ],
+          "size": 19,
+          "symbol": "Grids.TCustomGrid.RowHeightsChanged",
+          "va": 6221952
+        }
+      ],
+      "unit": "Grids"
+    },
+    {
+      "bodies": [
+        {
+          "bindings": [
+            {
+              "compiled": 4991180,
+              "mechanism": "observed strict replay refusal",
+              "native": 9335328
+            }
+          ],
+          "size": 31,
+          "symbol": "OleServer.TServerEventDispatch._Release",
+          "va": 9334160
+        },
+        {
+          "bindings": [
+            {
+              "compiled": 4991072,
+              "mechanism": "observed strict replay refusal",
+              "native": 9335220
+            }
+          ],
+          "size": 23,
+          "symbol": "OleServer.TOleServer.GetAutoConnect",
+          "va": 9335244
+        },
+        {
+          "bindings": [],
+          "size": 18,
+          "symbol": "OleServer.TOleServer.GetConnectKind",
+          "va": 9335220
+        },
+        {
+          "bindings": [],
+          "size": 16,
+          "symbol": "OleServer.TOleServer._Release",
+          "va": 9335328
+        },
+        {
+          "bindings": [],
+          "size": 15,
+          "symbol": "OleServer.TServerEventDispatch.ServerDisconnect",
+          "va": 9334656
+        }
+      ],
+      "unit": "OleServer"
+    }
+  ],
+  "method": "Unique archived MAP and native IDR, full range bytes matched"
+}

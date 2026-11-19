@@ -1,5 +1,7 @@
 # История восстановления
 
+19 ноября 2026. Архивный поиск полных совпадений и свежий общий носитель подтвердили 22 функции AppEvnts, Grids, ComCtrls и OleServer, 497 байтов. [Отбор и доказательства](../decomp/experiments/vcl-event-and-grid-dispatch-20261119/README.md).
+
 19 ноября 2026. Запись результата конструктора TMouse в InitControls позволила закрыть оставшийся отказ BeginDrag на сохранённых DLL/MAP. Приняты 194 байта. [Доказательство](../decomp/experiments/controls-begin-drag-20261119/README.md).
 
 19 ноября 2026. Связи с полными таблицами Memo и видимости и со stub MultiMon проверены на одном носителе. Установлено четыре тела и 248 байтов. [Сценарии и доказательства](../decomp/experiments/vcl-window-control-tables-20261119/README.md).
