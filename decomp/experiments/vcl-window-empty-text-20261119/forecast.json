@@ -1,0 +1,55 @@
+{
+  "bodies": [
+    {
+      "symbol": "StdCtrls.TCustomCombo.Clear",
+      "va": 4627360,
+      "size": 38,
+      "native_chunks": [
+        {
+          "end": 4627398,
+          "start": 4627360
+        }
+      ],
+      "native_sha256": "57ce243667f50dfdf7564a00ab8a7e485ca86c65aa8c267c986034c9fa69b625",
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "declaration": "procedure TCustomCombo.Clear;",
+      "operand": 4,
+      "literal": 4627400,
+      "statement": "SetTextBuf('');"
+    },
+    {
+      "symbol": "Controls.TControl.DefaultHandler",
+      "va": 4771664,
+      "size": 129,
+      "native_chunks": [
+        {
+          "end": 4771793,
+          "start": 4771664
+        }
+      ],
+      "native_sha256": "3f43ec44a531dde4ef9a64a2d1cb16b557e1da561d8c332bf647c28db47462af",
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "declaration": "procedure TControl.DefaultHandler(var Message);",
+      "operand": 34,
+      "literal": 4771796,
+      "statement": "if FText <> nil then P := FText else P := '';"
+    },
+    {
+      "symbol": "Controls.TWinControl.DestroyWnd",
+      "va": 4781760,
+      "size": 84,
+      "native_chunks": [
+        {
+          "end": 4781844,
+          "start": 4781760
+        }
+      ],
+      "native_sha256": "c9ee69873288c35402002fbcec041a2c207113d41f842ea1144dcd5c4b42dae9",
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "declaration": "procedure TWinControl.DestroyWnd;",
+      "operand": 20,
+      "literal": 4781844,
+      "statement": "if Len < 1 then FText := StrNew('') else"
+    }
+  ]
+}

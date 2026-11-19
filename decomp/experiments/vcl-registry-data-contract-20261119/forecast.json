@@ -1,0 +1,60 @@
+{
+  "bodies": [
+    {
+      "symbol": "Registry.ReadError",
+      "va": 4496992,
+      "size": 44,
+      "native_chunks": [
+        {
+          "end": 4497036,
+          "start": 4496992
+        }
+      ],
+      "native_sha256": "66450f281594779e9860162c896a704e9308a08479c75ab2eeefa6b311c44fbd",
+      "source_path": "pascal-fast-vcl-129/Registry.pas",
+      "declaration": "procedure ReadError(const Name: string);"
+    },
+    {
+      "symbol": "Registry.TRegistry.GetKeyInfo",
+      "va": 4498196,
+      "size": 103,
+      "native_chunks": [
+        {
+          "end": 4498299,
+          "start": 4498196
+        }
+      ],
+      "native_sha256": "f38308f555d6e248dfbb112b4c0bb98a284f565449f75197744c3397f49772b2",
+      "source_path": "pascal-fast-vcl-129/Registry.pas",
+      "declaration": "function TRegistry.GetKeyInfo(var Value: TRegKeyInfo): Boolean;"
+    },
+    {
+      "symbol": "Registry.TRegistry.PutData",
+      "va": 4498808,
+      "size": 103,
+      "native_chunks": [
+        {
+          "end": 4498911,
+          "start": 4498808
+        }
+      ],
+      "native_sha256": "e2dab799997143d2892434d943505a701aa3324ec3214348da306b68dfcd4aa7",
+      "source_path": "pascal-fast-vcl-129/Registry.pas",
+      "declaration": "procedure TRegistry.PutData(const Name: string; Buffer: Pointer;"
+    },
+    {
+      "symbol": "Registry.TRegistry.GetData",
+      "va": 4498912,
+      "size": 115,
+      "native_chunks": [
+        {
+          "end": 4499027,
+          "start": 4498912
+        }
+      ],
+      "native_sha256": "ee634c7837cf191063b391207fec637cf0e19252dd7593b11b2a4a832490a670",
+      "source_path": "pascal-fast-vcl-129/Registry.pas",
+      "declaration": "function TRegistry.GetData(const Name: string; Buffer: Pointer;"
+    }
+  ]
+}

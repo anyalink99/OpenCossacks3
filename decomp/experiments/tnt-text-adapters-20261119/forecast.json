@@ -1,0 +1,207 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4665500,
+          9262508
+        ],
+        [
+          4665716,
+          9262724
+        ]
+      ],
+      "compiled_va": 4665512,
+      "declaration": "procedure TAnsiStringsForWideStringsAdapter.LoadFromStreamEx(Stream: TStream; CodePage: Cardinal);",
+      "native_bound": 9262721,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.sub_008D55B8"
+      ],
+      "native_sha256": "64bc662f1fed3cda0b22acfe0af9bce42f1d828df31f65c814d366bc1ca83ad8",
+      "open_bindings": [
+        {
+          "compiled": 4731148,
+          "compiled_names": [
+            "tntsystem.stringtowidestringex"
+          ],
+          "kind": "relative_branch",
+          "native": 9326160,
+          "native_names": [
+            "_Unit453.sub_008E4E50"
+          ],
+          "offset": 111
+        }
+      ],
+      "size": 201,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TAnsiStringsForWideStringsAdapter.LoadFromStreamEx",
+      "va": 9262520
+    },
+    {
+      "anchors": [
+        [
+          4670540,
+          9267548
+        ],
+        [
+          4670800,
+          9267808
+        ]
+      ],
+      "compiled_va": 4670684,
+      "declaration": "constructor TWideComponentHelper.CreateHelper(AOwner: TComponent; ComponentHelperList: TComponentList);",
+      "native_bound": 9267805,
+      "native_chunks": [
+        {
+          "end": 9267805,
+          "start": 9267692
+        }
+      ],
+      "native_names": [
+        "TntClasses.sub_008D69EC"
+      ],
+      "native_sha256": "990d23fc07ef5a6be36388c61228170a57fcf056c73b1ca0b5aa44bb9f3c195a",
+      "open_bindings": [
+        {
+          "compiled": 4331644,
+          "compiled_names": [
+            "classes.tcomponent.freenotification"
+          ],
+          "kind": "relative_branch",
+          "native": 4383888,
+          "native_names": [],
+          "offset": 51
+        },
+        {
+          "compiled": 4670524,
+          "compiled_names": [
+            "tntclasses.findwidecomponenthelperindex"
+          ],
+          "kind": "relative_branch",
+          "native": 9267532,
+          "native_names": [
+            "TntClasses.sub_008D694C"
+          ],
+          "offset": 64
+        },
+        {
+          "compiled": 4375852,
+          "compiled_names": [
+            "contnrs.tcomponentlist.insert"
+          ],
+          "kind": "relative_branch",
+          "native": 4433988,
+          "native_names": [
+            "Contnrs.sub_0043A844"
+          ],
+          "offset": 76
+        }
+      ],
+      "size": 113,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TWideComponentHelper.CreateHelper",
+      "va": 9267692
+    },
+    {
+      "anchors": [
+        [
+          4672700,
+          9269708
+        ],
+        [
+          4673308,
+          9270316
+        ]
+      ],
+      "compiled_va": 4673076,
+      "declaration": "procedure TWideStrings.Exchange(Index1, Index2: Integer);",
+      "native_bound": 9270314,
+      "native_chunks": [],
+      "native_names": [
+        "TntWideStrings.sub_008D7344"
+      ],
+      "native_sha256": "cc95c4d653e19ebbab4f061b3dbb40533556cbf0804f4f6322f8f5f65c076dc1",
+      "open_bindings": [
+        {
+          "compiled": 4672492,
+          "compiled_names": [
+            "tntwidestrings.twidestrings.beginupdate"
+          ],
+          "kind": "relative_branch",
+          "native": 9269500,
+          "native_names": [
+            "TntWideStrings.sub_008D70FC"
+          ],
+          "offset": 42
+        },
+        {
+          "compiled": 4672680,
+          "compiled_names": [
+            "tntwidestrings.twidestrings.endupdate"
+          ],
+          "kind": "relative_branch",
+          "native": 9269688,
+          "native_names": [
+            "TntWideStrings.sub_008D71B8"
+          ],
+          "offset": 177
+        }
+      ],
+      "size": 230,
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "symbol": "TntWideStrings.TWideStrings.Exchange",
+      "va": 9270084
+    },
+    {
+      "anchors": [
+        [
+          4674244,
+          9271252
+        ],
+        [
+          4674608,
+          9271616
+        ]
+      ],
+      "compiled_va": 4674432,
+      "declaration": "procedure TWideStrings.Move(CurIndex, NewIndex: Integer);",
+      "native_bound": 9271615,
+      "native_chunks": [],
+      "native_names": [
+        "TntWideStrings.sub_008D7890"
+      ],
+      "native_sha256": "eb707b2485ed1e3bcb23c8d63e699d040b716d2d42e52e6102ed1f83b7fe9c36",
+      "open_bindings": [
+        {
+          "compiled": 4672492,
+          "compiled_names": [
+            "tntwidestrings.twidestrings.beginupdate"
+          ],
+          "kind": "relative_branch",
+          "native": 9269500,
+          "native_names": [
+            "TntWideStrings.sub_008D70FC"
+          ],
+          "offset": 43
+        },
+        {
+          "compiled": 4672680,
+          "compiled_names": [
+            "tntwidestrings.twidestrings.endupdate"
+          ],
+          "kind": "relative_branch",
+          "native": 9269688,
+          "native_names": [
+            "TntWideStrings.sub_008D71B8"
+          ],
+          "offset": 127
+        }
+      ],
+      "size": 175,
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "symbol": "TntWideStrings.TWideStrings.Move",
+      "va": 9271440
+    }
+  ]
+}

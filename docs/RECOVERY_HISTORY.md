@@ -1,5 +1,107 @@
 # История восстановления
 
+19 ноября 2026. Принято 339 байт TTntPopupList.WndProc. Подтверждены виртуальный слот, возврат VCL PopupList и обновление подсказки. [Доказательства](../decomp/experiments/tnt-popup-dispatch-20261119/README.md).
+
+19 ноября 2026. Принято два тела TNT на 506 байт. Подтверждены VMT, слабые ссылки на классы, IID и передача Unicode-свойств. [Доказательства](../decomp/experiments/tnt-action-propagation-20261119/README.md).
+
+19 ноября 2026. Принято четыре тела TNT на 200 байт. Подтверждены VMT, параметры Win32 и stdcall; ProcessMessage остаётся в базовом образе. [Доказательства](../decomp/experiments/tnt-application-message-20261119/README.md).
+
+19 ноября 2026. Принято пять тел TNT на 784 байта. Подтверждены регистрация оконного обработчика и вложенное освобождение строк и действия подсказки. [Доказательства](../decomp/experiments/tnt-application-title-20261119/README.md).
+
+19 ноября 2026. Принято три тела TNT на 651 байт. Подтверждены вызовы Win32, ресурсы ошибок и обновление размеров подсказки. [Доказательства](../decomp/experiments/tnt-list-box-access-20261119/README.md).
+
+19 ноября 2026. Принято 21 тело TNT на 877 байт. Подтверждены RTTI, DMT, VMT, копирование TRect и очистка строк для подсказки. [Доказательства](../decomp/experiments/tnt-stored-hint-20261119/README.md).
+
+19 ноября 2026. Восстановлены шесть тел синхронизации Unicode-подписей и подсказок действий. [Доказательства](../decomp/experiments/tnt-action-text-20261119/README.md).
+
+19 ноября 2026. Восстановлены четыре тела адаптеров и перестановки широких строк. [Доказательства](../decomp/experiments/tnt-text-adapters-20261119/README.md).
+
+19 ноября 2026. Восстановлены семь тел отрисовки и измерения Unicode-меню. [Доказательства](../decomp/experiments/tnt-menu-draw-measure-20261119/README.md).
+
+19 ноября 2026. Восстановлены семь тел чтения Unicode-свойств и записи потоков. [Доказательства](../decomp/experiments/tnt-string-properties-20261119/README.md).
+
+19 ноября 2026. Восстановлены 12 тел Unicode-ввода, выделения и состояния combo box. [Доказательства](../decomp/experiments/tnt-combo-keyboard-20261119/README.md).
+
+19 ноября 2026. Восстановлены восемь тел Unicode-элементов в `TntStdCtrls`. [Доказательства](../decomp/experiments/tnt-unicode-text-controls-20261119/README.md).
+
+19 ноября 2026. Восстановлены шесть тел чтения с BOM и загрузки строковых ресурсов TNT. [Доказательства](../decomp/experiments/tnt-stream-resource-20261119/README.md).
+
+19 ноября 2026. Восстановлены десять методов `TTntStringList` и `TTntFileStream.Destroy`. [Доказательства](../decomp/experiments/tnt-string-list-20261119/README.md).
+
+19 ноября 2026. Восстановлена классическая и тематическая отрисовка `TSpeedButton.Paint`. [Доказательства](../decomp/experiments/vcl-speed-button-paint-20261119/README.md).
+
+19 ноября 2026. Восстановлены семь тел отрисовки кнопок в `TntButtons`. [Доказательства](../decomp/experiments/tnt-glyph-layout-20261119/README.md).
+
+19 ноября 2026. Восстановлены пять тел из `Dialogs`, `ComCtrls` и `Controls`. [Доказательства](../decomp/experiments/vcl-dialog-control-20261119/README.md).
+
+19 ноября 2026. Восстановлены `InitIMM32` и три метода полей ввода в `StdCtrls`. [Доказательства](../decomp/experiments/vcl-ime-edit-20261119/README.md).
+
+19 ноября 2026. Восстановлены 15 тел отрисовки, callbacks и диспетчеризации в `Menus`. [Доказательства](../decomp/experiments/vcl-menu-drawing-dispatch-20261119/README.md).
+
+19 ноября 2026. Восстановлены восемь функций путей и ошибок в `TntWindows` и `TntSysUtils`. [Доказательства](../decomp/experiments/tnt-file-helpers-20261119/README.md).
+
+19 ноября 2026. Восстановлены примитивы выделения и длины UTF‑16 и конструктор `TTntFileStream`. [Доказательства](../decomp/experiments/tnt-file-primitives-20261119/README.md).
+
+19 ноября 2026. Восстановлены семь методов `TWideStrings` для текста и файловых потоков. [Доказательства](../decomp/experiments/tnt-wide-text-20261119/README.md).
+
+19 ноября 2026. Установлены DefineProperties и ReadData. Подтверждены обе ветки finally, включая 348 байтов тела вне индекса. [Доказательства](../decomp/experiments/tnt-wide-stream-20261119/README.md).
+
+19 ноября 2026. Установлена цепочка вычисления имён и регистрации двух Win32 atom в TNT на 253 байта. Проверены записывающие и читающие операнды и полная ветка очистки строк. [Доказательства](../decomp/experiments/tnt-atom-init-20261119/README.md).
+
+19 ноября 2026. Установлены конструктор оконной ловушки TNT и проверка создаваемого HWND на 178 байтов. Подтверждены три пары для `MakeObjectInstance`, привязка `TWinControl` и восстановление регистрации исключений конструктора. [Доказательства](../decomp/experiments/tnt-trap-creation-20261119/README.md).
+
+19 ноября 2026. Установлены два оконных метода Win32 и выбор формата уведомлений TNT на 468 байтов. Границы подтверждены двумя привязками конструктора к `MakeObjectInstance`. [Доказательства](../decomp/experiments/tnt-win32-procedures-20261119/README.md).
+
+19 ноября 2026. Установлены определение цепочки подклассов, обработка сообщений, перенос Unicode-символа и снятие подкласса на 495 байтов. [Доказательства](../decomp/experiments/tnt-window-dispatch-20261119/README.md).
+
+19 ноября 2026. Установлены четыре тела поиска, создания и подключения оконных ловушек TNT на 355 байтов. Подтверждены список переходных объектов и поля метода `WindowProc`. [Доказательства](../decomp/experiments/tnt-window-traps-20261119/README.md).
+
+19 ноября 2026. Установлены регистрация класса, первичный WNDPROC и подключение подкласса TNT на 615 байтов. Подтверждены Win32 atom, входная ссылка `CreationControl` и тип списка переходных объектов. [Доказательства](../decomp/experiments/tnt-unicode-registration-20261119/README.md).
+
+19 ноября 2026. Установлены восемь тел создания Unicode-окон TNT на 567 байтов. Доказаны обе ветки `finally`, широкие имена классов и обёртка `CreateWindowExW`. [Доказательства](../decomp/experiments/tnt-unicode-window-20261119/README.md).
+
+19 ноября 2026. Установлены обработчик действия кнопки и вложенное копирование изображения на 300 байтов. Проверены статическая связь с родительским кадром, `Glyph` и перегрузка `Draw`. [Доказательства](../decomp/experiments/vcl-speed-button-action-image-20261119/README.md).
+
+19 ноября 2026. Установлен метод записи графики в файл на 86 байтов. Проверены класс файлового потока, перегрузка конструктора и освобождение потока во всех ветках. [Доказательства](../decomp/experiments/vcl-graphic-save-file-20261119/README.md).
+
+19 ноября 2026. Установлен обработчик исключений AppEvnts на 47 байтов. В отдельном DPR удержан `EAbort`. Типовая проверка использует настоящий VMT из Delphi MAP и исходного образа. [Доказательства](../decomp/experiments/vcl-app-events-exception-20261119/README.md).
+
+19 ноября 2026. Установлены три метода VCL Forms на 212 байтов. Проверены 21 идентификатор курсора, регистрация сообщения панели задач и инициализация необязательного Win32 API. [Доказательства](../decomp/experiments/vcl-forms-window-startup-20261119/README.md).
+
+19 ноября 2026. Установлен метод чтения строки стандартного и виртуального ListBox на 210 байтов. Проверены текст ошибки, перегрузка `TStrings.Error` и граница загрузчика ресурсов. [Доказательства](../decomp/experiments/vcl-listbox-text-20261119/README.md).
+
+19 ноября 2026. Установлены параметры стиля и автодополнения ComboBoxEx на 357 байтов. Проверены таблица Win32-флагов, GUID и тип перегрузки `Supports`. [Доказательства](../decomp/experiments/vcl-combo-ex-options-20261119/README.md).
+
+19 ноября 2026. Установлены обработка текста, сохранение текста при уничтожении окна и очистка поля со списком на 251 байт. Проверены неизменяемые литералы `PChar`. [Доказательства](../decomp/experiments/vcl-window-empty-text-20261119/README.md).
+
+19 ноября 2026. Установлены четыре метода VCL Registry на 365 байтов. Проверены класс исключения, форматируемые ресурсы ошибок и инициализируемые поля `SysLocale` и `Win32Platform`. [Доказательства](../decomp/experiments/vcl-registry-data-contract-20261119/README.md).
+
+19 ноября 2026. Установлены рекурсивный callback поиска и обработчик изменения дочернего пункта на 237 байтов. Повторно подтверждены их вызовы, Delphi MAP и полный CFG. [Доказательства](../decomp/experiments/vcl-menu-callback-bodies-20261119/README.md).
+
+19 ноября 2026. Установлены объединение меню, вставка и удаление пунктов на 351 байт. Проверены сигналы об изменении пункта, дескрипторы сообщений и зависимость от перестройки меню. [Доказательства](../decomp/experiments/vcl-menu-item-ownership-20261119/README.md).
+
+19 ноября 2026. Установлены потоковая загрузка меню и перестройка его дескриптора на 266 байтов. Привязка приватного метода подтверждена вызовом из `Loaded`, классом `TMainMenu` и полным CFG. [Доказательства](../decomp/experiments/vcl-menu-handle-rebuild-20261119/README.md).
+
+19 ноября 2026. Установлены поиск пунктов меню и определение справочного контекста на 156 байтов. Граница вложенного callback проверена по полному CFG и Delphi MAP. [Доказательства](../decomp/experiments/vcl-menu-lookup-context-20261119/README.md).
+
+19 ноября 2026. Установлены три метода VCL Menus на 171 байт. Проверены проверки индексов и принадлежности пунктов меню, включая дескрипторы и тексты трёх сообщений. [Доказательства](../decomp/experiments/vcl-menu-resource-errors-20261119/README.md).
+
+19 ноября 2026. Установлены четыре метода VCL Menus на 424 байта. Проверены поля наследуемых настроек меню, правила видимости разделителей и получение дескриптора через Items. [Доказательства](../decomp/experiments/vcl-menu-inherited-flags-20261119/README.md).
+
+19 ноября 2026. Тип `TThemedTab` и обе таблицы переходов сохранённой перегрузки подтвердили вызов из 279-байтового обработчика `TTabSheet.WMNCPaint`. [Доказательства](../decomp/experiments/vcl-themed-tab-paint-20261119/README.md).
+
+19 ноября 2026. Свежий Delphi MAP и совпадение полных веток `finally` подтвердили 436 байтов трёх именованных методов VCL, включая 44 байта вне фиксированного индекса. [Доказательства](../decomp/experiments/vcl-named-finally-20261119/README.md).
+
+19 ноября 2026. Свежий MAP и две вложенные ветки `finally` подтвердили 328 байтов `TMetafile.WriteWMFStream`, включая 39 байтов вне фиксированного индекса. [Доказательства](../decomp/experiments/vcl-metafile-wmf-20261119/README.md).
+
+19 ноября 2026. Свежий MAP и точный вызов `WriteStream` подтвердили два метода записи `TBitmap` на 16 байтов. [Доказательства](../decomp/experiments/vcl-bitmap-assign-stream-20261119/README.md).
+
+19 ноября 2026. Свежий MAP, ABI `TBitmap`, таблица форматов и полная ветка очистки палитры подтвердили 358 байтов `SetPixelFormat`, включая 18 байтов вне фиксированного индекса. [Доказательства](../decomp/experiments/vcl-bitmap-set-format-20261119/README.md).
+
+19 ноября 2026. Свежий Delphi MAP, ресурс `SScanLine` и класс `TResourceStream` подтвердили 197 байтов для строки DIB и загрузки bitmap из ресурса. [Доказательства](../decomp/experiments/vcl-bitmap-dib-transfer-20261119/README.md).
+
+19 ноября 2026. Свежий MAP и полный побайтовый replay подтвердили 129 байтов `TBitmap.GetPixelFormat`. [Доказательства](../decomp/experiments/vcl-bitmap-pixel-format-20261119/README.md).
+
 19 ноября 2026. Свежий MAP, декларация перегрузки и независимая привязка класса `TControl` подтвердили 42 байта обновления направления меню от переданного контрола. [Доказательства](../decomp/experiments/vcl-menu-control-bidi-20261119/README.md).
 
 19 ноября 2026. Прямой вызов из принятого свойства и различение перегрузок по свежему MAP подтвердили 37 байтов `TMenu.ParentBiDiModeChanged`. [Доказательства](../decomp/experiments/vcl-menu-bidi-handler-20261119/README.md).

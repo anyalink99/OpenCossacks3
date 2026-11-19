@@ -1,0 +1,55 @@
+{
+  "bodies": [
+    {
+      "symbol": "Menus.TMenuItem.VerifyGroupIndex",
+      "va": 4724980,
+      "size": 96,
+      "native_chunks": [
+        {
+          "end": 4725076,
+          "start": 4724980
+        }
+      ],
+      "native_sha256": "822f4a4d132932df14debaf6aca7b4366018fb3a5aa0d42b353c96c17b81de74",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "procedure TMenuItem.VerifyGroupIndex(Position: Integer; Value: Byte);",
+      "resource": "SGroupIndexTooLow",
+      "resource_operand": 49,
+      "native_resource_cell": 9420196
+    },
+    {
+      "symbol": "Menus.TMenuItem.GetItem",
+      "va": 4731920,
+      "size": 35,
+      "native_chunks": [
+        {
+          "end": 4731955,
+          "start": 4731920
+        }
+      ],
+      "native_sha256": "ae40d51f4dc5f9d4d6275916665db8e97ceeaa63d492d4ca66b089ea1e2f16d2",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "function TMenuItem.GetItem(Index: Integer): TMenuItem;",
+      "resource": "SMenuIndexError",
+      "resource_operand": 13,
+      "native_resource_cell": 9421172
+    },
+    {
+      "symbol": "Menus.TMenuItem.Remove",
+      "va": 4732824,
+      "size": 40,
+      "native_chunks": [
+        {
+          "end": 4732864,
+          "start": 4732824
+        }
+      ],
+      "native_sha256": "42adb572b5a07b6f4514aa2439bac2633e384d302bf4f0e5c72826c7e79d17ab",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "procedure TMenuItem.Remove(Item: TMenuItem);",
+      "resource": "SMenuNotFound",
+      "resource_operand": 19,
+      "native_resource_cell": 9423532
+    }
+  ]
+}

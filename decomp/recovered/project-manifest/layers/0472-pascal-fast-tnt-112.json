@@ -1,0 +1,1206 @@
+{
+  "claim": "Inherited menu flags and full separator visibility.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "TntProbe112.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "b71ad20bfa2eb60b9a945e91c48bc10463ce519bb7dd0a49a3b46ac5a6a81bc4",
+      "file_offset": 5101560,
+      "indexed_bytes": 13,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "cc9cfdd750631129b9a39fb76146fac29522fe7c45ba2462a890f2db1798ba80",
+        "compiled_va": 4701928,
+        "instruction_sizes": [
+          2,
+          5,
+          5,
+          1
+        ],
+        "native_sha256": "b71ad20bfa2eb60b9a945e91c48bc10463ce519bb7dd0a49a3b46ac5a6a81bc4",
+        "native_va": 9298936,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4701948,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "0ce48d00",
+            "native_target": 9298956,
+            "offset": 3,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "84560000",
+            "native_target": 9321096,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 13
+      },
+      "map_symbol": "TntStdCtrls.TTntCustomComboBox.CreateWindowHandle",
+      "name": "TTntCustomComboBox.CreateWindowHandle",
+      "size": 13,
+      "unit": "TntStdCtrls",
+      "va": 9298936
+    },
+    {
+      "baseline_sha256": "3fcce9daccd0f6beed2989fbc3aab830690f40c61a390cc5ec06b2419c6e3ae2",
+      "file_offset": 5105900,
+      "indexed_bytes": 13,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "bfdf6bc0e99ed5315ae2f38b0af4ffaf7b2da06e4abf7e0f027171279667591a",
+        "compiled_va": 4706268,
+        "instruction_sizes": [
+          2,
+          5,
+          5,
+          1
+        ],
+        "native_sha256": "3fcce9daccd0f6beed2989fbc3aab830690f40c61a390cc5ec06b2419c6e3ae2",
+        "native_va": 9303276,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4706288,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "00f58d00",
+            "native_target": 9303296,
+            "offset": 3,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "90450000",
+            "native_target": 9321096,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 13
+      },
+      "map_symbol": "TntStdCtrls.TTntCustomListBox.CreateWindowHandle",
+      "name": "TTntCustomListBox.CreateWindowHandle",
+      "size": 13,
+      "unit": "TntStdCtrls",
+      "va": 9303276
+    },
+    {
+      "baseline_sha256": "4d19c95f20e776900773218c65c9422462f4d9bcbb09a7ae667f212c5d77618d",
+      "file_offset": 5107400,
+      "indexed_bytes": 13,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "75cc978393350c6fca3ebf69c47920e97e77f35a7a96d5f7ee11c927206b3e63",
+        "compiled_va": 4707768,
+        "instruction_sizes": [
+          2,
+          5,
+          5,
+          1
+        ],
+        "native_sha256": "4d19c95f20e776900773218c65c9422462f4d9bcbb09a7ae667f212c5d77618d",
+        "native_va": 9304776,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4707788,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "dcfa8d00",
+            "native_target": 9304796,
+            "offset": 3,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b43f0000",
+            "native_target": 9321096,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 13
+      },
+      "map_symbol": "TntStdCtrls.TTntButton.CreateWindowHandle",
+      "name": "TTntButton.CreateWindowHandle",
+      "size": 13,
+      "unit": "TntStdCtrls",
+      "va": 9304776
+    },
+    {
+      "baseline_sha256": "bb9a03e53ee1589db5c1e7fc2b9baf05a1e4a930f1b05a99068f4f298cea03a5",
+      "file_offset": 5124680,
+      "indexed_bytes": 10,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "bb9a03e53ee1589db5c1e7fc2b9baf05a1e4a930f1b05a99068f4f298cea03a5",
+        "compiled_va": 4727044,
+        "instruction_sizes": [
+          2,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "bb9a03e53ee1589db5c1e7fc2b9baf05a1e4a930f1b05a99068f4f298cea03a5",
+        "native_va": 9322056,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4726084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "37fcffff",
+            "native_target": 9321096,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 10
+      },
+      "map_symbol": "TntControls.TTntCustomHintWindow.CreateWindowHandle",
+      "name": "TTntCustomHintWindow.CreateWindowHandle",
+      "size": 10,
+      "unit": "TntControls",
+      "va": 9322056
+    },
+    {
+      "baseline_sha256": "1b77e2286f37271f7ccd8f4c78f2767cce315359c0c231d90b9712dda78ff23d",
+      "file_offset": 5138996,
+      "indexed_bytes": 10,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "38a01d8881102c30537b7ad268b6a9157e576128dd9be58849b4732320f1cf15",
+        "compiled_va": 4736824,
+        "instruction_sizes": [
+          2,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "1b77e2286f37271f7ccd8f4c78f2767cce315359c0c231d90b9712dda78ff23d",
+        "native_va": 9336372,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4726084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4bc4ffff",
+            "native_target": 9321096,
+            "offset": 5,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 10
+      },
+      "map_symbol": "TntComCtrls.TTntTabSheet.CreateWindowHandle",
+      "name": "TTntTabSheet.CreateWindowHandle",
+      "size": 10,
+      "unit": "TntComCtrls",
+      "va": 9336372
+    },
+    {
+      "baseline_sha256": "5585bbb536478a372253d282d20a7f1a757f22b9e0c995998ed3af582f899255",
+      "file_offset": 5139424,
+      "indexed_bytes": 11,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6aa4f8a710f524b3eb04c9558653f3284e4595e74ca9425ee52ad94fc2f44b92",
+        "compiled_va": 4737252,
+        "instruction_sizes": [
+          5,
+          5,
+          1
+        ],
+        "native_sha256": "5585bbb536478a372253d282d20a7f1a757f22b9e0c995998ed3af582f899255",
+        "native_va": 9336800,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4737268,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "f0778e00",
+            "native_target": 9336816,
+            "offset": 1,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4736776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1afeffff",
+            "native_target": 9336324,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "TntComCtrls.TTntPageControl.CreateWindowHandle",
+      "name": "TTntPageControl.CreateWindowHandle",
+      "size": 11,
+      "unit": "TntComCtrls",
+      "va": 9336800
+    },
+    {
+      "baseline_sha256": "dd2a86abb64c3ce5b520049771f4d4c799c56124e2ac5b9ddf475133d85939be",
+      "file_offset": 5123720,
+      "indexed_bytes": 414,
+      "instructions": 164,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208996
+        ],
+        "compiled_sha256": "5d09e20362ec6fb36fdd2a64b9aea5db48228df58ea18bf3dfcc7b2f3628308f",
+        "compiled_va": 4726084,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          2,
+          1,
+          5,
+          3,
+          3,
+          5,
+          3,
+          2,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          2,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          5,
+          3,
+          6,
+          5,
+          2,
+          2,
+          5,
+          2,
+          3,
+          1,
+          2,
+          5,
+          1,
+          3,
+          3,
+          1,
+          5,
+          2,
+          2,
+          3,
+          3,
+          6,
+          2,
+          5,
+          3,
+          6,
+          3,
+          5,
+          2,
+          3,
+          3,
+          5,
+          3,
+          5,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          3,
+          3,
+          1,
+          2,
+          5,
+          1,
+          3,
+          3,
+          1,
+          3,
+          5,
+          2,
+          3,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          3,
+          6,
+          4,
+          2,
+          2,
+          1,
+          5,
+          1,
+          2,
+          1,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          2,
+          5,
+          1,
+          5,
+          2,
+          3,
+          2,
+          3,
+          3,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          2,
+          1,
+          3
+        ],
+        "native_sha256": "dd2a86abb64c3ce5b520049771f4d4c799c56124e2ac5b9ddf475133d85939be",
+        "native_va": 9321096,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4726521,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "3d3c8e00",
+            "native_target": 9321533,
+            "offset": 24,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4751844,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "b4bc8f00",
+            "native_target": 9419956,
+            "offset": 35,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726222,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5e",
+            "native_target": 9321234,
+            "offset": 43,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4223352,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1855b2ff",
+            "native_target": 4231196,
+            "offset": 120,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726499,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "15010000",
+            "native_target": 9321511,
+            "offset": 134,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4213312,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8523b2ff",
+            "native_target": 4218528,
+            "offset": 143,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726275,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2a",
+            "native_target": 9321287,
+            "offset": 148,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4213016,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4c22b2ff",
+            "native_target": 4218228,
+            "offset": 156,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4222000,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7f4eb2ff",
+            "native_target": 4229556,
+            "offset": 169,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726275,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 9321287,
+            "offset": 176,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726289,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 9321301,
+            "offset": 190,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4221760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "94884000",
+            "native_target": 4229268,
+            "offset": 192,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212460,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "eb1fb2ff",
+            "native_target": 4217672,
+            "offset": 209,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4725676,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "86fdffff",
+            "native_target": 9320688,
+            "offset": 222,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4751588,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "60b98f00",
+            "native_target": 9419104,
+            "offset": 230,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726476,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "103c8e00",
+            "native_target": 9321488,
+            "offset": 238,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4757096,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "68d68f00",
+            "native_target": 9426536,
+            "offset": 293,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4213016,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b321b2ff",
+            "native_target": 4218228,
+            "offset": 309,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4223440,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a454b2ff",
+            "native_target": 4231284,
+            "offset": 324,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726423,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 9321435,
+            "offset": 333,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4249828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "65e9b2ff",
+            "native_target": 4269376,
+            "offset": 335,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726455,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "11",
+            "native_target": 9321467,
+            "offset": 353,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4222336,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "324fb2ff",
+            "native_target": 4229924,
+            "offset": 358,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4222936,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f951b2ff",
+            "native_target": 4230644,
+            "offset": 367,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726483,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "173c8e00",
+            "native_target": 9321495,
+            "offset": 380,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4751588,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "60b98f00",
+            "native_target": 9419104,
+            "offset": 387,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208996,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0711b2ff",
+            "native_target": 4214044,
+            "offset": 393,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726468,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f1",
+            "native_target": 9321480,
+            "offset": 398,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4725340,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "79fbffff",
+            "native_target": 9320352,
+            "offset": 411,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726528,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "443c8e00",
+            "native_target": 9321540,
+            "offset": 424,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4212460,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c1fb2ff",
+            "native_target": 4217672,
+            "offset": 432,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208996,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "da10b2ff",
+            "native_target": 4214044,
+            "offset": 438,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4726512,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f0",
+            "native_target": 9321524,
+            "offset": 443,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 451
+      },
+      "map_symbol": "TntControls.CreateUnicodeHandle",
+      "name": "CreateUnicodeHandle",
+      "size": 451,
+      "unit": "TntControls",
+      "va": 9321096
+    },
+    {
+      "baseline_sha256": "d5974bf1a04d03ccae3048eda718da52e2bd0ba0869d0e2b3d5b8ae14bfcd7ad",
+      "file_offset": 5138948,
+      "indexed_bytes": 46,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "86b1fd29841bd7463d07e151cca9ffd8cbdc30ffb05ad4976b7ab48807dfe211",
+        "compiled_va": 4736776,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          5,
+          5,
+          3,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "d5974bf1a04d03ccae3048eda718da52e2bd0ba0869d0e2b3d5b8ae14bfcd7ad",
+        "native_va": 9336324,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4726084,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "78c4ffff",
+            "native_target": 9321096,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4751844,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "b4bc8f00",
+            "native_target": 9419956,
+            "offset": 13,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4736820,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16",
+            "native_target": 9336368,
+            "offset": 21,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4549864,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "faacbaff",
+            "native_target": 4793124,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4222784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c17b2ff",
+            "native_target": 4230460,
+            "offset": 40,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 46
+      },
+      "map_symbol": "TntComCtrls.CreateUnicodeHandle_ComCtl",
+      "name": "CreateUnicodeHandle_ComCtl",
+      "size": 46,
+      "unit": "TntComCtrls",
+      "va": 9336324
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "tnt-unicode-window-20261119",
+  "origin": "recovered_pascal",
+  "output_image": "TntProbe112.dll",
+  "source_directory": "pascal-fast-tnt-112",
+  "sources": [
+    {
+      "path": "pascal-fast-tnt-112/ActiveIMM_TLB.pas",
+      "sha256": "8e42082e37e4575268145fb0a45307a8ac1cdca8629973a8fba7e68f00ad4e89"
+    },
+    {
+      "path": "pascal-fast-tnt-112/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-tnt-112/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-tnt-112/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntActnList.pas",
+      "sha256": "0a9a20dc27de86c2491075535da44bd2fcd8ed3dadaa4739d1d76c877f2b87b9"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntAxCtrls.pas",
+      "sha256": "f2212a77d16f1cc1e55777279710cf4fde86290d4fbe4430101b11f1c9368123"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntBandActn.pas",
+      "sha256": "cbda72bf22c834b7e30a2579e6b9c459ae59d249051458b6c3539362212cbe5a"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntButtons.pas",
+      "sha256": "a9e484c386c27da5a20107b44223e684fa2873e26178eb3497120d4aeb0b9186"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntCheckLst.pas",
+      "sha256": "44611d0de8bfdca619af3f79682c953da0f0a627dd752a5daea3c11d7cc4ccb1"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntClasses.pas",
+      "sha256": "17dd618c470353dfca757968bf18c302d4e7d45b003f0ad0a19b5ba45e3e4c24"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntClipBrd.pas",
+      "sha256": "267b69df0027773c80507fdb76a53681bc4aef12defe39ce5b72ed86a4ff1459"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntComCtrls.pas",
+      "sha256": "d48c2244bdc09c2aae990e72987a400678ab4e9684be3e9c57783ca2c7e616e9"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntCompilers.inc",
+      "sha256": "73ffdcdfc24ec1929f07e5fc30149ab12827877ab667da9d0af7454062d7cc26"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntControls.pas",
+      "sha256": "b1e57b1f5a98c5011277fb6925f5b5b0dfb8648cd748b391ae66e262a3dba109"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntDB.pas",
+      "sha256": "f06051a8de654fd849854ba359cae29647c67fcf571a16d24de763ead60dd17b"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntDBActns.pas",
+      "sha256": "9e0b138a78e41a00d0fabdc7e6f9d8567a9a1a4b7c67c9e5f29eeb8277841ca1"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntDBClientActns.pas",
+      "sha256": "ede9c95b3d9d4a97ae3f942344cad51290d44ff8e231479990d3d863fedcf556"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntDBCtrls.pas",
+      "sha256": "84ccf0bf480edb56b4bf544623a76385293ec723974e36205833c02a221afe66"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntDBGrids.pas",
+      "sha256": "1396b24ddd3b78e8ee9a9f68675aa53057a794205ecd41a235d7773b9c42265e"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntDBLogDlg.pas",
+      "sha256": "0e457791014d35d1f3d4645d40cf31cf2763720388b26f3ccd527e617087aaaf"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntDialogs.pas",
+      "sha256": "8cffdf35bf0f7be77e00d5185c0ad799758d66981be53ee78c2682a6dd94a958"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntExtActns.pas",
+      "sha256": "2c1935658dd25135a437b7b17a61af2fbb5a8e618466c48d9ab36893a27beb05"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntExtCtrls.pas",
+      "sha256": "e94b426bb44ed0cfee32334f40da825a5bc1c95c02cf9be8f3c777b914e89350"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntExtDlgs.pas",
+      "sha256": "5ddd27f91f32e8236d63b557309796d8a5ed44972509421385de40410dc50e1a"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntFileCtrl.pas",
+      "sha256": "463eff7b3398327f46d6de2640c3932ba8099cc051f66ca7fb752106576c4aa9"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntFormatStrUtils.pas",
+      "sha256": "9899e033a0343586c39a5e5108675a6dfaf9bb5ebcbc40016f5249110f0516e6"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntForms.pas",
+      "sha256": "9b934d2f72a3de9ad82925ec57337604f6c77da8d9a932c77ea361c0ce36f59b"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntGraphics.pas",
+      "sha256": "467810ba57aef1db28a7ac7083442fdbb1065995d1f271a500193f7d10ae506b"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntGrids.pas",
+      "sha256": "a7a48e270c5b4b9f4449bb21775be89b35d80e3e46e3c0c7b39f49f5a76b30b3"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntListActns.pas",
+      "sha256": "929f2665d8ca3c5713a4527b62a68557512e53bd8b3da01c71d5cc6f7d92e709"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntMenus.pas",
+      "sha256": "9be27b1a9a86d09959e6f24f7c29b00f15016310977332d83ca63b29251f232a"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntProbe112.dpr",
+      "sha256": "31d84090d8fb0be89be19151eb39289c0d76d4023e9d02196fe2a72eec48e9db"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntRegistry.pas",
+      "sha256": "654fe84be4a5f50f9ac6bee5f3a0bb35a21ca875bf9dae2229e4ef681b09bd5e"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntStdActns.pas",
+      "sha256": "fc0a02820a8160d38f1eca05ad09414d7ee66a35d3c7725aad9c71258f37a470"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "sha256": "c7d666aa8d50fcb03c200a1043aebeaad427de71e43c04273a09fea2ae27832c"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntSysUtils.pas",
+      "sha256": "3f4ab6a9ccc27e1b43624366432dd20fb9a71e54073ecf01e0dd6b0e79584824"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntSystem.pas",
+      "sha256": "4d47cdeac3ee96aa7ec77ac24761877f46fe20728cfb0470fd25c8b5104535c4"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntWideStrUtils.pas",
+      "sha256": "d417712dbb5290116ad8fc4146186ff9b3ad871447ba240a7fa99e7737da943d"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "sha256": "471a558bb7fb46bb28f3a69f7c3a3c6472028281ba8bc69ea02b6c056fa1a452"
+    },
+    {
+      "path": "pascal-fast-tnt-112/TntWindows.pas",
+      "sha256": "c0f3d02faaa4542b3ab7fbd9d97b09869a0903549c8b951c0442de5f65110aef"
+    }
+  ]
+}

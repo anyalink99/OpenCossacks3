@@ -1,0 +1,39 @@
+{
+  "bodies": [
+    {
+      "symbol": "TntControls.TWinControlTrap.Win32Proc",
+      "va": 9319220,
+      "size": 168,
+      "native_chunks": [],
+      "native_bound": 9319388,
+      "native_sha256": "b2441f53bdfb7033ea788466789145fd6cbf10f97b788a1a97231937a630d954",
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure TWinControlTrap.Win32Proc(var Message: TMessage);"
+    },
+    {
+      "symbol": "TntControls.TWinControlTrap.DefWin32Proc",
+      "va": 9319564,
+      "size": 252,
+      "native_chunks": [],
+      "native_bound": 9319816,
+      "native_sha256": "72e50e982e8f1f86ef974b5611c11eab7309b57cfc9342eba73f282fc6f0be86",
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "procedure TWinControlTrap.DefWin32Proc(var Message: TMessage);"
+    },
+    {
+      "symbol": "TntControls.WMNotifyFormatResult",
+      "va": 9318116,
+      "size": 48,
+      "native_chunks": [
+        {
+          "start": 9318116,
+          "end": 9318164
+        }
+      ],
+      "native_bound": 9318164,
+      "native_sha256": "466d88eb415127a81f7ab83c1fcbe726edba3087fd50db78c27862daf4242305",
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "declaration": "function WMNotifyFormatResult(FromHandle: HWND): Integer;"
+    }
+  ]
+}

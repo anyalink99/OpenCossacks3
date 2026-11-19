@@ -1,0 +1,32 @@
+{
+  "bodies": [
+    {
+      "symbol": "Menus.TMenu.FindItem",
+      "va": 4737152,
+      "size": 47,
+      "native_chunks": [
+        {
+          "end": 4737199,
+          "start": 4737152
+        }
+      ],
+      "native_sha256": "bfdc008fc81d0e657f3d09f84e2146e8165fa8cac8c6c48b2a0497d150111c08",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "function TMenu.FindItem(Value: Integer; Kind: TFindItemKind): TMenuItem;"
+    },
+    {
+      "symbol": "Menus.TMenu.GetHelpContext",
+      "va": 4737200,
+      "size": 109,
+      "native_chunks": [
+        {
+          "end": 4737309,
+          "start": 4737200
+        }
+      ],
+      "native_sha256": "6e2e4f19340d568907abe50cfe884730085f6b9f21d621abcfda602036523ba8",
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "declaration": "function TMenu.GetHelpContext(Value: Integer; ByCommand: Boolean): THelpContext;"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4665088,
+      "declaration": "function TAnsiStringsForWideStringsAdapter.AdapterCodePage: Cardinal;",
+      "native_bound": 9262112,
+      "native_chunks": [],
+      "native_sha256": "a00ae9efb7705f34fce01bed5e7682def94ab95f2a7cacdf3d20cd0bd85471b0",
+      "size": 16,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TAnsiStringsForWideStringsAdapter.AdapterCodePage",
+      "va": 9262096
+    },
+    {
+      "compiled_va": 4666144,
+      "declaration": "procedure TTntStrings.LoadFromFile(const FileName: WideString);",
+      "native_bound": 9263258,
+      "native_chunks": [],
+      "native_sha256": "487faf0adb2ae19de9e260cbdb3c46a31fd4e20d4ae82212b05a79f4f0971707",
+      "size": 106,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.LoadFromFile",
+      "va": 9263152
+    },
+    {
+      "compiled_va": 4666268,
+      "declaration": "procedure TTntStrings.LoadFromStream_BOM(Stream: TStream; WithBOM: Boolean);",
+      "native_bound": 9263663,
+      "native_chunks": [],
+      "native_sha256": "7f4f8079229c4b61c2cb7be117a31480c3476231b222f9b6fe6238b97bc5b3a9",
+      "size": 387,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStrings.LoadFromStream_BOM",
+      "va": 9263276
+    },
+    {
+      "compiled_va": 4672988,
+      "declaration": "procedure TWideStrings.Error(Msg: PResStringRec; Data: Integer);",
+      "native_bound": 9270081,
+      "native_chunks": [
+        {
+          "end": 9270081,
+          "start": 9269996
+        }
+      ],
+      "native_sha256": "b7075d37a1d39bb804c59d3d3153585fc992bb0ca44fe290b0bc1842d3eadbb4",
+      "size": 85,
+      "source_path": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "symbol": "TntWideStrings.TWideStrings.Error",
+      "va": 9269996
+    },
+    {
+      "compiled_va": 4728780,
+      "declaration": "function DefaultSystemCodePage: Cardinal;",
+      "native_bound": 9323798,
+      "native_chunks": [
+        {
+          "end": 9323798,
+          "start": 9323792
+        }
+      ],
+      "native_sha256": "af3ac27d68dfcdfae4465e33a14743955e378240d9414740b74067d1594a177c",
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntSystem.pas",
+      "symbol": "TntSystem.DefaultSystemCodePage",
+      "va": 9323792
+    },
+    {
+      "compiled_va": 4728788,
+      "declaration": "function WideLoadResString(ResStringRec: PResStringRec): WideString;",
+      "native_bound": 9324062,
+      "native_chunks": [
+        {
+          "end": 9324049,
+          "start": 9323800
+        }
+      ],
+      "native_sha256": "fcc1a2db40df18504503b0c84317f3fc26de624a9640b3d29f67eba992311a7d",
+      "size": 262,
+      "source_path": "pascal-fast-tnt-112/TntSystem.pas",
+      "symbol": "TntSystem.WideLoadResString",
+      "va": 9323800
+    }
+  ]
+}

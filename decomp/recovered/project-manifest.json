@@ -3,7 +3,7 @@
     "path": "project-manifest/base.json",
     "sha256": "1b206142575a7c6bcc24bf1d0bb625643d30b10fa7b1f28cd3d35f9c2ee72b12"
   },
-  "expanded_sha256": "ab3a8735b76def07af82a724d301c1eae24016817a6ab69aaacf0b69a0ac2f60",
+  "expanded_sha256": "02ce69279544e04bb2ce773b10e0d0493d7accf2b51a200bfdda64e4aa42746c",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -1813,6 +1813,210 @@
     {
       "path": "project-manifest/layers/0450-pascal-fast-vcl-129.json",
       "sha256": "d9c79b0c7e96372e692b2f571afbdc79741b5b3b202d4602bb52a8895e976e8c"
+    },
+    {
+      "path": "project-manifest/layers/0451-pascal-bitmap-format-20261119.json",
+      "sha256": "80b342f177b7c3c8d91eeb671d652557470b11d8b2f444e41472dd240ee27076"
+    },
+    {
+      "path": "project-manifest/layers/0452-pascal-bitmap-dib-20261119.json",
+      "sha256": "d36026c5943cff9b7921f8f8ad14ee587d1d64b13e05ad220c94a7d418c2fee2"
+    },
+    {
+      "path": "project-manifest/layers/0453-pascal-bitmap-set-format-20261119.json",
+      "sha256": "6405b9af212fbc0974d9c134decd40d1b6d98266da2ae9214ddbd49dc0332cfc"
+    },
+    {
+      "path": "project-manifest/layers/0454-pascal-bitmap-set-format-20261119.json",
+      "sha256": "a249c3a3671fd52bedaf2ce250f551585743b94e3cd11ee83f18d186e199e55d"
+    },
+    {
+      "path": "project-manifest/layers/0455-pascal-metafile-wmf-20261119.json",
+      "sha256": "be75607aab9ffc1afb032a557173402bec6c7f09e226b2a0378eac840f03d2c1"
+    },
+    {
+      "path": "project-manifest/layers/0456-pascal-vcl-142.json",
+      "sha256": "85f1e9e6c079fa8ab37913e2ea28b6dfa9a7ddd6b4d3f0ffb56864c6879cfd55"
+    },
+    {
+      "path": "project-manifest/layers/0457-pascal-vcl-142.json",
+      "sha256": "8c1aca741388634ab052bebdbb118b813758560044c6102c1702da3949e6bc91"
+    },
+    {
+      "path": "project-manifest/layers/0458-pascal-fast-vcl-129.json",
+      "sha256": "2f18ba6e9b3b7dd34ae57916debcd658cf42c3f6a135d7b35205c64e4e7c665b"
+    },
+    {
+      "path": "project-manifest/layers/0459-pascal-fast-vcl-129.json",
+      "sha256": "ff0113dd8d1d3298131b9a0c3a32f6758cea89dfa94eb509ecb28419d0631026"
+    },
+    {
+      "path": "project-manifest/layers/0460-pascal-fast-vcl-129.json",
+      "sha256": "b94db0b8b9935e709823e6636df1d2260fdc9a69c8843ca42df326e06b188977"
+    },
+    {
+      "path": "project-manifest/layers/0461-pascal-fast-vcl-129.json",
+      "sha256": "e5c279362596f918c65d4d7f9c04ec7176c68e23ae13e8f33c8ec9fe3fba51d3"
+    },
+    {
+      "path": "project-manifest/layers/0462-pascal-fast-vcl-129.json",
+      "sha256": "38aa16327ec0c8c5227baca736b193df6ce8380a226fb0507108e20b28938ec2"
+    },
+    {
+      "path": "project-manifest/layers/0463-pascal-fast-vcl-129.json",
+      "sha256": "03f3a860ed00cf93da9c3a9f94dbb490b63e7c8fbd8f8a6521186f2665b54b75"
+    },
+    {
+      "path": "project-manifest/layers/0464-pascal-fast-vcl-129.json",
+      "sha256": "0e601e178ffc41259fc9a376f198f4f3a57793af292433b09f2acd13a43b4b2b"
+    },
+    {
+      "path": "project-manifest/layers/0465-pascal-vcl-142.json",
+      "sha256": "860c9ab1af3ed2172ca1aabe5c98dd0561d7bed5ce2cc640631db6f15009f8a8"
+    },
+    {
+      "path": "project-manifest/layers/0466-pascal-vcl-142.json",
+      "sha256": "4d22fe2fbc78a6f5c0b2a2334979eb8ab9fe9b51eb87754a55e9fd56c259f26a"
+    },
+    {
+      "path": "project-manifest/layers/0467-pascal-vcl-142.json",
+      "sha256": "210fa25e9501ec807d412a7fb43278a0928f583634b442613baabfaec5b9170b"
+    },
+    {
+      "path": "project-manifest/layers/0468-pascal-vcl-142.json",
+      "sha256": "fc322dfd2f04ce7a31db0e398ebf87a58b38db230a361833afbcb1b3cdba0243"
+    },
+    {
+      "path": "project-manifest/layers/0469-pascal-vcl-app-events-20261119.json",
+      "sha256": "be874788f82268d661036306dd51c6c115d80d0458b631f9d0a4db08178d85a3"
+    },
+    {
+      "path": "project-manifest/layers/0470-pascal-vcl-142.json",
+      "sha256": "6c793e2b10eba8135e56f7d1d988ac890609f16f357c12fdab8db65bbc3ea6ef"
+    },
+    {
+      "path": "project-manifest/layers/0471-pascal-vcl-142.json",
+      "sha256": "c25c1a04d1994fc590c24870c107c1aa180fb93abb06855a22ef383a39f55bd9"
+    },
+    {
+      "path": "project-manifest/layers/0472-pascal-fast-tnt-112.json",
+      "sha256": "dfa0e3df72a75979a5f319d14d5330035187e5cf92be81487be26091ab0ab509"
+    },
+    {
+      "path": "project-manifest/layers/0473-pascal-fast-tnt-112.json",
+      "sha256": "e24de28d2853c7d6ffff44d9691e406cce3b712774939b3881f724da72b9e476"
+    },
+    {
+      "path": "project-manifest/layers/0474-pascal-fast-tnt-112.json",
+      "sha256": "957d72cdbdc24913818e3a048757c50f30a185044adfc3b81909354f0632415a"
+    },
+    {
+      "path": "project-manifest/layers/0475-pascal-fast-tnt-112.json",
+      "sha256": "34c1b675f12e059c2d033f9b9e6bf7af0266318a65086a34b0d99c2c5dd60197"
+    },
+    {
+      "path": "project-manifest/layers/0476-pascal-fast-tnt-112.json",
+      "sha256": "531f7eb72a0aeb7b90f20bf9c9166459150276cd204668935c9958bfb30fa29e"
+    },
+    {
+      "path": "project-manifest/layers/0477-pascal-fast-tnt-112.json",
+      "sha256": "8599c12bda05081c156aceff05782b1afa503c31fd25b22a66c9c1122c06704b"
+    },
+    {
+      "path": "project-manifest/layers/0478-pascal-fast-tnt-112.json",
+      "sha256": "d378757811747ab47b5bcb3c5ea2df1f4f03fe187f347b6aa90f01e1ebacc126"
+    },
+    {
+      "path": "project-manifest/layers/0479-pascal-fast-tnt-112.json",
+      "sha256": "c6d07b7bc406cd36073c8417c1df5a7edd1cd25104909e2bc167e8b9475b28f8"
+    },
+    {
+      "path": "project-manifest/layers/0480-pascal-fast-tnt-112.json",
+      "sha256": "24195b5ec7c58faa7a494b711ea9849882bfa73615ae3e5f4aeca4ef766f16a9"
+    },
+    {
+      "path": "project-manifest/layers/0481-pascal-fast-tnt-112.json",
+      "sha256": "91c0466a81eed654376d40d1e90f9944d8638c807e1c7d24f34c399fe363ad14"
+    },
+    {
+      "path": "project-manifest/layers/0482-pascal-fast-tnt-112.json",
+      "sha256": "5e3743028f75096202fa0ee196085248fa089f499f393b7c19a73b1c1fb80131"
+    },
+    {
+      "path": "project-manifest/layers/0483-pascal-fast-vcl-129.json",
+      "sha256": "4c5c8ea181fb35927db50902675928dd9aa0598b882045bf61fb3f05f4127c7b"
+    },
+    {
+      "path": "project-manifest/layers/0484-pascal-vcl-142.json",
+      "sha256": "a8484449ba92ef6c5557dcd4255cdb81c5c1c7ffc12ed09056c783e060043f1b"
+    },
+    {
+      "path": "project-manifest/layers/0485-pascal-vcl-142.json",
+      "sha256": "6b4fe366e3c198bd7f17834e1e7f7fdc9bb83633f0ec03f86544db07fa4bc274"
+    },
+    {
+      "path": "project-manifest/layers/0486-pascal-fast-tnt-112.json",
+      "sha256": "10dd484de7b6654364d4283218d081215957fa356dc47054f3a1492701c8eac2"
+    },
+    {
+      "path": "project-manifest/layers/0487-pascal-vcl-142.json",
+      "sha256": "01e7c1e88d80724fe8cbbc7609cfe56124a87f1cb3b238e7237df55d0dff8459"
+    },
+    {
+      "path": "project-manifest/layers/0488-pascal-fast-tnt-112.json",
+      "sha256": "3a94225a8f434a03dfbca8d57eb7b7545096083dd1dbc7c26e5cdcca77fec990"
+    },
+    {
+      "path": "project-manifest/layers/0489-pascal-fast-tnt-112.json",
+      "sha256": "94558b04af9c814b2f50f8aec988ef75f0c9a2967aee71ede5f3fc2ba63c319e"
+    },
+    {
+      "path": "project-manifest/layers/0490-pascal-fast-tnt-112.json",
+      "sha256": "743c9741b146c3dde7f3b0d0a709951e988e914d0087f84f0406aaaaeb45bdce"
+    },
+    {
+      "path": "project-manifest/layers/0491-pascal-fast-tnt-112.json",
+      "sha256": "d4411c50ddee192c3fc2d2f7594b362832215334f0c1cb2c01971be0cf07cc4d"
+    },
+    {
+      "path": "project-manifest/layers/0492-pascal-fast-tnt-112.json",
+      "sha256": "48e1d375fa715d6e7c0f4864bf68719e67cfaf6be53a9827106b64b70090e63d"
+    },
+    {
+      "path": "project-manifest/layers/0493-pascal-fast-tnt-112.json",
+      "sha256": "b65cd292de816ae34de315038613b6b79fbdc62a5e0408413569bbcd78987821"
+    },
+    {
+      "path": "project-manifest/layers/0494-pascal-fast-tnt-112.json",
+      "sha256": "7eb63a4780a6e3f9ec43aca8fbd6eb32f3610cb987461534b28441740ed5b229"
+    },
+    {
+      "path": "project-manifest/layers/0495-pascal-fast-tnt-112.json",
+      "sha256": "3fcd3a4b695eba89a3b01c5b20ac3650ce115ab02c4e3725184df70bd66801fa"
+    },
+    {
+      "path": "project-manifest/layers/0496-pascal-fast-tnt-112.json",
+      "sha256": "386e1445ed3fae9b7e13d67670513df7d0f4456fabbe23e510d33b00213b6740"
+    },
+    {
+      "path": "project-manifest/layers/0497-pascal-fast-tnt-112.json",
+      "sha256": "324ec200d3ea461ae80cf26b112a9186a62a42bbe29e36fa3c7c6de327b9014f"
+    },
+    {
+      "path": "project-manifest/layers/0498-pascal-fast-tnt-112.json",
+      "sha256": "5c9d9fb421e7008abcba4c7f6b419352eb1285402cf26eab91d84de99d77a125"
+    },
+    {
+      "path": "project-manifest/layers/0499-pascal-fast-tnt-112.json",
+      "sha256": "9085425f0b4fe16ebc8e0c1e76ecfcca5111fd0c8939f52c7bd3660e3b37e86e"
+    },
+    {
+      "path": "project-manifest/layers/0500-pascal-fast-tnt-112.json",
+      "sha256": "fab780e406db5252db0ecd3126cff92a5aa1c2e26d3e504fb72b43ec118acf10"
+    },
+    {
+      "path": "project-manifest/layers/0501-pascal-fast-tnt-112.json",
+      "sha256": "3a8a599371b8d1bd573149b169dcc9de7f9cde2ee3abbfc9770f66062d705f82"
     }
   ]
 }

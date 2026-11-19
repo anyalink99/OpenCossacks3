@@ -1,0 +1,24 @@
+{
+  "bodies": [
+    {
+      "symbol": "Graphics.TBitmap.SetPixelFormat",
+      "va": 4425460,
+      "size": 358,
+      "native_chunks": [
+        {
+          "start": 4425460,
+          "end": 4425793
+        },
+        {
+          "start": 4425811,
+          "end": 4425818
+        }
+      ],
+      "native_upper": 4425820,
+      "native_padding": "8bc0",
+      "native_sha256": "c10699096a8ebfd3c7d868e5d2cddb716100f2c206545329068b11282c269f89",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "procedure TBitmap.SetPixelFormat(Value: TPixelFormat);"
+    }
+  ]
+}

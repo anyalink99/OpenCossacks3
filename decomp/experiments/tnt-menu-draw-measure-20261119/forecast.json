@@ -1,0 +1,392 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4716272,
+          9311284
+        ],
+        [
+          4716412,
+          9311424
+        ]
+      ],
+      "compiled_va": 4716404,
+      "declaration": "function MenuItemHasBitmap(MenuItem: TMenuItem): Boolean;",
+      "native_bound": 9311424,
+      "native_chunks": [],
+      "native_names": [
+        "TntMenus.sub_008E14B8"
+      ],
+      "native_sha256": "19f3e3834611346a8048a2a9c0f4d5f6e3f5bb52334fccb5288d7bc30d818b88",
+      "open_bindings": [],
+      "size": 8,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.MenuItemHasBitmap",
+      "va": 9311416
+    },
+    {
+      "anchors": [
+        [
+          4717360,
+          9312372
+        ],
+        [
+          4718816,
+          9313828
+        ]
+      ],
+      "compiled_va": 4717792,
+      "declaration": "function TTntMenuItem.GetAlignmentDrawStyle: Word;",
+      "native_bound": 9312857,
+      "native_chunks": [
+        {
+          "end": 9312857,
+          "start": 9312804
+        }
+      ],
+      "native_names": [
+        "TntMenus.sub_008E1A24"
+      ],
+      "native_sha256": "6ab17122ef2fafd9cb557fd393cf7d5a3301d64bbbf1354709dd39dc1cb7d0c7",
+      "open_bindings": [
+        {
+          "compiled": 4586628,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4720100,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4751572,
+          "compiled_names": [
+            "tntmenus.alignments"
+          ],
+          "kind": "image_memory",
+          "native": 9419088,
+          "native_names": [],
+          "offset": 47
+        }
+      ],
+      "size": 53,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.TTntMenuItem.GetAlignmentDrawStyle",
+      "va": 9312804
+    },
+    {
+      "anchors": [
+        [
+          4717360,
+          9312372
+        ],
+        [
+          4718816,
+          9313828
+        ]
+      ],
+      "compiled_va": 4717848,
+      "declaration": "procedure DrawMenuText(BiDi: Boolean);",
+      "native_bound": 9313823,
+      "native_chunks": [],
+      "native_names": [
+        "TntMenus.sub_008E1A5C"
+      ],
+      "native_sha256": "95405cce539bc18d3fb3a44da643e9ab277bd903c2a88dffff2a438e5513e92d",
+      "open_bindings": [
+        {
+          "compiled": 4752032,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420800,
+          "native_names": [],
+          "offset": 73
+        },
+        {
+          "compiled": 4752032,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420800,
+          "native_names": [],
+          "offset": 83
+        },
+        {
+          "compiled": 4752528,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422908,
+          "native_names": [],
+          "offset": 93
+        },
+        {
+          "compiled": 4752032,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420800,
+          "native_names": [],
+          "offset": 112
+        },
+        {
+          "compiled": 4752840,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9424312,
+          "native_names": [],
+          "offset": 122
+        },
+        {
+          "compiled": 4716404,
+          "compiled_names": [
+            "tntmenus.menuitemhasbitmap"
+          ],
+          "kind": "relative_branch",
+          "native": 9311416,
+          "native_names": [
+            "TntMenus.sub_008E14B8"
+          ],
+          "offset": 186
+        },
+        {
+          "compiled": 4716404,
+          "compiled_names": [
+            "tntmenus.menuitemhasbitmap"
+          ],
+          "kind": "relative_branch",
+          "native": 9311416,
+          "native_names": [
+            "TntMenus.sub_008E14B8"
+          ],
+          "offset": 228
+        },
+        {
+          "compiled": 4752336,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422056,
+          "native_names": [],
+          "offset": 522
+        },
+        {
+          "compiled": 4717792,
+          "compiled_names": [
+            "tntmenus.ttntmenuitem.getalignmentdrawstyle"
+          ],
+          "kind": "relative_branch",
+          "native": 9312804,
+          "native_names": [
+            "TntMenus.sub_008E1A24"
+          ],
+          "offset": 576
+        },
+        {
+          "compiled": 4718812,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9313824,
+          "native_names": [],
+          "offset": 645
+        },
+        {
+          "compiled": 4719276,
+          "compiled_names": [
+            "tntmenus.ttntmenuitem.dodrawtext"
+          ],
+          "kind": "relative_branch",
+          "native": 9314288,
+          "native_names": [
+            "TntMenus.sub_008E1FF0"
+          ],
+          "offset": 692
+        },
+        {
+          "compiled": 4752336,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422056,
+          "native_names": [],
+          "offset": 758
+        },
+        {
+          "compiled": 4719276,
+          "compiled_names": [
+            "tntmenus.ttntmenuitem.dodrawtext"
+          ],
+          "kind": "relative_branch",
+          "native": 9314288,
+          "native_names": [
+            "TntMenus.sub_008E1FF0"
+          ],
+          "offset": 805
+        },
+        {
+          "compiled": 4714624,
+          "compiled_names": [
+            "tntmenus.wideshortcuttotext"
+          ],
+          "kind": "relative_branch",
+          "native": 9309636,
+          "native_names": [
+            "TntMenus.sub_008E0DC4"
+          ],
+          "offset": 849
+        },
+        {
+          "compiled": 4660108,
+          "compiled_names": [
+            "tntgraphics.widecanvastextwidth"
+          ],
+          "kind": "relative_branch",
+          "native": 9257116,
+          "native_names": [
+            "_Unit447.sub_008D409C"
+          ],
+          "offset": 863
+        },
+        {
+          "compiled": 4714624,
+          "compiled_names": [
+            "tntmenus.wideshortcuttotext"
+          ],
+          "kind": "relative_branch",
+          "native": 9309636,
+          "native_names": [
+            "TntMenus.sub_008E0DC4"
+          ],
+          "offset": 902
+        },
+        {
+          "compiled": 4719276,
+          "compiled_names": [
+            "tntmenus.ttntmenuitem.dodrawtext"
+          ],
+          "kind": "relative_branch",
+          "native": 9314288,
+          "native_names": [
+            "TntMenus.sub_008E1FF0"
+          ],
+          "offset": 918
+        }
+      ],
+      "size": 963,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.DrawMenuText",
+      "va": 9312860
+    },
+    {
+      "anchors": [
+        [
+          4719276,
+          9314288
+        ],
+        [
+          4719880,
+          9314892
+        ]
+      ],
+      "compiled_va": 4719796,
+      "declaration": "function TTntMenuItem.MeasureItemTextWidth(ACanvas: TCanvas; const Text: WideString): Integer;",
+      "native_bound": 9314889,
+      "native_chunks": [
+        {
+          "end": 9314889,
+          "start": 9314808
+        }
+      ],
+      "native_names": [
+        "TntMenus.sub_008E21F8"
+      ],
+      "native_sha256": "a1dec03eca822f1fdf71429896904fe1b966ddeeaef4b4d75832cc2a1b25df0b",
+      "open_bindings": [
+        {
+          "compiled": 4717792,
+          "compiled_names": [
+            "tntmenus.ttntmenuitem.getalignmentdrawstyle"
+          ],
+          "kind": "relative_branch",
+          "native": 9312804,
+          "native_names": [
+            "TntMenus.sub_008E1A24"
+          ],
+          "offset": 32
+        },
+        {
+          "compiled": 4719276,
+          "compiled_names": [
+            "tntmenus.ttntmenuitem.dodrawtext"
+          ],
+          "kind": "relative_branch",
+          "native": 9314288,
+          "native_names": [
+            "TntMenus.sub_008E1FF0"
+          ],
+          "offset": 63
+        }
+      ],
+      "size": 81,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.TTntMenuItem.MeasureItemTextWidth",
+      "va": 9314808
+    },
+    {
+      "anchors": [
+        [
+          4719880,
+          9314892
+        ],
+        [
+          4720332,
+          9315344
+        ]
+      ],
+      "compiled_va": 4720324,
+      "declaration": "function TTntMenuItem.GetActionLinkClass: TMenuActionLinkClass;",
+      "native_bound": 9315342,
+      "native_chunks": [
+        {
+          "end": 9315342,
+          "start": 9315336
+        }
+      ],
+      "native_names": [
+        "TntMenus.TTntMenuItem.sub_004833F8"
+      ],
+      "native_sha256": "b35fd699840c86cd327a297401140843ab1f470a376360c6022809c6bf3975e9",
+      "open_bindings": [
+        {
+          "compiled": 4676328,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9273336,
+          "native_names": [],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.TTntMenuItem.GetActionLinkClass",
+      "va": 9315336
+    },
+    {
+      "compiled_va": 4718816,
+      "declaration": "procedure TTntMenuItem.AdvancedDrawItem(ACanvas: TCanvas; ARect: TRect;",
+      "native_bound": 9314287,
+      "native_chunks": [],
+      "native_sha256": "5e2aea0f556b34fb2fae58794cc8e64d19532952d76ab0c7de083a994d764835",
+      "size": 459,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.TTntMenuItem.AdvancedDrawItem",
+      "va": 9313828
+    },
+    {
+      "compiled_va": 4719880,
+      "declaration": "procedure TTntMenuItem.MeasureItem(ACanvas: TCanvas; var Width, Height: Integer);",
+      "native_bound": 9315336,
+      "native_chunks": [],
+      "native_sha256": "d594d8c18d5a330379703addfdc4078b07dcdefc114cdb3f32c479985152f213",
+      "size": 444,
+      "source_path": "pascal-fast-tnt-112/TntMenus.pas",
+      "symbol": "TntMenus.TTntMenuItem.MeasureItem",
+      "va": 9314892
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4741944,
+      "declaration": "procedure TTntSpeedButton.UpdateInternalGlyphList;",
+      "native_bound": 9331755,
+      "native_chunks": [
+        {
+          "end": 9331718,
+          "start": 9331652
+        }
+      ],
+      "native_names": [
+        "TntButtons.TTntSpeedButton.sub_008E63C4"
+      ],
+      "native_sha256": "e29c1c7cf4137c1941643d932cfa89fe968d5a70bab5b3a1f38371a53a9da6b5",
+      "open_bindings": [
+        {
+          "compiled": 4739348,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9329056,
+          "native_names": [],
+          "offset": 86
+        }
+      ],
+      "size": 103,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TTntSpeedButton.UpdateInternalGlyphList",
+      "va": 9331652
+    },
+    {
+      "compiled_va": 4742048,
+      "declaration": "procedure TTntSpeedButton.Paint;",
+      "native_bound": 9331784,
+      "native_chunks": [],
+      "native_names": [
+        "TntButtons.sub_008E642C"
+      ],
+      "native_sha256": "0ef49f4e4b91c2dfe50251168d1d2cb50622d53860c6a15850a7c3fb5212a930",
+      "open_bindings": [
+        {
+          "compiled": 4396616,
+          "compiled_names": [
+            "buttons.tspeedbutton.paint"
+          ],
+          "kind": "relative_branch",
+          "native": 4489976,
+          "native_names": [
+            "Buttons.sub_004482F8"
+          ],
+          "offset": 11
+        }
+      ],
+      "size": 28,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TTntSpeedButton.Paint",
+      "va": 9331756
+    },
+    {
+      "compiled_va": 4739840,
+      "declaration": "function TButtonGlyph_CreateButtonGlyph(Control: TControl; State: TButtonState): Integer;",
+      "native_bound": 9329612,
+      "native_chunks": [
+        {
+          "end": 9329612,
+          "start": 9329548
+        }
+      ],
+      "native_names": [
+        "TntButtons.sub_008E5B8C"
+      ],
+      "native_sha256": "e8ade45878776ce85d70f3f2d2654b1ac3b216eec2b46345178edb8cbc04b3a2",
+      "open_bindings": [
+        {
+          "compiled": 4739436,
+          "compiled_names": [
+            "tntbuttons.getbuttonglyph"
+          ],
+          "kind": "relative_branch",
+          "native": 9329144,
+          "native_names": [
+            "TntButtons.sub_008E59F8"
+          ],
+          "offset": 11
+        },
+        {
+          "compiled": 4739640,
+          "compiled_names": [
+            "tntbuttons.updateinternalglyphlist"
+          ],
+          "kind": "relative_branch",
+          "native": 9329348,
+          "native_names": [
+            "TntButtons.sub_008E5AC4"
+          ],
+          "offset": 51
+        }
+      ],
+      "size": 64,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TButtonGlyph_CreateButtonGlyph",
+      "va": 9329548
+    },
+    {
+      "compiled_va": 4739904,
+      "declaration": "procedure TButtonGlyph_DrawButtonGlyph(Control: TControl; Canvas: TCanvas; const GlyphPos: TPoint;",
+      "native_bound": 9329988,
+      "native_chunks": [
+        {
+          "end": 9329988,
+          "start": 9329612
+        }
+      ],
+      "native_names": [
+        "TntButtons.sub_008E5BCC"
+      ],
+      "native_sha256": "ba7ae11f715b117a178999627cf29e9cdba9a04ca79da1c81f3d6b7fb7d5246c",
+      "open_bindings": [
+        {
+          "compiled": 4739436,
+          "compiled_names": [
+            "tntbuttons.getbuttonglyph"
+          ],
+          "kind": "relative_branch",
+          "native": 9329144,
+          "native_names": [
+            "TntButtons.sub_008E59F8"
+          ],
+          "offset": 22
+        },
+        {
+          "compiled": 4739840,
+          "compiled_names": [
+            "tntbuttons.tbuttonglyph_createbuttonglyph"
+          ],
+          "kind": "relative_branch",
+          "native": 9329548,
+          "native_names": [
+            "TntButtons.sub_008E5B8C"
+          ],
+          "offset": 79
+        },
+        {
+          "compiled": 4467060,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 4591328,
+          "native_names": [
+            "Themes.TThemeServices.GetElementDetails"
+          ],
+          "offset": 189
+        }
+      ],
+      "size": 376,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TButtonGlyph_DrawButtonGlyph",
+      "va": 9329612
+    },
+    {
+      "compiled_va": 4741532,
+      "declaration": "function TButtonGlyph_Draw(Control: TControl; Canvas: TCanvas; const Client: TRect;",
+      "native_bound": 9331364,
+      "native_chunks": [],
+      "native_names": [
+        "TntButtons.sub_008E6228"
+      ],
+      "native_sha256": "8fe49300a86e7520a719a05ac2922a81c0b8da9a438e94766bc1ba8ea8198da1",
+      "open_bindings": [
+        {
+          "compiled": 4740664,
+          "compiled_names": [
+            "tntbuttons.tbuttonglyph_calcbuttonlayout"
+          ],
+          "kind": "relative_branch",
+          "native": 9330372,
+          "native_names": [
+            "TntButtons.sub_008E5EC4"
+          ],
+          "offset": 67
+        },
+        {
+          "compiled": 4739904,
+          "compiled_names": [
+            "tntbuttons.tbuttonglyph_drawbuttonglyph"
+          ],
+          "kind": "relative_branch",
+          "native": 9329612,
+          "native_names": [
+            "TntButtons.sub_008E5BCC"
+          ],
+          "offset": 87
+        },
+        {
+          "compiled": 4740280,
+          "compiled_names": [
+            "tntbuttons.tbuttonglyph_drawbuttontext"
+          ],
+          "kind": "relative_branch",
+          "native": 9329988,
+          "native_names": [
+            "TntButtons.sub_008E5D44"
+          ],
+          "offset": 111
+        }
+      ],
+      "size": 124,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TButtonGlyph_Draw",
+      "va": 9331240
+    },
+    {
+      "compiled_va": 4739640,
+      "declaration": "procedure UpdateInternalGlyphList(Control: TControl);",
+      "native_bound": 9329461,
+      "native_chunks": [
+        {
+          "end": 9329461,
+          "start": 9329348
+        }
+      ],
+      "native_names": [
+        "TntButtons.sub_008E5AC4"
+      ],
+      "native_sha256": "02d11708d20f569f86e77e7be0357b3c455a8c20cba7c5737e5910f9d30c3a94",
+      "open_bindings": [
+        {
+          "compiled": 4739756,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9329464,
+          "native_names": [],
+          "offset": 33
+        },
+        {
+          "compiled": 4739780,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9329488,
+          "native_names": [],
+          "offset": 59
+        },
+        {
+          "compiled": 4732440,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9327452,
+          "native_names": [],
+          "offset": 66
+        }
+      ],
+      "size": 113,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.UpdateInternalGlyphList",
+      "va": 9329348
+    },
+    {
+      "compiled_va": 4740664,
+      "declaration": "procedure TButtonGlyph_CalcButtonLayout(Control: TControl; DC: HDC; const Client: TRect;",
+      "native_bound": 9331237,
+      "native_chunks": [],
+      "native_names": [
+        "TntButtons.sub_008E5EC4"
+      ],
+      "native_sha256": "d51e9f2e347dc3eee7cde5a0c5fa3fedb4619d45e6f5022108799f7a03d900b1",
+      "open_bindings": [
+        {
+          "compiled": 4739436,
+          "compiled_names": [
+            "tntbuttons.getbuttonglyph"
+          ],
+          "kind": "relative_branch",
+          "native": 9329144,
+          "native_names": [
+            "TntButtons.sub_008E59F8"
+          ],
+          "offset": 27
+        },
+        {
+          "compiled": 4291776,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 184
+        },
+        {
+          "compiled": 4343596,
+          "compiled_names": [
+            "tntwindows.tnt_drawtextw"
+          ],
+          "kind": "relative_branch",
+          "native": 9256072,
+          "native_names": [
+            "_Unit445.sub_008D3C88"
+          ],
+          "offset": 239
+        },
+        {
+          "compiled": 4343596,
+          "compiled_names": [
+            "tntwindows.tnt_drawtextw"
+          ],
+          "kind": "relative_branch",
+          "native": 9256072,
+          "native_names": [
+            "_Unit445.sub_008D3C88"
+          ],
+          "offset": 279
+        },
+        {
+          "compiled": 4291776,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 317
+        }
+      ],
+      "size": 865,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TButtonGlyph_CalcButtonLayout",
+      "va": 9330372
+    }
+  ]
+}

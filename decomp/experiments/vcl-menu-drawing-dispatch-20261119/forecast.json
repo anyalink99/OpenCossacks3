@@ -1,0 +1,394 @@
+{
+  "bodies": [
+    {
+      "declaration": "function UniqueCommand: Word;",
+      "native_bound": 4722208,
+      "native_chunks": [
+        {
+          "end": 4722208,
+          "start": 4722176
+        }
+      ],
+      "native_sha256": "eaab613e39736f4d38f445ee1b14b06d3072b6b5dd3bf48715af6c8b337fd26a",
+      "open_bindings": [
+        [
+          "image_memory",
+          4565932,
+          9437292
+        ]
+      ],
+      "size": 32,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.UniqueCommand",
+      "va": 4722176
+    },
+    {
+      "declaration": "procedure TMenuItem.PopulateMenu;",
+      "native_bound": 4724563,
+      "native_chunks": [
+        {
+          "end": 4724563,
+          "start": 4724452
+        }
+      ],
+      "native_sha256": "3414dbe696078f992962c893d2921a11e0bcbb26681ecf331687f4fda7422ad2",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4471868,
+          4724424
+        ],
+        [
+          "image_memory",
+          4466860,
+          4719360
+        ]
+      ],
+      "size": 111,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.PopulateMenu",
+      "va": 4724452
+    },
+    {
+      "declaration": "function TMenuItem.GetHandle: HMENU;",
+      "native_bound": 4725149,
+      "native_chunks": [
+        {
+          "end": 4725149,
+          "start": 4725076
+        }
+      ],
+      "native_sha256": "3f4310eb86900bfc60b9d6c89f705881c0a103e7724c5ceec0baf2aad1abefb6",
+      "open_bindings": [
+        [
+          "image_memory",
+          4467600,
+          4720100
+        ],
+        [
+          "image_memory",
+          4558536,
+          9419932
+        ]
+      ],
+      "size": 73,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.GetHandle",
+      "va": 4725076
+    },
+    {
+      "declaration": "procedure TMenuItem.DefineProperties(Filer: TFiler);",
+      "native_bound": 4725194,
+      "native_chunks": [
+        {
+          "end": 4725194,
+          "start": 4725152
+        }
+      ],
+      "native_sha256": "77765219bc63be7b5ff332f6c52031d50b0bf75e66d090d647231c6f317e67c4",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4472008,
+          4724564
+        ],
+        [
+          "image_immediate",
+          4472648,
+          4725204
+        ]
+      ],
+      "size": 42,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.DefineProperties",
+      "va": 4725152
+    },
+    {
+      "declaration": "procedure TMenuItem.AdvancedDrawItem(ACanvas: TCanvas; ARect: TRect;",
+      "native_bound": 4730838,
+      "native_chunks": [
+        {
+          "end": 4730838,
+          "start": 4730532
+        }
+      ],
+      "native_sha256": "ba54abc33fb4955f32d0ba173405b905ccb5d65cbb42b81cf7bf7abb736f80d9",
+      "open_bindings": [
+        [
+          "image_memory",
+          4558716,
+          9420800
+        ],
+        [
+          "image_memory",
+          4559152,
+          9422908
+        ],
+        [
+          "image_memory",
+          4559420,
+          9424312
+        ]
+      ],
+      "size": 306,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.AdvancedDrawItem",
+      "va": 4730532
+    },
+    {
+      "declaration": "procedure TMenuItem.SetChildOrder(Child: TComponent; Order: Integer);",
+      "native_bound": 4732189,
+      "native_chunks": [
+        {
+          "end": 4732189,
+          "start": 4732160
+        }
+      ],
+      "native_sha256": "3dfad628f3b106d0ec35c9c5f91fe75ca36be85da718f594ac6b69497f28b49d",
+      "open_bindings": [
+        [
+          "image_memory",
+          4465556,
+          4718056
+        ]
+      ],
+      "size": 29,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetChildOrder",
+      "va": 4732160
+    },
+    {
+      "declaration": "procedure TMenuItem.UpdateItems;",
+      "native_bound": 4734377,
+      "native_chunks": [
+        {
+          "end": 4734377,
+          "start": 4734360
+        }
+      ],
+      "native_sha256": "78a6eaeb5cd2f4aca72b69adb9ba99db11be4b2422390ec173bd0a33e1769932",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4481700,
+          4734320
+        ]
+      ],
+      "size": 17,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.UpdateItems",
+      "va": 4734360
+    },
+    {
+      "declaration": "procedure TMenu.UpdateItems;",
+      "native_bound": 4737000,
+      "native_chunks": [
+        {
+          "end": 4737000,
+          "start": 4736976
+        }
+      ],
+      "native_sha256": "77fbdf672b6391b4ac7a130261fc648c033d612f30f22bfe5c3f5fb6db9c80f3",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4484272,
+          4736936
+        ]
+      ],
+      "size": 24,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.UpdateItems",
+      "va": 4736976
+    },
+    {
+      "declaration": "function TMenu.DispatchPopup(AHandle: HMENU): Boolean;",
+      "native_bound": 4737537,
+      "native_chunks": [
+        {
+          "end": 4737537,
+          "start": 4737340
+        }
+      ],
+      "native_sha256": "dc6c67eb98bab7986a85266f493a4ff206b8ba94a213a1316c9872b72b7455da",
+      "open_bindings": [
+        [
+          "image_memory",
+          4467600,
+          4720100
+        ],
+        [
+          "image_memory",
+          4559072,
+          9422508
+        ],
+        [
+          "relative_branch",
+          4472216,
+          4724772
+        ]
+      ],
+      "size": 197,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.DispatchPopup",
+      "va": 4737340
+    },
+    {
+      "declaration": "procedure TMenu.SetWindowHandle(Value: HWND);",
+      "native_bound": 4738932,
+      "native_chunks": [
+        {
+          "end": 4738932,
+          "start": 4738876
+        }
+      ],
+      "native_sha256": "ee129dbaae484e069dda7297ef79828de7f9222fb85ac7f2b1999e97d368a2e6",
+      "open_bindings": [
+        [
+          "image_memory",
+          4559432,
+          9424352
+        ],
+        [
+          "relative_branch",
+          4487372,
+          4740084
+        ]
+      ],
+      "size": 56,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.SetWindowHandle",
+      "va": 4738876
+    },
+    {
+      "declaration": "procedure TPopupList.Add(Popup: TPopupMenu);",
+      "native_bound": 4741930,
+      "native_chunks": [
+        {
+          "end": 4741930,
+          "start": 4741892
+        }
+      ],
+      "native_sha256": "174949231390496213f3ed38627b6d2fdcdeda1bcb3037492612d0cdde251404",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4487756,
+          4740468
+        ]
+      ],
+      "size": 38,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TPopupList.Add",
+      "va": 4741892
+    },
+    {
+      "declaration": "procedure TPopupMenu.SetBiDiModeFromPopupControl;",
+      "native_bound": 4742235,
+      "native_chunks": [
+        {
+          "end": 4742235,
+          "start": 4742164
+        }
+      ],
+      "native_sha256": "3569883036bd31a4c2678a6e2b1f3fed24071c3a34b9cae8d839f1b7e7201ea0",
+      "open_bindings": [
+        [
+          "image_memory",
+          4559072,
+          9422508
+        ],
+        [
+          "image_memory",
+          4559432,
+          9424352
+        ]
+      ],
+      "size": 71,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TPopupMenu.SetBiDiModeFromPopupControl",
+      "va": 4742164
+    },
+    {
+      "declaration": "function TPopupMenu.UseRightToLeftAlignment: Boolean;",
+      "native_bound": 4742309,
+      "native_chunks": [
+        {
+          "end": 4742309,
+          "start": 4742236
+        }
+      ],
+      "native_sha256": "e41e349a1b9e632f78fec6442f268b97c1e87abfae41b283fec00140b5d60a2c",
+      "open_bindings": [
+        [
+          "image_memory",
+          4559072,
+          9422508
+        ],
+        [
+          "image_memory",
+          4559432,
+          9424352
+        ]
+      ],
+      "size": 73,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TPopupMenu.UseRightToLeftAlignment",
+      "va": 4742236
+    },
+    {
+      "declaration": "procedure DrawMenuItem(MenuItem: TMenuItem; ACanvas: TCanvas; ARect: TRect;",
+      "native_bound": 4742782,
+      "native_chunks": [
+        {
+          "end": 4742782,
+          "start": 4742552
+        }
+      ],
+      "native_sha256": "a5e85a7e669a05904ba92acee42f54d32dfde325c5d089273348005cbe9f89b7",
+      "open_bindings": [
+        [
+          "image_memory",
+          4466860,
+          4719360
+        ],
+        [
+          "image_memory",
+          4558716,
+          9420800
+        ],
+        [
+          "image_memory",
+          4559152,
+          9422908
+        ]
+      ],
+      "size": 230,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.DrawMenuItem",
+      "va": 4742552
+    },
+    {
+      "declaration": "function GetHotkey(const Text: string): string;",
+      "native_bound": 4743035,
+      "native_chunks": [
+        {
+          "end": 4743035,
+          "start": 4742936
+        }
+      ],
+      "native_sha256": "20dbf1c679b45fa1f8ab62a4b87349549c5e71ca6888dbbc64475a12aa8ab154",
+      "open_bindings": [
+        [
+          "image_memory",
+          4559408,
+          9424268
+        ]
+      ],
+      "size": 99,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.GetHotkey",
+      "va": 4742936
+    }
+  ]
+}

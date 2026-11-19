@@ -1,0 +1,448 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4664976,
+      "declaration": "destructor TTntFileStream.Destroy;",
+      "native_bound": 9262021,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.TTntFileStream.Destroy"
+      ],
+      "native_sha256": "21320dfa067562619ede212515bf43b7af61bbf7529582297b778d9e71f614af",
+      "open_bindings": [],
+      "size": 37,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntFileStream.Destroy",
+      "va": 9261984
+    },
+    {
+      "compiled_va": 4667984,
+      "declaration": "function TTntStringList.AddObject(const S: WideString; AObject: TObject): Integer;",
+      "native_bound": 9265089,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.sub_008D5F60"
+      ],
+      "native_sha256": "1d13309a5c7e0c1526196349c463fd0e0a9e355db4d0e529f1d3d5f942b6f6cb",
+      "open_bindings": [
+        {
+          "compiled": 4751956,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420536,
+          "native_names": [],
+          "offset": 58
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 67
+        }
+      ],
+      "size": 97,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.AddObject",
+      "va": 9264992
+    },
+    {
+      "compiled_va": 4667880,
+      "declaration": "destructor TTntStringList.Destroy;",
+      "native_bound": 9264978,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.TTntStringList.Destroy"
+      ],
+      "native_sha256": "38132ed23146ba05b69cd9af0effde31bb16c3eb966c0c02516e085706bdf2d0",
+      "open_bindings": [
+        {
+          "compiled": 4671312,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9268320,
+          "native_names": [],
+          "offset": 53
+        },
+        {
+          "compiled": 4214240,
+          "compiled_names": [
+            "system.@finalizearray"
+          ],
+          "kind": "relative_branch",
+          "native": 4219504,
+          "native_names": [],
+          "offset": 58
+        }
+      ],
+      "size": 90,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.Destroy",
+      "va": 9264888
+    },
+    {
+      "compiled_va": 4669320,
+      "declaration": "procedure TTntStringList.PutObject(Index: Integer; AObject: TObject);",
+      "native_bound": 9266392,
+      "native_chunks": [
+        {
+          "end": 9266392,
+          "start": 9266328
+        }
+      ],
+      "native_names": [
+        "TntClasses.sub_008D6498"
+      ],
+      "native_sha256": "600bee09ad7edf73f62957d8cd28e4b71c15fb67211b535f7d537d8850e63761",
+      "open_bindings": [
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 29
+        }
+      ],
+      "size": 64,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.PutObject",
+      "va": 9266328
+    },
+    {
+      "compiled_va": 4668140,
+      "declaration": "procedure TTntStringList.Clear;",
+      "native_bound": 9265210,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.sub_008D5FFC"
+      ],
+      "native_sha256": "680b6f0eff522595788cd8f72098a5937c8add2e3ef630a461a3843b7e2ee275",
+      "open_bindings": [
+        {
+          "compiled": 4671312,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9268320,
+          "native_names": [],
+          "offset": 27
+        },
+        {
+          "compiled": 4214240,
+          "compiled_names": [
+            "system.@finalizearray"
+          ],
+          "kind": "relative_branch",
+          "native": 4219504,
+          "native_names": [],
+          "offset": 32
+        }
+      ],
+      "size": 62,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.Clear",
+      "va": 9265148
+    },
+    {
+      "compiled_va": 4668560,
+      "declaration": "function TTntStringList.Get(Index: Integer): WideString;",
+      "native_bound": 9265618,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.sub_008D61A0"
+      ],
+      "native_sha256": "97c93ef0d096365daedda4700bb550c9790349b121eefa0a70baccabec22d71b",
+      "open_bindings": [
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 29
+        }
+      ],
+      "size": 50,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.Get",
+      "va": 9265568
+    },
+    {
+      "compiled_va": 4668620,
+      "declaration": "function TTntStringList.GetObject(Index: Integer): TObject;",
+      "native_bound": 9265668,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.sub_008D61DC"
+      ],
+      "native_sha256": "a303b85b39dbc8c1ccc5101b14fddcc860d5ecdd799ac75567b40db763aef39f",
+      "open_bindings": [
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 17
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 26
+        }
+      ],
+      "size": 40,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.GetObject",
+      "va": 9265628
+    },
+    {
+      "compiled_va": 4668204,
+      "declaration": "procedure TTntStringList.Delete(Index: Integer);",
+      "native_bound": 9265317,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.sub_008D603C"
+      ],
+      "native_sha256": "c4e05911555ffb9eb3ae3354b96033984439c134241181032780b3bd7fc0eba3",
+      "open_bindings": [
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 17
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 26
+        },
+        {
+          "compiled": 4671312,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9268320,
+          "native_names": [],
+          "offset": 48
+        }
+      ],
+      "size": 105,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.Delete",
+      "va": 9265212
+    },
+    {
+      "compiled_va": 4669228,
+      "declaration": "procedure TTntStringList.Put(Index: Integer; const S: WideString);",
+      "native_bound": 9266327,
+      "native_chunks": [
+        {
+          "end": 9266327,
+          "start": 9266236
+        }
+      ],
+      "native_names": [
+        "TntClasses.sub_008D643C"
+      ],
+      "native_sha256": "ec8e0a9a3897269cb565ba5137ff45aaf82f38b1bcdae1b3b2d59465017c7c10",
+      "open_bindings": [
+        {
+          "compiled": 4752164,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421276,
+          "native_names": [],
+          "offset": 17
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 26
+        },
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 41
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 50
+        }
+      ],
+      "size": 91,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.Put",
+      "va": 9266236
+    },
+    {
+      "compiled_va": 4669024,
+      "declaration": "procedure TTntStringList.InsertObject(Index: Integer; const S: WideString;",
+      "native_bound": 9266114,
+      "native_chunks": [
+        {
+          "end": 9266114,
+          "start": 9266032
+        }
+      ],
+      "native_names": [
+        "TntClasses.sub_008D6370"
+      ],
+      "native_sha256": "04488c7ec60f25dcec790db01b78b8750e89a8c9507a7103a48c1efa9dae3350",
+      "open_bindings": [
+        {
+          "compiled": 4752164,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421276,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 29
+        },
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 44
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 53
+        }
+      ],
+      "size": 82,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.InsertObject",
+      "va": 9266032
+    },
+    {
+      "compiled_va": 4668312,
+      "declaration": "procedure TTntStringList.Exchange(Index1, Index2: Integer);",
+      "native_bound": 9265412,
+      "native_chunks": [],
+      "native_names": [
+        "TntClasses.sub_008D60A8"
+      ],
+      "native_sha256": "0dd6fa3fcfd8c0e91d557725c6ba073df537e5f35f8d5d4eb1e8a75461341742",
+      "open_bindings": [
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 29
+        },
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 44
+        },
+        {
+          "compiled": 4672988,
+          "compiled_names": [],
+          "kind": "relative_branch",
+          "native": 9269996,
+          "native_names": [
+            "TntWideStrings.sub_008D72EC"
+          ],
+          "offset": 53
+        },
+        {
+          "compiled": 4668404,
+          "compiled_names": [
+            "tntclasses.ttntstringlist.exchangeitems"
+          ],
+          "kind": "relative_branch",
+          "native": 9265412,
+          "native_names": [
+            "TntClasses.sub_008D6104"
+          ],
+          "offset": 74
+        }
+      ],
+      "size": 92,
+      "source_path": "pascal-fast-tnt-112/TntClasses.pas",
+      "symbol": "TntClasses.TTntStringList.Exchange",
+      "va": 9265320
+    }
+  ]
+}

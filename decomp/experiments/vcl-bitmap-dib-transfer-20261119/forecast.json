@@ -1,0 +1,32 @@
+{
+  "bodies": [
+    {
+      "symbol": "Graphics.TBitmap.GetScanLine",
+      "va": 4421488,
+      "size": 102,
+      "native_chunks": [
+        {
+          "start": 4421488,
+          "end": 4421590
+        }
+      ],
+      "native_sha256": "db693a16510b6e52ac56a580ed8d87aba6e26ca981869dd0ce6dd66a388ae1c7",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "function TBitmap.GetScanLine(Row: Integer): Pointer;"
+    },
+    {
+      "symbol": "Graphics.TBitmap.LoadFromResourceName",
+      "va": 4422636,
+      "size": 95,
+      "native_chunks": [
+        {
+          "start": 4422636,
+          "end": 4422731
+        }
+      ],
+      "native_sha256": "01024835fad00de6c8e08aff18791f86cba7053747b58634ca38453ce8dc44f9",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "procedure TBitmap.LoadFromResourceName(Instance: THandle; const ResName: string);"
+    }
+  ]
+}

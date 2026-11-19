@@ -1,0 +1,269 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4703004,
+          9300012
+        ],
+        [
+          4703332,
+          9300340
+        ]
+      ],
+      "compiled_va": 4703028,
+      "declaration": "function TTntListBoxStrings.Get(Index: Integer): WideString;",
+      "native_bound": 9300339,
+      "native_chunks": [
+        {
+          "end": 9300327,
+          "start": 9300036
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.sub_008DE844"
+      ],
+      "native_sha256": "71e829b02b24860ed74576e87b73a3bcdd6c9ac21ddc9ec9b5cf729ccd283ada",
+      "open_bindings": [
+        {
+          "compiled": 4702996,
+          "compiled_names": [
+            "tntstdctrls.ttntlistboxstrings.getlistbox"
+          ],
+          "kind": "relative_branch",
+          "native": 9300004,
+          "native_names": [
+            "TntStdCtrls.sub_008DE824"
+          ],
+          "offset": 39
+        },
+        {
+          "compiled": 4702996,
+          "compiled_names": [
+            "tntstdctrls.ttntlistboxstrings.getlistbox"
+          ],
+          "kind": "relative_branch",
+          "native": 9300004,
+          "native_names": [
+            "TntStdCtrls.sub_008DE824"
+          ],
+          "offset": 61
+        },
+        {
+          "compiled": 4702996,
+          "compiled_names": [
+            "tntstdctrls.ttntlistboxstrings.getlistbox"
+          ],
+          "kind": "relative_branch",
+          "native": 9300004,
+          "native_names": [
+            "TntStdCtrls.sub_008DE824"
+          ],
+          "offset": 112
+        },
+        {
+          "compiled": 4752576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 136
+        },
+        {
+          "compiled": 4219112,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 141
+        },
+        {
+          "compiled": 4672872,
+          "compiled_names": [
+            "tntwidestrings.twidestrings.error"
+          ],
+          "kind": "relative_branch",
+          "native": 9269880,
+          "native_names": [
+            "TntWideStrings.sub_008D7278"
+          ],
+          "offset": 165
+        },
+        {
+          "compiled": 4702996,
+          "compiled_names": [
+            "tntstdctrls.ttntlistboxstrings.getlistbox"
+          ],
+          "kind": "relative_branch",
+          "native": 9300004,
+          "native_names": [
+            "TntStdCtrls.sub_008DE824"
+          ],
+          "offset": 205
+        }
+      ],
+      "size": 303,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntListBoxStrings.Get",
+      "va": 9300036
+    },
+    {
+      "anchors": [
+        [
+          4703536,
+          9300544
+        ],
+        [
+          4703940,
+          9300948
+        ]
+      ],
+      "compiled_va": 4703736,
+      "declaration": "procedure TTntListBoxStrings.Insert(Index: Integer; const S: WideString);",
+      "native_bound": 9300948,
+      "native_chunks": [],
+      "native_names": [
+        "TntStdCtrls.sub_008DEB08"
+      ],
+      "native_sha256": "cbfebe1b7ea2910a062eb8bfb58cdf72fc5623a0c7b351ca34411b5e00ca28a3",
+      "open_bindings": [
+        {
+          "compiled": 4702996,
+          "compiled_names": [
+            "tntstdctrls.ttntlistboxstrings.getlistbox"
+          ],
+          "kind": "relative_branch",
+          "native": 9300004,
+          "native_names": [
+            "TntStdCtrls.sub_008DE824"
+          ],
+          "offset": 36
+        },
+        {
+          "compiled": 4702996,
+          "compiled_names": [
+            "tntstdctrls.ttntlistboxstrings.getlistbox"
+          ],
+          "kind": "relative_branch",
+          "native": 9300004,
+          "native_names": [
+            "TntStdCtrls.sub_008DE824"
+          ],
+          "offset": 58
+        },
+        {
+          "compiled": 4702996,
+          "compiled_names": [
+            "tntstdctrls.ttntlistboxstrings.getlistbox"
+          ],
+          "kind": "relative_branch",
+          "native": 9300004,
+          "native_names": [
+            "TntStdCtrls.sub_008DE824"
+          ],
+          "offset": 111
+        },
+        {
+          "compiled": 4751952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420512,
+          "native_names": [],
+          "offset": 134
+        },
+        {
+          "compiled": 4219112,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 139
+        },
+        {
+          "compiled": 4286988,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4334232,
+          "native_names": [],
+          "offset": 149
+        }
+      ],
+      "size": 204,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntListBoxStrings.Insert",
+      "va": 9300744
+    },
+    {
+      "compiled_va": 4727280,
+      "declaration": "procedure TTntCustomHintWindow.CMTextChanged(var Message: TMessage);",
+      "native_bound": 9322436,
+      "native_chunks": [],
+      "native_names": [
+        "TntControls.TTntCustomHintWindow.CMTextChanged"
+      ],
+      "native_sha256": "2c73df9d680190c0f730f4b8918176aede4a1fdcbbe4218ccae9776268d95179",
+      "open_bindings": [
+        {
+          "compiled": 4727056,
+          "compiled_names": [
+            "tntcontrols.ttntcustomhintwindow.getcaption"
+          ],
+          "kind": "relative_branch",
+          "native": 9322068,
+          "native_names": [
+            "TntControls.sub_008E3E54"
+          ],
+          "offset": 39
+        },
+        {
+          "compiled": 4660108,
+          "compiled_names": [
+            "tntgraphics.widecanvastextwidth"
+          ],
+          "kind": "relative_branch",
+          "native": 9257116,
+          "native_names": [
+            "_Unit447.sub_008D409C"
+          ],
+          "offset": 53
+        },
+        {
+          "compiled": 4727056,
+          "compiled_names": [
+            "tntcontrols.ttntcustomhintwindow.getcaption"
+          ],
+          "kind": "relative_branch",
+          "native": 9322068,
+          "native_names": [
+            "TntControls.sub_008E3E54"
+          ],
+          "offset": 75
+        },
+        {
+          "compiled": 4660136,
+          "compiled_names": [
+            "tntgraphics.widecanvastextheight"
+          ],
+          "kind": "relative_branch",
+          "native": 9257144,
+          "native_names": [
+            "_Unit447.sub_008D40B8"
+          ],
+          "offset": 89
+        }
+      ],
+      "size": 144,
+      "source_path": "pascal-fast-tnt-112/TntControls.pas",
+      "symbol": "TntControls.TTntCustomHintWindow.CMTextChanged",
+      "va": 9322292
+    }
+  ]
+}
