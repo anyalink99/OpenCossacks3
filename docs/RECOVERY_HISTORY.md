@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены Delphi ScktComp обработчики событий, активации и завершения работы компонентов. [Доказательства](../decomp/experiments/scktcomp-activation-and-events-20261120/README.md).
+
 20 ноября 2026. Подключены Delphi Classes процедуры синхронизации и поиска компонентов. [Доказательства](../decomp/experiments/classes-threads-and-global-components-20261120/README.md).
 
 20 ноября 2026. Подключены Delphi Classes процедуры RTTI, чтения компонентов и обработки ошибок. [Доказательства](../decomp/experiments/classes-property-and-reader-20261120/README.md).
