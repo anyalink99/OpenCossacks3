@@ -112,3 +112,28 @@ python decomp/experiments/native-index-audit-20261116/physical/inventory.py --ou
 python decomp/experiments/semantic-coverage-map/build.py .local/residual-input --physical .local/residual-physical --omit-residual-audit
 PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/audit_residual.py .local/residual-input/ranges.csv .local/residual-physical .local/residual-input/report.json --map-evidence .local/residual-input/evidence.json
 ```
+
+### Повторный проход по CODE
+
+Ещё **329 732 байта** получили назначение. За два локальных прохода Unknown уменьшился с **1 639 039 до 653 177 байт** (с 28,42% до 11,32% EXE).
+
+| Что уточнено | Байт | Основание |
+| --- | ---: | --- |
+| Уже ограниченные тела | 124 528 | Переопределённые слоты VMT, имена и типы классов, несколько согласованных исходных совпадений для анонимных IDR units. |
+| Новые полные тела | 154 412 | 1 203 тела. Включены 112 thunk-функций Winsock, сверенных с индексами, записями указателей и вызовом резолвера. CFG поддерживает ограниченные таблицы переходов и дополнительные формы Delphi SEH. |
+| Первые базовые блоки | 4 787 | 285 входов, независимо подтверждённых вызовом, VMT или таблицей, в том числе таблицами published-методов. Остальная часть этих функций сохраняет отдельный статус. |
+| Области `_TEXT` JPEG 6b и zlib 1.0.4 | 16 196 | Размеры и SHA-256 совпадают с закреплёнными доказательствами побайтового воспроизведения C-объектов. JPEG относится к рендеру, zlib — к сериализации и архивам. |
+| Данные внутри CODE | 29 809 | RTTI, строки, значения с установленным размером чтения, имена экспорта Winsock и выравнивание. Для 7 814 байт AnsiString сверены релокация в инструкции, статический `StrRec`, длина и терминатор. |
+
+Например, тело SynEdit по VA `[0x8B59C8, 0x8B7E7C)` занимает 9 396 байт и относится к библиотекам Delphi и компонентам. Внутри подтверждены девять рамок исключений и четыре таблицы переходов. Для тела `OSWAnimatedSprite` по VA `[0x7F5474, 0x7F63B8)` проверка распознала ложные совпадения с кодами переходов внутри строк, на которые ссылаются декодированные инструкции.
+
+[Аудит второго прохода](audit_followup.py) и [интервалы с основаниями](residual-followup-native.json) воспроизводятся на той же физической описи:
+
+```powershell
+python decomp/experiments/semantic-coverage-map/build.py .local/residual-followup-input --physical .local/residual-physical --omit-residual-followup
+PATH_TO_PYTHON decomp/experiments/semantic-coverage-map/audit_followup.py .local/residual-followup-input/ranges.csv .local/residual-physical .local/residual-followup-input/report.json --map-evidence .local/residual-followup-input/evidence.json
+```
+
+В полном отчёте `deferred_entries` перечисляет адреса, основания и причины, по которым очередное тело не принято. Возможные внешние переходы записаны парами «адрес инструкции — адрес назначения». Точный остаток Unknown можно выгрузить из `ranges.csv` по категории «Неизвестная область».
+
+Остаток целиком внутри CODE. У **269 655 байт** уже есть границы тела и ещё нет подтверждённой подсистемы. У **382 982 байт** остаются открытыми границы кода или формат данных. Ещё **540 байт** составляют нулевые интервалы с неизвестной ролью.

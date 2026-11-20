@@ -8,7 +8,9 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_EAX
 
 from audit_unknown import incoming
 from build import ROOT
-from residual_units import class_context, evidence_for_class, unit_aliases, unit_category
+from residual_operands import bounded_jump_table, delphi_string_literal
+from residual_units import class_context, contextual_aliases, evidence_for_class, unit_aliases, unit_category
+from residual_seh import recognized_frames
 from verify_terrain_borders import sha
 
 sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
@@ -85,18 +87,48 @@ def typed_accessors(image, types):
     return roots
 
 
-def cfg_extent(image, start, upper, entries, known_calls, protected_data, handlers):
+def entry_block(image, start, upper, protected):
+    """An entry witness can bound the first block even when later edges stay open."""
     raw = image.read(start, upper - start)
-    try:
-        seh = finally_layout(image.pe, raw, start, upper, handlers) if b'\x64\xff\x30' in raw else None
-    except (ValueError, KeyError):
-        return None, 'unrecognized_finally'
+    end = start
+    for ins in image.decoder.disasm(raw, start):
+        if (ins.address != end or any(at in protected for at in range(ins.address, ins.address + ins.size))
+                or ins.mnemonic in ('ud2', 'ud2b', 'int3', 'hlt')):
+            break
+        end += ins.size
+        if any(ins.group(group) for group in (capstone.CS_GRP_CALL, capstone.CS_GRP_JUMP,
+                capstone.CS_GRP_BRANCH_RELATIVE, capstone.CS_GRP_RET, capstone.CS_GRP_INT)):
+            return end
+    return start
+
+
+def cfg_extent(image, start, upper, entries, known_calls, protected_data, handlers, *,
+               extended=False, catch_runtime=None):
+    raw = image.read(start, upper - start)
+    expected_end = None
+    if extended:
+        frames = recognized_frames(image, raw, start, handlers, catch_runtime)
+    else:
+        try:
+            seh = finally_layout(image.pe, raw, start, upper, handlers) if b'\x64\xff\x30' in raw else None
+        except (ValueError, KeyError):
+            return None, 'unrecognized_finally'
+        frames = []
+        if seh:
+            expected_end = seh['end']
+            frames = [dict(seh, resume=seh['handler'] + 5, unlink=seh['cleanup'] - 13,
+                           relocation_slots=[seh['registration'] + 4, seh['cleanup'] - 4])]
     pending = deque([start])
-    if seh:
-        pending.extend([seh['handler'], seh['continuation']])
-    seh_edges = {seh['handler'], seh['continuation']} if seh else set()
-    fs = set(seh['fs_instructions']) if seh else set()
+    thunks = {frame['handler']: frame for frame in frames}
+    seh_edges = {frame[key] for frame in frames for key in ('handler', 'continuation', 'resume')}
+    pending.extend(sorted(seh_edges))
+    fs = {address for frame in frames for address in frame['fs_instructions']}
     defined = {}
+    by_end = {}
+    inline_tables = []
+    table_relocations = set()
+    guarded_dispatches = set()
+    branch_targets = set()
     exits = []
     direct = set()
     indirect = 0
@@ -111,11 +143,14 @@ def cfg_extent(image, start, upper, entries, known_calls, protected_data, handle
             return None, 'branch_into_another_entry'
         if address in protected_data:
             return None, 'branch_into_verified_data'
+        if any(lo <= address < hi for lo, hi in inline_tables):
+            return None, 'branch_into_switch_table'
         offset = address - start
         ins = next(imap.disasm(raw[offset:offset + 15], address, count=1), None)
         if ins is None:
             return None, 'invalid_instruction'
-        defined[address] = ins.size
+        defined[address] = ins
+        by_end[address + ins.size] = ins
         allowed_segment = address in fs or bytes(ins.bytes) in (b'\xa5', b'\xf3\xa5')
         if not allowed_segment and any(o.type == X86_OP_MEM and o.mem.segment for o in ins.operands):
             return None, 'unsupported_segment_or_seh'
@@ -142,43 +177,89 @@ def cfg_extent(image, start, upper, entries, known_calls, protected_data, handle
                 return None, 'unwitnessed_indirect_call'
         elif ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_BRANCH_RELATIVE):
             if len(ins.operands) != 1 or ins.operands[0].type != X86_OP_IMM:
-                return None, 'indirect_branch'
+                guard = by_end.get(address)
+                compare = by_end.get(guard.address) if guard else None
+                if not extended or not compare or ins.mnemonic != 'jmp':
+                    return None, 'indirect_branch'
+                allowed = lambda va: start <= va < upper and va not in protected_data
+                table = bounded_jump_table(image, (compare, guard, ins), 2, allowed)
+                if not table:
+                    return None, 'indirect_branch'
+                lo, hi, targets = table
+                if (lo != address + ins.size or hi > upper
+                        or any(at in entries or at in protected_data for at in range(lo, hi))):
+                    return None, 'unsupported_inline_switch_layout'
+                inline_tables.append((lo, hi))
+                table_relocations.add(ins.address + ins.disp_offset)
+                table_relocations.update(range(lo, hi, 4))
+                guarded_dispatches.update((guard.address, address))
+                branch_targets.update(targets)
+                pending.extend(targets)
+                continue
             target = ins.operands[0].imm
             if ins.mnemonic == 'jmp':
-                if seh and address == seh['handler'] and target == seh['runtime']:
-                    # The checked Delphi thunk re-enters at its second jump.
-                    pending.append(address + ins.size)
+                if address in thunks and target == thunks[address]['runtime']:
                     continue
                 if not start <= target < upper and target in known_calls:
                     exits.append(address)
                     continue
+            branch_targets.add(target)
             pending.append(target)
             if ins.mnemonic == 'jmp':
                 continue
         pending.append(address + ins.size)
+    if guarded_dispatches & (branch_targets | seh_edges | {start}):
+        return None, 'switch_guard_bypassed'
     end = start
-    for address, size in sorted(defined.items()):
+    ordered = [(address, ins.size) for address, ins in defined.items()]
+    ordered.extend((lo, hi - lo) for lo, hi in inline_tables)
+    for address, size in sorted(ordered):
         if address != end:
             return None, 'uncovered_or_overlapping_instructions'
         end += size
     if not exits or any(start < target < end for target in direct):
         return None, 'no_exit_or_call_into_body'
-    if seh and (end != seh['end'] or not fs.issubset(defined)):
+    if (expected_end is not None and end != expected_end) or not fs.issubset(defined):
         return None, 'partial_finally'
-    authorized = {seh['registration'] + 4, seh['cleanup'] - 4} if seh else set()
+    for frame in frames:
+        if any(frame[key] not in defined for key in ('registration', 'unlink', 'cleanup',
+                                                     'handler', 'continuation', 'resume')):
+            return None, 'partial_finally'
+    authorized = {slot for frame in frames for slot in frame['relocation_slots']}
+    authorized.update(table_relocations)
+    literals = []
+    if extended:
+        def literal_candidate(address, width):
+            row = image.row(address)
+            return (row and row[6] == 'delphi_string_candidates' and address + width <= row[1]
+                    and not any(at in entries for at in range(address, address + width)))
+
+        for ins in defined.values():
+            if literal := delphi_string_literal(image, ins, literal_candidate):
+                literals.append(literal[:2])
     return dict(end=end, instructions=len(defined), direct=sorted(direct), indirect=indirect,
-                exits=sorted(exits), finally_slots=sorted(authorized)), None
+                exits=sorted(exits), finally_slots=sorted(authorized), switch_tables=inline_tables,
+                literals=sorted(set(literals))), None
 
 
-def discover_code(image, metadata, idr, prior, types, structures, wrapper):
+def discover_code(image, metadata, idr, prior, types, structures, wrapper, *, extended=False,
+                  catch_runtime=None, more_entries=(), unit_routines=(), installed=None,
+                  additional_call_targets=(), published_methods=()):
     classes, class_records, units_by_vmt, slots = class_context(image, metadata, types)
-    aliases = unit_aliases(idr, classes, units_by_vmt, prior)
+    aliases = (contextual_aliases(image, idr, prior, classes, class_records, units_by_vmt,
+                                  slots, installed or {})
+               if extended else unit_aliases(idr, classes, units_by_vmt, prior))
     calls = bounded_calls(image)
     callbacks = callback_table(image)
     accessors = typed_accessors(image, types)
+    startup = dict(unit_routines)
+    published = defaultdict(list)
+    for address, owner, name, table in published_methods:
+        published[address].append((owner, name, table))
+    witnessed_roots = set(calls) | set(slots) | set(callbacks) | set(accessors) | set(startup) | set(published)
     gap_roots = {}
     no_category = 0
-    for root in sorted(set(calls) | set(slots) | set(callbacks) | set(accessors)):
+    for root in sorted(witnessed_roots):
         gap = image.gap(root)
         if not gap or gap[2] != 'CODE':
             continue
@@ -193,54 +274,69 @@ def discover_code(image, metadata, idr, prior, types, structures, wrapper):
             elif (group := unit_category(parts[0], prior)) != 'unknown':
                 evidence.append((group, 'Named IDR unit ' + parts[0]))
             if len(parts) >= 3:
-                found = evidence_for_class(parts[1], classes, units_by_vmt, prior)
+                found = evidence_for_class(parts[1], classes, units_by_vmt, prior, extended)
                 if found:
                     evidence.append((found[0], 'IDR method on ' + parts[1]))
         for vmt, site in sorted(slots.get(root, ())):
             owner = class_records[vmt]['name']
-            found = evidence_for_class(owner, classes, units_by_vmt, prior)
+            found = evidence_for_class(owner, classes, units_by_vmt, prior, extended)
             if found:
                 evidence.append((found[0], f'{owner} VMT slot at {site:#x}'))
         for unit, name, prop, kind, site in accessors.get(root, ()):
-            found = evidence_for_class(name, classes, units_by_vmt, prior)
+            found = evidence_for_class(name, classes, units_by_vmt, prior, extended)
             category = found[0] if found else unit_category(unit, prior)
             if category != 'unknown':
                 evidence.append((category, f'{unit}.{name}.{prop}.{kind} at {site:#x}'))
+        for owner, name, table in published.get(root, ()):
+            found = evidence_for_class(owner, classes, units_by_vmt, prior, extended)
+            if found:
+                evidence.append((found[0], f'{owner}.{name} published method table at {table:#x}'))
+        if root in startup and not evidence:
+            # The linker table proves the entry and role. Keep the same unit
+            # category if it is known; otherwise it is Delphi unit startup.
+            evidence.append(('rtl_vcl', startup[root]))
         if not evidence or len({row[0] for row in evidence}) != 1:
             no_category += 1
             continue
         gap_roots[root] = (gap[1], evidence)
-    all_roots = set(calls) | set(slots) | set(callbacks) | set(accessors) | set(idr)
+    all_roots = witnessed_roots | set(idr)
     all_roots.update(item['address'] for item in metadata['entrypoints'])
+    all_roots.update(startup)
+    all_roots.update(more_entries)
     data_starts = set()
     protected_data = set()
     for lo, hi, _, _ in structures:
         data_starts.add(lo)
         protected_data.update(range(lo, hi))
     barriers = sorted(all_roots | data_starts)
-    known_calls = set(calls) | set(slots) | set(callbacks) | set(accessors)
+    known_calls = set(witnessed_roots)
+    known_calls.update(additional_call_targets)
     known_calls.update(owner for start, _, owner in image.code if start == owner)
     handlers = native_finally_handlers(image.pe)
     bodies = {}
     origins = Counter()
-    deferred = Counter()
+    rejected = {}
     for root, (limit, evidence) in gap_roots.items():
         if root in protected_data:
-            deferred['entry_overlaps_verified_data'] += 1
+            rejected[root] = 'entry_overlaps_verified_data'
             continue
         next_barrier = bisect_right(barriers, root)
         upper = min(limit, root + 65536, barriers[next_barrier] if next_barrier < len(barriers) else limit)
-        shape, why = cfg_extent(image, root, upper, all_roots, known_calls, protected_data, handlers)
+        shape, why = cfg_extent(image, root, upper, all_roots, known_calls, protected_data, handlers,
+                                extended=extended, catch_runtime=catch_runtime)
         if why:
-            deferred[why] += 1
+            rejected[root] = why
             continue
         end = shape['end']
+        if evidence[0][1].startswith('Delphi startup table') and end - root > 96:
+            rejected[root] = 'startup_unit_without_category'
+            continue
         if any(at in protected_data for at in range(root, end)):
-            deferred['body_overlaps_verified_data'] += 1
+            rejected[root] = 'body_overlaps_verified_data'
             continue
         if any(site not in shape['finally_slots'] for at in range(root + 1, end)
                for site in image.references.get(at, ())):
-            deferred['independent_pointer_into_body'] += 1
+            rejected[root] = 'independent_pointer_into_body'
             continue
         group, basis = evidence[0]
         section = image.row(root)[4]
@@ -249,11 +345,27 @@ def discover_code(image, metadata, idr, prior, types, structures, wrapper):
         bodies[root] = dict(shape, start=root, category=group, basis=basis, symbol=names,
                             offset=offset, section=section, sha256=sha(image.read(root, end - root)))
     spans = [(lo, hi) for lo, hi, _ in image.code]
+    spans.extend((lo, hi) for lo, hi, _, kind in structures if kind == 'verified_thunk')
+    witnessed_blocks = {}
+    if extended:
+        for root in sorted(witnessed_roots):
+            gap = image.gap(root)
+            if not gap or gap[2] != 'CODE' or root in protected_data:
+                continue
+            index = bisect_right(barriers, root)
+            upper = min(gap[1], root + 768, barriers[index] if index < len(barriers) else gap[1])
+            end = entry_block(image, root, upper, protected_data)
+            if end > root and not any(image.references.get(at) for at in range(root + 1, end)):
+                witnessed_blocks[root] = end
+        spans.extend(witnessed_blocks.items())
     noncode = []
-    for lo, hi in sorted([(a, b) for a, b, _, _ in structures] +
+    for lo, hi in sorted([(a, b) for a, b, _, kind in structures
+                          if kind not in {'verified_thunk', 'c_library_text'}] +
                          [(a, b) for a, b, _, kind in wrapper if kind != 'pe_wrapper_bootstrap'] +
-                         [(a, b) for a, b, _, _, _, _, kind in image.rows
-                          if kind in {'vmt_metadata', 'data_sections'}]):
+                         [span for body in bodies.values() for span in body['literals']] +
+                         [(a, b) for a, b, _, owner, _, category, kind in image.rows
+                          if kind in {'vmt_metadata', 'data_sections'}
+                          or (extended and owner is None and category == 'Данные')]):
         if noncode and lo <= noncode[-1][1]:
             noncode[-1] = (noncode[-1][0], max(hi, noncode[-1][1]))
         else:
@@ -262,12 +374,35 @@ def discover_code(image, metadata, idr, prior, types, structures, wrapper):
     accepted = []
     for root, body in bodies.items():
         if conflicts[root]:
-            deferred['possible_external_branch_into_interior'] += 1
+            rejected[root] = 'possible_external_branch_into_interior'
             continue
         accepted.append(body)
         origins['Steam callbacks' if root in callbacks else 'Other CODE'] += body['end'] - root
-    return accepted, dict(roots=len(gap_roots), no_category=no_category,
-                          callback_entries=len(callbacks), bytes_by_origin=origins,
-                          deferred=deferred, dismissed_raw_edges=dismissed,
-                          sample_conflicts=[(hex(root), hits) for root, hits in list(conflicts.items())[:20]
-                                            if hits])
+    blocks = []
+    if extended:
+        accepted_roots = {row['start'] for row in accepted}
+        accepted_spans = [(row['start'], row['end']) for row in accepted]
+        candidates = {}
+        for root, (_, evidence) in gap_roots.items():
+            if root in accepted_roots or root in protected_data or evidence[0][1].startswith('Delphi startup table'):
+                continue
+            end = witnessed_blocks.get(root, root)
+            if end == root or any(a < end and root < b for a, b in accepted_spans):
+                continue
+            category, basis = evidence[0]
+            candidates[root] = dict(end=end, category=category, basis=basis)
+        edge_conflicts, _ = incoming(image.pe, candidates, image.relocations, spans, noncode)
+        for start, row in candidates.items():
+            if not edge_conflicts.get(start):
+                blocks.append((start, row['end'], row['category'],
+                               'Witnessed entry block: ' + row['basis'], 'native_entry_block'))
+    graph = dict(roots=len(gap_roots), no_category=no_category,
+                 callback_entries=len(callbacks), bytes_by_origin=origins,
+                 deferred=Counter(rejected.values()), dismissed_raw_edges=dismissed,
+                 sample_conflicts=[(hex(root), hits) for root, hits in list(conflicts.items())[:20] if hits])
+    if extended:
+        graph['deferred_entries'] = [
+            dict(start=root, gap_end=gap_roots[root][0], category=gap_roots[root][1][0][0],
+                 basis=gap_roots[root][1][0][1], reason=reason, branches=conflicts.get(root, []))
+            for root, reason in sorted(rejected.items())]
+    return accepted, graph, blocks

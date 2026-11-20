@@ -89,7 +89,16 @@ def decoded_extent(decoder, raw, start, known_entries):
 
 def incoming(pe, ranges, highlow, existing_spans, noncode_spans=()):
     starts = sorted(ranges)
-    spans = sorted(existing_spans + [(start, ranges[start]['end']) for start in starts])
+    spans = list(existing_spans)
+    for start in starts:
+        at = start
+        for lo, hi in sorted(ranges[start].get('switch_tables', ())):
+            if at < lo:
+                spans.append((at, lo))
+            at = hi
+        if at < ranges[start]['end']:
+            spans.append((at, ranges[start]['end']))
+    spans.sort()
     span_starts = [start for start, _ in spans]
     noncode_starts = [start for start, _ in noncode_spans]
     sheet = {}

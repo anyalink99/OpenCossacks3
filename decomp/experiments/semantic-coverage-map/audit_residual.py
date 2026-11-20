@@ -75,7 +75,7 @@ def main():
     entries = set(idr) | {row['address'] for row in metadata['entrypoints']} | {r['va'] for r in catalogue}
     owners, aliases, _ = owner_attribution(image, idr, metadata, types, prior, installed, library)
     wrapper = bind_layout(image)
-    bodies, graph = discover_code(image, metadata, idr, prior, types, structures, wrapper)
+    bodies, graph, _ = discover_code(image, metadata, idr, prior, types, structures, wrapper)
     for a, b, owner in image.code:
         row = image.row(a)
         if row[4] == '.bind' and row[5] == SCHEMA['unknown'][0] and wrapper[2][0] <= a < b <= wrapper[2][1]:

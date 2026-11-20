@@ -25,6 +25,19 @@ def published_methods(image, cls):
     return table, cursor
 
 
+def published_entries(image, metadata):
+    for cls in metadata['classes']:
+        if image.relocations.get(cls['vmt'] - 76) != cls['vmt']:
+            continue
+        try:
+            span = published_methods(image, cls)
+        except ValueError:
+            continue
+        if span:
+            for method in cls['methods']:
+                yield method['address'], cls['name'], method['name'], span[0]
+
+
 def published_fields(image, cls, known_classes):
     fields = cls['fields']
     table = image.relocations.get(cls['vmt'] - 56)
@@ -164,7 +177,7 @@ def class_type_info(image, address, name, pos, classes, candidates):
     return pos, f'{unit.decode()}.{name.decode()} TypeInfo ({count} properties)'
 
 
-def type_extent(image, pointer, kind, name, pos, classes, candidates):
+def type_extent(image, pointer, kind, name, pos, classes, candidates, methods):
     if kind in (10, 11, 12):  # tkLString, tkWString, tkVariant
         return pos, name.decode()
     if kind in (1, 2, 9):  # tkInteger, tkChar, tkWChar
@@ -192,6 +205,23 @@ def type_extent(image, pointer, kind, name, pos, classes, candidates):
             return pos + 5, name.decode()
     elif kind == 7:  # tkClass
         return class_type_info(image, pointer + 4, name, pos, classes, candidates)
+    elif kind == 8 and methods:  # tkMethod
+        method, count = image.read(pos, 2)
+        if method > 7 or count > 48:
+            return
+        cursor = pos + 2
+        for _ in range(count):
+            if image.read(cursor, 1)[0] & ~0x3F:
+                return
+            param, cursor = image.short_string(cursor + 1)
+            data_type, cursor = image.short_string(cursor)
+            if not IDENTIFIER.fullmatch(param) or (data_type and not TYPE_NAME.fullmatch(data_type)):
+                return
+        if method in (1, 5, 7):
+            result, cursor = image.short_string(cursor)
+            if not TYPE_NAME.fullmatch(result):
+                return
+        return cursor, name.decode()
     elif kind in (13, 14):  # tkArray, tkRecord
         size, count = struct.unpack('<II', image.read(pos, 8))
         if not 0 < size <= 0x1000000 or not 0 < count <= 0x10000:
@@ -224,7 +254,7 @@ def type_extent(image, pointer, kind, name, pos, classes, candidates):
                 return end, unit.decode() + '.' + name.decode()
 
 
-def type_info(image, metadata):
+def type_info(image, metadata, *, methods=False):
     candidates = {}
     for pointer, target in image.relocations.items():
         if target != pointer + 4:
@@ -246,7 +276,7 @@ def type_info(image, metadata):
         if not any(source != pointer for source in sources):
             continue
         try:
-            span = type_extent(image, pointer, kind, name, pos, classes, candidates)
+            span = type_extent(image, pointer, kind, name, pos, classes, candidates, methods)
         except ValueError:
             continue
         if span:

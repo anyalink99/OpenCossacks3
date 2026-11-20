@@ -36,11 +36,27 @@ def direct_targets(image, candidate_spans):
     return hits
 
 
-def alignment(image, entries):
+def alignment(image, entries, records=()):
     terminal = {}
     fill = []
+    record_starts = {start for start, _, _, _ in records}
+    record_ends = {end for _, end, _, _ in records}
+    if records:
+        # The physical inventory groups intervening bytes in one gap. Split
+        # it at independently bounded records before checking the filler.
+        boundaries = sorted(record_starts | record_ends)
+        gaps = []
+        for lo, hi, section in image.gaps:
+            j = bisect_right(boundaries, lo)
+            while j < len(boundaries) and boundaries[j] < hi:
+                gaps.append((lo, boundaries[j], section))
+                lo = boundaries[j]
+                j += 1
+            gaps.append((lo, hi, section))
+    else:
+        gaps = image.gaps
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-    for lo, hi, section in image.gaps:
+    for lo, hi, section in gaps:
         n = hi - lo
         if section != 'CODE' or n not in ALIGNMENT_BYTES or hi % 4 or n != -lo % 4:
             continue
@@ -50,7 +66,13 @@ def alignment(image, entries):
         if any(x in entries or x in image.references or x in image.relocations for x in range(lo, hi)):
             continue
         previous, following = image.span(lo - 1), image.span(hi)
-        if not previous or previous[1] != lo or not following or following[0] != hi or following[2] != hi:
+        starts_body = following and following[0] == hi and following[2] == hi
+        if not starts_body and hi not in record_starts:
+            continue
+        if lo in record_ends:
+            fill.append((lo, hi))
+            continue
+        if not previous or previous[1] != lo:
             continue
         start, end, _ = previous
         if (start, end) not in terminal:
@@ -63,7 +85,8 @@ def alignment(image, entries):
     hits = direct_targets(image, fill)
     for lo, hi in fill:
         if lo not in hits:
-            yield (lo, hi, 'Four-byte function alignment', 'alignment_padding')
+            label = 'Four-byte record alignment' if lo in record_ends or hi in record_starts else 'Four-byte function alignment'
+            yield (lo, hi, label, 'alignment_padding')
 
 
 def import_thunk(image, address):
@@ -142,3 +165,55 @@ def unit_startup_table(image, idr):
     if len(witnessed) >= 50:
         yield (start, table + entries * 8, f'Delphi unit startup table ({entries} entries)',
                'delphi_unit_table')
+
+
+def unit_startup_entries(image, idr):
+    for start, end, _, _ in unit_startup_table(image, idr):
+        for index, at in enumerate(range(start + 8, end, 8)):
+            for j, role in enumerate(('initialization', 'finalization')):
+                slot = at + 4 * j
+                if slot in image.relocations:
+                    yield image.relocations[slot], f'Delphi startup table: unit {index} {role} at {slot:#x}'
+
+
+def winsock_records(image):
+    """Independent pointer-table bounds for the lazy Winsock export loader."""
+    resolver = image.span(0x5AEAD8)
+    if not resolver or resolver[0] != 0x5AEAD8:
+        return [], []
+    instructions = {ins.address: ins for ins in image.instructions(*resolver[:2])}
+    checks = [(0x5AEAF6, 'lea', 'eax, [eax + eax*2]'), (0x5AEAF9, 'lea', 'ebx, [eax*4 + 0x8f730c]'),
+              (0x5AEB4A, 'mov', 'eax, dword ptr [ebx + 8]'), (0x5AEB4D, 'push', 'eax'),
+              (0x5AEB54, 'call', '0x4082bc'), (0x5AEB5B, 'mov', 'eax, dword ptr [ebx + 4]')]
+    if (any(at not in instructions or (instructions[at].mnemonic, instructions[at].op_str) != (mn, op)
+            for at, mn, op in checks)
+            or import_thunk(image, 0x4082BC) != ('kernel32.dll', 'GetProcAddress')):
+        return [], []
+    bodies, names = [], []
+    bss = next(s for s in image.pe.sections if s.Name.rstrip(b'\0') == b'BSS')
+    bss_at = image.base + bss.VirtualAddress
+    for n in range(112):
+        record = 0x8F730C + n * 12
+        thunk, cell, address = (image.relocations.get(record + i) for i in (0, 4, 8))
+        if (thunk != 0x5ADD48 + n * 16 or not cell or cell % 4
+                or not bss_at <= cell < bss_at + bss.Misc_VirtualSize or not address):
+            return [], []
+        block = image.read(thunk, 16)
+        gap = image.gap(address)
+        if (block[0] != 0xB8 or int.from_bytes(block[1:5], 'little') != n or block[5] != 0xE8
+                or thunk + 10 + int.from_bytes(block[6:10], 'little', signed=True) != resolver[0]
+                or block[10:] != b'\xff\xe0\xc3\x8d\x40\x00' or not gap):
+            return [], []
+        payload = image.read(address, min(161, gap[1] - address))
+        stop = payload.find(b'\0')
+        if stop <= 0 or not SYMBOL.fullmatch(payload[:stop].rstrip(b' ')):
+            return [], []
+        name = payload[:stop].decode()
+        names.append((address, address + stop + 1, 'Winsock DLL export: ' + name,
+                      'dynamic_export_name'))
+        bodies.append((thunk, thunk + 12, name, record))
+    table_end = 0x8F730C + len(bodies) * 12
+    if image.read(table_end, 12) != bytes(12) or any(
+            table_end + at in image.relocations for at in (0, 4, 8)):
+        return [], []
+    return bodies, names

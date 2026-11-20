@@ -265,8 +265,8 @@ def batch_records(blob, summary):
     return bodies, data
 
 
-def residual_records(blob, summary):
-    report = read(HERE / 'residual-native.json')
+def residual_records(blob, summary, filename):
+    report = read(HERE / filename)
     if report['input_sha256']['decomp/game/cossacks.exe'] != summary['binary_sha256']:
         raise ValueError('Residual evidence is for a different EXE')
     section = next(s for s in summary['sections'] if s['name'] == 'CODE')
@@ -286,7 +286,8 @@ def residual_records(blob, summary):
         owners[va] = (category, basis)
     data = []
     for lo, hi, category, name, kind in report['data']:
-        if not 0 <= lo < hi <= len(blob) or category not in {'data', 'pe_services'}:
+        if (not 0 <= lo < hi <= len(blob) or category not in SCHEMA
+                or category in {'unknown', 'api'}):
             raise ValueError(f'Invalid residual data evidence at file offset {lo:#x}')
         data.append((lo, hi, name, 'Native layout: ' + name, kind, category))
     for lo, hi in report['padding']:
@@ -296,7 +297,8 @@ def residual_records(blob, summary):
     return bodies, owners, data
 
 
-def produce(physical, output, snapshot=None, *, include_batch=True, include_residual=True):
+def produce(physical, output, snapshot=None, *, include_batch=True, include_residual=True,
+            include_followup=True):
     summary, owners = (read(physical / n) for n in ('summary.json', 'owners.json'))
     for path, digest in summary['input_sha256'].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
@@ -320,9 +322,16 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
         supplemental.extend(more_bodies)
         observed_data.extend(more_data)
         if include_residual:
-            more_bodies, owner_categories, more_data = residual_records(blob, summary)
+            more_bodies, owner_categories, more_data = residual_records(blob, summary, 'residual-native.json')
             supplemental.extend(more_bodies)
             observed_data.extend(more_data)
+            if include_followup:
+                more_bodies, more_owners, more_data = residual_records(blob, summary, 'residual-followup-native.json')
+                if owner_categories.keys() & more_owners.keys():
+                    raise ValueError('Overlapping owner attributions between residual audits')
+                owner_categories.update(more_owners)
+                supplemental.extend(more_bodies)
+                observed_data.extend(more_data)
     observed_data.sort()
     if any(a[1] > b[0] for a, b in zip(observed_data, observed_data[1:])):
         raise ValueError('Overlapping semantic data evidence')
@@ -478,6 +487,7 @@ if __name__ == '__main__':
     parser.add_argument('--accepted-base', help='Accepted Git revision for daily coverage reuse')
     parser.add_argument('--omit-native-batch', action='store_true', help='Recreate the input map for the native batch audit')
     parser.add_argument('--omit-residual-audit', action='store_true', help='Recreate the input map for the residual audit')
+    parser.add_argument('--omit-residual-followup', action='store_true', help='Recreate the input map for the follow-up audit')
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -485,5 +495,6 @@ if __name__ == '__main__':
         if not args.physical:
             subprocess.run([sys.executable,str(EXP/'native-index-audit-20261116/physical/inventory.py'),'--output',tmp],check=True)
         produce(physical,args.output,args.snapshot,include_batch=not args.omit_native_batch,
-                include_residual=not args.omit_residual_audit)
+                include_residual=not args.omit_residual_audit,
+                include_followup=not args.omit_residual_followup)
     build_history(args.output.resolve(), args.accepted_base)
