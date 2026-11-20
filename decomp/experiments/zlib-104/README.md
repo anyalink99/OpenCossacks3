@@ -283,3 +283,35 @@ python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_fixed_stack.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
 ```
+
+## Стек `huft_build` и цели вызовов `tr_static_init`
+
+В `huft_build` профиль BCC32 с `-Ov` воспроизводит границы и типы инструкций
+Indy на всём интервале до `inflate_trees_bits`. Из 39 различающихся байтов один
+входит в относительный вызов `inflate_trees_free`. Обе цели подтверждены по
+`PUBDEF`. Из оставшихся 38 один меняет размер кадра с `0x59c` у Indy на
+`0x5a0` у BCC32, а 37 относятся к смещениям операндов относительно `EBP`.
+
+Indy использует `[ebp-0x58]` сперва для указателя на `c[j]` в цикле дополнения
+счётчиков длин, затем для указателя на `c[k]` при построении таблиц. BCC32
+выделяет второму указателю `[ebp-0x5c]`, сдвигая остальные затронутые слоты на
+четыре байта. В каждой из 37 инструкций остальные байты совпадают. Проба
+`-Oe` дала те же машинные байты и кадр `0x5a0`. Историческая причина совместного использования
+слота остаётся открытой. [Руководство Borland C++ 5, раздел Global register allocation](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_5_Users_Guide_1997.pdf)
+
+В `tr_static_init` два отличающихся байта находятся в полях относительных
+вызовов. Имена статических целей подтверждает отдельный листинг `bcc32 -S`.
+Проверка декодирует вызовы и сравнивает тела целей до `ret`, включая границы
+внутренних переходов.
+
+| Вызов в `_TEXT` | Цель | Адрес Indy / BCC32 в `_TEXT` | Проверка тела |
+| --- | --- | --- | --- |
+| `+0x2b8` | `gen_codes` | `+0x92c` / `+0x926` | 195 байт, совпали с учётом одного вызова той же `bi_reverse` |
+| `+0x2db` | `bi_reverse` | `+0x2db0` / `+0x2d97` | 55 байт, полное совпадение |
+
+Все 772 байта `tr_static_init` совпадают после сверки этих двух относительных
+вызовов. [Отчёт с инструкциями и целями](huft-calls-comparison.json)
+
+```powershell
+python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_huft_calls.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
+```

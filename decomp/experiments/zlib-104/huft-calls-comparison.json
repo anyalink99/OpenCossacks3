@@ -1,0 +1,447 @@
+{
+  "bc50_archive_sha256": "4b11deed8d1266c26744fc38047d68a00a1b6607549a92285deea336e70b7745",
+  "compiler_sha256": "30740914bef525244166b5920cb404f27b3f7ef875c091f1088d8b47ac491ee5",
+  "edited_source_sha256": {
+    "deflate.c": "6563b93cbde0061fc59aa02af805e894652b8e158dfe36ad2b308fb808c4b1bc",
+    "inflate.c": "cf632180b0b7ed0afde9a71423b29a04e66518f6b5c603698bddb6b1166bd5c1",
+    "zutil.h": "678c8f227366fc4b1f8c44db77fd61ac1108443d8320fd4417ea915365d745e9"
+  },
+  "flags": [
+    "-3",
+    "-a1",
+    "-pr",
+    "-O",
+    "-r-",
+    "-k-",
+    "-d",
+    "-OS",
+    "-Ov"
+  ],
+  "huft_build": {
+    "built_frame": 1440,
+    "changed_bytes": {
+      "EBP displacement": 37,
+      "call to @inflate_trees_free": 1,
+      "frame reservation": 1
+    },
+    "indy_frame": 1436,
+    "instructions": [
+      {
+        "built": "add esp, 0xfffffa60",
+        "byte_offsets": [
+          5
+        ],
+        "indy": "add esp, 0xfffffa64",
+        "kind": "frame reservation",
+        "offset": 3
+      },
+      {
+        "built": "lea eax, [ebp - 0xa4]",
+        "byte_offsets": [
+          21
+        ],
+        "indy": "lea eax, [ebp - 0xa0]",
+        "kind": "EBP displacement",
+        "offset": 19
+      },
+      {
+        "built": "inc dword ptr [ebp + eax*4 - 0xa4]",
+        "byte_offsets": [
+          220
+        ],
+        "indy": "inc dword ptr [ebp + eax*4 - 0xa0]",
+        "kind": "EBP displacement",
+        "offset": 217
+      },
+      {
+        "built": "mov edx, dword ptr [ebp - 0xa4]",
+        "byte_offsets": [
+          235
+        ],
+        "indy": "mov edx, dword ptr [ebp - 0xa0]",
+        "kind": "EBP displacement",
+        "offset": 233
+      },
+      {
+        "built": "lea eax, [ebp - 0xa0]",
+        "byte_offsets": [
+          270
+        ],
+        "indy": "lea eax, [ebp - 0x9c]",
+        "kind": "EBP displacement",
+        "offset": 268
+      },
+      {
+        "built": "lea ecx, [ebp - 0x68]",
+        "byte_offsets": [
+          339
+        ],
+        "indy": "lea ecx, [ebp - 0x64]",
+        "kind": "EBP displacement",
+        "offset": 337
+      },
+      {
+        "built": "lea eax, [ebp + edx*4 - 0xa4]",
+        "byte_offsets": [
+          411
+        ],
+        "indy": "lea eax, [ebp + edx*4 - 0xa0]",
+        "kind": "EBP displacement",
+        "offset": 408
+      },
+      {
+        "built": "sub eax, dword ptr [ebp + ecx*4 - 0xa4]",
+        "byte_offsets": [
+          478
+        ],
+        "indy": "sub eax, dword ptr [ebp + ecx*4 - 0xa0]",
+        "kind": "EBP displacement",
+        "offset": 475
+      },
+      {
+        "built": "add dword ptr [ebp + edx*4 - 0xa4], ecx",
+        "byte_offsets": [
+          508
+        ],
+        "indy": "add dword ptr [ebp + edx*4 - 0xa0], ecx",
+        "kind": "EBP displacement",
+        "offset": 505
+      },
+      {
+        "built": "mov dword ptr [ebp - 0x59c], eax",
+        "byte_offsets": [
+          519
+        ],
+        "indy": "mov dword ptr [ebp - 0x598], eax",
+        "kind": "EBP displacement",
+        "offset": 517
+      },
+      {
+        "built": "lea edx, [ebp - 0xa0]",
+        "byte_offsets": [
+          525
+        ],
+        "indy": "lea edx, [ebp - 0x9c]",
+        "kind": "EBP displacement",
+        "offset": 523
+      },
+      {
+        "built": "lea ecx, [ebp - 0x598]",
+        "byte_offsets": [
+          534
+        ],
+        "indy": "lea ecx, [ebp - 0x594]",
+        "kind": "EBP displacement",
+        "offset": 532
+      },
+      {
+        "built": "mov ecx, dword ptr [ebp + eax*4 - 0x5a0]",
+        "byte_offsets": [
+          605
+        ],
+        "indy": "mov ecx, dword ptr [ebp + eax*4 - 0x59c]",
+        "kind": "EBP displacement",
+        "offset": 602
+      },
+      {
+        "built": "inc dword ptr [ebp + eax*4 - 0x5a0]",
+        "byte_offsets": [
+          612
+        ],
+        "indy": "inc dword ptr [ebp + eax*4 - 0x59c]",
+        "kind": "EBP displacement",
+        "offset": 609
+      },
+      {
+        "built": "mov dword ptr [ebp + ecx*4 - 0x560], eax",
+        "byte_offsets": [
+          622
+        ],
+        "indy": "mov dword ptr [ebp + ecx*4 - 0x55c], eax",
+        "kind": "EBP displacement",
+        "offset": 619
+      },
+      {
+        "built": "lea eax, [ebp - 0x560]",
+        "byte_offsets": [
+          641
+        ],
+        "indy": "lea eax, [ebp - 0x55c]",
+        "kind": "EBP displacement",
+        "offset": 639
+      },
+      {
+        "built": "mov dword ptr [ebp - 0x5a0], ecx",
+        "byte_offsets": [
+          650
+        ],
+        "indy": "mov dword ptr [ebp - 0x59c], ecx",
+        "kind": "EBP displacement",
+        "offset": 648
+      },
+      {
+        "built": "mov dword ptr [ebp - 0xe0], eax",
+        "byte_offsets": [
+          678
+        ],
+        "indy": "mov dword ptr [ebp - 0xdc], eax",
+        "kind": "EBP displacement",
+        "offset": 676
+      },
+      {
+        "built": "lea edx, [ebp + eax*4 - 0xa4]",
+        "byte_offsets": [
+          696
+        ],
+        "indy": "lea edx, [ebp + eax*4 - 0xa0]",
+        "kind": "EBP displacement",
+        "offset": 693
+      },
+      {
+        "built": "mov dword ptr [ebp - 0x5c], edx",
+        "byte_offsets": [
+          702
+        ],
+        "indy": "mov dword ptr [ebp - 0x58], edx",
+        "kind": "EBP displacement",
+        "offset": 700
+      },
+      {
+        "built": "mov eax, dword ptr [ebp - 0x5c]",
+        "byte_offsets": [
+          717
+        ],
+        "indy": "mov eax, dword ptr [ebp - 0x58]",
+        "kind": "EBP displacement",
+        "offset": 715
+      },
+      {
+        "built": "lea eax, [ebp + ecx*4 - 0x5a0]",
+        "byte_offsets": [
+          734
+        ],
+        "indy": "lea eax, [ebp + ecx*4 - 0x59c]",
+        "kind": "EBP displacement",
+        "offset": 731
+      },
+      {
+        "built": "mov dword ptr [ebp - 0x64], eax",
+        "byte_offsets": [
+          740
+        ],
+        "indy": "mov dword ptr [ebp - 0x60], eax",
+        "kind": "EBP displacement",
+        "offset": 738
+      },
+      {
+        "built": "lea ecx, [ebp + edx*4 - 0xe0]",
+        "byte_offsets": [
+          747
+        ],
+        "indy": "lea ecx, [ebp + edx*4 - 0xdc]",
+        "kind": "EBP displacement",
+        "offset": 744
+      },
+      {
+        "built": "mov dword ptr [ebp - 0x60], ecx",
+        "byte_offsets": [
+          753
+        ],
+        "indy": "mov dword ptr [ebp - 0x5c], ecx",
+        "kind": "EBP displacement",
+        "offset": 751
+      },
+      {
+        "built": "add dword ptr [ebp - 0x64], 4",
+        "byte_offsets": [
+          764
+        ],
+        "indy": "add dword ptr [ebp - 0x60], 4",
+        "kind": "EBP displacement",
+        "offset": 762
+      },
+      {
+        "built": "add dword ptr [ebp - 0x60], 4",
+        "byte_offsets": [
+          768
+        ],
+        "indy": "add dword ptr [ebp - 0x5c], 4",
+        "kind": "EBP displacement",
+        "offset": 766
+      },
+      {
+        "built": "lea edx, [ebp - 0xa4]",
+        "byte_offsets": [
+          848
+        ],
+        "indy": "lea edx, [ebp - 0xa0]",
+        "kind": "EBP displacement",
+        "offset": 846
+      },
+      {
+        "built": "mov eax, dword ptr [ebp - 0xe0]",
+        "byte_offsets": [
+          955
+        ],
+        "indy": "mov eax, dword ptr [ebp - 0xdc]",
+        "kind": "EBP displacement",
+        "offset": 953
+      },
+      {
+        "built": "call 0x8f4",
+        "byte_offsets": [
+          960
+        ],
+        "indy": "call 0x900",
+        "kind": "call to @inflate_trees_free",
+        "offset": 959
+      },
+      {
+        "built": "mov ecx, dword ptr [ebp - 0x60]",
+        "byte_offsets": [
+          1004
+        ],
+        "indy": "mov ecx, dword ptr [ebp - 0x5c]",
+        "kind": "EBP displacement",
+        "offset": 1002
+      },
+      {
+        "built": "mov edx, dword ptr [ebp - 0x64]",
+        "byte_offsets": [
+          1018
+        ],
+        "indy": "mov edx, dword ptr [ebp - 0x60]",
+        "kind": "EBP displacement",
+        "offset": 1016
+      },
+      {
+        "built": "mov edx, dword ptr [ebp - 0x60]",
+        "byte_offsets": [
+          1058
+        ],
+        "indy": "mov edx, dword ptr [ebp - 0x5c]",
+        "kind": "EBP displacement",
+        "offset": 1056
+      },
+      {
+        "built": "lea eax, [ebp - 0x560]",
+        "byte_offsets": [
+          1110
+        ],
+        "indy": "lea eax, [ebp - 0x55c]",
+        "kind": "EBP displacement",
+        "offset": 1108
+      },
+      {
+        "built": "lea ecx, [ebp + edx*4 - 0x5a0]",
+        "byte_offsets": [
+          1324
+        ],
+        "indy": "lea ecx, [ebp + edx*4 - 0x59c]",
+        "kind": "EBP displacement",
+        "offset": 1321
+      },
+      {
+        "built": "mov dword ptr [ebp - 0x64], ecx",
+        "byte_offsets": [
+          1330
+        ],
+        "indy": "mov dword ptr [ebp - 0x60], ecx",
+        "kind": "EBP displacement",
+        "offset": 1328
+      },
+      {
+        "built": "add dword ptr [ebp - 0x64], -4",
+        "byte_offsets": [
+          1338
+        ],
+        "indy": "add dword ptr [ebp - 0x60], -4",
+        "kind": "EBP displacement",
+        "offset": 1336
+      },
+      {
+        "built": "mov eax, dword ptr [ebp - 0x64]",
+        "byte_offsets": [
+          1359
+        ],
+        "indy": "mov eax, dword ptr [ebp - 0x60]",
+        "kind": "EBP displacement",
+        "offset": 1357
+      },
+      {
+        "built": "add dword ptr [ebp - 0x5c], 4",
+        "byte_offsets": [
+          1387
+        ],
+        "indy": "add dword ptr [ebp - 0x58], 4",
+        "kind": "EBP displacement",
+        "offset": 1385
+      }
+    ],
+    "shared_slot_sites": {
+      "first_loop": [
+        415,
+        426,
+        451
+      ],
+      "later_loop": [
+        700,
+        715,
+        1385
+      ]
+    }
+  },
+  "indy_archive_sha256": "459e8b7c6df3adb208c222452e455c63b0f4c2cc0927414f03a4561ef171658d",
+  "register_allocation_probe": {
+    "flags": [
+      "-3",
+      "-a1",
+      "-pr",
+      "-O",
+      "-r-",
+      "-k-",
+      "-d",
+      "-OS",
+      "-Ov",
+      "-Oe"
+    ],
+    "frame": 1440,
+    "same_instruction_bytes": true
+  },
+  "trees": {
+    "callees": {
+      "bi_reverse": {
+        "body_size": 55,
+        "built_entry": 11671,
+        "calls_to_bi_reverse": [],
+        "indy_entry": 11696
+      },
+      "gen_codes": {
+        "body_size": 195,
+        "built_entry": 2342,
+        "calls_to_bi_reverse": [
+          159
+        ],
+        "indy_entry": 2348
+      }
+    },
+    "prefix_differences": [
+      {
+        "byte_offsets": [
+          697
+        ],
+        "call_offset": 696,
+        "symbol": "gen_codes"
+      },
+      {
+        "byte_offsets": [
+          732
+        ],
+        "call_offset": 731,
+        "symbol": "bi_reverse"
+      }
+    ],
+    "prefix_size": 772
+  },
+  "zlib_archive_sha256": "0f1f1d1f16bd076253998cb6b6bf98dae1d19171dd2c42c886bc8f6d6bf437bd"
+}
