@@ -532,7 +532,8 @@
     "decomp/experiments/xgroup-extra-20261116/proof.json": "decomp/experiments/xgroup-extra-20261116/verify.py",
     "decomp/experiments/xgroup-ops-20261116/proof.json": "decomp/experiments/xgroup-ops-20261116/verify.py",
     "decomp/experiments/xgroup-remove-20261116/proof.json": "decomp/experiments/xgroup-remove-20261116/verify.py",
-    "decomp/experiments/xgroup-tail-20261116/proof.json": "decomp/experiments/xgroup-tail-20261116/verify.py"
+    "decomp/experiments/xgroup-tail-20261116/proof.json": "decomp/experiments/xgroup-tail-20261116/verify.py",
+    "decomp/experiments/zlib-104/proof.json": "decomp/experiments/zlib-104/verify.py"
   },
   "experiments": [
     "decomp/experiments/3ds-import-49/edit-demo.json",
@@ -1061,7 +1062,8 @@
     "decomp/experiments/xgroup-extra-20261116/proof.json",
     "decomp/experiments/xgroup-ops-20261116/proof.json",
     "decomp/experiments/xgroup-remove-20261116/proof.json",
-    "decomp/experiments/xgroup-tail-20261116/proof.json"
+    "decomp/experiments/xgroup-tail-20261116/proof.json",
+    "decomp/experiments/zlib-104/proof.json"
   ],
   "functions": [
     {
@@ -54970,6 +54972,280 @@
         ]
       ],
       "va": 4813580
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4814692,
+          4814702
+        ]
+      ],
+      "va": 4814692
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4814704,
+          4814712
+        ]
+      ],
+      "va": 4814704
+    },
+    {
+      "indexed_ranges": [
+        [
+          4814712,
+          4814793
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4814712,
+          4814806
+        ]
+      ],
+      "va": 4814712
+    },
+    {
+      "indexed_ranges": [
+        [
+          4814808,
+          4814889
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4814808,
+          4814902
+        ]
+      ],
+      "va": 4814808
+    },
+    {
+      "indexed_ranges": [
+        [
+          4814904,
+          4814988
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4814904,
+          4814988
+        ]
+      ],
+      "va": 4814904
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4814988,
+          4815006
+        ]
+      ],
+      "va": 4814988
+    },
+    {
+      "indexed_ranges": [
+        [
+          4815008,
+          4815121
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815008,
+          4815121
+        ]
+      ],
+      "va": 4815008
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815132,
+          4815412
+        ]
+      ],
+      "va": 4815132
+    },
+    {
+      "indexed_ranges": [
+        [
+          4815412,
+          4815436
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815412,
+          4815436
+        ]
+      ],
+      "va": 4815412
+    },
+    {
+      "indexed_ranges": [
+        [
+          4815436,
+          4815579
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815436,
+          4815579
+        ]
+      ],
+      "va": 4815436
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815580,
+          4815618
+        ]
+      ],
+      "va": 4815580
+    },
+    {
+      "indexed_ranges": [
+        [
+          4815620,
+          4815707
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815620,
+          4815707
+        ]
+      ],
+      "va": 4815620
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815716,
+          4815780
+        ]
+      ],
+      "va": 4815716
+    },
+    {
+      "indexed_ranges": [
+        [
+          4815780,
+          4815940
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815780,
+          4815940
+        ]
+      ],
+      "va": 4815780
+    },
+    {
+      "indexed_ranges": [
+        [
+          4815940,
+          4815964
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815940,
+          4815964
+        ]
+      ],
+      "va": 4815940
+    },
+    {
+      "indexed_ranges": [
+        [
+          4815964,
+          4816167
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/zlib-104/proof.json",
+        "recovered/project.json:set517"
+      ],
+      "ranges": [
+        [
+          4815964,
+          4816167
+        ]
+      ],
+      "va": 4815964
     },
     {
       "indexed_ranges": [
@@ -235744,11 +236020,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.667255871866885,
-    "full_proved_bytes": 1288108,
-    "indexed_bytes": 1188930,
-    "outside_index_bytes": 99178,
-    "unique_bodies": 12644,
-    "unique_indexed_bodies": 11595
+    "byte_percentage": 39.700619699738894,
+    "full_proved_bytes": 1289552,
+    "indexed_bytes": 1189930,
+    "outside_index_bytes": 99622,
+    "unique_bodies": 12660,
+    "unique_indexed_bodies": 11605
   }
 }
