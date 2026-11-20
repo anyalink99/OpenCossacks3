@@ -335,6 +335,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
+    "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json": "decomp/experiments/sysutils-bool-and-exception-display-20261120/verify.py",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json": "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/verify.py",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json": "decomp/experiments/sysutils-locale-settings-20261120/verify.py",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json": "decomp/experiments/sysutils-sync-file-and-format-20261120/verify.py",
@@ -910,6 +911,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+    "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
@@ -2123,6 +2125,25 @@
     {
       "indexed_ranges": [
         [
+          4246080,
+          4246191
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
+        "recovered/project.json:set563"
+      ],
+      "ranges": [
+        [
+          4246080,
+          4246191
+        ]
+      ],
+      "va": 4246080
+    },
+    {
+      "indexed_ranges": [
+        [
           4246224,
           4246276
         ]
@@ -2176,6 +2197,44 @@
         ]
       ],
       "va": 4246308
+    },
+    {
+      "indexed_ranges": [
+        [
+          4246368,
+          4246494
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
+        "recovered/project.json:set563"
+      ],
+      "ranges": [
+        [
+          4246368,
+          4246494
+        ]
+      ],
+      "va": 4246368
+    },
+    {
+      "indexed_ranges": [
+        [
+          4246524,
+          4246599
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
+        "recovered/project.json:set563"
+      ],
+      "ranges": [
+        [
+          4246524,
+          4246599
+        ]
+      ],
+      "va": 4246524
     },
     {
       "indexed_ranges": [
@@ -3705,6 +3764,25 @@
         ]
       ],
       "va": 4262172
+    },
+    {
+      "indexed_ranges": [
+        [
+          4263144,
+          4263329
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
+        "recovered/project.json:set563"
+      ],
+      "ranges": [
+        [
+          4263144,
+          4263329
+        ]
+      ],
+      "va": 4263144
     },
     {
       "indexed_ranges": [
@@ -240828,11 +240906,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.118134641729206,
-    "full_proved_bytes": 1320601,
-    "indexed_bytes": 1202444,
+    "byte_percentage": 40.134716464181594,
+    "full_proved_bytes": 1321098,
+    "indexed_bytes": 1202941,
     "outside_index_bytes": 118157,
-    "unique_bodies": 12967,
-    "unique_indexed_bodies": 11689
+    "unique_bodies": 12971,
+    "unique_indexed_bodies": 11693
   }
 }
