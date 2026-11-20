@@ -1,0 +1,125 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4243796,
+      "declaration": "function GetExceptionObject(P: PExceptionRecord): Exception;",
+      "native_bound": 4265165,
+      "native_chunks": [],
+      "native_sha256": "ccbbca86542f7c5645bfaf6a3305ff7d4af3bc97fc30cc805c1102a0ec5d6b6f",
+      "open_bindings": [
+        {
+          "compiled": 4338252,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9382252,
+          "native_names": [],
+          "offset": 63
+        },
+        {
+          "compiled": 4338900,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419508,
+          "native_names": [],
+          "offset": 116
+        },
+        {
+          "compiled": 4217224,
+          "compiled_names": [
+            "System.LoadResString"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.loadstr"
+          ],
+          "offset": 121
+        },
+        {
+          "compiled": 4220624,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4239708,
+          "native_names": [],
+          "offset": 131
+        },
+        {
+          "compiled": 4220536,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4239620,
+          "native_names": [],
+          "offset": 146
+        }
+      ],
+      "original_symbol": "sysutils.getexceptionobject",
+      "size": 201,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.GetExceptionObject",
+      "va": 4264964
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4242732,
+      "declaration": "function CreateInOutError: EInOutError;",
+      "native_bound": 4263986,
+      "native_chunks": [
+        {
+          "end": 4263986,
+          "start": 4263892
+        }
+      ],
+      "native_sha256": "dd6aaaed595c3854162194a3a6189ca665e2767544094ffa6ae460c9240aff26",
+      "open_bindings": [
+        {
+          "compiled": 4338220,
+          "compiled_names": [
+            "SysUtils.ErrorMap"
+          ],
+          "kind": "image_memory",
+          "native": 9382220,
+          "native_names": [],
+          "offset": 25
+        },
+        {
+          "compiled": 4338224,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9382224,
+          "native_names": [],
+          "offset": 39
+        },
+        {
+          "compiled": 4220448,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4239532,
+          "native_names": [],
+          "offset": 46
+        },
+        {
+          "compiled": 4338960,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420344,
+          "native_names": [],
+          "offset": 70
+        },
+        {
+          "compiled": 4220448,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4239532,
+          "native_names": [],
+          "offset": 77
+        }
+      ],
+      "original_symbol": "sysutils.createinouterror",
+      "size": 94,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.CreateInOutError",
+      "va": 4263892
+    }
+  ]
+}
