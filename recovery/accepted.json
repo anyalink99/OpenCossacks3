@@ -55,6 +55,7 @@
     "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json": "decomp/experiments/classes-streams-readers-and-lifetime-20261120/verify.py",
     "decomp/experiments/classes-string-list-and-filer-20261120/proof.json": "decomp/experiments/classes-string-list-and-filer-20261120/verify.py",
     "decomp/experiments/classes-threads-and-global-components-20261120/proof.json": "decomp/experiments/classes-threads-and-global-components-20261120/verify.py",
+    "decomp/experiments/classes-window-instance-lifetime-20261120/proof.json": "decomp/experiments/classes-window-instance-lifetime-20261120/verify.py",
     "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json": "decomp/experiments/comctrls-hook-lifecycle-20261119/verify.py",
     "decomp/experiments/comctrls-toolbar-menu-20261119/proof.json": "decomp/experiments/comctrls-toolbar-menu-20261119/verify.py",
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json": "decomp/experiments/comctrls-toolbar-message-hook-20261119/verify.py",
@@ -659,6 +660,7 @@
     "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
     "decomp/experiments/classes-string-list-and-filer-20261120/proof.json",
     "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+    "decomp/experiments/classes-window-instance-lifetime-20261120/proof.json",
     "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json",
     "decomp/experiments/comctrls-toolbar-menu-20261119/proof.json",
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json",
@@ -6462,6 +6464,25 @@
         ]
       ],
       "va": 4327364
+    },
+    {
+      "indexed_ranges": [
+        [
+          4328808,
+          4329011
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-window-instance-lifetime-20261120/proof.json",
+        "recovered/project.json:set592"
+      ],
+      "ranges": [
+        [
+          4328808,
+          4329011
+        ]
+      ],
+      "va": 4328808
     },
     {
       "indexed_ranges": [
@@ -14670,6 +14691,63 @@
         ]
       ],
       "va": 4387932
+    },
+    {
+      "indexed_ranges": [
+        [
+          4387940,
+          4388092
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-window-instance-lifetime-20261120/proof.json",
+        "recovered/project.json:set592"
+      ],
+      "ranges": [
+        [
+          4387940,
+          4388092
+        ]
+      ],
+      "va": 4387940
+    },
+    {
+      "indexed_ranges": [
+        [
+          4388092,
+          4388111
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-window-instance-lifetime-20261120/proof.json",
+        "recovered/project.json:set592"
+      ],
+      "ranges": [
+        [
+          4388092,
+          4388111
+        ]
+      ],
+      "va": 4388092
+    },
+    {
+      "indexed_ranges": [
+        [
+          4388128,
+          4388301
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-window-instance-lifetime-20261120/proof.json",
+        "recovered/project.json:set592"
+      ],
+      "ranges": [
+        [
+          4388128,
+          4388301
+        ]
+      ],
+      "va": 4388128
     },
     {
       "indexed_ranges": [
@@ -245315,11 +245393,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.44606770588318,
-    "full_proved_bytes": 1347957,
-    "indexed_bytes": 1212273,
+    "byte_percentage": 40.464317719729166,
+    "full_proved_bytes": 1348504,
+    "indexed_bytes": 1212820,
     "outside_index_bytes": 135684,
-    "unique_bodies": 13247,
-    "unique_indexed_bodies": 11782
+    "unique_bodies": 13251,
+    "unique_indexed_bodies": 11786
   }
 }
