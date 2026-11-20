@@ -1,0 +1,186 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4249392,
+      "declaration": "procedure TMultiReadExclusiveWriteSynchronizer.EndRead;",
+      "native_bound": 4270872,
+      "native_chunks": [],
+      "native_sha256": "9a77066027d31441b06ac0c4f349b17991a9289adc291b3e836ffae62db6836b",
+      "open_bindings": [],
+      "original_symbol": "sysutils.tmultireadexclusivewritesynchronizer.endread",
+      "size": 104,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.EndRead",
+      "va": 4270768
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4249204,
+      "declaration": "procedure TMultiReadExclusiveWriteSynchronizer.EndWrite;",
+      "native_bound": 4270653,
+      "native_chunks": [],
+      "native_sha256": "3ed6957991ce8e820879b4e9e69a7fcac9395042bbc40219ccf71b436694de99",
+      "open_bindings": [],
+      "original_symbol": "sysutils.tmultireadexclusivewritesynchronizer.endwrite",
+      "size": 77,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.EndWrite",
+      "va": 4270576
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4248908,
+      "declaration": "destructor TMultiReadExclusiveWriteSynchronizer.Destroy;",
+      "native_bound": 4270334,
+      "native_chunks": [],
+      "native_sha256": "aa25109de8795a1663f5c959714bfff61c4a63ba437af6f00fb45e7f1a2b2a1d",
+      "open_bindings": [],
+      "original_symbol": "sysutils.tmultireadexclusivewritesynchronizer.destroy",
+      "size": 70,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.TMultiReadExclusiveWriteSynchronizer.Destroy",
+      "va": 4270264
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4237760,
+      "declaration": "procedure DateTimeToString(var Result: string; const Format: string;",
+      "native_bound": 4258917,
+      "native_chunks": [
+        {
+          "end": 4258917,
+          "start": 4258832
+        }
+      ],
+      "native_sha256": "5ebaa44856f774637b85b04bd053c7e8c6f751969386bce0f7f093950ee1d0c9",
+      "open_bindings": [
+        {
+          "compiled": 4237848,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4258920,
+          "native_names": [],
+          "offset": 48
+        }
+      ],
+      "original_symbol": "sysutils.datetimetostring",
+      "size": 85,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.DateTimeToString",
+      "va": 4258832
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4234924,
+      "declaration": "procedure AppendNumber(Number, Digits: Integer);",
+      "native_bound": 4256025,
+      "native_chunks": [
+        {
+          "end": 4256025,
+          "start": 4255952
+        }
+      ],
+      "native_sha256": "4401e73198a4a56f5729052a77e0e80c241b3aa829332052813378ed44045118",
+      "open_bindings": [
+        {
+          "compiled": 4338064,
+          "compiled_names": [
+            "SysUtils.Format"
+          ],
+          "kind": "image_immediate",
+          "native": 9382064,
+          "native_names": [],
+          "offset": 39
+        }
+      ],
+      "original_symbol": "sysutils.appendnumber",
+      "size": 73,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.AppendNumber",
+      "va": 4255952
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4226580,
+      "declaration": "function FileOpen(const FileName: string; Mode: LongWord): Integer;",
+      "native_bound": 4246915,
+      "native_chunks": [
+        {
+          "end": 4246915,
+          "start": 4246828
+        }
+      ],
+      "native_sha256": "018a1b53413d6197528126c1230e273fa132e679a7458ca29169fbf24e888102",
+      "open_bindings": [
+        {
+          "compiled": 4338008,
+          "compiled_names": [
+            "SysUtils.ShareMode"
+          ],
+          "kind": "image_memory",
+          "native": 9382008,
+          "native_names": [],
+          "offset": 57
+        },
+        {
+          "compiled": 4337996,
+          "compiled_names": [
+            "SysUtils.AccessMode"
+          ],
+          "kind": "image_memory",
+          "native": 9381996,
+          "native_names": [],
+          "offset": 65
+        }
+      ],
+      "original_symbol": "sysutils.fileopen",
+      "size": 87,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.FileOpen",
+      "va": 4246828
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4243132,
+      "declaration": "procedure AssertErrorHandler(const Message, Filename: string;",
+      "native_bound": 4264318,
+      "native_chunks": [],
+      "native_sha256": "baa0d4b238e261a5ae0f4e79c17e031560707b5bbba282583786c0f58f5d6ebc",
+      "open_bindings": [],
+      "original_symbol": "sysutils.asserterrorhandler",
+      "size": 26,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.AssertErrorHandler",
+      "va": 4264292
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4244000,
+      "declaration": "procedure ExceptHandler(ExceptObject: TObject; ExceptAddr: Pointer); far;",
+      "native_bound": 4265184,
+      "native_chunks": [],
+      "native_sha256": "2b084bf9b33f75db3d96dfdc1a7e989ccc8e7c7ce414b26b720ac07a94f1c393",
+      "open_bindings": [],
+      "original_symbol": "sysutils.excepthandler",
+      "size": 16,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.ExceptHandler",
+      "va": 4265168
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4242688,
+      "declaration": "procedure EHeapException.FreeInstance;",
+      "native_bound": 4263860,
+      "native_chunks": [],
+      "native_sha256": "34608cea36ff2f95751c5f6d2b07bd30fddab7b0bfa4bf0778066acf661d56d7",
+      "open_bindings": [],
+      "original_symbol": "sysutils.eheapexception.freeinstance",
+      "size": 12,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.EHeapException.FreeInstance",
+      "va": 4263848
+    }
+  ]
+}

@@ -335,6 +335,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
+    "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json": "decomp/experiments/sysutils-sync-file-and-format-20261120/verify.py",
     "decomp/experiments/terra-classes-20261116/proof.json": "decomp/experiments/terra-classes-20261116/verify.py",
     "decomp/experiments/terra-classes-tls-20261116/proof.json": "decomp/experiments/terra-classes-tls-20261116/verify.py",
     "decomp/experiments/terra-graphics-probe/proof.json": "decomp/experiments/terra-graphics-probe/verify.py",
@@ -907,6 +908,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+    "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
     "decomp/experiments/terra-classes-20261116/proof.json",
     "decomp/experiments/terra-classes-tls-20261116/proof.json",
     "decomp/experiments/terra-graphics-probe/proof.json",
@@ -2193,6 +2195,25 @@
     {
       "indexed_ranges": [
         [
+          4246828,
+          4246915
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4246828,
+          4246915
+        ]
+      ],
+      "va": 4246828
+    },
+    {
+      "indexed_ranges": [
+        [
           4246916,
           4246952
         ]
@@ -3124,6 +3145,25 @@
     {
       "indexed_ranges": [
         [
+          4255952,
+          4256025
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4255952,
+          4256025
+        ]
+      ],
+      "va": 4255952
+    },
+    {
+      "indexed_ranges": [
+        [
           4256076,
           4256132
         ]
@@ -3177,6 +3217,25 @@
         ]
       ],
       "va": 4256560
+    },
+    {
+      "indexed_ranges": [
+        [
+          4258832,
+          4258917
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4258832,
+          4258917
+        ]
+      ],
+      "va": 4258832
     },
     {
       "indexed_ranges": [
@@ -3559,6 +3618,20 @@
       "va": 4263568
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4263848,
+          4263860
+        ]
+      ],
+      "va": 4263848
+    },
+    {
       "indexed_ranges": [
         [
           4264104,
@@ -3576,6 +3649,34 @@
         ]
       ],
       "va": 4264104
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4264292,
+          4264318
+        ]
+      ],
+      "va": 4264292
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4265168,
+          4265184
+        ]
+      ],
+      "va": 4265168
     },
     {
       "indexed_ranges": [
@@ -4053,6 +4154,20 @@
       "va": 4270148
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4270264,
+          4270334
+        ]
+      ],
+      "va": 4270264
+    },
+    {
       "indexed_ranges": [
         [
           4270336,
@@ -4146,6 +4261,34 @@
         ]
       ],
       "va": 4270388
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4270576,
+          4270653
+        ]
+      ],
+      "va": 4270576
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
+        "recovered/project.json:set560"
+      ],
+      "ranges": [
+        [
+          4270768,
+          4270872
+        ]
+      ],
+      "va": 4270768
     },
     {
       "indexed_ranges": [
@@ -240430,11 +240573,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.05477673260026,
-    "full_proved_bytes": 1318172,
-    "indexed_bytes": 1200545,
-    "outside_index_bytes": 117627,
-    "unique_bodies": 12944,
-    "unique_indexed_bodies": 11675
+    "byte_percentage": 40.06295087042891,
+    "full_proved_bytes": 1318722,
+    "indexed_bytes": 1200790,
+    "outside_index_bytes": 117932,
+    "unique_bodies": 12953,
+    "unique_indexed_bodies": 11678
   }
 }
