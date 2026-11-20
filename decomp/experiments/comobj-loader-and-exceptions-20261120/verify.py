@@ -158,7 +158,7 @@ def admit(home, install):
     result = recover(home, seed, native, index, not install)
     require(not result['failures'], 'A Delphi body remains unproved')
     layer = deepcopy(seed)
-    layer.update(module=HERE.name, claim='Delphi dynamic Ole32 lookup and COM exception lifetime.', functions=[])
+    layer.update(module=HERE.name, origin='recovered_pascal', claim='Delphi dynamic Ole32 lookup and COM exception lifetime.', functions=[])
     layers = [manifest['pascal'], *manifest['pascal_layers']]
     existing = [entry for entry in layers if entry.get('module') == HERE.name]
     occupied = [(row['va'], row['va'] + row['size']) for entry in layers
