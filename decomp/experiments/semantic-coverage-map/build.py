@@ -150,7 +150,7 @@ def classify_unit(unit, prior):
     return 'script_tools' if key == 'script_api' else key
 
 
-def semantic_owners(owners, api, registrars, prior):
+def semantic_owners(owners, api, registrars, prior, terrain_body):
     idr = {}
     for line in (ROOT / 'derived/cossacks_idr.map').read_text(encoding='utf-8', errors='replace').splitlines():
         m = re.match(r'\s+0001:([0-9A-Fa-f]+)\s+(\S+)', line)
@@ -203,6 +203,11 @@ def semantic_owners(owners, api, registrars, prior):
                 basis = 'IDR: ' + unit + '.' + parts[1]
         for p in r['ranges']:
             records.append((p['start'], p['end'], key, basis, va, name))
+    lo, hi = terrain_body['va_range']
+    if lo not in bounded:
+        bounded.add(lo)
+        records.append((lo, hi, 'world_navigation', 'VMT + CFG: ' + terrain_body['symbol'],
+                        lo, terrain_body['symbol']))
     records.sort()
     if any(a[1] > b[0] for a, b in zip(records, records[1:])):
         raise ValueError('Overlapping catalog ownership')
@@ -225,6 +230,19 @@ def opengl_names(blob, image_sha256):
     return names
 
 
+def terrain_borders_body(blob, summary):
+    report = read(HERE / 'terrain-borders-native.json')
+    lo, hi = report['file_range']
+    start, end = report['va_range']
+    if (report['input_sha256']['decomp/game/cossacks.exe'] != summary['binary_sha256']
+            or not 0 <= lo < hi <= len(blob) or hi - lo != end - start
+            or hashlib.sha256(blob[lo:hi]).hexdigest() != report['sha256']
+            or not any(s['raw_offset'] <= lo < hi <= s['raw_offset'] + s['raw_size']
+                       and start == s['va'] + lo - s['raw_offset'] for s in summary['sections'])):
+        raise ValueError('Invalid native TXTerrainBorders evidence for this image')
+    return report
+
+
 def produce(physical, output, snapshot=None):
     summary, owners = (read(physical / n) for n in ('summary.json', 'owners.json'))
     for path, digest in summary['input_sha256'].items():
@@ -239,7 +257,8 @@ def produce(physical, output, snapshot=None):
     literal_starts = [a for a,_ in literals]
     gl_names = opengl_names(blob, summary['binary_sha256'])
     gl_starts = [a for a, _, _ in gl_names]
-    records, bounded = semantic_owners(owners, api, registrars, prior)
+    terrain_body = terrain_borders_body(blob, summary)
+    records, bounded = semantic_owners(owners, api, registrars, prior, terrain_body)
     starts = [r[0] for r in records]
     totals = defaultdict(Counter)
     api_bytes = Counter()
@@ -271,6 +290,8 @@ def produce(physical, output, snapshot=None):
                         end = min(end,cursor+starts[i+1]-va)
                 kind, status = r['physical_kind'], r['source_availability']
                 segment_kind = kind
+                if owner == terrain_body['va_range'][0] and kind == 'executable_unresolved':
+                    segment_kind = 'vmt_cfg_body'
                 signature = False
                 if va is not None:
                     i = bisect.bisect_right(literal_starts,va)-1
