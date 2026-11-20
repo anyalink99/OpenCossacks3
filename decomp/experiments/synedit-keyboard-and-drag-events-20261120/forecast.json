@@ -1,0 +1,358 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4602168,
+      "declaration": "procedure TCustomSynEdit.KeyDown(var Key: Word; Shift: TShiftState);",
+      "native_bound": 9096982,
+      "native_chunks": [],
+      "native_sha256": "f8b1e9ea3a5cd5c1fe510fbc338e84f6d547230c57e7292597f61be9f6908ada",
+      "open_bindings": [
+        {
+          "compiled": 4584292,
+          "compiled_names": [
+            "SynEditKbdHandler.TSynEditKbdHandler.ExecuteKeyDown"
+          ],
+          "kind": "relative_branch",
+          "native": 9078672,
+          "native_names": [
+            "_unit421.sub_008a8790"
+          ],
+          "offset": 43
+        },
+        {
+          "compiled": 4636224,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.TranslateKeyCode"
+          ],
+          "kind": "relative_branch",
+          "native": 9131812,
+          "native_names": [
+            "synedit.sub_008b5724"
+          ],
+          "offset": 83
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.keydown",
+      "size": 178,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.KeyDown",
+      "va": 9096804
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4580636,
+      "declaration": "function TSynEditKeyStroke.GetDisplayName: string;",
+      "native_bound": 9075214,
+      "native_chunks": [],
+      "native_sha256": "a22455f02642fd2254929234ceae715b9d476557e86a148ca50dc539ab4107fd",
+      "open_bindings": [
+        {
+          "compiled": 4580504,
+          "compiled_names": [
+            "SynEditKeyCmds.EditorCommandToCodeString"
+          ],
+          "kind": "relative_branch",
+          "native": 9074900,
+          "native_names": [
+            "syneditkeycmds.sub_008a78d4"
+          ],
+          "offset": 37
+        },
+        {
+          "compiled": 4580828,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9075224,
+          "native_names": [],
+          "offset": 45
+        },
+        {
+          "compiled": 4580840,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9075236,
+          "native_names": [],
+          "offset": 94
+        }
+      ],
+      "original_symbol": "syneditkeycmds.tsyneditkeystroke.getdisplayname",
+      "size": 182,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas",
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.GetDisplayName",
+      "va": 9075032
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4602376,
+      "declaration": "procedure TCustomSynEdit.KeyPress(var Key: Char);",
+      "native_bound": 9097100,
+      "native_chunks": [],
+      "native_sha256": "b43bc6aec70887fca0e9c254fab90b910c55053bc3cbd0cd790f4dcdc860c72b",
+      "open_bindings": [
+        {
+          "compiled": 4584636,
+          "compiled_names": [
+            "SynEditKbdHandler.TSynEditKbdHandler.ExecuteKeyPress"
+          ],
+          "kind": "relative_branch",
+          "native": 9079016,
+          "native_names": [
+            "_unit421.sub_008a88e8"
+          ],
+          "offset": 53
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.keypress",
+      "size": 88,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.KeyPress",
+      "va": 9097012
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4633816,
+      "declaration": "procedure TCustomSynEdit.DragOver(Source: TObject; X, Y: Integer;",
+      "native_bound": 9129566,
+      "native_chunks": [],
+      "native_sha256": "928e7d9e68c49c925cf05b82d509b7569c47c197344acd49ada3b6c63a70c9c6",
+      "open_bindings": [
+        {
+          "compiled": 4591184,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9085784,
+          "native_names": [],
+          "offset": 44
+        },
+        {
+          "compiled": 4595864,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.ComputeCaret"
+          ],
+          "kind": "relative_branch",
+          "native": 9090420,
+          "native_names": [
+            "synedit.sub_008ab574"
+          ],
+          "offset": 144
+        },
+        {
+          "compiled": 4595580,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.PixelsToNearestRowColumn"
+          ],
+          "kind": "relative_branch",
+          "native": 9090136,
+          "native_names": [
+            "synedit.sub_008ab458"
+          ],
+          "offset": 163
+        },
+        {
+          "compiled": 4560648,
+          "compiled_names": [
+            "SynEditMiscProcs.MinMax"
+          ],
+          "kind": "relative_branch",
+          "native": 9055812,
+          "native_names": [
+            "_unit418.sub_008a2e44"
+          ],
+          "offset": 188
+        },
+        {
+          "compiled": 4560648,
+          "compiled_names": [
+            "SynEditMiscProcs.MinMax"
+          ],
+          "kind": "relative_branch",
+          "native": 9055812,
+          "native_names": [
+            "_unit418.sub_008a2e44"
+          ],
+          "offset": 216
+        },
+        {
+          "compiled": 4660444,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.DisplayToBufferPos"
+          ],
+          "kind": "relative_branch",
+          "native": 9158824,
+          "native_names": [
+            "synedit.sub_008bc0a8"
+          ],
+          "offset": 232
+        },
+        {
+          "compiled": 4595932,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.ComputeScroll"
+          ],
+          "kind": "relative_branch",
+          "native": 9090488,
+          "native_names": [
+            "synedit.sub_008ab5b8"
+          ],
+          "offset": 258
+        },
+        {
+          "compiled": 4595864,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.ComputeCaret"
+          ],
+          "kind": "relative_branch",
+          "native": 9090420,
+          "native_names": [
+            "synedit.sub_008ab574"
+          ],
+          "offset": 273
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.dragover",
+      "size": 286,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.DragOver",
+      "va": 9129280
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4604372,
+      "declaration": "procedure TCustomSynEdit.MouseUp(Button: TMouseButton; Shift: TShiftState;",
+      "native_bound": 9099283,
+      "native_chunks": [],
+      "native_sha256": "8cf3b1a0d08239746147a5640454d560041a97e867452ff08bf207a3c963c3d2",
+      "open_bindings": [
+        {
+          "compiled": 4584948,
+          "compiled_names": [
+            "SynEditKbdHandler.TSynEditKbdHandler.ExecuteMouseUp"
+          ],
+          "kind": "relative_branch",
+          "native": 9079328,
+          "native_names": [
+            "_unit421.sub_008a8a20"
+          ],
+          "offset": 56
+        },
+        {
+          "compiled": 4604648,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9099284,
+          "native_names": [],
+          "offset": 79
+        },
+        {
+          "compiled": 4604652,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9099288,
+          "native_names": [],
+          "offset": 151
+        },
+        {
+          "compiled": 4604656,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9099292,
+          "native_names": [],
+          "offset": 165
+        },
+        {
+          "compiled": 4595864,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.ComputeCaret"
+          ],
+          "kind": "relative_branch",
+          "native": 9090420,
+          "native_names": [
+            "synedit.sub_008ab574"
+          ],
+          "offset": 182
+        },
+        {
+          "compiled": 4616612,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.GetCaretXY"
+          ],
+          "kind": "relative_branch",
+          "native": 9111252,
+          "native_names": [
+            "synedit.sub_008b06d4"
+          ],
+          "offset": 198
+        },
+        {
+          "compiled": 4615456,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.SetBlockBegin"
+          ],
+          "kind": "relative_branch",
+          "native": 9110032,
+          "native_names": [
+            "synedit.sub_008b0210"
+          ],
+          "offset": 208
+        },
+        {
+          "compiled": 4616612,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.GetCaretXY"
+          ],
+          "kind": "relative_branch",
+          "native": 9111252,
+          "native_names": [
+            "synedit.sub_008b06d4"
+          ],
+          "offset": 218
+        },
+        {
+          "compiled": 4615956,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.SetBlockEnd"
+          ],
+          "kind": "relative_branch",
+          "native": 9110532,
+          "native_names": [
+            "synedit.sub_008b0404"
+          ],
+          "offset": 228
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.mouseup",
+      "size": 275,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.MouseUp",
+      "va": 9099008
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4602120,
+      "declaration": "procedure TCustomSynEdit.KeyUp(var Key: Word; Shift: TShiftState);",
+      "native_bound": 9096801,
+      "native_chunks": [],
+      "native_sha256": "ef61e683eb0be7d69da4acfeee9e11bfcd6c64c3e0720f2cc698c0fedb9daa33",
+      "open_bindings": [
+        {
+          "compiled": 4584464,
+          "compiled_names": [
+            "SynEditKbdHandler.TSynEditKbdHandler.ExecuteKeyUp"
+          ],
+          "kind": "relative_branch",
+          "native": 9078844,
+          "native_names": [
+            "_unit421.sub_008a883c"
+          ],
+          "offset": 37
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.keyup",
+      "size": 45,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.KeyUp",
+      "va": 9096756
+    }
+  ]
+}

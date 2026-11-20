@@ -338,6 +338,7 @@
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json": "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
+    "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json": "decomp/experiments/synedit-keyboard-and-drag-events-20261120/verify.py",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json": "decomp/experiments/synedit-published-accessors-20261119/verify.py",
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
@@ -923,6 +924,7 @@
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
+    "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json",
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
@@ -227670,6 +227672,20 @@
       "va": 9074936
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
+        "recovered/project.json:set573"
+      ],
+      "ranges": [
+        [
+          9075032,
+          9075214
+        ]
+      ],
+      "va": 9075032
+    },
+    {
       "indexed_ranges": [
         [
           9075240,
@@ -228750,6 +228766,34 @@
       "va": 9096708
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
+        "recovered/project.json:set573"
+      ],
+      "ranges": [
+        [
+          9096756,
+          9096801
+        ]
+      ],
+      "va": 9096756
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
+        "recovered/project.json:set573"
+      ],
+      "ranges": [
+        [
+          9096804,
+          9096982
+        ]
+      ],
+      "va": 9096804
+    },
+    {
       "indexed_ranges": [
         [
           9096984,
@@ -228767,6 +228811,20 @@
         ]
       ],
       "va": 9096984
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
+        "recovered/project.json:set573"
+      ],
+      "ranges": [
+        [
+          9097012,
+          9097100
+        ]
+      ],
+      "va": 9097012
     },
     {
       "indexed_ranges": [
@@ -228876,6 +228934,20 @@
         ]
       ],
       "va": 9098200
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
+        "recovered/project.json:set573"
+      ],
+      "ranges": [
+        [
+          9099008,
+          9099283
+        ]
+      ],
+      "va": 9099008
     },
     {
       "indexed_ranges": [
@@ -229902,6 +229974,20 @@
         ]
       ],
       "va": 9129252
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
+        "recovered/project.json:set573"
+      ],
+      "ranges": [
+        [
+          9129280,
+          9129566
+        ]
+      ],
+      "va": 9129280
     },
     {
       "indexed_ranges": [],
@@ -242919,10 +243005,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.22987010127256,
-    "full_proved_bytes": 1330920,
+    "full_proved_bytes": 1331974,
     "indexed_bytes": 1205793,
-    "outside_index_bytes": 125127,
-    "unique_bodies": 13102,
+    "outside_index_bytes": 126181,
+    "unique_bodies": 13108,
     "unique_indexed_bodies": 11725
   }
 }
