@@ -268,6 +268,7 @@
     "decomp/experiments/rtl-container-event-constructors-20261120/proof.json": "decomp/experiments/rtl-container-event-constructors-20261120/verify.py",
     "decomp/experiments/rtl-core-20261116/proof.json": "decomp/experiments/script-diagnostics-integration-20261116/verify.py",
     "decomp/experiments/rtl-date-tables-20261121/proof.json": "decomp/experiments/rtl-date-tables-20261121/verify.py",
+    "decomp/experiments/rtl-exception-formats-20261121/proof.json": "decomp/experiments/rtl-exception-formats-20261121/verify.py",
     "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json": "decomp/experiments/rtl-file-and-list-overloads-20261120/verify.py",
     "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json": "decomp/experiments/rtl-managed-file-and-collections-20261120/verify.py",
     "decomp/experiments/rtl-math-collections-20261119/proof.json": "decomp/experiments/rtl-math-collections-20261119/verify.py",
@@ -917,6 +918,7 @@
     "decomp/experiments/rtl-container-event-constructors-20261120/proof.json",
     "decomp/experiments/rtl-core-20261116/proof.json",
     "decomp/experiments/rtl-date-tables-20261121/proof.json",
+    "decomp/experiments/rtl-exception-formats-20261121/proof.json",
     "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json",
     "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
     "decomp/experiments/rtl-math-collections-20261119/proof.json",
@@ -4251,6 +4253,25 @@
     {
       "indexed_ranges": [
         [
+          4263440,
+          4263568
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-exception-formats-20261121/proof.json",
+        "recovered/project.json:set638"
+      ],
+      "ranges": [
+        [
+          4263440,
+          4263568
+        ]
+      ],
+      "va": 4263440
+    },
+    {
+      "indexed_ranges": [
+        [
           4263568,
           4263626
         ]
@@ -4266,6 +4287,25 @@
         ]
       ],
       "va": 4263568
+    },
+    {
+      "indexed_ranges": [
+        [
+          4263628,
+          4263775
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-exception-formats-20261121/proof.json",
+        "recovered/project.json:set638"
+      ],
+      "ranges": [
+        [
+          4263628,
+          4263775
+        ]
+      ],
+      "va": 4263628
     },
     {
       "indexed_ranges": [],
@@ -251067,11 +251107,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.94876050043073,
-    "full_proved_bytes": 1372445,
-    "indexed_bytes": 1227340,
+    "byte_percentage": 40.95793555309553,
+    "full_proved_bytes": 1372720,
+    "indexed_bytes": 1227615,
     "outside_index_bytes": 145105,
-    "unique_bodies": 13580,
-    "unique_indexed_bodies": 11978
+    "unique_bodies": 13582,
+    "unique_indexed_bodies": 11980
   }
 }
