@@ -1,0 +1,108 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4510384,
+      "declaration": "function TMultiCaster.DoHelp(Command: Word; Data: Integer; var CallHelp: Boolean): Boolean;",
+      "native_bound": 9244464,
+      "native_chunks": [],
+      "native_sha256": "82155c74630dbfb8fb7d91226ab3d0da98ad81fe2f2bc41b55d8727503a9e6ab",
+      "size": 156,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoHelp",
+      "va": 9244308
+    },
+    {
+      "compiled_va": 4511260,
+      "declaration": "procedure TMultiCaster.DoShowHint(var HintStr: string;",
+      "native_bound": 9245311,
+      "native_chunks": [],
+      "native_sha256": "f7158f42f8d4abedf38741fa727b065a384c6b10a65d309a291975a8a5caf075",
+      "size": 127,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoShowHint",
+      "va": 9245184
+    },
+    {
+      "compiled_va": 4509716,
+      "declaration": "procedure TMultiCaster.DoActionExecute(Action: TBasicAction; var Handled: Boolean);",
+      "native_bound": 9243761,
+      "native_chunks": [],
+      "native_sha256": "84c72eace858fcf617006372b324f3e830788c7bf844db611974b9858720d4b7",
+      "size": 121,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoActionExecute",
+      "va": 9243640
+    },
+    {
+      "compiled_va": 4509840,
+      "declaration": "procedure TMultiCaster.DoActionUpdate(Action: TBasicAction; var Handled: Boolean);",
+      "native_bound": 9243885,
+      "native_chunks": [],
+      "native_sha256": "e059d6e781955e949c13e983f369277d0d7215c8ca15f75fcc97d036048fe303",
+      "size": 121,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoActionUpdate",
+      "va": 9243764
+    },
+    {
+      "compiled_va": 4510780,
+      "declaration": "procedure TMultiCaster.DoMessage(var Msg: TMsg; var Handled: Boolean);",
+      "native_bound": 9244825,
+      "native_chunks": [],
+      "native_sha256": "47481ef1f7c8ebc4b6ad3978364ba2baef66b7f13f7a54e30347c555672676d6",
+      "size": 121,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoMessage",
+      "va": 9244704
+    },
+    {
+      "compiled_va": 4509964,
+      "declaration": "procedure TMultiCaster.DoActivate(Sender: TObject);",
+      "native_bound": 9244003,
+      "native_chunks": [],
+      "native_sha256": "c3593a1a0e8745903166df564c3c690cb49093678c0526725ee6de8f36ac09c7",
+      "size": 115,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoActivate",
+      "va": 9243888
+    },
+    {
+      "compiled_va": 4510904,
+      "declaration": "procedure TMultiCaster.DoMinimize(Sender: TObject);",
+      "native_bound": 9244943,
+      "native_chunks": [],
+      "native_sha256": "9a0b3f1a8ea36bae952127c178f6ff42956a600f79bd8cf5eed6c07c237591b4",
+      "size": 115,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoMinimize",
+      "va": 9244828
+    },
+    {
+      "compiled_va": 4509400,
+      "declaration": "destructor TMultiCaster.Destroy;",
+      "native_bound": 9243638,
+      "native_chunks": [],
+      "native_sha256": "1ac9da60e1bd715672eec0656f8418d279db5076700ad5672faa96edec57cd45",
+      "size": 314,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.Destroy",
+      "va": 9243324
+    },
+    {
+      "compiled_va": 4510196,
+      "declaration": "procedure TMultiCaster.DoException(Sender: TObject; E: Exception);",
+      "native_bound": 9244308,
+      "native_chunks": [
+        {
+          "end": 9244295,
+          "start": 9244120
+        }
+      ],
+      "native_sha256": "f99bbaefe35fcd515778056e586e9fcb6cad71d0ad58d7d91f30560a397a285b",
+      "size": 188,
+      "source_path": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "AppEvnts.TMultiCaster.DoException",
+      "va": 9244120
+    }
+  ]
+}
