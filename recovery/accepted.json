@@ -265,6 +265,7 @@
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json": "decomp/experiments/rtl-class-collection-methods-20261118/verify.py",
     "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json": "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/verify.py",
     "decomp/experiments/rtl-core-20261116/proof.json": "decomp/experiments/script-diagnostics-integration-20261116/verify.py",
+    "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json": "decomp/experiments/rtl-file-and-list-overloads-20261120/verify.py",
     "decomp/experiments/rtl-math-collections-20261119/proof.json": "decomp/experiments/rtl-math-collections-20261119/verify.py",
     "decomp/experiments/rtl-streaming-20261116/proof.json": "decomp/experiments/rtl-streaming-20261116/verify.py",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json": "decomp/experiments/rtl-thread-methods-20261120/verify.py",
@@ -903,6 +904,7 @@
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json",
     "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json",
     "decomp/experiments/rtl-core-20261116/proof.json",
+    "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json",
     "decomp/experiments/rtl-math-collections-20261119/proof.json",
     "decomp/experiments/rtl-streaming-20261116/proof.json",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json",
@@ -2430,6 +2432,25 @@
         ]
       ],
       "va": 4246916
+    },
+    {
+      "indexed_ranges": [
+        [
+          4246952,
+          4246958
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json",
+        "recovered/project.json:set626"
+      ],
+      "ranges": [
+        [
+          4246952,
+          4246958
+        ]
+      ],
+      "va": 4246952
     },
     {
       "indexed_ranges": [
@@ -7994,6 +8015,25 @@
     {
       "indexed_ranges": [
         [
+          4344916,
+          4344966
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json",
+        "recovered/project.json:set626"
+      ],
+      "ranges": [
+        [
+          4344916,
+          4344966
+        ]
+      ],
+      "va": 4344916
+    },
+    {
+      "indexed_ranges": [
+        [
           4344972,
           4345056
         ]
@@ -10693,6 +10733,25 @@
         ]
       ],
       "va": 4358484
+    },
+    {
+      "indexed_ranges": [
+        [
+          4358524,
+          4358590
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json",
+        "recovered/project.json:set626"
+      ],
+      "ranges": [
+        [
+          4358524,
+          4358590
+        ]
+      ],
+      "va": 4358524
     },
     {
       "indexed_ranges": [],
@@ -250351,11 +250410,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.84439844684709,
-    "full_proved_bytes": 1367126,
-    "indexed_bytes": 1224212,
+    "byte_percentage": 40.84846883384747,
+    "full_proved_bytes": 1367248,
+    "indexed_bytes": 1224334,
     "outside_index_bytes": 142914,
-    "unique_bodies": 13542,
-    "unique_indexed_bodies": 11948
+    "unique_bodies": 13545,
+    "unique_indexed_bodies": 11951
   }
 }

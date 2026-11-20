@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026, локально. Подключены файловые и списочная перегрузки Delphi 7 на 122 байта. [Доказательства](../decomp/experiments/rtl-file-and-list-overloads-20261120/README.md).
+
 20 ноября 2026, локально. Подключены установка флага анимации и настройка свойств плоских полос прокрутки VCL. [Доказательства](../decomp/experiments/vcl-scroll-animation-20261120/README.md).
 
 20 ноября 2026, локально. Подключены `TThread.GetPriority` и экземплярная перегрузка `TThread.Synchronize`. [Доказательства](../decomp/experiments/rtl-thread-methods-20261120/README.md).
