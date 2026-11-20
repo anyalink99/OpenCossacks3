@@ -1,0 +1,938 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 114,
+  "functions": [
+    {
+      "code": "558bec6a0053568bda8bf033c0556818fc450064ff3064892085db7e0b8bc6e8080800003bd87e1c8d55fca1c4844700e8f760faff8b55fc8bcba1cc624100e8a08dfbff8b46100fb64418ff8bd833c05a5959648910681ffc45008d45fce86d43faffc3e9e33cfaffebf08bc35e5b595dc3",
+      "compiled_finally_handlers": [
+        4208896
+      ],
+      "compiled_graph": {
+        "MAP_upper": 4586536,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": false,
+            "target": 4586520,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4586460,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 4588512,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4586488,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 44,
+            "read_width": 4,
+            "relative": false,
+            "target": 4687044,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 49,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218080,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 59,
+            "read_width": 4,
+            "relative": false,
+            "target": 4285132,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 64,
+            "read_width": 0,
+            "relative": true,
+            "target": 4295064,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 87,
+            "read_width": 0,
+            "relative": false,
+            "target": 4586527,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 95,
+            "read_width": 0,
+            "relative": true,
+            "target": 4210564,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 101,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 106,
+            "read_width": 0,
+            "relative": true,
+            "target": 4586511,
+            "width": 1
+          }
+        ],
+        "frames": [
+          {
+            "cleanup": 4586511,
+            "continuation": 4586527,
+            "handler": 4586520,
+            "registration": 4586431,
+            "unlink": 4586498
+          }
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            5
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            3
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            48,
+            5
+          ],
+          [
+            53,
+            3
+          ],
+          [
+            56,
+            2
+          ],
+          [
+            58,
+            5
+          ],
+          [
+            63,
+            5
+          ],
+          [
+            68,
+            3
+          ],
+          [
+            71,
+            5
+          ],
+          [
+            76,
+            2
+          ],
+          [
+            78,
+            2
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            81,
+            1
+          ],
+          [
+            82,
+            1
+          ],
+          [
+            83,
+            3
+          ],
+          [
+            86,
+            5
+          ],
+          [
+            91,
+            3
+          ],
+          [
+            94,
+            5
+          ],
+          [
+            99,
+            1
+          ],
+          [
+            100,
+            5
+          ],
+          [
+            105,
+            2
+          ],
+          [
+            107,
+            2
+          ],
+          [
+            109,
+            1
+          ],
+          [
+            110,
+            1
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 114
+      },
+      "compiled_sha256": "7b404fd1ef9c40ffaeac86a815ad4e4fd3dfe70babfa2169c153426d8802c77e",
+      "compiled_va": 4586420,
+      "idr_entry": "_Unit422.sub_008A8FD8",
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        5,
+        3,
+        3,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        3,
+        5,
+        5,
+        3,
+        2,
+        5,
+        5,
+        3,
+        5,
+        2,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        3,
+        5,
+        1,
+        5,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "SynEditWordWrap.TSynWordWrapPlugin.GetRowLength",
+      "name": "TSynWordWrapPlugin.GetRowLength",
+      "native": "558bec6a0053568bda8bf033c055683c908a0064ff3064892085db7e0b8bc6e8e80700003bd87e1c8d55fca120c98f00e8d3eab5ff8b55fc8bcba154234200e838bcb7ff8b46100fb64418ff8bd833c05a59596489106843908a008d45fce8c5c3b5ffc3e9dbbcb5ffebf08bc35e5b595dc3",
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 9080908,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": false,
+            "target": 9080892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 9080832,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 9082852,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 9080860,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 44,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423136,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 49,
+            "read_width": 0,
+            "relative": true,
+            "target": 4225760,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 59,
+            "read_width": 4,
+            "relative": false,
+            "target": 4334420,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 64,
+            "read_width": 0,
+            "relative": true,
+            "target": 4344916,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 87,
+            "read_width": 0,
+            "relative": false,
+            "target": 9080899,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 95,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215808,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 101,
+            "read_width": 0,
+            "relative": true,
+            "target": 4214044,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 106,
+            "read_width": 0,
+            "relative": true,
+            "target": 9080883,
+            "width": 1
+          }
+        ],
+        "frames": [
+          {
+            "cleanup": 9080883,
+            "continuation": 9080899,
+            "handler": 9080892,
+            "registration": 9080803,
+            "unlink": 9080870
+          }
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            3
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            5
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            3
+          ],
+          [
+            43,
+            5
+          ],
+          [
+            48,
+            5
+          ],
+          [
+            53,
+            3
+          ],
+          [
+            56,
+            2
+          ],
+          [
+            58,
+            5
+          ],
+          [
+            63,
+            5
+          ],
+          [
+            68,
+            3
+          ],
+          [
+            71,
+            5
+          ],
+          [
+            76,
+            2
+          ],
+          [
+            78,
+            2
+          ],
+          [
+            80,
+            1
+          ],
+          [
+            81,
+            1
+          ],
+          [
+            82,
+            1
+          ],
+          [
+            83,
+            3
+          ],
+          [
+            86,
+            5
+          ],
+          [
+            91,
+            3
+          ],
+          [
+            94,
+            5
+          ],
+          [
+            99,
+            1
+          ],
+          [
+            100,
+            5
+          ],
+          [
+            105,
+            2
+          ],
+          [
+            107,
+            2
+          ],
+          [
+            109,
+            1
+          ],
+          [
+            110,
+            1
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 114
+      },
+      "native_sha256": "ffad401cbd15f09e5f193c29b3429cd6c6137704c45599e7bd0f457abb532cdc",
+      "native_va": 9080792,
+      "outside_index_bytes": 114,
+      "owner_bounds": [
+        {
+          "compiled_va": 4586164,
+          "native_sha256": "6bb1bf263b55850e2f48c6620413075eeb30f26198bde60d2455655f283ea23c",
+          "size": 254,
+          "symbol": "SynEditWordWrap.TSynWordWrapPlugin.DisplayToBufferPos",
+          "va": 9080536
+        },
+        {
+          "compiled_va": 4586536,
+          "native_sha256": "03a5f62ea924beb2c49d7179a7d845a355979528519f8942f51f48799a10b948",
+          "size": 56,
+          "symbol": "SynEditWordWrap.TSynWordWrapPlugin.GrowLines",
+          "va": 9080908
+        }
+      ],
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4586520,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "3c908a00",
+          "native_target": 9080892,
+          "offset": 15,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4586460,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "native_target": 9080832,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4588512,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e8070000",
+          "native_target": 9082852,
+          "offset": 32,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4586488,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1c",
+          "native_target": 9080860,
+          "offset": 39,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4687044,
+          "dependency": {
+            "sha256": "9512af1c6a0e1e7b869633ac14dcf6d7b935f9f795184fe1fab1cf1335a3cc78",
+            "size": 4,
+            "va": 4687044
+          },
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20c98f00",
+          "native_target": 9423136,
+          "offset": 44,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218080,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d3eab5ff",
+          "native_target": 4225760,
+          "offset": 49,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4285132,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "54234200",
+          "native_target": 4334420,
+          "offset": 59,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295064,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "38bcb7ff",
+          "native_target": 4344916,
+          "offset": 64,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4586527,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "43908a00",
+          "native_target": 9080899,
+          "offset": 87,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c5c3b5ff",
+          "native_target": 4215808,
+          "offset": 95,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208896,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dbbcb5ff",
+          "native_target": 4214044,
+          "offset": 101,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4586511,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f0",
+          "native_target": 9080883,
+          "offset": 106,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "resource": {
+        "name": "SListIndexError",
+        "slots": [
+          {
+            "descriptor": 4279672,
+            "module": 4691552,
+            "pointer_sha256": "9512af1c6a0e1e7b869633ac14dcf6d7b935f9f795184fe1fab1cf1335a3cc78",
+            "slot": 4687044
+          },
+          {
+            "descriptor": 4328432,
+            "module": 9426536,
+            "pointer_sha256": "fd042d0736675caa9e4a34ce60dc8774920236e6db5da37514b9e3fd5960654d",
+            "slot": 9423136
+          }
+        ],
+        "source_credit": 0,
+        "text": "List index out of bounds (%d)"
+      },
+      "schema": 1,
+      "size": 114,
+      "source": {
+        "file": "pascal-synedit78/upstream/SynEditWordWrap.pas",
+        "line_end": 248,
+        "line_start": 240,
+        "map_lines": [
+          243,
+          244,
+          245,
+          246,
+          247
+        ],
+        "source_sha256": "af1670da8310e72bf3184bc1fc270d2e9170d97b8df7c4097f26df8968b1f726"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.GetRowLength",
+      "va": 9080792
+    }
+  ],
+  "indexed_bytes": 0,
+  "module": "synedit-wordwrap-length-20261121",
+  "outside_index_bytes": 114,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false,
+  "sources": {
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-synedit78/SynProbe.dpr": "9d8edcbe8b940ad1b1793818b9a96c3064660347a4ae36620fd99fb13c972ba3",
+    "pascal-synedit78/upstream/SynEdit.inc": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982",
+    "pascal-synedit78/upstream/SynEdit.pas": "3947ac96dbbd3e45efc952ddf3ae6ad0e6f8d0d4af807a475f96bafe2b348dd2",
+    "pascal-synedit78/upstream/SynEdit.res": "e8ebfef79fceccb19ffa0941e83bc9d983991242d152b148b4195c743683044e",
+    "pascal-synedit78/upstream/SynEditHighlighter.pas": "598d9fbdb2b9a7223fa22380cc54b335c7d88c03eed0b666785a8c75e9f45fbf",
+    "pascal-synedit78/upstream/SynEditKbdHandler.pas": "d24a5e89bafe7919e504e087bbd85208c0442d06c4dc65eda673fb7c8465aa40",
+    "pascal-synedit78/upstream/SynEditKeyCmds.pas": "8b749932cfe10517b52d43df178be48e409099eee02063447f00f6a7e0954bed",
+    "pascal-synedit78/upstream/SynEditKeyConst.pas": "c6c98c68b35b94360dfb98c569594fa8602a62fd499822560a0fbaf92b57f72e",
+    "pascal-synedit78/upstream/SynEditMiscClasses.pas": "8d9364474ad2d6ca855fcdcd63150a8975639f3555b5cbb64c94e932cee4b8e5",
+    "pascal-synedit78/upstream/SynEditMiscProcs.pas": "e4a9b464c7133b716c8eec68932bb5a5d9ddc3220bec3e6feec66514fe2dfc83",
+    "pascal-synedit78/upstream/SynEditSearch.pas": "17eb5d24d1d84e00327d009c38be6c2a44d152f633c20f856f2b2efb7f48cb05",
+    "pascal-synedit78/upstream/SynEditStrConst.pas": "b24588497541b1f17ffff48466e7736c6af19bc34c4c65f0353aeb52cf652df8",
+    "pascal-synedit78/upstream/SynEditTextBuffer.pas": "3a93ff445f243ffd6485b11abb2bc2e59afd9d49f520d249427fd17a276df805",
+    "pascal-synedit78/upstream/SynEditTypes.pas": "f4f5bcff0de2a62f300a0f6c85bbf0d821df4af6e9583427ff46751bd75633a3",
+    "pascal-synedit78/upstream/SynEditWordWrap.pas": "af1670da8310e72bf3184bc1fc270d2e9170d97b8df7c4097f26df8968b1f726",
+    "pascal-synedit78/upstream/SynHighlighterMulti.pas": "0ad0bc205c077b318c78e4ff86a9ee1370dc60e71f99671cdfac07a12e2ddfe3",
+    "pascal-synedit78/upstream/SynHighlighterPas.pas": "0297374bbdbbce3c1819788e0795e8def4417c8bd97cbff446e44b160144285d",
+    "pascal-synedit78/upstream/SynRegExpr.pas": "4cfa90d910096d2eae247c2737a0c0e5e03e81786d0105a42198c31a4ca5acf0",
+    "pascal-synedit78/upstream/SynTextDrawer.pas": "d32592eb80461ed989fffe3eaef1a993733b113f34459afe88115d9786978ba4"
+  }
+}
