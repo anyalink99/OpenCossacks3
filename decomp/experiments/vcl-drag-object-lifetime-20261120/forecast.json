@@ -1,0 +1,114 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4827456,
+      "declaration": "function IsBeforeTargetWindow(Window: HWnd; Data: Longint): Bool; stdcall;",
+      "native_bound": 4756605,
+      "native_chunks": [],
+      "native_sha256": "ea57a344ae6da2c33448e6e5cd70b4af456905a8b64077a8207c386412fcfa38",
+      "size": 105,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.IsBeforeTargetWindow",
+      "va": 4756500
+    },
+    {
+      "compiled_va": 4826800,
+      "declaration": "procedure TBaseDragControlObject.Finished(Target: TObject; X, Y: Integer; Accepted: Boolean);",
+      "native_bound": 4755894,
+      "native_chunks": [],
+      "native_sha256": "89f2f7e95ac66194ac999dcbb3a535bad65b018a342ec3873b385f478333aec3",
+      "size": 50,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TBaseDragControlObject.Finished",
+      "va": 4755844
+    },
+    {
+      "compiled_va": 4827104,
+      "declaration": "procedure TDragDockObject.Assign(Source: TDragObject);",
+      "native_bound": 4756240,
+      "native_chunks": [],
+      "native_sha256": "d7495db0955595d3450ddd45ae6730ab8b8cb3bc7db1021c55b0f06c77839a0c",
+      "size": 92,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDragDockObject.Assign",
+      "va": 4756148
+    },
+    {
+      "compiled_va": 4883204,
+      "declaration": "destructor TMouse.Destroy;",
+      "native_bound": 4811818,
+      "native_chunks": [],
+      "native_sha256": "1f2b9c98e312aee5e610b58c74cf09fee1a6417000640a3c4133ead7dbdaaae8",
+      "size": 46,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TMouse.Destroy",
+      "va": 4811772
+    },
+    {
+      "compiled_va": 4827056,
+      "declaration": "destructor TDragDockObject.Destroy;",
+      "native_bound": 4756145,
+      "native_chunks": [],
+      "native_sha256": "dc83dbd3dc813ba5d82783af0fd32fbea141a590a9159e363e9f49c73f1b8d8f",
+      "size": 45,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDragDockObject.Destroy",
+      "va": 4756100
+    },
+    {
+      "compiled_va": 4826756,
+      "declaration": "procedure TBaseDragControlObject.EndDrag(Target: TObject; X, Y: Integer);",
+      "native_bound": 4755841,
+      "native_chunks": [],
+      "native_sha256": "e3dc0e5cde64fad0528899a2c53dd32b6d4cc730f689650ffaab1d6bcea80dbe",
+      "size": 41,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TBaseDragControlObject.EndDrag",
+      "va": 4755800
+    },
+    {
+      "compiled_va": 4826208,
+      "declaration": "function TDragObject.GetName: string;",
+      "native_bound": 4755295,
+      "native_chunks": [],
+      "native_sha256": "6b435e1400ec3d0131d9c9d5f4f25ba98f12e6439568b7583cd49b412c86c39e",
+      "size": 39,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDragObject.GetName",
+      "va": 4755256
+    },
+    {
+      "compiled_va": 4826888,
+      "declaration": "procedure TDragControlObject.HideDragImage;",
+      "native_bound": 4755962,
+      "native_chunks": [],
+      "native_sha256": "53e139fd0cc21c0c19a5ad4a8f7493de1bf3ce1d1ed355ff9da9fd49ccf4aebf",
+      "size": 30,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDragControlObject.HideDragImage",
+      "va": 4755932
+    },
+    {
+      "compiled_va": 4826920,
+      "declaration": "procedure TDragControlObject.ShowDragImage;",
+      "native_bound": 4755994,
+      "native_chunks": [],
+      "native_sha256": "d21bdf6ceb1e315805aab79b2b168d5aab57a0f6c659c9e3b3baa67ba4469196",
+      "size": 30,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDragControlObject.ShowDragImage",
+      "va": 4755964
+    },
+    {
+      "compiled_va": 4826852,
+      "declaration": "function TDragControlObject.GetDragCursor(Accepted: Boolean; X, Y: Integer): TCursor;",
+      "native_bound": 4755920,
+      "native_chunks": [],
+      "native_sha256": "aae82dae7cc983098145834a1c2527f0600b7907972605ec0accb1d5aee95177",
+      "size": 24,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDragControlObject.GetDragCursor",
+      "va": 4755896
+    }
+  ]
+}

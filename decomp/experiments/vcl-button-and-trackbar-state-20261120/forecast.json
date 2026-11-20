@@ -1,0 +1,142 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4479380,
+      "declaration": "destructor TSpeedButton.Destroy;",
+      "native_bound": 4489974,
+      "native_chunks": [],
+      "native_sha256": "7dbc91938d07766fae9850b7787ff5555b7cf56ec694754cea461d51ad3b3db5",
+      "open_bindings": [
+        {
+          "compiled": 5000128,
+          "compiled_names": [
+            "Buttons.ButtonCount"
+          ],
+          "kind": "image_memory",
+          "native": 9386072,
+          "native_names": [],
+          "offset": 13
+        }
+      ],
+      "size": 54,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.Destroy",
+      "va": 4489920
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4595224,
+      "declaration": "procedure TTrackBar.SetOrientation(Value: TTrackBarOrientation);",
+      "native_bound": 4536202,
+      "native_chunks": [],
+      "native_sha256": "fa89de76a44ceabba46e35bc74759546e434e751a7396176045050b57e9d1819",
+      "open_bindings": [
+        {
+          "compiled": 4595300,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4536204,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4595304,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4536208,
+          "native_names": [],
+          "offset": 31
+        }
+      ],
+      "size": 74,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTrackBar.SetOrientation",
+      "va": 4536128
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4481596,
+      "declaration": "procedure TSpeedButton.SetTransparent(Value: Boolean);",
+      "native_bound": 4492192,
+      "native_chunks": [],
+      "native_sha256": "a8f99434889ca0aeb24f27d238d0f1106eeb58c6ac830a297232d134fa4f244f",
+      "open_bindings": [
+        {
+          "compiled": 4481652,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4492192,
+          "native_names": [],
+          "offset": 22
+        },
+        {
+          "compiled": 4481652,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4492192,
+          "native_names": [],
+          "offset": 37
+        }
+      ],
+      "size": 56,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.SetTransparent",
+      "va": 4492136
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4475596,
+      "declaration": "destructor TButtonGlyph.Destroy;",
+      "native_bound": 4486228,
+      "native_chunks": [],
+      "native_sha256": "372fd210c37d1445d3a6607a3c0c5be893181c4c6e8d94bca64bdd6c3440a5e3",
+      "open_bindings": [
+        {
+          "compiled": 5000124,
+          "compiled_names": [
+            "Buttons.GlyphCache"
+          ],
+          "kind": "image_memory",
+          "native": 9386068,
+          "native_names": [],
+          "offset": 28
+        },
+        {
+          "compiled": 5000124,
+          "compiled_names": [
+            "Buttons.GlyphCache"
+          ],
+          "kind": "image_memory",
+          "native": 9386068,
+          "native_names": [],
+          "offset": 36
+        },
+        {
+          "compiled": 5000124,
+          "compiled_names": [
+            "Buttons.GlyphCache"
+          ],
+          "kind": "image_memory",
+          "native": 9386068,
+          "native_names": [],
+          "offset": 50
+        },
+        {
+          "compiled": 5000124,
+          "compiled_names": [
+            "Buttons.GlyphCache"
+          ],
+          "kind": "image_memory",
+          "native": 9386068,
+          "native_names": [],
+          "offset": 62
+        }
+      ],
+      "size": 92,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TButtonGlyph.Destroy",
+      "va": 4486136
+    }
+  ]
+}

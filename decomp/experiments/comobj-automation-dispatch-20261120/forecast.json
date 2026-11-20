@@ -1,0 +1,94 @@
+{
+  "bodies": [
+    {
+      "declaration": "procedure DispatchInvoke(const Dispatch: IDispatch; CallDesc: PCallDesc;",
+      "native_bound": 6319739,
+      "native_chunks": [
+        {
+          "end": 6319688,
+          "start": 6318904
+        }
+      ],
+      "native_sha256": "903e1db37609e87562af6bdccc57b7e5ff2e961fba5f59dd10a0fde473c2cc84",
+      "size": 835,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.DispatchInvoke",
+      "va": 6318904
+    },
+    {
+      "declaration": "procedure RaiseNameException;",
+      "native_bound": 6319792,
+      "native_chunks": [
+        {
+          "end": 6319792,
+          "start": 6319740
+        }
+      ],
+      "native_sha256": "2072671aef6e7fa25c226087f7e7e438f1100259b51e5bdf46ec66f134df828b",
+      "size": 52,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.RaiseNameException",
+      "va": 6319740
+    },
+    {
+      "declaration": "procedure RaiseException;",
+      "native_bound": 6320040,
+      "native_chunks": [
+        {
+          "end": 6320040,
+          "start": 6320016
+        }
+      ],
+      "native_sha256": "6461e4d4944cd1c4a856da88d55047701a05e375895e62623ee2bb57fbdc1b97",
+      "size": 24,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.RaiseException",
+      "va": 6320016
+    },
+    {
+      "declaration": "procedure VarDispInvoke(Result: PVariant; const Instance: Variant;",
+      "native_bound": 6320196,
+      "native_chunks": [
+        {
+          "end": 6320196,
+          "start": 6320040
+        }
+      ],
+      "native_sha256": "9bf5451c7b06b1916c4bfa9eb276471e0317c47223b0b795d54bbf9103d61edf",
+      "size": 156,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.VarDispInvoke",
+      "va": 6320040
+    },
+    {
+      "declaration": "procedure DispatchInvokeError(Status: Integer; const ExcepInfo: TExcepInfo);",
+      "native_bound": 6320418,
+      "native_chunks": [
+        {
+          "end": 6320418,
+          "start": 6320408
+        }
+      ],
+      "native_sha256": "16d2e5df99eed1dcb796afcc35d49834704051b7b170ef758861da92a81612e4",
+      "size": 10,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.DispatchInvokeError",
+      "va": 6320408
+    },
+    {
+      "declaration": "procedure ClearExcepInfo(var ExcepInfo: TExcepInfo);",
+      "native_bound": 6320433,
+      "native_chunks": [
+        {
+          "end": 6320433,
+          "start": 6320420
+        }
+      ],
+      "native_sha256": "fea558869f3a7ce4af77c4ab6fce184a4a8647e61fa993c510cacdf837e2e65b",
+      "size": 13,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.ClearExcepInfo",
+      "va": 6320420
+    }
+  ]
+}

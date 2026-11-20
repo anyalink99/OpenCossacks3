@@ -1,0 +1,166 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4874780,
+          4803348
+        ],
+        [
+          4875324,
+          4803892
+        ]
+      ],
+      "compiled_va": 4874796,
+      "declaration": "procedure TDockTree.InsertControl(Control: TControl; InsertAt: TAlign;",
+      "native_bound": 4803892,
+      "native_chunks": [],
+      "native_names": [
+        "Controls.sub_00494B24"
+      ],
+      "native_sha256": "fb47264eb7360787c532b6eb4cdc96d83bbf9b017a83fc4d5174b4223d21a850",
+      "open_bindings": [
+        {
+          "compiled": 4290692,
+          "compiled_names": [
+            "classes.bounds"
+          ],
+          "kind": "relative_branch",
+          "native": 4339408,
+          "native_names": [
+            "Classes.Rect"
+          ],
+          "offset": 154
+        },
+        {
+          "compiled": 4823168,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4752216,
+          "native_names": [],
+          "offset": 196
+        },
+        {
+          "compiled": 5002056,
+          "compiled_names": [
+            "controls.orientarray"
+          ],
+          "kind": "image_memory",
+          "native": 9387876,
+          "native_names": [],
+          "offset": 279
+        },
+        {
+          "compiled": 4823168,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4752216,
+          "native_names": [],
+          "offset": 408
+        },
+        {
+          "compiled": 5002064,
+          "compiled_names": [
+            "controls.makelast"
+          ],
+          "kind": "image_memory",
+          "native": 9387884,
+          "native_names": [],
+          "offset": 464
+        },
+        {
+          "compiled": 5002064,
+          "compiled_names": [
+            "controls.makelast"
+          ],
+          "kind": "image_memory",
+          "native": 9387884,
+          "native_names": [],
+          "offset": 494
+        }
+      ],
+      "size": 528,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.InsertControl",
+      "va": 4803364
+    },
+    {
+      "anchors": [
+        [
+          4877744,
+          4806312
+        ],
+        [
+          4878524,
+          4807092
+        ]
+      ],
+      "compiled_va": 4878100,
+      "declaration": "procedure TDockTree.PositionDockRect(Client, DropCtl: TControl;",
+      "native_bound": 4807039,
+      "native_chunks": [],
+      "native_names": [
+        "Controls.sub_0049580C"
+      ],
+      "native_sha256": "22457ef62449675d48f349aff2a8be7a6b1a6467cc9bac8f4fbf6a22ff623a6d",
+      "open_bindings": [
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 73
+        },
+        {
+          "compiled": 4290692,
+          "compiled_names": [
+            "classes.bounds"
+          ],
+          "kind": "relative_branch",
+          "native": 4339408,
+          "native_names": [
+            "Classes.Rect"
+          ],
+          "offset": 322
+        }
+      ],
+      "size": 371,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.PositionDockRect",
+      "va": 4806668
+    },
+    {
+      "anchors": [
+        [
+          4879592,
+          4808160
+        ],
+        [
+          4879900,
+          4808468
+        ]
+      ],
+      "compiled_va": 4879712,
+      "declaration": "procedure DoSaveZone(Zone: TDockZone; Level: Integer);",
+      "native_bound": 4808468,
+      "native_chunks": [
+        {
+          "end": 4808468,
+          "start": 4808280
+        }
+      ],
+      "native_names": [],
+      "native_sha256": "5b5d5cdedb982c8e0535bd17dabfdae303d84fc875bd940a51d7ea9b4076ea8d",
+      "open_bindings": [],
+      "size": 188,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.DoSaveZone",
+      "va": 4808280
+    }
+  ]
+}

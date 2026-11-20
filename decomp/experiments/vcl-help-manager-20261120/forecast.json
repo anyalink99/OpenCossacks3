@@ -1,0 +1,107 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4348604,
+      "declaration": "function THelpManager.Hook(Handle: Longint; HelpFile: String;",
+      "native_bound": 4439678,
+      "native_chunks": [],
+      "native_sha256": "974a66aa7191f0cea457b5e2903ab7cdc16cea5f8717e46e45178d0ac3e03737",
+      "size": 166,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.Hook",
+      "va": 4439512
+    },
+    {
+      "compiled_va": 4347444,
+      "declaration": "procedure THelpManager.ShowHelp(const HelpKeyword, HelpFileName : String);",
+      "native_bound": 4438883,
+      "native_chunks": [],
+      "native_sha256": "914574edd2082d359407cd7470744e4d2098122af0ba2874e921cdb4b5e0e47f",
+      "size": 531,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.ShowHelp",
+      "va": 4438352
+    },
+    {
+      "compiled_va": 4348512,
+      "declaration": "procedure THelpManager.AssignHelpSelector(Selector: IHelpSelector);",
+      "native_bound": 4439510,
+      "native_chunks": [],
+      "native_sha256": "ea000da2ba6be9f9f744027382371b46700148df5c1d6c8ca205b4d9328854af",
+      "size": 90,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.AssignHelpSelector",
+      "va": 4439420
+    },
+    {
+      "compiled_va": 4347180,
+      "declaration": "function THelpManager.CallSpecialWinHelp(Handle: LongInt;",
+      "native_bound": 4438335,
+      "native_chunks": [
+        {
+          "end": 4438317,
+          "start": 4438088
+        }
+      ],
+      "native_sha256": "8ea91566dc4236c761cda2cfcaf94356e66133cec8a2c22aa17e9d636385108d",
+      "size": 247,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.CallSpecialWinHelp",
+      "va": 4438088
+    },
+    {
+      "compiled_va": 4347976,
+      "declaration": "procedure THelpManager.ShowContextHelp(const ContextID: Longint; const HelpFileName: String);",
+      "native_bound": 4439141,
+      "native_chunks": [
+        {
+          "end": 4439127,
+          "start": 4438884
+        }
+      ],
+      "native_sha256": "a7dfd3e2093f800bd3208e2601043471f673d56214d94955aba30e4dace463bf",
+      "size": 257,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.ShowContextHelp",
+      "va": 4438884
+    },
+    {
+      "compiled_va": 4348260,
+      "declaration": "procedure THelpManager.ShowTopicHelp(const Topic, HelpFileName: String);",
+      "native_bound": 4439401,
+      "native_chunks": [],
+      "native_sha256": "88d45ebdecfd739c4cac3a6fd47ef41d6fd4d2fc665b004a21f632170a2c23bd",
+      "size": 233,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.ShowTopicHelp",
+      "va": 4439168
+    },
+    {
+      "compiled_va": 4346364,
+      "declaration": "function THelpManager.RegisterViewer(const NewViewer: ICustomHelpViewer): IHelpManager;",
+      "native_bound": 4437543,
+      "native_chunks": [
+        {
+          "end": 4437529,
+          "start": 4437272
+        }
+      ],
+      "native_sha256": "47a57d2e0a844d204f8e6203e83d0ac86cb1d4c39087b50dde939101acdfa631",
+      "size": 271,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.RegisterViewer",
+      "va": 4437272
+    },
+    {
+      "compiled_va": 4348776,
+      "declaration": "function THelpManager.GetHelpFile: String;",
+      "native_bound": 4439703,
+      "native_chunks": [],
+      "native_sha256": "c2dca707fa505c19e177ae44b785d1bb48f126b4ebd79326b483e86f03f3d431",
+      "size": 19,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.GetHelpFile",
+      "va": 4439684
+    }
+  ]
+}

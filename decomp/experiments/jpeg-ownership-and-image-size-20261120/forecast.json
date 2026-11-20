@@ -1,0 +1,88 @@
+{
+  "bodies": [
+    {
+      "symbol": "jpeg.ProgressCallback",
+      "compiled_va": 4307968,
+      "va": 5059172,
+      "size": 237,
+      "native_bound": 5059409,
+      "native_sha256": "f04240b3cacea6c0acfe4c886ad1043964e17247a0513181f3d2bba34228e6fe",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "declaration": "procedure ProgressCallback(const cinfo: jpeg_common_struct);  cdecl; export; ",
+      "original_symbol": "jpeg.progresscallback"
+    },
+    {
+      "symbol": "jpeg.TJPEGData.Destroy",
+      "compiled_va": 4307548,
+      "va": 5058752,
+      "size": 45,
+      "native_bound": 5058797,
+      "native_sha256": "d2917b21d6df4150c25371fbeaf448d2bf720fc6c89654babfca5823564c8d65",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "declaration": "destructor TJPEGData.Destroy;",
+      "original_symbol": "jpeg.tjpegdata.destroy"
+    },
+    {
+      "symbol": "jpeg.TJPEGImage.Assign",
+      "compiled_va": 4307784,
+      "va": 5058988,
+      "size": 127,
+      "native_bound": 5059115,
+      "native_sha256": "6336d5b801b782410a9a49587a2c4133fdf69996db03b32e9a3f3561e8c8c5e4",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "declaration": "procedure TJPEGImage.Assign(Source: TPersistent);",
+      "original_symbol": "jpeg.tjpegimage.assign"
+    },
+    {
+      "symbol": "jpeg.TJPEGImage.Destroy",
+      "compiled_va": 4307716,
+      "va": 5058920,
+      "size": 66,
+      "native_bound": 5058986,
+      "native_sha256": "9810b65a6a48b52698dedabff4670d9eb7c984a70874bf59cfdab6562edc5f5b",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "declaration": "destructor TJPEGImage.Destroy;",
+      "original_symbol": "jpeg.tjpegimage.destroy"
+    },
+    {
+      "symbol": "jpeg.TJPEGImage.AssignTo",
+      "compiled_va": 4307912,
+      "va": 5059116,
+      "size": 54,
+      "native_bound": 5059170,
+      "native_sha256": "bd6a4d852b7f6ca23f5bde94dbacae918e03be3d4c837f12a1c479a2f2d4c3d7",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "declaration": "procedure TJPEGImage.AssignTo(Dest: TPersistent);",
+      "original_symbol": "jpeg.tjpegimage.assignto"
+    },
+    {
+      "symbol": "jpeg.TJPEGImage.SetWidth",
+      "compiled_va": 4312276,
+      "va": 5063480,
+      "size": 72,
+      "native_bound": 5063552,
+      "native_sha256": "0561b26d14b3dbe40f0b906bd0b8af434f3799a3114c75ff428fb27202a94f45",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "declaration": "procedure TJPEGImage.SetWidth(Value: Integer);",
+      "original_symbol": "jpeg.tjpegimage.setwidth"
+    },
+    {
+      "symbol": "jpeg.ResetErrorMgr",
+      "compiled_va": 4307532,
+      "va": 5058736,
+      "size": 13,
+      "native_bound": 5058749,
+      "native_sha256": "c90bb4c3d9710841f48261420b3790ea3dd5250f4866f6d13b54c422a7f6922f",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98aa/jpeg.pas",
+      "declaration": "procedure ResetErrorMgr(cinfo: j_common_ptr);  cdecl; export;",
+      "original_symbol": "jpeg.reseterrormgr"
+    }
+  ]
+}

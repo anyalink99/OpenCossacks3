@@ -1,0 +1,64 @@
+{
+  "bodies": [
+    {
+      "declaration": "function TrimPunctuation(const S: string): string;",
+      "native_bound": 6317309,
+      "native_chunks": [
+        {
+          "end": 6317309,
+          "start": 6317232
+        }
+      ],
+      "native_sha256": "ef25792b8e4310f59330f0fadddbf6a8730a657ac7a67f4e056343c16c03d8fb",
+      "size": 77,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.TrimPunctuation",
+      "va": 6317232
+    },
+    {
+      "declaration": "constructor EOleSysError.Create(const Message: string;",
+      "native_bound": 6317520,
+      "native_chunks": [
+        {
+          "end": 6317479,
+          "start": 6317312
+        }
+      ],
+      "native_sha256": "ce8f7823f92d4474989625ef653335f1996b3e02658c5a00f2a30ebb5b6c1237",
+      "size": 208,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.EOleSysError.Create",
+      "va": 6317312
+    },
+    {
+      "declaration": "constructor EOleException.Create(const Message: string; ErrorCode: HRESULT;",
+      "native_bound": 6317672,
+      "native_chunks": [
+        {
+          "end": 6317672,
+          "start": 6317520
+        }
+      ],
+      "native_sha256": "eeed9ff4e663936931d0c0bcdc865bd6a7e8eccb4177ab5ab129a4edd49c2d76",
+      "size": 152,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.EOleException.Create",
+      "va": 6317520
+    },
+    {
+      "declaration": "procedure LoadComExProcs;",
+      "native_bound": 6318503,
+      "native_chunks": [
+        {
+          "end": 6318503,
+          "start": 6318388
+        }
+      ],
+      "native_sha256": "7c94a5d5d8e89fe3cb6c783862046ecb688372344f54ff8384acf472f27689e2",
+      "size": 115,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.LoadComExProcs",
+      "va": 6318388
+    }
+  ]
+}

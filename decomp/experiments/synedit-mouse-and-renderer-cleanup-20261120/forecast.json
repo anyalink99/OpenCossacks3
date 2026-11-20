@@ -1,0 +1,226 @@
+{
+  "bodies": [
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TCustomSynEdit",
+      "compiled_va": 4648092,
+      "compiled_vmt": 4591260,
+      "declaration": "procedure TCustomSynEdit.UpdateMouseCursor;",
+      "native_bound": 9146887,
+      "native_chunks": [],
+      "native_sha256": "c13a167e4b68ed5e96b6ab2dd3dec6d11b254611fa8fcc8ea23f18d3e90035fa",
+      "size": 255,
+      "slot": 248,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "style": "vmt",
+      "symbol": "SynEdit.TCustomSynEdit.UpdateMouseCursor",
+      "va": 9146632,
+      "vmt": 9085860,
+      "width": 1080
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TheFontsInfoManager",
+      "compiled_va": 4551164,
+      "compiled_vmt": 4550304,
+      "declaration": "destructor TheFontsInfoManager.Destroy;",
+      "native_bound": 9046417,
+      "native_chunks": [],
+      "native_sha256": "34a06fef2397d7bc581f3147f8a827042ce612bd1dbbe84c4bcbcf550dc9bd5d",
+      "size": 93,
+      "slot": -4,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "style": "vmt",
+      "symbol": "SynTextDrawer.TheFontsInfoManager.Destroy",
+      "va": 9046324,
+      "vmt": 9045464,
+      "width": 8
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TheFontStock",
+      "compiled_va": 4551884,
+      "compiled_vmt": 4550500,
+      "declaration": "destructor TheFontStock.Destroy;",
+      "native_bound": 9047088,
+      "native_chunks": [],
+      "native_sha256": "e9aed6973793bd04644b16848f30b7f9644cf18df1867982c2a12b01e58538a3",
+      "size": 44,
+      "slot": -4,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "style": "vmt",
+      "symbol": "SynTextDrawer.TheFontStock.Destroy",
+      "va": 9047044,
+      "vmt": 9045660,
+      "width": 92
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TSynInternalImage",
+      "compiled_va": 4569448,
+      "compiled_vmt": 4564960,
+      "declaration": "destructor TSynInternalImage.Destroy;",
+      "native_bound": 9064516,
+      "native_chunks": [],
+      "native_sha256": "5d985413b99d54e6c9604770106c5d8424dbc20abc110963ce5dc76ea343f4b3",
+      "size": 44,
+      "slot": -4,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "style": "vmt",
+      "symbol": "SynEditMiscClasses.TSynInternalImage.Destroy",
+      "va": 9064472,
+      "vmt": 9060236,
+      "width": 20
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TheFontStock",
+      "compiled_va": 4552100,
+      "compiled_vmt": 4550500,
+      "declaration": "procedure TheFontStock.ReleaseFontHandles;",
+      "native_bound": 9047288,
+      "native_chunks": [],
+      "native_sha256": "87120969d60cdc022e1ac3fe5611c7fbb26d26587ec0b0088c36305f1235e850",
+      "size": 28,
+      "slot": 44,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "style": "vmt",
+      "symbol": "SynTextDrawer.TheFontStock.ReleaseFontHandles",
+      "va": 9047260,
+      "vmt": 9045660,
+      "width": 92
+    },
+    {
+      "compiled_va": 4585100,
+      "declaration": "procedure TSynEditKbdHandler.ExecuteMouseCursor(Sender: TObject;",
+      "native_bound": 9079622,
+      "native_chunks": [
+        {
+          "end": 9079606,
+          "start": 9079480
+        },
+        {
+          "end": 9079622,
+          "start": 9079613
+        }
+      ],
+      "native_sha256": "21e3a82d29a3e20ca096a84a382fa78ab0f3435335ee1ac3703fa06b369e6cf6",
+      "size": 142,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "symbol": "SynEditKbdHandler.TSynEditKbdHandler.ExecuteMouseCursor",
+      "va": 9079480
+    },
+    {
+      "compiled_va": 4552128,
+      "declaration": "procedure TheFontStock.ReleaseFontsInfo;",
+      "native_bound": 9047343,
+      "native_chunks": [
+        {
+          "end": 9047343,
+          "start": 9047288
+        }
+      ],
+      "native_sha256": "81de1e3220990ef66edefa74aec8fb674218eb9c6ee9d02f8cf92f68898c188d",
+      "size": 55,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "SynTextDrawer.TheFontStock.ReleaseFontsInfo",
+      "va": 9047288
+    },
+    {
+      "compiled_va": 4551452,
+      "declaration": "procedure TheFontsInfoManager.ReleaseFontsInfo(pFontsInfo: PheSharedFontsInfo);",
+      "native_bound": 9046661,
+      "native_chunks": [
+        {
+          "end": 9046661,
+          "start": 9046612
+        }
+      ],
+      "native_sha256": "4ed6a699e87edcf36f77ae3756a90390e8985d09a09f291ab296a0512bc229c3",
+      "size": 49,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "SynTextDrawer.TheFontsInfoManager.ReleaseFontsInfo",
+      "va": 9046612
+    },
+    {
+      "compiled_va": 4551144,
+      "declaration": "procedure TheFontsInfoManager.UnlockFontsInfo(",
+      "native_bound": 9046321,
+      "native_chunks": [
+        {
+          "end": 9046321,
+          "start": 9046304
+        }
+      ],
+      "native_sha256": "6e330b7eb02e9d3f534c9479141af6b6127867fd9f05b85341a9e79a185192b4",
+      "size": 17,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "SynTextDrawer.TheFontsInfoManager.UnLockFontsInfo",
+      "va": 9046304
+    },
+    {
+      "compiled_va": 4551260,
+      "declaration": "procedure TheFontsInfoManager.DestroyFontHandles(",
+      "native_bound": 9046462,
+      "native_chunks": [
+        {
+          "end": 9046462,
+          "start": 9046420
+        }
+      ],
+      "native_sha256": "a953028165f9e48ab24c9c231e8003da736e231a2fc4e618e2843c9caa0f60a6",
+      "size": 42,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "SynTextDrawer.TheFontsInfoManager.DestroyFontHandles",
+      "va": 9046420
+    },
+    {
+      "compiled_va": 4569812,
+      "declaration": "procedure TSynInternalImage.FreeBitmapFromInternalList;",
+      "native_bound": 9064942,
+      "native_chunks": [
+        {
+          "end": 9064942,
+          "start": 9064836
+        }
+      ],
+      "native_sha256": "7c43a398252287d223c8ab59ee14704f7b509d9f5219f2c806ba2a8214764286",
+      "size": 106,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynInternalImage.FreeBitmapFromInternalList",
+      "va": 9064836
+    },
+    {
+      "compiled_va": 4569752,
+      "declaration": "function FindImageInList: Integer;",
+      "native_bound": 9064836,
+      "native_chunks": [
+        {
+          "end": 9064836,
+          "start": 9064776
+        }
+      ],
+      "native_sha256": "a0a04441564a65384a10b2dea3f17842bccb62019a0076d09e634c326ccf1581",
+      "size": 60,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.FindImageInList",
+      "va": 9064776
+    },
+    {
+      "symbol": "SynEditTypes.DisplayCoord",
+      "compiled_va": 4553668,
+      "va": 9048828,
+      "size": 6,
+      "native_bound": 9048834,
+      "native_chunks": [
+        {
+          "end": 9048834,
+          "start": 9048828
+        }
+      ],
+      "native_sha256": "f2db7739c1c1f45a91fed210474cc33f32d65200ce2ddc5d8025e6c0e03ff7d1",
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTypes.pas",
+      "declaration": "function DisplayCoord(AColumn, ARow: Integer): TDisplayCoord;"
+    }
+  ]
+}

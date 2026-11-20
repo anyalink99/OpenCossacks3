@@ -1,0 +1,91 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4990092,
+      "declaration": "function TServerEventDispatch.Invoke(DispID: Integer; const IID: TGUID;",
+      "native_bound": 9334656,
+      "native_chunks": [],
+      "native_sha256": "5bc6858ce2ada0860f486fcf3267271f3fc7e6f9cacefbae0c1d9f50023f4d0e",
+      "size": 416,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TServerEventDispatch.Invoke",
+      "va": 9334240
+    },
+    {
+      "compiled_va": 4990608,
+      "declaration": "destructor TOleServer.Destroy;",
+      "native_bound": 9334835,
+      "native_chunks": [],
+      "native_sha256": "7481cd2826e9c9e11dc98faf2e816467eeb3ecda0d8f26b62cc5dfb9b7efc39e",
+      "size": 79,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TOleServer.Destroy",
+      "va": 9334756
+    },
+    {
+      "compiled_va": 4989980,
+      "declaration": "function TServerEventDispatch._AddRef: Integer;",
+      "native_bound": 9334159,
+      "native_chunks": [],
+      "native_sha256": "2092be656990d2b83984a0f586f4577bc2f06fc4460e89ac3c4e307076ea7efe",
+      "size": 31,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TServerEventDispatch._AddRef",
+      "va": 9334128
+    },
+    {
+      "compiled_va": 4990060,
+      "declaration": "function TServerEventDispatch.GetTypeInfo(Index, LocaleID: Integer; out TypeInfo): HResult;",
+      "native_bound": 9334227,
+      "native_chunks": [
+        {
+          "end": 9334227,
+          "start": 9334208
+        }
+      ],
+      "native_sha256": "cfe9085340915bf91e2eba8e78f7d41f7e7f0a928c89a8e2ebcfb5e9b934d84c",
+      "size": 19,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TServerEventDispatch.GetTypeInfo",
+      "va": 9334208
+    },
+    {
+      "compiled_va": 4990044,
+      "declaration": "function TServerEventDispatch.GetTypeInfoCount(out Count: Integer): HResult;",
+      "native_bound": 9334208,
+      "native_chunks": [
+        {
+          "end": 9334208,
+          "start": 9334192
+        }
+      ],
+      "native_sha256": "6cc075850f6df4d3c6f3e4616a2ec7a00771c2e7f0d8236ccf07d4d85aaaea0f",
+      "size": 16,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TServerEventDispatch.GetTypeInfoCount",
+      "va": 9334192
+    },
+    {
+      "compiled_va": 4991164,
+      "declaration": "function TOleServer._AddRef: Integer;",
+      "native_bound": 9335328,
+      "native_chunks": [],
+      "native_sha256": "8c92b32921917f95f798d8a60ef1555a6d28553805a1cdf09e5f872b8f0a87dd",
+      "size": 16,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TOleServer._AddRef",
+      "va": 9335312
+    },
+    {
+      "compiled_va": 4990080,
+      "declaration": "function TServerEventDispatch.GetIDsOfNames(const IID: TGUID; Names: Pointer;",
+      "native_bound": 9334240,
+      "native_chunks": [],
+      "native_sha256": "0ec46535ad71a3e850a426124ea1f1e6b78bac06fd358df20bed97c1c75df73b",
+      "size": 12,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TServerEventDispatch.GetIDsOfNames",
+      "va": 9334228
+    }
+  ]
+}

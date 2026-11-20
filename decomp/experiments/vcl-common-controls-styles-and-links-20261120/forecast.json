@@ -1,0 +1,168 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4597044,
+      "declaration": "procedure TProgressBar.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TProgressBar",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4538032,
+      "native_chunks": [],
+      "native_sha256": "a199f5162cc34962ed1889c114bdb309f1a2aed121184a0f886f9578d963d156",
+      "size": 72,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TProgressBar.CreateParams",
+      "va": 4537960
+    },
+    {
+      "compiled_va": 4594636,
+      "declaration": "procedure TTrackBar.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TTrackBar",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4535698,
+      "native_chunks": [],
+      "native_sha256": "2d187f38cf5bcb68a5db1971cb316b1706bcb479e5b7efb7ad0f12aec94ccd3c",
+      "size": 158,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTrackBar.CreateParams",
+      "va": 4535540
+    },
+    {
+      "compiled_va": 4777104,
+      "declaration": "procedure TScrollBox.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TScrollBox",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4672954,
+      "native_chunks": [],
+      "native_sha256": "daf8e7a1801d414b20f48e83687ab22eb7ca740de12555382802a30306be5b13",
+      "size": 78,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TScrollBox.CreateParams",
+      "va": 4672876
+    },
+    {
+      "compiled_va": 4481708,
+      "declaration": "procedure TSpeedButton.CMEnabledChanged(var Message: TMessage);",
+      "dispatch": {
+        "cls": "TSpeedButton",
+        "kind": "DMT",
+        "slot": -20468
+      },
+      "native_bound": 4492297,
+      "native_chunks": [],
+      "native_sha256": "336ffef2fa130376eebd84b22d96fe15077056d0f07ffc72fc35a5690ef83d2c",
+      "size": 49,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.CMEnabledChanged",
+      "va": 4492248
+    },
+    {
+      "compiled_va": 4488160,
+      "declaration": "function TOpenPictureDialog.Execute;",
+      "dispatch": {
+        "cls": "TOpenPictureDialog",
+        "kind": "VMT",
+        "slot": 60
+      },
+      "native_bound": 4495830,
+      "native_chunks": [],
+      "native_sha256": "6f9d182f8902c97fc2742f165030178e0203753a1ef0b7933abd35cf2b58992b",
+      "size": 38,
+      "source_path": "pascal-vcl-142/ExtDlgs.pas",
+      "symbol": "ExtDlgs.TOpenPictureDialog.Execute",
+      "va": 4495792
+    },
+    {
+      "compiled_va": 4481184,
+      "declaration": "function TSpeedButton.GetActionLinkClass: TControlActionLinkClass;",
+      "dispatch": {
+        "cls": "TSpeedButton",
+        "kind": "DMT",
+        "slot": -39
+      },
+      "native_bound": 4491730,
+      "native_chunks": [
+        {
+          "end": 4491730,
+          "start": 4491724
+        }
+      ],
+      "native_sha256": "18a67dffeee0b4cb695d63910e81f0652a446ac56fcb64f8e1ec00652d599749",
+      "size": 6,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.GetActionLinkClass",
+      "va": 4491724
+    },
+    {
+      "compiled_va": 4634000,
+      "declaration": "function TCustomListView.GetActionLinkClass: TControlActionLinkClass;",
+      "dispatch": {
+        "cls": "TCustomListView",
+        "kind": "DMT",
+        "slot": -39
+      },
+      "native_bound": 4561966,
+      "native_chunks": [
+        {
+          "end": 4561966,
+          "start": 4561960
+        }
+      ],
+      "native_sha256": "99299e97771697e3174837bb0c7ea1d2ac89150c18dfa3cc9c475faf54360609",
+      "size": 6,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomListView.GetActionLinkClass",
+      "va": 4561960
+    },
+    {
+      "compiled_va": 4845728,
+      "declaration": "function TControl.GetActionLinkClass: TControlActionLinkClass;",
+      "dispatch": {
+        "cls": "TControl",
+        "kind": "DMT",
+        "slot": -39
+      },
+      "native_bound": 4774710,
+      "native_chunks": [
+        {
+          "end": 4774710,
+          "start": 4774704
+        }
+      ],
+      "native_sha256": "d8c64d4e1873daa8c8d856563a7c859cf4aade8df6257695af09c4ee798925ff",
+      "size": 6,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.GetActionLinkClass",
+      "va": 4774704
+    },
+    {
+      "compiled_va": 4867388,
+      "declaration": "function TWinControl.GetActionLinkClass: TControlActionLinkClass;",
+      "dispatch": {
+        "cls": "TWinControl",
+        "kind": "DMT",
+        "slot": -39
+      },
+      "native_bound": 4795962,
+      "native_chunks": [
+        {
+          "end": 4795962,
+          "start": 4795956
+        }
+      ],
+      "native_sha256": "31327cd71cc978e1c23311ac9f0c6a509c43f059d9e142872bb84a8d33297330",
+      "size": 6,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.GetActionLinkClass",
+      "va": 4795956
+    }
+  ]
+}

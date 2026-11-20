@@ -1,0 +1,111 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4945224,
+      "declaration": "procedure TInplaceEdit.KeyDown(var Key: Word; Shift: TShiftState);",
+      "dispatch": {
+        "cls": "TInplaceEdit",
+        "kind": "DMT",
+        "slot": -68
+      },
+      "native_bound": 6199225,
+      "native_chunks": [],
+      "native_sha256": "8d7b6f58c5c6013448b85b2b327d612c605b4682ab5c946f86dca0b1aaac4755",
+      "open_bindings": [
+        {
+          "compiled": 4945776,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 6199228,
+          "native_names": [],
+          "offset": 148
+        },
+        {
+          "compiled": 4945780,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 6199232,
+          "native_names": [],
+          "offset": 170
+        }
+      ],
+      "size": 549,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TInplaceEdit.KeyDown",
+      "va": 6198676
+    },
+    {
+      "compiled_va": 4961088,
+      "declaration": "procedure TCustomGrid.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TCustomGrid",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 6214663,
+      "native_chunks": [],
+      "native_sha256": "f3cc7ca1c8ff15be97dd45cb99e612b174092efb72bf9b015c3c5c2b8c211e32",
+      "open_bindings": [
+        {
+          "compiled": 5003044,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421412,
+          "native_names": [],
+          "offset": 79
+        }
+      ],
+      "size": 123,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.CreateParams",
+      "va": 6214540
+    },
+    {
+      "compiled_va": 4946608,
+      "declaration": "procedure TInplaceEdit.BoundsChanged;",
+      "dispatch": {
+        "cls": "TInplaceEdit",
+        "kind": "VMT",
+        "slot": 252
+      },
+      "native_bound": 6200146,
+      "native_chunks": [],
+      "native_sha256": "b7ce99398e32ee41ae6689a6488d7df81caf2fc5e75c439a013fe7b9b6eeeaa2",
+      "open_bindings": [
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "Classes.Rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 32
+        }
+      ],
+      "size": 86,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TInplaceEdit.BoundsChanged",
+      "va": 6200060
+    },
+    {
+      "compiled_va": 4969344,
+      "declaration": "procedure TCustomDrawGrid.TopLeftChanged;",
+      "dispatch": {
+        "cls": "TCustomDrawGrid",
+        "kind": "DMT",
+        "slot": -89
+      },
+      "native_bound": 6222832,
+      "native_chunks": [],
+      "native_sha256": "c9c7be18b10e46b337f04d730bbec5eff19b106b211bccf756084df82243b63d",
+      "open_bindings": [],
+      "size": 36,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomDrawGrid.TopLeftChanged",
+      "va": 6222796
+    }
+  ]
+}

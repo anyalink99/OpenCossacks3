@@ -1,0 +1,202 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4364212,
+      "declaration": "destructor TBitmapImage.Destroy;",
+      "native_bound": 4417030,
+      "native_chunks": [],
+      "native_sha256": "3b3ebe8819d6da245bfd2b9eba8204bb8b2dd6d10e2813f2f7e867cf4328d652",
+      "size": 90,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TBitmapImage.Destroy",
+      "va": 4416940
+    },
+    {
+      "compiled_va": 4359648,
+      "declaration": "procedure TPicture.WriteData(Stream: TStream);",
+      "native_bound": 4412465,
+      "native_chunks": [],
+      "native_sha256": "fa70266ccb29212b17b6d91ff2541c948ad47031504c46ec58bfcbb7d53883e9",
+      "size": 89,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPicture.WriteData",
+      "va": 4412376
+    },
+    {
+      "compiled_va": 4364304,
+      "declaration": "procedure TBitmapImage.FreeHandle;",
+      "native_bound": 4417107,
+      "native_chunks": [],
+      "native_sha256": "d33c5cb123b11c56619607d61d26ce8b7c21ef4159dc9311f202ff375309b6e1",
+      "size": 75,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TBitmapImage.FreeHandle",
+      "va": 4417032
+    },
+    {
+      "compiled_va": 4359988,
+      "declaration": "destructor TMetafileImage.Destroy;",
+      "native_bound": 4412774,
+      "native_chunks": [],
+      "native_sha256": "894dff0d870337edf217811727207661c24947cacf2c310394da9b7cd28b0bc4",
+      "size": 58,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TMetafileImage.Destroy",
+      "va": 4412716
+    },
+    {
+      "compiled_va": 4361860,
+      "declaration": "procedure TMetafile.SetHeight(Value: Integer);",
+      "native_bound": 4414701,
+      "native_chunks": [],
+      "native_sha256": "5187215fcc3399c86fb9397a5eeebf92e8d43e507e33c64d022c16fd7edce88d",
+      "size": 113,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TMetafile.SetHeight",
+      "va": 4414588
+    },
+    {
+      "compiled_va": 4362100,
+      "declaration": "procedure TMetafile.SetWidth(Value: Integer);",
+      "native_bound": 4414941,
+      "native_chunks": [],
+      "native_sha256": "9f98fb78b491c69e13687f704c9be75ac5488c5074d08a6a313aa2b760ef2a6e",
+      "size": 113,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TMetafile.SetWidth",
+      "va": 4414828
+    },
+    {
+      "compiled_va": 4360472,
+      "declaration": "function TMetafile.GetHeight: Integer;",
+      "native_bound": 4413297,
+      "native_chunks": [],
+      "native_sha256": "7987a1df69cb118bac3a708965531a60a4008d5e90ad9cc17568e616b6f4ee14",
+      "size": 97,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TMetafile.GetHeight",
+      "va": 4413200
+    },
+    {
+      "compiled_va": 4360712,
+      "declaration": "function TMetafile.GetWidth: Integer;",
+      "native_bound": 4413537,
+      "native_chunks": [],
+      "native_sha256": "efce559b3dbc0ffd65e94cf557700e76885ec2429e3a5fdd0f275dfa65546a60",
+      "size": 97,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TMetafile.GetWidth",
+      "va": 4413440
+    },
+    {
+      "compiled_va": 4373348,
+      "declaration": "destructor TIconImage.Destroy;",
+      "native_bound": 4426953,
+      "native_chunks": [],
+      "native_sha256": "620632d877de704ca648ae443509cf83be9733b3c16bbb3ae8f3d42c8260fa47",
+      "size": 45,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TIconImage.Destroy",
+      "va": 4426908
+    },
+    {
+      "compiled_va": 4357844,
+      "declaration": "destructor TClipboardFormats.Destroy;",
+      "native_bound": 4410409,
+      "native_chunks": [],
+      "native_sha256": "16db7bcc12ceeec68b4d4b3035e028648de5d277e79b1239633e0fc4b66d05f1",
+      "size": 41,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TClipboardFormats.Destroy",
+      "va": 4410368
+    },
+    {
+      "compiled_va": 4375016,
+      "declaration": "destructor TPatternManager.Destroy;",
+      "native_bound": 4428617,
+      "native_chunks": [],
+      "native_sha256": "f7502c0dee7491d5ded12e35aa369ff7a9fa3135f6d2ba5cba6f5909c0b91098",
+      "size": 41,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPatternManager.Destroy",
+      "va": 4428576
+    },
+    {
+      "compiled_va": 4341980,
+      "declaration": "destructor TResourceManager.Destroy;",
+      "native_bound": 4393854,
+      "native_chunks": [],
+      "native_sha256": "7fa56b3eebcff3d3973d7ebfaabc65816ff60b9872502704995d587bc5e9f1c3",
+      "size": 34,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TResourceManager.Destroy",
+      "va": 4393820
+    },
+    {
+      "compiled_va": 4359152,
+      "declaration": "procedure TPicture.LoadFromStream(Stream: TStream);",
+      "native_bound": 4411819,
+      "native_chunks": [],
+      "native_sha256": "d5edde90c8335e1f6aad3b158eb661e9317199eea1d293454a037da4d526836f",
+      "size": 23,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPicture.LoadFromStream",
+      "va": 4411796
+    },
+    {
+      "compiled_va": 4359176,
+      "declaration": "procedure TPicture.SaveToStream(Stream: TStream);",
+      "native_bound": 4411843,
+      "native_chunks": [],
+      "native_sha256": "a71225def791b39028944329ce39da148c5d2cc9386fb4683cf44901e6b99142",
+      "size": 23,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPicture.SaveToStream",
+      "va": 4411820
+    },
+    {
+      "compiled_va": 4373396,
+      "declaration": "procedure TIconImage.FreeHandle;",
+      "native_bound": 4426979,
+      "native_chunks": [],
+      "native_sha256": "fffc90c49e69247ff28a40f4c1d549e4989f3bd5a3119bca0273a6b9e5d61bd4",
+      "size": 23,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TIconImage.FreeHandle",
+      "va": 4426956
+    },
+    {
+      "compiled_va": 4358180,
+      "declaration": "destructor TPicture.Destroy;",
+      "native_bound": 4410821,
+      "native_chunks": [],
+      "native_sha256": "4af0573ef1505a2907542f7d03c0cc3fb0fb163f0997c22a025b49a5ada7672b",
+      "size": 45,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPicture.Destroy",
+      "va": 4410776
+    },
+    {
+      "compiled_va": 4360124,
+      "declaration": "destructor TMetafile.Destroy;",
+      "native_bound": 4412897,
+      "native_chunks": [],
+      "native_sha256": "f91f0ca1503cad8f8a648f47a4d6c18eb5fd765bcd107a49e4dadb986c9f7891",
+      "size": 45,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TMetafile.Destroy",
+      "va": 4412852
+    },
+    {
+      "compiled_va": 4373504,
+      "declaration": "destructor TIcon.Destroy;",
+      "native_bound": 4427109,
+      "native_chunks": [],
+      "native_sha256": "a0ae67d3c4486dded3c34052792af75fbeab46f5db1c6d6840da0d3740f79cfa",
+      "size": 45,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TIcon.Destroy",
+      "va": 4427064
+    }
+  ]
+}

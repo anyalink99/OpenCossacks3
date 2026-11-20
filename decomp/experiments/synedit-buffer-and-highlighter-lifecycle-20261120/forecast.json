@@ -1,0 +1,487 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4558660,
+      "declaration": "procedure TSynCustomHighlighter.Assign(Source: TPersistent);",
+      "native_bound": 9054184,
+      "native_chunks": [],
+      "native_sha256": "1407f5ae011485d386fefe20ff541517a9d5d35780a3702d4d4812aef7739067",
+      "open_bindings": [
+        {
+          "compiled": 4554104,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9049264,
+          "native_names": [],
+          "offset": 51
+        }
+      ],
+      "original_symbol": "synedithighlighter.tsyncustomhighlighter.assign",
+      "size": 360,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.Assign",
+      "va": 9053824
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4598492,
+      "declaration": "destructor TCustomSynEdit.Destroy;",
+      "native_bound": 9093390,
+      "native_chunks": [],
+      "native_sha256": "9982d55129347c75e9f3bbacbcda6f3ebc5fce0e27c1b54d77cc661059217420",
+      "open_bindings": [
+        {
+          "compiled": 4635280,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.SetHighlighter"
+          ],
+          "kind": "relative_branch",
+          "native": 9130780,
+          "native_names": [
+            "synedit.tsynedit.sethighlighter"
+          ],
+          "offset": 18
+        },
+        {
+          "compiled": 4633748,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.RemoveLinesPointer"
+          ],
+          "kind": "relative_branch",
+          "native": 9129212,
+          "native_names": [
+            "synedit.sub_008b4cfc"
+          ],
+          "offset": 48
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.destroy",
+      "size": 342,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.Destroy",
+      "va": 9093048
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4624588,
+      "declaration": "procedure TCustomSynEdit.WMGetText(var Msg: TWMGetText);",
+      "native_bound": 9119323,
+      "native_chunks": [],
+      "native_sha256": "920085782e74dcae3bf99b66a1874d9af1a7f8ea6010b64993ca8c07587a951d",
+      "open_bindings": [
+        {
+          "compiled": 4600764,
+          "compiled_names": [
+            "SynEdit.TCustomSynEdit.SynGetText"
+          ],
+          "kind": "relative_branch",
+          "native": 9095320,
+          "native_names": [
+            "synedit.sub_008ac898"
+          ],
+          "offset": 31
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.wmgettext",
+      "size": 95,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.WMGetText",
+      "va": 9119228
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4568408,
+      "declaration": "destructor TSynMethodChain.Destroy;",
+      "native_bound": 9063477,
+      "native_chunks": [],
+      "native_sha256": "b1788a60eafc383ca4e67ea02f3e1def270f014f1bfb4519d3def1ecfdb724d2",
+      "open_bindings": [],
+      "original_symbol": "syneditmiscclasses.tsynmethodchain.destroy",
+      "size": 45,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynMethodChain.Destroy",
+      "va": 9063432
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4573092,
+      "declaration": "procedure TSynEditStringList.Delete(Index: integer);",
+      "native_bound": 9067612,
+      "native_chunks": [],
+      "native_sha256": "bc16f4d2ff7ae8fa7ce1d169fc910be433646e146a07498a63f3db43c3a1afe3",
+      "open_bindings": [
+        {
+          "compiled": 4572332,
+          "compiled_names": [
+            "SynEditTextBuffer.ListIndexOutOfBounds"
+          ],
+          "kind": "relative_branch",
+          "native": 9066728,
+          "native_names": [
+            "synedittextbuffer.sub_008a58e8"
+          ],
+          "offset": 19
+        },
+        {
+          "compiled": 4570832,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9065228,
+          "native_names": [],
+          "offset": 41
+        }
+      ],
+      "original_symbol": "synedittextbuffer.tsyneditstringlist.delete",
+      "size": 124,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "symbol": "SynEditTextBuffer.TSynEditStringList.Delete",
+      "va": 9067488
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4598124,
+      "declaration": "procedure TCustomSynEdit.CreateParams(var Params: TCreateParams);",
+      "native_bound": 9092783,
+      "native_chunks": [],
+      "native_sha256": "edad07fe82cd72ef3611188fe768a258857bb6997173ecfad9310e6f4cb96e56",
+      "open_bindings": [
+        {
+          "compiled": 4686192,
+          "compiled_names": [
+            "SynEdit.BorderStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9418724,
+          "native_names": [],
+          "offset": 46
+        },
+        {
+          "compiled": 4686672,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421412,
+          "native_names": [],
+          "offset": 59
+        }
+      ],
+      "original_symbol": "synedit.tcustomsynedit.createparams",
+      "size": 103,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.CreateParams",
+      "va": 9092680
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4571772,
+      "declaration": "destructor TSynEditFiler.Destroy;",
+      "native_bound": 9066228,
+      "native_chunks": [],
+      "native_sha256": "6308113f24c72d8988dcf8a9aff450d3cb33255990a6a7d77926d682d8ade23b",
+      "open_bindings": [
+        {
+          "compiled": 4571836,
+          "compiled_names": [
+            "SynEditTextBuffer.TSynEditFiler.SetBufferSize"
+          ],
+          "kind": "relative_branch",
+          "native": 9066232,
+          "native_names": [
+            "synedittextbuffer.sub_008a56f8"
+          ],
+          "offset": 30
+        }
+      ],
+      "original_symbol": "synedittextbuffer.tsyneditfiler.destroy",
+      "size": 60,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "symbol": "SynEditTextBuffer.TSynEditFiler.Destroy",
+      "va": 9066168
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4572516,
+      "declaration": "destructor TSynEditStringList.Destroy;",
+      "native_bound": 9067002,
+      "native_chunks": [],
+      "native_sha256": "3265fa435040fb6b00d23a549aa6eab57a4fb02294dcb2faff877b7ace0e49e1",
+      "open_bindings": [
+        {
+          "compiled": 4570832,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9065228,
+          "native_names": [],
+          "offset": 53
+        },
+        {
+          "compiled": 4213292,
+          "compiled_names": [
+            "System.@FinalizeArray"
+          ],
+          "kind": "relative_branch",
+          "native": 4219504,
+          "native_names": [],
+          "offset": 58
+        }
+      ],
+      "original_symbol": "synedittextbuffer.tsyneditstringlist.destroy",
+      "size": 90,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "symbol": "SynEditTextBuffer.TSynEditStringList.Destroy",
+      "va": 9066912
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4567612,
+      "declaration": "destructor TSynGlyph.Destroy;",
+      "native_bound": 9062695,
+      "native_chunks": [],
+      "native_sha256": "7fe3ef7defe9432fc203772bb54730436bb72d2d8cad0b0670c164b8beb8432d",
+      "open_bindings": [
+        {
+          "compiled": 4296724,
+          "compiled_names": [
+            "Classes.TPersistent.Destroy"
+          ],
+          "kind": "relative_branch",
+          "native": 4347500,
+          "native_names": [
+            "classes.tmemorystream.destroy"
+          ],
+          "offset": 41
+        }
+      ],
+      "original_symbol": "syneditmiscclasses.tsynglyph.destroy",
+      "size": 59,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGlyph.Destroy",
+      "va": 9062636
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4574880,
+      "declaration": "procedure TSynEditStringList.LoadFromFile(const FileName: string);",
+      "native_bound": 9069359,
+      "native_chunks": [],
+      "native_sha256": "559b7cdec6059fd657bb25ba54280f2ccbdf3875fe9fd2aec2cbccb01548f863",
+      "open_bindings": [
+        {
+          "compiled": 4287092,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4336652,
+          "native_names": [],
+          "offset": 12
+        },
+        {
+          "compiled": 4305632,
+          "compiled_names": [
+            "Classes.TFileStream.Create"
+          ],
+          "kind": "relative_branch",
+          "native": 4358524,
+          "native_names": [
+            "classes.tfilestream.create"
+          ],
+          "offset": 19
+        }
+      ],
+      "original_symbol": "synedittextbuffer.tsyneditstringlist.loadfromfile",
+      "size": 83,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "symbol": "SynEditTextBuffer.TSynEditStringList.LoadFromFile",
+      "va": 9069276
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4573012,
+      "declaration": "procedure TSynEditStringList.Clear;",
+      "native_bound": 9067486,
+      "native_chunks": [],
+      "native_sha256": "364b63065cedd9c12641e99039e20fc1082e52c663a89391338c42b2c956ab7c",
+      "open_bindings": [
+        {
+          "compiled": 4570832,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9065228,
+          "native_names": [],
+          "offset": 24
+        },
+        {
+          "compiled": 4213292,
+          "compiled_names": [
+            "System.@FinalizeArray"
+          ],
+          "kind": "relative_branch",
+          "native": 4219504,
+          "native_names": [],
+          "offset": 29
+        }
+      ],
+      "original_symbol": "synedittextbuffer.tsyneditstringlist.clear",
+      "size": 78,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "symbol": "SynEditTextBuffer.TSynEditStringList.Clear",
+      "va": 9067408
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4677536,
+      "declaration": "procedure TSynPasSyn.SetPackageSource(const Value: Boolean);",
+      "native_bound": 9176319,
+      "native_chunks": [],
+      "native_sha256": "e7be12102a45812fcfeca650db8350524a33aed1db1c75efcb6123a70b8a36c3",
+      "open_bindings": [
+        {
+          "compiled": 4559480,
+          "compiled_names": [
+            "SynEditHighlighter.TSynCustomHighlighter.DefHighlightChange"
+          ],
+          "kind": "relative_branch",
+          "native": 9054644,
+          "native_names": [
+            "synedithighlighter.sub_008a29b4"
+          ],
+          "offset": 42
+        }
+      ],
+      "original_symbol": "synhighlighterpas.tsynpassyn.setpackagesource",
+      "size": 47,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynHighlighterPas.pas",
+      "symbol": "SynHighlighterPas.TSynPasSyn.SetPackageSource",
+      "va": 9176272
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4565920,
+      "declaration": "destructor TSynGutter.Destroy;",
+      "native_bound": 9060989,
+      "native_chunks": [],
+      "native_sha256": "b41f8c37999a1192f118ba3f403d7e7f73a427cf82ebc9396b644a0bdcccc593",
+      "open_bindings": [
+        {
+          "compiled": 4296724,
+          "compiled_names": [
+            "Classes.TPersistent.Destroy"
+          ],
+          "kind": "relative_branch",
+          "native": 4347500,
+          "native_names": [
+            "classes.tmemorystream.destroy"
+          ],
+          "offset": 27
+        }
+      ],
+      "original_symbol": "syneditmiscclasses.tsyngutter.destroy",
+      "size": 45,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.Destroy",
+      "va": 9060944
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4576548,
+      "declaration": "destructor TSynEditUndoList.Destroy;",
+      "native_bound": 9070996,
+      "native_chunks": [],
+      "native_sha256": "ad0c8468d7c404ea6699392ba3df90ea2ec57fce39420c68edb19a3c301cdfbc",
+      "open_bindings": [
+        {
+          "compiled": 4576988,
+          "compiled_names": [
+            "SynEditTextBuffer.TSynEditUndoList.Clear"
+          ],
+          "kind": "relative_branch",
+          "native": 9071384,
+          "native_names": [
+            "synedittextbuffer.sub_008a6b18"
+          ],
+          "offset": 14
+        },
+        {
+          "compiled": 4296724,
+          "compiled_names": [
+            "Classes.TPersistent.Destroy"
+          ],
+          "kind": "relative_branch",
+          "native": 4347500,
+          "native_names": [
+            "classes.tmemorystream.destroy"
+          ],
+          "offset": 34
+        }
+      ],
+      "original_symbol": "synedittextbuffer.tsyneditundolist.destroy",
+      "size": 52,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "symbol": "SynEditTextBuffer.TSynEditUndoList.Destroy",
+      "va": 9070944
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4560036,
+      "declaration": "procedure TSynCustomHighlighter.Loaded;",
+      "native_bound": 9055221,
+      "native_chunks": [
+        {
+          "end": 9055221,
+          "start": 9055200
+        }
+      ],
+      "native_sha256": "d1129a65cf37b5d1feff10612e6853316a15e791756d7c9e5580b5c9167d564f",
+      "open_bindings": [
+        {
+          "compiled": 4559480,
+          "compiled_names": [
+            "SynEditHighlighter.TSynCustomHighlighter.DefHighlightChange"
+          ],
+          "kind": "relative_branch",
+          "native": 9054644,
+          "native_names": [
+            "synedithighlighter.sub_008a29b4"
+          ],
+          "offset": 15
+        }
+      ],
+      "original_symbol": "synedithighlighter.tsyncustomhighlighter.loaded",
+      "size": 21,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.Loaded",
+      "va": 9055200
+    },
+    {
+      "carrier": "pascal-ui-synedit-20261116c",
+      "compiled_va": 4560020,
+      "declaration": "procedure TSynCustomHighlighter.SetEnabled(const Value: boolean);",
+      "native_bound": 9055200,
+      "native_chunks": [
+        {
+          "end": 9055200,
+          "start": 9055184
+        }
+      ],
+      "native_sha256": "55288cfb20ce276d3688c6591dbcc2a4806171c6ea5f5fc349946704e90ce88c",
+      "open_bindings": [
+        {
+          "compiled": 4559480,
+          "compiled_names": [
+            "SynEditHighlighter.TSynCustomHighlighter.DefHighlightChange"
+          ],
+          "kind": "relative_branch",
+          "native": 9054644,
+          "native_names": [
+            "synedithighlighter.sub_008a29b4"
+          ],
+          "offset": 11
+        }
+      ],
+      "original_symbol": "synedithighlighter.tsyncustomhighlighter.setenabled",
+      "size": 16,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.SetEnabled",
+      "va": 9055184
+    }
+  ]
+}

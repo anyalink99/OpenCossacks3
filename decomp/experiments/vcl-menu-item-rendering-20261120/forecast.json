@@ -1,0 +1,118 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4472664,
+      "declaration": "procedure TMenuItem.DoDrawText(ACanvas: TCanvas; const ACaption: string;",
+      "native_bound": 4725720,
+      "native_chunks": [
+        {
+          "end": 4725704,
+          "start": 4725220
+        }
+      ],
+      "native_sha256": "c0a0d8ee7ce8bcc9c67e4f54b42e0db736f6eb2c0135ec2677b611dd9d40271a",
+      "size": 500,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.DoDrawText",
+      "va": 4725220
+    },
+    {
+      "compiled_va": 4478344,
+      "declaration": "procedure TMenuItem.MeasureItem(ACanvas: TCanvas; var Width, Height: Integer);",
+      "native_bound": 4731462,
+      "native_chunks": [
+        {
+          "end": 4731446,
+          "start": 4730964
+        }
+      ],
+      "native_sha256": "00278bbc0a760eea335cb67c9bacc4d5e05d5aaef75542a87d638b5e3753d3da",
+      "size": 498,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.MeasureItem",
+      "va": 4730964
+    },
+    {
+      "compiled_va": 4479412,
+      "declaration": "procedure TMenuItem.SetMenuIndex(Value: Integer);",
+      "native_bound": 4732102,
+      "native_chunks": [],
+      "native_sha256": "9d3d9dfc461f45020f6f2981cfeed4ab98e23df19c807de1927bd73c8b4f610d",
+      "size": 70,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetMenuIndex",
+      "va": 4732032
+    },
+    {
+      "compiled_va": 4471044,
+      "declaration": "destructor TMenuItem.Destroy;",
+      "native_bound": 4723779,
+      "native_chunks": [],
+      "native_sha256": "978b5c08d5dfc17e85ce41b1ea6fa8f0dc8a385c51b297bc1c2f4c48db197ba1",
+      "size": 179,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.Destroy",
+      "va": 4723600
+    },
+    {
+      "compiled_va": 4471224,
+      "declaration": "procedure TMenuItem.AppendTo(Menu: HMENU; ARightToLeft: Boolean);",
+      "native_bound": 4724397,
+      "native_chunks": [
+        {
+          "end": 4724383,
+          "start": 4723780
+        }
+      ],
+      "native_sha256": "0f35f34ecf0fbb4c7da54d436adb835c33f9aae2e14c6d6f5b9e40b33fc44582",
+      "size": 617,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.AppendTo",
+      "va": 4723780
+    },
+    {
+      "compiled_va": 4480668,
+      "declaration": "procedure TMenuItem.SetParentComponent(Value: TComponent);",
+      "native_bound": 4733370,
+      "native_chunks": [],
+      "native_sha256": "7978ed6b7e0a2a3a0e93eb3cf203445888d022eb55574b634c1199f279443d90",
+      "size": 82,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.SetParentComponent",
+      "va": 4733288
+    },
+    {
+      "compiled_va": 4480176,
+      "declaration": "procedure TMenuItem.Add(Item: TMenuItem);",
+      "native_bound": 4732823,
+      "native_chunks": [],
+      "native_sha256": "12415329de80166102cbef4e028d71773427a7ac1996a5ca8edd757929c5c0b4",
+      "size": 27,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.Add",
+      "va": 4732796
+    },
+    {
+      "compiled_va": 4479388,
+      "declaration": "function TMenuItem.GetMenuIndex: Integer;",
+      "native_bound": 4732032,
+      "native_chunks": [],
+      "native_sha256": "d602f5064343d59d004f035352eae3d65d7d65ee61b4faa62bd3902f2d35bd65",
+      "size": 24,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.GetMenuIndex",
+      "va": 4732008
+    },
+    {
+      "compiled_va": 4481688,
+      "declaration": "procedure TMenuItem.ImageListChange(Sender: TObject);",
+      "native_bound": 4734319,
+      "native_chunks": [],
+      "native_sha256": "edb468e464c88e93056c2aca39b4be5830f9dfad6b08457ad74e1a7d715fbadb",
+      "size": 11,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenuItem.ImageListChange",
+      "va": 4734308
+    }
+  ]
+}

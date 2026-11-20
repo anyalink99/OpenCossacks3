@@ -1,0 +1,532 @@
+{
+  "bodies": [
+    {
+      "compiled_bound": 4585404,
+      "compiled_va": 4585356,
+      "declaration": "function TMethodList.GetItem(aIndex: integer): TMethod;",
+      "fields": [
+        {
+          "c_name": "Classes.TList.Get",
+          "compiled": 4295236,
+          "kind": "relative_branch",
+          "n_name": "classes.tlist.get",
+          "native": 4345168,
+          "offset": 21
+        },
+        {
+          "c_name": "Classes.TList.Get",
+          "compiled": 4295236,
+          "kind": "relative_branch",
+          "n_name": "classes.tlist.get",
+          "native": 4345168,
+          "offset": 35
+        }
+      ],
+      "native_bound": 9079781,
+      "native_chunks": [
+        {
+          "end": 9079781,
+          "start": 9079736
+        }
+      ],
+      "native_sha256": "c788b94babf8cbbba9a68d5a4ca972e424f5077d3303309ed7e29b8e57b690cb",
+      "size": 45,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "symbol": "SynEditKbdHandler.TMethodList.GetItem",
+      "va": 9079736
+    },
+    {
+      "compiled_bound": 4584464,
+      "compiled_va": 4584292,
+      "declaration": "procedure TSynEditKbdHandler.ExecuteKeyDown (Sender: TObject; var Key: Word; Shift: TShiftState);",
+      "fields": [
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetCount",
+          "compiled": 4585340,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8ba8",
+          "native": 9079720,
+          "offset": 64
+        },
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetItem",
+          "compiled": 4585356,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8bb8",
+          "native": 9079736,
+          "offset": 89
+        },
+        {
+          "c_name": "System.@TryFinallyExit",
+          "compiled": 4209124,
+          "kind": "relative_branch",
+          "n_name": "system.@tryfinallyexit",
+          "native": 4214272,
+          "offset": 120
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 154
+        }
+      ],
+      "native_bound": 9078841,
+      "native_chunks": [
+        {
+          "end": 9078825,
+          "start": 9078672
+        },
+        {
+          "end": 9078841,
+          "start": 9078832
+        }
+      ],
+      "native_sha256": "8d2ee59594a87b58bf5bb70d9db2b140ba5f03fde033913b8df24b975e860d1c",
+      "size": 169,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "symbol": "SynEditKbdHandler.TSynEditKbdHandler.ExecuteKeyDown",
+      "va": 9078672
+    },
+    {
+      "compiled_bound": 4584636,
+      "compiled_va": 4584464,
+      "declaration": "procedure TSynEditKbdHandler.ExecuteKeyUp (Sender: TObject; var Key: Word; Shift: TShiftState);",
+      "fields": [
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetCount",
+          "compiled": 4585340,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8ba8",
+          "native": 9079720,
+          "offset": 64
+        },
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetItem",
+          "compiled": 4585356,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8bb8",
+          "native": 9079736,
+          "offset": 89
+        },
+        {
+          "c_name": "System.@TryFinallyExit",
+          "compiled": 4209124,
+          "kind": "relative_branch",
+          "n_name": "system.@tryfinallyexit",
+          "native": 4214272,
+          "offset": 120
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 154
+        }
+      ],
+      "native_bound": 9079013,
+      "native_chunks": [
+        {
+          "end": 9078997,
+          "start": 9078844
+        },
+        {
+          "end": 9079013,
+          "start": 9079004
+        }
+      ],
+      "native_sha256": "97ac186964d1d3cdf9bdce099e253d5512a22377a1f57e12ffe20f1841d3f766",
+      "size": 169,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "symbol": "SynEditKbdHandler.TSynEditKbdHandler.ExecuteKeyUp",
+      "va": 9078844
+    },
+    {
+      "compiled_bound": 4584796,
+      "compiled_va": 4584636,
+      "declaration": "procedure TSynEditKbdHandler.ExecuteKeyPress (Sender: TObject; var Key: Char);",
+      "fields": [
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetCount",
+          "compiled": 4585340,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8ba8",
+          "native": 9079720,
+          "offset": 60
+        },
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetItem",
+          "compiled": 4585356,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8bb8",
+          "native": 9079736,
+          "offset": 81
+        },
+        {
+          "c_name": "System.@TryFinallyExit",
+          "compiled": 4209124,
+          "kind": "relative_branch",
+          "n_name": "system.@tryfinallyexit",
+          "native": 4214272,
+          "offset": 111
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 145
+        }
+      ],
+      "native_bound": 9079174,
+      "native_chunks": [
+        {
+          "end": 9079160,
+          "start": 9079016
+        },
+        {
+          "end": 9079174,
+          "start": 9079167
+        }
+      ],
+      "native_sha256": "2cfee9ca795372b0bb0e8b392db8492ccacd34d1b52c13602e1836c9dabf6522",
+      "size": 158,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "symbol": "SynEditKbdHandler.TSynEditKbdHandler.ExecuteKeyPress",
+      "va": 9079016
+    },
+    {
+      "compiled_bound": 4585100,
+      "compiled_va": 4584948,
+      "declaration": "procedure TSynEditKbdHandler.ExecuteMouseUp(Sender: TObject; Button: TMouseButton;",
+      "fields": [
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetCount",
+          "compiled": 4585340,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8ba8",
+          "native": 9079720,
+          "offset": 54
+        },
+        {
+          "c_name": "SynEditKbdHandler.TMethodList.GetItem",
+          "compiled": 4585356,
+          "kind": "relative_branch",
+          "n_name": "_unit421.sub_008a8bb8",
+          "native": 9079736,
+          "offset": 90
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 135
+        }
+      ],
+      "native_bound": 9079478,
+      "native_chunks": [
+        {
+          "end": 9079462,
+          "start": 9079328
+        },
+        {
+          "end": 9079478,
+          "start": 9079469
+        }
+      ],
+      "native_sha256": "2018630230da90f22b6f7d1839f4c40ea9b8c94800959e98b4713d415ec14d1f",
+      "size": 150,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "symbol": "SynEditKbdHandler.TSynEditKbdHandler.ExecuteMouseUp",
+      "va": 9079328
+    },
+    {
+      "compiled_bound": 4633788,
+      "compiled_va": 4633748,
+      "declaration": "procedure TCustomSynEdit.RemoveLinesPointer;",
+      "fields": [
+        {
+          "c_name": "Classes.TComponent.RemoveFreeNotification",
+          "compiled": 4329440,
+          "kind": "relative_branch",
+          "n_name": "classes.tcomponent.removefreenotification",
+          "native": 4384448,
+          "offset": 18
+        },
+        {
+          "c_name": "SynEdit.TCustomSynEdit.UnHookTextBuffer",
+          "compiled": 4633336,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008b4b60",
+          "native": 9128800,
+          "offset": 33
+        }
+      ],
+      "native_bound": 9129251,
+      "native_chunks": [
+        {
+          "end": 9129251,
+          "start": 9129212
+        }
+      ],
+      "native_sha256": "6cbadf8f4c181f25fbf373b35c9477988f8a0819b9c77524ca2e2d4068e249e8",
+      "size": 39,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.RemoveLinesPointer",
+      "va": 9129212
+    },
+    {
+      "compiled_bound": 4559512,
+      "compiled_va": 4559480,
+      "declaration": "procedure TSynCustomHighlighter.DefHighlightChange(Sender: TObject);",
+      "fields": [
+        {
+          "c_name": "SynEditMiscClasses.TSynMethodChain.Fire",
+          "compiled": 4568704,
+          "kind": "relative_branch",
+          "n_name": "syneditmiscclasses.sub_008a4d30",
+          "native": 9063728,
+          "offset": 26
+        }
+      ],
+      "native_bound": 9054675,
+      "native_chunks": [
+        {
+          "end": 9054675,
+          "start": 9054644
+        }
+      ],
+      "native_sha256": "1d86ac4b861a1517292a2869b091acc5730e7675abb3a6ad7672f3e37dd006a7",
+      "size": 31,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.DefHighlightChange",
+      "va": 9054644
+    },
+    {
+      "compiled_bound": 4645408,
+      "compiled_va": 4645380,
+      "declaration": "procedure TCustomSynEdit.ClearSelection;",
+      "fields": [
+        {
+          "c_name": "SynEdit.TCustomSynEdit.GetSelAvail",
+          "compiled": 4599092,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008ac210",
+          "native": 9093648,
+          "offset": 6
+        },
+        {
+          "c_name": "SynEdit.TCustomSynEdit.SetSelTextExternal",
+          "compiled": 4647024,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008b8640",
+          "native": 9143872,
+          "offset": 19
+        }
+      ],
+      "native_bound": 9142129,
+      "native_chunks": [
+        {
+          "end": 9142129,
+          "start": 9142104
+        }
+      ],
+      "native_sha256": "f88acf105ed5ef14be71b8f509f9f6579d654ebc670a48384f92695d9aa965fa",
+      "size": 25,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.ClearSelection",
+      "va": 9142104
+    },
+    {
+      "compiled_bound": 4646980,
+      "compiled_va": 4646952,
+      "declaration": "procedure TCustomSynEdit.SetSelWord;",
+      "fields": [
+        {
+          "c_name": "SynEdit.TCustomSynEdit.GetCaretXY",
+          "compiled": 4616612,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008b06d4",
+          "native": 9111252,
+          "offset": 11
+        },
+        {
+          "c_name": "SynEdit.TCustomSynEdit.SetWordBlock",
+          "compiled": 4627780,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008b3478",
+          "native": 9122936,
+          "offset": 20
+        }
+      ],
+      "native_bound": 9143828,
+      "native_chunks": [
+        {
+          "end": 9143828,
+          "start": 9143800
+        }
+      ],
+      "native_sha256": "21fc218e3f329b672969bb4901172a78c101f96e65c7c2bbb1545bf842535593",
+      "size": 28,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.SetSelWord",
+      "va": 9143800
+    },
+    {
+      "compiled_bound": 4662324,
+      "compiled_va": 4662168,
+      "declaration": "function HasKeyData: boolean;",
+      "fields": [
+        {
+          "c_name": "SynEdit.CollectionsEqual",
+          "compiled": 4662156,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008bc7d4",
+          "native": 9160660,
+          "offset": 42
+        },
+        {
+          "c_name": null,
+          "compiled": 4578048,
+          "kind": "image_memory",
+          "n_name": null,
+          "native": 9072444,
+          "offset": 58
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Create",
+          "compiled": 4581584,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystrokes.create",
+          "native": 9075964,
+          "offset": 63
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.ResetDefaults",
+          "compiled": 4582020,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7eb0",
+          "native": 9076400,
+          "offset": 88
+        },
+        {
+          "c_name": "SynEdit.CollectionsEqual",
+          "compiled": 4662156,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008bc7d4",
+          "native": 9160660,
+          "offset": 108
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 134
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 140
+        }
+      ],
+      "native_bound": 9160826,
+      "native_chunks": [
+        {
+          "end": 9160811,
+          "start": 9160672
+        },
+        {
+          "end": 9160826,
+          "start": 9160818
+        }
+      ],
+      "native_sha256": "10d87eb3feeef3165bde125a7a92295d699221791b64b1d4034a77c95e677d5c",
+      "size": 154,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.HasKeyData",
+      "va": 9160672
+    },
+    {
+      "compiled_bound": 4580540,
+      "compiled_va": 4580504,
+      "declaration": "function EditorCommandToCodeString(Cmd: TSynEditorCommand): string;",
+      "fields": [
+        {
+          "c_name": "SynEditKeyCmds.EditorCommandToIdent",
+          "compiled": 4580488,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a78c4",
+          "native": 9074884,
+          "offset": 15
+        },
+        {
+          "c_name": "SysUtils.IntToStr",
+          "compiled": 4229292,
+          "kind": "relative_branch",
+          "n_name": "sysutils.inttostr",
+          "native": 4245336,
+          "offset": 28
+        }
+      ],
+      "native_bound": 9074936,
+      "native_chunks": [
+        {
+          "end": 9074936,
+          "start": 9074900
+        }
+      ],
+      "native_sha256": "9fc004ef2f085c0eb04d2ba5225fae29379d6931bd4fb8f83a21c3e043be0748",
+      "size": 36,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas",
+      "symbol": "SynEditKeyCmds.EditorCommandToCodeString",
+      "va": 9074900
+    },
+    {
+      "compiled_bound": 4580504,
+      "compiled_va": 4580488,
+      "declaration": "function EditorCommandToIdent(Cmd: longint; var Ident: string): boolean;",
+      "fields": [
+        {
+          "c_name": "SynEditKeyCmds.EditorCommandStrs",
+          "compiled": 4685380,
+          "kind": "image_immediate",
+          "n_name": null,
+          "native": 9417916,
+          "offset": 3
+        },
+        {
+          "c_name": "Classes.IntToIdent",
+          "compiled": 4293480,
+          "kind": "relative_branch",
+          "n_name": "classes.inttoident",
+          "native": 4343332,
+          "offset": 8
+        }
+      ],
+      "native_bound": 9074897,
+      "native_chunks": [
+        {
+          "end": 9074897,
+          "start": 9074884
+        }
+      ],
+      "native_sha256": "1dfdcfc5ff56dcbbd90ddfe29ffa9bddc31067201c7c9e21a64bbad6ca339ef9",
+      "size": 13,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas",
+      "symbol": "SynEditKeyCmds.EditorCommandToIdent",
+      "va": 9074884
+    }
+  ]
+}

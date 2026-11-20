@@ -1,0 +1,157 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4880756,
+      "declaration": "procedure TDockTree.DrawSizeSplitter;",
+      "native_bound": 4809557,
+      "native_chunks": [
+        {
+          "end": 4809557,
+          "start": 4809324
+        }
+      ],
+      "native_sha256": "c6dca35e0ad8c96f12ae382f5f416b34d88f999c55896c1269e826b394a3bcf4",
+      "size": 233,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.DrawSizeSplitter",
+      "va": 4809324
+    },
+    {
+      "compiled_va": 4882060,
+      "declaration": "procedure TDockTree.WindowProc(var Message: TMessage);",
+      "native_bound": 4811626,
+      "native_chunks": [],
+      "native_sha256": "03a4b2d20ec978742aaa1706380a492a4204d8785e7dfbbf4621ac313da1aae4",
+      "size": 998,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.WindowProc",
+      "va": 4810628
+    },
+    {
+      "compiled_va": 4453180,
+      "declaration": "procedure TSplitter.DrawLine;",
+      "native_bound": 4476732,
+      "native_chunks": [
+        {
+          "end": 4476732,
+          "start": 4476624
+        }
+      ],
+      "native_sha256": "e62ed18025a9a2c8613eab1d51494205168244a94928318361e1875dbacaedcf",
+      "size": 108,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TSplitter.DrawLine",
+      "va": 4476624
+    },
+    {
+      "compiled_va": 4874320,
+      "declaration": "destructor TDockTree.Destroy;",
+      "native_bound": 4802972,
+      "native_chunks": [],
+      "native_sha256": "7431711b4534bac3c1eca0afcc90d4b291c96d52091fa94b354f7c540c810068",
+      "size": 84,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.Destroy",
+      "va": 4802888
+    },
+    {
+      "compiled_va": 4879532,
+      "declaration": "procedure TDockTree.ScaleZone(Zone: TDockZone);",
+      "native_bound": 4808160,
+      "native_chunks": [],
+      "native_sha256": "2267c11d0544b6e3cd8215b345dc081448a46b5f08e61535644a0d9ea23b59c6",
+      "size": 60,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.ScaleZone",
+      "va": 4808100
+    },
+    {
+      "compiled_va": 4878616,
+      "declaration": "procedure TDockTree.RemoveControl(Control: TControl);",
+      "native_bound": 4807242,
+      "native_chunks": [],
+      "native_sha256": "f4d1c9c4ba1b11d5f44bf791fd5e485cfaf5935993cfa8b0931c299601f1141e",
+      "size": 58,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.RemoveControl",
+      "va": 4807184
+    },
+    {
+      "compiled_va": 4455392,
+      "declaration": "procedure TSplitter.FocusKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);",
+      "native_bound": 4478892,
+      "native_chunks": [],
+      "native_sha256": "b52447383fd645ce79fed47f9cdf862c40068e4546def00a82034b89ecb84efd",
+      "size": 56,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TSplitter.FocusKeyDown",
+      "va": 4478836
+    },
+    {
+      "compiled_va": 4453008,
+      "declaration": "destructor TSplitter.Destroy;",
+      "native_bound": 4476500,
+      "native_chunks": [],
+      "native_sha256": "a7ff1c1a8c130452dcae331a6cd5c80b71975e7c026adab19a7844575bbd5909",
+      "size": 48,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TSplitter.Destroy",
+      "va": 4476452
+    },
+    {
+      "compiled_va": 4880432,
+      "declaration": "procedure TDockTree.ShiftZone(Zone: TDockZone);",
+      "native_bound": 4809048,
+      "native_chunks": [],
+      "native_sha256": "2526d248f85819e2e7d44a70a60c045fc5a149ad599ba933fcc7a1efb59611d2",
+      "size": 48,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.ShiftZone",
+      "va": 4809000
+    },
+    {
+      "compiled_va": 4880408,
+      "declaration": "procedure TDockTree.SetReplacingControl(Control: TControl);",
+      "native_bound": 4808997,
+      "native_chunks": [],
+      "native_sha256": "b3c5208582aed6ecf70dcd30982d128fe3851b666f960944c31eb61159706d5f",
+      "size": 21,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.SetReplacingControl",
+      "va": 4808976
+    },
+    {
+      "compiled_va": 4874404,
+      "declaration": "procedure TDockTree.AdjustDockRect(Control: TControl; var ARect: TRect);",
+      "native_bound": 4802992,
+      "native_chunks": [],
+      "native_sha256": "afca69253a51d3f91940bbe4fde76d95235660f86087d3090e65e0a86c7bbe81",
+      "size": 20,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.AdjustDockRect",
+      "va": 4802972
+    },
+    {
+      "compiled_va": 4874780,
+      "declaration": "function TDockTree.HitTest(const MousePos: TPoint; out HTFlag: Integer): TControl;",
+      "native_bound": 4803364,
+      "native_chunks": [],
+      "native_sha256": "5e3e8f69ecc44d98c29b83dd1e610bd560fb9839c9d7046d4d00a8e647ba42a7",
+      "size": 16,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.HitTest",
+      "va": 4803348
+    },
+    {
+      "compiled_va": 4880740,
+      "declaration": "procedure TDockTree.UpdateZone(Zone: TDockZone);",
+      "native_bound": 4809322,
+      "native_chunks": [],
+      "native_sha256": "2c9e02edcc9cb7d501fa255d4da4d6ab62d1f53662ed323e35526d88d31c06bd",
+      "size": 14,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TDockTree.UpdateZone",
+      "va": 4809308
+    }
+  ]
+}

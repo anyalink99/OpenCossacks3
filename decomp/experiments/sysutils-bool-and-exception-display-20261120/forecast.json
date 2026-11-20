@@ -1,0 +1,308 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4242056,
+      "declaration": "procedure ShowException(ExceptObject: TObject; ExceptAddr: Pointer);",
+      "native_bound": 4263329,
+      "native_chunks": [
+        {
+          "end": 4263329,
+          "start": 4263144
+        }
+      ],
+      "native_sha256": "45a78330d70789c3501e69a85d5a198864ccdcc059407515ed4caa4d16d3742e",
+      "open_bindings": [
+        {
+          "compiled": 4339308,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423008,
+          "native_names": [],
+          "offset": 21
+        },
+        {
+          "compiled": 4339008,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420648,
+          "native_names": [],
+          "offset": 31
+        },
+        {
+          "compiled": 4242252,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4263340,
+          "native_names": [],
+          "offset": 105
+        },
+        {
+          "compiled": 4338964,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420364,
+          "native_names": [],
+          "offset": 132
+        },
+        {
+          "compiled": 4343392,
+          "compiled_names": [
+            "SysInit.HInstance"
+          ],
+          "kind": "image_memory",
+          "native": 9426536,
+          "native_names": [],
+          "offset": 141
+        }
+      ],
+      "original_symbol": "sysutils.showexception",
+      "size": 185,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.ShowException",
+      "va": 4263144
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4226504,
+      "declaration": "function BoolToStr(B: Boolean; UseBoolStrs: Boolean = False): string;",
+      "native_bound": 4246599,
+      "native_chunks": [
+        {
+          "end": 4246599,
+          "start": 4246524
+        }
+      ],
+      "native_sha256": "884fdd83c532b2ecf536cfd51dc1cf819aff7048d3e77c18f6f8d259253b6bfb",
+      "open_bindings": [
+        {
+          "compiled": 4343688,
+          "compiled_names": [
+            "SysUtils.TrueBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435564,
+          "native_names": [],
+          "offset": 23
+        },
+        {
+          "compiled": 4343692,
+          "compiled_names": [
+            "SysUtils.FalseBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435568,
+          "native_names": [],
+          "offset": 40
+        },
+        {
+          "compiled": 4337988,
+          "compiled_names": [
+            "SysUtils.cSimpleBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9381988,
+          "native_names": [],
+          "offset": 63
+        }
+      ],
+      "original_symbol": "sysutils.booltostr",
+      "size": 75,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.BoolToStr",
+      "va": 4246524
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4226348,
+      "declaration": "function TryStrToBool(const S: string; out Value: Boolean): Boolean;",
+      "native_bound": 4246494,
+      "native_chunks": [
+        {
+          "end": 4246494,
+          "start": 4246368
+        }
+      ],
+      "native_sha256": "5718c45dd5859c291ff1e76bf8af683c0ad9127f73ae1c67c7df615f3bd7f58b",
+      "open_bindings": [
+        {
+          "compiled": 4233460,
+          "compiled_names": [
+            "SysUtils.TryStrToFloat"
+          ],
+          "kind": "relative_branch",
+          "native": 4254476,
+          "native_names": [
+            "sysutils.trystrtofloat"
+          ],
+          "offset": 19
+        },
+        {
+          "compiled": 4226476,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4246496,
+          "native_names": [],
+          "offset": 34
+        },
+        {
+          "compiled": 4343688,
+          "compiled_names": [
+            "SysUtils.TrueBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435564,
+          "native_names": [],
+          "offset": 53
+        },
+        {
+          "compiled": 4343688,
+          "compiled_names": [
+            "SysUtils.TrueBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435564,
+          "native_names": [],
+          "offset": 65
+        },
+        {
+          "compiled": 4343692,
+          "compiled_names": [
+            "SysUtils.FalseBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435568,
+          "native_names": [],
+          "offset": 88
+        },
+        {
+          "compiled": 4343692,
+          "compiled_names": [
+            "SysUtils.FalseBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435568,
+          "native_names": [],
+          "offset": 100
+        }
+      ],
+      "original_symbol": "sysutils.trystrtobool",
+      "size": 126,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.TryStrToBool",
+      "va": 4246368
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4226060,
+      "declaration": "procedure VerifyBoolStrArray;",
+      "native_bound": 4246191,
+      "native_chunks": [
+        {
+          "end": 4246191,
+          "start": 4246080
+        }
+      ],
+      "native_sha256": "a4c893aeb0e5750921f0ce37f72c2f31952fe8835e348688ad0bb2667a9e6432",
+      "open_bindings": [
+        {
+          "compiled": 4343688,
+          "compiled_names": [
+            "SysUtils.TrueBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435564,
+          "native_names": [],
+          "offset": 1
+        },
+        {
+          "compiled": 4343688,
+          "compiled_names": [
+            "SysUtils.TrueBoolStrs"
+          ],
+          "kind": "image_immediate",
+          "native": 9435564,
+          "native_names": [],
+          "offset": 17
+        },
+        {
+          "compiled": 4222712,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4242012,
+          "native_names": [],
+          "offset": 28
+        },
+        {
+          "compiled": 4343688,
+          "compiled_names": [
+            "SysUtils.TrueBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435564,
+          "native_names": [],
+          "offset": 41
+        },
+        {
+          "compiled": 4226180,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4246200,
+          "native_names": [],
+          "offset": 46
+        },
+        {
+          "compiled": 4343692,
+          "compiled_names": [
+            "SysUtils.FalseBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435568,
+          "native_names": [],
+          "offset": 56
+        },
+        {
+          "compiled": 4343692,
+          "compiled_names": [
+            "SysUtils.FalseBoolStrs"
+          ],
+          "kind": "image_immediate",
+          "native": 9435568,
+          "native_names": [],
+          "offset": 72
+        },
+        {
+          "compiled": 4222748,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4242048,
+          "native_names": [],
+          "offset": 83
+        },
+        {
+          "compiled": 4343692,
+          "compiled_names": [
+            "SysUtils.FalseBoolStrs"
+          ],
+          "kind": "image_memory",
+          "native": 9435568,
+          "native_names": [],
+          "offset": 96
+        },
+        {
+          "compiled": 4226196,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4246216,
+          "native_names": [],
+          "offset": 101
+        }
+      ],
+      "original_symbol": "sysutils.verifyboolstrarray",
+      "size": 111,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.VerifyBoolStrArray",
+      "va": 4246080
+    }
+  ]
+}

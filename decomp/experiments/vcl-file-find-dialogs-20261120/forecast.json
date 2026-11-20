@@ -1,0 +1,86 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4413196,
+      "declaration": "destructor TFindDialog.Destroy;",
+      "native_bound": 4455166,
+      "native_chunks": [],
+      "native_sha256": "33d94a3ba9b4dd704282ffdddbf71c4a59c291e834bcb4e5ffef1479a8cdeefe",
+      "size": 82,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TFindDialog.Destroy",
+      "va": 4455084
+    },
+    {
+      "compiled_va": 4405992,
+      "declaration": "procedure TOpenDialog.ReadFileEditStyle(Reader: TReader);",
+      "native_bound": 4452364,
+      "native_chunks": [],
+      "native_sha256": "0ff30f619045354769a8cbcae2a2770154f0780f4a9f28ba1e5e2dbb7bef828b",
+      "size": 60,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TOpenDialog.ReadFileEditStyle",
+      "va": 4452304
+    },
+    {
+      "compiled_va": 4405508,
+      "declaration": "destructor TOpenDialog.Destroy;",
+      "native_bound": 4451873,
+      "native_chunks": [],
+      "native_sha256": "da122a1c85d2bb91f81499f027d02caf13ded68ccf841791771567c3fcfeebc1",
+      "size": 53,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TOpenDialog.Destroy",
+      "va": 4451820
+    },
+    {
+      "compiled_va": 4412888,
+      "declaration": "function FindReplaceDialogHook(Wnd: HWnd; Msg: UINT; WParam: WPARAM; LParam: LPARAM): UINT; stdcall;",
+      "native_bound": 4454912,
+      "native_chunks": [],
+      "native_sha256": "bf366a719a781a86a6107a0f62e61dd99dfa6ff92b3a26c5c4f901fd3a11a138",
+      "size": 136,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.FindReplaceDialogHook",
+      "va": 4454776
+    },
+    {
+      "compiled_va": 4413340,
+      "declaration": "function TFindDialog.Execute: Boolean;",
+      "native_bound": 4455455,
+      "native_chunks": [],
+      "native_sha256": "523ca92eb172b27b1ceec6a2e90d775aa08c9b50420ba97e7c29f886d1d0f89c",
+      "size": 203,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TFindDialog.Execute",
+      "va": 4455252
+    },
+    {
+      "compiled_va": 4406200,
+      "declaration": "function TOpenDialog.DoExecute(Func: Pointer): Bool;",
+      "native_bound": 4453216,
+      "native_chunks": [
+        {
+          "end": 4453201,
+          "start": 4452512
+        }
+      ],
+      "native_sha256": "8ecf25922af023fe76ebfa0c7ef42f341ce0fd3d25e445de5fc26d0ae81d56b7",
+      "size": 704,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TOpenDialog.DoExecute",
+      "va": 4452512
+    },
+    {
+      "compiled_va": 4406052,
+      "declaration": "procedure TOpenDialog.DefineProperties(Filer: TFiler);",
+      "native_bound": 4452406,
+      "native_chunks": [],
+      "native_sha256": "d62f4477b8ce6f73020566ccfd0dc595e0301184438d0c0d4c45133b4a194c9d",
+      "size": 42,
+      "source_path": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.TOpenDialog.DefineProperties",
+      "va": 4452364
+    }
+  ]
+}

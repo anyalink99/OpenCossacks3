@@ -1,0 +1,541 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4281796,
+      "declaration": "function BoolToWStrViaOS(const AValue: WordBool): WideString;",
+      "native_bound": 4313015,
+      "native_chunks": [
+        {
+          "end": 4313002,
+          "start": 4312820
+        }
+      ],
+      "native_sha256": "21481fc5bb5364d69e082a25e701d1f689b7795d2dafd27eca4e4b793a16ce5e",
+      "open": [
+        [
+          46,
+          "image_memory",
+          4294400,
+          9423104,
+          [],
+          []
+        ],
+        [
+          63,
+          "relative_branch",
+          4268416,
+          4298568,
+          [
+            "VariantsRecovered.VarResultCheck"
+          ],
+          [
+            "variants.varresultcheck"
+          ]
+        ],
+        [
+          68,
+          "image_memory",
+          4293932,
+          9383888,
+          [
+            "VariantsRecovered.BooleanToStringRule"
+          ],
+          []
+        ]
+      ],
+      "original_symbol": "variants.booltowstrviaos",
+      "size": 195,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.BoolToWStrViaOS",
+      "va": 4312820
+    },
+    {
+      "compiled_va": 4269984,
+      "declaration": "procedure VarCopyDeep(var Dest: TVarData; const Source: TVarData);",
+      "native_bound": 4300587,
+      "native_chunks": [
+        {
+          "end": 4300587,
+          "start": 4300416
+        }
+      ],
+      "native_sha256": "54e8d647d4691c2646c0b2f237fac001c570901a6f392c34003b50aa5d12f552",
+      "open": [
+        [
+          34,
+          "relative_branch",
+          4238168,
+          4293676,
+          [
+            "VarUtils.VariantCopy"
+          ],
+          [
+            "_unit32.oleaut32.variantcopy"
+          ]
+        ],
+        [
+          39,
+          "relative_branch",
+          4268404,
+          4298556,
+          [
+            "VariantsRecovered.VarResultCheck"
+          ],
+          [
+            "variants.varresultcheck"
+          ]
+        ],
+        [
+          95,
+          "image_memory",
+          4298836,
+          9436376,
+          [
+            "VariantsRecovered.RefAnyProc"
+          ],
+          []
+        ],
+        [
+          109,
+          "image_immediate",
+          4269976,
+          4300408,
+          [
+            "VariantsRecovered.VarCopyCopyProc"
+          ],
+          [
+            "variants.varcopycopyproc"
+          ]
+        ],
+        [
+          129,
+          "relative_branch",
+          4288664,
+          4327364,
+          [
+            "VariantsRecovered.FindCustomVariantType"
+          ],
+          [
+            "variants.findcustomvarianttype"
+          ]
+        ],
+        [
+          157,
+          "relative_branch",
+          4238168,
+          4293676,
+          [
+            "VarUtils.VariantCopy"
+          ],
+          [
+            "_unit32.oleaut32.variantcopy"
+          ]
+        ],
+        [
+          162,
+          "relative_branch",
+          4268404,
+          4298556,
+          [
+            "VariantsRecovered.VarResultCheck"
+          ],
+          [
+            "variants.varresultcheck"
+          ]
+        ]
+      ],
+      "original_symbol": "variants.varcopydeep",
+      "size": 171,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarCopyDeep",
+      "va": 4300416
+    },
+    {
+      "compiled_va": 4270636,
+      "declaration": "procedure VarCastViaOS(var Dest: TVarData; const Source: TVarData; ADestType: TVarType);",
+      "native_bound": 4301785,
+      "native_chunks": [
+        {
+          "end": 4301785,
+          "start": 4301660
+        }
+      ],
+      "native_sha256": "31a33effffda2ed9d0b1a95d419d0e322fb0ab066cc2605e3adeb77a458a8727",
+      "open": [
+        [
+          35,
+          "relative_branch",
+          4270872,
+          4301896,
+          [
+            "VariantsRecovered._VarCast"
+          ],
+          []
+        ],
+        [
+          50,
+          "image_memory",
+          4294408,
+          9423272,
+          [],
+          []
+        ],
+        [
+          64,
+          "relative_branch",
+          4268416,
+          4298568,
+          [
+            "VariantsRecovered.VarResultCheck"
+          ],
+          [
+            "variants.varresultcheck"
+          ]
+        ],
+        [
+          94,
+          "image_memory",
+          4294408,
+          9423272,
+          [],
+          []
+        ],
+        [
+          108,
+          "relative_branch",
+          4268416,
+          4298568,
+          [
+            "VariantsRecovered.VarResultCheck"
+          ],
+          [
+            "variants.varresultcheck"
+          ]
+        ],
+        [
+          117,
+          "relative_branch",
+          4267328,
+          4297396,
+          [
+            "VariantsRecovered.VarCastError"
+          ],
+          [
+            "variants.varcasterror"
+          ]
+        ]
+      ],
+      "original_symbol": "variants.varcastviaos",
+      "size": 125,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarCastViaOS",
+      "va": 4301660
+    },
+    {
+      "compiled_va": 4270224,
+      "declaration": "procedure VarCastAsAny(var Dest: TVarData; const Source: TVarData; ADestType: TVarType);",
+      "native_bound": 4301354,
+      "native_chunks": [
+        {
+          "end": 4301340,
+          "start": 4301248
+        }
+      ],
+      "native_sha256": "f83ec9b6fa92e18a2f0f6b7ddfe4cfe606deb9a97cc71c80bd435c74941bbb8b",
+      "open": [
+        [
+          20,
+          "relative_branch",
+          4238152,
+          4293660,
+          [
+            "VarUtils.VariantInit"
+          ],
+          [
+            "_unit32.oleaut32.variantinit"
+          ]
+        ],
+        [
+          53,
+          "image_memory",
+          4298832,
+          9436372,
+          [
+            "VariantsRecovered.ChangeAnyProc"
+          ],
+          []
+        ],
+        [
+          66,
+          "relative_branch",
+          4270872,
+          4301896,
+          [
+            "VariantsRecovered._VarCast"
+          ],
+          []
+        ]
+      ],
+      "original_symbol": "variants.varcastasany",
+      "size": 106,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarCastAsAny",
+      "va": 4301248
+    },
+    {
+      "compiled_va": 4274408,
+      "declaration": "function VarToInt64Any(const V: TVarData): Int64;",
+      "native_bound": 4305537,
+      "native_chunks": [
+        {
+          "end": 4305519,
+          "start": 4305432
+        }
+      ],
+      "native_sha256": "ede227d4fd93d19a2a5d1116cc2463b23029713c784c06955e09c92b0084fc3d",
+      "open": [
+        [
+          14,
+          "relative_branch",
+          4238152,
+          4293660,
+          [
+            "VarUtils.VariantInit"
+          ],
+          [
+            "_unit32.oleaut32.variantinit"
+          ]
+        ],
+        [
+          47,
+          "image_memory",
+          4298832,
+          9436372,
+          [
+            "VariantsRecovered.ChangeAnyProc"
+          ],
+          []
+        ],
+        [
+          55,
+          "relative_branch",
+          4274592,
+          4305616,
+          [
+            "VariantsRecovered._VarToInt64"
+          ],
+          []
+        ]
+      ],
+      "original_symbol": "variants.vartoint64any",
+      "size": 105,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToInt64Any",
+      "va": 4305432
+    },
+    {
+      "compiled_va": 4277248,
+      "declaration": "function VarToDoubleAny(const V: TVarData): Double;",
+      "native_bound": 4308372,
+      "native_chunks": [
+        {
+          "end": 4308357,
+          "start": 4308272
+        }
+      ],
+      "native_sha256": "91bc56926e13d9f74419f9dbd54fc2339ac53b9d3d9e28a19c0e132ab3a04829",
+      "open": [
+        [
+          14,
+          "relative_branch",
+          4238152,
+          4293660,
+          [
+            "VarUtils.VariantInit"
+          ],
+          [
+            "_unit32.oleaut32.variantinit"
+          ]
+        ],
+        [
+          47,
+          "image_memory",
+          4298832,
+          9436372,
+          [
+            "VariantsRecovered.ChangeAnyProc"
+          ],
+          []
+        ],
+        [
+          55,
+          "relative_branch",
+          4277424,
+          4308448,
+          [
+            "VariantsRecovered._VarToDouble"
+          ],
+          []
+        ]
+      ],
+      "original_symbol": "variants.vartodoubleany",
+      "size": 100,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToDoubleAny",
+      "va": 4308272
+    },
+    {
+      "compiled_va": 4279152,
+      "declaration": "function VarToDateAny(const V: TVarData): TDateTime;",
+      "native_bound": 4310276,
+      "native_chunks": [
+        {
+          "end": 4310261,
+          "start": 4310176
+        }
+      ],
+      "native_sha256": "9a277722b4c0900d89b50844137ae519c49af93216f08da323804e11f0be7f1c",
+      "open": [
+        [
+          14,
+          "relative_branch",
+          4238152,
+          4293660,
+          [
+            "VarUtils.VariantInit"
+          ],
+          [
+            "_unit32.oleaut32.variantinit"
+          ]
+        ],
+        [
+          47,
+          "image_memory",
+          4298832,
+          9436372,
+          [
+            "VariantsRecovered.ChangeAnyProc"
+          ],
+          []
+        ],
+        [
+          55,
+          "relative_branch",
+          4279328,
+          4310352,
+          [
+            "VariantsRecovered._VarToDate"
+          ],
+          []
+        ]
+      ],
+      "original_symbol": "variants.vartodateany",
+      "size": 100,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToDateAny",
+      "va": 4310176
+    },
+    {
+      "compiled_va": 4280536,
+      "declaration": "function VarToCurrencyAny(const V: TVarData): Currency;",
+      "native_bound": 4311660,
+      "native_chunks": [
+        {
+          "end": 4311645,
+          "start": 4311560
+        }
+      ],
+      "native_sha256": "cb11c4e305273bceca45ff323e827972e06c68190686089c5e7224edb976fedc",
+      "open": [
+        [
+          14,
+          "relative_branch",
+          4238152,
+          4293660,
+          [
+            "VarUtils.VariantInit"
+          ],
+          [
+            "_unit32.oleaut32.variantinit"
+          ]
+        ],
+        [
+          47,
+          "image_memory",
+          4298832,
+          9436372,
+          [
+            "VariantsRecovered.ChangeAnyProc"
+          ],
+          []
+        ],
+        [
+          55,
+          "relative_branch",
+          4280712,
+          4311736,
+          [
+            "VariantsRecovered._VarToCurrency"
+          ],
+          []
+        ]
+      ],
+      "original_symbol": "variants.vartocurrencyany",
+      "size": 100,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToCurrencyAny",
+      "va": 4311560
+    },
+    {
+      "compiled_va": 4271668,
+      "declaration": "function VarToIntAny(const V: TVarData): Integer;",
+      "native_bound": 4302791,
+      "native_chunks": [
+        {
+          "end": 4302776,
+          "start": 4302692
+        }
+      ],
+      "native_sha256": "61fdc0a737247036c76ed7bc8f4039dcf496c262a5ebe648f744a7de99db2c62",
+      "open": [
+        [
+          14,
+          "relative_branch",
+          4238152,
+          4293660,
+          [
+            "VarUtils.VariantInit"
+          ],
+          [
+            "_unit32.oleaut32.variantinit"
+          ]
+        ],
+        [
+          47,
+          "image_memory",
+          4298832,
+          9436372,
+          [
+            "VariantsRecovered.ChangeAnyProc"
+          ],
+          []
+        ],
+        [
+          55,
+          "relative_branch",
+          4271836,
+          4302860,
+          [
+            "VariantsRecovered._VarToInteger"
+          ],
+          []
+        ]
+      ],
+      "original_symbol": "variants.vartointany",
+      "size": 99,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToIntAny",
+      "va": 4302692
+    }
+  ]
+}

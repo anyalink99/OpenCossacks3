@@ -1,0 +1,29 @@
+{
+  "bodies": [
+    {
+      "symbol": "SynEdit.DeleteSelection",
+      "compiled_va": 4618828,
+      "va": 9113468,
+      "size": 861,
+      "native_bound": 9114329,
+      "native_chunks": [
+        {
+          "end": 9114315,
+          "start": 9113468
+        }
+      ],
+      "native_sha256": "4cc297cffe5b44eb549a30d09a4f6a5872fe3dbc59f6b9652a6a1d180b22e47f",
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "declaration": "procedure DeleteSelection;",
+      "accepted_callers": [
+        {
+          "caller_compiled": 4622144,
+          "caller_symbol": "SynEdit.TCustomSynEdit.SetSelTextPrimitiveEx",
+          "caller_va": 9116948,
+          "offset": 107,
+          "path": "decomp/experiments/synedit-selection-primitives-20261120/proof.json"
+        }
+      ]
+    }
+  ]
+}

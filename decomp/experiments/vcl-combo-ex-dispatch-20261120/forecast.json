@@ -1,0 +1,186 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4683124,
+      "declaration": "function TComboBoxExEnumerator.Next(celt: Integer; out elt;",
+      "native_bound": 4589748,
+      "native_chunks": [],
+      "native_sha256": "482a43d1a06c7e69139f168e231dd8f209f83d4b659e82c5b1a37a14f1f3d039",
+      "size": 216,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TComboBoxExEnumerator.Next",
+      "va": 4589532
+    },
+    {
+      "compiled_va": 4678660,
+      "declaration": "destructor TCustomComboBoxEx.Destroy;",
+      "native_bound": 4585618,
+      "native_chunks": [],
+      "native_sha256": "4bbe3374a05f2de570ae5add6d7b9153a79336b2bf72a14ad6094945dd4789c7",
+      "size": 118,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomComboBoxEx.Destroy",
+      "va": 4585500
+    },
+    {
+      "compiled_va": 4683360,
+      "declaration": "function TComboBoxExEnumerator.Skip(celt: Integer): HRESULT;",
+      "native_bound": 4589812,
+      "native_chunks": [],
+      "native_sha256": "7b1ed0d8547f3627873c2eba795e6bd98e1b13ec8d0a2f3e92d78925dbdebc6d",
+      "size": 44,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TComboBoxExEnumerator.Skip",
+      "va": 4589768
+    },
+    {
+      "compiled_va": 4679128,
+      "declaration": "procedure TCustomComboBoxEx.ImageListChange(Sender: TObject);",
+      "native_bound": 4586010,
+      "native_chunks": [],
+      "native_sha256": "0266011f94e329c4cdb8e51a387eca21b9d0456cceaf20f85ed882e69cf596d8",
+      "size": 42,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomComboBoxEx.ImageListChange",
+      "va": 4585968
+    },
+    {
+      "compiled_va": 4678860,
+      "declaration": "procedure TCustomComboBoxEx.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TCustomComboBoxEx",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4585803,
+      "native_chunks": [],
+      "native_sha256": "d024fa3749fdb22557206f7e4c8e34bc86cb54edba5cfa61e58ddcc6aaf88593",
+      "size": 103,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomComboBoxEx.CreateParams",
+      "va": 4585700
+    },
+    {
+      "compiled_va": 4679620,
+      "declaration": "procedure TCustomComboBoxEx.ComboExWndProc(var Message: TMessage);",
+      "native_bound": 4586418,
+      "native_chunks": [],
+      "native_sha256": "39ce9e829512a4eebdce55b20b54d6bcef7a6467a50ff0291e82d03bdeefdb7e",
+      "size": 30,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomComboBoxEx.ComboExWndProc",
+      "va": 4586388
+    },
+    {
+      "compiled_va": 4683340,
+      "declaration": "function TComboBoxExEnumerator.Reset: HRESULT;",
+      "native_bound": 4589765,
+      "native_chunks": [],
+      "native_sha256": "0a828146c52d50c0de9e23c65da227060223d181b08742d1b0c851b28757a00f",
+      "size": 17,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TComboBoxExEnumerator.Reset",
+      "va": 4589748
+    },
+    {
+      "compiled_va": 4677904,
+      "declaration": "procedure TComboExItems.SetItem(const Index: Integer);",
+      "dispatch": {
+        "cls": "TComboExItems",
+        "kind": "VMT",
+        "slot": 44
+      },
+      "native_bound": 4584972,
+      "native_chunks": [],
+      "native_sha256": "1e1c1c5869e7ca737f3113abe691dcaec3852cb9ca9124b29ce05659603c1e65",
+      "size": 228,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TComboExItems.SetItem",
+      "va": 4584744
+    },
+    {
+      "compiled_va": 4680480,
+      "declaration": "function TCustomComboBoxEx.GetItemsClass: TCustomComboBoxStringsClass;",
+      "dispatch": {
+        "cls": "TCustomComboBoxEx",
+        "kind": "VMT",
+        "slot": 248
+      },
+      "native_bound": 4587254,
+      "native_chunks": [
+        {
+          "end": 4587254,
+          "start": 4587248
+        }
+      ],
+      "native_sha256": "23ffdec3fe9069b59baa6f4aff6eda5f9b320ae744b51ceeababacbc6dea3373",
+      "size": 6,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomComboBoxEx.GetItemsClass",
+      "va": 4587248
+    },
+    {
+      "compiled_va": 4680504,
+      "declaration": "function TCustomComboBoxEx.GetActionLinkClass: TControlActionLinkClass;",
+      "dispatch": {
+        "cls": "TCustomComboBoxEx",
+        "kind": "DMT",
+        "slot": -39
+      },
+      "native_bound": 4587262,
+      "native_chunks": [
+        {
+          "end": 4587262,
+          "start": 4587256
+        }
+      ],
+      "native_sha256": "99c50e8b5bb68350414b3ca7b635ea8aecda2e15ef42c38ee21ba594e9194d4f",
+      "size": 6,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomComboBoxEx.GetActionLinkClass",
+      "va": 4587256
+    },
+    {
+      "compiled_va": 4682348,
+      "declaration": "function TComboBoxExStrings.GetItemsClass: TComboExItemsClass;",
+      "dispatch": {
+        "cls": "TComboBoxExStrings",
+        "kind": "VMT",
+        "slot": 128
+      },
+      "native_bound": 4588954,
+      "native_chunks": [
+        {
+          "end": 4588954,
+          "start": 4588948
+        }
+      ],
+      "native_sha256": "7be7ebf514bbfe4fe58e99ad0f9a7d449e1d531acb06e80d710437ee79ad7621",
+      "size": 6,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TComboBoxExStrings.GetItemsClass",
+      "va": 4588948
+    },
+    {
+      "compiled_va": 4682356,
+      "declaration": "function TComboBoxExStrings.GetItemClass: TComboExItemClass;",
+      "dispatch": {
+        "cls": "TComboBoxExStrings",
+        "kind": "VMT",
+        "slot": 132
+      },
+      "native_bound": 4588962,
+      "native_chunks": [
+        {
+          "end": 4588962,
+          "start": 4588956
+        }
+      ],
+      "native_sha256": "b55521b9e1c5c85bc0e253d2f9283f06a30f7d190441c43b3880ed4aa4c66f25",
+      "size": 6,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TComboBoxExStrings.GetItemClass",
+      "va": 4588956
+    }
+  ]
+}

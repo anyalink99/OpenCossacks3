@@ -1,0 +1,425 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4324204,
+      "declaration": "function IsDefaultInterfaceProp: Boolean;",
+      "native_bound": 4376731,
+      "native_chunks": [
+        {
+          "end": 4376717,
+          "start": 4376528
+        }
+      ],
+      "native_sha256": "375f754eea62460ed904ed916bff681d009b400449e76a7fa8067410a57d21bf",
+      "open_bindings": [
+        {
+          "compiled": 4324408,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4376732,
+          "native_names": [],
+          "offset": 63
+        },
+        {
+          "compiled": 4249512,
+          "compiled_names": [
+            "SysUtils.Supports"
+          ],
+          "kind": "relative_branch",
+          "native": 4270888,
+          "native_names": [
+            "sysutils.supports"
+          ],
+          "offset": 71
+        }
+      ],
+      "original_symbol": "classes.isdefaultinterfaceprop",
+      "size": 203,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.IsDefaultInterfaceProp",
+      "va": 4376528
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4308700,
+      "declaration": "procedure TPropIntfFixup.ResolveReference(Reference: Pointer);",
+      "native_bound": 4361075,
+      "native_chunks": [
+        {
+          "end": 4361075,
+          "start": 4360944
+        }
+      ],
+      "native_sha256": "78faf38d0c7ef8ad4cc4efe8ff5f5195c1a3356eefc8414775e1bf49c69a32cc",
+      "open_bindings": [
+        {
+          "compiled": 4249548,
+          "compiled_names": [
+            "SysUtils.Supports"
+          ],
+          "kind": "relative_branch",
+          "native": 4270924,
+          "native_names": [
+            "sysutils.supports"
+          ],
+          "offset": 67
+        }
+      ],
+      "original_symbol": "classes.tpropintffixup.resolvereference",
+      "size": 131,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TPropIntfFixup.ResolveReference",
+      "va": 4360944
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4324000,
+      "declaration": "function IsDefaultValue: Boolean;",
+      "native_bound": 4376510,
+      "native_chunks": [
+        {
+          "end": 4376496,
+          "start": 4376324
+        }
+      ],
+      "native_sha256": "4e581a516cda49dbac3a6ebde31df79a523b5c4694a27451f96a31457238f14f",
+      "open_bindings": [
+        {
+          "compiled": 4324188,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4376512,
+          "native_names": [],
+          "offset": 97
+        },
+        {
+          "compiled": 4249512,
+          "compiled_names": [
+            "SysUtils.Supports"
+          ],
+          "kind": "relative_branch",
+          "native": 4270888,
+          "native_names": [
+            "sysutils.supports"
+          ],
+          "offset": 105
+        }
+      ],
+      "original_symbol": "classes.isdefaultvalue",
+      "size": 186,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.IsDefaultValue",
+      "va": 4376324
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4318852,
+      "declaration": "function TReader.FindAncestorComponent(const Name: string;",
+      "native_bound": 4371298,
+      "native_chunks": [],
+      "native_sha256": "ad4c8eefd5e5c9dd0e8530612ae07525cd8fc54f302e4d74ac8cc6308b0e774e",
+      "open_bindings": [
+        {
+          "compiled": 4339020,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420804,
+          "native_names": [],
+          "offset": 122
+        },
+        {
+          "compiled": 4284708,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4333508,
+          "native_names": [],
+          "offset": 129
+        }
+      ],
+      "original_symbol": "classes.treader.findancestorcomponent",
+      "size": 182,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TReader.FindAncestorComponent",
+      "va": 4371116
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4311724,
+      "declaration": "procedure CheckSubComponents(Component: TComponent);",
+      "native_bound": 4364107,
+      "native_chunks": [
+        {
+          "end": 4364107,
+          "start": 4363988
+        }
+      ],
+      "native_sha256": "e13fb617456bd80588317c3fb3420e98bd07d0521fb2768d6164ed92d5fe8fa6",
+      "open_bindings": [
+        {
+          "compiled": 4311628,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4363892,
+          "native_names": [],
+          "offset": 66
+        }
+      ],
+      "original_symbol": "classes.checksubcomponents",
+      "size": 119,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.CheckSubComponents",
+      "va": 4363988
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4314360,
+      "declaration": "procedure HandleException(E: Exception);",
+      "native_bound": 4366877,
+      "native_chunks": [],
+      "native_sha256": "b97f631f18141c2ecaf75872c1474b114653be37d92f709930d815a61af36fd1",
+      "open_bindings": [
+        {
+          "compiled": 4289460,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4338600,
+          "native_names": [],
+          "offset": 47
+        },
+        {
+          "compiled": 4339036,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420956,
+          "native_names": [],
+          "offset": 133
+        },
+        {
+          "compiled": 4339384,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423660,
+          "native_names": [],
+          "offset": 198
+        },
+        {
+          "compiled": 4284708,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4333508,
+          "native_names": [],
+          "offset": 205
+        }
+      ],
+      "original_symbol": "classes.handleexception",
+      "size": 253,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.HandleException",
+      "va": 4366624
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4326816,
+      "declaration": "procedure WriteInterfaceProp;",
+      "native_bound": 4379341,
+      "native_chunks": [
+        {
+          "end": 4379329,
+          "start": 4379140
+        }
+      ],
+      "native_sha256": "02c7e0a68dcc3a6c4e0318045745a9b1883670189bf42da7b99b4c1687698311",
+      "open_bindings": [
+        {
+          "compiled": 4327020,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4379344,
+          "native_names": [],
+          "offset": 86
+        },
+        {
+          "compiled": 4249512,
+          "compiled_names": [
+            "SysUtils.Supports"
+          ],
+          "kind": "relative_branch",
+          "native": 4270888,
+          "native_names": [
+            "sysutils.supports"
+          ],
+          "offset": 94
+        },
+        {
+          "compiled": 4325996,
+          "compiled_names": [
+            "Classes.GetComponentValue"
+          ],
+          "kind": "relative_branch",
+          "native": 4378320,
+          "native_names": [],
+          "offset": 122
+        }
+      ],
+      "original_symbol": "classes.writeinterfaceprop",
+      "size": 201,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.WriteInterfaceProp",
+      "va": 4379140
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4324544,
+      "declaration": "function IsDefaultVariantProp: Boolean;",
+      "native_bound": 4377017,
+      "native_chunks": [
+        {
+          "end": 4377003,
+          "start": 4376868
+        }
+      ],
+      "native_sha256": "2b41db41f16e5f0ea1f490b891c4c3911d7f79551b5ecf8d95056f7926968b24",
+      "open_bindings": [
+        {
+          "compiled": 4198492,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4198708,
+          "native_names": [],
+          "offset": 120
+        },
+        {
+          "compiled": 4212484,
+          "compiled_names": [
+            "System.@FinalizeArray"
+          ],
+          "kind": "relative_branch",
+          "native": 4219504,
+          "native_names": [],
+          "offset": 130
+        }
+      ],
+      "original_symbol": "classes.isdefaultvariantprop",
+      "size": 149,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.IsDefaultVariantProp",
+      "va": 4376868
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4298876,
+      "declaration": "procedure NotifyDesigner(Self, Item: TPersistent; Operation: TOperation);",
+      "native_bound": 4348398,
+      "native_chunks": [
+        {
+          "end": 4348398,
+          "start": 4348300
+        }
+      ],
+      "native_sha256": "5665ab06d25040146d14bc634b7e4a1c9f4b735be4f11e4a2cf3d198788842e0",
+      "open_bindings": [
+        {
+          "compiled": 4298724,
+          "compiled_names": [
+            "Classes.GetDesigner"
+          ],
+          "kind": "relative_branch",
+          "native": 4348148,
+          "native_names": [],
+          "offset": 41
+        }
+      ],
+      "original_symbol": "classes.notifydesigner",
+      "size": 98,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.NotifyDesigner",
+      "va": 4348300
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4311980,
+      "declaration": "function Recover(var Component: TComponent): Boolean;",
+      "native_bound": 4364338,
+      "native_chunks": [],
+      "native_sha256": "ebcbcecb9bd11eb5b89c0130645e765d5aaf8cd326735107f2adc2708f0b8ce9",
+      "open_bindings": [
+        {
+          "compiled": 4220076,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4239124,
+          "native_names": [],
+          "offset": 16
+        },
+        {
+          "compiled": 4318684,
+          "compiled_names": [
+            "Classes.TReader.SkipComponent"
+          ],
+          "kind": "relative_branch",
+          "native": 4370948,
+          "native_names": [],
+          "offset": 63
+        }
+      ],
+      "original_symbol": "classes.recover",
+      "size": 94,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.Recover",
+      "va": 4364244
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4307348,
+      "declaration": "function TMemoryStream.Realloc(var NewCapacity: Longint): Pointer;",
+      "native_bound": 4359625,
+      "native_chunks": [
+        {
+          "end": 4359625,
+          "start": 4359488
+        }
+      ],
+      "native_sha256": "0eccf252abe1011705c6d0e74bbae105c8f8dc9019d911b15deed054c4b48ff5",
+      "open_bindings": [
+        {
+          "compiled": 4339332,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423248,
+          "native_names": [],
+          "offset": 66
+        },
+        {
+          "compiled": 4339332,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423248,
+          "native_names": [],
+          "offset": 86
+        },
+        {
+          "compiled": 4339416,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423864,
+          "native_names": [],
+          "offset": 110
+        },
+        {
+          "compiled": 4284252,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4333052,
+          "native_names": [],
+          "offset": 117
+        }
+      ],
+      "original_symbol": "classes.tmemorystream.realloc",
+      "size": 137,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TMemoryStream.Realloc",
+      "va": 4359488
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "bodies": [
+    {
+      "symbol": "IdThread.TIdThread.Stop",
+      "compiled_va": 4309912,
+      "va": 5972848,
+      "size": 104,
+      "native_bound": 5972952,
+      "native_sha256": "d2a95d2c81c5017e3743318b954b06cac783cba97b5ba2efadf290a631808d2f",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdThread.pas",
+      "declaration": "procedure TIdThread.Stop;",
+      "original_symbol": "idthread.tidthread.stop"
+    },
+    {
+      "symbol": "IdUDPServer.TIdUDPServer.GetBinding",
+      "compiled_va": 4312104,
+      "va": 5975180,
+      "size": 182,
+      "native_bound": 5975362,
+      "native_sha256": "bf2fad025b46d33579af312747ec29d0ad51f7c84c2939ec42ce7df95d924546",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdUDPServer.pas",
+      "declaration": "function TIdUDPServer.GetBinding: TIdSocketHandle;",
+      "original_symbol": "idudpserver.tidudpserver.getbinding"
+    },
+    {
+      "symbol": "IdUDPServer.TIdUDPServer.Destroy",
+      "compiled_va": 4311968,
+      "va": 5975044,
+      "size": 57,
+      "native_bound": 5975101,
+      "native_sha256": "6dad827e4007c8289ecfce1f17dc1ad3088dfb453b99a512d38e2de8d5ec7b12",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdUDPServer.pas",
+      "declaration": "destructor TIdUDPServer.Destroy;",
+      "original_symbol": "idudpserver.tidudpserver.destroy"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSRecvFrom",
+      "compiled_va": 4300184,
+      "va": 5962924,
+      "size": 156,
+      "native_bound": 5963080,
+      "native_sha256": "22249f9b7e92714b9d087000c4ae4f79181bb18c903f00eba729f26954d04aa4",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSRecvFrom(const ASocket: TIdStackSocketHandle;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsrecvfrom"
+    },
+    {
+      "symbol": "IdStackWindows.TIdSocketListWindows.Remove",
+      "compiled_va": 4302848,
+      "va": 5965588,
+      "size": 52,
+      "native_bound": 5965640,
+      "native_sha256": "8bf4b74b61d2a8d1575d78da69cc24e5ef8804bd5c9971748e6dfb2e9cacf851",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "procedure TIdSocketListWindows.Remove(AHandle: TIdStackSocketHandle);",
+      "original_symbol": "idstackwindows.tidsocketlistwindows.remove"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSAccept",
+      "compiled_va": 4299568,
+      "va": 5962308,
+      "size": 144,
+      "native_bound": 5962452,
+      "native_sha256": "31735defef90452b9b96a196a3f780d937c36ae78acda9b56aeaeeaec70b9807",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSAccept(ASocket: TIdStackSocketHandle;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsaccept"
+    },
+    {
+      "symbol": "IdSocketHandle.TIdSocketHandle.Destroy",
+      "compiled_va": 4307516,
+      "va": 5970244,
+      "size": 46,
+      "native_bound": 5970290,
+      "native_sha256": "a7c770556b0a412b98c473497ec66d50a791cc3049e1699c05ec36b52847d373",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdSocketHandle.pas",
+      "declaration": "destructor TIdSocketHandle.Destroy;",
+      "original_symbol": "idsockethandle.tidsockethandle.destroy"
+    },
+    {
+      "symbol": "IdStack.TIdStack.Destroy",
+      "compiled_va": 4298624,
+      "va": 5961364,
+      "size": 45,
+      "native_bound": 5961409,
+      "native_sha256": "4cfd1ddb248a90b82fbae98b9da28f56c3b2adc0900b544d2a7fb8675dbfd5c0",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStack.pas",
+      "declaration": "destructor TIdStack.Destroy;",
+      "original_symbol": "idstack.tidstack.destroy"
+    },
+    {
+      "symbol": "IdUDPServer.TIdUDPListenerThread.Destroy",
+      "compiled_va": 4312444,
+      "va": 5975520,
+      "size": 45,
+      "native_bound": 5975565,
+      "native_sha256": "1c353a26186b62223124839a07d5a56770e98840aec2386aa773b5096f39b281",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdUDPServer.pas",
+      "declaration": "destructor TIdUDPListenerThread.Destroy;",
+      "original_symbol": "idudpserver.tidudplistenerthread.destroy"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.TranslateStringToTInAddr",
+      "compiled_va": 4302056,
+      "va": 5964796,
+      "size": 207,
+      "native_bound": 5965003,
+      "native_sha256": "60d0d8b38a0a161d1d2defe7292370b4617406455d5aa47ab2daf346790a566c",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "procedure TIdStackWindows.TranslateStringToTInAddr(AIP: string; var AInAddr);",
+      "original_symbol": "idstackwindows.tidstackwindows.translatestringtotinaddr"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetPeerName",
+      "compiled_va": 4302288,
+      "va": 5965028,
+      "size": 158,
+      "native_bound": 5965186,
+      "native_sha256": "29d2ab4ce53408cecb8f0e4ae7a9e3afa23f86b82607ec8fec26d16f80548753",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "procedure TIdStackWindows.WSGetPeerName(ASocket: TIdStackSocketHandle;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsgetpeername"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetSockName",
+      "compiled_va": 4302448,
+      "va": 5965188,
+      "size": 158,
+      "native_bound": 5965346,
+      "native_sha256": "8f11b1d65fe82ffe4ab361d7f309a06f520b2bd4146815dde1728d4264cb9cf0",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "procedure TIdStackWindows.WSGetSockName(ASocket: TIdStackSocketHandle;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsgetsockname"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.Destroy",
+      "compiled_va": 4299352,
+      "va": 5962092,
+      "size": 37,
+      "native_bound": 5962129,
+      "native_sha256": "642fe5681d4ac3d45427dd5beb6237f547032aaf65cd427978a0fa8a17e30a15",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "destructor TIdStackWindows.Destroy;",
+      "original_symbol": "idstackwindows.tidstackwindows.destroy"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSSendTo",
+      "compiled_va": 4300872,
+      "va": 5963612,
+      "size": 107,
+      "native_bound": 5963719,
+      "native_sha256": "4654f75e8a53c5fd927de1a1a5e5b2f60cc87cdf38da0a8dfaf407ee6c390b6e",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSSendTo(ASocket: TIdStackSocketHandle;",
+      "original_symbol": "idstackwindows.tidstackwindows.wssendto"
+    },
+    {
+      "symbol": "IdUDPBase.TIdUDPBase.GetBinding",
+      "compiled_va": 4310792,
+      "va": 5973728,
+      "size": 65,
+      "native_bound": 5973793,
+      "native_sha256": "501b423cba0abe925817b363d76deb2bc67114256f0935b641eb3adeeb68dac6",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdUDPBase.pas",
+      "declaration": "function TIdUDPBase.GetBinding: TIdSocketHandle;",
+      "original_symbol": "idudpbase.tidudpbase.getbinding"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetHostByName",
+      "compiled_va": 4299912,
+      "va": 5962652,
+      "size": 90,
+      "native_bound": 5962742,
+      "native_sha256": "b248be3c994642084f103727ef6c9a3fe38d903a4cf3fb91b8c76c61f2d059d3",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSGetHostByName(const AHostName: string): string;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsgethostbyname"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetHostName",
+      "compiled_va": 4300084,
+      "va": 5962824,
+      "size": 58,
+      "native_bound": 5962882,
+      "native_sha256": "eac09c372b2495e67179cd83db9eb7b64d008dd917af3c7e5754be82886359ed",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSGetHostName: string;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsgethostname"
+    },
+    {
+      "symbol": "IdThread.TIdThread.DoException",
+      "compiled_va": 4310156,
+      "va": 5973092,
+      "size": 22,
+      "native_bound": 5973114,
+      "native_sha256": "eebd1fc152887cdbb5c50b7689ca4b9846e8339488b1d3d1b3e91ba8a23f2b45",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdThread.pas",
+      "declaration": "procedure TIdThread.DoException (AException: Exception);",
+      "original_symbol": "idthread.tidthread.doexception"
+    },
+    {
+      "symbol": "IdComponent.TIdComponent.Destroy",
+      "compiled_va": 4305940,
+      "va": 5968472,
+      "size": 128,
+      "native_bound": 5968600,
+      "native_sha256": "fa6d9d3ab92f5f8afbd0f54c5895f480f97eb3fd62bfb29a15f04a762c37e8fb",
+      "native_chunks": [
+        {
+          "end": 5968575,
+          "start": 5968472
+        }
+      ],
+      "source_path": "pascal-fast-script-98ab/IdComponent.pas",
+      "declaration": "destructor TIdComponent.Destroy;",
+      "original_symbol": "idcomponent.tidcomponent.destroy"
+    },
+    {
+      "symbol": "IdSocketHandle.TIdSocketHandle.RecvFrom",
+      "compiled_va": 4307628,
+      "va": 5970564,
+      "size": 41,
+      "native_bound": 5970605,
+      "native_sha256": "80806f024a346d81f1b597ff01f4e37a052a9d64e4f974218ada567bf2d6ab9c",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdSocketHandle.pas",
+      "declaration": "function TIdSocketHandle.RecvFrom(var ABuffer; const ALength, AFlags: Integer; var VIP: string;",
+      "original_symbol": "idsockethandle.tidsockethandle.recvfrom"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.TInAddrToString",
+      "compiled_va": 4299392,
+      "va": 5962132,
+      "size": 161,
+      "native_bound": 5962293,
+      "native_sha256": "4e1ea7cfb065937793fda5581278a10506e24072235563560c9a6c33509734d3",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.TInAddrToString(var AInAddr): string;",
+      "original_symbol": "idstackwindows.tidstackwindows.tinaddrtostring"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetHostByAddr",
+      "compiled_va": 4300004,
+      "va": 5962744,
+      "size": 80,
+      "native_bound": 5962824,
+      "native_sha256": "0d17fa5298bf1e32e9b5c807f237d070bb2c3a07735bb6b544e3457bd3b14c56",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSGetHostByAddr(const AAddress: string): string;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsgethostbyaddr"
+    },
+    {
+      "symbol": "IdThread.TIdThread.DoStopped",
+      "compiled_va": 4310136,
+      "va": 5973072,
+      "size": 20,
+      "native_bound": 5973092,
+      "native_sha256": "34de5937e5b6f7a3ee6cf48131deccdf7feeedc0d8e1a29da5b7e303c1112180",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdThread.pas",
+      "declaration": "procedure TIdThread.DoStopped;",
+      "original_symbol": "idthread.tidthread.dostopped"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetLocalAddresses",
+      "compiled_va": 4301012,
+      "va": 5963752,
+      "size": 35,
+      "native_bound": 5963787,
+      "native_sha256": "f8f92acbb853bd817b189f5c82abd4324211eaaf3a4cab98f80822861009ad02",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSGetLocalAddresses: TStrings;",
+      "original_symbol": "idstackwindows.tidstackwindows.wsgetlocaladdresses"
+    },
+    {
+      "symbol": "IdSocketHandle.TIdSocketHandle.SetSockOpt",
+      "compiled_va": 4307564,
+      "va": 5970292,
+      "size": 63,
+      "native_bound": 5970355,
+      "native_sha256": "6431615ea49cebde47f48cf843ffbcbaececdce287a28f19b86ade15c557c802",
+      "native_chunks": [],
+      "source_path": "pascal-fast-script-98ab/IdSocketHandle.pas",
+      "declaration": "procedure TIdSocketHandle.SetSockOpt(level, optname: Integer; optval: PChar; optlen: Integer);",
+      "original_symbol": "idsockethandle.tidsockethandle.setsockopt"
+    },
+    {
+      "symbol": "IdThread.TIdBaseThread.Synchronize",
+      "compiled_va": 4310204,
+      "va": 5973140,
+      "size": 18,
+      "native_bound": 5973158,
+      "native_sha256": "160e1dd78543860cf3cec2138381b5730b0876e66669964f323d33a6554f4940",
+      "native_chunks": [
+        {
+          "end": 5973158,
+          "start": 5973140
+        }
+      ],
+      "source_path": "pascal-fast-script-98ab/IdThread.pas",
+      "declaration": "procedure TIdBaseThread.Synchronize(Method: TThreadMethod);",
+      "original_symbol": "idthread.tidbasethread.synchronize"
+    }
+  ]
+}

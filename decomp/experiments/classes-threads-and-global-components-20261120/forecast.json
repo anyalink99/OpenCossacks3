@@ -1,0 +1,356 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4330612,
+      "declaration": "function TThread.WaitFor: LongWord;",
+      "native_bound": 4383678,
+      "native_chunks": [
+        {
+          "end": 4383678,
+          "start": 4383516
+        }
+      ],
+      "native_sha256": "53994887777eec24bd1f85144d83f965467ea95b7d3c4298e124ddb185b03e9d",
+      "open_bindings": [
+        {
+          "compiled": 4339464,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9424348,
+          "native_names": [],
+          "offset": 21
+        },
+        {
+          "compiled": 4343888,
+          "compiled_names": [
+            "Classes.SyncEvent"
+          ],
+          "kind": "image_memory",
+          "native": 9436432,
+          "native_names": [],
+          "offset": 32
+        },
+        {
+          "compiled": 4330140,
+          "compiled_names": [
+            "Classes.TThread.CheckThreadError"
+          ],
+          "kind": "relative_branch",
+          "native": 4382808,
+          "native_names": [
+            "classes.tthread.checkthreaderror"
+          ],
+          "offset": 95
+        },
+        {
+          "compiled": 4330140,
+          "compiled_names": [
+            "Classes.TThread.CheckThreadError"
+          ],
+          "kind": "relative_branch",
+          "native": 4382808,
+          "native_names": [
+            "classes.tthread.checkthreaderror"
+          ],
+          "offset": 149
+        }
+      ],
+      "original_symbol": "classes.tthread.waitfor",
+      "size": 162,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TThread.WaitFor",
+      "va": 4383516
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4293908,
+      "declaration": "function FindGlobalComponent(const Name: string): TComponent;",
+      "native_bound": 4343551,
+      "native_chunks": [
+        {
+          "end": 4343551,
+          "start": 4343488
+        }
+      ],
+      "native_sha256": "813e6dfe963a638802602cbfdd674855b4b0afec69f4f15f9bfeffc65e9112b4",
+      "open_bindings": [
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 9
+        },
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 18
+        },
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 34
+        }
+      ],
+      "original_symbol": "classes.findglobalcomponent",
+      "size": 63,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.FindGlobalComponent",
+      "va": 4343488
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4293820,
+      "declaration": "procedure RegisterFindGlobalComponentProc(AFindGlobalComponent: TFindGlobalComponent);",
+      "native_bound": 4343463,
+      "native_chunks": [
+        {
+          "end": 4343463,
+          "start": 4343400
+        }
+      ],
+      "native_sha256": "63ef8431503a84eafeed49bc1d6e86ebfb2cadeb7793ad65e1ce03c1df15e14b",
+      "open_bindings": [
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 6
+        },
+        {
+          "compiled": 4285432,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4334420,
+          "native_names": [],
+          "offset": 16
+        },
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 26
+        },
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 35
+        },
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 51
+        }
+      ],
+      "original_symbol": "classes.registerfindglobalcomponentproc",
+      "size": 63,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.RegisterFindGlobalComponentProc",
+      "va": 4343400
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4329344,
+      "declaration": "procedure InitThreadSynchronization;",
+      "native_bound": 4381670,
+      "native_chunks": [
+        {
+          "end": 4381670,
+          "start": 4381624
+        }
+      ],
+      "native_sha256": "fb543ea90a9f287bf2181ca1d29bf5897825c1497823a5f59de5ed52300db59c",
+      "open_bindings": [
+        {
+          "compiled": 4343912,
+          "compiled_names": [
+            "Classes.ThreadLock"
+          ],
+          "kind": "image_immediate",
+          "native": 9436456,
+          "native_names": [],
+          "offset": 1
+        },
+        {
+          "compiled": 4329392,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4381672,
+          "native_names": [],
+          "offset": 11
+        },
+        {
+          "compiled": 4343888,
+          "compiled_names": [
+            "Classes.SyncEvent"
+          ],
+          "kind": "image_memory",
+          "native": 9436432,
+          "native_names": [],
+          "offset": 27
+        },
+        {
+          "compiled": 4343888,
+          "compiled_names": [
+            "Classes.SyncEvent"
+          ],
+          "kind": "image_memory",
+          "native": 9436432,
+          "native_names": [],
+          "offset": 33
+        }
+      ],
+      "original_symbol": "classes.initthreadsynchronization",
+      "size": 46,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.InitThreadSynchronization",
+      "va": 4381624
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4293884,
+      "declaration": "procedure UnregisterFindGlobalComponentProc(AFindGlobalComponent: TFindGlobalComponent);",
+      "native_bound": 4343486,
+      "native_chunks": [
+        {
+          "end": 4343486,
+          "start": 4343464
+        }
+      ],
+      "native_sha256": "bce9951d7a46b5471de13f2d70362d78b1834e6848cb9818f9c8dc8b9f78bebb",
+      "open_bindings": [
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 2
+        },
+        {
+          "compiled": 4343904,
+          "compiled_names": [
+            "Classes.FindGlobalComponentProcs"
+          ],
+          "kind": "image_memory",
+          "native": 9436448,
+          "native_names": [],
+          "offset": 12
+        }
+      ],
+      "original_symbol": "classes.unregisterfindglobalcomponentproc",
+      "size": 22,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.UnregisterFindGlobalComponentProc",
+      "va": 4343464
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4330184,
+      "declaration": "procedure TThread.DoTerminate;",
+      "native_bound": 4382871,
+      "native_chunks": [
+        {
+          "end": 4382871,
+          "start": 4382852
+        }
+      ],
+      "native_sha256": "d8abbc65f4c0a11a74d2cf7059f643e3e4cf20bc8c4cd370f92ea65fe13d10a9",
+      "open_bindings": [
+        {
+          "compiled": 4330164,
+          "compiled_names": [
+            "Classes.TThread.CallOnTerminate"
+          ],
+          "kind": "image_immediate",
+          "native": 4382832,
+          "native_names": [
+            "classes.tthread.callonterminate"
+          ],
+          "offset": 9
+        },
+        {
+          "compiled": 4330524,
+          "compiled_names": [
+            "Classes.TThread.Synchronize"
+          ],
+          "kind": "relative_branch",
+          "native": 4383296,
+          "native_names": [
+            "classes.tthread.synchronize"
+          ],
+          "offset": 14
+        }
+      ],
+      "original_symbol": "classes.tthread.doterminate",
+      "size": 19,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TThread.DoTerminate",
+      "va": 4382852
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4329472,
+      "declaration": "procedure RemoveThread;",
+      "native_bound": 4381775,
+      "native_chunks": [
+        {
+          "end": 4381775,
+          "start": 4381764
+        }
+      ],
+      "native_sha256": "f709dccf53df34d22719d6616fb53c65e9b93dcd60aff2a1cab7898f02f92559",
+      "open_bindings": [
+        {
+          "compiled": 4343936,
+          "compiled_names": [
+            "Classes.ThreadCount"
+          ],
+          "kind": "image_immediate",
+          "native": 9436480,
+          "native_names": [],
+          "offset": 1
+        }
+      ],
+      "original_symbol": "classes.removethread",
+      "size": 11,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.RemoveThread",
+      "va": 4381764
+    }
+  ]
+}

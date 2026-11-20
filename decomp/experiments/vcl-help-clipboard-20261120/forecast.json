@@ -1,0 +1,87 @@
+{
+  "bodies": [
+    {
+      "declaration": "function GetHelpSystem(out System : IHelpSystem) : Integer;",
+      "error": "unresolved_address_identity: 0045a93c -> 008ffe00 (image_memory)",
+      "native_bound": 4437078,
+      "native_chunks": [
+        {
+          "end": 4437078,
+          "start": 4437008
+        }
+      ],
+      "native_sha256": "b1ef736205c3e72bc6dc7eefb46659d6acb0dc08fca53e3999c5873e741635f2",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4346172,
+          4437080
+        ],
+        [
+          "image_memory",
+          4345820,
+          4436728
+        ],
+        [
+          "image_memory",
+          4565308,
+          9436672
+        ]
+      ],
+      "size": 70,
+      "source": {
+        "declaration": "function GetHelpSystem(out System : IHelpSystem) : Integer;",
+        "end_line": 281,
+        "file": "HelpIntfs.pas",
+        "first_line": 270
+      },
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.GetHelpSystem",
+      "va": 4437008
+    },
+    {
+      "declaration": "procedure TClipboard.Open;",
+      "error": "unresolved_address_identity: 004590e0 -> 008fc6ac (image_memory)",
+      "native_bound": 4481505,
+      "native_chunks": [
+        {
+          "end": 4481505,
+          "start": 4481416
+        }
+      ],
+      "native_sha256": "0291bb9a78d87c5643f310b02623a6451b608da1b651ebf1d3b5f0e46ab1fa5d",
+      "open_bindings": [
+        [
+          "image_immediate",
+          4359028,
+          4483060
+        ],
+        [
+          "image_memory",
+          4222436,
+          4239124
+        ],
+        [
+          "image_memory",
+          4558512,
+          9419808
+        ],
+        [
+          "image_memory",
+          4559072,
+          9422508
+        ]
+      ],
+      "size": 89,
+      "source": {
+        "declaration": "procedure TClipboard.Open;",
+        "end_line": 170,
+        "file": "Clipbrd.pas",
+        "first_line": 148
+      },
+      "source_path": "pascal-fast-vcl-129/Clipbrd.pas",
+      "symbol": "Clipbrd.TClipboard.Open",
+      "va": 4481416
+    }
+  ]
+}

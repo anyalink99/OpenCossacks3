@@ -1,0 +1,161 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4622268,
+      "declaration": "procedure TCustomListView.WMNotify(var Message: TWMNotify);",
+      "dispatch": {
+        "cls": "TCustomListView",
+        "kind": "DMT",
+        "slot": 78
+      },
+      "native_bound": 4550981,
+      "native_chunks": [],
+      "native_sha256": "2d5d0a0a408440b5b2ba2fa17c91134e7449cc47366c029ff8b29b524b44a434",
+      "open_bindings": [
+        {
+          "compiled": 4622804,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4550992,
+          "native_names": [],
+          "offset": 406
+        }
+      ],
+      "size": 525,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomListView.WMNotify",
+      "va": 4550456
+    },
+    {
+      "compiled_va": 4620088,
+      "declaration": "procedure TCustomListView.Notification(AComponent: TComponent;",
+      "dispatch": {
+        "cls": "TCustomListView",
+        "kind": "VMT",
+        "slot": 16
+      },
+      "native_bound": 4548560,
+      "native_chunks": [],
+      "native_sha256": "e18b998f15c95fc7c46e93383e7b126292c1c49dfd06693390457ae51db4986b",
+      "open_bindings": [],
+      "size": 80,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomListView.Notification",
+      "va": 4548480
+    },
+    {
+      "compiled_va": 4611388,
+      "declaration": "procedure TListColumn.SetIndex(Value: Integer);",
+      "dispatch": {
+        "cls": "TListColumn",
+        "kind": "VMT",
+        "slot": 20
+      },
+      "native_bound": 4539943,
+      "native_chunks": [],
+      "native_sha256": "0c2ea94271a503a15daa99818c2eb80120b0ba2f63ec3db13be2a811ec63e50c",
+      "open_bindings": [
+        {
+          "compiled": 4611352,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4539732,
+          "native_names": [],
+          "offset": 50
+        },
+        {
+          "compiled": 4611352,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4539732,
+          "native_names": [],
+          "offset": 152
+        }
+      ],
+      "size": 175,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListColumn.SetIndex",
+      "va": 4539768
+    },
+    {
+      "compiled_va": 4614848,
+      "declaration": "procedure TListItem.Assign(Source: TPersistent);",
+      "dispatch": {
+        "cls": "TListItem",
+        "kind": "VMT",
+        "slot": 8
+      },
+      "native_bound": 4543379,
+      "native_chunks": [],
+      "native_sha256": "ebc0079fff9971f494e31d93ae5fb234ca774977f0d494d014ee98ce971cdc42",
+      "open_bindings": [
+        {
+          "compiled": 4523012,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4515892,
+          "native_names": [],
+          "offset": 10
+        },
+        {
+          "compiled": 4523012,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4515892,
+          "native_names": [],
+          "offset": 27
+        }
+      ],
+      "size": 151,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItem.Assign",
+      "va": 4543228
+    },
+    {
+      "compiled_va": 4612544,
+      "declaration": "procedure TWorkAreas.Update(Item: TCollectionItem);",
+      "dispatch": {
+        "cls": "TWorkAreas",
+        "kind": "VMT",
+        "slot": 28
+      },
+      "native_bound": 4541124,
+      "native_chunks": [],
+      "native_sha256": "36d91b6d56594386a58f64a1b24f5742c8213ee1197f5720350ff33ec0e5966c",
+      "open_bindings": [
+        {
+          "compiled": 4612508,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4540888,
+          "native_names": [],
+          "offset": 62
+        },
+        {
+          "compiled": 4612744,
+          "compiled_names": [
+            "ComCtrls.TWorkAreas.GetItem"
+          ],
+          "kind": "relative_branch",
+          "native": 4541124,
+          "native_names": [
+            "ComCtrls.TCoolBands.GetItem"
+          ],
+          "offset": 96
+        },
+        {
+          "compiled": 4612508,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4540888,
+          "native_names": [],
+          "offset": 176
+        }
+      ],
+      "size": 200,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TWorkAreas.Update",
+      "va": 4540924
+    }
+  ]
+}

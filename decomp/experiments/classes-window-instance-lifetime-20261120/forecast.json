@@ -1,0 +1,68 @@
+{
+  "bodies": [
+    {
+      "symbol": "Classes.MakeObjectInstance",
+      "compiled_va": 4334036,
+      "va": 4387940,
+      "size": 152,
+      "native_bound": 4388092,
+      "native_chunks": [
+        {
+          "end": 4388092,
+          "start": 4387940
+        }
+      ],
+      "native_sha256": "10b531fb62b2197dbd0ad81bdf1fb260503a84cb546a8668f30943e73a5416ba",
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "declaration": "function MakeObjectInstance(Method: TWndMethod): Pointer;"
+    },
+    {
+      "symbol": "Classes.AllocateHWnd",
+      "compiled_va": 4334224,
+      "va": 4388128,
+      "size": 173,
+      "native_bound": 4388301,
+      "native_chunks": [
+        {
+          "end": 4388301,
+          "start": 4388128
+        }
+      ],
+      "native_sha256": "9133edb1d1bf579adf18e042f653061f196811d705780487f5728ca73a0be61e",
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "declaration": "function AllocateHWnd(Method: TWndMethod): HWND;"
+    },
+    {
+      "symbol": "Classes.FreeObjectInstance",
+      "compiled_va": 4334188,
+      "va": 4388092,
+      "size": 19,
+      "native_bound": 4388111,
+      "native_chunks": [
+        {
+          "end": 4388111,
+          "start": 4388092
+        }
+      ],
+      "native_sha256": "ae0aff41e35558581483bed7c40b659d7464f47f1e0581b9575d35d5923dfa4d",
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "declaration": "procedure FreeObjectInstance(ObjectInstance: Pointer);"
+    },
+    {
+      "symbol": "TypInfo.GetEnumName",
+      "compiled_va": 4280620,
+      "va": 4328808,
+      "size": 203,
+      "native_bound": 4329011,
+      "native_chunks": [
+        {
+          "end": 4329011,
+          "start": 4328808
+        }
+      ],
+      "native_sha256": "48a16c7306e68814fc74df3e8e406c883876a6afc82cac4cba0d2530ac4f0d2f",
+      "source_path": "pascal-fast-rtl-123/TypInfo.pas",
+      "declaration": "function GetEnumName(TypeInfo: PTypeInfo; Value: Integer): string;"
+    }
+  ]
+}

@@ -1,5 +1,219 @@
 # История восстановления
 
+20 ноября 2026. SynEdit published Pascal compatibility version setter [Доказательства](../decomp/experiments/synedit-pascal-version-property-20261120/README.md).
+
+20 ноября 2026. 3DS importer and owned record list destruction [Доказательства](../decomp/experiments/file3ds-owned-destructors-20261120/README.md).
+
+20 ноября 2026. SynEdit editor event bindings and callbacks [Доказательства](../decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/README.md).
+
+20 ноября 2026. SynEdit Pascal token, comment and delimiter dispatch [Доказательства](../decomp/experiments/synedit-pascal-token-dispatch-20261120/README.md).
+
+20 ноября 2026. SynEdit Pascal highlighter keyword dispatch and immutable strings [Доказательства](../decomp/experiments/synedit-pascal-keyword-dispatch-20261120/README.md).
+
+20 ноября 2026. TNT caption and hint dispatch [Доказательства](../decomp/experiments/tnt-action-property-setters-20261120/README.md).
+
+20 ноября 2026. Stock RTL resource reader, writer context and cached locale [Доказательства](../decomp/experiments/delphi-stock-rtl-resources-20261120/README.md).
+
+20 ноября 2026. Delphi clipboard text setter [Доказательства](../decomp/experiments/delphi-stock-clipboard-text-20261120/README.md).
+
+20 ноября 2026. Delphi menu merge Pascal parent [Доказательства](../decomp/experiments/delphi-stock-menu-merge-20261120/README.md).
+
+20 ноября 2026. Delphi class registry and ancestor traversal [Доказательства](../decomp/experiments/delphi-stock-class-registration-20261120/README.md).
+
+20 ноября 2026. VCL drag window traversal [Доказательства](../decomp/experiments/delphi-stock-vcl-drag-window-20261120/README.md).
+
+20 ноября 2026. Stock VCL controls, registry and FlatSB [Доказательства](../decomp/experiments/delphi-stock-vcl-dialogs-20261120/README.md).
+
+20 ноября 2026. SynEdit font setup and lexical registry branches [Доказательства](../decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/README.md).
+
+20 ноября 2026. Stock Delphi Classes and Math [Доказательства](../decomp/experiments/delphi-stock-rtl-properties-20261120/README.md).
+
+20 ноября 2026. Скомпилированы и подключены исходные модули Delphi для контейнеров, панелей, реестра, буфера обмена и синхронизации [Доказательства](../decomp/experiments/delphi-stock-support-units-20261120/README.md).
+
+20 ноября 2026. Восстановлены методы WinHelp и Memo с проверенными ABI нативных помощников, очистка растров и ярлыки методов VCL [Доказательства](../decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/README.md).
+
+20 ноября 2026. Восстановлены 13 методов мыши, координат, отрисовки и освобождения графических ресурсов SynEdit [Доказательства](../decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/README.md).
+
+20 ноября 2026. Восстановлены выделение и освобождение оконных экземпляров, создание служебного окна и форматирование имени перечисления [Доказательства](../decomp/experiments/classes-window-instance-lifetime-20261120/README.md).
+
+20 ноября 2026. Восстановлены два виртуальных метода файлов GLScene, включая типизированный набор возможностей [Доказательства](../decomp/experiments/glscene-datafile-lifetime-20261120/README.md).
+
+20 ноября 2026. Восстановлено вложенное тело удаления выделения SynEdit с полной проверкой режима, флагов и очистки [Доказательства](../decomp/experiments/synedit-selection-deletion-20261120/README.md).
+
+20 ноября 2026. Восстановлены выгрузка и уничтожение справочных обработчиков, обработчик панели и разбор локальных разделителей [Доказательства](../decomp/experiments/vcl-help-list-and-mask-20261120/README.md).
+
+20 ноября 2026. Восстановлены построение силуэта, получение числа рёбер и присваивание списка байтов GLScene [Доказательства](../decomp/experiments/glscene-silhouette-and-byte-list-20261120/README.md).
+
+20 ноября 2026. Восстановлены деструкторы шрифта, пера и кисти по VMT и проверенным инициализаторам кэшей Graphics [Доказательства](../decomp/experiments/vcl-graphics-resource-destruction-20261120/README.md).
+
+20 ноября 2026. Восстановлены методы отрисовки и измерения шрифтов, наборы символов подсветки и настройки поиска SynEdit [Доказательства](../decomp/experiments/synedit-font-and-highlighter-data-20261120/README.md).
+
+20 ноября 2026. Восстановлены пять методов присваивания списков, запись строки и освобождение вспомогательного таймера GLScene [Доказательства](../decomp/experiments/glscene-vector-list-assignment-20261120/README.md).
+
+20 ноября 2026. Восстановлены шесть виртуальных методов SynEdit и четыре строковых сканера с проверенными MBCS-зависимостями [Доказательства](../decomp/experiments/synedit-word-motion-and-paint-20261120/README.md).
+
+20 ноября 2026. Восстановлены четыре виртуальных метода Indy после сверки владельцев по VMT и таблице функций Winsock [Доказательства](../decomp/experiments/indy-virtual-socket-options-and-errors-20261120/README.md).
+
+20 ноября 2026. Восстановлены методы жизненного цикла и присваивания JPEG, обратный вызов прогресса и проверка ширины [Доказательства](../decomp/experiments/jpeg-ownership-and-image-size-20261120/README.md).
+
+20 ноября 2026. Подключены виртуальные методы отрисовки текста, событий и освобождения ресурсов SynEdit по проверенным VMT [Доказательства](../decomp/experiments/synedit-virtual-drawers-and-events-20261120/README.md).
+
+20 ноября 2026. Восстановлены перегрузка Supports для объектов, поиск владельца дизайнера и пропуск компонента при чтении [Доказательства](../decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/README.md).
+
+20 ноября 2026. Восстановлены обёртки Winsock, владельцы UDP и методы жизненного цикла потоков Indy [Доказательства](../decomp/experiments/indy-stack-and-udp-lifecycle-20261120/README.md).
+
+20 ноября 2026. Подключены два строковых примитива выделения и обёртка видимости каретки SynEdit с точной проверкой [Доказательства](../decomp/experiments/synedit-selection-primitives-20261120/README.md).
+
+20 ноября 2026. Восстановлены полные тела вставки, вырезания и установки выделения SynEdit с проверкой всех веток очистки [Доказательства](../decomp/experiments/synedit-clipboard-and-selection-20261120/README.md).
+
+20 ноября 2026. Подключены SynEdit чтение и запись клавиш и основная процедура Undo. [Доказательства](../decomp/experiments/synedit-keystroke-streams-and-undo-20261120/README.md).
+
+20 ноября 2026. Подключены SynEdit обработчики и вспомогательные тела, установленные по доказанным вызовам. [Доказательства](../decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/README.md).
+
+20 ноября 2026. Подключены SynEdit команды редактирования и регистрация свойств клавиш. [Доказательства](../decomp/experiments/synedit-edit-actions-and-key-filer-20261120/README.md).
+
+20 ноября 2026. Подключены SynEdit обработчики ввода, движения курсора и имени клавиши. [Доказательства](../decomp/experiments/synedit-keyboard-and-drag-events-20261120/README.md).
+
+20 ноября 2026. Подключены SynEdit методы управления строками, подсветкой и оконным состоянием. [Доказательства](../decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi VCL методы потоков и событий списков изображений. [Доказательства](../decomp/experiments/imagelist-assignment-and-streaming-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi ScktComp процедуры поиска адресов и передачи ошибок. [Доказательства](../decomp/experiments/scktcomp-lookup-and-error-routing-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi ScktComp обработчики событий, активации и завершения работы компонентов. [Доказательства](../decomp/experiments/scktcomp-activation-and-events-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi Classes процедуры синхронизации и поиска компонентов. [Доказательства](../decomp/experiments/classes-threads-and-global-components-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi Classes процедуры RTTI, чтения компонентов и обработки ошибок. [Доказательства](../decomp/experiments/classes-property-and-reader-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi Classes операции строковых списков и сериализации. [Доказательства](../decomp/experiments/classes-string-list-and-filer-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi Classes методы потоков, сериализации и управления временем жизни. [Доказательства](../decomp/experiments/classes-streams-readers-and-lifetime-20261120/README.md).
+
+20 ноября 2026. Подключены конструкторы исключений Delphi SysUtils с проверкой таблиц ошибок и ресурсов. [Доказательства](../decomp/experiments/sysutils-exception-resource-maps-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi-процедуры преобразования Boolean и отображения исключений. [Доказательства](../decomp/experiments/sysutils-bool-and-exception-display-20261120/README.md).
+
+20 ноября 2026. Подключены обработчики исключений и динамические процедуры Delphi SysUtils. [Доказательства](../decomp/experiments/sysutils-exception-and-runtime-slots-20261120/README.md).
+
+20 ноября 2026. Подключены Delphi-процедуры инициализации локали SysUtils и обработки календарных эр. [Доказательства](../decomp/experiments/sysutils-locale-settings-20261120/README.md).
+
+20 ноября 2026. Подключены SysUtils-пути синхронизации, исключений, открытия файлов и форматирования даты. [Доказательства](../decomp/experiments/sysutils-sync-file-and-format-20261120/README.md).
+
+20 ноября 2026. Подключены числовые преобразования Variant Any, приведение и глубокое копирование Delphi. [Доказательства](../decomp/experiments/variants-any-numeric-and-copy-20261120/README.md).
+
+20 ноября 2026. Подключены преобразования Variant через OleAut32, обработка Any и поиск пользовательских типов. [Доказательства](../decomp/experiments/variants-typed-conversion-paths-20261120/README.md).
+
+20 ноября 2026. Преобразование строковых Variant Delphi [Доказательства](../decomp/experiments/variants-stock-string-conversions-20261120/README.md).
+
+20 ноября 2026. Инициализация и финализация модуля ComObj [Доказательства](../decomp/experiments/comobj-unit-lifecycle-20261120/README.md).
+
+20 ноября 2026. Диспетчеризация OLE Automation Delphi [Доказательства](../decomp/experiments/comobj-automation-dispatch-20261120/README.md).
+
+20 ноября 2026. Инициализация COM для потока Delphi [Доказательства](../decomp/experiments/comobj-thread-initialization-20261120/README.md).
+
+20 ноября 2026. Загрузка Ole32 и конструкторы исключений Delphi [Доказательства](../decomp/experiments/comobj-loader-and-exceptions-20261120/README.md).
+
+20 ноября 2026. Удалённая активация COM Delphi [Доказательства](../decomp/experiments/comobj-remote-activation-20261120/README.md).
+
+20 ноября 2026. Ошибки COM и преобразование ProgID Delphi [Доказательства](../decomp/experiments/comobj-hresult-and-progid-20261120/README.md).
+
+20 ноября 2026. Создание COM-объекта и преобразование идентификаторов Delphi [Доказательства](../decomp/experiments/comobj-activation-and-id-20261120/README.md).
+
+20 ноября 2026. Сообщения Unicode и передача действий TNT [Доказательства](../decomp/experiments/tnt-control-and-action-wrappers-20261120/README.md).
+
+20 ноября 2026. Состояние кнопок и ориентация ползунка VCL [Доказательства](../decomp/experiments/vcl-button-and-trackbar-state-20261120/README.md).
+
+20 ноября 2026. Интерфейс событий и выбор OLE-сервера VCL [Доказательства](../decomp/experiments/vcl-ole-interface-and-server-20261120/README.md).
+
+20 ноября 2026. Всплывающие меню и клавиши доступа VCL [Доказательства](../decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/README.md).
+
+20 ноября 2026. Сохранение разреженной таблицы и освобождение TStringGrid [Доказательства](../decomp/experiments/vcl-grid-storage-and-destruction-20261120/README.md).
+
+20 ноября 2026. Условия сохранения свойств VCL [Доказательства](../decomp/experiments/vcl-property-storage-selectors-20261120/README.md).
+
+20 ноября 2026. Перечисление окон и завершение WinHelp Viewer [Доказательства](../decomp/experiments/vcl-winhelp-window-enumeration-20261120/README.md).
+
+20 ноября 2026. Оконные обработчики VCL Forms [Доказательства](../decomp/experiments/vcl-form-window-callbacks-20261120/README.md).
+
+20 ноября 2026. Подключены стили ползунка и индикатора, выбор классов действий и шаблон диалога VCL. [Доказательства](../decomp/experiments/vcl-common-controls-styles-and-links-20261120/README.md).
+
+20 ноября 2026. Подключён InitControls с нативным префиксом Unicor, регистрацией сообщений и привязками к общим объектам. [Доказательства](../decomp/experiments/vcl-unicor-controls-init-20261120/README.md).
+
+20 ноября 2026. Подключены запись размеров, элементы сетки и преобразование имён цветов, шрифта и курсоров. [Доказательства](../decomp/experiments/vcl-property-writes-and-identifiers-20261120/README.md).
+
+20 ноября 2026. Подключены фильтры форматов, загрузка изображения и обработчики штатных дескрипторов Graphics. [Доказательства](../decomp/experiments/vcl-graphics-formats-and-stock-20261120/README.md).
+
+20 ноября 2026. Подключены взаимосвязанные участки отрисовки, хранения свойств, уведомлений и освобождения VCL. [Доказательства](../decomp/experiments/vcl-control-render-and-cleanup-20261120/README.md).
+
+20 ноября 2026. Подключены перечисление вложенных ключей и освобождение TRegistry. [Доказательства](../decomp/experiments/vcl-registry-key-enumeration-20261120/README.md).
+
+20 ноября 2026. Подключены перетаскивание, порядок окон, курсоры и освобождение объектов VCL. [Доказательства](../decomp/experiments/vcl-drag-object-lifetime-20261120/README.md).
+
+20 ноября 2026. Подключены оконные стили, прозрачность, маршрутизация и удаление строки TMemo. [Доказательства](../decomp/experiments/vcl-standard-control-styles-20261120/README.md).
+
+20 ноября 2026. Подключены метрики экрана, шрифты и регистрация модулей в TScreen. [Доказательства](../decomp/experiments/vcl-screen-metrics-lifetime-20261120/README.md).
+
+20 ноября 2026. Подключены стили окна, callbacks списков изображений и связь действий панели VCL. [Доказательства](../decomp/experiments/vcl-toolbar-window-20261120/README.md).
+
+20 ноября 2026. Подключены Unicode-диспетчеризация и подписи присоединённых окон TTntPageControl. [Доказательства](../decomp/experiments/tnt-page-control-docking-20261120/README.md).
+
+20 ноября 2026. Подключены настройка диалогов выбора файла, поиск, callback и освобождение диалогов VCL. [Доказательства](../decomp/experiments/vcl-file-find-dialogs-20261120/README.md).
+
+20 ноября 2026. Подключены диспетчеризация вызова COM, методы интерфейсов и освобождение TOleServer. [Доказательства](../decomp/experiments/vcl-ole-event-dispatch-20261120/README.md).
+
+20 ноября 2026. Подключены создание окна TListView, освобождение и вспомогательные преобразования VCL. [Доказательства](../decomp/experiments/vcl-list-view-window-20261120/README.md).
+
+20 ноября 2026. Подключены освобождение TApplication, обработка исключений и связанные методы VCL. [Доказательства](../decomp/experiments/vcl-application-lifecycle-20261120/README.md).
+
+20 ноября 2026. Подключены освобождение, свойства сохранения форм и расчёт размера полосы прокрутки. [Доказательства](../decomp/experiments/vcl-form-lifecycle-persistence-20261120/README.md).
+
+20 ноября 2026. Подключены перенос изображений VCL через буфер обмена и освобождение объекта TClipboard. [Доказательства](../decomp/experiments/vcl-clipboard-graphics-20261120/README.md).
+
+20 ноября 2026. Подключены освобождение графических ресурсов, потоки TPicture и размеры метафайлов VCL. [Доказательства](../decomp/experiments/vcl-graphics-image-lifetime-20261120/README.md).
+
+20 ноября 2026. Подключены отрисовка, измерение, вставка и освобождение пунктов меню VCL. [Доказательства](../decomp/experiments/vcl-menu-item-rendering-20261120/README.md).
+
+20 ноября 2026. Подключены обработчики расширенного комбинированного поля и адаптер перечисления строк. [Доказательства](../decomp/experiments/vcl-combo-ex-dispatch-20261120/README.md).
+
+20 ноября 2026. Подключены свойства сохранения коллекций и операции элементов и колонок TListView. [Доказательства](../decomp/experiments/vcl-list-view-persistence-20261120/README.md).
+
+20 ноября 2026. Подключены маршрутизация запросов и регистрация просмотрщиков менеджера справки. [Доказательства](../decomp/experiments/vcl-help-manager-20261120/README.md).
+
+20 ноября 2026. Подключены запросы, диспетчеризация команд и завершение работы просмотрщика WinHelp. [Доказательства](../decomp/experiments/vcl-winhelp-viewer-20261120/README.md).
+
+20 ноября 2026. Подключены диспетчеризация docking, обработка зон и отрисовка разделителей VCL. [Доказательства](../decomp/experiments/vcl-dock-splitter-dispatch-20261120/README.md).
+
+20 ноября 2026. Подключены методы рассылки событий приложения и освобождения TMultiCaster. [Доказательства](../decomp/experiments/vcl-app-multicast-20261120/README.md).
+
+20 ноября 2026. Подключены оконные обработчики VCL для комбинированных полей и списков. [Доказательства](../decomp/experiments/vcl-combo-list-window-20261120/README.md).
+
+20 ноября 2026. Принято четыре тела VCL на 269 байт. Подтверждены вложенные вызовы и родительский кадр KeyDown. [Доказательства](../decomp/experiments/vcl-grid-navigation-20261120/README.md).
+
+20 ноября 2026. Принято семь тел VCL на 899 байт. Подтверждены MDI-класс, флаги показа, виртуальная диспетчеризация и рекурсивный обход. [Доказательства](../decomp/experiments/vcl-form-dispatch-20261120/README.md).
+
+20 ноября 2026. Принято четыре тела VCL на 766 байт. Подтверждены виртуальные слоты, таблицы стилей и ресурсы ошибок. [Доказательства](../decomp/experiments/vcl-tab-text-window-20261120/README.md).
+
+20 ноября 2026. Принято пять тел VCL на 965 байт. Подтверждены таблицы выравнивания, переноса и рамки. [Доказательства](../decomp/experiments/vcl-label-panel-20261120/README.md).
+
+20 ноября 2026. Принято пять тел VCL на 1 131 байт. Подтверждены оконные уведомления и RTTI динамических массивов. [Доказательства](../decomp/experiments/vcl-listview-notify-20261120/README.md).
+
+20 ноября 2026. Принято три тела VCL на 497 байт. Подтверждены селекторы диспетчеризации, освобождение GDI и порядок окон. [Доказательства](../decomp/experiments/vcl-dock-window-20261120/README.md).
+
+20 ноября 2026. Принято четыре тела VCL на 794 байта. Подтверждены диспечеризация, клавиатурные модификаторы и флаги окна. [Доказательства](../decomp/experiments/vcl-grid-edit-20261120/README.md).
+
+20 ноября 2026. Принято четыре тела VCL на 580 байт. Подтверждены виртуальные слоты, сообщения Win32 и пути ошибок. [Доказательства](../decomp/experiments/vcl-item-objects-20261120/README.md).
+
+20 ноября 2026. Принято два тела VCL на 2 206 байт. Подтверждены виртуальные методы Paint, маски ячеек и тематический вывод. [Доказательства](../decomp/experiments/vcl-grid-group-paint-20261120/README.md).
+
+20 ноября 2026. Принято три тела VCL на 1 087 байт. Подтверждены виртуальные слоты TDockTree, таблицы выравнивания и запись зон. [Доказательства](../decomp/experiments/vcl-dock-tree-20261120/README.md).
+
+20 ноября 2026. Принято три тела VCL на 482 байта. Подтверждены HDC, сохранение области GDI, тематическая рамка и DMT. [Доказательства](../decomp/experiments/vcl-window-paint-20261120/README.md).
+
+20 ноября 2026. Принято два тела TNT на 140 байт. Подтверждены VMT, копирование TCreateParams и FarEast-ветка. [Доказательства](../decomp/experiments/tnt-edit-window-20261120/README.md).
+
+20 ноября 2026. Принято два VCL-тела на 159 байт. Подтверждены IID, ленивый HelpManager, callback окна и ресурс ошибки буфера обмена. [Доказательства](../decomp/experiments/vcl-help-clipboard-20261120/README.md).
+
 19 ноября 2026. Принято 339 байт TTntPopupList.WndProc. Подтверждены виртуальный слот, возврат VCL PopupList и обновление подсказки. [Доказательства](../decomp/experiments/tnt-popup-dispatch-20261119/README.md).
 
 19 ноября 2026. Принято два тела TNT на 506 байт. Подтверждены VMT, слабые ссылки на классы, IID и передача Unicode-свойств. [Доказательства](../decomp/experiments/tnt-action-propagation-20261119/README.md).

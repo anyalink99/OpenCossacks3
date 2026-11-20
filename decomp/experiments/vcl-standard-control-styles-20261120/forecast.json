@@ -1,0 +1,168 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4729676,
+      "declaration": "procedure TMemoStrings.Delete(Index: Integer);",
+      "dispatch": {
+        "cls": "TMemoStrings",
+        "kind": "VMT",
+        "slot": 72
+      },
+      "native_bound": 4625062,
+      "native_chunks": [],
+      "native_sha256": "dc7888e553b9360bd5a8623452c3440e71e40dd250165926566e1e9d13afc2cc",
+      "size": 142,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TMemoStrings.Delete",
+      "va": 4624920
+    },
+    {
+      "compiled_va": 4732956,
+      "declaration": "procedure TCustomCombo.ListWndProc(var Message: TMessage);",
+      "native_bound": 4628454,
+      "native_chunks": [],
+      "native_sha256": "02744080e7c767a3cf5e1cc19166aa2641f7dae382311b9d3fca645441a4766d",
+      "size": 30,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCombo.ListWndProc",
+      "va": 4628424
+    },
+    {
+      "compiled_va": 4751144,
+      "declaration": "procedure TCustomStaticText.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TCustomStaticText",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4644558,
+      "native_chunks": [],
+      "native_sha256": "38a2dad62026844fe66b441975112183174c82eb32de6ccae44ab9c4ee557cca",
+      "size": 118,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomStaticText.CreateParams",
+      "va": 4644440
+    },
+    {
+      "compiled_va": 4740916,
+      "declaration": "procedure TCustomCheckBox.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TCustomCheckBox",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4636581,
+      "native_chunks": [],
+      "native_sha256": "defcd01c3c0b70c1e9a863b14f45e77bbf2a5f555ac6343ec131cba330d0102b",
+      "size": 81,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCheckBox.CreateParams",
+      "va": 4636500
+    },
+    {
+      "compiled_va": 4728724,
+      "declaration": "procedure TCustomEdit.DefaultHandler(var Message);",
+      "native_bound": 4624021,
+      "native_chunks": [],
+      "native_sha256": "01da6204fc9912e77df6e222231084c8074956cef4c20a9e99a8838a1341ec58",
+      "size": 53,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomEdit.DefaultHandler",
+      "va": 4623968
+    },
+    {
+      "compiled_va": 4726220,
+      "declaration": "procedure TCustomLabel.SetTransparent(Value: Boolean);",
+      "native_bound": 4621528,
+      "native_chunks": [],
+      "native_sha256": "ee32462f44853788783306df3cb23549592529a336fc2949fa6c6f97b3e2663c",
+      "size": 64,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomLabel.SetTransparent",
+      "va": 4621464
+    },
+    {
+      "compiled_va": 4746080,
+      "declaration": "procedure TCustomListBox.SetBorderStyle(Value: TBorderStyle);",
+      "native_bound": 4626100,
+      "native_chunks": [],
+      "native_sha256": "f672a254c33623a595718b28f85156b29b6f4ab93449441bac443ae5b24bd036",
+      "size": 20,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.SetBorderStyle",
+      "va": 4626080
+    },
+    {
+      "compiled_va": 4730836,
+      "declaration": "procedure TCustomMemo.SetAlignment(Value: TAlignment);",
+      "native_bound": 4640872,
+      "native_chunks": [],
+      "native_sha256": "c0dc2146d190bf85c171d4aa24b14d28c302d856fb2250c8b2ada7608f5735f0",
+      "size": 20,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomMemo.SetAlignment",
+      "va": 4640852
+    },
+    {
+      "compiled_va": 4751980,
+      "declaration": "procedure TCustomStaticText.SetTransparent(const Value: Boolean);",
+      "native_bound": 4645333,
+      "native_chunks": [],
+      "native_sha256": "4f82faa0589708666c157e81ebccb0ecac8e2e89c9b142e2f925b34aa1472aa8",
+      "size": 57,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomStaticText.SetTransparent",
+      "va": 4645276
+    },
+    {
+      "compiled_va": 4739992,
+      "declaration": "procedure TButton.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TButton",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4635626,
+      "native_chunks": [],
+      "native_sha256": "b8404fa7d8be954c44c9d0704f88dba436d2d9a389888704cefda729ae869796",
+      "size": 50,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TButton.CreateParams",
+      "va": 4635576
+    },
+    {
+      "anchors": [
+        [
+          4739300,
+          4634884
+        ],
+        [
+          4739384,
+          4634968
+        ]
+      ],
+      "compiled_va": 4739372,
+      "declaration": "function TButtonControl.GetActionLinkClass: TControlActionLinkClass;",
+      "native_bound": 4634962,
+      "native_chunks": [
+        {
+          "end": 4634962,
+          "start": 4634956
+        }
+      ],
+      "native_names": [
+        "StdCtrls.TButtonControl.sub_0046B94C"
+      ],
+      "native_sha256": "043fe7ff8e515e59425ca317e9c60d53a2617965d32ab53488bff86bbc08630d",
+      "size": 6,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TButtonControl.GetActionLinkClass",
+      "va": 4634956,
+      "dispatch": {
+        "cls": "TButtonControl",
+        "kind": "DMT",
+        "slot": -39
+      }
+    }
+  ]
+}

@@ -1,0 +1,612 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4240804,
+      "declaration": "function EnumEraYearOffsets(YearOffsets: PChar): Integer; stdcall;",
+      "native_bound": 4261993,
+      "native_chunks": [],
+      "native_sha256": "4320f7801e0ba245370264ea5c7aba2c1311d4d1549dead781bccbc76bb7a5c8",
+      "open_bindings": [
+        {
+          "compiled": 4343656,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9435532,
+          "native_names": [],
+          "offset": 39
+        },
+        {
+          "compiled": 4343656,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9435532,
+          "native_names": [],
+          "offset": 70
+        }
+      ],
+      "original_symbol": "sysutils.enumerayearoffsets",
+      "size": 117,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.EnumEraYearOffsets",
+      "va": 4261876
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4240924,
+      "declaration": "procedure GetEraNamesAndYearOffsets;",
+      "native_bound": 4262158,
+      "native_chunks": [
+        {
+          "end": 4262158,
+          "start": 4261996
+        }
+      ],
+      "native_sha256": "4de56dc188920b1b96733edd1e81e04359f1bd590a12ea264cdb33a3c2d2c4d8",
+      "open_bindings": [
+        {
+          "compiled": 4241096,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4262168,
+          "native_names": [],
+          "offset": 30
+        },
+        {
+          "compiled": 4240744,
+          "compiled_names": [
+            "SysUtils.EnumEraNames"
+          ],
+          "kind": "image_immediate",
+          "native": 4261816,
+          "native_names": [
+            "sysutils.enumeranames"
+          ],
+          "offset": 79
+        },
+        {
+          "compiled": 4343660,
+          "compiled_names": [
+            "SysUtils.EraYearOffsets"
+          ],
+          "kind": "image_immediate",
+          "native": 9435536,
+          "native_names": [],
+          "offset": 94
+        },
+        {
+          "compiled": 4240804,
+          "compiled_names": [
+            "SysUtils.EnumEraYearOffsets"
+          ],
+          "kind": "image_immediate",
+          "native": 4261876,
+          "native_names": [
+            "sysutils.enumerayearoffsets"
+          ],
+          "offset": 120
+        }
+      ],
+      "original_symbol": "sysutils.geteranamesandyearoffsets",
+      "size": 162,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.GetEraNamesAndYearOffsets",
+      "va": 4261996
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4240452,
+      "declaration": "procedure GetMonthDayNames;",
+      "native_bound": 4261813,
+      "native_chunks": [
+        {
+          "end": 4261799,
+          "start": 4261524
+        }
+      ],
+      "native_sha256": "dc850aa278464d059bac71cc0c7cb96df0becce334c67ea7d5c77568e09d039d",
+      "open_bindings": [
+        {
+          "compiled": 4343464,
+          "compiled_names": [
+            "SysUtils.ShortMonthNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9435340,
+          "native_names": [],
+          "offset": 42
+        },
+        {
+          "compiled": 4343512,
+          "compiled_names": [
+            "SysUtils.LongMonthNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9435388,
+          "native_names": [],
+          "offset": 47
+        },
+        {
+          "compiled": 4338068,
+          "compiled_names": [
+            "SysUtils.DefShortMonthNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9382068,
+          "native_names": [],
+          "offset": 59
+        },
+        {
+          "compiled": 4338116,
+          "compiled_names": [
+            "SysUtils.DefLongMonthNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9382116,
+          "native_names": [],
+          "offset": 94
+        },
+        {
+          "compiled": 4343560,
+          "compiled_names": [
+            "SysUtils.ShortDayNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9435436,
+          "native_names": [],
+          "offset": 139
+        },
+        {
+          "compiled": 4343588,
+          "compiled_names": [
+            "SysUtils.LongDayNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9435464,
+          "native_names": [],
+          "offset": 144
+        },
+        {
+          "compiled": 4338164,
+          "compiled_names": [
+            "SysUtils.DefShortDayNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9382164,
+          "native_names": [],
+          "offset": 170
+        },
+        {
+          "compiled": 4338192,
+          "compiled_names": [
+            "SysUtils.DefLongDayNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9382192,
+          "native_names": [],
+          "offset": 207
+        }
+      ],
+      "original_symbol": "sysutils.getmonthdaynames",
+      "size": 289,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.GetMonthDayNames",
+      "va": 4261524
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4238444,
+      "declaration": "function GetEraYearOffset(const Name: string): Integer;",
+      "native_bound": 4259598,
+      "native_chunks": [
+        {
+          "end": 4259598,
+          "start": 4259516
+        }
+      ],
+      "native_sha256": "8afe072b9faddc17bf70c31595123ad6590d641d40a22a36a49d20278cac95ff",
+      "open_bindings": [
+        {
+          "compiled": 4343632,
+          "compiled_names": [
+            "SysUtils.EraNames"
+          ],
+          "kind": "image_immediate",
+          "native": 9435508,
+          "native_names": [],
+          "offset": 18
+        },
+        {
+          "compiled": 4343660,
+          "compiled_names": [
+            "SysUtils.EraYearOffsets"
+          ],
+          "kind": "image_immediate",
+          "native": 9435536,
+          "native_names": [],
+          "offset": 23
+        }
+      ],
+      "original_symbol": "sysutils.geterayearoffset",
+      "size": 82,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.GetEraYearOffset",
+      "va": 4259516
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4246920,
+      "declaration": "procedure GetFormatSettings;",
+      "native_bound": 4268899,
+      "native_chunks": [
+        {
+          "end": 4268887,
+          "start": 4268172
+        }
+      ],
+      "native_sha256": "7918f9dd029cb17f6d3f8c1f35fab8db0413f7f14e9ee402a037858c2428373e",
+      "open_bindings": [
+        {
+          "compiled": 4343628,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9435504,
+          "native_names": [],
+          "offset": 42
+        },
+        {
+          "compiled": 4343424,
+          "compiled_names": [
+            "SysUtils.CurrencyString"
+          ],
+          "kind": "image_immediate",
+          "native": 9435300,
+          "native_names": [],
+          "offset": 83
+        },
+        {
+          "compiled": 4247656,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268908,
+          "native_names": [],
+          "offset": 97
+        },
+        {
+          "compiled": 4343428,
+          "compiled_names": [
+            "SysUtils.CurrencyFormat"
+          ],
+          "kind": "image_memory",
+          "native": 9435304,
+          "native_names": [],
+          "offset": 124
+        },
+        {
+          "compiled": 4247656,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268908,
+          "native_names": [],
+          "offset": 133
+        },
+        {
+          "compiled": 4343429,
+          "compiled_names": [
+            "SysUtils.NegCurrFormat"
+          ],
+          "kind": "image_memory",
+          "native": 9435305,
+          "native_names": [],
+          "offset": 160
+        },
+        {
+          "compiled": 4343430,
+          "compiled_names": [
+            "SysUtils.ThousandSeparator"
+          ],
+          "kind": "image_memory",
+          "native": 9435306,
+          "native_names": [],
+          "offset": 179
+        },
+        {
+          "compiled": 4343431,
+          "compiled_names": [
+            "SysUtils.DecimalSeparator"
+          ],
+          "kind": "image_memory",
+          "native": 9435307,
+          "native_names": [],
+          "offset": 198
+        },
+        {
+          "compiled": 4247656,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268908,
+          "native_names": [],
+          "offset": 207
+        },
+        {
+          "compiled": 4343432,
+          "compiled_names": [
+            "SysUtils.CurrencyDecimals"
+          ],
+          "kind": "image_memory",
+          "native": 9435308,
+          "native_names": [],
+          "offset": 234
+        },
+        {
+          "compiled": 4343433,
+          "compiled_names": [
+            "SysUtils.DateSeparator"
+          ],
+          "kind": "image_memory",
+          "native": 9435309,
+          "native_names": [],
+          "offset": 253
+        },
+        {
+          "compiled": 4247668,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268920,
+          "native_names": [],
+          "offset": 262
+        },
+        {
+          "compiled": 4343436,
+          "compiled_names": [
+            "SysUtils.ShortDateFormat"
+          ],
+          "kind": "image_immediate",
+          "native": 9435312,
+          "native_names": [],
+          "offset": 293
+        },
+        {
+          "compiled": 4247684,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268936,
+          "native_names": [],
+          "offset": 307
+        },
+        {
+          "compiled": 4343440,
+          "compiled_names": [
+            "SysUtils.LongDateFormat"
+          ],
+          "kind": "image_immediate",
+          "native": 9435316,
+          "native_names": [],
+          "offset": 338
+        },
+        {
+          "compiled": 4343444,
+          "compiled_names": [
+            "SysUtils.TimeSeparator"
+          ],
+          "kind": "image_memory",
+          "native": 9435320,
+          "native_names": [],
+          "offset": 362
+        },
+        {
+          "compiled": 4247708,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268960,
+          "native_names": [],
+          "offset": 371
+        },
+        {
+          "compiled": 4343448,
+          "compiled_names": [
+            "SysUtils.TimeAMString"
+          ],
+          "kind": "image_immediate",
+          "native": 9435324,
+          "native_names": [],
+          "offset": 391
+        },
+        {
+          "compiled": 4247720,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268972,
+          "native_names": [],
+          "offset": 405
+        },
+        {
+          "compiled": 4343452,
+          "compiled_names": [
+            "SysUtils.TimePMString"
+          ],
+          "kind": "image_immediate",
+          "native": 9435328,
+          "native_names": [],
+          "offset": 425
+        },
+        {
+          "compiled": 4247656,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268908,
+          "native_names": [],
+          "offset": 455
+        },
+        {
+          "compiled": 4247732,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268984,
+          "native_names": [],
+          "offset": 489
+        },
+        {
+          "compiled": 4247744,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268996,
+          "native_names": [],
+          "offset": 504
+        },
+        {
+          "compiled": 4247656,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268908,
+          "native_names": [],
+          "offset": 518
+        },
+        {
+          "compiled": 4247656,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4268908,
+          "native_names": [],
+          "offset": 553
+        },
+        {
+          "compiled": 4247756,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4269008,
+          "native_names": [],
+          "offset": 587
+        },
+        {
+          "compiled": 4247772,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4269024,
+          "native_names": [],
+          "offset": 602
+        },
+        {
+          "compiled": 4247788,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4269040,
+          "native_names": [],
+          "offset": 618
+        },
+        {
+          "compiled": 4343456,
+          "compiled_names": [
+            "SysUtils.ShortTimeFormat"
+          ],
+          "kind": "image_immediate",
+          "native": 9435332,
+          "native_names": [],
+          "offset": 626
+        },
+        {
+          "compiled": 4247800,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4269052,
+          "native_names": [],
+          "offset": 647
+        },
+        {
+          "compiled": 4343460,
+          "compiled_names": [
+            "SysUtils.LongTimeFormat"
+          ],
+          "kind": "image_immediate",
+          "native": 9435336,
+          "native_names": [],
+          "offset": 655
+        },
+        {
+          "compiled": 4343630,
+          "compiled_names": [
+            "SysUtils.ListSeparator"
+          ],
+          "kind": "image_memory",
+          "native": 9435506,
+          "native_names": [],
+          "offset": 684
+        }
+      ],
+      "original_symbol": "sysutils.getformatsettings",
+      "size": 727,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.GetFormatSettings",
+      "va": 4268172
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4240744,
+      "declaration": "function EnumEraNames(Names: PChar): Integer; stdcall;",
+      "native_bound": 4261874,
+      "native_chunks": [],
+      "native_sha256": "485e87d897279a20d754d0288ad8ee831a5a96dc8a18c77e52d4737a0d11ca36",
+      "open_bindings": [
+        {
+          "compiled": 4343628,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9435504,
+          "native_names": [],
+          "offset": 23
+        },
+        {
+          "compiled": 4343628,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9435504,
+          "native_names": [],
+          "offset": 33
+        }
+      ],
+      "original_symbol": "sysutils.enumeranames",
+      "size": 58,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.EnumEraNames",
+      "va": 4261816
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4246524,
+      "declaration": "function IsWesternGroup: Boolean;",
+      "native_bound": 4267793,
+      "native_chunks": [
+        {
+          "end": 4267793,
+          "start": 4267772
+        }
+      ],
+      "native_sha256": "f1d6393e0facd2d3e06be6c05fcdb85307a466d2556d87ce0464ad6f0a9528c2",
+      "open_bindings": [
+        {
+          "compiled": 4343620,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9435496,
+          "native_names": [],
+          "offset": 1
+        },
+        {
+          "compiled": 4338452,
+          "compiled_names": [
+            "SysUtils.WesternGroups"
+          ],
+          "kind": "image_memory",
+          "native": 9382452,
+          "native_names": [],
+          "offset": 13
+        }
+      ],
+      "original_symbol": "sysutils.iswesterngroup",
+      "size": 21,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.IsWesternGroup",
+      "va": 4267772
+    }
+  ]
+}

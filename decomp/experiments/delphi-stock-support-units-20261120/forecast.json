@@ -1,0 +1,703 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4351580,
+      "declaration": "function TToolDockForm.CanResize(var NewWidth, NewHeight: Integer): Boolean;",
+      "native_bound": 4446578,
+      "native_chunks": [
+        {
+          "end": 4446502,
+          "start": 4446188
+        },
+        {
+          "end": 4446578,
+          "start": 4446569
+        }
+      ],
+      "native_sha256": "2ac425e8b0454c542a03b3c3740944e595240432bb930547601c9f0e47847ed4",
+      "original_symbol": "toolwin.ttooldockform.canresize",
+      "size": 390,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolDockForm.CanResize",
+      "va": 4446188
+    },
+    {
+      "compiled_va": 4359636,
+      "declaration": "function TRegistry.OpenKey(const Key: String; Cancreate: boolean): Boolean;",
+      "native_bound": 4497741,
+      "native_chunks": [
+        {
+          "end": 4497725,
+          "start": 4497464
+        }
+      ],
+      "native_sha256": "6e06d2ca9bce7dd3cfed615e94f6a361b40436a4533d289673576cca84e71a4e",
+      "original_symbol": "registry.tregistry.openkey",
+      "size": 277,
+      "source_path": "pascal-stock-support-20261120/Registry.pas",
+      "symbol": "Registry.TRegistry.OpenKey",
+      "va": 4497464
+    },
+    {
+      "compiled_va": 4357004,
+      "declaration": "function TClipboard.GetAsText: string;",
+      "native_bound": 4481894,
+      "native_chunks": [
+        {
+          "end": 4481894,
+          "start": 4481768
+        }
+      ],
+      "native_sha256": "8cd8fd9f9649af2f545ac20991409f2b186ee018ed10ce7ec6dd394d1a064931",
+      "original_symbol": "clipbrd.tclipboard.getastext",
+      "size": 126,
+      "source_path": "pascal-stock-support-20261120/Clipbrd.pas",
+      "symbol": "Clipbrd.TClipboard.GetAsText",
+      "va": 4481768
+    },
+    {
+      "compiled_va": 4352008,
+      "declaration": "procedure ModifySystemMenu;",
+      "native_bound": 4446741,
+      "native_chunks": [
+        {
+          "end": 4446741,
+          "start": 4446616
+        }
+      ],
+      "native_sha256": "18407276860938c217b4f4b31336628ec5bbacef2c09bd6cf4b0b81685b73cd3",
+      "original_symbol": "toolwin.modifysystemmenu",
+      "size": 125,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.ModifySystemMenu",
+      "va": 4446616
+    },
+    {
+      "compiled_va": 4359928,
+      "declaration": "function TRegistry.OpenKeyReadOnly(const Key: String): Boolean;",
+      "native_bound": 4498182,
+      "native_chunks": [
+        {
+          "end": 4498166,
+          "start": 4497756
+        }
+      ],
+      "native_sha256": "717d823b5c7a1eae5fb4f4aec4b4e804d0e436ff486d6644aa5a903cf4ddfca5",
+      "original_symbol": "registry.tregistry.openkeyreadonly",
+      "size": 426,
+      "source_path": "pascal-stock-support-20261120/Registry.pas",
+      "symbol": "Registry.TRegistry.OpenKeyReadOnly",
+      "va": 4497756
+    },
+    {
+      "compiled_va": 4357996,
+      "declaration": "function TClipboard.GetAsHandle(Format: Word): THandle;",
+      "native_bound": 4482843,
+      "native_chunks": [
+        {
+          "end": 4482828,
+          "start": 4482760
+        }
+      ],
+      "native_sha256": "1d17ab55c8823e9bee0b64776cc78a35f43914f162aa2f3ad5a5a969faa968c2",
+      "original_symbol": "clipbrd.tclipboard.getashandle",
+      "size": 83,
+      "source_path": "pascal-stock-support-20261120/Clipbrd.pas",
+      "symbol": "Clipbrd.TClipboard.GetAsHandle",
+      "va": 4482760
+    },
+    {
+      "compiled_va": 4347176,
+      "declaration": "function TEvent.WaitFor(Timeout: LongWord): TWaitResult;",
+      "native_bound": 4441633,
+      "native_chunks": [
+        {
+          "end": 4441633,
+          "start": 4441564
+        }
+      ],
+      "native_sha256": "ad63b4a3fbfc10c6aa419403ce7e846c1758663ccdccdec2a99f3b5b271bbab7",
+      "original_symbol": "syncobjs.tevent.waitfor",
+      "size": 69,
+      "source_path": "pascal-stock-support-20261120/SyncObjs.pas",
+      "symbol": "SyncObjs.TEvent.WaitFor",
+      "va": 4441564
+    },
+    {
+      "compiled_va": 4358168,
+      "declaration": "function HasAPicture: Boolean;",
+      "native_bound": 4482969,
+      "native_chunks": [
+        {
+          "end": 4482955,
+          "start": 4482844
+        }
+      ],
+      "native_sha256": "26696392125692ebc69790106f7f59c22035e37012eed314da61084385f20d69",
+      "original_symbol": "clipbrd.hasapicture",
+      "size": 125,
+      "source_path": "pascal-stock-support-20261120/Clipbrd.pas",
+      "symbol": "Clipbrd.HasAPicture",
+      "va": 4482844
+    },
+    {
+      "compiled_va": 4352476,
+      "declaration": "procedure TToolDockForm.WMSize(var Message: TWMSize);",
+      "native_bound": 4447144,
+      "native_chunks": [],
+      "native_sha256": "289e1b933a0eb8d2fd360ccf6c46c257f57334547e6d0bb748dfb97337f352a0",
+      "original_symbol": "toolwin.ttooldockform.wmsize",
+      "size": 60,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolDockForm.WMSize",
+      "va": 4447084
+    },
+    {
+      "compiled_va": 4352536,
+      "declaration": "procedure TToolDockForm.WMSysCommand(var Message: TWMSysCommand);",
+      "native_bound": 4447194,
+      "native_chunks": [
+        {
+          "end": 4447194,
+          "start": 4447144
+        }
+      ],
+      "native_sha256": "3b03453f83c6aa661381d4ca9ead39ff09e4a2134d46118a5f3dc3f65122404e",
+      "original_symbol": "toolwin.ttooldockform.wmsyscommand",
+      "size": 50,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolDockForm.WMSysCommand",
+      "va": 4447144
+    },
+    {
+      "compiled_va": 4352424,
+      "declaration": "procedure TToolDockForm.WMNCLButtonDown(var Message: TWMNCLButtonDown);",
+      "native_bound": 4447081,
+      "native_chunks": [],
+      "native_sha256": "3b5cc9c4b78dd86d0a1cbb6b10a16f96a0992e68119b3081299e97846031b360",
+      "original_symbol": "toolwin.ttooldockform.wmnclbuttondown",
+      "size": 49,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolDockForm.WMNCLButtonDown",
+      "va": 4447032
+    },
+    {
+      "compiled_va": 4340856,
+      "declaration": "procedure TComponentListNexus.Notification(AComponent: TComponent; Operation: TOperation);",
+      "native_bound": 4433874,
+      "native_chunks": [],
+      "native_sha256": "243f677b1b3cba66c26bed43cbf45c3c12a4bfdee9fce69aecdf4b79c245dfd5",
+      "original_symbol": "contnrs.tcomponentlistnexus.notification",
+      "size": 46,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentListNexus.Notification",
+      "va": 4433828
+    },
+    {
+      "compiled_va": 4347128,
+      "declaration": "destructor THandleObject.Destroy;",
+      "native_bound": 4441474,
+      "native_chunks": [],
+      "native_sha256": "54b7564e7bd8f7c764a9639c8d1f799726bdb40972c91aa349336a3f19f7db20",
+      "original_symbol": "syncobjs.thandleobject.destroy",
+      "size": 46,
+      "source_path": "pascal-stock-support-20261120/SyncObjs.pas",
+      "symbol": "SyncObjs.THandleObject.Destroy",
+      "va": 4441428
+    },
+    {
+      "compiled_va": 4340912,
+      "declaration": "destructor TComponentList.Destroy;",
+      "native_bound": 4433929,
+      "native_chunks": [],
+      "native_sha256": "f497f3ac4548f09c204e09f8e06ed3ee6ad43af4721bafec492cbf44b95b775f",
+      "original_symbol": "contnrs.tcomponentlist.destroy",
+      "size": 45,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.Destroy",
+      "va": 4433884
+    },
+    {
+      "compiled_va": 4341228,
+      "declaration": "destructor TOrderedList.Destroy;",
+      "native_bound": 4434245,
+      "native_chunks": [],
+      "native_sha256": "4c6659b9ff6f1aae106850c7ccfb2e0e050b360d5efc2f1d686d7cf907f7a642",
+      "original_symbol": "contnrs.torderedlist.destroy",
+      "size": 45,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TOrderedList.Destroy",
+      "va": 4434200
+    },
+    {
+      "compiled_va": 4340612,
+      "declaration": "procedure TObjectList.Notify(Ptr: Pointer; Action: TListNotification);",
+      "native_bound": 4433626,
+      "native_chunks": [
+        {
+          "end": 4433626,
+          "start": 4433584
+        }
+      ],
+      "native_sha256": "b9665bb8f748d961c45eb3050e8b0b5996c6201997b8d425f23622e42e0ebb6b",
+      "original_symbol": "contnrs.tobjectlist.notify",
+      "size": 42,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TObjectList.Notify",
+      "va": 4433584
+    },
+    {
+      "compiled_va": 4359536,
+      "declaration": "procedure TRegistry.SetRootKey(Value: HKEY);",
+      "native_bound": 4497406,
+      "native_chunks": [
+        {
+          "end": 4497406,
+          "start": 4497364
+        }
+      ],
+      "native_sha256": "9743211bb5869505185af263a24158076eb34ec94895ce3af7adbdf5e687490b",
+      "original_symbol": "registry.tregistry.setrootkey",
+      "size": 42,
+      "source_path": "pascal-stock-support-20261120/Registry.pas",
+      "symbol": "Registry.TRegistry.SetRootKey",
+      "va": 4497364
+    },
+    {
+      "compiled_va": 4350884,
+      "declaration": "procedure TToolWindow.SetEdgeBorders(Value: TEdgeBorders);",
+      "native_bound": 4445529,
+      "native_chunks": [
+        {
+          "end": 4445529,
+          "start": 4445492
+        }
+      ],
+      "native_sha256": "b07b9d57d3894689ffe34aae9ea3a3dda04ebb4fdd52e86d2fcbff2e98d9a680",
+      "original_symbol": "toolwin.ttoolwindow.setedgeborders",
+      "size": 37,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolWindow.SetEdgeBorders",
+      "va": 4445492
+    },
+    {
+      "compiled_va": 4351972,
+      "declaration": "procedure TToolDockForm.DoAddDockClient(Client: TControl; const ARect: TRect);",
+      "native_bound": 4446616,
+      "native_chunks": [],
+      "native_sha256": "93dff7c90a84108a093afc19abcf5a1ca6f57764ab9a667a4c5e38c8588dbfb7",
+      "original_symbol": "toolwin.ttooldockform.doadddockclient",
+      "size": 36,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolDockForm.DoAddDockClient",
+      "va": 4446580
+    },
+    {
+      "compiled_va": 4352136,
+      "declaration": "procedure TToolDockForm.WMNCCreate(var Message: TWMNCCreate);",
+      "native_bound": 4446778,
+      "native_chunks": [],
+      "native_sha256": "b6e2c8f11cb7c87fc974a9bd5f03ad07cdefd92356e060c2e9aa9e1505b5c591",
+      "original_symbol": "toolwin.ttooldockform.wmnccreate",
+      "size": 34,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolDockForm.WMNCCreate",
+      "va": 4446744
+    },
+    {
+      "compiled_va": 4359580,
+      "declaration": "procedure TRegistry.ChangeKey(Value: HKey; const Path: string);",
+      "native_bound": 4497441,
+      "native_chunks": [
+        {
+          "end": 4497441,
+          "start": 4497408
+        }
+      ],
+      "native_sha256": "13023a5021bbe7f7f0b406d4270147afff39895633366d571234c1b68c7ea265",
+      "original_symbol": "registry.tregistry.changekey",
+      "size": 33,
+      "source_path": "pascal-stock-support-20261120/Registry.pas",
+      "symbol": "Registry.TRegistry.ChangeKey",
+      "va": 4497408
+    },
+    {
+      "compiled_va": 4341296,
+      "declaration": "function TOrderedList.PopItem: Pointer;",
+      "native_bound": 4434298,
+      "native_chunks": [
+        {
+          "end": 4434298,
+          "start": 4434268
+        }
+      ],
+      "native_sha256": "994e1a71282141bb0706b5f08bdce9918ddc0d0fea5bcc8f4b5ff7395eae4dcb",
+      "original_symbol": "contnrs.torderedlist.popitem",
+      "size": 30,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TOrderedList.PopItem",
+      "va": 4434268
+    },
+    {
+      "compiled_va": 4358296,
+      "declaration": "function TClipboard.HasFormat(Format: Word): Boolean;",
+      "native_bound": 4483025,
+      "native_chunks": [
+        {
+          "end": 4483025,
+          "start": 4482972
+        }
+      ],
+      "native_sha256": "dbd54822c58e314a9c3a9d343f022ca2d4a77ad8a373f4e3d90fbf2028d1bd07",
+      "original_symbol": "clipbrd.tclipboard.hasformat",
+      "size": 53,
+      "source_path": "pascal-stock-support-20261120/Clipbrd.pas",
+      "symbol": "Clipbrd.TClipboard.HasFormat",
+      "va": 4482972
+    },
+    {
+      "compiled_va": 4341016,
+      "declaration": "procedure TComponentList.Notify(Ptr: Pointer; Action: TListNotification);",
+      "native_bound": 4434099,
+      "native_chunks": [],
+      "native_sha256": "bbcb80ec426ada5a6d4d9932ff08a4fafc28eccf514bd050139fbad50397d021",
+      "original_symbol": "contnrs.tcomponentlist.notify",
+      "size": 103,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.Notify",
+      "va": 4433996
+    },
+    {
+      "compiled_va": 4350924,
+      "declaration": "procedure TToolWindow.SetEdgeInner(Value: TEdgeStyle);",
+      "native_bound": 4445552,
+      "native_chunks": [],
+      "native_sha256": "30bf601f231fc990a912da1e6ef34067e77a05c83432c3d8f06821a7aad5ae9c",
+      "original_symbol": "toolwin.ttoolwindow.setedgeinner",
+      "size": 20,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolWindow.SetEdgeInner",
+      "va": 4445532
+    },
+    {
+      "compiled_va": 4350944,
+      "declaration": "procedure TToolWindow.SetEdgeOuter(Value: TEdgeStyle);",
+      "native_bound": 4445572,
+      "native_chunks": [],
+      "native_sha256": "835d1fd8b9e3a6e1d550936ec86e8596c61af0724c017282cd6a73559943f71f",
+      "original_symbol": "toolwin.ttoolwindow.setedgeouter",
+      "size": 20,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolWindow.SetEdgeOuter",
+      "va": 4445552
+    },
+    {
+      "compiled_va": 4351560,
+      "declaration": "procedure TToolDockForm.CreateParams(var Params: TCreateParams);",
+      "native_bound": 4446187,
+      "native_chunks": [
+        {
+          "end": 4446187,
+          "start": 4446168
+        }
+      ],
+      "native_sha256": "934eb14a5abb3771db7f63ed6da5de9da54f0da12813595af014c07348b4b39a",
+      "original_symbol": "toolwin.ttooldockform.createparams",
+      "size": 19,
+      "source_path": "pascal-stock-support-20261120/ToolWin.pas",
+      "symbol": "ToolWin.TToolDockForm.CreateParams",
+      "va": 4446168
+    },
+    {
+      "compiled_va": 4340576,
+      "declaration": "function TObjectList.GetItem(Index: Integer): TObject;",
+      "native_bound": 4433566,
+      "native_chunks": [
+        {
+          "end": 4433566,
+          "start": 4433548
+        }
+      ],
+      "native_sha256": "9e7805512bacf572f1d4996067356a9b72da390967f3bf761ad76cfede5dce63",
+      "original_symbol": "contnrs.tobjectlist.getitem",
+      "size": 18,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TObjectList.GetItem",
+      "va": 4433548
+    },
+    {
+      "compiled_va": 4340980,
+      "declaration": "function TComponentList.GetItems(Index: Integer): TComponent;",
+      "native_bound": 4433970,
+      "native_chunks": [
+        {
+          "end": 4433970,
+          "start": 4433952
+        }
+      ],
+      "native_sha256": "4c39132d488bf49a9728394fbb6c7d696dac712d72d2b0757cd7f5128650c538",
+      "original_symbol": "contnrs.tcomponentlist.getitems",
+      "size": 18,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.GetItems",
+      "va": 4433952
+    },
+    {
+      "compiled_va": 4341276,
+      "declaration": "function TOrderedList.PeekItem: Pointer;",
+      "native_bound": 4434265,
+      "native_chunks": [
+        {
+          "end": 4434265,
+          "start": 4434248
+        }
+      ],
+      "native_sha256": "625e5e49749489a2dbbc68a4b482d5f3c2548128ecb5fd03b0b780333a07b3c4",
+      "original_symbol": "contnrs.torderedlist.peekitem",
+      "size": 17,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TOrderedList.PeekItem",
+      "va": 4434248
+    },
+    {
+      "compiled_va": 4341144,
+      "declaration": "function TOrderedList.Push(AItem: Pointer): Pointer;",
+      "native_bound": 4434129,
+      "native_chunks": [],
+      "native_sha256": "de2ff795def2e06a2c52342c34e2b61381e1cb841141d59998f91b85d0d3aa24",
+      "original_symbol": "contnrs.torderedlist.push",
+      "size": 13,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TOrderedList.Push",
+      "va": 4434116
+    },
+    {
+      "compiled_va": 4347248,
+      "declaration": "procedure TEvent.SetEvent;",
+      "native_bound": 4441646,
+      "native_chunks": [
+        {
+          "end": 4441646,
+          "start": 4441636
+        }
+      ],
+      "native_sha256": "e07aae257d4dca2d0ab7fa138569e91d33d514abf0f2e94df57474d17fbc1034",
+      "original_symbol": "syncobjs.tevent.setevent",
+      "size": 10,
+      "source_path": "pascal-stock-support-20261120/SyncObjs.pas",
+      "symbol": "SyncObjs.TEvent.SetEvent",
+      "va": 4441636
+    },
+    {
+      "compiled_va": 4347260,
+      "declaration": "procedure TEvent.ResetEvent;",
+      "native_bound": 4441658,
+      "native_chunks": [
+        {
+          "end": 4441658,
+          "start": 4441648
+        }
+      ],
+      "native_sha256": "8e94ca4871ed3b84c4d7902684b5ff0206ad504cb4f3beefba00735c331e4c33",
+      "original_symbol": "syncobjs.tevent.resetevent",
+      "size": 10,
+      "source_path": "pascal-stock-support-20261120/SyncObjs.pas",
+      "symbol": "SyncObjs.TEvent.ResetEvent",
+      "va": 4441648
+    },
+    {
+      "compiled_va": 4340960,
+      "declaration": "function TComponentList.Extract(Item: TComponent): TComponent;",
+      "native_bound": 4433950,
+      "native_chunks": [
+        {
+          "end": 4433950,
+          "start": 4433932
+        }
+      ],
+      "native_sha256": "4c39132d488bf49a9728394fbb6c7d696dac712d72d2b0757cd7f5128650c538",
+      "original_symbol": "contnrs.tcomponentlist.extract",
+      "size": 18,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.Extract",
+      "va": 4433932
+    },
+    {
+      "compiled_va": 4341328,
+      "declaration": "procedure TStack.PushItem(AItem: Pointer);",
+      "native_bound": 4434309,
+      "native_chunks": [
+        {
+          "end": 4434309,
+          "start": 4434300
+        }
+      ],
+      "native_sha256": "e592b3f3203ecbc0704be224142d7df22d67975e0223b35ccd641fe349ca25ba",
+      "original_symbol": "contnrs.tstack.pushitem",
+      "size": 9,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TStack.PushItem",
+      "va": 4434300
+    },
+    {
+      "compiled_va": 4341000,
+      "declaration": "procedure TComponentList.HandleFreeNotify(Sender: TObject; AComponent: TComponent);",
+      "native_bound": 4433980,
+      "native_chunks": [],
+      "native_sha256": "cfac3dd1af1046f9631ab5dea7f18c6c0ce9eebddb914c6102ffbf2c430b4e43",
+      "original_symbol": "contnrs.tcomponentlist.handlefreenotify",
+      "size": 8,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.HandleFreeNotify",
+      "va": 4433972
+    },
+    {
+      "compiled_va": 4340604,
+      "declaration": "procedure TObjectList.Insert(Index: Integer; AObject: TObject);",
+      "native_bound": 4433582,
+      "native_chunks": [
+        {
+          "end": 4433582,
+          "start": 4433576
+        }
+      ],
+      "native_sha256": "c82f1a28091f2ed952e5445925d58470bfea9b968a5152b4162d4b56842815f5",
+      "original_symbol": "contnrs.tobjectlist.insert",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TObjectList.Insert",
+      "va": 4433576
+    },
+    {
+      "compiled_va": 4341136,
+      "declaration": "function TOrderedList.Pop: Pointer;",
+      "native_bound": 4434114,
+      "native_chunks": [],
+      "native_sha256": "8f1553276350ebb22dfbc0efdc536e8ad2d1ed64adef5a0e3248a33df02cf0fb",
+      "original_symbol": "contnrs.torderedlist.pop",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TOrderedList.Pop",
+      "va": 4434108
+    },
+    {
+      "compiled_va": 4340904,
+      "declaration": "function TComponentList.Add(AComponent: TComponent): Integer;",
+      "native_bound": 4433882,
+      "native_chunks": [
+        {
+          "end": 4433882,
+          "start": 4433876
+        }
+      ],
+      "native_sha256": "9cbe8e04733c88c777e8a9fd0114a77603e392a5cb197b7385097aa783d9b048",
+      "original_symbol": "contnrs.tcomponentlist.add",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.Add",
+      "va": 4433876
+    },
+    {
+      "compiled_va": 4341008,
+      "declaration": "function TComponentList.IndexOf(AComponent: TComponent): Integer;",
+      "native_bound": 4433986,
+      "native_chunks": [
+        {
+          "end": 4433986,
+          "start": 4433980
+        }
+      ],
+      "native_sha256": "e4df89410ff6974a42e07505c5402a8641c74a30cdbf5b302a1beff4ddd39d06",
+      "original_symbol": "contnrs.tcomponentlist.indexof",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.IndexOf",
+      "va": 4433980
+    },
+    {
+      "compiled_va": 4341120,
+      "declaration": "function TComponentList.Remove(AComponent: TComponent): Integer;",
+      "native_bound": 4434106,
+      "native_chunks": [
+        {
+          "end": 4434106,
+          "start": 4434100
+        }
+      ],
+      "native_sha256": "2dd593f5ccaeb469914ae1baf6d849db3ee1e9c8477df3048123ee42a508ad8d",
+      "original_symbol": "contnrs.tcomponentlist.remove",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TComponentList.Remove",
+      "va": 4434100
+    },
+    {
+      "compiled_va": 4340556,
+      "declaration": "function TObjectList.Extract(Item: TObject): TObject;",
+      "native_bound": 4433546,
+      "native_chunks": [
+        {
+          "end": 4433546,
+          "start": 4433528
+        }
+      ],
+      "native_sha256": "b6663a7d8bc5a2e6890082fe98fc2e5839d506e94100a0fbbb0880f9cc19f766",
+      "owner_from_callers": "Contnrs.TComponentList.Extract",
+      "size": 18,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TObjectList.Extract",
+      "va": 4433528
+    },
+    {
+      "compiled_va": 4340488,
+      "declaration": "function TObjectList.Add(AObject: TObject): Integer;",
+      "native_bound": 4433398,
+      "native_chunks": [
+        {
+          "end": 4433398,
+          "start": 4433392
+        }
+      ],
+      "native_sha256": "69e317b76c94863d1c1d679c2d63d055c0c390a085f472eaeaf02abeb7be027f",
+      "owner_from_callers": "Contnrs.TComponentList.Add",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TObjectList.Add",
+      "va": 4433392
+    },
+    {
+      "compiled_va": 4340596,
+      "declaration": "function TObjectList.IndexOf(AObject: TObject): Integer;",
+      "native_bound": 4433574,
+      "native_chunks": [
+        {
+          "end": 4433574,
+          "start": 4433568
+        }
+      ],
+      "native_sha256": "5f248b1787e8da7ec0205a923ad29159592c9dcf5d108e1887435690d1da6a4f",
+      "owner_from_callers": "Contnrs.TComponentList.IndexOf",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TObjectList.IndexOf",
+      "va": 4433568
+    },
+    {
+      "compiled_va": 4340656,
+      "declaration": "function TObjectList.Remove(AObject: TObject): Integer;",
+      "native_bound": 4433634,
+      "native_chunks": [
+        {
+          "end": 4433634,
+          "start": 4433628
+        }
+      ],
+      "native_sha256": "564142e6a6774c56e215d9725da92099e313d7b0b065c4795e11842a0e1f9e87",
+      "owner_from_callers": "Contnrs.TComponentList.Remove",
+      "size": 6,
+      "source_path": "pascal-stock-support-20261120/Contnrs.pas",
+      "symbol": "Contnrs.TObjectList.Remove",
+      "va": 4433628
+    }
+  ]
+}

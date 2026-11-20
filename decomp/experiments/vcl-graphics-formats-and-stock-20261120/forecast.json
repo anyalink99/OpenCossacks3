@@ -1,0 +1,75 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4357128,
+      "declaration": "procedure TFileFormatsList.BuildFilterStrings(GraphicClass: TGraphicClass;",
+      "native_bound": 4410051,
+      "native_chunks": [
+        {
+          "end": 4410035,
+          "start": 4409652
+        }
+      ],
+      "native_sha256": "e4271af79b31fe4aa0df4297d7e325a050647194601623050426ac5f51468061",
+      "size": 399,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TFileFormatsList.BuildFilterStrings",
+      "va": 4409652
+    },
+    {
+      "compiled_va": 4356608,
+      "declaration": "destructor TFileFormatsList.Destroy;",
+      "native_bound": 4409132,
+      "native_chunks": [],
+      "native_sha256": "4eaeb2a35ca53720d2ceb9b636350c7e6a9417eb846bc7a206f001e5bb1d60d4",
+      "size": 76,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TFileFormatsList.Destroy",
+      "va": 4409056
+    },
+    {
+      "compiled_va": 4355888,
+      "declaration": "procedure TGraphic.LoadFromFile(const Filename: string);",
+      "native_bound": 4408419,
+      "native_chunks": [],
+      "native_sha256": "030703f3b4d47fef12f1b59d24b91154eda0141c2b38442b0f8af5e329025981",
+      "size": 83,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TGraphic.LoadFromFile",
+      "va": 4408336
+    },
+    {
+      "compiled_va": 4350396,
+      "declaration": "procedure TCanvas.FontChanged(AFont: TObject);",
+      "native_bound": 4402874,
+      "native_chunks": [],
+      "native_sha256": "c7bdccab6badfaa818872173e444513f2635a307eb1c2e4d3e8c8132da70b478",
+      "size": 30,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TCanvas.FontChanged",
+      "va": 4402844
+    },
+    {
+      "compiled_va": 4350428,
+      "declaration": "procedure TCanvas.PenChanged(APen: TObject);",
+      "native_bound": 4402906,
+      "native_chunks": [],
+      "native_sha256": "625f41f0b2f3c91c7c9b152c560accc44e128e61973471b53e52e80ccd6e513a",
+      "size": 30,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TCanvas.PenChanged",
+      "va": 4402876
+    },
+    {
+      "compiled_va": 4350460,
+      "declaration": "procedure TCanvas.BrushChanged(ABrush: TObject);",
+      "native_bound": 4402938,
+      "native_chunks": [],
+      "native_sha256": "a45208c04d5e1f1303f8772e01bfc5975d0076ddf6e67f054f0deb8782f64b3a",
+      "size": 30,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TCanvas.BrushChanged",
+      "va": 4402908
+    }
+  ]
+}

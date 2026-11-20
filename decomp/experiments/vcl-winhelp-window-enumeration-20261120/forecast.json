@@ -1,0 +1,82 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4754896,
+      "declaration": "function WindowEnumerationTester(wnd: HWnd; ",
+      "native_bound": 4648271,
+      "native_chunks": [],
+      "native_sha256": "c6d8573ae09e74b8bcd8b1fa9839ec1c10c5ff3b2863e61e5a064b02cda91eb8",
+      "open_bindings": [
+        {
+          "compiled": 4754976,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4648272,
+          "native_names": [],
+          "offset": 36
+        }
+      ],
+      "size": 79,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.WindowEnumerationTester",
+      "va": 4648192
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4754988,
+      "declaration": "function DialogEnumerationTester(wnd: HWnd; ",
+      "native_bound": 4648363,
+      "native_chunks": [],
+      "native_sha256": "9bf9d0abf51a6d66ed2d6ebf4f4003a8392d119e7c65498d8158da83b0b51dc5",
+      "open_bindings": [
+        {
+          "compiled": 4755068,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4648364,
+          "native_names": [],
+          "offset": 36
+        }
+      ],
+      "size": 79,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.DialogEnumerationTester",
+      "va": 4648284
+    },
+    {
+      "anchors": [
+        [
+          4755504,
+          4648800
+        ],
+        [
+          4755620,
+          4648916
+        ]
+      ],
+      "compiled_va": 4755576,
+      "declaration": "destructor TWinHelpViewer.Destroy;",
+      "native_bound": 4648916,
+      "native_chunks": [],
+      "native_names": [],
+      "native_sha256": "73a7d46a5c556ab9d6fbf74dd24b767a57a0dcae7132dcf4a5d6d0954c69cfbe",
+      "open_bindings": [
+        {
+          "compiled": 5008204,
+          "compiled_names": [
+            "winhelpviewer.helpviewer"
+          ],
+          "kind": "image_memory",
+          "native": 9437224,
+          "native_names": [],
+          "offset": 14
+        }
+      ],
+      "size": 44,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.Destroy",
+      "va": 4648872
+    }
+  ]
+}

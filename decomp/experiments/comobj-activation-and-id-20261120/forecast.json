@@ -1,0 +1,49 @@
+{
+  "bodies": [
+    {
+      "declaration": "function GUIDToString(const ClassID: TGUID): string;",
+      "native_bound": 6317766,
+      "native_chunks": [
+        {
+          "end": 6317766,
+          "start": 6317724
+        }
+      ],
+      "native_sha256": "f76141c8d1792d8c12ad8caa9f880cdf1055270170bd324961448c65cbe7fc9c",
+      "size": 42,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.GUIDToString",
+      "va": 6317724
+    },
+    {
+      "declaration": "function ClassIDToProgID(const ClassID: TGUID): string;",
+      "native_bound": 6317902,
+      "native_chunks": [
+        {
+          "end": 6317902,
+          "start": 6317860
+        }
+      ],
+      "native_sha256": "dcd1663841b5e5e206121453ea831f1b52a69cfd2c33470485dca03b8a4f1235",
+      "size": 42,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.ClassIDToProgID",
+      "va": 6317860
+    },
+    {
+      "declaration": "function CreateComObject(const ClassID: TGUID): IUnknown;",
+      "native_bound": 6317941,
+      "native_chunks": [
+        {
+          "end": 6317941,
+          "start": 6317904
+        }
+      ],
+      "native_sha256": "01ade681e1ad06931643acbcf2b8d49dc5eaa3715439f528443f1d46418ee33c",
+      "size": 37,
+      "source_path": "pascal-com-activation-20261120/ComObj.pas",
+      "symbol": "ComObj.CreateComObject",
+      "va": 6317904
+    }
+  ]
+}

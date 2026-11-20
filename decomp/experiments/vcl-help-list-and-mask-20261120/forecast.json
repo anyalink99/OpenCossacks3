@@ -1,0 +1,95 @@
+{
+  "bodies": [
+    {
+      "carrier": "fast-vcl-129",
+      "cls": "THelpManager",
+      "compiled_va": 4348936,
+      "compiled_vmt": 4345896,
+      "declaration": "destructor THelpManager.Destroy;",
+      "native_bound": 4439926,
+      "native_chunks": [],
+      "native_sha256": "38972d19ed53ad4b3d5994785cadb206dae000b9b10993bca06b4a6ec2288be1",
+      "size": 82,
+      "slot": -4,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "style": "vmt",
+      "symbol": "HelpIntfs.THelpManager.Destroy",
+      "va": 4439844,
+      "vmt": 4436804,
+      "width": 48
+    },
+    {
+      "carrier": "fast-vcl-129",
+      "cls": "TToolWindow",
+      "compiled_va": 4353920,
+      "compiled_vmt": 4353060,
+      "declaration": "procedure TToolWindow.CMCtl3DChanged(var Message: TMessage);",
+      "native_bound": 4446096,
+      "native_chunks": [],
+      "native_sha256": "0f8ef026eab0d74fdc7cbc0add33827832fb15dbf1f67016920f1b7705ea3c0c",
+      "size": 32,
+      "slot": -20464,
+      "source_path": "pascal-fast-vcl-129/ToolWin.pas",
+      "style": "dmt",
+      "symbol": "ToolWin.TToolWindow.CMCtl3DChanged",
+      "va": 4446064,
+      "vmt": 4444712,
+      "width": 524
+    },
+    {
+      "carrier": "fast-vcl-129",
+      "cls": "TStaticListAction",
+      "compiled_va": 4376092,
+      "compiled_vmt": 4372104,
+      "declaration": "function TStaticListAction.GetItemClass: TListControlItemClass;",
+      "native_bound": 4505746,
+      "native_chunks": [
+        {
+          "end": 4505746,
+          "start": 4505740
+        }
+      ],
+      "native_sha256": "684c668c1b35e02489149a6d6816353f079997234c068655fa8a3708e903aa88",
+      "size": 6,
+      "slot": 96,
+      "source_path": "pascal-fast-vcl-129/ListActns.pas",
+      "style": "vmt",
+      "symbol": "ListActns.TStaticListAction.GetItemClass",
+      "va": 4505740,
+      "vmt": 4501752,
+      "width": 224
+    },
+    {
+      "compiled_va": 4551832,
+      "declaration": "function MaskIntlLiteralToChar(IChar: Char): Char;",
+      "native_bound": 6180408,
+      "native_chunks": [
+        {
+          "end": 6180408,
+          "start": 6180376
+        }
+      ],
+      "native_sha256": "a038206e2d473f4465a14a800d93f41cc6029d68a064dcc2eeb24e9b228318f2",
+      "size": 32,
+      "source_path": "pascal-fast-vcl-129/MaskUtils.pas",
+      "symbol": "MaskUtils.MaskIntlLiteralToChar",
+      "va": 6180376
+    },
+    {
+      "compiled_va": 4346652,
+      "declaration": "procedure THelpManager.UnloadAllViewers;",
+      "native_bound": 4437623,
+      "native_chunks": [
+        {
+          "end": 4437623,
+          "start": 4437560
+        }
+      ],
+      "native_sha256": "57891e37d6d1dfb29558e909bb1511425d1b9f0670b159644540565744844af2",
+      "size": 63,
+      "source_path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "symbol": "HelpIntfs.THelpManager.UnloadAllViewers",
+      "va": 4437560
+    }
+  ]
+}

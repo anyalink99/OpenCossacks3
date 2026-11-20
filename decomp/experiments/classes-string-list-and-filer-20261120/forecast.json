@@ -1,0 +1,692 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4304248,
+      "declaration": "function TStringList.AddObject(const S: string; AObject: TObject): Integer;",
+      "native_bound": 4355777,
+      "native_chunks": [
+        {
+          "end": 4355777,
+          "start": 4355680
+        }
+      ],
+      "native_sha256": "91ac4902068effee95c86846702839cf763066e767e937de3861ab47c605374b",
+      "open_bindings": [
+        {
+          "compiled": 4338996,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9420536,
+          "native_names": [],
+          "offset": 58
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 67
+        }
+      ],
+      "original_symbol": "classes.tstringlist.addobject",
+      "size": 97,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.AddObject",
+      "va": 4355680
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4304144,
+      "declaration": "destructor TStringList.Destroy;",
+      "native_bound": 4355666,
+      "native_chunks": [
+        {
+          "end": 4355666,
+          "start": 4355576
+        }
+      ],
+      "native_sha256": "17f86753566af5393462389ecad367e4c0fbd2460da2e51bb7aaa22ef93d3a18",
+      "open_bindings": [
+        {
+          "compiled": 4286952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4336052,
+          "native_names": [],
+          "offset": 53
+        },
+        {
+          "compiled": 4212484,
+          "compiled_names": [
+            "System.@FinalizeArray"
+          ],
+          "kind": "relative_branch",
+          "native": 4219504,
+          "native_names": [],
+          "offset": 58
+        }
+      ],
+      "original_symbol": "classes.tstringlist.destroy",
+      "size": 90,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.Destroy",
+      "va": 4355576
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4303436,
+      "declaration": "procedure TStrings.SaveToFile(const FileName: string);",
+      "native_bound": 4354146,
+      "native_chunks": [
+        {
+          "end": 4354146,
+          "start": 4354060
+        }
+      ],
+      "native_sha256": "8914c850d5679c08cecf1390bf6c628c8ce79f2d8affae3051eb8f9012a7c27a",
+      "open_bindings": [
+        {
+          "compiled": 4287500,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4336652,
+          "native_names": [],
+          "offset": 15
+        },
+        {
+          "compiled": 4306636,
+          "compiled_names": [
+            "Classes.TFileStream.Create"
+          ],
+          "kind": "relative_branch",
+          "native": 4358524,
+          "native_names": [
+            "classes.tfilestream.create"
+          ],
+          "offset": 22
+        }
+      ],
+      "original_symbol": "classes.tstrings.savetofile",
+      "size": 86,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStrings.SaveToFile",
+      "va": 4354060
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4302772,
+      "declaration": "procedure TStrings.LoadFromFile(const FileName: string);",
+      "native_bound": 4353479,
+      "native_chunks": [],
+      "native_sha256": "646850d20b5021f99d3da5f67ff360bd38af31d553c2d73216de9af929b25f7b",
+      "open_bindings": [
+        {
+          "compiled": 4287500,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4336652,
+          "native_names": [],
+          "offset": 12
+        },
+        {
+          "compiled": 4306636,
+          "compiled_names": [
+            "Classes.TFileStream.Create"
+          ],
+          "kind": "relative_branch",
+          "native": 4358524,
+          "native_names": [
+            "classes.tfilestream.create"
+          ],
+          "offset": 19
+        }
+      ],
+      "original_symbol": "classes.tstrings.loadfromfile",
+      "size": 83,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStrings.LoadFromFile",
+      "va": 4353396
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4304468,
+      "declaration": "procedure TStringList.Delete(Index: Integer);",
+      "native_bound": 4356005,
+      "native_chunks": [
+        {
+          "end": 4356005,
+          "start": 4355900
+        }
+      ],
+      "native_sha256": "a179a0bf0ddc435f58794f257e4281610609c175b9b2d141b224457b7055ce65",
+      "open_bindings": [
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 17
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 26
+        },
+        {
+          "compiled": 4286952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4336052,
+          "native_names": [],
+          "offset": 48
+        }
+      ],
+      "original_symbol": "classes.tstringlist.delete",
+      "size": 105,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.Delete",
+      "va": 4355900
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4305348,
+      "declaration": "procedure TStringList.PutObject(Index: Integer; AObject: TObject);",
+      "native_bound": 4356844,
+      "native_chunks": [
+        {
+          "end": 4356844,
+          "start": 4356780
+        }
+      ],
+      "native_sha256": "de1376c54f42effc0a4fe903ad1e48c656ee9c8e035cbeb752af1165c83dba4c",
+      "open_bindings": [
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 29
+        }
+      ],
+      "original_symbol": "classes.tstringlist.putobject",
+      "size": 64,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.PutObject",
+      "va": 4356780
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4304404,
+      "declaration": "procedure TStringList.Clear;",
+      "native_bound": 4355898,
+      "native_chunks": [
+        {
+          "end": 4355898,
+          "start": 4355836
+        }
+      ],
+      "native_sha256": "17224ac8859471bd3586d20b028b80bed6a75c19423dd49eb95ee01399b0bbfe",
+      "open_bindings": [
+        {
+          "compiled": 4286952,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4336052,
+          "native_names": [],
+          "offset": 27
+        },
+        {
+          "compiled": 4212484,
+          "compiled_names": [
+            "System.@FinalizeArray"
+          ],
+          "kind": "relative_branch",
+          "native": 4219504,
+          "native_names": [],
+          "offset": 32
+        }
+      ],
+      "original_symbol": "classes.tstringlist.clear",
+      "size": 62,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.Clear",
+      "va": 4355836
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4304576,
+      "declaration": "procedure TStringList.Exchange(Index1, Index2: Integer);",
+      "native_bound": 4356100,
+      "native_chunks": [],
+      "native_sha256": "203e2db4cbd7fe1259a3b8ce92effaf2d4ab1368ee8df7740133ca70b5eda49d",
+      "open_bindings": [
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 29
+        },
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 44
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 53
+        }
+      ],
+      "original_symbol": "classes.tstringlist.exchange",
+      "size": 92,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.Exchange",
+      "va": 4356008
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4305256,
+      "declaration": "procedure TStringList.Put(Index: Integer; const S: string);",
+      "native_bound": 4356779,
+      "native_chunks": [
+        {
+          "end": 4356779,
+          "start": 4356688
+        }
+      ],
+      "native_sha256": "2853ace68c6d932b98ee5a058c7b2a50cdf0861dcecedec59aaeb9309857a80f",
+      "open_bindings": [
+        {
+          "compiled": 4339092,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421276,
+          "native_names": [],
+          "offset": 17
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 26
+        },
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 41
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 50
+        }
+      ],
+      "original_symbol": "classes.tstringlist.put",
+      "size": 91,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.Put",
+      "va": 4356688
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4304824,
+      "declaration": "function TStringList.Get(Index: Integer): string;",
+      "native_bound": 4356306,
+      "native_chunks": [],
+      "native_sha256": "e251ef4b5013a480f475fcb13122ef318f59da641a31dfc1ac56d81125275152",
+      "open_bindings": [
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 29
+        }
+      ],
+      "original_symbol": "classes.tstringlist.get",
+      "size": 50,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.Get",
+      "va": 4356256
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4305052,
+      "declaration": "procedure TStringList.InsertObject(Index: Integer; const S: string;",
+      "native_bound": 4356566,
+      "native_chunks": [
+        {
+          "end": 4356566,
+          "start": 4356484
+        }
+      ],
+      "native_sha256": "e56f3d288c9024211bfe7cde7717cc9aa21eaf58de6b42268f902675e544d165",
+      "open_bindings": [
+        {
+          "compiled": 4339092,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421276,
+          "native_names": [],
+          "offset": 20
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 29
+        },
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 44
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 53
+        }
+      ],
+      "original_symbol": "classes.tstringlist.insertobject",
+      "size": 82,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.InsertObject",
+      "va": 4356484
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4301284,
+      "declaration": "procedure TStrings.DefineProperties(Filer: TFiler);",
+      "native_bound": 4350974,
+      "native_chunks": [],
+      "native_sha256": "74a3ab08f14f0a70f5ab8c4983986a116f2a67c7f8120569199b47cc032dd05a",
+      "open_bindings": [
+        {
+          "compiled": 4303260,
+          "compiled_names": [
+            "Classes.TStrings.ReadData"
+          ],
+          "kind": "image_immediate",
+          "native": 4353884,
+          "native_names": [
+            "classes.tstrings.readdata"
+          ],
+          "offset": 18
+        },
+        {
+          "compiled": 4303948,
+          "compiled_names": [
+            "Classes.TStrings.WriteData"
+          ],
+          "kind": "image_immediate",
+          "native": 4354780,
+          "native_names": [
+            "classes.tstrings.writedata"
+          ],
+          "offset": 27
+        },
+        {
+          "compiled": 4301352,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4350984,
+          "native_names": [],
+          "offset": 41
+        }
+      ],
+      "original_symbol": "classes.tstrings.defineproperties",
+      "size": 58,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStrings.DefineProperties",
+      "va": 4350916
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4304884,
+      "declaration": "function TStringList.GetObject(Index: Integer): TObject;",
+      "native_bound": 4356356,
+      "native_chunks": [],
+      "native_sha256": "55d27bb9751948e1bdd3a941fa58584f660f2aa35d14f2475c60fc568fb94226",
+      "open_bindings": [
+        {
+          "compiled": 4339324,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 17
+        },
+        {
+          "compiled": 4301608,
+          "compiled_names": [
+            "Classes.TStrings.Error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351240,
+          "native_names": [
+            "classes.tstrings.error"
+          ],
+          "offset": 26
+        }
+      ],
+      "original_symbol": "classes.tstringlist.getobject",
+      "size": 40,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStringList.GetObject",
+      "va": 4356316
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4317416,
+      "declaration": "procedure TReader.ReadSignature;",
+      "native_bound": 4369716,
+      "native_chunks": [
+        {
+          "end": 4369716,
+          "start": 4369680
+        }
+      ],
+      "native_sha256": "ac9ec9a9dce04650a350aa41686a6d1ab5e978949c721750aa418fdee617f994",
+      "open_bindings": [
+        {
+          "compiled": 4338800,
+          "compiled_names": [
+            "Classes.FilerSignature"
+          ],
+          "kind": "image_memory",
+          "native": 9384376,
+          "native_names": [],
+          "offset": 18
+        },
+        {
+          "compiled": 4339108,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421384,
+          "native_names": [],
+          "offset": 25
+        }
+      ],
+      "original_symbol": "classes.treader.readsignature",
+      "size": 36,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TReader.ReadSignature",
+      "va": 4369680
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4330972,
+      "declaration": "procedure TComponent.BeforeDestruction;",
+      "native_bound": 4383888,
+      "native_chunks": [],
+      "native_sha256": "e2d0be85743b318c2b97ff789b712f39a05ac31cd925770bd7f131c033d4f916",
+      "open_bindings": [
+        {
+          "compiled": 4331364,
+          "compiled_names": [
+            "Classes.TComponent.Destroying"
+          ],
+          "kind": "relative_branch",
+          "native": 4384352,
+          "native_names": [],
+          "offset": 7
+        }
+      ],
+      "original_symbol": "classes.tcomponent.beforedestruction",
+      "size": 12,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TComponent.BeforeDestruction",
+      "va": 4383876
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4331024,
+      "declaration": "procedure TComponent.WriteLeft(Writer: TWriter);",
+      "native_bound": 4384023,
+      "native_chunks": [],
+      "native_sha256": "29f83fa8dd34c0fa0f867370db168986c2c06da50514493b6bdea7323978f19f",
+      "open_bindings": [
+        {
+          "compiled": 4322772,
+          "compiled_names": [
+            "Classes.TWriter.WriteInteger"
+          ],
+          "kind": "relative_branch",
+          "native": 4375096,
+          "native_names": [
+            "classes.twriter.writeinteger"
+          ],
+          "offset": 6
+        }
+      ],
+      "original_symbol": "classes.tcomponent.writeleft",
+      "size": 11,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TComponent.WriteLeft",
+      "va": 4384012
+    },
+    {
+      "carrier": "pascal-fast-rtl-123",
+      "compiled_va": 4331036,
+      "declaration": "procedure TComponent.WriteTop(Writer: TWriter);",
+      "native_bound": 4384035,
+      "native_chunks": [],
+      "native_sha256": "eae4d4d5b095fa7346997ee6b45c164f49a44c6b62a217375b4859db9205e5b7",
+      "open_bindings": [
+        {
+          "compiled": 4322772,
+          "compiled_names": [
+            "Classes.TWriter.WriteInteger"
+          ],
+          "kind": "relative_branch",
+          "native": 4375096,
+          "native_names": [
+            "classes.twriter.writeinteger"
+          ],
+          "offset": 6
+        }
+      ],
+      "original_symbol": "classes.tcomponent.writetop",
+      "size": 11,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TComponent.WriteTop",
+      "va": 4384024
+    }
+  ]
+}

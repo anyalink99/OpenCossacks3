@@ -1,0 +1,222 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4556388,
+          4526276
+        ],
+        [
+          4556576,
+          4526464
+        ]
+      ],
+      "compiled_va": 4556416,
+      "declaration": "function TTabStrings.GetObject(Index: Integer): TObject;",
+      "native_bound": 4526463,
+      "native_chunks": [
+        {
+          "end": 4526448,
+          "start": 4526304
+        }
+      ],
+      "native_names": [
+        "ComCtrls.sub_004510E0"
+      ],
+      "native_sha256": "b16ebcbb7d1064b5371ecd004159ff7d3a625c915143fc98af82d1f7cc26fe80",
+      "open_bindings": [
+        {
+          "compiled": 5003204,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422076,
+          "native_names": [],
+          "offset": 77
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 82
+        }
+      ],
+      "size": 159,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTabStrings.GetObject",
+      "va": 4526304
+    },
+    {
+      "anchors": [
+        [
+          4556576,
+          4526464
+        ],
+        [
+          4556960,
+          4526848
+        ]
+      ],
+      "compiled_va": 4556800,
+      "declaration": "procedure TTabStrings.PutObject(Index: Integer; AObject: TObject);",
+      "native_bound": 4526845,
+      "native_chunks": [],
+      "native_names": [
+        "ComCtrls.sub_00451260"
+      ],
+      "native_sha256": "1703b04101f3b01faaa84051d5221f2d2e47b9478c0004d18c3dd21e13829b30",
+      "open_bindings": [
+        {
+          "compiled": 5002584,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419688,
+          "native_names": [],
+          "offset": 80
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 85
+        }
+      ],
+      "size": 157,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTabStrings.PutObject",
+      "va": 4526688
+    },
+    {
+      "anchors": [
+        [
+          4731008,
+          4626252
+        ],
+        [
+          4731156,
+          4626400
+        ]
+      ],
+      "compiled_va": 4731036,
+      "declaration": "function TCustomComboBoxStrings.GetObject(Index: Integer): TObject;",
+      "native_bound": 4626397,
+      "native_chunks": [
+        {
+          "end": 4626382,
+          "start": 4626280
+        }
+      ],
+      "native_names": [
+        "StdCtrls.sub_00469768"
+      ],
+      "native_sha256": "ac86ad8e75060047ff4e6009a5030a3279f06a06ba01fdc23daeb3c0093bf256",
+      "open_bindings": [
+        {
+          "compiled": 5003472,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 59
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 64
+        },
+        {
+          "compiled": 4302488,
+          "compiled_names": [
+            "classes.tstrings.error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351184,
+          "native_names": [
+            "Classes.TStrings.Error"
+          ],
+          "offset": 76
+        }
+      ],
+      "size": 117,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomComboBoxStrings.GetObject",
+      "va": 4626280
+    },
+    {
+      "anchors": [
+        [
+          4742096,
+          4636864
+        ],
+        [
+          4742456,
+          4637224
+        ]
+      ],
+      "compiled_va": 4742308,
+      "declaration": "function TListBoxStrings.GetObject(Index: Integer): TObject;",
+      "native_bound": 4637223,
+      "native_chunks": [],
+      "native_names": [
+        "StdCtrls.sub_0046C194"
+      ],
+      "native_sha256": "747e16515a6c85e14b9cf16bd3c01c9c03d68e833ad40e44201d1356c0b63a13",
+      "open_bindings": [
+        {
+          "compiled": 5003472,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423136,
+          "native_names": [],
+          "offset": 87
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 92
+        },
+        {
+          "compiled": 4302488,
+          "compiled_names": [
+            "classes.tstrings.error"
+          ],
+          "kind": "relative_branch",
+          "native": 4351184,
+          "native_names": [
+            "Classes.TStrings.Error"
+          ],
+          "offset": 105
+        }
+      ],
+      "size": 147,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TListBoxStrings.GetObject",
+      "va": 4637076
+    }
+  ]
+}

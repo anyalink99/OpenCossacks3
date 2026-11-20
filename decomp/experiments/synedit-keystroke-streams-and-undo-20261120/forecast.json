@@ -1,0 +1,660 @@
+{
+  "bodies": [
+    {
+      "compiled_bound": 4662672,
+      "compiled_va": 4662516,
+      "declaration": "procedure TCustomSynEdit.ReadAddedKeystrokes(Reader: TReader);",
+      "fields": [
+        {
+          "c_name": "Classes.TReader.NextValue",
+          "compiled": 4310012,
+          "kind": "relative_branch",
+          "n_name": "classes.treader.nextvalue",
+          "native": 4363440,
+          "offset": 14
+        },
+        {
+          "c_name": "Classes.TReader.ReadValue",
+          "compiled": 4316764,
+          "kind": "relative_branch",
+          "n_name": "classes.treader.readvalue",
+          "native": 4370192,
+          "offset": 25
+        },
+        {
+          "c_name": null,
+          "compiled": 4578048,
+          "kind": "image_memory",
+          "n_name": null,
+          "native": 9072444,
+          "offset": 34
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Create",
+          "compiled": 4581584,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystrokes.create",
+          "native": 9075964,
+          "offset": 39
+        },
+        {
+          "c_name": "Classes.TReader.ReadCollection",
+          "compiled": 4310292,
+          "kind": "relative_branch",
+          "n_name": "classes.treader.readcollection",
+          "native": 4363720,
+          "offset": 66
+        },
+        {
+          "c_name": "Classes.TCollection.GetCount",
+          "compiled": 4298628,
+          "kind": "relative_branch",
+          "n_name": "classes.tcollection.getcount",
+          "native": 4349404,
+          "offset": 74
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 94
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Add",
+          "compiled": 4581360,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7c1c",
+          "native": 9075740,
+          "offset": 106
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 137
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 143
+        }
+      ],
+      "native_bound": 9161175,
+      "native_chunks": [],
+      "native_sha256": "ffc8907ee85a077a91ed6d03be58beafd9cc3ebb6f095dc1935909838c54cc69",
+      "size": 155,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.ReadAddedKeystrokes",
+      "va": 9161020
+    },
+    {
+      "compiled_bound": 4662908,
+      "compiled_va": 4662672,
+      "declaration": "procedure TCustomSynEdit.ReadRemovedKeystrokes(Reader: TReader);",
+      "fields": [
+        {
+          "c_name": "Classes.TReader.NextValue",
+          "compiled": 4310012,
+          "kind": "relative_branch",
+          "n_name": "classes.treader.nextvalue",
+          "native": 4363440,
+          "offset": 16
+        },
+        {
+          "c_name": "Classes.TReader.ReadValue",
+          "compiled": 4316764,
+          "kind": "relative_branch",
+          "n_name": "classes.treader.readvalue",
+          "native": 4370192,
+          "offset": 31
+        },
+        {
+          "c_name": null,
+          "compiled": 4578048,
+          "kind": "image_memory",
+          "n_name": null,
+          "native": 9072444,
+          "offset": 40
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Create",
+          "compiled": 4581584,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystrokes.create",
+          "native": 9075964,
+          "offset": 45
+        },
+        {
+          "c_name": "Classes.TReader.ReadCollection",
+          "compiled": 4310292,
+          "kind": "relative_branch",
+          "n_name": "classes.treader.readcollection",
+          "native": 4363720,
+          "offset": 72
+        },
+        {
+          "c_name": "Classes.TCollection.GetCount",
+          "compiled": 4298628,
+          "kind": "relative_branch",
+          "n_name": "classes.tcollection.getcount",
+          "native": 4349404,
+          "offset": 80
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 107
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut2",
+          "compiled": 4581344,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystroke.getshortcut2",
+          "native": 9075724,
+          "offset": 116
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut",
+          "compiled": 4580844,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystroke.getshortcut",
+          "native": 9075240,
+          "offset": 124
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2",
+          "compiled": 4581896,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e34",
+          "native": 9076276,
+          "offset": 138
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 157
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 180
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 185
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 214
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 220
+        }
+      ],
+      "native_bound": 9161409,
+      "native_chunks": [
+        {
+          "end": 9161395,
+          "start": 9161176
+        },
+        {
+          "end": 9161409,
+          "start": 9161402
+        }
+      ],
+      "native_sha256": "e223c4722de0efb9c06835f1f34ef1936b366cb53d72adafd5d657d5276891c8",
+      "size": 233,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.ReadRemovedKeystrokes",
+      "va": 9161176
+    },
+    {
+      "compiled_bound": 4663216,
+      "compiled_va": 4662908,
+      "declaration": "procedure TCustomSynEdit.WriteAddedKeystrokes(Writer: TWriter);",
+      "fields": [
+        {
+          "c_name": null,
+          "compiled": 4578048,
+          "kind": "image_memory",
+          "n_name": null,
+          "native": 9072444,
+          "offset": 20
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Create",
+          "compiled": 4581584,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystrokes.create",
+          "native": 9075964,
+          "offset": 25
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.ResetDefaults",
+          "compiled": 4582020,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7eb0",
+          "native": 9076400,
+          "offset": 76
+        },
+        {
+          "c_name": null,
+          "compiled": 4578048,
+          "kind": "image_memory",
+          "n_name": null,
+          "native": 9072444,
+          "offset": 85
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Create",
+          "compiled": 4581584,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystrokes.create",
+          "native": 9075964,
+          "offset": 90
+        },
+        {
+          "c_name": "Classes.TCollection.GetCount",
+          "compiled": 4298628,
+          "kind": "relative_branch",
+          "n_name": "classes.tcollection.getcount",
+          "native": 4349404,
+          "offset": 121
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 153
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut2",
+          "compiled": 4581344,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystroke.getshortcut2",
+          "native": 9075724,
+          "offset": 162
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut",
+          "compiled": 4580844,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystroke.getshortcut",
+          "native": 9075240,
+          "offset": 170
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2",
+          "compiled": 4581896,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e34",
+          "native": 9076276,
+          "offset": 181
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 197
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Add",
+          "compiled": 4581360,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7c1c",
+          "native": 9075740,
+          "offset": 215
+        },
+        {
+          "c_name": "Classes.TWriter.WriteCollection",
+          "compiled": 4319684,
+          "kind": "relative_branch",
+          "n_name": "classes.twriter.writecollection",
+          "native": 4373112,
+          "offset": 239
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 260
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 266
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 289
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 295
+        }
+      ],
+      "native_bound": 9161720,
+      "native_chunks": [],
+      "native_sha256": "5f784a151e5835adb321171640f9fdabf4e6f4fcd619419eb35565119fa767c9",
+      "size": 308,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.WriteAddedKeystrokes",
+      "va": 9161412
+    },
+    {
+      "compiled_bound": 4663448,
+      "compiled_va": 4663216,
+      "declaration": "procedure TCustomSynEdit.WriteRemovedKeystrokes(Writer: TWriter);",
+      "fields": [
+        {
+          "c_name": null,
+          "compiled": 4578048,
+          "kind": "image_memory",
+          "n_name": null,
+          "native": 9072444,
+          "offset": 20
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.Create",
+          "compiled": 4581584,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystrokes.create",
+          "native": 9075964,
+          "offset": 25
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.ResetDefaults",
+          "compiled": 4582020,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7eb0",
+          "native": 9076400,
+          "offset": 76
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 90
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut2",
+          "compiled": 4581344,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystroke.getshortcut2",
+          "native": 9075724,
+          "offset": 99
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStroke.GetShortCut",
+          "compiled": 4580844,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.tsyneditkeystroke.getshortcut",
+          "native": 9075240,
+          "offset": 107
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2",
+          "compiled": 4581896,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e34",
+          "native": 9076276,
+          "offset": 124
+        },
+        {
+          "c_name": "SynEditKeyCmds.TSynEditKeyStrokes.GetItem",
+          "compiled": 4581996,
+          "kind": "relative_branch",
+          "n_name": "syneditkeycmds.sub_008a7e98",
+          "native": 9076376,
+          "offset": 146
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 163
+        },
+        {
+          "c_name": "Classes.TCollection.GetCount",
+          "compiled": 4298628,
+          "kind": "relative_branch",
+          "n_name": "classes.tcollection.getcount",
+          "native": 4349404,
+          "offset": 174
+        },
+        {
+          "c_name": "Classes.TWriter.WriteCollection",
+          "compiled": 4319684,
+          "kind": "relative_branch",
+          "n_name": "classes.twriter.writecollection",
+          "native": 4373112,
+          "offset": 189
+        },
+        {
+          "c_name": "System.TObject.Free",
+          "compiled": 4206956,
+          "kind": "relative_branch",
+          "n_name": "system.tobject.free",
+          "native": 4212084,
+          "offset": 210
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 216
+        }
+      ],
+      "native_bound": 9161949,
+      "native_chunks": [],
+      "native_sha256": "59b73af71e25cdaeeb0556d6fb5078d5c217900818bf20149031994e7c3be245",
+      "size": 229,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.WriteRemovedKeystrokes",
+      "va": 9161720
+    },
+    {
+      "compiled_bound": 4631156,
+      "compiled_va": 4630660,
+      "declaration": "procedure TCustomSynEdit.Undo;",
+      "fields": [
+        {
+          "c_name": "SynEdit.RemoveGroupBreak",
+          "compiled": 4630500,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008b3fb8",
+          "native": 9125816,
+          "offset": 32
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 47
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.PeekItem",
+          "compiled": 4577208,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6bf4",
+          "native": 9071604,
+          "offset": 91
+        },
+        {
+          "c_name": "SynEdit.TCustomSynEdit.UndoItem",
+          "compiled": 4631156,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008b4248",
+          "native": 9126472,
+          "offset": 147
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.PeekItem",
+          "compiled": 4577208,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6bf4",
+          "native": 9071604,
+          "offset": 161
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 194
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 221
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 248
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 275
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 356
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 380
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 404
+        },
+        {
+          "c_name": "SynEditTextBuffer.TSynEditUndoList.LastChangeReason",
+          "compiled": 4577372,
+          "kind": "relative_branch",
+          "n_name": "synedittextbuffer.sub_008a6c98",
+          "native": 9071768,
+          "offset": 428
+        },
+        {
+          "c_name": "SynEdit.TCustomSynEdit.UndoItem",
+          "compiled": 4631156,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008b4248",
+          "native": 9126472,
+          "offset": 440
+        },
+        {
+          "c_name": "SynEdit.TCustomSynEdit.UpdateModifiedStatus",
+          "compiled": 4659928,
+          "kind": "relative_branch",
+          "n_name": "synedit.sub_008bbf40",
+          "native": 9158464,
+          "offset": 448
+        },
+        {
+          "c_name": "System.@HandleFinally",
+          "compiled": 4208896,
+          "kind": "relative_branch",
+          "n_name": "system.@handlefinally",
+          "native": 4214044,
+          "offset": 482
+        }
+      ],
+      "native_bound": 9126470,
+      "native_chunks": [
+        {
+          "end": 9126457,
+          "start": 9125976
+        },
+        {
+          "end": 9126470,
+          "start": 9126464
+        }
+      ],
+      "native_sha256": "6eafff4c47a140b9da6a4d20dd85b1cee10d1f3188b7296897ae1952594f159c",
+      "size": 494,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.Undo",
+      "va": 9125976
+    }
+  ]
+}

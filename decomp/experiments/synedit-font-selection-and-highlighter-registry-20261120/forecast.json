@@ -1,0 +1,111 @@
+{
+  "bodies": [
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TSynHighlighterAttributes",
+      "compiled_va": 4557416,
+      "compiled_vmt": 4553872,
+      "declaration": "function TSynHighlighterAttributes.LoadFromBorlandRegistry(rootKey: HKEY;",
+      "native_bound": 9052713,
+      "native_chunks": [],
+      "native_sha256": "9f6cc4757e1f0da84fd4b2b839fe667be9e2f93f5213aa47f433885f30f24c00",
+      "size": 133,
+      "slot": 16,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "style": "vmt",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.LoadFromBorlandRegistry",
+      "va": 9052580,
+      "vmt": 9049032,
+      "width": 40
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TheFontStock",
+      "compiled_va": 4552184,
+      "compiled_vmt": 4550500,
+      "declaration": "procedure TheFontStock.SetBaseFont(Value: TFont);",
+      "native_bound": 9047459,
+      "native_chunks": [
+        {
+          "end": 9047459,
+          "start": 9047344
+        }
+      ],
+      "native_sha256": "69fdb145572c72ca4c28a70275144d2c3456a2a97ee6a84162d9df2bfe079d09",
+      "size": 115,
+      "slot": 32,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "style": "vmt",
+      "symbol": "SynTextDrawer.TheFontStock.SetBaseFont",
+      "va": 9047344,
+      "vmt": 9045660,
+      "width": 92
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TheTextDrawer",
+      "compiled_va": 4552904,
+      "compiled_vmt": 4550740,
+      "declaration": "procedure TheTextDrawer.SetBaseFont(Value: TFont);",
+      "native_bound": 9048167,
+      "native_chunks": [],
+      "native_sha256": "ebe17cae46792838324da198b7c004e01a25d0cf984a65fe3dcd9324182c6dd0",
+      "size": 103,
+      "slot": 40,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "style": "vmt",
+      "symbol": "SynTextDrawer.TheTextDrawer.SetBaseFont",
+      "va": 9048064,
+      "vmt": 9045900,
+      "width": 56
+    },
+    {
+      "compiled_va": 4551376,
+      "declaration": "function TheFontsInfoManager.GetFontsInfo(ABaseFont: TFont): PheSharedFontsInfo;",
+      "native_bound": 9046610,
+      "native_chunks": [
+        {
+          "end": 9046610,
+          "start": 9046536
+        }
+      ],
+      "native_sha256": "d7a73479426a4311dea852ae3ccaae4ca59c3b7e5329dc9fcce7dee050bdbf5c",
+      "size": 74,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "SynTextDrawer.TheFontsInfoManager.GetFontsInfo",
+      "va": 9046536
+    },
+    {
+      "compiled_va": 4551304,
+      "declaration": "function TheFontsInfoManager.FindFontsInfo(",
+      "native_bound": 9046534,
+      "native_chunks": [
+        {
+          "end": 9046534,
+          "start": 9046464
+        }
+      ],
+      "native_sha256": "045f0344e445d37f7f56e8c48daf3f572b41c9c7636cae1a69f8965de5c12046",
+      "size": 70,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "SynTextDrawer.TheFontsInfoManager.FindFontsInfo",
+      "va": 9046464
+    },
+    {
+      "compiled_va": 4551504,
+      "declaration": "procedure TheFontsInfoManager.RetrieveLogFontForComparison(ABaseFont: TFont;",
+      "native_bound": 9046722,
+      "native_chunks": [
+        {
+          "end": 9046722,
+          "start": 9046664
+        }
+      ],
+      "native_sha256": "c7292e6d4f56f5fbdf0a8cb04868428976a1cc2c52e3df22f82a39073b9b48cb",
+      "size": 58,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "SynTextDrawer.TheFontsInfoManager.RetrieveLogFontForComparison",
+      "va": 9046664
+    }
+  ]
+}

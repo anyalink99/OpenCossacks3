@@ -1,0 +1,129 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4702228,
+      "declaration": "procedure TTntCustomComboBox.ComboWndProc(var Message: TMessage; ComboWnd: HWnd; ComboProc: Pointer);",
+      "dispatch": {
+        "cls": "TTntCustomComboBox",
+        "kind": "VMT",
+        "slot": 244
+      },
+      "native_bound": 9299299,
+      "native_chunks": [],
+      "native_sha256": "f14b9c009c039b5c70ea259160bf0ca51cdfcba21f9f59650bd9d22fdb1dfbf5",
+      "open_bindings": [
+        {
+          "compiled": 4698652,
+          "compiled_names": [
+            "TntStdCtrls.TntCombo_ComboWndProc"
+          ],
+          "kind": "relative_branch",
+          "native": 9295660,
+          "native_names": [
+            "TntStdCtrls.sub_008DD72C"
+          ],
+          "offset": 33
+        }
+      ],
+      "size": 63,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.ComboWndProc",
+      "va": 9299236
+    },
+    {
+      "compiled_va": 4706696,
+      "declaration": "procedure TTntCustomListBox.LBGetTextLen(var Message: TMessage);",
+      "dispatch": {
+        "cls": "TTntCustomListBox",
+        "kind": "DMT",
+        "slot": 394
+      },
+      "native_bound": 9303747,
+      "native_chunks": [],
+      "native_sha256": "a91b37ad99177c5bcd6bb9c22d2cb7333643316f5744a512aa47b966945aac39",
+      "open_bindings": [
+        {
+          "compiled": 4705936,
+          "compiled_names": [
+            "TntStdCtrls.TntCustomListBox_LBGetTextLen"
+          ],
+          "kind": "relative_branch",
+          "native": 9302944,
+          "native_names": [
+            "TntStdCtrls.sub_008DF3A0"
+          ],
+          "offset": 23
+        }
+      ],
+      "size": 43,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomListBox.LBGetTextLen",
+      "va": 9303704
+    },
+    {
+      "compiled_va": 4743272,
+      "declaration": "procedure TTntSpeedButton.ActionChange(Sender: TObject; CheckDefaults: Boolean);",
+      "dispatch": {
+        "cls": "TTntSpeedButton",
+        "kind": "DMT",
+        "slot": -17
+      },
+      "native_bound": 9333015,
+      "native_chunks": [],
+      "native_sha256": "75bbf98a57dc9e99c4e14e437d32f71b0044092247c12e26d47da304be439f18",
+      "open_bindings": [
+        {
+          "compiled": 4680264,
+          "compiled_names": [
+            "TntActnList.TntControl_BeforeInherited_ActionChange"
+          ],
+          "kind": "relative_branch",
+          "native": 9277272,
+          "native_names": [
+            "TntActnList.sub_008D8F58"
+          ],
+          "offset": 16
+        }
+      ],
+      "size": 35,
+      "source_path": "pascal-fast-tnt-112/TntButtons.pas",
+      "symbol": "TntButtons.TTntSpeedButton.ActionChange",
+      "va": 9332980
+    },
+    {
+      "compiled_va": 4709152,
+      "declaration": "procedure TTntHintAction.Assign(Source: TPersistent);",
+      "dispatch": {
+        "cls": "TTntHintAction",
+        "kind": "VMT",
+        "slot": 8
+      },
+      "native_bound": 9306187,
+      "native_chunks": [
+        {
+          "end": 9306187,
+          "start": 9306160
+        }
+      ],
+      "native_sha256": "b99eaca3df854081b318efc58fcdee43affbb2e3b3cdac0851052640cffb5455",
+      "open_bindings": [
+        {
+          "compiled": 4708856,
+          "compiled_names": [
+            "TntStdActns.TntStdActn_AfterInherited_Assign"
+          ],
+          "kind": "relative_branch",
+          "native": 9305864,
+          "native_names": [
+            "TntStdActns.sub_008DFF08"
+          ],
+          "offset": 20
+        }
+      ],
+      "size": 27,
+      "source_path": "pascal-fast-tnt-112/TntStdActns.pas",
+      "symbol": "TntStdActns.TTntHintAction.Assign",
+      "va": 9306160
+    }
+  ]
+}

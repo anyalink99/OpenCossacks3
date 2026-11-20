@@ -1,0 +1,400 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4249052,
+      "declaration": "function VarToInt64AsString(const V: TVarData): Int64;",
+      "native_bound": 4305432,
+      "native_chunks": [
+        {
+          "end": 4305414,
+          "start": 4305176
+        }
+      ],
+      "native_sha256": "de6f58c52133ac4623a395b37ffb513a4f9a0712c50b4a1ab595c73113b309e0",
+      "open": [
+        [
+          21,
+          "image_immediate",
+          4249290,
+          4305414,
+          null,
+          null
+        ],
+        [
+          87,
+          "image_memory",
+          4273540,
+          9424068,
+          null,
+          null
+        ],
+        [
+          127,
+          "image_memory",
+          4273364,
+          9422160,
+          null,
+          null
+        ],
+        [
+          165,
+          "relative_branch",
+          4251024,
+          4307148,
+          "Variants.@VarToBoolean",
+          null
+        ],
+        [
+          190,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          217,
+          "image_immediate",
+          4249297,
+          4305421,
+          null,
+          null
+        ]
+      ],
+      "original_symbol": "Variants.VarToInt64AsString",
+      "size": 256,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToInt64AsString",
+      "va": 4305176
+    },
+    {
+      "compiled_va": 4253604,
+      "declaration": "function VarToDateAsString(const V: TVarData): TDateTime;",
+      "native_bound": 4310003,
+      "native_chunks": [
+        {
+          "end": 4309988,
+          "start": 4309768
+        }
+      ],
+      "native_sha256": "12868489c33b840f2dc156553a7f2dcb3d62e8a46cd3124be5bd5ede5d70582e",
+      "open": [
+        [
+          24,
+          "image_immediate",
+          4253824,
+          4309988,
+          null,
+          null
+        ],
+        [
+          60,
+          "image_memory",
+          4273216,
+          9420464,
+          null,
+          null
+        ],
+        [
+          132,
+          "relative_branch",
+          4223980,
+          4254504,
+          "SysUtils.TryStrToFloat",
+          "sysutils.trystrtofloat"
+        ],
+        [
+          167,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          181,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          194,
+          "image_immediate",
+          4253831,
+          4309995,
+          null,
+          null
+        ]
+      ],
+      "original_symbol": "Variants.VarToDateAsString",
+      "size": 235,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToDateAsString",
+      "va": 4309768
+    },
+    {
+      "compiled_va": 4250584,
+      "declaration": "function VarToBoolAsString(const V: TVarData): Boolean;",
+      "native_bound": 4306906,
+      "native_chunks": [
+        {
+          "end": 4306891,
+          "start": 4306708
+        }
+      ],
+      "native_sha256": "5fff9395f3a9a2efa85cbc50c9eb5bb36c0e089d0dcb93f0a6cb5ad62900b14c",
+      "open": [
+        [
+          21,
+          "image_immediate",
+          4250767,
+          4306891,
+          null,
+          null
+        ],
+        [
+          57,
+          "image_memory",
+          4273324,
+          9421728,
+          null,
+          null
+        ],
+        [
+          135,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          149,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          162,
+          "image_immediate",
+          4250774,
+          4306898,
+          null,
+          null
+        ]
+      ],
+      "original_symbol": "Variants.VarToBoolAsString",
+      "size": 198,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToBoolAsString",
+      "va": 4306708
+    },
+    {
+      "compiled_va": 4251864,
+      "declaration": "function VarToDoubleAsString(const V: TVarData): Double;",
+      "native_bound": 4308196,
+      "native_chunks": [
+        {
+          "end": 4308181,
+          "start": 4308000
+        }
+      ],
+      "native_sha256": "ab51435eeb3a8fc2550dcf18ef81e95b129407ee56709abefd8412ad518a3c82",
+      "open": [
+        [
+          21,
+          "image_immediate",
+          4252045,
+          4308181,
+          null,
+          null
+        ],
+        [
+          57,
+          "image_memory",
+          4273364,
+          9422160,
+          null,
+          null
+        ],
+        [
+          103,
+          "relative_branch",
+          4223952,
+          4254476,
+          "SysUtils.TryStrToFloat",
+          "sysutils.trystrtofloat"
+        ],
+        [
+          133,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          147,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          160,
+          "image_immediate",
+          4252052,
+          4308188,
+          null,
+          null
+        ]
+      ],
+      "original_symbol": "Variants.VarToDoubleAsString",
+      "size": 196,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToDoubleAsString",
+      "va": 4308000
+    },
+    {
+      "compiled_va": 4255036,
+      "declaration": "function VarToCurrencyAsString(const V: TVarData): Currency;",
+      "native_bound": 4311387,
+      "native_chunks": [
+        {
+          "end": 4311372,
+          "start": 4311200
+        }
+      ],
+      "native_sha256": "4f1b0be52ac037edfb678733783119899e49372c52fcaab0ff1168a93c8aba10",
+      "open": [
+        [
+          21,
+          "image_immediate",
+          4255208,
+          4311372,
+          null,
+          null
+        ],
+        [
+          57,
+          "image_memory",
+          4273528,
+          9423832,
+          null,
+          null
+        ],
+        [
+          124,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          138,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          151,
+          "image_immediate",
+          4255215,
+          4311379,
+          null,
+          null
+        ]
+      ],
+      "original_symbol": "Variants.VarToCurrencyAsString",
+      "size": 187,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToCurrencyAsString",
+      "va": 4311200
+    },
+    {
+      "compiled_va": 4246328,
+      "declaration": "function VarToIntAsString(const V: TVarData): Integer;",
+      "native_bound": 4302630,
+      "native_chunks": [
+        {
+          "end": 4302615,
+          "start": 4302452
+        }
+      ],
+      "native_sha256": "34ae150e481bef2f5e8c30d3dd57bcde8a1ced81d9dcb9a7f31dde5eba2ad92e",
+      "open": [
+        [
+          16,
+          "image_immediate",
+          4246491,
+          4302615,
+          null,
+          null
+        ],
+        [
+          52,
+          "image_memory",
+          4273540,
+          9424068,
+          null,
+          null
+        ],
+        [
+          109,
+          "relative_branch",
+          4251024,
+          4307148,
+          "Variants.@VarToBoolean",
+          null
+        ],
+        [
+          129,
+          "relative_branch",
+          4243316,
+          4298568,
+          "Variants.VarResultCheck",
+          "variants.varresultcheck"
+        ],
+        [
+          142,
+          "image_immediate",
+          4246498,
+          4302622,
+          null,
+          null
+        ]
+      ],
+      "original_symbol": "Variants.VarToIntAsString",
+      "size": 178,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarToIntAsString",
+      "va": 4302452
+    },
+    {
+      "compiled_va": 4245308,
+      "declaration": "procedure VarCastAsString(var Dest: TVarData; const Source: TVarData);",
+      "native_bound": 4301505,
+      "native_chunks": [
+        {
+          "end": 4301505,
+          "start": 4301432
+        }
+      ],
+      "native_sha256": "5b80a05ff1932f52fe246e2697114ec2336cf684b178c5a67c3259dc381085b3",
+      "open": [],
+      "original_symbol": "Variants.VarCastAsString",
+      "size": 73,
+      "source_path": "pascal-variants-source-20261120/VariantsRecovered.pas",
+      "symbol": "VariantsRecovered.VarCastAsString",
+      "va": 4301432
+    }
+  ]
+}
