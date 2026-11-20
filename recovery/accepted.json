@@ -471,6 +471,7 @@
     "decomp/experiments/vcl-label-panel-20261120/proof.json": "decomp/experiments/vcl-label-panel-20261120/verify.py",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-list-view-persistence-20261120/proof.json": "decomp/experiments/vcl-list-view-persistence-20261120/verify.py",
+    "decomp/experiments/vcl-list-view-window-20261120/proof.json": "decomp/experiments/vcl-list-view-window-20261120/verify.py",
     "decomp/experiments/vcl-listbox-text-20261119/proof.json": "decomp/experiments/vcl-listbox-text-20261119/verify.py",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json": "decomp/experiments/vcl-listview-drag-images-20261118/verify.py",
     "decomp/experiments/vcl-listview-layout-20261118/proof.json": "decomp/experiments/vcl-listview-layout-20261118/verify.py",
@@ -1011,6 +1012,7 @@
     "decomp/experiments/vcl-label-panel-20261120/proof.json",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-list-view-persistence-20261120/proof.json",
+    "decomp/experiments/vcl-list-view-window-20261120/proof.json",
     "decomp/experiments/vcl-listbox-text-20261119/proof.json",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json",
     "decomp/experiments/vcl-listview-layout-20261118/proof.json",
@@ -22669,6 +22671,20 @@
       "va": 4525352
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4525408,
+          4525479
+        ]
+      ],
+      "va": 4525408
+    },
+    {
       "indexed_ranges": [
         [
           4525736,
@@ -26224,6 +26240,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4544700,
+          4544842
+        ]
+      ],
+      "va": 4544700
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-list-view-persistence-20261120/proof.json",
         "recovered/project.json:set521"
       ],
@@ -26234,6 +26264,20 @@
         ]
       ],
       "va": 4544844
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4545444,
+          4545462
+        ]
+      ],
+      "va": 4545444
     },
     {
       "indexed_ranges": [
@@ -26348,6 +26392,48 @@
         ]
       ],
       "va": 4546360
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4546380,
+          4546488
+        ]
+      ],
+      "va": 4546380
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4546976,
+          4547232
+        ]
+      ],
+      "va": 4546976
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4547232,
+          4547513
+        ]
+      ],
+      "va": 4547232
     },
     {
       "indexed_ranges": [
@@ -27030,6 +27116,34 @@
       "va": 4552032
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4552052,
+          4552086
+        ]
+      ],
+      "va": 4552052
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4552088,
+          4552158
+        ]
+      ],
+      "va": 4552088
+    },
+    {
       "indexed_ranges": [
         [
           4555416,
@@ -27480,6 +27594,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4557704,
+          4557735
+        ]
+      ],
+      "va": 4557704
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-control-utilities-20261119/proof.json",
         "recovered/project.json:set437"
       ],
@@ -27626,6 +27754,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4559700,
+          4559708
+        ]
+      ],
+      "va": 4559700
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-listview-methods-20261118/proof.json",
         "recovered/project.json:set332"
       ],
@@ -27702,6 +27844,20 @@
         ]
       ],
       "va": 4560292
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-list-view-window-20261120/proof.json",
+        "recovered/project.json:set528"
+      ],
+      "ranges": [
+        [
+          4560412,
+          4560478
+        ]
+      ],
+      "va": 4560412
     },
     {
       "indexed_ranges": [],
@@ -237421,10 +237577,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.792270134903305,
-    "full_proved_bytes": 1301038,
+    "full_proved_bytes": 1302123,
     "indexed_bytes": 1192677,
-    "outside_index_bytes": 108361,
-    "unique_bodies": 12755,
+    "outside_index_bytes": 109446,
+    "unique_bodies": 12766,
     "unique_indexed_bodies": 11615
   }
 }
