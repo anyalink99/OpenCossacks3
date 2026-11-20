@@ -4,9 +4,9 @@ from collections import defaultdict
 import re
 
 import capstone
-from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_AL, X86_REG_EAX
 
-from residual_layout import call_target
+from residual_layout import SYMBOL, call_target, import_thunk
 
 
 VALUE_OPS = {
@@ -84,6 +84,62 @@ def bounded_jump_table(image, instructions, j, allowed):
     except ValueError:
         return
     return address, end, targets
+
+
+def compressed_jump_table(image, compare, guard, lookup, dispatch, allowed):
+    """D7 case selector with a guarded byte map and relocated jump entries."""
+    if (compare.mnemonic != 'cmp' or len(compare.operands) != 2
+            or compare.operands[0].type != X86_OP_REG or compare.operands[0].reg != X86_REG_EAX
+            or compare.operands[1].type != X86_OP_IMM or guard.mnemonic != 'ja'
+            or len(guard.operands) != 1 or guard.operands[0].type != X86_OP_IMM
+            or not allowed(guard.operands[0].imm)
+            or lookup.mnemonic != 'mov' or len(lookup.operands) != 2
+            or lookup.operands[0].type != X86_OP_REG or lookup.operands[0].reg != X86_REG_AL
+            or lookup.operands[1].type != X86_OP_MEM
+            or len(dispatch.operands) != 1 or dispatch.operands[0].type != X86_OP_MEM):
+        return
+    source, target = lookup.operands[1].mem, dispatch.operands[0].mem
+    count = compare.operands[1].imm + 1
+    lo = image.relocations.get(lookup.address + lookup.disp_offset)
+    slots = image.relocations.get(dispatch.address + dispatch.disp_offset)
+    if (source.base != X86_REG_EAX or source.index or source.segment or target.base or target.segment
+            or target.index != X86_REG_EAX or target.scale != 4 or not 2 <= count <= 256
+            or lo != dispatch.address + dispatch.size or slots != lo + count):
+        return
+    indices = set(image.read(lo, count))
+    if len(indices) < 2 or indices != set(range(max(indices) + 1)):
+        return
+    fields = list(range(slots, slots + 4 * len(indices), 4))
+    destinations = [image.relocations.get(at) for at in fields]
+    if any(target is None or not allowed(target) for target in destinations):
+        return
+    return lo, fields[-1] + 4, destinations, [lookup.address + lookup.disp_offset,
+                                            dispatch.address + dispatch.disp_offset, *fields]
+
+
+def dynamic_call_slots(image, start, raw):
+    """Recognize a native GetProcAddress result saved to an absolute slot."""
+    resolver = 0x4082BC
+    if import_thunk(image, resolver) != ('kernel32.dll', 'GetProcAddress'):
+        return {}
+    found = {}
+    for match in re.finditer(rb'\x68....[\x50-\x57]\xe8....\xa3....', raw, re.DOTALL):
+        at = match.start()
+        producer = start + at + 6
+        store = producer + 5
+        if store + int.from_bytes(raw[at + 7:at + 11], 'little', signed=True) != resolver:
+            continue
+        address = image.relocations.get(start + at + 1)
+        cell = image.relocations.get(store + 1)
+        if address is None or cell is None:
+            continue
+        try:
+            name = image.read(address, 112).split(b'\0', 1)
+        except ValueError:
+            continue
+        if len(name) == 2 and SYMBOL.fullmatch(name[0]):
+            found[cell] = (producer, store)
+    return found
 
 
 def delphi_string_literal(image, ins, allowed):

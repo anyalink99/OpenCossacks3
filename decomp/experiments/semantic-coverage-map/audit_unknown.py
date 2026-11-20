@@ -87,7 +87,7 @@ def decoded_extent(decoder, raw, start, known_entries):
     return dict(end=end, instructions=len(visited), returns=sorted(returns), calls=sorted(calls)), None
 
 
-def incoming(pe, ranges, highlow, existing_spans, noncode_spans=()):
+def incoming(pe, ranges, highlow, existing_spans, noncode_spans=(), *, include_start=False):
     starts = sorted(ranges)
     spans = list(existing_spans)
     for start in starts:
@@ -125,7 +125,8 @@ def incoming(pe, ranges, highlow, existing_spans, noncode_spans=()):
             start = starts[k]
             site = base + offset
             end = ranges[start]['end']
-            if not start < target < end or start <= site < end:
+            lower = start if include_start else start + 1
+            if not lower <= target < end or start <= site < end:
                 continue
             j = bisect_right(noncode_starts, site) - 1
             if j >= 0 and site < noncode_spans[j][1]:

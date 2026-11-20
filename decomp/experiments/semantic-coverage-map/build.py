@@ -290,15 +290,17 @@ def residual_records(blob, summary, filename):
                 or category in {'unknown', 'api'}):
             raise ValueError(f'Invalid residual data evidence at file offset {lo:#x}')
         data.append((lo, hi, name, 'Native layout: ' + name, kind, category))
+    padding_label = report.get('padding_basis', '')
+    padding_basis = 'Native layout: ' + padding_label if padding_label else 'Four-byte function alignment'
     for lo, hi in report['padding']:
         if not start <= lo < hi <= end or not 1 <= hi - lo <= 3:
             raise ValueError(f'Invalid alignment evidence at file offset {lo:#x}')
-        data.append((lo, hi, '', 'Four-byte function alignment', 'alignment_padding', 'data'))
+        data.append((lo, hi, padding_label, padding_basis, 'alignment_padding', 'data'))
     return bodies, owners, data
 
 
 def produce(physical, output, snapshot=None, *, include_batch=True, include_residual=True,
-            include_followup=True, include_bounded=True):
+            include_followup=True, include_bounded=True, include_open=True):
     summary, owners = (read(physical / n) for n in ('summary.json', 'owners.json'))
     for path, digest in summary['input_sha256'].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
@@ -324,7 +326,8 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
         for enabled, filename in (
                 (include_residual, 'residual-native.json'),
                 (include_followup, 'residual-followup-native.json'),
-                (include_bounded, 'residual-bounded-native.json')):
+                (include_bounded, 'residual-bounded-native.json'),
+                (include_open, 'residual-open-native.json')):
             if not enabled:
                 break
             more_bodies, more_owners, more_data = residual_records(blob, summary, filename)
@@ -490,6 +493,7 @@ if __name__ == '__main__':
     parser.add_argument('--omit-residual-audit', action='store_true', help='Recreate the input map for the residual audit')
     parser.add_argument('--omit-residual-followup', action='store_true', help='Recreate the input map for the follow-up audit')
     parser.add_argument('--omit-bounded-audit', action='store_true', help='Recreate the input map for bounded attribution')
+    parser.add_argument('--omit-open-audit', action='store_true', help='Recreate the input map for open CODE attribution')
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -499,5 +503,6 @@ if __name__ == '__main__':
         produce(physical,args.output,args.snapshot,include_batch=not args.omit_native_batch,
                 include_residual=not args.omit_residual_audit,
                 include_followup=not args.omit_residual_followup,
-                include_bounded=not args.omit_bounded_audit)
+                include_bounded=not args.omit_bounded_audit,
+                include_open=not args.omit_open_audit)
     build_history(args.output.resolve(), args.accepted_base)

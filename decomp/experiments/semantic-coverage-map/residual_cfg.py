@@ -8,9 +8,10 @@ from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_EAX
 
 from audit_unknown import incoming
 from build import ROOT
-from residual_operands import bounded_jump_table, delphi_string_literal
+from residual_operands import (bounded_jump_table, compressed_jump_table, delphi_string_literal,
+                               dynamic_call_slots)
 from residual_units import class_context, contextual_aliases, evidence_for_class, unit_aliases, unit_category
-from residual_seh import recognized_frames
+from residual_seh import constructor_unwinds, recognized_frames
 from verify_terrain_borders import sha
 
 sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
@@ -103,11 +104,12 @@ def entry_block(image, start, upper, protected):
 
 
 def cfg_extent(image, start, upper, entries, known_calls, protected_data, handlers, *,
-               extended=False, catch_runtime=None):
+               extended=False, catch_runtime=None, constructor_runtime=None, call_witness=None):
     raw = image.read(start, upper - start)
     expected_end = None
     if extended:
-        frames = recognized_frames(image, raw, start, handlers, catch_runtime)
+        frames = recognized_frames(image, raw, start, handlers, catch_runtime,
+                                   expanded=constructor_runtime is not None)
     else:
         try:
             seh = finally_layout(image.pe, raw, start, upper, handlers) if b'\x64\xff\x30' in raw else None
@@ -121,11 +123,15 @@ def cfg_extent(image, start, upper, entries, known_calls, protected_data, handle
     pending = deque([start])
     thunks = {frame['handler']: frame for frame in frames}
     seh_edges = {frame[key] for frame in frames for key in ('handler', 'continuation', 'resume')}
+    seh_edges.update(target for frame in frames for target in frame.get('destinations', ()))
     pending.extend(sorted(seh_edges))
     fs = {address for frame in frames for address in frame['fs_instructions']}
+    constructors = constructor_unwinds(raw, start, constructor_runtime) if constructor_runtime else {}
+    dynamic = dynamic_call_slots(image, start, raw) if constructor_runtime else {}
+    used_slots = set()
     defined = {}
     by_end = {}
-    inline_tables = []
+    inline_tables = [table for frame in frames for table in frame.get('tables', ())]
     table_relocations = set()
     guarded_dispatches = set()
     branch_targets = set()
@@ -151,7 +157,9 @@ def cfg_extent(image, start, upper, entries, known_calls, protected_data, handle
             return None, 'invalid_instruction'
         defined[address] = ins
         by_end[address + ins.size] = ins
-        allowed_segment = address in fs or bytes(ins.bytes) in (b'\xa5', b'\xf3\xa5')
+        allowed_segment = address in fs or address in constructors or bytes(ins.bytes) in (b'\xa5', b'\xf3\xa5')
+        if constructor_runtime and bytes(ins.bytes) in (b'\xa4', b'\xf3\xa4'):
+            allowed_segment = True
         if not allowed_segment and any(o.type == X86_OP_MEM and o.mem.segment for o in ins.operands):
             return None, 'unsupported_segment_or_seh'
         if ins.group(capstone.CS_GRP_RET):
@@ -167,12 +175,16 @@ def cfg_extent(image, start, upper, entries, known_calls, protected_data, handle
                 return None, 'unsupported_call'
             op = ins.operands[0]
             if op.type == X86_OP_IMM:
-                if op.imm not in known_calls:
+                if op.imm not in known_calls and not (call_witness and call_witness(op.imm)):
                     return None, 'unwitnessed_direct_call'
                 direct.add(op.imm)
             elif op.type == X86_OP_REG or (op.type == X86_OP_MEM and
                     (op.mem.base or op.mem.index or op.mem.disp in image.imports)):
                 indirect += 1
+            elif (op.type == X86_OP_MEM and not op.mem.segment and op.mem.disp in dynamic
+                  and image.relocations.get(address + ins.disp_offset) == op.mem.disp):
+                indirect += 1
+                used_slots.add(op.mem.disp)
             else:
                 return None, 'unwitnessed_indirect_call'
         elif ins.group(capstone.CS_GRP_JUMP) or ins.group(capstone.CS_GRP_BRANCH_RELATIVE):
@@ -183,16 +195,22 @@ def cfg_extent(image, start, upper, entries, known_calls, protected_data, handle
                     return None, 'indirect_branch'
                 allowed = lambda va: start <= va < upper and va not in protected_data
                 table = bounded_jump_table(image, (compare, guard, ins), 2, allowed)
-                if not table:
+                if table:
+                    lo, hi, targets = table
+                    fields = [ins.address + ins.disp_offset, *range(lo, hi, 4)]
+                    dominated = (guard.address, address)
+                elif constructor_runtime and (before := by_end.get(compare.address)) and (
+                        table := compressed_jump_table(image, before, compare, guard, ins, allowed)):
+                    lo, hi, targets, fields = table
+                    dominated = (compare.address, guard.address, address)
+                else:
                     return None, 'indirect_branch'
-                lo, hi, targets = table
                 if (lo != address + ins.size or hi > upper
                         or any(at in entries or at in protected_data for at in range(lo, hi))):
                     return None, 'unsupported_inline_switch_layout'
                 inline_tables.append((lo, hi))
-                table_relocations.add(ins.address + ins.disp_offset)
-                table_relocations.update(range(lo, hi, 4))
-                guarded_dispatches.update((guard.address, address))
+                table_relocations.update(fields)
+                guarded_dispatches.update(dominated)
                 branch_targets.update(targets)
                 pending.extend(targets)
                 continue
@@ -210,6 +228,12 @@ def cfg_extent(image, start, upper, entries, known_calls, protected_data, handle
         pending.append(address + ins.size)
     if guarded_dispatches & (branch_targets | seh_edges | {start}):
         return None, 'switch_guard_bypassed'
+    if any(any(at not in defined for at in dynamic[cell]) for cell in used_slots):
+        return None, 'unwitnessed_dynamic_call_producer'
+    for unlink, (setup, guard) in constructors.items():
+        if unlink in defined and (setup not in defined or guard not in defined
+                                  or (branch_targets | seh_edges) & {unlink, unlink - 5}):
+            return None, 'constructor_unwind_without_matching_path'
     end = start
     ordered = [(address, ins.size) for address, ins in defined.items()]
     ordered.extend((lo, hi - lo) for lo, hi in inline_tables)
