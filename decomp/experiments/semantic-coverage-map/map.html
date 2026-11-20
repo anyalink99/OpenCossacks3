@@ -46,10 +46,15 @@ function tileLabel(group,row,x,y,width,height){
     bounds=text.getBBox();
   }
   if(bounds.width>innerWidth || bounds.height>innerHeight){
-    text.textContent=short[0].toUpperCase();
+    const size=Math.max(10,15*Math.min(innerWidth/bounds.width,innerHeight/bounds.height));
+    text.style.fontSize=size+'px';
     bounds=text.getBBox();
+    while(text.textContent.length>1 && bounds.width>innerWidth){
+      text.textContent=text.textContent.slice(0,-1);
+      bounds=text.getBBox();
+    }
     const scale=Math.min(1,innerWidth/bounds.width,innerHeight/bounds.height);
-    text.style.fontSize=15*scale+'px';
+    text.style.fontSize=size*scale+'px';
     bounds=text.getBBox();
     text.setAttribute('x',x+(width-bounds.width)/2-bounds.x);
     text.setAttribute('y',y+(height-bounds.height)/2-bounds.y);
@@ -67,8 +72,10 @@ function cell(tag,txt,row){const e=document.createElement(tag);e.textContent=txt
 function note(txt){$('detail').textContent=txt}
 let selected='', mode='area';
 function coverage(recovered,total){return num(recovered)+' из '+num(total)+' байт ('+pct(recovered,total)+')'}
-function describe(r){return categoryNames[r[0]][0]+' · '+coverage(r[4],r[3])}
-function select(key){selected=key;document.querySelectorAll('#rows tr').forEach(tr=>tr.dataset.active=tr.dataset.key===key);draw();note(describe(by[key]))}
+function categoryTitle(r){return categoryNames[r[0]][0]+' ('+pct(r[3],d.file)+' EXE)'}
+function describe(r){return categoryTitle(r)+' · '+coverage(r[4],r[3])}
+function restoreDetail(){note(selected?describe(by[selected]):'EXE · '+coverage(d.source,d.file))}
+function select(key){selected=key;document.querySelectorAll('#rows tr').forEach(tr=>tr.dataset.active=tr.dataset.key===key);draw();restoreDetail()}
 function action(el,txt,callback){el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label',txt);const t=svg('title',{},el);t.textContent=txt;el.onpointerenter=el.onfocus=()=>note(txt);el.onclick=callback;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();callback()}}}
 $('rev').textContent=d.revision ? 'Локальный снимок · ревизия '+d.revision : 'Снимок покрытия · SHA-256 ledger '+d.ledger_sha256.slice(0,12);
 for(const [val,title] of [[pct(d.source,d.file),'покрытие'],[num(d.source)+' / '+num(d.file),'восстановлено байт EXE'],[num(d.entry_points),'точек входа']]){const div=cell('div','',$('stats'));cell('strong',val,div);cell('small',title,div)}
@@ -80,7 +87,9 @@ function tiles(rows,x,y,w,h){if(rows.length===1){const r=rows[0],g=svg('g',{},$(
 svg('rect',{x,y,width:w,height:h,fill:'none',stroke:'#fff','stroke-width':selected===r[0]?5:1.5},g);
 tileLabel(g,r,x,y,w,h);action(g,describe(r),()=>select(r[0]));return}
 const sum=rows.reduce((a,r)=>a+r[3],0);let cut=1,n=rows[0][3];while(cut<rows.length-1 && Math.abs(n+rows[cut][3]-sum/2)<Math.abs(n-sum/2))n+=rows[cut++][3];
-const k=n/sum;if(w>=h){tiles(rows.slice(0,cut),x,y,w*k,h);tiles(rows.slice(cut),x+w*k,y,w*(1-k),h)}else{tiles(rows.slice(0,cut),x,y,w,h*k);tiles(rows.slice(cut),x,y+h*k,w,h*(1-k))}}
+// Give groups of small tiles more room for horizontal captions.
+const splitRatio=rows[0][3]<d.file/100?2.25:1;
+const k=n/sum;if(w>=h*splitRatio){tiles(rows.slice(0,cut),x,y,w*k,h);tiles(rows.slice(cut),x+w*k,y,w*(1-k),h)}else{tiles(rows.slice(0,cut),x,y,w,h*k);tiles(rows.slice(cut),x,y+h*k,w,h*(1-k))}}
 function draw(){const p=$('plot');p.replaceChildren();
 const width=Math.max(1,p.clientWidth),height=Math.max(280,width*.39);
 p.setAttribute('viewBox',mode==='area'?'0 0 '+width+' '+height:'0 0 1000 '+Math.ceil(d.bins.length/32)*28);
@@ -99,7 +108,7 @@ else{
       if(selected&&selected!==k)el.setAttribute('opacity','.25');
       const part=d.bin_details[i][k];
       const types=[...new Set(part.kinds.map(kind=>physicalTypes[kind] ?? kind))];
-      const msg=categoryNames[k][0]+' · '+types.join(', ')+' · '+coverage(part.source,v)+' | '+cellInfo;
+      const msg=categoryTitle(by[k])+' · '+types.join(', ')+' · '+coverage(part.source,v)+' | '+cellInfo;
       action(el,msg,()=>note(msg));
       el.style.cursor='pointer';
       a+=width;
@@ -107,7 +116,8 @@ else{
   });
   $('legend').textContent='Слева направо и сверху вниз по смещению в EXE. Одна ячейка — 16 КиБ. Ширина цвета внутри ячейки показывает число байтов категории. Конечный адрес диапазона исключён.';
 }}
-for(const id of ['area','addr'])$(id).onclick=()=>{mode=id;selected='';document.querySelectorAll('#rows tr').forEach(tr=>tr.dataset.active=false);for(const k of ['area','addr'])$(k).setAttribute('aria-pressed',k===id);draw();note('EXE · '+coverage(d.source,d.file))};
-draw();note('EXE · '+coverage(d.source,d.file));
+for(const id of ['area','addr'])$(id).onclick=()=>{mode=id;selected='';document.querySelectorAll('#rows tr').forEach(tr=>tr.dataset.active=false);for(const k of ['area','addr'])$(k).setAttribute('aria-pressed',k===id);draw();restoreDetail()};
+$('plot').onpointerleave=e=>{if(e.pointerType!=='touch')restoreDetail()};
+draw();restoreDetail();
 new ResizeObserver(()=>{if(mode==='area' && $('plot').clientWidth!==$('plot').viewBox.baseVal.width)draw()}).observe($('plot'));
 </script></html>
