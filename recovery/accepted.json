@@ -515,6 +515,7 @@
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json": "decomp/experiments/vcl-retained-window-storage-20261119/verify.py",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py",
     "decomp/experiments/vcl-screen-alignment-dispatch-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-dispatch-20261118/verify.py",
+    "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json": "decomp/experiments/vcl-screen-metrics-lifetime-20261120/verify.py",
     "decomp/experiments/vcl-screen-realign-20261118/proof.json": "decomp/experiments/vcl-screen-realign-20261118/verify.py",
     "decomp/experiments/vcl-scroll-help-lifecycle-20261119/proof.json": "decomp/experiments/vcl-scroll-help-lifecycle-20261119/verify.py",
     "decomp/experiments/vcl-setdown-20261118/proof.json": "decomp/experiments/vcl-setdown-20261118/verify.py",
@@ -1060,6 +1061,7 @@
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
     "decomp/experiments/vcl-screen-alignment-dispatch-20261118/proof.json",
+    "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json",
     "decomp/experiments/vcl-screen-realign-20261118/proof.json",
     "decomp/experiments/vcl-scroll-help-lifecycle-20261119/proof.json",
     "decomp/experiments/vcl-setdown-20261118/proof.json",
@@ -41477,6 +41479,20 @@
       "va": 4693876
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json",
+        "recovered/project.json:set533"
+      ],
+      "ranges": [
+        [
+          4694268,
+          4694466
+        ]
+      ],
+      "va": 4694268
+    },
+    {
       "indexed_ranges": [
         [
           4694468,
@@ -41762,6 +41778,34 @@
       "va": 4694776
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json",
+        "recovered/project.json:set533"
+      ],
+      "ranges": [
+        [
+          4694856,
+          4694865
+        ]
+      ],
+      "va": 4694856
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json",
+        "recovered/project.json:set533"
+      ],
+      "ranges": [
+        [
+          4694868,
+          4694877
+        ]
+      ],
+      "va": 4694868
+    },
+    {
       "indexed_ranges": [
         [
           4694880,
@@ -41838,6 +41882,20 @@
       "va": 4695824
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json",
+        "recovered/project.json:set533"
+      ],
+      "ranges": [
+        [
+          4695852,
+          4695930
+        ]
+      ],
+      "va": 4695852
+    },
+    {
       "indexed_ranges": [
         [
           4695932,
@@ -41893,6 +41951,25 @@
         ]
       ],
       "va": 4696020
+    },
+    {
+      "indexed_ranges": [
+        [
+          4696236,
+          4696561
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json",
+        "recovered/project.json:set533"
+      ],
+      "ranges": [
+        [
+          4696236,
+          4696573
+        ]
+      ],
+      "va": 4696236
     },
     {
       "indexed_ranges": [],
@@ -237931,11 +238008,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.8168259122171,
-    "full_proved_bytes": 1304878,
-    "indexed_bytes": 1193413,
-    "outside_index_bytes": 111465,
-    "unique_bodies": 12789,
-    "unique_indexed_bodies": 11620
+    "byte_percentage": 39.827669156275505,
+    "full_proved_bytes": 1305509,
+    "indexed_bytes": 1193738,
+    "outside_index_bytes": 111771,
+    "unique_bodies": 12794,
+    "unique_indexed_bodies": 11621
   }
 }
