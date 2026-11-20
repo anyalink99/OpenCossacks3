@@ -11,7 +11,7 @@ from build import EXP, ROOT, SCHEMA
 from residual_bind import bind_layout
 from residual_cfg import bounded_calls, discover_code
 from residual_image import Image
-from residual_layout import alignment, unit_startup_entries, winsock_records
+from residual_layout import alignment, steam_loader_owners, unit_startup_entries, winsock_records
 from residual_operands import data_operands, union_data
 from residual_structures import class_tables, published_entries, type_info
 from residual_units import exact_idr, owner_attribution
@@ -139,8 +139,11 @@ def main():
     barriers = known + library_spans + [(a + bias, b + bias, name, kind) for a, b, _, name, kind in data]
     barriers.extend((a, b, name, 'verified_thunk') for a, b, name, _ in thunks)
     owners, aliases, _ = owner_attribution(image, idr, metadata, typed, prior, installed, library, extra=True)
-    library_owner_set = {va for va, _, _ in library_owners}
-    owners = sorted(library_owners + [record for record in owners if record[0] not in library_owner_set])
+    steam_owners = steam_loader_owners(image)
+    require(len(steam_owners) == 3, 'Steam loader exports and teardown no longer match')
+    witnessed_owners = library_owners + steam_owners
+    witnessed_addresses = {va for va, _, _ in witnessed_owners}
+    owners = sorted(witnessed_owners + [record for record in owners if record[0] not in witnessed_addresses])
     bodies, graph, entry_blocks = discover_code(
         image, metadata, idr, prior, typed, barriers, bind_layout(image), extended=True,
         catch_runtime=exception, more_entries=entries, unit_routines=unit_startup_entries(image, idr),

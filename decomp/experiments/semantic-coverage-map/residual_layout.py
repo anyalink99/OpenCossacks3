@@ -4,7 +4,7 @@ from collections import defaultdict
 import re
 
 import capstone
-from capstone.x86 import X86_OP_IMM, X86_OP_MEM
+from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_OP_REG, X86_REG_EAX
 
 from verify_terrain_borders import RELATIVE_BRANCH
 
@@ -174,6 +174,65 @@ def unit_startup_entries(image, idr):
                 slot = at + 4 * j
                 if slot in image.relocations:
                     yield image.relocations[slot], f'Delphi startup table: unit {index} {role} at {slot:#x}'
+
+
+def steam_loader_owners(image):
+    """Match the loader and teardown to the same 499 Steam export slots."""
+    resolver, loader, cleanup = 0x6ED1E0, 0x6ED1F0, 0x6F3370
+    bodies = [image.span(address) for address in (resolver, loader, cleanup)]
+    if any(not span or span[0] != address or span[2] != address
+           for span, address in zip(bodies, (resolver, loader, cleanup))):
+        return []
+    resolve, load, clear = (image.instructions(*span[:2]) for span in bodies)
+    imports = (('GetProcAddress', 0x4082BC), ('LoadLibraryA', 0x40836C), ('FreeLibrary', 0x4081EC))
+    for instructions, (name, thunk) in zip((resolve, load, clear), imports):
+        if (import_thunk(image, thunk) != ('kernel32.dll', name)
+                or sum(call_target(ins) == thunk for ins in instructions) != 1):
+            return []
+    handle = 0x8FA4F0
+    for instructions, address, operands in (
+            (resolve, 0x6ED1E1, 'eax, dword ptr [0x8fa4f0]'),
+            (load, 0x6ED250, 'dword ptr [0x8fa4f0], eax'),
+            (clear, 0x6F338A, 'eax, dword ptr [0x8fa4f0]')):
+        if not any(ins.address == address and ins.mnemonic == 'mov' and ins.op_str == operands
+                   and image.relocations.get(address + ins.disp_offset) == handle for ins in instructions):
+            return []
+
+    def stored_cell(ins):
+        if ins.mnemonic != 'mov' or len(ins.operands) != 2:
+            return None
+        dst, src = ins.operands
+        if (dst.type == X86_OP_MEM and dst.size == 4 and not (dst.mem.base or dst.mem.index or dst.mem.segment)
+                and src.type == X86_OP_REG and src.reg == X86_REG_EAX):
+            return image.relocations.get(ins.address + ins.disp_offset)
+
+    if (sum(call_target(ins) == cleanup for ins in load) != 2
+            or image.read(0x6EF008, 14) != b'steamwrap.dll\0'
+            or not any(immediate(ins, ins.address + ins.imm_offset, 0x6EF008, 'edx')
+                       and image.relocations.get(ins.address + ins.imm_offset) == 0x6EF008 for ins in load)):
+        return []
+    slots = []
+    for j, ins in enumerate(load[1:-1], 1):
+        if call_target(ins) != resolver:
+            continue
+        operand = load[j - 1]
+        site = operand.address + operand.imm_offset
+        address = image.relocations.get(site)
+        cell = stored_cell(load[j + 1])
+        if not cell or not address or not 0x6EF016 <= address < cleanup or not immediate(operand, site, address, 'eax'):
+            return []
+        raw = image.read(address, min(161, cleanup - address))
+        stop = raw.find(b'\0')
+        if stop < 0 or not SYMBOL.fullmatch(raw[:stop]):
+            return []
+        slots.append(cell)
+    cleared = [cell for j, ins in enumerate(clear[1:], 1) if (cell := stored_cell(ins))
+               and clear[j - 1].mnemonic == 'xor' and clear[j - 1].op_str == 'eax, eax']
+    if slots != list(range(0x904954, 0x905120, 4)) or cleared != [handle] + slots:
+        return []
+    return [(resolver, 'network', 'steamwrap.dll GetProcAddress helper'),
+            (loader, 'network', 'steamwrap.dll loader for 499 exports'),
+            (cleanup, 'network', 'steamwrap.dll teardown clears the same 499 export slots')]
 
 
 def winsock_records(image):
