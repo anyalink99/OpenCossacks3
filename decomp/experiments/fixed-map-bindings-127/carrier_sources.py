@@ -1,4 +1,4 @@
-"""Reproduce the declared source scope of the ListView and ImageList proofs."""
+"""Reproduce the declared source scope of isolated Delphi carrier proofs."""
 from pathlib import Path
 import shutil
 import tempfile
@@ -15,12 +15,14 @@ SCOPED_CARRIERS = {
 def compile_layer(project, settings, compile_project, compile_fresh):
     directory = settings.get('source_directory')
     entry = settings.get('entry_point')
-    if (directory, entry) not in SCOPED_CARRIERS:
+    scoped_synedit = ((directory, entry) == ('pascal-synedit79', 'SynLocaleProbe.dpr')
+                      and settings.get('module') == 'synedit79-restored-20261120')
+    if (directory, entry) not in SCOPED_CARRIERS and not scoped_synedit:
         return compile_project(project, settings)
 
-    # The original proofs compiled just these declared paths. Exposing sibling
-    # VCL sources such as Menus.pas changes Delphi's order of linked units.
-    # Always compile this carrier fresh inside the authenticated project build.
+    # Match the original proofs by compiling only their declared files. The
+    # SynEdit verifier already builds its own isolated source and resource tree.
+    # Isolate the installed layer too, including its source-adjacent DCU outputs.
     scratch = inside(project, '.local')
     scratch.mkdir(exist_ok=True)
     output = inside(project, directory) / 'build'
