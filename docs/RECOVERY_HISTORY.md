@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены перенос изображений VCL через буфер обмена и освобождение объекта TClipboard. [Доказательства](../decomp/experiments/vcl-clipboard-graphics-20261120/README.md).
+
 20 ноября 2026. Подключены освобождение графических ресурсов, потоки TPicture и размеры метафайлов VCL. [Доказательства](../decomp/experiments/vcl-graphics-image-lifetime-20261120/README.md).
 
 20 ноября 2026. Подключены отрисовка, измерение, вставка и освобождение пунктов меню VCL. [Доказательства](../decomp/experiments/vcl-menu-item-rendering-20261120/README.md).

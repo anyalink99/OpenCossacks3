@@ -409,6 +409,7 @@
     "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-set-format-20261119/verify.py",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json": "decomp/experiments/vcl-button-glyph-caller-20261119/verify.py",
     "decomp/experiments/vcl-click-20261118/proof.json": "decomp/experiments/vcl-click-20261118/verify.py",
+    "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json": "decomp/experiments/vcl-clipboard-graphics-20261120/verify.py",
     "decomp/experiments/vcl-combo-ex-dispatch-20261120/proof.json": "decomp/experiments/vcl-combo-ex-dispatch-20261120/verify.py",
     "decomp/experiments/vcl-combo-ex-options-20261119/proof.json": "decomp/experiments/vcl-combo-ex-options-20261119/verify.py",
     "decomp/experiments/vcl-combo-list-window-20261120/proof.json": "decomp/experiments/vcl-combo-list-window-20261120/verify.py",
@@ -946,6 +947,7 @@
     "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json",
     "decomp/experiments/vcl-click-20261118/proof.json",
+    "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
     "decomp/experiments/vcl-combo-ex-dispatch-20261120/proof.json",
     "decomp/experiments/vcl-combo-ex-options-20261119/proof.json",
     "decomp/experiments/vcl-combo-list-window-20261120/proof.json",
@@ -20570,6 +20572,20 @@
       "va": 4481508
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
+        "recovered/project.json:set525"
+      ],
+      "ranges": [
+        [
+          4481936,
+          4482111
+        ]
+      ],
+      "va": 4481936
+    },
+    {
       "indexed_ranges": [
         [
           4482112,
@@ -20587,6 +20603,34 @@
         ]
       ],
       "va": 4482112
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
+        "recovered/project.json:set525"
+      ],
+      "ranges": [
+        [
+          4482216,
+          4482313
+        ]
+      ],
+      "va": 4482216
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
+        "recovered/project.json:set525"
+      ],
+      "ranges": [
+        [
+          4482316,
+          4482419
+        ]
+      ],
+      "va": 4482316
     },
     {
       "indexed_ranges": [
@@ -20608,6 +20652,34 @@
       "va": 4482420
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
+        "recovered/project.json:set525"
+      ],
+      "ranges": [
+        [
+          4482552,
+          4482681
+        ]
+      ],
+      "va": 4482552
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
+        "recovered/project.json:set525"
+      ],
+      "ranges": [
+        [
+          4482684,
+          4482759
+        ]
+      ],
+      "va": 4482684
+    },
+    {
       "indexed_ranges": [
         [
           4483028,
@@ -20625,6 +20697,20 @@
         ]
       ],
       "va": 4483028
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
+        "recovered/project.json:set525"
+      ],
+      "ranges": [
+        [
+          4483152,
+          4483204
+        ]
+      ],
+      "va": 4483152
     },
     {
       "indexed_ranges": [
@@ -237115,10 +237201,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.774854216754115,
-    "full_proved_bytes": 1299046,
+    "full_proved_bytes": 1299677,
     "indexed_bytes": 1192155,
-    "outside_index_bytes": 106891,
-    "unique_bodies": 12735,
+    "outside_index_bytes": 107522,
+    "unique_bodies": 12741,
     "unique_indexed_bodies": 11611
   }
 }
