@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Создание COM-объекта и преобразование идентификаторов Delphi [Доказательства](../decomp/experiments/comobj-activation-and-id-20261120/README.md).
+
 20 ноября 2026. Сообщения Unicode и передача действий TNT [Доказательства](../decomp/experiments/tnt-control-and-action-wrappers-20261120/README.md).
 
 20 ноября 2026. Состояние кнопок и ориентация ползунка VCL [Доказательства](../decomp/experiments/vcl-button-and-trackbar-state-20261120/README.md).
