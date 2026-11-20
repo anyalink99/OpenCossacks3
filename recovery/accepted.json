@@ -409,6 +409,7 @@
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json": "decomp/experiments/vcl-button-glyph-caller-20261119/verify.py",
     "decomp/experiments/vcl-click-20261118/proof.json": "decomp/experiments/vcl-click-20261118/verify.py",
     "decomp/experiments/vcl-combo-ex-options-20261119/proof.json": "decomp/experiments/vcl-combo-ex-options-20261119/verify.py",
+    "decomp/experiments/vcl-combo-list-window-20261120/proof.json": "decomp/experiments/vcl-combo-list-window-20261120/verify.py",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json": "decomp/experiments/vcl-common-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py",
@@ -937,6 +938,7 @@
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json",
     "decomp/experiments/vcl-click-20261118/proof.json",
     "decomp/experiments/vcl-combo-ex-options-20261119/proof.json",
+    "decomp/experiments/vcl-combo-list-window-20261120/proof.json",
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
@@ -32607,6 +32609,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-combo-list-window-20261120/proof.json",
+        "recovered/project.json:set516"
+      ],
+      "ranges": [
+        [
+          4628176,
+          4628422
+        ]
+      ],
+      "va": 4628176
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-published-accessors-20261119/proof.json",
         "recovered/project.json:set443"
       ],
@@ -32982,6 +32998,20 @@
       "va": 4631244
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-combo-list-window-20261120/proof.json",
+        "recovered/project.json:set516"
+      ],
+      "ranges": [
+        [
+          4631280,
+          4631368
+        ]
+      ],
+      "va": 4631280
+    },
+    {
       "indexed_ranges": [
         [
           4631380,
@@ -33202,6 +33232,39 @@
         ]
       ],
       "va": 4634016
+    },
+    {
+      "indexed_ranges": [
+        [
+          4634028,
+          4634034
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-combo-list-window-20261120/proof.json",
+        "recovered/project.json:set516"
+      ],
+      "ranges": [
+        [
+          4634028,
+          4634034
+        ]
+      ],
+      "va": 4634028
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-combo-list-window-20261120/proof.json",
+        "recovered/project.json:set516"
+      ],
+      "ranges": [
+        [
+          4634036,
+          4634603
+        ]
+      ],
+      "va": 4634036
     },
     {
       "indexed_ranges": [],
@@ -34558,6 +34621,20 @@
         ]
       ],
       "va": 4641624
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-combo-list-window-20261120/proof.json",
+        "recovered/project.json:set516"
+      ],
+      "ranges": [
+        [
+          4641748,
+          4641847
+        ]
+      ],
+      "va": 4641748
     },
     {
       "indexed_ranges": [],
@@ -235667,11 +235744,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.66705568889965,
-    "full_proved_bytes": 1287102,
-    "indexed_bytes": 1188924,
-    "outside_index_bytes": 98178,
-    "unique_bodies": 12639,
-    "unique_indexed_bodies": 11594
+    "byte_percentage": 39.667255871866885,
+    "full_proved_bytes": 1288108,
+    "indexed_bytes": 1188930,
+    "outside_index_bytes": 99178,
+    "unique_bodies": 12644,
+    "unique_indexed_bodies": 11595
   }
 }

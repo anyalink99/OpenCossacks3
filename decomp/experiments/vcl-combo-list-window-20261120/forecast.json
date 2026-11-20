@@ -1,0 +1,215 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4738452,
+      "declaration": "procedure TCustomComboBox.WMPaint(var Message: TWMPaint);",
+      "dispatch": {
+        "cls": "TCustomComboBox",
+        "kind": "DMT",
+        "slot": 15
+      },
+      "native_bound": 4634603,
+      "native_chunks": [],
+      "native_sha256": "d993ff80c29744bf6487f7d5fe416b56014da0e621fcceb9ce919e0f61a0488c",
+      "open_bindings": [
+        {
+          "compiled": 4856632,
+          "compiled_names": [
+            "Controls.TWinControl.WMPaint"
+          ],
+          "kind": "relative_branch",
+          "native": 4785332,
+          "native_names": [],
+          "offset": 14
+        },
+        {
+          "compiled": 4815604,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4744676,
+          "native_names": [],
+          "offset": 34
+        },
+        {
+          "compiled": 5001284,
+          "compiled_names": [
+            "StdCtrls.EdgeStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386860,
+          "native_names": [],
+          "offset": 378
+        },
+        {
+          "compiled": 5001300,
+          "compiled_names": [
+            "StdCtrls.Ctl3DStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386876,
+          "native_names": [],
+          "offset": 393
+        },
+        {
+          "compiled": 5001252,
+          "compiled_names": [
+            "StdCtrls.InnerStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386828,
+          "native_names": [],
+          "offset": 414
+        },
+        {
+          "compiled": 5001268,
+          "compiled_names": [
+            "StdCtrls.OuterStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386844,
+          "native_names": [],
+          "offset": 429
+        }
+      ],
+      "size": 567,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomComboBox.WMPaint",
+      "va": 4634036
+    },
+    {
+      "compiled_va": 4746964,
+      "declaration": "procedure TCustomListBox.WndProc(var Message: TMessage);",
+      "dispatch": {
+        "cls": "TCustomListBox",
+        "kind": "VMT",
+        "slot": 116
+      },
+      "native_bound": 4641847,
+      "native_chunks": [],
+      "native_sha256": "73889d60f85752721f02a6d98f9dcc7bba9ba29b7461fa74f20dfc1a7259776b",
+      "open_bindings": [
+        {
+          "compiled": 4747064,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4641848,
+          "native_names": [],
+          "offset": 63
+        }
+      ],
+      "size": 99,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomListBox.WndProc",
+      "va": 4641748
+    },
+    {
+      "compiled_va": 4735696,
+      "declaration": "procedure TCustomComboBox.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TCustomComboBox",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4631368,
+      "native_chunks": [],
+      "native_sha256": "d8898a71896f27daac25772695411508d4c70672932bc242a6fd9b47318d4fb4",
+      "open_bindings": [
+        {
+          "compiled": 4735784,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4631368,
+          "native_names": [],
+          "offset": 16
+        },
+        {
+          "compiled": 5001212,
+          "compiled_names": [
+            "StdCtrls.ComboBoxStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386788,
+          "native_names": [],
+          "offset": 48
+        },
+        {
+          "compiled": 5001244,
+          "compiled_names": [
+            "StdCtrls.Sorts"
+          ],
+          "kind": "image_memory",
+          "native": 9386820,
+          "native_names": [],
+          "offset": 63
+        },
+        {
+          "compiled": 5001232,
+          "compiled_names": [
+            "StdCtrls.CharCases"
+          ],
+          "kind": "image_memory",
+          "native": 9386808,
+          "native_names": [],
+          "offset": 78
+        }
+      ],
+      "size": 88,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomComboBox.CreateParams",
+      "va": 4631280
+    },
+    {
+      "compiled_va": 4738444,
+      "declaration": "function TCustomComboBox.GetItemsClass: TCustomComboBoxStringsClass;",
+      "dispatch": {
+        "cls": "TCustomComboBox",
+        "kind": "VMT",
+        "slot": 248
+      },
+      "native_bound": 4634034,
+      "native_chunks": [
+        {
+          "end": 4634034,
+          "start": 4634028
+        }
+      ],
+      "native_sha256": "d2e1a89985dd91608f90d8a3ac46b2c9987d28ee3881ff91c15c51f490db5722",
+      "open_bindings": [
+        {
+          "compiled": 4723192,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4618436,
+          "native_names": [],
+          "offset": 1
+        }
+      ],
+      "size": 6,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomComboBox.GetItemsClass",
+      "va": 4634028
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4732708,
+      "declaration": "procedure TCustomCombo.EditWndProc(var Message: TMessage);",
+      "native_bound": 4628422,
+      "native_chunks": [],
+      "native_sha256": "2a3dacd7238df32159b3eb79d3277e827cca9f24bece31cbd2bc54b2a592e6f3",
+      "open_bindings": [
+        {
+          "compiled": 5003044,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421412,
+          "native_names": [],
+          "offset": 209
+        }
+      ],
+      "size": 246,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCombo.EditWndProc",
+      "va": 4628176
+    }
+  ]
+}
