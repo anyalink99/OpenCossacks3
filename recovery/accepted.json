@@ -486,6 +486,7 @@
     "decomp/experiments/vcl-menu-handle-rebuild-20261119/proof.json": "decomp/experiments/vcl-menu-handle-rebuild-20261119/verify.py",
     "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json": "decomp/experiments/vcl-menu-inherited-flags-20261119/verify.py",
     "decomp/experiments/vcl-menu-item-ownership-20261119/proof.json": "decomp/experiments/vcl-menu-item-ownership-20261119/verify.py",
+    "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json": "decomp/experiments/vcl-menu-item-rendering-20261120/verify.py",
     "decomp/experiments/vcl-menu-lookup-context-20261119/proof.json": "decomp/experiments/vcl-menu-lookup-context-20261119/verify.py",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json": "decomp/experiments/vcl-menu-property-data-20261119/verify.py",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json": "decomp/experiments/vcl-menu-published-accessors-20261119/verify.py",
@@ -1021,6 +1022,7 @@
     "decomp/experiments/vcl-menu-handle-rebuild-20261119/proof.json",
     "decomp/experiments/vcl-menu-inherited-flags-20261119/proof.json",
     "decomp/experiments/vcl-menu-item-ownership-20261119/proof.json",
+    "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
     "decomp/experiments/vcl-menu-lookup-context-20261119/proof.json",
     "decomp/experiments/vcl-menu-property-data-20261119/proof.json",
     "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json",
@@ -43553,6 +43555,39 @@
       "va": 4723432
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4723600,
+          4723779
+        ]
+      ],
+      "va": 4723600
+    },
+    {
+      "indexed_ranges": [
+        [
+          4723780,
+          4724383
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4723780,
+          4724397
+        ]
+      ],
+      "va": 4723780
+    },
+    {
       "indexed_ranges": [
         [
           4724452,
@@ -43705,6 +43740,25 @@
       "va": 4725152
     },
     {
+      "indexed_ranges": [
+        [
+          4725220,
+          4725704
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4725220,
+          4725720
+        ]
+      ],
+      "va": 4725220
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
@@ -43774,6 +43828,25 @@
         ]
       ],
       "va": 4730888
+    },
+    {
+      "indexed_ranges": [
+        [
+          4730964,
+          4731446
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4730964,
+          4731462
+        ]
+      ],
+      "va": 4730964
     },
     {
       "indexed_ranges": [],
@@ -44020,6 +44093,34 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4732008,
+          4732032
+        ]
+      ],
+      "va": 4732008
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4732032,
+          4732102
+        ]
+      ],
+      "va": 4732032
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set419"
       ],
@@ -44158,6 +44259,20 @@
         ]
       ],
       "va": 4732772
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4732796,
+          4732823
+        ]
+      ],
+      "va": 4732796
     },
     {
       "indexed_ranges": [
@@ -44300,6 +44415,20 @@
         ]
       ],
       "va": 4733268
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4733288,
+          4733370
+        ]
+      ],
+      "va": 4733288
     },
     {
       "indexed_ranges": [
@@ -44575,6 +44704,20 @@
         ]
       ],
       "va": 4734248
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-menu-item-rendering-20261120/proof.json",
+        "recovered/project.json:set523"
+      ],
+      "ranges": [
+        [
+          4734308,
+          4734319
+        ]
+      ],
+      "va": 4734308
     },
     {
       "indexed_ranges": [
@@ -236717,11 +236860,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.722506370822934,
-    "full_proved_bytes": 1295941,
-    "indexed_bytes": 1190586,
-    "outside_index_bytes": 105355,
-    "unique_bodies": 12708,
-    "unique_indexed_bodies": 11608
+    "byte_percentage": 39.774854216754115,
+    "full_proved_bytes": 1297949,
+    "indexed_bytes": 1192155,
+    "outside_index_bytes": 105794,
+    "unique_bodies": 12717,
+    "unique_indexed_bodies": 11611
   }
 }
