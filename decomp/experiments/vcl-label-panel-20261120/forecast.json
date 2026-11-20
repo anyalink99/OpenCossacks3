@@ -1,0 +1,176 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4443992,
+      "declaration": "procedure TCustomPanel.Paint;",
+      "dispatch": {
+        "cls": "TCustomPanel",
+        "kind": "VMT",
+        "slot": 200
+      },
+      "native_bound": 4475660,
+      "native_chunks": [],
+      "native_sha256": "16f3102732d70e8ff1d8d85817505cfd13f3da247ef67afb38dec4d7fe59394f",
+      "open_bindings": [
+        {
+          "compiled": 4444368,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4475668,
+          "native_names": [],
+          "offset": 230
+        },
+        {
+          "compiled": 4999576,
+          "compiled_names": [
+            "ExtCtrls.Alignments"
+          ],
+          "kind": "image_memory",
+          "native": 9385636,
+          "native_names": [],
+          "offset": 275
+        }
+      ],
+      "size": 368,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TCustomPanel.Paint",
+      "va": 4475292
+    },
+    {
+      "compiled_va": 4725896,
+      "declaration": "procedure TCustomLabel.AdjustBounds;",
+      "dispatch": {
+        "cls": "TCustomLabel",
+        "kind": "DMT",
+        "slot": -57
+      },
+      "native_bound": 4621345,
+      "native_chunks": [],
+      "native_sha256": "d2c2743159ab82ea1a09f4fa7577fb55fe03bbccb3c5b94af4eff85c5dffa25e",
+      "open_bindings": [
+        {
+          "compiled": 5001112,
+          "compiled_names": [
+            "StdCtrls.WordWraps"
+          ],
+          "kind": "image_memory",
+          "native": 9386688,
+          "native_names": [],
+          "offset": 76
+        }
+      ],
+      "size": 205,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomLabel.AdjustBounds",
+      "va": 4621140
+    },
+    {
+      "compiled_va": 4725616,
+      "declaration": "procedure TCustomLabel.Paint;",
+      "dispatch": {
+        "cls": "TCustomLabel",
+        "kind": "VMT",
+        "slot": 140
+      },
+      "native_bound": 4621112,
+      "native_chunks": [],
+      "native_sha256": "4f26095ccc241da10aac63f32780d6b3660e0d2703ef0585e96032796e351f72",
+      "open_bindings": [
+        {
+          "compiled": 5001108,
+          "compiled_names": [
+            "StdCtrls.WordWraps"
+          ],
+          "kind": "image_memory",
+          "native": 9386684,
+          "native_names": [],
+          "offset": 99
+        },
+        {
+          "compiled": 5001100,
+          "compiled_names": [
+            "StdCtrls.Alignments"
+          ],
+          "kind": "image_memory",
+          "native": 9386676,
+          "native_names": [],
+          "offset": 119
+        }
+      ],
+      "size": 252,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomLabel.Paint",
+      "va": 4620860
+    },
+    {
+      "compiled_va": 4443504,
+      "declaration": "procedure TCustomPanel.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TCustomPanel",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4474886,
+      "native_chunks": [],
+      "native_sha256": "5269929ab2b49e10cc403e28bdd7fa0d4f1ee5b51a7d994fed72b77a29ab1608",
+      "open_bindings": [
+        {
+          "compiled": 4999568,
+          "compiled_names": [
+            "ExtCtrls.BorderStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9385628,
+          "native_names": [],
+          "offset": 26
+        },
+        {
+          "compiled": 5003044,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421412,
+          "native_names": [],
+          "offset": 34
+        }
+      ],
+      "size": 82,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TCustomPanel.CreateParams",
+      "va": 4474804
+    },
+    {
+      "compiled_va": 4465004,
+      "declaration": "procedure TBoundLabel.AdjustBounds;",
+      "dispatch": {
+        "cls": "TBoundLabel",
+        "kind": "DMT",
+        "slot": -57
+      },
+      "native_bound": 4479194,
+      "native_chunks": [],
+      "native_sha256": "d6e1c7154b97a35b71b312f79dc52eafbc53adac9a20e2e06b25afbe9bf8dfd8",
+      "open_bindings": [
+        {
+          "compiled": 4433580,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4468420,
+          "native_names": [],
+          "offset": 18
+        },
+        {
+          "compiled": 4433580,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4468420,
+          "native_names": [],
+          "offset": 35
+        }
+      ],
+      "size": 58,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TBoundLabel.AdjustBounds",
+      "va": 4479136
+    }
+  ]
+}

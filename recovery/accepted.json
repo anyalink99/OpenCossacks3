@@ -457,6 +457,7 @@
     "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json": "decomp/experiments/vcl-jpeg-native-callers-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-stream-storage-20261119/proof.json": "decomp/experiments/vcl-jpeg-stream-storage-20261119/verify.py",
     "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json": "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/verify.py",
+    "decomp/experiments/vcl-label-panel-20261120/proof.json": "decomp/experiments/vcl-label-panel-20261120/verify.py",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json": "decomp/experiments/vcl-list-and-docking-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-listbox-text-20261119/proof.json": "decomp/experiments/vcl-listbox-text-20261119/verify.py",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json": "decomp/experiments/vcl-listview-drag-images-20261118/verify.py",
@@ -981,6 +982,7 @@
     "decomp/experiments/vcl-jpeg-native-callers-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-stream-storage-20261119/proof.json",
     "decomp/experiments/vcl-jpeg-vmt-off-index-20261119/proof.json",
+    "decomp/experiments/vcl-label-panel-20261120/proof.json",
     "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-listbox-text-20261119/proof.json",
     "decomp/experiments/vcl-listview-drag-images-20261118/proof.json",
@@ -19159,6 +19161,20 @@
       "va": 4474608
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-label-panel-20261120/proof.json",
+        "recovered/project.json:set512"
+      ],
+      "ranges": [
+        [
+          4474804,
+          4474886
+        ]
+      ],
+      "va": 4474804
+    },
+    {
       "indexed_ranges": [
         [
           4474888,
@@ -19256,6 +19272,20 @@
         ]
       ],
       "va": 4475236
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-label-panel-20261120/proof.json",
+        "recovered/project.json:set512"
+      ],
+      "ranges": [
+        [
+          4475292,
+          4475660
+        ]
+      ],
+      "va": 4475292
     },
     {
       "indexed_ranges": [
@@ -19691,6 +19721,20 @@
         ]
       ],
       "va": 4479020
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-label-panel-20261120/proof.json",
+        "recovered/project.json:set512"
+      ],
+      "ranges": [
+        [
+          4479136,
+          4479194
+        ]
+      ],
+      "va": 4479136
     },
     {
       "indexed_ranges": [
@@ -30843,6 +30887,20 @@
       "va": 4620492
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-label-panel-20261120/proof.json",
+        "recovered/project.json:set512"
+      ],
+      "ranges": [
+        [
+          4620860,
+          4621112
+        ]
+      ],
+      "va": 4620860
+    },
+    {
       "indexed_ranges": [
         [
           4621112,
@@ -30860,6 +30918,20 @@
         ]
       ],
       "va": 4621112
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-label-panel-20261120/proof.json",
+        "recovered/project.json:set512"
+      ],
+      "ranges": [
+        [
+          4621140,
+          4621345
+        ]
+      ],
+      "va": 4621140
     },
     {
       "indexed_ranges": [],
@@ -235370,10 +235442,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.6631854848665,
-    "full_proved_bytes": 1284203,
+    "full_proved_bytes": 1285168,
     "indexed_bytes": 1188808,
-    "outside_index_bytes": 95395,
-    "unique_bodies": 12619,
+    "outside_index_bytes": 96360,
+    "unique_bodies": 12624,
     "unique_indexed_bodies": 11592
   }
 }
