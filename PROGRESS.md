@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+20 ноября 2026. Delphi class registration Установлено **1 349 921 / 5 768 048 байт всего EXE (23,403428682%)**. В ledger 13 344 тел и 1 354 743 доказанных байтов Pascal, из них 137 344 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-class-registration-20261120/README.md).
+
 20 ноября 2026. VCL drag parent-window search Установлено **1 349 810 / 5 768 048 байт всего EXE (23,401504287%)**. В ledger 13 343 тел и 1 354 632 доказанных байтов Pascal, из них 137 344 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-vcl-drag-window-20261120/README.md).
 
 20 ноября 2026. VCL captions, combo selection and graphics formats Установлено **1 349 766 / 5 768 048 байт всего EXE (23,400741464%)**. В ledger 13 342 тел и 1 354 588 доказанных байтов Pascal, из них 137 344 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-vcl-dialogs-20261120/README.md).
