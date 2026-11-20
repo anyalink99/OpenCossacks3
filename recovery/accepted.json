@@ -443,6 +443,7 @@
     "decomp/experiments/vcl-event-and-grid-dispatch-20261119/proof.json": "decomp/experiments/vcl-event-and-grid-dispatch-20261119/verify.py",
     "decomp/experiments/vcl-extended-control-layout-20261118/proof.json": "decomp/experiments/vcl-extended-control-layout-20261118/verify.py",
     "decomp/experiments/vcl-extended-dispatch-20261119/proof.json": "decomp/experiments/vcl-extended-dispatch-20261119/verify.py",
+    "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json": "decomp/experiments/vcl-file-find-dialogs-20261120/verify.py",
     "decomp/experiments/vcl-form-dispatch-20261120/proof.json": "decomp/experiments/vcl-form-dispatch-20261120/verify.py",
     "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-form-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-form-lifecycle-persistence-20261120/proof.json": "decomp/experiments/vcl-form-lifecycle-persistence-20261120/verify.py",
@@ -985,6 +986,7 @@
     "decomp/experiments/vcl-event-and-grid-dispatch-20261119/proof.json",
     "decomp/experiments/vcl-extended-control-layout-20261118/proof.json",
     "decomp/experiments/vcl-extended-dispatch-20261119/proof.json",
+    "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
     "decomp/experiments/vcl-form-dispatch-20261120/proof.json",
     "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-form-lifecycle-persistence-20261120/proof.json",
@@ -18595,6 +18597,20 @@
       "va": 4451696
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
+        "recovered/project.json:set530"
+      ],
+      "ranges": [
+        [
+          4451820,
+          4451873
+        ]
+      ],
+      "va": 4451820
+    },
+    {
       "indexed_ranges": [
         [
           4451876,
@@ -18675,6 +18691,34 @@
       "va": 4452272
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
+        "recovered/project.json:set530"
+      ],
+      "ranges": [
+        [
+          4452304,
+          4452364
+        ]
+      ],
+      "va": 4452304
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
+        "recovered/project.json:set530"
+      ],
+      "ranges": [
+        [
+          4452364,
+          4452406
+        ]
+      ],
+      "va": 4452364
+    },
+    {
       "indexed_ranges": [
         [
           4452432,
@@ -18692,6 +18736,25 @@
         ]
       ],
       "va": 4452432
+    },
+    {
+      "indexed_ranges": [
+        [
+          4452512,
+          4453201
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
+        "recovered/project.json:set530"
+      ],
+      "ranges": [
+        [
+          4452512,
+          4453216
+        ]
+      ],
+      "va": 4452512
     },
     {
       "indexed_ranges": [
@@ -18959,6 +19022,34 @@
       "va": 4454596
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
+        "recovered/project.json:set530"
+      ],
+      "ranges": [
+        [
+          4454776,
+          4454912
+        ]
+      ],
+      "va": 4454776
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
+        "recovered/project.json:set530"
+      ],
+      "ranges": [
+        [
+          4455084,
+          4455166
+        ]
+      ],
+      "va": 4455084
+    },
+    {
       "indexed_ranges": [
         [
           4455192,
@@ -18976,6 +19067,20 @@
         ]
       ],
       "va": 4455192
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-file-find-dialogs-20261120/proof.json",
+        "recovered/project.json:set530"
+      ],
+      "ranges": [
+        [
+          4455252,
+          4455455
+        ]
+      ],
+      "va": 4455252
     },
     {
       "indexed_ranges": [],
@@ -237686,11 +237791,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.79343786887882,
-    "full_proved_bytes": 1302712,
-    "indexed_bytes": 1192712,
-    "outside_index_bytes": 110000,
-    "unique_bodies": 12773,
-    "unique_indexed_bodies": 11617
+    "byte_percentage": 39.81642554628264,
+    "full_proved_bytes": 1303992,
+    "indexed_bytes": 1193401,
+    "outside_index_bytes": 110591,
+    "unique_bodies": 12780,
+    "unique_indexed_bodies": 11618
   }
 }
