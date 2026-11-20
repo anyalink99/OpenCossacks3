@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлены четыре Pascal-тела чтения настроек и текста примера SynEdit с нативными строковыми литералами. [Доказательства](../decomp/experiments/synedit-native-registry-20261121/README.md).
+
 21 ноября 2026. Восстановлены конструктор, выбор атрибутов и загрузка настроек подсветчика Pascal. [Доказательства](../decomp/experiments/synedit-highlighter-construction-20261121/README.md).
 
 21 ноября 2026. Восстановлены операции ввода-вывода буфера SynEdit. [Доказательства](../decomp/experiments/synedit-buffer-io-20261121/README.md).
