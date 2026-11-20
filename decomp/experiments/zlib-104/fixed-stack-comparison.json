@@ -1,0 +1,1414 @@
+{
+  "bc50_archive_sha256": "4b11deed8d1266c26744fc38047d68a00a1b6607549a92285deea336e70b7745",
+  "compiler_sha256": "30740914bef525244166b5920cb404f27b3f7ef875c091f1088d8b47ac491ee5",
+  "indy_archive_sha256": "459e8b7c6df3adb208c222452e455c63b0f4c2cc0927414f03a4561ef171658d",
+  "indy_fixed_tree": {
+    "array_displacements": [
+      -1192,
+      -1192
+    ],
+    "body": "558bec81c420fbffff833d1802000000894df48955f88945fc0f8575010000c745ec12020000c78540fbffff0007000033c08d55ec898544fbffff899548fbffff33c98d8558fbffff894df08945e88b55e8c70208000000ff45f08345e804817df0900000007ce78b4df08d848d58fbffff8945e4817df0000100007d198b55e4c70209000000ff45f08345e404817df0000100007ce78b4df08d848d58fbffff8945e0817df0180100007d198b55e0c70207000000ff45f08345e004817df0180100007ce78b4df08d848d58fbffff8945dc817df0200100007d198b55dcc70208000000ff45f08345dc04817df0200100007ce7c7059010000007000000683000000068ac000000689810000068901000008d8d20fbffff518d8558fbffffb901010000ba20010000e899f7ffff33c08d9558fbffff8945f08955d88b4dd8c70105000000ff45f08345d804837df01e7ceac7059410000005000000682801000068a0010000689c10000068941000008d8520fbffff508d8558fbffff33c9ba1e000000e83ef7ffffc70518020000010000008b45fc8b159010000089108b4df8a19410000089018b55f48b0d98100000890a8b45088b159c100000891033c08be55dc20400",
+    "falloc": {
+      "end": 1848,
+      "fixups": {
+        "48": [
+          true,
+          [
+            5
+          ],
+          [
+            "section offset",
+            "_BSS",
+            0
+          ]
+        ]
+      },
+      "sha256": "8aa04f5839a892db47ba6e8137d6a22dfe35e7b3455eb9fa35060426b7f45301",
+      "start": 1792
+    },
+    "falloc_field": 44,
+    "fixups": {
+      "11": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_DATA",
+          536
+        ]
+      ],
+      "247": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4240
+        ]
+      ],
+      "256": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_DATA",
+          48
+        ]
+      ],
+      "261": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_DATA",
+          172
+        ]
+      ],
+      "266": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4248
+        ]
+      ],
+      "271": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4240
+        ]
+      ],
+      "341": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4244
+        ]
+      ],
+      "350": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_DATA",
+          296
+        ]
+      ],
+      "355": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_DATA",
+          416
+        ]
+      ],
+      "360": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4252
+        ]
+      ],
+      "365": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4244
+        ]
+      ],
+      "396": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_DATA",
+          536
+        ]
+      ],
+      "409": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4240
+        ]
+      ],
+      "419": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4244
+        ]
+      ],
+      "430": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4248
+        ]
+      ],
+      "44": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_TEXT",
+          1792
+        ]
+      ],
+      "441": [
+        true,
+        [
+          5
+        ],
+        [
+          "section offset",
+          "_BSS",
+          4252
+        ]
+      ]
+    },
+    "frame_bytes": 1248,
+    "huft_build_calls": {
+      "299": 0,
+      "390": 0
+    },
+    "pointer_step_sites": {
+      "-24": 91,
+      "-28": 138,
+      "-32": 185,
+      "-36": 232,
+      "-40": 329
+    },
+    "trailing_nops": 1
+  },
+  "variants": {
+    "induction": {
+      "adapted_source_sha256": {
+        "deflate.c": "6563b93cbde0061fc59aa02af805e894652b8e158dfe36ad2b308fb808c4b1bc",
+        "inflate.c": "cf632180b0b7ed0afde9a71423b29a04e66518f6b5c603698bddb6b1166bd5c1",
+        "zutil.h": "678c8f227366fc4b1f8c44db77fd61ac1108443d8320fd4417ea915365d745e9"
+      },
+      "comparison": {
+        "built_body_size": 455,
+        "changed_byte_offsets": [
+          44,
+          45,
+          299,
+          390
+        ],
+        "indy_body_size": 455,
+        "match": true,
+        "residual_byte_offsets": []
+      },
+      "fixed_tree": {
+        "array_displacements": [
+          -1192,
+          -1192
+        ],
+        "body": "558bec81c420fbffff833d1802000000894df48955f88945fc0f8575010000c745ec12020000c78540fbfffff506000033c08d55ec898544fbffff899548fbffff33c98d8558fbffff894df08945e88b55e8c70208000000ff45f08345e804817df0900000007ce78b4df08d848d58fbffff8945e4817df0000100007d198b55e4c70209000000ff45f08345e404817df0000100007ce78b4df08d848d58fbffff8945e0817df0180100007d198b55e0c70207000000ff45f08345e004817df0180100007ce78b4df08d848d58fbffff8945dc817df0200100007d198b55dcc70208000000ff45f08345dc04817df0200100007ce7c7059010000007000000683000000068ac000000689810000068901000008d8d20fbffff518d8558fbffffb901010000ba20010000e8a4f7ffff33c08d9558fbffff8945f08955d88b4dd8c70105000000ff45f08345d804837df01e7ceac7059410000005000000682801000068a0010000689c10000068941000008d8520fbffff508d8558fbffff33c9ba1e000000e849f7ffffc70518020000010000008b45fc8b159010000089108b4df8a19410000089018b55f48b0d98100000890a8b45088b159c100000891033c08be55dc20400",
+        "falloc": {
+          "end": 1837,
+          "fixups": {
+            "48": [
+              true,
+              [
+                5
+              ],
+              [
+                "section offset",
+                "_BSS",
+                0
+              ]
+            ]
+          },
+          "sha256": "8aa04f5839a892db47ba6e8137d6a22dfe35e7b3455eb9fa35060426b7f45301",
+          "start": 1781
+        },
+        "falloc_field": 44,
+        "fixups": {
+          "11": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              536
+            ]
+          ],
+          "247": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4240
+            ]
+          ],
+          "256": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              48
+            ]
+          ],
+          "261": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              172
+            ]
+          ],
+          "266": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4248
+            ]
+          ],
+          "271": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4240
+            ]
+          ],
+          "341": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4244
+            ]
+          ],
+          "350": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              296
+            ]
+          ],
+          "355": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              416
+            ]
+          ],
+          "360": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4252
+            ]
+          ],
+          "365": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4244
+            ]
+          ],
+          "396": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              536
+            ]
+          ],
+          "409": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4240
+            ]
+          ],
+          "419": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4244
+            ]
+          ],
+          "430": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4248
+            ]
+          ],
+          "44": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_TEXT",
+              1781
+            ]
+          ],
+          "441": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4252
+            ]
+          ]
+        },
+        "frame_bytes": 1248,
+        "huft_build_calls": {
+          "299": 0,
+          "390": 0
+        },
+        "pointer_step_sites": {
+          "-24": 91,
+          "-28": 138,
+          "-32": 185,
+          "-36": 232,
+          "-40": 329
+        },
+        "trailing_nops": 0
+      },
+      "flags": [
+        "-3",
+        "-a1",
+        "-pr",
+        "-O",
+        "-r-",
+        "-k-",
+        "-d",
+        "-OS",
+        "-Ov"
+      ],
+      "modules": {
+        "inftrees": {
+          "built_size": 2429,
+          "indy_size": 2441,
+          "leading_span_examples": {
+            "built": [
+              [
+                3,
+                "add",
+                "esp, 0xfffffa60"
+              ],
+              [
+                19,
+                "lea",
+                "eax, [ebp - 0xa4]"
+              ],
+              [
+                217,
+                "inc",
+                "dword ptr [ebp + eax*4 - 0xa4]"
+              ],
+              [
+                233,
+                "mov",
+                "edx, dword ptr [ebp - 0xa4]"
+              ],
+              [
+                268,
+                "lea",
+                "eax, [ebp - 0xa0]"
+              ],
+              [
+                337,
+                "lea",
+                "ecx, [ebp - 0x68]"
+              ],
+              [
+                408,
+                "lea",
+                "eax, [ebp + edx*4 - 0xa4]"
+              ],
+              [
+                475,
+                "sub",
+                "eax, dword ptr [ebp + ecx*4 - 0xa4]"
+              ],
+              [
+                505,
+                "add",
+                "dword ptr [ebp + edx*4 - 0xa4], ecx"
+              ],
+              [
+                517,
+                "mov",
+                "dword ptr [ebp - 0x59c], eax"
+              ],
+              [
+                523,
+                "lea",
+                "edx, [ebp - 0xa0]"
+              ],
+              [
+                532,
+                "lea",
+                "ecx, [ebp - 0x598]"
+              ]
+            ],
+            "indy": [
+              [
+                3,
+                "add",
+                "esp, 0xfffffa64"
+              ],
+              [
+                19,
+                "lea",
+                "eax, [ebp - 0xa0]"
+              ],
+              [
+                217,
+                "inc",
+                "dword ptr [ebp + eax*4 - 0xa0]"
+              ],
+              [
+                233,
+                "mov",
+                "edx, dword ptr [ebp - 0xa0]"
+              ],
+              [
+                268,
+                "lea",
+                "eax, [ebp - 0x9c]"
+              ],
+              [
+                337,
+                "lea",
+                "ecx, [ebp - 0x64]"
+              ],
+              [
+                408,
+                "lea",
+                "eax, [ebp + edx*4 - 0xa0]"
+              ],
+              [
+                475,
+                "sub",
+                "eax, dword ptr [ebp + ecx*4 - 0xa0]"
+              ],
+              [
+                505,
+                "add",
+                "dword ptr [ebp + edx*4 - 0xa0], ecx"
+              ],
+              [
+                517,
+                "mov",
+                "dword ptr [ebp - 0x598], eax"
+              ],
+              [
+                523,
+                "lea",
+                "edx, [ebp - 0x9c]"
+              ],
+              [
+                532,
+                "lea",
+                "ecx, [ebp - 0x594]"
+              ]
+            ]
+          },
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                1428
+              ],
+              "first_other_deltas": [
+                5,
+                21,
+                220,
+                235,
+                270,
+                339,
+                411,
+                478,
+                508,
+                519,
+                525,
+                534
+              ],
+              "indy": [
+                0,
+                1428
+              ],
+              "other_delta_bytes": 38,
+              "result": "different"
+            },
+            "@inflate_trees_bits": {
+              "built": [
+                1428,
+                1540
+              ],
+              "first_other_deltas": [
+                19,
+                20,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                32,
+                33
+              ],
+              "indy": [
+                1428,
+                1544
+              ],
+              "other_delta_bytes": 90,
+              "result": "different"
+            },
+            "@inflate_trees_dynamic": {
+              "built": [
+                1540,
+                1837
+              ],
+              "first_other_deltas": [
+                25,
+                26,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37
+              ],
+              "indy": [
+                1544,
+                1848
+              ],
+              "other_delta_bytes": 265,
+              "result": "different"
+            },
+            "@inflate_trees_fixed": {
+              "built": [
+                1837,
+                2292
+              ],
+              "first_other_deltas": [
+                44,
+                45,
+                299,
+                390
+              ],
+              "indy": [
+                1848,
+                2304
+              ],
+              "other_delta_bytes": 4,
+              "result": "different"
+            },
+            "@inflate_trees_free": {
+              "built": [
+                2292,
+                2429
+              ],
+              "first_other_deltas": [],
+              "indy": [
+                2304,
+                2441
+              ],
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "trees": {
+          "built_size": 12227,
+          "indy_size": 12256,
+          "leading_span_examples": {
+            "built": [
+              [
+                696,
+                "call",
+                "0x926"
+              ],
+              [
+                731,
+                "call",
+                "0x2d97"
+              ]
+            ],
+            "indy": [
+              [
+                696,
+                "call",
+                "0x92c"
+              ],
+              [
+                731,
+                "call",
+                "0x2db0"
+              ]
+            ]
+          },
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                772
+              ],
+              "first_other_deltas": [
+                697,
+                732
+              ],
+              "indy": [
+                0,
+                772
+              ],
+              "other_delta_bytes": 2,
+              "result": "different"
+            },
+            "@_tr_align": {
+              "built": [
+                7499,
+                8501
+              ],
+              "first_other_deltas": [
+                477,
+                981
+              ],
+              "indy": [
+                7512,
+                8516
+              ],
+              "other_delta_bytes": 2,
+              "result": "different"
+            },
+            "@_tr_flush_block": {
+              "built": [
+                8501,
+                9328
+              ],
+              "first_other_deltas": [
+                42,
+                59,
+                76,
+                84,
+                165,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177,
+                178
+              ],
+              "indy": [
+                8516,
+                9348
+              ],
+              "other_delta_bytes": 640,
+              "result": "different"
+            },
+            "@_tr_init": {
+              "built": [
+                772,
+                7204
+              ],
+              "first_other_deltas": [
+                153,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167,
+                168,
+                169
+              ],
+              "indy": [
+                772,
+                7216
+              ],
+              "other_delta_bytes": 5953,
+              "result": "different"
+            },
+            "@_tr_stored_block": {
+              "built": [
+                7204,
+                7499
+              ],
+              "first_other_deltas": [
+                285
+              ],
+              "indy": [
+                7216,
+                7512
+              ],
+              "other_delta_bytes": 1,
+              "result": "different"
+            },
+            "@_tr_tally": {
+              "built": [
+                9328,
+                12227
+              ],
+              "first_other_deltas": [
+                391,
+                392,
+                393,
+                394,
+                395,
+                396,
+                397,
+                398,
+                399,
+                400,
+                401,
+                402
+              ],
+              "indy": [
+                9348,
+                12256
+              ],
+              "other_delta_bytes": 2327,
+              "result": "different"
+            }
+          }
+        }
+      },
+      "source_sha256": {
+        "inftrees": "6f817cfe23ecc47d116987e75d0184728b5f3eab040d50d1c81fd35c86b63c15",
+        "trees": "8c0653e9f5ca3fdd7bcb73db610cb6baf27ca83be6c771c68fe8f8206f7e0034"
+      }
+    },
+    "nearest": {
+      "adapted_source_sha256": {
+        "deflate.c": "6563b93cbde0061fc59aa02af805e894652b8e158dfe36ad2b308fb808c4b1bc",
+        "inflate.c": "cf632180b0b7ed0afde9a71423b29a04e66518f6b5c603698bddb6b1166bd5c1",
+        "zutil.h": "678c8f227366fc4b1f8c44db77fd61ac1108443d8320fd4417ea915365d745e9"
+      },
+      "comparison": {
+        "built_body_size": 402,
+        "indy_body_size": 455,
+        "match": false
+      },
+      "fixed_tree": {
+        "array_displacements": [
+          -1172,
+          -1172
+        ],
+        "body": "558bec81c434fbffff833d1802000000894df48955f88945fc0f8541010000c745ec12020000c78554fbffffb006000033c0898558fbffff8d55ec89955cfbffff33c9894df08b45f0c784856cfbffff08000000ff45f0817df0900000007ce6817df0000100007d1a8b55f0c784956cfbffff09000000ff45f0817df0000100007ce6817df0180100007d1a8b4df0c7848d6cfbffff07000000ff45f0817df0180100007ce6817df0200100007d1a8b45f0c784856cfbffff08000000ff45f0817df0200100007ce6c7059010000007000000683000000068ac000000689810000068901000008d9534fbffff528d856cfbffffb901010000ba20010000e815f8ffff33c08945f08b55f0c784956cfbffff05000000ff45f0837df01e7ce9c7059410000005000000682801000068a0010000689c10000068941000008d8d34fbffff518d856cfbffff33c9ba1e000000e8c2f7ffffc7051802000001000000a1901000008b55fc89028b4df8a19410000089018b55f48b0d98100000890a8b45088b159c100000891033c08be55dc20400",
+        "falloc": {
+          "end": 1768,
+          "fixups": {
+            "48": [
+              true,
+              [
+                5
+              ],
+              [
+                "section offset",
+                "_BSS",
+                0
+              ]
+            ]
+          },
+          "sha256": "8aa04f5839a892db47ba6e8137d6a22dfe35e7b3455eb9fa35060426b7f45301",
+          "start": 1712
+        },
+        "falloc_field": 44,
+        "fixups": {
+          "11": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              536
+            ]
+          ],
+          "203": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4240
+            ]
+          ],
+          "212": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              48
+            ]
+          ],
+          "217": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              172
+            ]
+          ],
+          "222": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4248
+            ]
+          ],
+          "227": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4240
+            ]
+          ],
+          "289": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4244
+            ]
+          ],
+          "298": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              296
+            ]
+          ],
+          "303": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              416
+            ]
+          ],
+          "308": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4252
+            ]
+          ],
+          "313": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4244
+            ]
+          ],
+          "344": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_DATA",
+              536
+            ]
+          ],
+          "353": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4240
+            ]
+          ],
+          "366": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4244
+            ]
+          ],
+          "377": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4248
+            ]
+          ],
+          "388": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_BSS",
+              4252
+            ]
+          ],
+          "44": [
+            true,
+            [
+              5
+            ],
+            [
+              "section offset",
+              "_TEXT",
+              1712
+            ]
+          ]
+        },
+        "frame_bytes": 1228,
+        "huft_build_calls": {
+          "255": 0,
+          "338": 0
+        },
+        "pointer_step_sites": {},
+        "trailing_nops": 0
+      },
+      "flags": [
+        "-3",
+        "-a1",
+        "-pr",
+        "-O",
+        "-r-",
+        "-k-",
+        "-d",
+        "-OS"
+      ],
+      "modules": {
+        "inftrees": {
+          "built_size": 2307,
+          "indy_size": 2441,
+          "leading_span_examples": {},
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                1359
+              ],
+              "first_other_deltas": [
+                5,
+                21,
+                220,
+                235,
+                261,
+                268,
+                269,
+                270,
+                271,
+                272,
+                273,
+                274
+              ],
+              "indy": [
+                0,
+                1428
+              ],
+              "other_delta_bytes": 1132,
+              "result": "different"
+            },
+            "@inflate_trees_bits": {
+              "built": [
+                1359,
+                1471
+              ],
+              "first_other_deltas": [
+                19,
+                20,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                32,
+                33
+              ],
+              "indy": [
+                1428,
+                1544
+              ],
+              "other_delta_bytes": 90,
+              "result": "different"
+            },
+            "@inflate_trees_dynamic": {
+              "built": [
+                1471,
+                1768
+              ],
+              "first_other_deltas": [
+                25,
+                26,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37
+              ],
+              "indy": [
+                1544,
+                1848
+              ],
+              "other_delta_bytes": 265,
+              "result": "different"
+            },
+            "@inflate_trees_fixed": {
+              "built": [
+                1768,
+                2170
+              ],
+              "first_other_deltas": [
+                5,
+                27,
+                40,
+                44,
+                45,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56
+              ],
+              "indy": [
+                1848,
+                2304
+              ],
+              "other_delta_bytes": 390,
+              "result": "different"
+            },
+            "@inflate_trees_free": {
+              "built": [
+                2170,
+                2307
+              ],
+              "first_other_deltas": [],
+              "indy": [
+                2304,
+                2441
+              ],
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "trees": {
+          "built_size": 11782,
+          "indy_size": 12256,
+          "leading_span_examples": {},
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                567
+              ],
+              "first_other_deltas": [
+                2,
+                12,
+                28,
+                29,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38
+              ],
+              "indy": [
+                0,
+                772
+              ],
+              "other_delta_bytes": 724,
+              "result": "different"
+            },
+            "@_tr_align": {
+              "built": [
+                7111,
+                8113
+              ],
+              "first_other_deltas": [
+                477,
+                981
+              ],
+              "indy": [
+                7512,
+                8516
+              ],
+              "other_delta_bytes": 2,
+              "result": "different"
+            },
+            "@_tr_flush_block": {
+              "built": [
+                8113,
+                8940
+              ],
+              "first_other_deltas": [
+                42,
+                59,
+                76,
+                84,
+                85,
+                165,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177
+              ],
+              "indy": [
+                8516,
+                9348
+              ],
+              "other_delta_bytes": 641,
+              "result": "different"
+            },
+            "@_tr_init": {
+              "built": [
+                567,
+                6816
+              ],
+              "first_other_deltas": [
+                5,
+                6,
+                153,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167
+              ],
+              "indy": [
+                772,
+                7216
+              ],
+              "other_delta_bytes": 5910,
+              "result": "different"
+            },
+            "@_tr_stored_block": {
+              "built": [
+                6816,
+                7111
+              ],
+              "first_other_deltas": [
+                285
+              ],
+              "indy": [
+                7216,
+                7512
+              ],
+              "other_delta_bytes": 1,
+              "result": "different"
+            },
+            "@_tr_tally": {
+              "built": [
+                8940,
+                11782
+              ],
+              "first_other_deltas": [
+                2,
+                191,
+                210,
+                252,
+                255,
+                256,
+                257,
+                258,
+                259,
+                260,
+                261,
+                262
+              ],
+              "indy": [
+                9348,
+                12256
+              ],
+              "other_delta_bytes": 2546,
+              "result": "different"
+            }
+          }
+        }
+      },
+      "source_sha256": {
+        "inftrees": "6f817cfe23ecc47d116987e75d0184728b5f3eab040d50d1c81fd35c86b63c15",
+        "trees": "8c0653e9f5ca3fdd7bcb73db610cb6baf27ca83be6c771c68fe8f8206f7e0034"
+      }
+    }
+  },
+  "zlib_archive_sha256": "0f1f1d1f16bd076253998cb6b6bf98dae1d19171dd2c42c886bc8f6d6bf437bd"
+}
