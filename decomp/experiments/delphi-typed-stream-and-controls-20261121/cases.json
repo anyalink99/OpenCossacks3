@@ -1,0 +1,410 @@
+{
+  "base": "2f35879117b4b66cff85c1a5fa26e8d33e6f7175",
+  "carriers": {
+    "pascal-fast-tnt-112": {
+      "address_witnesses": [
+        {
+          "compiled": 4665836,
+          "native": 9262844,
+          "witness": {
+            "archive": "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+            "compiled_owner": 4698316,
+            "compiled_sha256": "2ecd6e6dcd9df1aeb9ea6051ab09632dc942345484b77db308e691b7cfc2f9aa",
+            "kind": "accepted_exact_body_replayed_on_current_carrier",
+            "native_sha256": "fd94b8025b33099c919ea791070780ad374f11e1ab2610940c1a866723e97536",
+            "offset": 78,
+            "owner": 9295324,
+            "symbol": "TntStdCtrls.TntCombo_BeforeInherited_DestroyWnd",
+            "width": 0
+          }
+        },
+        {
+          "compiled": 4689196,
+          "native": 9286204,
+          "witness": {
+            "compiled_cell": 4689196,
+            "compiled_class": {
+              "header_sha256": "66e9658b0a61dfb066961d0633c78f9618b5ac185158662ab03b1839b10394b8",
+              "instance_size": 32,
+              "name": "TTntListBoxStrings",
+              "vmt": 4689272
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9286204,
+            "native_class": {
+              "header_sha256": "5625c9e149e7518ca7301c516fac5d85b6950e2783709c2745daaa0f39e64d5a",
+              "instance_size": 32,
+              "name": "TTntListBoxStrings",
+              "vmt": 9286280
+            },
+            "native_unit": "TntStdCtrls",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4703000,
+          "native": 9300008,
+          "witness": {
+            "kind": "accepted_exact_setter_abi",
+            "sha256": "dbc9bad245f863b2ab1584ac24741604cd4b25f7105c3979aa8dd5e34a476343",
+            "size": 4,
+            "symbol": "TntStdCtrls.TTntListBoxStrings.SetListBox"
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/fast-tnt-112/proof.json",
+        "decomp/experiments/fast-tnt-118/proof.json",
+        "decomp/experiments/fast-tnt-122/proof.json",
+        "decomp/experiments/fast-tnt-125/proof.json",
+        "decomp/experiments/fast-tnt-131/proof.json",
+        "decomp/experiments/ui-unicode-20261116c/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "27263ab6027502e0090162fd2397a89bd3cff98eb81c6a300ec5cce880f8a266",
+          "names": [
+            "tntstdctrls.ttntcustomlistbox.create"
+          ],
+          "native_sha256": "c745b402a78b948e06efa96f71a25e12d1607d44c7587acfd597e38467f27741",
+          "native_top": 9303216,
+          "size": 91,
+          "va": 9303124
+        }
+      ],
+      "folder": "p-fast-tnt-11",
+      "producer": {
+        ".dll": "a659dac498b7de460ab75fc4b316e58b2f43771de41e2b4dafa928a30ef03ecb",
+        ".map": "896bda4392d2f74a720a86ec9d86b280f314409d543051c14340b15b1e450045"
+      },
+      "seed": "fast-tnt-112",
+      "serial": 2,
+      "units": [
+        "tntactnlist",
+        "tntbuttons",
+        "tntclasses",
+        "tntcomctrls",
+        "tntcontrols",
+        "tntdialogs",
+        "tntextctrls",
+        "tntextdlgs",
+        "tntforms",
+        "tntgraphics",
+        "tntimglist",
+        "tntmenus",
+        "tntstdctrls",
+        "tntsystem",
+        "tntsysutils",
+        "tntwidestrutils"
+      ]
+    },
+    "pascal-vcl-142": {
+      "address_witnesses": [
+        {
+          "compiled": 4287688,
+          "native": 4336088,
+          "witness": {
+            "compiled_cell": 4287688,
+            "compiled_class": {
+              "header_sha256": "5111b65c8b0ef153ddf07999e994b60f59a75d29dea3c49066477df1d2a527a7",
+              "instance_size": 48,
+              "name": "TStringList",
+              "vmt": 4287764
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4336088,
+            "native_class": {
+              "header_sha256": "f2e5c7c877a6a625252840ddf21695720c384e2a17ca3b4dda134f6e8a8fe57e",
+              "instance_size": 48,
+              "name": "TStringList",
+              "vmt": 4336164
+            },
+            "native_unit": "Classes",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4378264,
+          "native": 4433084,
+          "witness": {
+            "compiled_cell": 4378264,
+            "compiled_class": {
+              "header_sha256": "93f6cd82bc9b0a6a88cf678cb05b672a3e23649777e01fa5541996c58836b60b",
+              "instance_size": 24,
+              "name": "TComponentList",
+              "vmt": 4378340
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4433084,
+            "native_class": {
+              "header_sha256": "6aa925feeb20b9d4536d0f4d8bf2bbb97be6b029357c3a09e6595b015e53690c",
+              "instance_size": 24,
+              "name": "TComponentList",
+              "vmt": 4433160
+            },
+            "native_unit": null,
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4879712,
+          "native": 4808280,
+          "witness": {
+            "archive": "decomp/experiments/vcl-dock-tree-20261120/proof.json",
+            "compiled_owner": 4879712,
+            "compiled_sha256": "f03f14a3be7c2357b1c5b0659ea3a18f442441a06cbb1456bd9878350de9acda",
+            "kind": "accepted_exact_body_replayed_on_current_carrier",
+            "native_sha256": "5b5d5cdedb982c8e0535bd17dabfdae303d84fc875bd940a51d7ea9b4076ea8d",
+            "owner": 4808280,
+            "symbol": "Controls.DoSaveZone"
+          }
+        },
+        {
+          "compiled": 4800896,
+          "native": 4695756,
+          "witness": {
+            "kind": "source_pascal_nul_literal",
+            "symbol": "KbLayoutRegkeyFmt",
+            "value": "System\\CurrentControlSet\\Control\\Keyboard Layouts\\%.8x",
+            "width": 55
+          }
+        },
+        {
+          "compiled": 4800952,
+          "native": 4695812,
+          "witness": {
+            "kind": "source_pascal_nul_literal",
+            "symbol": "KbLayoutRegSubkey",
+            "value": "layout text",
+            "width": 12
+          }
+        },
+        {
+          "compiled": 4378640,
+          "native": 4433460,
+          "witness": {
+            "archive": "decomp/experiments/rtl-container-event-constructors-20261120/proof.json",
+            "compiled_sha256": "49bf25d925436f24957786c235337279fe4b53beca723df131c65c1d5c623c1e",
+            "kind": "accepted_constructor_fresh_replay",
+            "native_sha256": "1412149eb5fb0797efab91ca7aecb4bca1227553c134fc8ee3cee275114fb052",
+            "patches": [
+              {
+                "access_width": 0,
+                "compiled_target": 4378658,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "08",
+                "native_target": 4433478,
+                "offset": 9,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4208004,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "a6a2fcff",
+                "native_target": 4212972,
+                "offset": 14,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4207088,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "ee9efcff",
+                "native_target": 4212036,
+                "offset": 30,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4378700,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "0f",
+                "native_target": 4433520,
+                "offset": 44,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4208092,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "dea2fcff",
+                "native_target": 4213060,
+                "offset": 46,
+                "relative": true,
+                "width": 4
+              }
+            ],
+            "size": 67,
+            "symbol": "Contnrs.TObjectList.Create"
+          }
+        },
+        {
+          "compiled": 5002072,
+          "native": 9387892,
+          "witness": {
+            "data": "ffffffff",
+            "kind": "paired_typed_dock_stream_sentinel",
+            "observations": [
+              [
+                {
+                  "offset": 240,
+                  "opcode": "3b05"
+                }
+              ],
+              [
+                {
+                  "offset": 240,
+                  "opcode": "3b05"
+                }
+              ]
+            ],
+            "readers": [
+              4876780,
+              4805348
+            ],
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/official-vcl-142/proof.json",
+        "decomp/experiments/terra-vcl-20261116-c/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "75d52a7ae8f8c983e190a1e073a67a300e85bab290eec8a29dada27b3ef5afca",
+          "names": [
+            "forms.tscreen.getimes"
+          ],
+          "native_sha256": "bbcf6facedc55ed55d0a49cfe2c9618e6316a1927839adedb71debcaebd40e60",
+          "native_top": 4695824,
+          "size": 441,
+          "va": 4695312
+        },
+        {
+          "compiled_sha256": "8943d49cd31a986dfbfbee2312029e53d0a0f00173aa9012f502830d5ca277a4",
+          "names": [
+            "appevnts.tmulticaster.create"
+          ],
+          "native_sha256": "aea7351c8d53d97bf918ab5b7519e9bec541f49b433bf777f6487506fc0d2670",
+          "native_top": 9243324,
+          "size": 373,
+          "va": 9242948
+        },
+        {
+          "compiled_sha256": "c3078205a2350ce66da788c93fbe63f266915fa32a2317ae0e6c2e682fcb266d",
+          "names": [
+            "controls.tdocktree.savetostream"
+          ],
+          "native_sha256": "d2e8928b6f182c3fcd728fec733691c8c6c038cb15dadbca4233dcd22391a68b",
+          "native_top": 4808796,
+          "size": 327,
+          "va": 4808468
+        }
+      ],
+      "folder": "p-vcl-142",
+      "producer": {
+        ".dll": "0d97a829379e819a229b273711c0deb8a074f3df1b76667bf3ff83c4823964d3",
+        ".map": "4a40e5be53f59c9872421fbaed03c9092aab7629077cab3e9ed4e29844dd41cb"
+      },
+      "seed": "official-vcl-142",
+      "serial": 1,
+      "units": [
+        "appevnts",
+        "buttons",
+        "comctrls",
+        "controls",
+        "dialogs",
+        "extctrls",
+        "extdlgs",
+        "forms",
+        "graphics",
+        "grids",
+        "mask",
+        "multimon",
+        "oleserver",
+        "stdctrls",
+        "syncobjs",
+        "themes",
+        "uxtheme",
+        "winhelpviewer"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "231364b5749e9e30d93306b4b31d94418ce7df821d69b8b5f1b78bf318af8324",
+  "manifest_sha256": "5fd60ecb6327bb6c03b1b6071733d7727cbed42aa01d1942f4840e272baf96ed",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}

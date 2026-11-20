@@ -1,0 +1,34 @@
+{
+  "pascal-fast-tnt-112": {
+    "checked": 1,
+    "failures": [],
+    "outcomes": [
+      {
+        "size": 91,
+        "symbol": "TntStdCtrls.TTntCustomListBox.Create",
+        "va": 9303124
+      }
+    ]
+  },
+  "pascal-vcl-142": {
+    "checked": 3,
+    "failures": [],
+    "outcomes": [
+      {
+        "size": 441,
+        "symbol": "Forms.TScreen.GetImes",
+        "va": 4695312
+      },
+      {
+        "size": 373,
+        "symbol": "AppEvnts.TMultiCaster.Create",
+        "va": 9242948
+      },
+      {
+        "size": 327,
+        "symbol": "Controls.TDockTree.SaveToStream",
+        "va": 4808468
+      }
+    ]
+  }
+}

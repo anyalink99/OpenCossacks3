@@ -89,6 +89,7 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
+    "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -742,6 +743,7 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
+    "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -48375,6 +48377,29 @@
     {
       "indexed_ranges": [
         [
+          4695312,
+          4695671
+        ],
+        [
+          4695678,
+          4695739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
+        "recovered/project.json:set649"
+      ],
+      "ranges": [
+        [
+          4695312,
+          4695753
+        ]
+      ],
+      "va": 4695312
+    },
+    {
+      "indexed_ranges": [
+        [
           4695824,
           4695850
         ]
@@ -63766,6 +63791,20 @@
         ]
       ],
       "va": 4808280
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
+        "recovered/project.json:set649"
+      ],
+      "ranges": [
+        [
+          4808468,
+          4808795
+        ]
+      ],
+      "va": 4808468
     },
     {
       "indexed_ranges": [
@@ -241720,6 +241759,25 @@
       "va": 9242912
     },
     {
+      "indexed_ranges": [
+        [
+          9242948,
+          9243321
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
+        "recovered/project.json:set649"
+      ],
+      "ranges": [
+        [
+          9242948,
+          9243321
+        ]
+      ],
+      "va": 9242948
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-app-multicast-20261120/proof.json",
@@ -247713,6 +247771,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
+        "recovered/project.json:set648"
+      ],
+      "ranges": [
+        [
+          9303124,
+          9303215
+        ]
+      ],
+      "va": 9303124
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
         "recovered/project.json:set348"
       ],
@@ -252158,11 +252230,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.23725752003998,
-    "full_proved_bytes": 1385072,
-    "indexed_bytes": 1235987,
-    "outside_index_bytes": 149085,
-    "unique_bodies": 13639,
-    "unique_indexed_bodies": 12015
+    "byte_percentage": 41.26371503554249,
+    "full_proved_bytes": 1386304,
+    "indexed_bytes": 1236780,
+    "outside_index_bytes": 149524,
+    "unique_bodies": 13643,
+    "unique_indexed_bodies": 12017
   }
 }
