@@ -203,14 +203,19 @@ def semantic_owners(owners, api, registrars, prior, supplemental):
                 basis = 'IDR: ' + unit + '.' + parts[1]
         for p in r['ranges']:
             records.append((p['start'], p['end'], key, basis, va, name))
+    catalog_ranges = defaultdict(list)
+    for lo, hi, _, _, owner, _ in records:
+        catalog_ranges[owner].append((lo, hi))
     for record in supplemental:
-        lo = record[0]
-        if lo not in bounded:
-            bounded.add(record[4])
-            records.append(record)
+        lo, hi, _, _, owner, _ = record
+        if any(start <= lo < hi <= end for start, end in catalog_ranges[owner]):
+            continue
+        bounded.add(owner)
+        records.append(record)
     records.sort()
-    if any(a[1] > b[0] for a, b in zip(records, records[1:])):
-        raise ValueError('Overlapping catalog ownership')
+    for left, right in zip(records, records[1:]):
+        if left[1] > right[0]:
+            raise ValueError(f'Overlapping catalog ownership: {left[0]:#x} and {right[0]:#x}')
     return records, bounded
 
 

@@ -173,19 +173,155 @@
       "before": null
     },
     "decomp/experiments/semantic-coverage-map/README.md": {
-      "after": "ae13baae9e782896b054a04cafc090f5e01949cc",
-      "before": "2d8b6d59845143feab3e2ac7a5e832ccfa559411"
+      "after": "3206cff9d5fdf6ca1379b9e9aba81fbb62c53464",
+      "before": "ae13baae9e782896b054a04cafc090f5e01949cc"
+    },
+    "decomp/experiments/semantic-coverage-map/audit_bounded.py": {
+      "after": "e930b36f87cf339f9e3d652d3293e793f00e73cf",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/audit_followup.py": {
+      "after": "74f820b1357f8341c0ae29062a168b1018d5d623",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/audit_open.py": {
+      "after": "34351725ec438569384790f9c4f477238deef311",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/audit_open_refinement.py": {
+      "after": "800286478b1ce04abef934b7af5ca9e4c79004ba",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/audit_refinement.py": {
+      "after": "4e7dadc59b0e6741859bb6131caaca90f4f3b5d0",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/audit_residual.py": {
+      "after": "509f96f0e0d2a7d14827cc5d38e39263e66579f9",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/audit_unknown.py": {
+      "after": "d812cacfb549ac5f5106754aef4c3fcc60decedd",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/bounded_domains.py": {
+      "after": "eb9022ed8cced543b3fef9c24e93d9091d2632aa",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/bounded_receivers.py": {
+      "after": "c8d3da3f099da876638619e32d997d52149d8c33",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/bounded_signatures.py": {
+      "after": "9bc81c2eb9d489bdcd3107034a2e5351b94dd72b",
+      "before": null
     },
     "decomp/experiments/semantic-coverage-map/build.py": {
-      "after": "3805a55c8a62b70ef224a97b5405f63f2cc0e777",
+      "after": "1f89fd6eacdd01c8b89ad94644c94badc8322abf",
       "before": "80e2b24f0d120bd44bab3e73abde66a826185f73"
     },
+    "decomp/experiments/semantic-coverage-map/dcu_domains.py": {
+      "after": "b88dd21369523f574da6bfe91e1aaa20447cee98",
+      "before": null
+    },
     "decomp/experiments/semantic-coverage-map/map.html": {
-      "after": "86272d85807fd6e430de86acc88b97c2729d7321",
-      "before": "508ceab41cf28f947510e68ad8a330e12a02db7c"
+      "after": "50ce430d2a2683e6bdfdcc4ca8def20c48291641",
+      "before": "86272d85807fd6e430de86acc88b97c2729d7321"
+    },
+    "decomp/experiments/semantic-coverage-map/native_domains.py": {
+      "after": "73d618b8c102b66961bf3b36002ee10fb2a97d4d",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/open_cfg.py": {
+      "after": "2ed7a621317b38268b1c9c02b59976181436c13c",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/open_layout.py": {
+      "after": "c4db846e9a42fcb7d83371fe5b483c60168e5a6c",
+      "before": null
     },
     "decomp/experiments/semantic-coverage-map/preview.py": {
-      "after": "a6573d169345e6051bc2e3294815697218c6f242",
+      "after": "1ec687cf19a067d8f930be3f9a5acfe101fd3259",
+      "before": "a6573d169345e6051bc2e3294815697218c6f242"
+    },
+    "decomp/experiments/semantic-coverage-map/refinement_domains.py": {
+      "after": "fd6412fb38abdabe4e545740f212a01d3e5589e6",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/refinement_layout.py": {
+      "after": "81ad8ab5071386448e9df7e796cc5df2e12b7e0b",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual-bounded-native.json": {
+      "after": "b9d8e19a86f2a8897a3f02b72563139c75ec0e39",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual-followup-native.json": {
+      "after": "eef88e1fc0a825a5e1c410b6ebab59c1777b6cc6",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual-native.json": {
+      "after": "ff2dfff3a1c1244a361dba70b84e40ede1f90fc2",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual-open-native.json": {
+      "after": "23ba36beb21c9a2f02fa3220bad367b7dd44b81e",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual-open-refinement-native.json": {
+      "after": "d546478286d7cbd8c16fda7e0590bade0d2269f5",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual-refinement-native.json": {
+      "after": "6119eed3a57fc0c064e36c7dca75eb6263acee0d",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_bind.py": {
+      "after": "435116d6b708adb232075f99d68157645323bea6",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_cfg.py": {
+      "after": "7b0ebc64ee679045ce7be0c665dba3e9aae021ab",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_image.py": {
+      "after": "2040f5a018dd0136d364ead337ea953b120e7b88",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_layout.py": {
+      "after": "c7e4e9c1390cf717b2f1fdda71fe09cf37cdf30b",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_operands.py": {
+      "after": "7ef20ce598ca363bbf9c227d813dd52215c8babc",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_seh.py": {
+      "after": "0ffca5e5bd55d46476d197ca6af352e8444d8e2e",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_structures.py": {
+      "after": "a140f49af16e2adc8128682bb01495696845e874",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/residual_units.py": {
+      "after": "d8c8bb4b8b0c9192f2fa15d328935e911370073b",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/rtti_unknown.py": {
+      "after": "7e22e98dc962d2bc09dd1f5ae3543427ff09b58c",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/terrain-borders-native.json": {
+      "after": "24f54af28ee79b837a09d1ff5b8122907b98de23",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/unknown-batch-native.json": {
+      "after": "e5c560971c87424dc7b45bb0a14610502e6a8fa1",
+      "before": null
+    },
+    "decomp/experiments/semantic-coverage-map/verify_terrain_borders.py": {
+      "after": "0d7c1aa92898d62079ab6d2c20625aaef1ffb781",
       "before": null
     },
     "decomp/experiments/validation-phase-timings/test_phases.py": {
@@ -233,8 +369,8 @@
       "before": "d9559869f1eb304d71eff923431dd7ef76782aa2"
     },
     "docs/recovery-progress-history/plot.py": {
-      "after": "374848bc486263542f3925428a4f48d11312d70f",
-      "before": null
+      "after": "a4d871cc704ecc0846c98a4ce632dac29401e629",
+      "before": "374848bc486263542f3925428a4f48d11312d70f"
     },
     "recovery/knowledge.json": {
       "after": "dc27811e0646ca4b59b52b0ebfd55a5600defc73",
