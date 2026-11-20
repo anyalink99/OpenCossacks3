@@ -51,6 +51,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/classes-geometry-20261118/proof.json": "decomp/experiments/classes-geometry-20261118/verify.py",
     "decomp/experiments/classes-property-and-reader-20261120/proof.json": "decomp/experiments/classes-property-and-reader-20261120/verify.py",
+    "decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/proof.json": "decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/verify.py",
     "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json": "decomp/experiments/classes-streams-readers-and-lifetime-20261120/verify.py",
     "decomp/experiments/classes-string-list-and-filer-20261120/proof.json": "decomp/experiments/classes-string-list-and-filer-20261120/verify.py",
     "decomp/experiments/classes-threads-and-global-components-20261120/proof.json": "decomp/experiments/classes-threads-and-global-components-20261120/verify.py",
@@ -643,6 +644,7 @@
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/classes-geometry-20261118/proof.json",
     "decomp/experiments/classes-property-and-reader-20261120/proof.json",
+    "decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/proof.json",
     "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
     "decomp/experiments/classes-string-list-and-filer-20261120/proof.json",
     "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
@@ -4729,6 +4731,25 @@
     {
       "indexed_ranges": [
         [
+          4270924,
+          4271043
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/proof.json",
+        "recovered/project.json:set580"
+      ],
+      "ranges": [
+        [
+          4270924,
+          4271058
+        ]
+      ],
+      "va": 4270924
+    },
+    {
+      "indexed_ranges": [
+        [
           4278892,
           4279000
         ]
@@ -8376,6 +8397,25 @@
     {
       "indexed_ranges": [
         [
+          4348148,
+          4348282
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/proof.json",
+        "recovered/project.json:set580"
+      ],
+      "ranges": [
+        [
+          4348148,
+          4348282
+        ]
+      ],
+      "va": 4348148
+    },
+    {
+      "indexed_ranges": [
+        [
           4348300,
           4348398
         ]
@@ -12017,6 +12057,20 @@
         ]
       ],
       "va": 4370876
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/proof.json",
+        "recovered/project.json:set580"
+      ],
+      "ranges": [
+        [
+          4370948,
+          4371113
+        ]
+      ],
+      "va": 4370948
     },
     {
       "indexed_ranges": [],
@@ -243978,11 +244032,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.35425045157941,
-    "full_proved_bytes": 1339629,
-    "indexed_bytes": 1209521,
-    "outside_index_bytes": 130108,
-    "unique_bodies": 13165,
-    "unique_indexed_bodies": 11749
+    "byte_percentage": 40.362691500031026,
+    "full_proved_bytes": 1340062,
+    "indexed_bytes": 1209774,
+    "outside_index_bytes": 130288,
+    "unique_bodies": 13168,
+    "unique_indexed_bodies": 11751
   }
 }

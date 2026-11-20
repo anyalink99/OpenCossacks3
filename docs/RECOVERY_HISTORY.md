@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Восстановлены перегрузка Supports для объектов, поиск владельца дизайнера и пропуск компонента при чтении [Доказательства](../decomp/experiments/classes-rtti-and-component-reader-helpers-20261120/README.md).
+
 20 ноября 2026. Восстановлены обёртки Winsock, владельцы UDP и методы жизненного цикла потоков Indy [Доказательства](../decomp/experiments/indy-stack-and-udp-lifecycle-20261120/README.md).
 
 20 ноября 2026. Подключены два строковых примитива выделения и обёртка видимости каретки SynEdit с точной проверкой [Доказательства](../decomp/experiments/synedit-selection-primitives-20261120/README.md).

@@ -1,0 +1,47 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4249548,
+      "declaration": "function Supports(const Instance: TObject; const IID: TGUID; out Intf): Boolean;",
+      "native_bound": 4271058,
+      "native_chunks": [
+        {
+          "end": 4271043,
+          "start": 4270924
+        }
+      ],
+      "native_sha256": "b6187afc46f905891b6c610010971232bb98002d43e24cdbbbfd149ca76f9f55",
+      "size": 134,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.Supports",
+      "va": 4270924
+    },
+    {
+      "compiled_va": 4298724,
+      "declaration": "procedure GetDesigner(Obj: TPersistent; out Result: IDesignerNotify);",
+      "native_bound": 4348282,
+      "native_chunks": [
+        {
+          "end": 4348282,
+          "start": 4348148
+        }
+      ],
+      "native_sha256": "e297a0d87980a5e8348fa2be9b510e1016076d9cf53c005e8bab277a38052461",
+      "size": 134,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.GetDesigner",
+      "va": 4348148
+    },
+    {
+      "compiled_va": 4318684,
+      "declaration": "procedure TReader.SkipComponent(SkipHeader: Boolean);",
+      "native_bound": 4371113,
+      "native_chunks": [],
+      "native_sha256": "3096e7130b181eb75500f787c46dc5818c5060f1d2f62562e8810acdbe15650b",
+      "size": 165,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TReader.SkipComponent",
+      "va": 4370948
+    }
+  ]
+}
