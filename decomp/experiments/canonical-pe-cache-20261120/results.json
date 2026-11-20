@@ -1,0 +1,154 @@
+{
+  "provenance": {
+    "whole_exe_archive": {
+      "size": 5768048,
+      "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+      "byte_equal": true
+    },
+    "manifest_sha256": "a42460e968e288e067f182a20f28bad052d05554fc1ab61bed65f109c8c3c180",
+    "trace_sha256": "69cf956c7737351c6ec9d62a5a5b5ac7739e6b7438dcb9d4cc18d83a15bda8b0",
+    "omitted_layers": [
+      [
+        200,
+        "pascal-fast-script-98aa",
+        18
+      ],
+      [
+        362,
+        "pascal-vcl-listview-query-and-images",
+        10
+      ],
+      [
+        366,
+        "pascal-vcl-listview-query-and-images",
+        7
+      ],
+      [
+        367,
+        "pascal-imagelist-construction",
+        7
+      ],
+      [
+        369,
+        "pascal-imagelist-construction",
+        7
+      ],
+      [
+        374,
+        "pascal-imagelist-construction",
+        4
+      ],
+      [
+        375,
+        "pascal-imagelist-construction",
+        1
+      ],
+      [
+        405,
+        "pascal-fast-script-98aa",
+        3
+      ],
+      [
+        421,
+        "pascal-fast-script-98aa",
+        7
+      ],
+      [
+        430,
+        "pascal-fast-script-98aa",
+        3
+      ],
+      [
+        432,
+        "pascal-fast-script-98aa",
+        1
+      ]
+    ]
+  },
+  "samples": [
+    {
+      "cached": false,
+      "parses": 492,
+      "hits": 0,
+      "pe_seconds": 34.66211739994469,
+      "wall_seconds": 39.5678612000047,
+      "peak_mib": 137.26171875,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 16.155885200030752,
+      "wall_seconds": 21.107504700004938,
+      "peak_mib": 138.73046875,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 16.061575299914693,
+      "wall_seconds": 20.996468299999833,
+      "peak_mib": 138.828125,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "cached": false,
+      "parses": 492,
+      "hits": 0,
+      "pe_seconds": 33.10150449999492,
+      "wall_seconds": 37.888909300003434,
+      "peak_mib": 137.0625,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "cached": false,
+      "parses": 492,
+      "hits": 0,
+      "pe_seconds": 32.81816029986658,
+      "wall_seconds": 37.53928700000688,
+      "peak_mib": 134.70703125,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 16.16250219999347,
+      "wall_seconds": 20.914898700008052,
+      "peak_mib": 139.05078125,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    }
+  ],
+  "medians": {
+    "False": {
+      "pe_seconds": 33.10150449999492,
+      "wall_seconds": 37.888909300003434,
+      "peak_mib": 137.0625
+    },
+    "True": {
+      "pe_seconds": 16.155885200030752,
+      "wall_seconds": 20.996468299999833,
+      "peak_mib": 138.828125
+    }
+  }
+}

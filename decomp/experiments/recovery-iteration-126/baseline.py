@@ -56,6 +56,9 @@ def main():
     binder = ROOT / 'decomp/experiments/fixed-map-bindings-127'
     sys.path.insert(0, str(binder))
     from install import build_function
+    pe_cache_script = HERE.parent / 'canonical-pe-cache-20261120' / 'pe_cache.py'
+    sys.path.insert(0, str(pe_cache_script.parent))
+    from pe_cache import compiler_for_build
     original_functions = backend.functions
     store_type = backend.Store
     from _c3_validation54.store import ENC
@@ -153,10 +156,11 @@ def main():
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
     inventory_script = inventory_dir / 'compiler_inventory.py'
     added_inputs[inventory_script.relative_to(ROOT).as_posix()] = SHA(inventory_script.read_bytes())
+    added_inputs[pe_cache_script.relative_to(ROOT).as_posix()] = SHA(pe_cache_script.read_bytes())
 
     def functions(ctx=None):
         return build_function(
-            backend.compile_pascal, lambda n, s, t: backend.assemble(n, s, t, ctx)), None
+            compiler_for_build(backend), lambda n, s, t: backend.assemble(n, s, t, ctx)), None
 
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--nonce', default='')

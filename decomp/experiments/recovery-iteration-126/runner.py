@@ -16,7 +16,7 @@ growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = HERE.parent / 'installer-indexes-20261120' / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = HERE.parent / 'canonical-pe-cache-20261120' / 'reviewed-inputs.json'
 
 
 def compare_checkpoint_inputs(previous, current):
@@ -51,7 +51,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                   'decomp/experiments/validation-phase-timings/test_phases.py',
                   'decomp/experiments/snapshot-audit-711/test_audit.py',
                   'decomp/experiments/checkpoint-coverage-map/test_coverage_map.py',
-                  'decomp/experiments/compiler-inventory-20261120/test_inventory.py')
+                  'decomp/experiments/compiler-inventory-20261120/test_inventory.py',
+                  'decomp/experiments/canonical-pe-cache-20261120/test_pe_cache.py')
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)
