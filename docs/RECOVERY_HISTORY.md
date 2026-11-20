@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Восстановлены пять методов присваивания списков, запись строки и освобождение вспомогательного таймера GLScene [Доказательства](../decomp/experiments/glscene-vector-list-assignment-20261120/README.md).
+
 20 ноября 2026. Восстановлены шесть виртуальных методов SynEdit и четыре строковых сканера с проверенными MBCS-зависимостями [Доказательства](../decomp/experiments/synedit-word-motion-and-paint-20261120/README.md).
 
 20 ноября 2026. Восстановлены четыре виртуальных метода Indy после сверки владельцев по VMT и таблице функций Winsock [Доказательства](../decomp/experiments/indy-virtual-socket-options-and-errors-20261120/README.md).

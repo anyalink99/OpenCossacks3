@@ -177,6 +177,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json": "decomp/experiments/glscene-vector-list-assignment-20261120/verify.py",
     "decomp/experiments/graphics-dpi-20261118/proof.json": "decomp/experiments/graphics-dpi-20261118/verify.py",
     "decomp/experiments/graphics-format-storage-20261119/proof.json": "decomp/experiments/graphics-format-storage-20261119/verify.py",
     "decomp/experiments/group-contacts-73/edit-demo.json": "decomp/experiments/group-contacts-73/edit_demo.py",
@@ -774,6 +775,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
+    "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
     "decomp/experiments/graphics-dpi-20261118/proof.json",
     "decomp/experiments/graphics-format-storage-20261119/proof.json",
     "decomp/experiments/group-contacts-73/edit-demo.json",
@@ -63871,6 +63873,20 @@
       "va": 4889476
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+        "recovered/project.json:set585"
+      ],
+      "ranges": [
+        [
+          4889544,
+          4889613
+        ]
+      ],
+      "va": 4889544
+    },
+    {
       "indexed_ranges": [
         [
           4889616,
@@ -64156,6 +64172,20 @@
       "va": 4890848
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+        "recovered/project.json:set585"
+      ],
+      "ranges": [
+        [
+          4890916,
+          4890982
+        ]
+      ],
+      "va": 4890916
+    },
+    {
       "indexed_ranges": [
         [
           4890984,
@@ -64365,6 +64395,20 @@
       "va": 4891640
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+        "recovered/project.json:set585"
+      ],
+      "ranges": [
+        [
+          4891708,
+          4891774
+        ]
+      ],
+      "va": 4891708
+    },
+    {
       "indexed_ranges": [
         [
           4891836,
@@ -64420,6 +64464,20 @@
         ]
       ],
       "va": 4891876
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+        "recovered/project.json:set585"
+      ],
+      "ranges": [
+        [
+          4891944,
+          4892010
+        ]
+      ],
+      "va": 4891944
     },
     {
       "indexed_ranges": [
@@ -64610,6 +64668,20 @@
         ]
       ],
       "va": 4892452
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+        "recovered/project.json:set585"
+      ],
+      "ranges": [
+        [
+          4892520,
+          4892586
+        ]
+      ],
+      "va": 4892520
     },
     {
       "indexed_ranges": [
@@ -78242,6 +78314,20 @@
         ]
       ],
       "va": 5282968
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+        "recovered/project.json:set585"
+      ],
+      "ranges": [
+        [
+          5285956,
+          5286018
+        ]
+      ],
+      "va": 5285956
     },
     {
       "indexed_ranges": [
@@ -225285,6 +225371,20 @@
       "va": 9038216
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+        "recovered/project.json:set585"
+      ],
+      "ranges": [
+        [
+          9038240,
+          9038361
+        ]
+      ],
+      "va": 9038240
+    },
+    {
       "indexed_ranges": [
         [
           9038364,
@@ -244728,10 +244828,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.405931020953155,
-    "full_proved_bytes": 1344521,
+    "full_proved_bytes": 1345037,
     "indexed_bytes": 1211070,
-    "outside_index_bytes": 133451,
-    "unique_bodies": 13211,
+    "outside_index_bytes": 133967,
+    "unique_bodies": 13218,
     "unique_indexed_bodies": 11768
   }
 }
