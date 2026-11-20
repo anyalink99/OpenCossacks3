@@ -35,7 +35,6 @@ EARLY = ('tools/test_native_catalog_cli.py',
          'decomp/experiments/validation-catalog-growth-125/test_catalog_growth.py',
          'decomp/experiments/action-family-acceptance-20261118/test_serialization.py',
          'decomp/experiments/fixed-map-bindings-127/test_map_binding.py')
-COORDINATION = 'tools/test_recovery_coordination.py'
 
 
 def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True):
@@ -69,14 +68,13 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
             with timings.span('new_proofs'):
                 pool = process.Workers(ROOT, state, head, base, timings, mode, resume)
                 actual = run_proofs(pool, before['audit']['new'], workers, nonce, logs, timings)
-        # Coordination tests exercise their own temporary clones and remote.
+        # The remaining suites use their own fixtures, including Git clones.
         with ThreadPoolExecutor(max_workers=1) as executor:
-            coordination = executor.submit(test, COORDINATION)
+            late = executor.submit(lambda: [test(script) for script in suites if script not in EARLY])
             process.command([sys.executable, str(HERE/'profile_baseline.py'), '--cache', str(cache),
                              '--workers', str(workers), '--nonce', nonce],
                             ROOT, logs/'baseline.log', timings, 'canonical_whole_exe')
-            tests.extend(coordination.result() if script == COORDINATION else test(script)
-                         for script in suites if script not in EARLY)
+            tests.extend(late.result())
         evidence = json.loads((ROOT/'.local/baseline95/current.json').read_bytes())
         audit = before['audit']
         process.require(evidence.get('route') == 'canonical-cache95' and evidence.get('request_nonce') == nonce

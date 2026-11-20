@@ -5,6 +5,26 @@ from functools import cache
 from pathlib import Path
 
 
+def unique_role_inputs(project):
+    """Give the unchanged role checker each declared file path once."""
+    seen = set()
+
+    def compact(layer):
+        result = dict(layer)
+        for field in ('libraries', 'compiler_support', 'sources'):
+            declared = layer[field] if field == 'sources' else layer.get(field, [])
+            result[field] = []
+            for entry in declared:
+                normalized = str(entry['path']).replace('\\', '/')
+                if normalized not in seen:
+                    seen.add(normalized)
+                    result[field].append(entry)
+        return result
+
+    base = compact(project['pascal']) if project.get('pascal') else project.get('pascal')
+    return dict(project, pascal=base, pascal_layers=[compact(layer) for layer in project['pascal_layers']])
+
+
 @contextmanager
 def committed_inputs(tooling, root, base, head):
     snapshot_root = root
@@ -12,6 +32,8 @@ def committed_inputs(tooling, root, base, head):
     manifest = catalog.manifest
     policy = catalog.p
     tree, load_json = policy.tree, policy.load_json
+    roles = catalog.old.roles
+    generated_roles = roles.generated_roles
     audit = tooling.original_audit
     captured = {base, head}
 
@@ -43,6 +65,15 @@ def committed_inputs(tooling, root, base, head):
     def committed_manifest_digest(revision):
         return manifest.sha(manifest.canonical(exact_json(revision, catalog.LEGACY)))
 
+    @cache
+    def committed_roles():
+        return generated_roles(snapshot_root, unique_role_inputs(exact_json(head, catalog.LEGACY)))
+
+    def select_roles(root, manifest=None):
+        if root == snapshot_root and manifest is not None and manifest is exact_json(head, catalog.LEGACY):
+            return committed_roles()
+        return generated_roles(root, manifest)
+
     def check(directory, previous, current):
         if (directory, previous, current) != (root, base, head):
             return audit(directory, previous, current)
@@ -56,9 +87,11 @@ def committed_inputs(tooling, root, base, head):
         return dict(result, derived_catalog=discovery, manifest_storage=storage)
 
     policy.tree, policy.load_json = select_tree, select_json
+    roles.generated_roles = select_roles
     tooling.original_audit = check
     try:
         yield
     finally:
         policy.tree, policy.load_json = tree, load_json
+        roles.generated_roles = generated_roles
         tooling.original_audit = audit

@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
-from audit import committed_inputs
+from audit import committed_inputs, unique_role_inputs
 from native_inputs import AssemblyReads
 
 
@@ -24,6 +24,7 @@ def load(name, path):
 
 inputs = load('cache_inputs_fixture', 'decomp/experiments/validation-cache-54/inputs.py')
 collect = load('coverage_fixture', 'docs/recovery-progress-history/collect.py')
+roles = load('roles_fixture', 'decomp/experiments/save-replay-38/archival_verify.py')
 
 
 class PerformanceTests(unittest.TestCase):
@@ -82,6 +83,7 @@ class PerformanceTests(unittest.TestCase):
         catalog = SimpleNamespace(p=policy, manifest=manifest, LEGACY='project',
                                   storage_path=lambda name: name == 'bundle', require=require,
                                   verify_catalog=Mock(return_value={}),
+                                  old=SimpleNamespace(roles=roles),
                                   original_audit=Mock(return_value={'result': True}))
         tooling = SimpleNamespace(legacy=catalog, original_audit=Mock())
         original_audit = tooling.original_audit
@@ -98,6 +100,22 @@ class PerformanceTests(unittest.TestCase):
         self.assertEqual(catalog.original_audit.call_count, 2)
         self.assertIs(policy.tree, original_tree)
         self.assertIs(tooling.original_audit, original_audit)
+
+    def test_unique_role_inputs_preserve_old_classifier_and_rejections(self):
+        base = {'compiler': 'tools/DCC32.EXE', 'library_directory': 'tools/lib',
+                'sources': [{'path': 'pascal/base.dpr'}], 'libraries': [{'path': 'tools/lib/a.dcu'}]}
+        layer = dict(base, source_directory='other', compiler_support=[{'path': 'tools\\lib\\a.dcu'}])
+        project = {'pascal': base, 'pascal_layers': [layer], 'chunks': [{'source': 'asm/a.asm'}]}
+        original, expected = roles.generated_roles(ROOT, project)
+        optimized, actual = roles.generated_roles(ROOT, unique_role_inputs(project))
+        self.assertEqual(expected, actual)
+        paths = ['decomp/recovered/build/a.bin', 'decomp/recovered/other/build/probe.dll',
+                 'decomp/recovered/other/build/probe.pas', 'decomp/recovered/tools/lib/a.dcu']
+        self.assertEqual([original(path) for path in paths], [optimized(path) for path in paths])
+        layer['compiler_support'].append({'path': 'other/build/unsafe.dcu'})
+        for version in (project, unique_role_inputs(project)):
+            with self.assertRaisesRegex(AssertionError, 'misclassified'):
+                roles.generated_roles(ROOT, version)
 
 
 if __name__ == '__main__':
