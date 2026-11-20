@@ -546,6 +546,7 @@
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json": "decomp/experiments/vcl-window-lifecycle-20261118/verify.py",
     "decomp/experiments/vcl-window-paint-20261120/proof.json": "decomp/experiments/vcl-window-paint-20261120/verify.py",
     "decomp/experiments/vcl-winhelp-viewer-20261120/proof.json": "decomp/experiments/vcl-winhelp-viewer-20261120/verify.py",
+    "decomp/experiments/vcl-winhelp-window-enumeration-20261120/proof.json": "decomp/experiments/vcl-winhelp-window-enumeration-20261120/verify.py",
     "decomp/experiments/water-resources-84/edit-demo.json": "decomp/experiments/water-resources-84/edit_demo.py",
     "decomp/experiments/water-resources-84/proof.json": "decomp/experiments/water-resources-84/verify.py",
     "decomp/experiments/widget-action-links-20261118/proof.json": "decomp/experiments/widget-action-links-20261118/verify.py",
@@ -1101,6 +1102,7 @@
     "decomp/experiments/vcl-window-lifecycle-20261118/proof.json",
     "decomp/experiments/vcl-window-paint-20261120/proof.json",
     "decomp/experiments/vcl-winhelp-viewer-20261120/proof.json",
+    "decomp/experiments/vcl-winhelp-window-enumeration-20261120/proof.json",
     "decomp/experiments/water-resources-84/edit-demo.json",
     "decomp/experiments/water-resources-84/proof.json",
     "decomp/experiments/widget-action-links-20261118/proof.json",
@@ -37277,6 +37279,34 @@
       "va": 4647936
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-winhelp-window-enumeration-20261120/proof.json",
+        "recovered/project.json:set543"
+      ],
+      "ranges": [
+        [
+          4648192,
+          4648271
+        ]
+      ],
+      "va": 4648192
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-winhelp-window-enumeration-20261120/proof.json",
+        "recovered/project.json:set543"
+      ],
+      "ranges": [
+        [
+          4648284,
+          4648363
+        ]
+      ],
+      "va": 4648284
+    },
+    {
       "indexed_ranges": [
         [
           4648372,
@@ -37370,6 +37400,20 @@
         ]
       ],
       "va": 4648660
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-winhelp-window-enumeration-20261120/proof.json",
+        "recovered/project.json:set543"
+      ],
+      "ranges": [
+        [
+          4648872,
+          4648916
+        ]
+      ],
+      "va": 4648872
     },
     {
       "indexed_ranges": [
@@ -239173,10 +239217,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.86013216079497,
-    "full_proved_bytes": 1310006,
+    "full_proved_bytes": 1310208,
     "indexed_bytes": 1194711,
-    "outside_index_bytes": 115295,
-    "unique_bodies": 12873,
+    "outside_index_bytes": 115497,
+    "unique_bodies": 12876,
     "unique_indexed_bodies": 11629
   }
 }
