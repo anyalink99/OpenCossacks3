@@ -16,6 +16,11 @@ python decomp/experiments/fixed-map-bindings-127/mixed.py build --project decomp
 Исходники: `pascal/`, `pascal-primitives*/`, `asm/`. Какие тела действительно
 используются, определяет `project.json`; неуспешные кандидаты не устанавливаются.
 
+`pascal-vcl-142/Forms.pas` содержит установленный конструктор `TScreen.Create`
+и связанные методы времени жизни экрана. Владение списками и шрифтами,
+оставшиеся native-границы и непроверенные стадии изменения описаны в
+[руководстве партии](../experiments/vcl-screen-constructor-20261120/README.md).
+
 1 426 Pascal-тел / 95 725 полных байт (92 313 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.

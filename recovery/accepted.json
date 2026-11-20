@@ -588,6 +588,7 @@
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json": "decomp/experiments/vcl-retained-window-storage-20261119/verify.py",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py",
     "decomp/experiments/vcl-screen-alignment-dispatch-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-dispatch-20261118/verify.py",
+    "decomp/experiments/vcl-screen-constructor-20261120/proof.json": "decomp/experiments/vcl-screen-constructor-20261120/verify.py",
     "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json": "decomp/experiments/vcl-screen-metrics-lifetime-20261120/verify.py",
     "decomp/experiments/vcl-screen-realign-20261118/proof.json": "decomp/experiments/vcl-screen-realign-20261118/verify.py",
     "decomp/experiments/vcl-scroll-help-lifecycle-20261119/proof.json": "decomp/experiments/vcl-scroll-help-lifecycle-20261119/verify.py",
@@ -1211,6 +1212,7 @@
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
     "decomp/experiments/vcl-screen-alignment-dispatch-20261118/proof.json",
+    "decomp/experiments/vcl-screen-constructor-20261120/proof.json",
     "decomp/experiments/vcl-screen-metrics-lifetime-20261120/proof.json",
     "decomp/experiments/vcl-screen-realign-20261118/proof.json",
     "decomp/experiments/vcl-scroll-help-lifecycle-20261119/proof.json",
@@ -46138,6 +46140,25 @@
         ]
       ],
       "va": 4693876
+    },
+    {
+      "indexed_ranges": [
+        [
+          4693924,
+          4694266
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-screen-constructor-20261120/proof.json",
+        "recovered/project.json:set611"
+      ],
+      "ranges": [
+        [
+          4693924,
+          4694266
+        ]
+      ],
+      "va": 4693924
     },
     {
       "indexed_ranges": [],
@@ -248858,11 +248879,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.662198582838045,
-    "full_proved_bytes": 1361619,
-    "indexed_bytes": 1218751,
+    "byte_percentage": 40.67360901197027,
+    "full_proved_bytes": 1361961,
+    "indexed_bytes": 1219093,
     "outside_index_bytes": 142868,
-    "unique_bodies": 13465,
-    "unique_indexed_bodies": 11871
+    "unique_bodies": 13466,
+    "unique_indexed_bodies": 11872
   }
 }
