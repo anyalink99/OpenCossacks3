@@ -1,0 +1,754 @@
+{
+  "accepted_count": 2,
+  "bindings": {
+    "4216648": {
+      "callers": [
+        "Classes.TThread.GetPriority"
+      ],
+      "compiled": 4216648,
+      "import_entry": "GetThreadPriority",
+      "import_library": "kernel32.dll",
+      "native": 4227820
+    },
+    "4267624": {
+      "compiled": 4267624,
+      "compiled_body": "538bd884d2750ee88c38ffff8bd08bc3e86fffffff5bc3",
+      "declaration": "procedure TThread.CheckThreadError(Success: Boolean);",
+      "native": 4382808,
+      "native_body": "538bd884d2750ee828a2fdff8bd08bc3e86fffffff5bc3",
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4267645,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "native_target": 4382829,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216576,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "28a2fdff",
+          "native_target": 4227724,
+          "offset": 8,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4267500,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6fffffff",
+          "native_target": 4382684,
+          "offset": 17,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "symbol": "Classes.TThread.CheckThreadError",
+      "witness": "decomp/experiments/rtl-core-20261116/proof.json"
+    },
+    "4267708": {
+      "compiled": 4267708,
+      "declaration": "class procedure TThread.Synchronize(ASyncRec: PSynchronizeRecord);",
+      "native": 4382976,
+      "short_native": 4383296,
+      "symbol": "Classes.TThread.Synchronize",
+      "witness": "decomp/experiments/classes-threads-and-global-components-20261120/proof.json"
+    },
+    "4273068": {
+      "compiled": 4273068,
+      "declaration": "array[TThreadPriority] of Integer",
+      "native": 9384392,
+      "symbol": "Classes.Priorities",
+      "values": [
+        -15,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        15
+      ],
+      "witness": "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json"
+    }
+  },
+  "full_native_bytes": 95,
+  "functions": [
+    {
+      "code": "53568bd88b430450e8bb38ffff8bf081feffffff7f0f95c28bc3e8c9ffffffb00333d2b9ac3341003b3175028bc24283c10480fa0775f15e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0e6480a449cafc500c84762615c4210bbd0a065d1ff28bea7ce5a0973774753a",
+      "compiled_va": 4267648,
+      "graph": {
+        "MAP_upper": 4267708,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216648,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4267624,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": false,
+            "target": 4273068,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 43,
+            "read_width": 0,
+            "relative": true,
+            "target": 4267694,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4267688,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            2
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            47,
+            3
+          ],
+          [
+            50,
+            3
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 58
+      },
+      "indexed_bytes": 58,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        3,
+        1,
+        5,
+        2,
+        6,
+        3,
+        2,
+        5,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Classes.TThread.GetPriority",
+      "name": "TThread.GetPriority",
+      "native": "53568bd88b430450e847a2fdff8bf081feffffff7f0f95c28bc3e8a1ffffffb00333d2b9c8318f003b3175028bc24283c10480fa0775f15e5bc3",
+      "native_chunks": [
+        {
+          "end": 4382930,
+          "start": 4382872
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4382930,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227820,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4382808,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": false,
+            "target": 9384392,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 43,
+            "read_width": 0,
+            "relative": true,
+            "target": 4382918,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4382912,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            6
+          ],
+          [
+            21,
+            3
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            2
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            47,
+            3
+          ],
+          [
+            50,
+            3
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 58
+      },
+      "native_sha256": "3f61de00d8e9c18378e88343a188eb70f64bf5f51126d9fbadf979c3f5aa06f5",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4216648,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "47a2fdff",
+          "native_target": 4227820,
+          "offset": 9,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4267624,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a1ffffff",
+          "native_target": 4382808,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273068,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "c8318f00",
+          "native_target": 9384392,
+          "offset": 36,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4267694,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 4382918,
+          "offset": 43,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4267688,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f1",
+          "native_target": 4382912,
+          "offset": 54,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "profile": "ordinary",
+      "size": 58,
+      "source": {
+        "declaration": "function TThread.GetPriority: TThreadPriority;\nvar\n  P: Integer;\n  I: TThreadPriority;",
+        "end_line": 9491,
+        "file": "Classes.pas",
+        "first_line": 9479,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TThread.GetPriority",
+      "va": 4382872
+    },
+    {
+      "code": "558bec89402033d28950308b55088950288b550c89502c8d50208b00e89ffeffff5dc20800",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+      "compiled_va": 4268028,
+      "graph": {
+        "MAP_upper": 4268068,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4267708,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 37
+      },
+      "indexed_bytes": 37,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        5,
+        1,
+        3
+      ],
+      "map_symbol": "Classes.TThread.Synchronize",
+      "name": "TThread.Synchronize",
+      "native": "558bec89402033d28950308b55088950288b550c89502c8d50208b00e89ffeffff5dc20800",
+      "native_chunks": [
+        {
+          "end": 4383333,
+          "start": 4383296
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4383333,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4382976,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            3
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            5
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 37
+      },
+      "native_sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4267708,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9ffeffff",
+          "native_target": 4382976,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 37,
+      "source": {
+        "declaration": "procedure TThread.Synchronize(Method: TThreadMethod);",
+        "end_line": 9611,
+        "file": "Classes.pas",
+        "first_line": 9603,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TThread.Synchronize",
+      "va": 4383296
+    }
+  ],
+  "indexed_bytes": 95,
+  "module": "rtl-thread-methods-20261120",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-fast-rtl-123/RTLProbe123.dpr": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243",
+    "pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "pascal-rtl-thread-20261120/RTLThreadProbe.dpr": "d51d2bf048a534602bf26d340555c1693d01c5c1f1776be3e8635e50b82b2559"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "claim": "Delphi TThread priority read and method overload of Synchronize.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLThreadProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "3f61de00d8e9c18378e88343a188eb70f64bf5f51126d9fbadf979c3f5aa06f5",
+      "file_offset": 185496,
+      "indexed_bytes": 58,
+      "instructions": 24,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0e6480a449cafc500c84762615c4210bbd0a065d1ff28bea7ce5a0973774753a",
+        "compiled_va": 4267648,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          3,
+          1,
+          5,
+          2,
+          6,
+          3,
+          2,
+          5,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          1,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "3f61de00d8e9c18378e88343a188eb70f64bf5f51126d9fbadf979c3f5aa06f5",
+        "native_va": 4382872,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4216648,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "47a2fdff",
+            "native_target": 4227820,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267624,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a1ffffff",
+            "native_target": 4382808,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4273068,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "c8318f00",
+            "native_target": 9384392,
+            "offset": 36,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267694,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4382918,
+            "offset": 43,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267688,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f1",
+            "native_target": 4382912,
+            "offset": 54,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 58
+      },
+      "map_symbol": "Classes.TThread.GetPriority",
+      "name": "TThread.GetPriority",
+      "size": 58,
+      "unit": "Classes",
+      "va": 4382872
+    },
+    {
+      "baseline_sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+      "file_offset": 185920,
+      "indexed_bytes": 37,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+        "compiled_va": 4268028,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          2,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+        "native_va": 4383296,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4267708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9ffeffff",
+            "native_target": 4382976,
+            "offset": 29,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 37
+      },
+      "map_symbol": "Classes.TThread.Synchronize",
+      "name": "TThread.Synchronize",
+      "size": 37,
+      "unit": "Classes",
+      "va": 4383296
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "rtl-thread-methods-20261120",
+  "origin": "recovered_pascal",
+  "output_image": "RTLThreadProbe.dll",
+  "source_directory": "pascal-rtl-thread-20261120",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/RTLProbe123.dpr",
+      "sha256": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243"
+    },
+    {
+      "path": "pascal-fast-rtl-123/SysUtils.pas",
+      "sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-rtl-thread-20261120/RTLThreadProbe.dpr",
+      "sha256": "d51d2bf048a534602bf26d340555c1693d01c5c1f1776be3e8635e50b82b2559"
+    }
+  ],
+  "unit_directories": [
+    "pascal-fast-rtl-123"
+  ]
+}

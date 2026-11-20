@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026, локально. Подключены `TThread.GetPriority` и экземплярная перегрузка `TThread.Synchronize`. [Доказательства](../decomp/experiments/rtl-thread-methods-20261120/README.md).
+
 20 ноября 2026, локально. Подключены пять конструкторов VCL для Graphics, Grids и ExtCtrls. [Доказательства](../decomp/experiments/vcl-component-constructors-20261120/README.md).
 
 20 ноября 2026, локально. Подключены шесть конструкторов VCL для колонок, списков, комбинированного поля и файловых диалогов. [Доказательства](../decomp/experiments/vcl-constructors-20261120/README.md).
