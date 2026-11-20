@@ -10,7 +10,7 @@ CATEGORY_NAMES = {
     'pe_services': ('PE Structures and Resources', 'PE'),
     'rtl_vcl': ('Delphi Libraries and Components', 'RTL/VCL'),
     'script_compiler': ('Script Compiler and Runtime', 'Compiler'),
-    'script_tools': ('Script Tools and Infrastructure', 'Tools'),
+    'script_tools': ('Script Tools and Infrastructure', 'Scripts'),
     'world_navigation': ('World, Terrain and Navigation', 'World'),
     'gameplay': ('Game Logic and Groups', 'Gameplay'),
     'castle': ('Castle Generation and Presets', 'Castles'),
@@ -25,7 +25,7 @@ CATEGORY_NAMES = {
 }
 
 
-def tiles(rows, x, y, width, height):
+def tiles(rows, x, y, width, height, file_size):
     if len(rows) == 1:
         yield rows[0], x, y, width, height
         return
@@ -35,14 +35,15 @@ def tiles(rows, x, y, width, height):
         subtotal += rows[cut][3]
         cut += 1
     fraction = subtotal / total
-    if width >= height:
+    split_ratio = 2.25 if rows[0][3] < file_size / 100 else 1
+    if width >= height * split_ratio:
         split = width * fraction
-        yield from tiles(rows[:cut], x, y, split, height)
-        yield from tiles(rows[cut:], x + split, y, width - split, height)
+        yield from tiles(rows[:cut], x, y, split, height, file_size)
+        yield from tiles(rows[cut:], x + split, y, width - split, height, file_size)
     else:
         split = height * fraction
-        yield from tiles(rows[:cut], x, y, width, split)
-        yield from tiles(rows[cut:], x, y + split, width, height - split)
+        yield from tiles(rows[:cut], x, y, width, split, file_size)
+        yield from tiles(rows[cut:], x, y + split, width, height - split, file_size)
 
 
 def preview(report):
@@ -68,11 +69,11 @@ def preview(report):
     label(svg, 946, 27, 'Восстановлено ' + percent(report['source']), 17, '#26384a',
           **{'text-anchor': 'end'})
     label(svg, 14, 53, legend, 16, '#334155')
-    for row, x, y, w, h in tiles(report['rows'], 12, 68, 936, 365):
+    for row, x, y, w, h in tiles(report['rows'], 12, 68, 936, 365, report['file']):
         key, _, color, size, recovered = row
         name, short = CATEGORY_NAMES[key]
         group = ET.SubElement(svg, 'g')
-        ET.SubElement(group, 'title').text = f'{name} · восстановлено {recovered} из {size} байт'
+        ET.SubElement(group, 'title').text = f'{name} ({percent(size)} EXE) · восстановлено {recovered} из {size} байт'
         rect(group, x, y, w, h, color)
         shade = h * recovered / size
         if shade:
@@ -88,9 +89,11 @@ def preview(report):
                     label(group, x + 6, y + font + 24, percent(size), 14, '#ffffff', **style)
                 break
         else:
-            # Smallest tiles use the same initial as the interactive map.
-            font = min(14, w * .8, h * .75)
-            label(group, x + w / 2, y + h / 2 + font * .35, short[0].upper(),
-                  font, '#ffffff', **style, **{'text-anchor': 'middle'})
+            pad = min(6, w / 8, h / 8)
+            inner_width = w - 2 * pad
+            caption = short[:max(1, int(inner_width / (10 * .65)))]
+            font = min(12, inner_width / (len(caption) * .65), (h - 2 * pad) * .85)
+            label(group, x + pad, y + h / 2 + font * .35, caption,
+                  round(font, 2), '#ffffff', **style)
     ET.indent(svg)
     return ET.tostring(svg, encoding='utf-8') + b'\n'

@@ -1,0 +1,46 @@
+{
+  "input_sha256": {
+    "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "recovery/accepted.json": "817fd9e1deb4e5bd0940040d90689e4ab4ebb050c497d64a5718f76934338552",
+    "decomp/reference/delphi_metadata.json": "0fd115a26e09f09b1da4fcdd439ab3f5c04f3ff3534181716df49ed656613874",
+    "decomp/reference/native_index_v2.json": "fe5cac5d823302a28479291d2523bcf26420b24112e01f63319fb3993db3b036"
+  },
+  "capstone": "5.0.7",
+  "symbol": "TXTerrainBorders.vmt[38]",
+  "va_range": [
+    7851072,
+    7874523
+  ],
+  "file_range": [
+    3653696,
+    3677147
+  ],
+  "sha256": "0e6e10e6c8dbc618b4d33685a1f6272f6898e35792b1d6c68e672eaa5ba112bc",
+  "vmt": 7832324,
+  "slot": 7832476,
+  "next_indexed_owner": 7874532,
+  "cfg": {
+    "instructions": 6409,
+    "conditional_edges": 229,
+    "calls": {
+      "direct": 610
+    },
+    "returns": [
+      [
+        7874520,
+        "c20400"
+      ]
+    ]
+  },
+  "incoming": {
+    "scanned_executable_file_bytes": 5327728,
+    "root_transfers": [],
+    "false_hits": [
+      {
+        "address": 5499161,
+        "apparent_target": 7858545,
+        "relocation": 5499160
+      }
+    ]
+  }
+}

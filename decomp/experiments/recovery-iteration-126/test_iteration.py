@@ -75,16 +75,22 @@ class IterationTests(unittest.TestCase):
             inputs = dict(compiler=source, context=dict(environment=dict(
                 excluded_transport_metadata=['CODEX_TOOL_CALL_ID'], environment=claimed or digest),
                 reference_inputs={baseline.CATALOG:catalog, 'native_ranges.json':other}))
-            return baseline.leaf_key(inputs, 'compiler', env, admit.ENC)
+            native = baseline.tool_environment(env, r'C:\Tool\DCC32.EXE')
+            return baseline.leaf_key(inputs, 'compiler', env, native, admit.ENC)
         env = dict(CODEX_SESSION_ID='1', CODEX_THREAD_ID='2', INCLUDE='stock')
         self.assertEqual(key(env), key({**env,'CODEX_SESSION_ID':'b','CODEX_THREAD_ID':'c'}, 'v2'))
+        self.assertEqual(key(env), key({**env, 'CODEX_TOOL_CALL_ID':'run', 'PATH':r'C:\fixture',
+                                      'GIT_CONFIG_COUNT':'1','GIT_CONFIG_KEY_0':'core.autocrlf',
+                                      'GIT_CONFIG_VALUE_0':'false','LESS':'color',
+                                      'BROWSER_USE_ACCESS_EXECUTOR_ID':'test'}))
         self.assertNotEqual(key(env), key({**env,'INCLUDE':'changed'}))
         self.assertNotEqual(key(env), key(env, source='changed'))
         self.assertNotEqual(key(env), key(env, other='changed'))
         with self.assertRaises(ValueError):
             key(env, claimed='invalid')
-        self.assertEqual(baseline.tool_environment({**env, 'CODEX_TOOL_CALL_ID':'t'}),
-                         {'INCLUDE':'stock','CODEX_TOOL_CALL_ID':'t'})
+        native = baseline.tool_environment({**env, 'CODEX_TOOL_CALL_ID':'t'}, r'C:\Tool\DCC32.EXE')
+        self.assertEqual(set(native), {'INCLUDE','PATH'})
+        self.assertEqual(native['INCLUDE'], 'stock')
 
     def test_map_normalization_never_changes_a_symbol(self):
         a = b'C:\\Temp\\dtf2FA.tmp\r\n 0001:00000000 Foo\r\n'

@@ -79,7 +79,7 @@ def render(rows):
     rise_days = sum(row["delta"] > 0 for row in rows)
     flat_days = sum(row["delta"] == 0 for row in rows)
     down_days = len(rows) - rise_days - flat_days
-    period = f"{short_date(start)} — {short_date(end)} {end.year}  ·  {len(rows)} дней по Киеву"
+    period = f"{short_date(start)} — {short_date(end)} {end.year}  ·  {rise_days}/{len(rows)} дней"
     size = f"{int(last['exe_bytes']):,}".replace(",", " ")
     elements = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '

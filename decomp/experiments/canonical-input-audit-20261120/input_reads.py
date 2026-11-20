@@ -1,5 +1,6 @@
 """Read current inputs on each visit and reuse only content-derived parsing."""
 from collections import OrderedDict
+from functools import lru_cache
 from hashlib import sha256
 from inspect import unwrap
 import json
@@ -20,6 +21,7 @@ class SourceReads:
     def __init__(self, inputs):
         self.inputs = inputs
         self.memo = OrderedDict()
+        self.basename = lru_cache(maxsize=4096)(lambda name: Path(name).name.lower())
 
     def walk(self, folder):
         folder = folder.resolve()
@@ -88,7 +90,7 @@ class SourceReads:
         names = {p.name.lower() for p in generated}
         pinned = [resolve(project,q['path']) for q in settings.get('sources',[])]
         pinned.extend(resolve(project,q['path']) for q in settings.get('libraries',[])+settings.get('compiler_support',[])
-                      if Path(q['path']).name.lower() in names)
+                      if self.basename(q['path']) in names)
         if any(p in generated for p in pinned) or referenced & generated:
             raise self.inputs.Unsupported('Declared input overlaps a compiler output')
         return {p:h for p,h in source.items() if project/p not in generated},generated

@@ -38,6 +38,20 @@ SCHEMA = {
     'persistence': ('Сериализация и архивы', '#876942'),
     'math_containers': ('Математика и контейнеры', '#576c94'),
 }
+IDR_CLASS_CATEGORIES = {
+    'TDSCompiler': 'script_compiler', 'TDSManager': 'script_compiler',
+    'TDSTypeString': 'script_compiler', 'TX64_Commands': 'script_compiler',
+    'TXPHDR': 'render_assets', 'TXPHDRItem': 'render_assets', 'TXPHDRCollection': 'render_assets',
+    'TXWaterItem': 'render_assets', 'TXWaterManager': 'render_assets', 'TXWaterCollection': 'render_assets',
+    'TXMapGenerator': 'world_navigation', 'TXTopology': 'world_navigation',
+    'TXTerrainDataLite': 'world_navigation', 'TXGameObjectsGrid': 'world_navigation',
+    'TXGameManager': 'gameplay', 'TXScenario': 'gameplay', 'TXScenarioList': 'gameplay',
+    'TXEditManager': 'game_ui_tools',
+    'TSynEditKbdHandler': 'rtl_vcl', 'TSynWordWrapPlugin': 'rtl_vcl',
+    'TOSWZipWriter': 'persistence', 'TXLan': 'network',
+}
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -126,15 +140,17 @@ def classify_unit(unit, prior):
         return 'castle'
     if u == 'xairegion':
         return 'ai_region'
-    if u == 'xairegionviewer':
+    if u in {'xairegionviewer', 'xminimap', 'xselectionbrush', 'xarmiesviewer'}:
         return 'game_ui_tools'
+    if u == 'xstretchbrush':
+        return 'gameplay'
     if u in {'xcamera', 'xcameratrack'}:
         return 'camera'
     key = prior.subsystem(unit)
     return 'script_tools' if key == 'script_api' else key
 
 
-def semantic_owners(owners, api, registrars, prior):
+def semantic_owners(owners, api, registrars, prior, supplemental):
     idr = {}
     for line in (ROOT / 'derived/cossacks_idr.map').read_text(encoding='utf-8', errors='replace').splitlines():
         m = re.match(r'\s+0001:([0-9A-Fa-f]+)\s+(\S+)', line)
@@ -142,7 +158,7 @@ def semantic_owners(owners, api, registrars, prior):
             va = 0x401000 + int(m[1], 16)
             suffix = re.search(r'_([0-9A-Fa-f]{8})$', m[2])
             if not suffix or int(suffix[1], 16) == va:
-                idr[va] = m[2].split('.')[0]
+                idr[va] = m[2].split('.')
     metadata = {r['address']: r['candidate_units'] for r in read(ROOT / 'decomp/reference/metadata_links.json')['entrypoints']}
     installed = {o['va']: o for o in owners if o.get('name') and 'va' in o}
     records = []
@@ -154,7 +170,8 @@ def semantic_owners(owners, api, registrars, prior):
         bounded.add(va)
         o = installed.get(va, {})
         name = o.get('name') or next(iter(r['names']), '')
-        unit = idr.get(va, '')
+        parts = idr.get(va, [''])
+        unit = parts[0]
         key = classify_unit(unit, prior)
         basis = 'IDR: ' + unit
         if va in api:
@@ -180,15 +197,112 @@ def semantic_owners(owners, api, registrars, prior):
                     if directory.startswith(prefix):
                         key, basis = target, 'исходник: ' + directory
                         break
+            if (key == 'unknown' and not units and re.fullmatch(r'_Unit\d+', unit)
+                    and len(parts) >= 3 and parts[1] in IDR_CLASS_CATEGORIES):
+                key = IDR_CLASS_CATEGORIES[parts[1]]
+                basis = 'IDR: ' + unit + '.' + parts[1]
         for p in r['ranges']:
             records.append((p['start'], p['end'], key, basis, va, name))
+    for record in supplemental:
+        lo = record[0]
+        if lo not in bounded:
+            bounded.add(record[4])
+            records.append(record)
     records.sort()
     if any(a[1] > b[0] for a, b in zip(records, records[1:])):
         raise ValueError('Overlapping catalog ownership')
     return records, bounded
 
 
-def produce(physical, output, snapshot=None):
+def opengl_names(blob, image_sha256):
+    report = read(EXP / 'native-index-completion-20261116/regions/report.json')
+    if report['input_sha256']['decomp/game/cossacks.exe'] != image_sha256:
+        raise ValueError('OpenGL name evidence is for a different EXE')
+    names = []
+    for row in report['regions']:
+        if row['kind'] != 'opengl_symbol_name' or row['status'] != 'evidenced':
+            continue
+        lo, hi, name = row['file_start'], row['file_end'], row['evidence']['name']
+        if (not 0 <= lo < hi <= len(blob) or (names and names[-1][1] > lo)
+                or blob[lo:hi] != name.encode('ascii') + b'\0'):
+            raise ValueError(f'Invalid OpenGL name interval at file offset {lo:#x}')
+        names.append((lo, hi, name))
+    return names
+
+
+def terrain_borders_body(blob, summary):
+    report = read(HERE / 'terrain-borders-native.json')
+    lo, hi = report['file_range']
+    start, end = report['va_range']
+    if (report['input_sha256']['decomp/game/cossacks.exe'] != summary['binary_sha256']
+            or not 0 <= lo < hi <= len(blob) or hi - lo != end - start
+            or hashlib.sha256(blob[lo:hi]).hexdigest() != report['sha256']
+            or not any(s['raw_offset'] <= lo < hi <= s['raw_offset'] + s['raw_size']
+                       and start == s['va'] + lo - s['raw_offset'] for s in summary['sections'])):
+        raise ValueError('Invalid native TXTerrainBorders evidence for this image')
+    return report
+
+
+def batch_records(blob, summary):
+    report = read(HERE / 'unknown-batch-native.json')
+    if report['input_sha256']['decomp/game/cossacks.exe'] != summary['binary_sha256']:
+        raise ValueError('Unknown batch evidence is for a different EXE')
+    code = next(s for s in summary['sections'] if s['name'] == 'CODE')
+    start, end = code['raw_offset'], code['raw_offset'] + code['raw_size']
+    bodies = []
+    for lo, hi, offset, digest, category, name in report['code']:
+        finish = offset + hi - lo
+        if (not start <= offset < finish <= end
+                or lo != code['va'] + offset - start or category not in SCHEMA or category == 'unknown'
+                or hashlib.sha256(blob[offset:finish]).hexdigest() != digest):
+            raise ValueError(f'Invalid native batch body at {lo:#x}')
+        bodies.append((lo, hi, category, 'VMT + CFG: ' + name, lo, name))
+    data = []
+    for lo, hi, name in report['data']:
+        if not start <= lo < hi <= end:
+            raise ValueError(f'Invalid RTTI evidence at file offset {lo:#x}')
+        data.append((lo, hi, name, 'Delphi 7 RTTI', 'delphi_rtti_record', 'data'))
+    return bodies, data
+
+
+def residual_records(blob, summary, filename):
+    report = read(HERE / filename)
+    if report['input_sha256']['decomp/game/cossacks.exe'] != summary['binary_sha256']:
+        raise ValueError('Residual evidence is for a different EXE')
+    section = next(s for s in summary['sections'] if s['name'] == 'CODE')
+    start, end = section['raw_offset'], section['raw_offset'] + section['raw_size']
+    bodies = []
+    for lo, hi, offset, digest, category, name, evidence, *owner in report['code']:
+        finish = offset + hi - lo
+        if (not start <= offset < finish <= end or lo != section['va'] + offset - start
+                or category not in SCHEMA or category in {'unknown', 'api'}
+                or len(owner) > 1 or (owner and not section['va'] <= owner[0] <= lo)
+                or hashlib.sha256(blob[offset:finish]).hexdigest() != digest):
+            raise ValueError(f'Invalid residual body at {lo:#x}')
+        bodies.append((lo, hi, category, 'Native CFG: ' + evidence, owner[0] if owner else lo, name))
+    owners = {}
+    for va, category, basis in report['owners']:
+        if va in owners or category not in SCHEMA or category in {'unknown', 'api'}:
+            raise ValueError(f'Invalid residual body attribution at {va:#x}')
+        owners[va] = (category, basis)
+    data = []
+    for lo, hi, category, name, kind in report['data']:
+        if (not 0 <= lo < hi <= len(blob) or category not in SCHEMA
+                or category in {'unknown', 'api'}):
+            raise ValueError(f'Invalid residual data evidence at file offset {lo:#x}')
+        data.append((lo, hi, name, 'Native layout: ' + name, kind, category))
+    padding_label = report.get('padding_basis', '')
+    padding_basis = 'Native layout: ' + padding_label if padding_label else 'Four-byte function alignment'
+    for lo, hi in report['padding']:
+        if not start <= lo < hi <= end or not 1 <= hi - lo <= 3:
+            raise ValueError(f'Invalid alignment evidence at file offset {lo:#x}')
+        data.append((lo, hi, padding_label, padding_basis, 'alignment_padding', 'data'))
+    return bodies, owners, data
+
+
+def produce(physical, output, snapshot=None, *, include_batch=True, include_residual=True,
+            include_followup=True, include_bounded=True, include_open=True,
+            include_refinement=True, include_open_refinement=True):
     summary, owners = (read(physical / n) for n in ('summary.json', 'owners.json'))
     for path, digest in summary['input_sha256'].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
@@ -197,9 +311,40 @@ def produce(physical, output, snapshot=None):
     prior = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(prior)
     sections = summary['sections']
-    api, evidence, registrars, sites, literals = api_bindings(sections, (ROOT/'decomp/game/cossacks.exe').read_bytes())
+    blob = (ROOT/'decomp/game/cossacks.exe').read_bytes()
+    api, evidence, registrars, sites, literals = api_bindings(sections, blob)
     literal_starts = [a for a,_ in literals]
-    records, bounded = semantic_owners(owners, api, registrars, prior)
+    observed_data = [(lo, hi, name, 'opengl32.dll!wglGetProcAddress', 'opengl_symbol_name', 'data')
+                     for lo, hi, name in opengl_names(blob, summary['binary_sha256'])]
+    terrain = terrain_borders_body(blob, summary)
+    lo, hi = terrain['va_range']
+    name = terrain['symbol']
+    supplemental = [(lo, hi, 'world_navigation', 'VMT + CFG: ' + name, lo, name)]
+    owner_categories = {}
+    if include_batch:
+        more_bodies, more_data = batch_records(blob, summary)
+        supplemental.extend(more_bodies)
+        observed_data.extend(more_data)
+        for enabled, filename in (
+                (include_residual, 'residual-native.json'),
+                (include_followup, 'residual-followup-native.json'),
+                (include_bounded, 'residual-bounded-native.json'),
+                (include_open, 'residual-open-native.json'),
+                (include_refinement, 'residual-refinement-native.json'),
+                (include_open_refinement, 'residual-open-refinement-native.json')):
+            if not enabled:
+                break
+            more_bodies, more_owners, more_data = residual_records(blob, summary, filename)
+            if owner_categories.keys() & more_owners.keys():
+                raise ValueError('Overlapping owner attributions between residual audits')
+            owner_categories.update(more_owners)
+            supplemental.extend(more_bodies)
+            observed_data.extend(more_data)
+    observed_data.sort()
+    if any(a[1] > b[0] for a, b in zip(observed_data, observed_data[1:])):
+        raise ValueError('Overlapping semantic data evidence')
+    data_starts = [record[0] for record in observed_data]
+    records, bounded = semantic_owners(owners, api, registrars, prior, supplemental)
     starts = [r[0] for r in records]
     totals = defaultdict(Counter)
     api_bytes = Counter()
@@ -230,6 +375,11 @@ def produce(physical, output, snapshot=None):
                     elif i+1 < len(starts):
                         end = min(end,cursor+starts[i+1]-va)
                 kind, status = r['physical_kind'], r['source_availability']
+                segment_kind = kind
+                if basis.startswith('VMT + CFG: ') and kind == 'executable_unresolved':
+                    segment_kind = 'vmt_cfg_body'
+                elif basis.startswith('Native CFG: ') and kind == 'executable_unresolved':
+                    segment_kind = 'native_cfg_body'
                 signature = False
                 if va is not None:
                     i = bisect.bisect_right(literal_starts,va)-1
@@ -242,6 +392,7 @@ def produce(physical, output, snapshot=None):
                     if owner is not None:
                         raise ValueError('API declaration overlaps a function')
                     key, basis = 'data', 'Engine API: строка декларации из вызова регистрации'
+                    segment_kind = 'api_declaration'
                 elif status == 'source_owned_data' or kind in physical_data:
                     key, basis = 'data', kind if status != 'source_owned_data' else 'source-data.json'
                 elif kind == 'delphi_string_candidates':
@@ -253,6 +404,17 @@ def produce(physical, output, snapshot=None):
                         key, basis = r['system_hint'], 'подсказка описи по функции или принятой партии'
                     else:
                         basis = 'нет установленного назначения'
+                    if key == 'unknown' and owner in owner_categories:
+                        key, basis = owner_categories[owner]
+                        if r['section'] == '.bind':
+                            segment_kind = 'pe_wrapper_bootstrap'
+                    if owner is None and kind in {'executable_unresolved', 'zero_runs'}:
+                        i = bisect.bisect_right(data_starts, cursor) - 1
+                        if i >= 0 and cursor < observed_data[i][1]:
+                            _, stop, name, basis, segment_kind, key = observed_data[i]
+                            end = min(end, stop)
+                        elif i + 1 < len(data_starts):
+                            end = min(end, data_starts[i + 1])
                 length = end-cursor
                 credit = length if status in {'installed_pascal','source_owned_data'} else 0
                 totals[key]['bytes'] += length
@@ -261,7 +423,6 @@ def produce(physical, output, snapshot=None):
                     api_bytes[owner] += length
                 writer.writerow([hex(cursor),hex(end),length,hex(va) if va is not None else '',r['section'],SCHEMA[key][0],
                                  basis,credit,kind,status,r['system_hint'],r['attribution_tier'],hex(owner) if owner else '',name])
-                segment_kind = 'api_declaration' if signature else kind
                 for b in range(cursor//bucket,(end-1)//bucket+1):
                     span = min(end,(b+1)*bucket)-max(cursor,b*bucket)
                     bins[b][key] += span
@@ -314,13 +475,14 @@ def produce(physical, output, snapshot=None):
     print(json.dumps({k:v for k,v in report.items() if k not in {'bins','bin_source','bin_details','rows'}},ensure_ascii=True))
 
 
-def build_history(output):
+def build_history(output, accepted_base=None):
     scripts = ROOT / 'docs/recovery-progress-history'
     history = output / 'history'
     history.mkdir(exist_ok=True)
     csv_path = history / 'daily.csv'
+    options = ['--accepted-base', accepted_base] if accepted_base else []
     subprocess.run([sys.executable, str(scripts / 'collect.py'), '--coverage-map',
-                    str(output / 'summary.json'), '--output', str(csv_path)], cwd=ROOT, check=True)
+                    str(output / 'summary.json'), '--output', str(csv_path), *options], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(scripts / 'plot.py'), '--input', str(csv_path),
                     '--output', str(history / 'progress.svg')], cwd=ROOT, check=True)
 
@@ -330,11 +492,24 @@ if __name__ == '__main__':
     parser.add_argument('output',type=Path)
     parser.add_argument('--physical',type=Path,help='Existing current physical inventory')
     parser.add_argument('--snapshot',type=Path,help='Also write a standalone HTML map with aggregate data only')
+    parser.add_argument('--accepted-base', help='Accepted Git revision for daily coverage reuse')
+    parser.add_argument('--omit-native-batch', action='store_true', help='Recreate the input map for the native batch audit')
+    parser.add_argument('--omit-residual-audit', action='store_true', help='Recreate the input map for the residual audit')
+    parser.add_argument('--omit-residual-followup', action='store_true', help='Recreate the input map for the follow-up audit')
+    parser.add_argument('--omit-bounded-audit', action='store_true', help='Recreate the input map for bounded attribution')
+    parser.add_argument('--omit-open-audit', action='store_true', help='Recreate the input map for open CODE attribution')
+    parser.add_argument('--omit-refinement-audit', action='store_true', help='Recreate the input map for bounded refinement')
+    parser.add_argument('--omit-open-refinement', action='store_true', help='Recreate the input map for open refinement')
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         physical = args.physical or Path(tmp)
         if not args.physical:
             subprocess.run([sys.executable,str(EXP/'native-index-audit-20261116/physical/inventory.py'),'--output',tmp],check=True)
-        produce(physical,args.output,args.snapshot)
-    build_history(args.output.resolve())
+        produce(physical,args.output,args.snapshot,include_batch=not args.omit_native_batch,
+                include_residual=not args.omit_residual_audit,
+                include_followup=not args.omit_residual_followup,
+                include_bounded=not args.omit_bounded_audit,
+                include_open=not args.omit_open_audit, include_refinement=not args.omit_refinement_audit,
+                include_open_refinement=not args.omit_open_refinement)
+    build_history(args.output.resolve(), args.accepted_base)

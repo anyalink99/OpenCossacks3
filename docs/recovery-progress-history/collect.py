@@ -7,6 +7,7 @@ import subprocess
 from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+from io import StringIO
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -17,6 +18,11 @@ INDEX = "decomp/reference/native_ranges.json"
 LEDGER = "recovery/accepted.json"
 RECOVERED = "decomp/recovered/"
 SOURCE_DATA = RECOVERED + "source-data.json"
+REPORT = "docs/recovery-progress-history/"
+# Bump when the snapshot calculation or CSV columns change.
+SNAPSHOT_SCHEMA = 1
+FIRST_COLLECTOR = "d9559869f1eb304d71eff923431dd7ef76782aa2"
+DAY_COLUMNS = {"date", "snapshot_commit", "snapshot_on_date", "daily_delta_bytes", "daily_delta_pp"}
 COVERAGE_INPUTS = (
     INDEX, LEDGER, SOURCE_DATA, "decomp/mixed/project.json",
     RECOVERED + "project.json", RECOVERED + "project-manifest.json",
@@ -26,6 +32,40 @@ COVERAGE_INPUTS = (
 
 def git(*args):
     return subprocess.check_output(["git", *args])
+
+
+def published_snapshots(revision, base_ref="refs/remotes/origin/main"):
+    base = subprocess.run(["git", "rev-parse", "--verify", "--quiet", base_ref + "^{commit}"],
+                          capture_output=True)
+    if base.returncode:
+        return {}
+    base = base.stdout.decode().strip()
+    if subprocess.run(["git", "merge-base", "--is-ancestor", base, revision]).returncode:
+        return {}
+    published = git("ls-tree", "--name-only", base, "--", REPORT + "daily.csv", REPORT + "collect.py")
+    if len(published.splitlines()) != 2:
+        return {}
+    old_index, index, collector = git("rev-parse", f"{base}:{INDEX}", f"{revision}:{INDEX}",
+                                      f"{base}:{REPORT}collect.py").decode().splitlines()
+    if old_index != index:
+        return {}
+    if collector != FIRST_COLLECTOR or SNAPSHOT_SCHEMA != 1:
+        source = git("show", collector)
+        if f"SNAPSHOT_SCHEMA = {SNAPSHOT_SCHEMA}".encode() not in source.splitlines():
+            return {}
+
+    csv_text = git("show", f"{base}:{REPORT}daily.csv").decode("utf-8")
+    snapshots = {}
+    for row in csv.DictReader(StringIO(csv_text)):
+        if None in row or None in row.values() or not DAY_COLUMNS <= row.keys():
+            raise ValueError("Incomplete published daily coverage row")
+        commit = row["snapshot_commit"]
+        snapshot = {key: value for key, value in row.items() if key not in DAY_COLUMNS}
+        for key in ("source_bytes", "exe_bytes"):
+            snapshot[key] = int(snapshot[key])
+        if snapshots.setdefault(commit, snapshot) != snapshot:
+            raise ValueError(f"Conflicting published coverage for {commit}")
+    return snapshots
 
 
 def git_json(commit, path, optional=False):
@@ -191,16 +231,18 @@ class History:
         }
 
 
-def daily_rows(revision, commits, start, end):
-    history = History(revision)
+def daily_rows(revision, commits, start, end, snapshots):
+    history = None
     day = min(start, min(commits))
     commit = git("rev-list", "--first-parent", "--max-parents=0", revision).decode().strip()
-    snapshot = history.snapshot(commit)
     previous = 0
     while day <= end:
-        if day in commits:
-            commit = commits[day]
-            snapshot = history.snapshot(commit)
+        commit = commits.get(day, commit)
+        if commit not in snapshots:
+            if history is None:
+                history = History(revision)
+            snapshots[commit] = history.snapshot(commit)
+        snapshot = snapshots[commit]
         total = snapshot["source_bytes"]
         if day >= start:
             yield {
@@ -223,18 +265,23 @@ def main():
     parser.add_argument("--through", type=date.fromisoformat, help="Inclusive YYYY-MM-DD in Kyiv")
     parser.add_argument("--coverage-map", type=Path, help="Require agreement with this freshly generated summary.json")
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("daily.csv"))
+    parser.add_argument("--accepted-base", default="refs/remotes/origin/main",
+                        help="Accepted Git revision containing previously checked history")
+    parser.add_argument("--rebuild", action="store_true", help="Recompute every snapshot from Git")
     args = parser.parse_args()
-    commits = day_commits(args.ref)
+    revision = git("rev-parse", "--verify", args.ref + "^{commit}").decode().strip()
+    commits = day_commits(revision)
     if not commits:
         parser.error("No coverage inputs in the selected Git history")
     end = args.through or max(commits)
     if args.start > end:
         parser.error("--from must be on or before --through")
-    rows = list(daily_rows(args.ref, commits, args.start, end))
+    snapshots = {} if args.rebuild else published_snapshots(revision, args.accepted_base)
+    rows = list(daily_rows(revision, commits, args.start, end, snapshots))
     if args.coverage_map:
         report = json.loads(args.coverage_map.read_bytes())
         last = rows[-1]
-        revision = git("rev-parse", "--short=12", args.ref).decode().strip()
+        revision = git("rev-parse", "--short=12", revision).decode().strip()
         ledger = git("show", f"{last['snapshot_commit']}:{LEDGER}")
         if (report["revision"], report["file"], report["source"], report["ledger_sha256"]) != (
             revision, last["exe_bytes"], last["source_bytes"], hashlib.sha256(ledger).hexdigest()
