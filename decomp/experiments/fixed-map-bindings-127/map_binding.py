@@ -1,8 +1,32 @@
 """Resolve a MAP code entry without folding distinct proved Pascal names."""
-from collections import defaultdict
+from collections import defaultdict, OrderedDict
+from hashlib import sha256
 
 from library_batch import map_entries
 from rtl_catalog import canonical
+
+
+def map_identity(raw, image):
+    sections = tuple((s.Name, s.Characteristics, s.VirtualAddress) for s in image.sections)
+    return sha256(raw).digest(), image.OPTIONAL_HEADER.ImageBase, sections
+
+
+class MapCache:
+    """Bounded to one installation. The MAP parser uses image base and PE sections."""
+    def __init__(self):
+        self.entries = OrderedDict()
+
+    def load(self, path, image):
+        raw = path.read_bytes()
+        key = map_identity(raw, image)
+        if key in self.entries:
+            self.entries.move_to_end(key)
+            return self.entries[key]
+        result = MapBindings(raw.decode('utf-8'), image)
+        self.entries[key] = result
+        if len(self.entries) > 8:
+            self.entries.popitem(last=False)
+        return result
 
 
 class MapBindings:

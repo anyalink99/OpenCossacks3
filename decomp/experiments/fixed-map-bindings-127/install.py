@@ -4,6 +4,7 @@ Named Pascal rows use proof-bound MAP lookups. The SetDown layer also owns
 its compiled DownMessage table. Historical replay/placement checks apply.
 """
 import sys
+from bisect import bisect_left
 from functools import partial
 from pathlib import Path
 from types import FunctionType
@@ -15,7 +16,7 @@ from fixed_image_3ds_material import (
     ROOT, compile_pascal, digest, exported_body, inside, pascal_sets, pefile, reference_free,
 )
 from carrier_sources import compile_layer
-from map_binding import MapBindings
+from map_binding import MapBindings, MapCache
 import mixed_data_image
 import setdown_data
 
@@ -47,6 +48,33 @@ def build_function(compile_fn=compile_pascal, assemble_fn=legacy.assemble, *, le
     return partial(mixed_data_image.build_project, apply_pascal=apply_with_data, assemble=assemble_fn)
 
 
+def validate_ranges(settings_list, image_size):
+    intervals = sorted((row['file_offset'], row['file_offset'] + row['size'])
+                       for settings in settings_list for row in settings['functions'])
+    last_end = 0
+    for offset, end in intervals:
+        if offset < 0 or end > image_size or end <= offset:
+            raise ValueError('Invalid Pascal output range')
+        if offset < last_end:
+            raise ValueError('Pascal layers have overlapping output ranges')
+        last_end = end
+
+
+class FallbackIndex:
+    def __init__(self, chunks):
+        entries = sorted((item['va'], item['size']) for chunk in chunks for item in chunk['fallbacks'])
+        self.starts = []
+        self.sizes = [0]
+        for va, size in entries:
+            self.starts.append(va)
+            self.sizes.append(self.sizes[-1] + size)
+
+    def totals(self, row):
+        first = bisect_left(self.starts, row['va'])
+        last = bisect_left(self.starts, row['va'] + row['size'], first)
+        return self.sizes[last] - self.sizes[first], last - first
+
+
 def apply_pascal(project, manifest, rebuilt, allow_changes):
     # Only edited camera sources need the camera placement backend. Untouched
     # camera layers keep their normal pinned replay proofs when another module
@@ -65,7 +93,9 @@ def apply_pascal(project, manifest, rebuilt, allow_changes):
         return dict(manifest['coverage'])
     total, instructions, opaque_bytes, opaque_instructions, bodies = 0, 0, 0, 0, 0
     stock_bytes, stock_bodies = 0, 0
-    owned = []
+    validate_ranges(settings_list, len(rebuilt))
+    fallbacks = FallbackIndex(manifest['chunks'])
+    maps = MapCache()
     layout = pefile.PE(data=bytes(rebuilt), fast_load=True)
     for settings in settings_list:
         layer_allow_changes = allow_changes and settings.get('module') != 'camera'
@@ -77,19 +107,14 @@ def apply_pascal(project, manifest, rebuilt, allow_changes):
         if any('map_symbol' in r for r in settings['functions']):
             directory = inside(project, settings.get('source_directory', 'pascal'))
             map_path = directory / 'build' / (Path(settings.get('entry_point', 'Cossacks.dpr')).stem + '.map')
-            mapped = MapBindings(map_path.read_text(encoding='utf-8'), compiled)
+            mapped = maps.load(map_path, compiled)
         for row in settings['functions']:
             offset, end = row['file_offset'], row['file_offset'] + row['size']
-            if offset < 0 or end > len(rebuilt) or end <= offset:
-                raise ValueError('Invalid Pascal output range')
-            if any(offset < b and end > a for a, b in owned):
-                raise ValueError('Pascal layers have overlapping output ranges')
             # The file offset must represent this VA in the pinned PE layout,
             # not an arbitrary header/data overwrite selected by a manifest.
             expected = layout.get_offset_from_rva(row['va'] - manifest['image_base'])
             if expected != offset:
                 raise ValueError('Pascal VA/file offset mismatch')
-            owned.append((offset, end))
             if 'map_symbol' in row:
                 target = mapped.resolve(row)
             else:
@@ -154,11 +179,9 @@ def apply_pascal(project, manifest, rebuilt, allow_changes):
             if settings.get('origin') == 'stock_dcu':
                 stock_bytes += row['size']
                 stock_bodies += 1
-            for chunk in manifest['chunks']:
-                for fallback in chunk['fallbacks']:
-                    if row['va'] <= fallback['va'] < row['va'] + row['size']:
-                        opaque_bytes += fallback['size']
-                        opaque_instructions += 1
+            fallback_bytes, fallback_count = fallbacks.totals(row)
+            opaque_bytes += fallback_bytes
+            opaque_instructions += fallback_count
     result = dict(manifest['coverage'])
     result['pascal_recompiled_bodies'] = bodies - stock_bodies
     result['pascal_recompiled_bytes'] = total - stock_bytes

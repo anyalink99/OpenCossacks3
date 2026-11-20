@@ -1,0 +1,349 @@
+{
+  "schema": 138,
+  "files": {
+    "CONTRIBUTING.md": {
+      "before": "0202d8a68c7003adcf517f942be78107144a1d8c",
+      "after": "b64b9814e2fef3ee00a045088e789b49a4a9b0eb"
+    },
+    "decomp/decomp.py": {
+      "before": "51b32cc32acf6e64321adf628a63c216ea573999",
+      "after": "7678f9f2377644b3f19ee5fefd90c5f4dfbae364"
+    },
+    "decomp/experiments/batch-finalization-20261118/README.md": {
+      "before": "b51f9672d07a8841624331eca475b626e71a4fa4",
+      "after": "05b87e870744585a75faa10c718e4df430e92d3b"
+    },
+    "decomp/experiments/batch-finalization-20261118/finalize.py": {
+      "before": "aefee8330be5a6b5d7070125f96c21282d54fb38",
+      "after": "da2bc94da18f791c71f090f9846d31d6bd4adf9a"
+    },
+    "decomp/experiments/batch-preparation-20261118/README.md": {
+      "before": "defd937c17442ba00a474fd3c5221d60f5298bc4",
+      "after": "8a2973fab4142caefdaef4101eb9b6a1d35389bb"
+    },
+    "decomp/experiments/batch-preparation-20261118/map_reachability.py": {
+      "before": null,
+      "after": "277ad4a49f38adb7dee8210fc324ab436ab8e104"
+    },
+    "decomp/experiments/batch-preparation-20261118/map_requirements.py": {
+      "before": null,
+      "after": "4359c5c7182cd860c63f0369714a05debfccf4d2"
+    },
+    "decomp/experiments/batch-preparation-20261118/property_tables.py": {
+      "before": null,
+      "after": "d61972d6072da93f4fbf9e073cf5ba70fdf09482"
+    },
+    "decomp/experiments/batch-preparation-20261118/test_map_requirements.py": {
+      "before": null,
+      "after": "aa86b0af43f5cdedd5e089e6771a400cc95f099e"
+    },
+    "decomp/experiments/batch-preparation-20261118/test_property_tables.py": {
+      "before": null,
+      "after": "1bc8d3b1c3164c2ac7729df8519aa159c5c55bab"
+    },
+    "decomp/experiments/checkpoint-coverage-map/test_coverage_map.py": {
+      "before": "23ba2dc063c78348ea9aa2f11f6040ede68dda22",
+      "after": "b1c0a50187b0d9e889d4098bf0b5292d3f8b09f4"
+    },
+    "decomp/experiments/compiler-inventory-20261120/compiler_inventory.py": {
+      "before": null,
+      "after": "d258df9986540f84918ad390e45d876e7bfa5fdf"
+    },
+    "decomp/experiments/compiler-inventory-20261120/test_inventory.py": {
+      "before": null,
+      "after": "0da89b77faa53b6b2f83b32f49c507b339e289ce"
+    },
+    "decomp/experiments/fixed-map-bindings-127/install.py": {
+      "before": "2c812fa56a0bdc11ad3ea04f438100ce37f93fda",
+      "after": "a12e580563f7cc522b4f5c8acee48d8412cdffe9"
+    },
+    "decomp/experiments/fixed-map-bindings-127/map_binding.py": {
+      "before": "e981d02257929b4a7a4ae1b8569ba9006bf82660",
+      "after": "c99087f4b79214b9b175205fd794bfa5c18c7919"
+    },
+    "decomp/experiments/fixed-map-bindings-127/mixed.py": {
+      "before": "703f3aa45d37a301c28a31207f0c1ecb3cce7bcd",
+      "after": "25629dafb1fb5ccfa19f550cc7a0c7a9a603ff2a"
+    },
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": {
+      "before": null,
+      "after": "57923dcf42d8083fd0c9d37376f17f50a0933fc9"
+    },
+    "decomp/experiments/fixed-map-bindings-127/setdown_data.py": {
+      "before": null,
+      "after": "999e22a53e5118d8f91a3dd1949185b609fa6734"
+    },
+    "decomp/experiments/fixed-map-bindings-127/test_map_binding.py": {
+      "before": "096d6f138441da54686c1e13271300258408cadc",
+      "after": "93a9702bf9f89a9820777e154c035fdf96f6d051"
+    },
+    "decomp/experiments/precompile-ranking-20261118/dependency_rank.py": {
+      "before": "79a83df9331fb65556ec811b0a6e987b447352cc",
+      "after": "73bd4ed48f7bab5e7334ce70cc8d6a84097ab0f1"
+    },
+    "decomp/experiments/precompile-ranking-20261118/refusal_review.py": {
+      "before": "975c84f3d30facd83a830c957aaec1b5ae36d8b2",
+      "after": "f2267ec0f1e5fbadd47430a671faf904e0c04cac"
+    },
+    "decomp/experiments/precompile-ranking-20261118/test_refusal_review.py": {
+      "before": "0fa6df680a6e3d9ca55f6fb56e117276eee7fc8d",
+      "after": "6f9ec727b3899308b63198dabc4c338351e53de2"
+    },
+    "decomp/experiments/recovery-iteration-126/baseline.py": {
+      "before": "73de69be23c5294d5b6287539122c19f25891019",
+      "after": "71763a26c0d9996202c7743e9a1a2f84d2ec7a58"
+    },
+    "decomp/experiments/recovery-iteration-126/coverage_map.py": {
+      "before": "6eaa9c15297bf70d27e95b01381b75a1d5af2890",
+      "after": "304a6fdbe87adbdaaf4e03aec41958cb4dee4411"
+    },
+    "decomp/experiments/recovery-iteration-126/profile_baseline.py": {
+      "before": "4e939aff29c067f11aaa2e9f127c8c1faf1dad0e",
+      "after": "b6d21f57ad04e7e677dc8dd084e50336722485e9"
+    },
+    "decomp/experiments/recovery-iteration-126/proof_queue.py": {
+      "before": null,
+      "after": "a0b734a929ac3dd3d287d455403d1facc1af20fa"
+    },
+    "decomp/experiments/recovery-iteration-126/runner.py": {
+      "before": "4a974991344be88368bc4c6ff3e17bf6cbdd524e",
+      "after": "e1d60fb01a1844a3a39be27c255ef9199546d1e7"
+    },
+    "decomp/experiments/recovery-iteration-126/test_proof_queue.py": {
+      "before": null,
+      "after": "6615117bfa103ff3ac8e8083a8c18ac4581358c1"
+    },
+    "decomp/experiments/recovery-measurement-20261117/BASELINE_REVIEW.md": {
+      "before": null,
+      "after": "66ae124ea18e12bd0180815ae48515ee7a3c887c"
+    },
+    "decomp/experiments/recovery-measurement-20261117/README.md": {
+      "before": "08866769f0b67252c1abde80b3e776b24201d461",
+      "after": "48e24da4bd74ad05d9bee8a145770dd0ff3c2449"
+    },
+    "decomp/experiments/recovery-measurement-20261117/recovery_measure.py": {
+      "before": "a326349218047549acd133e4c5f8e549352842d7",
+      "after": "35eba1d1a42c1cba44cceebece747a8fc16224cb"
+    },
+    "decomp/experiments/recovery-measurement-20261117/test_recovery_measure.py": {
+      "before": "79ba7a1a3ec0073fa0ecc9b0bac30413b60d9428",
+      "after": "1209e5027d1810b2daefd4b6d082e02baad52bf1"
+    },
+    "decomp/experiments/semantic-coverage-map/README.md": {
+      "before": "6421fe9f83312a96f747bc2cf44963ab2b1910dd",
+      "after": "2d8b6d59845143feab3e2ac7a5e832ccfa559411"
+    },
+    "decomp/experiments/semantic-coverage-map/build.py": {
+      "before": "42f9af416ae114eee12cd9840ba4f07c9a785c2a",
+      "after": "327abd14215d043aba840d24ad84640500c99e71"
+    },
+    "decomp/experiments/semantic-coverage-map/map.html": {
+      "before": "508ceab41cf28f947510e68ad8a330e12a02db7c",
+      "after": "86272d85807fd6e430de86acc88b97c2729d7321"
+    },
+    "decomp/experiments/semantic-coverage-map/preview.py": {
+      "before": null,
+      "after": "a6573d169345e6051bc2e3294815697218c6f242"
+    },
+    "decomp/experiments/validation-phase-timings/test_phases.py": {
+      "before": "e5c3dcb0c9d37dcf144d3a84b9477cd4082a39d3",
+      "after": "d2b1d83beeeac1a13eeef2cb9942d99b5b7c2814"
+    },
+    "decomp/experiments/validation-process-123/common.py": {
+      "before": "3da4ee70caf1b6f8b78b46c4a83614c39d5b29f5",
+      "after": "68aacd3b1e67cafff464e837aaee428de9d2892f"
+    },
+    "decomp/experiments/validation-process-123/workers.py": {
+      "before": "36bfcef945296e15f339f2dd62c80292dface3e5",
+      "after": "56654ad15ebd027e6c2f7d1841206270149b71b5"
+    },
+    "decomp/recovered/README.md": {
+      "before": "e4976b956f4c686fbc88324fe3d4a76b3f340bb3",
+      "after": "7702a4703ab1876e1103bae271ae308255296117"
+    },
+    "decomp/recovered/SOURCE_DATA.md": {
+      "before": "1365b8c39eb52522494cb99edbe620ab4db8b397",
+      "after": "2926013f659603d92a164dcbcf78e39eb412df1b"
+    },
+    "decomp/toolchain/compiler/emit/units.rs": {
+      "before": "98592c381ac12e40d39edace9f54604351083317",
+      "after": "4c9bcaa52a4f0f56a6241af304b4b17e6cd3db9d"
+    },
+    "decomp/toolchain/compiler/state.rs": {
+      "before": "d6bf9fa67ef8a707690a66da9a9d72398a195d62",
+      "after": "59ab373899e7238ac7f1ca798bd1b959938363ce"
+    },
+    "docs/RECOVERY_TOOLCHAIN_IMPLEMENTATION_PLAN.md": {
+      "before": "55f6876e6effc49bf6ee8b26d2e75e23906fe3a5",
+      "after": "6859c79a9951d1d94381d39e1e8b3e94aa8cbe6b"
+    },
+    "docs/RECOVERY_TOOLCHAIN_ROADMAP.md": {
+      "before": "23f9d72dff03e4a229b15b63f125e57edfd7a243",
+      "after": "09e422c1efd53ee8641f5f4c87c4e7342fed4443"
+    },
+    "recovery/knowledge.json": {
+      "before": null,
+      "after": "6b25c4b42e92c2a42bf0888cfe8f9b3a8bb8e3c5"
+    },
+    "tools/attempt_process.py": {
+      "before": null,
+      "after": "144e2be21b034bc2092db1c64dca88408a0b88a7"
+    },
+    "tools/candidate_evidence.py": {
+      "before": null,
+      "after": "c06399e2ff6544a529311a7a64bf63115a887a90"
+    },
+    "tools/native_index.py": {
+      "before": "3b0dba15a679ece5d600b8219cdb9f49949c3331",
+      "after": "4501de39aa48105d01e569d55aa4b3921c001ff0"
+    },
+    "tools/project_manifest.py": {
+      "before": "1fc7a168b597ebd9309c9ef5cb3076b586cc5493",
+      "after": "de740a20c4162e01c2fe923fa5453a0387484007"
+    },
+    "tools/proof_diagnostics.py": {
+      "before": null,
+      "after": "a37384172d3f2a80349199a8cfe9de41b9a0ceb5"
+    },
+    "tools/recovery.py": {
+      "before": "c4de69d6aacff5359fc96881f068693a5aa82f85",
+      "after": "d54d56a6b1b421c9cc421481e30a082dc7476959"
+    },
+    "tools/recovery_archive_evidence.py": {
+      "before": null,
+      "after": "4333b039708370773608840cf2140d79f8e92fab"
+    },
+    "tools/recovery_attempt.py": {
+      "before": null,
+      "after": "340cc7b5c05d70b339ce2e05622f1c16b335c5f4"
+    },
+    "tools/recovery_batch.py": {
+      "before": null,
+      "after": "b3221a39ffb1a75c80ec2fb4013ada320279c43e"
+    },
+    "tools/recovery_compiler_context.py": {
+      "before": null,
+      "after": "705ee148a078b1e2b324c4c7c64af08e14f2fbff"
+    },
+    "tools/recovery_controls_witnesses.py": {
+      "before": null,
+      "after": "f05ecc086cb314ff06e7026c549eaa2fb2162999"
+    },
+    "tools/recovery_declaration.py": {
+      "before": null,
+      "after": "6600c7a2c4e9154ddfa73e2ff2c9785b76aa7233"
+    },
+    "tools/recovery_family_evidence.py": {
+      "before": null,
+      "after": "ced62b2600efa16803cf90c5c6a3ae4a5f8f44ba"
+    },
+    "tools/recovery_fast_validate.py": {
+      "after": "6fabb352fd08fe7a2c5a7273a5b4ebc77a4fb9c4",
+      "before": "7b8ac9b635a85ba57e07e78e8591a9803a4638b5"
+    },
+    "tools/recovery_investigation.py": {
+      "before": null,
+      "after": "c87ab048c28d6c234983c3eb1aeb6fd1c96ac3d4"
+    },
+    "tools/recovery_knowledge.py": {
+      "before": null,
+      "after": "80a5b61ce2db66b8b89c6295e3f0675ada2d0a9e"
+    },
+    "tools/recovery_manifest_view.py": {
+      "before": null,
+      "after": "71eac2ef331326576366c7f75bbefe43298b5122"
+    },
+    "tools/recovery_map_bounds.py": {
+      "before": null,
+      "after": "faff11ab63eac804bae938a33bdb362fafaf8719"
+    },
+    "tools/recovery_native_ranges.py": {
+      "before": null,
+      "after": "d5d28a46ad650790bc6d145b74c3550f98fdd91a"
+    },
+    "tools/recovery_pe_index.py": {
+      "before": null,
+      "after": "6adf65f5bc7827e7aedd36e3cd764783b8157d3e"
+    },
+    "tools/recovery_prebind.py": {
+      "before": "d217378b62a662f6eb5afa4ed09d13e542527d0d",
+      "after": "fcf18ec6f5798c4e19bfd304582fe74043a45231"
+    },
+    "tools/recovery_queue_witnesses.py": {
+      "before": null,
+      "after": "8725a95d55aa996ae508f1ca502b852fb588662f"
+    },
+    "tools/recovery_storage.py": {
+      "before": null,
+      "after": "b8d9780df859a5dd40ce971afd2701897a1819ec"
+    },
+    "tools/recovery_supplemental_idr.py": {
+      "before": null,
+      "after": "efb16e656e00c1068c11e0e120c5632e06d6281d"
+    },
+    "tools/recovery_trial.py": {
+      "before": null,
+      "after": "ecdb985b2c8f0249f3e9d3654c8d755d404eadf5"
+    },
+    "tools/recovery_vcl_receipt.py": {
+      "before": null,
+      "after": "b1972abd253a405c06da064e10df1ea1da0ba03e"
+    },
+    "tools/recovery_yield.py": {
+      "before": null,
+      "after": "4e5967be0ee294196a6aa1ce5def07c907f2954b"
+    },
+    "tools/test_candidate_evidence.py": {
+      "before": null,
+      "after": "7bc762960ab386e8174afc271cd6b2ca8464f6cf"
+    },
+    "tools/test_native_catalog_cli.py": {
+      "before": "0a7341dee7ff95644f9488a5acb4d0c026f4b9d9",
+      "after": "232114a0c6e8231da4937ec8938ab91c7ad7db5a"
+    },
+    "tools/test_proof_diagnostics.py": {
+      "before": null,
+      "after": "4327487e82b087dbe74946f4fb066a9291faa978"
+    },
+    "tools/test_recovery_attempt.py": {
+      "before": null,
+      "after": "703a1e3384b335caac333e128f05583e50d845cb"
+    },
+    "tools/test_recovery_compiler_context.py": {
+      "before": null,
+      "after": "fbe5b8085854dd2b96d78482fdbb9d0e53d320cc"
+    },
+    "tools/test_recovery_coordination.py": {
+      "before": "3bd682d010acf75efa599f47c3a0b505a0ca67f2",
+      "after": "cc7f62b6552eee34bf88cf4b4d5eb93f1f35da4a"
+    },
+    "tools/test_recovery_investigation.py": {
+      "before": null,
+      "after": "9391711b697cab0e8e9ad5589db3bbafced7f50f"
+    },
+    "tools/test_recovery_knowledge.py": {
+      "before": null,
+      "after": "9158674a46321d364a774a020614088aafbbd887"
+    },
+    "tools/test_recovery_manifest_view.py": {
+      "before": null,
+      "after": "a8c136e4f0b72550309b0cd6e3f414d5fd98c981"
+    },
+    "tools/test_recovery_pe_index.py": {
+      "before": null,
+      "after": "8fcc0d8f088705408a6b4b056131c369bda27ade"
+    },
+    "tools/test_recovery_queue.py": {
+      "before": null,
+      "after": "bde4e7dd996f66609d73032cad474e3e2a179272"
+    },
+    "tools/test_recovery_trial.py": {
+      "before": null,
+      "after": "1bd167fab7e226eda20b460afb1635d58f596c2c"
+    },
+    "tools/test_recovery_yield.py": {
+      "before": null,
+      "after": "7afd4fda9317e87551b4f5bb0a16d74589204269"
+    }
+  }
+}

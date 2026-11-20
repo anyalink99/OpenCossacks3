@@ -57,6 +57,12 @@ now records exact operations inside the whole-image phase. The published
 `b6fd2b9d` checkpoint spent 82.64 s of 251.08 s in compiler inventory.
 [Method, per-binding byte yield and limits](../decomp/experiments/first-trial-bindings-20261119/README.md) · [Compiler inventory comparison](../decomp/experiments/compiler-inventory-20261120/README.md)
 
+On top of the compiler inventory change, sorting Pascal slot intervals, indexing
+fallback starts and reusing MAP symbol indexes by content and PE layout reduced
+median warm whole-EXE time from 207.61 s to 178.93 s. All 11,547 MAP decisions
+and coverage counters matched the pinned installer. PE loading took 52.57 s in
+the combined variant. [Installer comparisons and controls](../decomp/experiments/installer-indexes-20261120/README.md)
+
 The latest mixed review had **20 strict passes across 26 archived bodies**.
 Two bodies still needed callee bindings, one was outside its original claim and
 three lacked a matching DCU receipt. The full review took 22.73 s and its resume

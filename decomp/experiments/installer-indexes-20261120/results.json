@@ -1,0 +1,267 @@
+{
+  "base": "594177d50bc6b039278ba0f89aadb9116334a9e9",
+  "common": {
+    "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "size": 5768048,
+    "inputs": "255c5a51f8e184cca1bc266eef277627a241ab8d5a9e1014bed790503d21fc37",
+    "keys": "e4c53ee22e5868d2bd42d104d0341ef74bc53d23027d2c9298bf605beb668259",
+    "decisions": "5a758ee1dfa422af3a07ec7c6aa17dd6f40c74e9b76f70d85a1dd40f81b00e4c",
+    "coverage": {
+      "executable_section_raw_bytes": 5327728,
+      "nasm_reassembled_bytes": 1710306,
+      "nasm_reassembled_instructions": 548397,
+      "opaque_indexed_instruction_bytes": 10536,
+      "other_pe_bytes": 440320,
+      "pascal_recompiled_bodies": 12511,
+      "pascal_recompiled_bytes": 1272301,
+      "stock_dcu_linked_bodies": 94,
+      "stock_dcu_linked_bytes": 4115,
+      "unindexed_executable_section_bytes": 2330470,
+      "warning": "Unindexed executable bytes include both embedded data and unknown code; none are counted as recovered source. ASM coverage is not Pascal recovery."
+    },
+    "artifacts": 575,
+    "hits": 575
+  },
+  "map_lookups": 11547,
+  "per_body_fallback_oracle": {
+    "bodies": 12605,
+    "chunks": 83,
+    "fallbacks": 7535,
+    "counted": 2069,
+    "bytes": 3860
+  },
+  "warmup": {
+    "wall": 316.6499160999956,
+    "hits": 197,
+    "artifacts": 575
+  },
+  "samples": [
+    {
+      "nonce": "original-1",
+      "variant": "original",
+      "wall": 207.6146868000069,
+      "range_validation": 7.484928299789317,
+      "fallback": 6.925476900563808,
+      "map_build": 21.552000900250277,
+      "map_input": 0,
+      "map_lookup": 0.1837559996638447,
+      "map_build_count": 472,
+      "unique_map_keys_observed": 0,
+      "carrier_phases": {
+        "layer_carrier": 4.383349600160727,
+        "layer_file_write": 0.7432950002839789,
+        "layer_pe_load": 51.390136699861614,
+        "layer_file_read": 0.44647039970732294,
+        "layer_dcc_wait": 1.0156104000197956
+      }
+    },
+    {
+      "nonce": "ranges-1",
+      "variant": "ranges",
+      "wall": 193.7927461000072,
+      "range_validation": 0.007492599994293414,
+      "fallback": 0.043657199552399106,
+      "map_build": 19.77942830005486,
+      "map_input": 0.3515992000029655,
+      "map_lookup": 0.11816329920839053,
+      "map_build_count": 472,
+      "unique_map_keys_observed": 0,
+      "carrier_phases": {
+        "layer_carrier": 3.8768355009087827,
+        "layer_file_write": 0.6533286999328993,
+        "layer_pe_load": 51.146797599765705,
+        "layer_file_read": 0.4138190998783102,
+        "layer_dcc_wait": 1.1051102000055835
+      }
+    },
+    {
+      "nonce": "combined-1",
+      "variant": "combined",
+      "wall": 178.68806400000176,
+      "range_validation": 0.007538799996837042,
+      "fallback": 0.04742369952145964,
+      "map_build": 3.7651419002359034,
+      "map_input": 0.3090733994031325,
+      "map_lookup": 0.12260230039828457,
+      "map_build_count": 305,
+      "unique_map_keys_observed": 280,
+      "carrier_phases": {
+        "layer_carrier": 3.5240783997578546,
+        "layer_file_write": 0.6524348001839826,
+        "layer_pe_load": 52.57060469998396,
+        "layer_file_read": 0.3907995001791278,
+        "layer_dcc_wait": 1.024448600015603
+      }
+    },
+    {
+      "nonce": "ranges-2",
+      "variant": "ranges",
+      "wall": 195.38101599999936,
+      "range_validation": 0.007588000007672235,
+      "fallback": 0.0502162006450817,
+      "map_build": 22.86371359990153,
+      "map_input": 0.3432622001710115,
+      "map_lookup": 0.13085660092474427,
+      "map_build_count": 472,
+      "unique_map_keys_observed": 0,
+      "carrier_phases": {
+        "layer_carrier": 3.8116669994342374,
+        "layer_file_write": 0.6558202999149216,
+        "layer_pe_load": 49.97836749981798,
+        "layer_file_read": 0.3872359014203539,
+        "layer_dcc_wait": 1.029078199993819
+      }
+    },
+    {
+      "nonce": "combined-2",
+      "variant": "combined",
+      "wall": 178.93246009999712,
+      "range_validation": 0.0080080000043381,
+      "fallback": 0.04574519999732729,
+      "map_build": 5.0150717998767504,
+      "map_input": 0.31173860012495425,
+      "map_lookup": 0.12412500023492612,
+      "map_build_count": 305,
+      "unique_map_keys_observed": 280,
+      "carrier_phases": {
+        "layer_carrier": 3.4965465996356215,
+        "layer_file_write": 0.6636541999905603,
+        "layer_pe_load": 53.85350669990294,
+        "layer_file_read": 0.39889220062468667,
+        "layer_dcc_wait": 1.0522891000437085
+      }
+    },
+    {
+      "nonce": "original-2",
+      "variant": "original",
+      "wall": 214.2105295000074,
+      "range_validation": 8.555764799981262,
+      "fallback": 7.296072399389232,
+      "map_build": 18.11809970016475,
+      "map_input": 0,
+      "map_lookup": 0.19926110035157762,
+      "map_build_count": 472,
+      "unique_map_keys_observed": 0,
+      "carrier_phases": {
+        "layer_carrier": 4.636917301060748,
+        "layer_file_write": 0.6806533997150837,
+        "layer_pe_load": 55.713311699888436,
+        "layer_file_read": 0.4353130997187691,
+        "layer_dcc_wait": 1.2579762999812374
+      }
+    },
+    {
+      "nonce": "combined-3",
+      "variant": "combined",
+      "wall": 179.31192290000035,
+      "range_validation": 0.006584399990970269,
+      "fallback": 0.04835519954212941,
+      "map_build": 5.5398659999191295,
+      "map_input": 0.30848700016213115,
+      "map_lookup": 0.12839650029491168,
+      "map_build_count": 305,
+      "unique_map_keys_observed": 280,
+      "carrier_phases": {
+        "layer_carrier": 5.148541299815406,
+        "layer_file_write": 0.6566665999125689,
+        "layer_pe_load": 51.92872080001689,
+        "layer_file_read": 0.4094694996456383,
+        "layer_dcc_wait": 1.038620700041065
+      }
+    },
+    {
+      "nonce": "original-3",
+      "variant": "original",
+      "wall": 206.58186259999638,
+      "range_validation": 7.387896899905172,
+      "fallback": 6.825752099684905,
+      "map_build": 22.20653870019305,
+      "map_input": 0,
+      "map_lookup": 0.17747129959752783,
+      "map_build_count": 472,
+      "unique_map_keys_observed": 0,
+      "carrier_phases": {
+        "layer_carrier": 4.010020999747212,
+        "layer_file_write": 0.6543909002793953,
+        "layer_pe_load": 49.19150779982738,
+        "layer_file_read": 0.42143000003125053,
+        "layer_dcc_wait": 1.2205693000141764
+      }
+    },
+    {
+      "nonce": "ranges-3",
+      "variant": "ranges",
+      "wall": 195.35059719999845,
+      "range_validation": 0.008101500003249384,
+      "fallback": 0.04729100110125728,
+      "map_build": 21.144242700000177,
+      "map_input": 0.33416020004369784,
+      "map_lookup": 0.12693179897905793,
+      "map_build_count": 472,
+      "unique_map_keys_observed": 0,
+      "carrier_phases": {
+        "layer_carrier": 3.2500540998153156,
+        "layer_file_write": 0.6600919001211878,
+        "layer_pe_load": 52.70873459998984,
+        "layer_file_read": 0.45874519980861805,
+        "layer_dcc_wait": 1.097801600015373
+      }
+    }
+  ],
+  "medians": {
+    "original": {
+      "wall": 207.6146868000069,
+      "range_validation": 7.484928299789317,
+      "fallback": 6.925476900563808,
+      "map_build": 21.552000900250277,
+      "map_input": 0,
+      "map_lookup": 0.1837559996638447,
+      "carrier_phases": {
+        "layer_carrier": 4.383349600160727,
+        "layer_dcc_wait": 1.2205693000141764,
+        "layer_file_read": 0.4353130997187691,
+        "layer_file_write": 0.6806533997150837,
+        "layer_pe_load": 51.390136699861614
+      }
+    },
+    "ranges": {
+      "wall": 195.35059719999845,
+      "range_validation": 0.007588000007672235,
+      "fallback": 0.04729100110125728,
+      "map_build": 21.144242700000177,
+      "map_input": 0.3432622001710115,
+      "map_lookup": 0.12693179897905793,
+      "carrier_phases": {
+        "layer_carrier": 3.8116669994342374,
+        "layer_dcc_wait": 1.097801600015373,
+        "layer_file_read": 0.4138190998783102,
+        "layer_file_write": 0.6558202999149216,
+        "layer_pe_load": 51.146797599765705
+      }
+    },
+    "combined": {
+      "wall": 178.93246009999712,
+      "range_validation": 0.007538799996837042,
+      "fallback": 0.04742369952145964,
+      "map_build": 5.0150717998767504,
+      "map_input": 0.3090733994031325,
+      "map_lookup": 0.12412500023492612,
+      "carrier_phases": {
+        "layer_carrier": 3.5240783997578546,
+        "layer_dcc_wait": 1.038620700041065,
+        "layer_file_read": 0.39889220062468667,
+        "layer_file_write": 0.6566665999125689,
+        "layer_pe_load": 52.57060469998396
+      }
+    }
+  },
+  "authenticated_pe_images": {
+    "loads": 492,
+    "keys": 295,
+    "unique_images": 294,
+    "potential_hits_by_capacity": {
+      "1": 120,
+      "8": 171
+    }
+  }
+}

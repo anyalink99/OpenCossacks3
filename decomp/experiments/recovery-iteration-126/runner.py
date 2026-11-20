@@ -16,7 +16,7 @@ growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = HERE.parent / 'compiler-inventory-20261120' / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = HERE.parent / 'installer-indexes-20261120' / 'reviewed-inputs.json'
 
 
 def compare_checkpoint_inputs(previous, current):

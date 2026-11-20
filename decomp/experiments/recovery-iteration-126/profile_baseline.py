@@ -5,6 +5,7 @@ from functools import wraps
 import json
 from pathlib import Path
 import runpy
+import subprocess
 import sys
 import threading
 import time
@@ -50,11 +51,13 @@ class OperationTimers:
         self.last = now
 
     @contextmanager
-    def wrap(self, obj, attr, label):
+    def wrap(self, obj, attr, label, *, direct_parent=None, predicate=None):
         original = getattr(obj, attr)
         @wraps(original)
         def measured(*args, **kwargs):
-            if threading.get_ident() != self.owner:
+            if (threading.get_ident() != self.owner
+                    or (direct_parent and self.active[-1:] != [direct_parent])
+                    or (predicate and not predicate(*args, **kwargs))):
                 return original(*args, **kwargs)
             if self.origin is None:
                 frame = sys._getframe(1)
@@ -94,9 +97,22 @@ def builder_timers():
             (Workspace,'prepare','workspace_prepare'), (backend,'context','builder_context'),
             (backend,'project_inputs','project_inventory'), (backend.inputs,'files','file_inventory'),
             (compiler_inventory,'compiler','compiler_inventory'), (install,'compile_layer','layer_carrier'),
+            (install,'validate_ranges','pascal_range_validation'),
+            (install.FallbackIndex,'__init__','fallback_index_build'), (install.FallbackIndex,'totals','fallback_query'),
+            (install.MapCache,'load','map_input'),
             (install.MapBindings,'__init__','map_index_build'), (install.MapBindings,'resolve','map_lookup'),
         ]:
             hooks.enter_context(timers.wrap(obj,attr,label))
+        for obj, attr, label in [(backend.legacy,'load_pe','layer_pe_load'),
+                                 (Path,'write_bytes','layer_file_write'),
+                                 (Path,'read_bytes','layer_file_read'),
+                                 (backend.Store,'key','layer_cache_key')]:
+            hooks.enter_context(timers.wrap(obj, attr, label, direct_parent='layer_carrier'))
+        def dcc(proc, *args, **kwargs):
+            return (isinstance(proc.args, (list,tuple))
+                    and Path(proc.args[0]).name.lower() == 'dcc32.exe')
+        hooks.enter_context(timers.wrap(subprocess.Popen,'communicate','layer_dcc_wait',
+                                       direct_parent='layer_carrier',predicate=dcc))
         yield timers
 
 
