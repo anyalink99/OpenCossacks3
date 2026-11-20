@@ -1,0 +1,104 @@
+{
+  "bodies": [
+    {
+      "symbol": "Graphics.TFont.Destroy",
+      "compiled_va": 4344944,
+      "va": 4396748,
+      "size": 38,
+      "carrier": "official-vcl-142",
+      "cls": "TFont",
+      "vmt": 4390700,
+      "compiled_vmt": 4338592,
+      "width": 36,
+      "style": "vmt",
+      "slot": -4,
+      "native_bound": 4396786,
+      "native_chunks": [],
+      "native_sha256": "98d40d728ded478186fb6a93afa13ae30f62f83eb4fe58a49900c4e2a2158d04",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "destructor TFont.Destroy;"
+    },
+    {
+      "symbol": "Graphics.TPen.Destroy",
+      "compiled_va": 4346252,
+      "va": 4398056,
+      "size": 38,
+      "carrier": "official-vcl-142",
+      "cls": "TPen",
+      "vmt": 4391080,
+      "compiled_vmt": 4338972,
+      "width": 28,
+      "style": "vmt",
+      "slot": -4,
+      "native_bound": 4398094,
+      "native_chunks": [],
+      "native_sha256": "3df0a18ec467e3af771a2b077fc2fc89087d76701a6040e38739157d7bb5e2f4",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "destructor TPen.Destroy;"
+    },
+    {
+      "symbol": "Graphics.TBrush.Destroy",
+      "compiled_va": 4346996,
+      "va": 4398800,
+      "size": 38,
+      "carrier": "official-vcl-142",
+      "cls": "TBrush",
+      "vmt": 4391336,
+      "compiled_vmt": 4339228,
+      "width": 24,
+      "style": "vmt",
+      "slot": -4,
+      "native_bound": 4398838,
+      "native_chunks": [],
+      "native_sha256": "ff1b4ccea8d5ac0e035433b13cbfbb2cfa070d5473228a8906aeee7f9f1233b7",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "destructor TBrush.Destroy;"
+    },
+    {
+      "symbol": "Controls.TDragObject.Instance",
+      "compiled_va": 4826552,
+      "va": 4755600,
+      "size": 6,
+      "carrier": "official-vcl-142",
+      "cls": "TDragObject",
+      "vmt": 4743756,
+      "compiled_vmt": 4814556,
+      "width": 52,
+      "style": "vmt",
+      "slot": 28,
+      "native_bound": 4755606,
+      "native_chunks": [
+        {
+          "end": 4755606,
+          "start": 4755600
+        }
+      ],
+      "native_sha256": "42a2deefa363bb563e82679021b39f85153866fcad5c8b2e132a4bccb55c96e4",
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "declaration": "function TDragObject.Instance: THandle;"
+    },
+    {
+      "symbol": "Controls.TWinControlActionLink.SetHelpContext",
+      "compiled_va": 4847308,
+      "va": 4776008,
+      "size": 6,
+      "carrier": "official-vcl-142",
+      "cls": "TWinControlActionLink",
+      "vmt": 4748816,
+      "compiled_vmt": 4819768,
+      "width": 36,
+      "style": "vmt",
+      "slot": 92,
+      "native_bound": 4776014,
+      "native_chunks": [
+        {
+          "end": 4776014,
+          "start": 4776008
+        }
+      ],
+      "native_sha256": "bca3d1e93a59a063a1c1a4db026ea93ae370cddc2e2d943f0de4efd89d29b3b9",
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "declaration": "procedure TWinControlActionLink.SetHelpContext(Value: THelpContext);"
+    }
+  ]
+}
