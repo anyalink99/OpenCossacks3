@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Инициализация и финализация модуля ComObj [Доказательства](../decomp/experiments/comobj-unit-lifecycle-20261120/README.md).
+
 20 ноября 2026. Диспетчеризация OLE Automation Delphi [Доказательства](../decomp/experiments/comobj-automation-dispatch-20261120/README.md).
 
 20 ноября 2026. Инициализация COM для потока Delphi [Доказательства](../decomp/experiments/comobj-thread-initialization-20261120/README.md).

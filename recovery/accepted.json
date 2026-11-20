@@ -60,6 +60,7 @@
     "decomp/experiments/comobj-loader-and-exceptions-20261120/proof.json": "decomp/experiments/comobj-loader-and-exceptions-20261120/verify.py",
     "decomp/experiments/comobj-remote-activation-20261120/proof.json": "decomp/experiments/comobj-remote-activation-20261120/verify.py",
     "decomp/experiments/comobj-thread-initialization-20261120/proof.json": "decomp/experiments/comobj-thread-initialization-20261120/verify.py",
+    "decomp/experiments/comobj-unit-lifecycle-20261120/proof.json": "decomp/experiments/comobj-unit-lifecycle-20261120/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/contained-action-parenting-20261118/proof.json": "decomp/experiments/contained-action-parenting-20261118/verify.py",
@@ -628,6 +629,7 @@
     "decomp/experiments/comobj-loader-and-exceptions-20261120/proof.json",
     "decomp/experiments/comobj-remote-activation-20261120/proof.json",
     "decomp/experiments/comobj-thread-initialization-20261120/proof.json",
+    "decomp/experiments/comobj-unit-lifecycle-20261120/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/contained-action-parenting-20261118/proof.json",
@@ -108033,6 +108035,34 @@
         ]
       ],
       "va": 6320884
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/comobj-unit-lifecycle-20261120/proof.json",
+        "recovered/project.json:set556"
+      ],
+      "ranges": [
+        [
+          6321004,
+          6321131
+        ]
+      ],
+      "va": 6321004
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/comobj-unit-lifecycle-20261120/proof.json",
+        "recovered/project.json:set556"
+      ],
+      "ranges": [
+        [
+          6321132,
+          6321217
+        ]
+      ],
+      "va": 6321132
     },
     {
       "indexed_ranges": [
@@ -239882,10 +239912,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.94190690290926,
-    "full_proved_bytes": 1314236,
+    "full_proved_bytes": 1314448,
     "indexed_bytes": 1197162,
-    "outside_index_bytes": 117074,
-    "unique_bodies": 12915,
+    "outside_index_bytes": 117286,
+    "unique_bodies": 12917,
     "unique_indexed_bodies": 11648
   }
 }
