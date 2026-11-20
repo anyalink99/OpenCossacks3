@@ -1,0 +1,143 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-vcl-117",
+      "compiled_va": 4558696,
+      "declaration": "procedure TCustomImageList.ReadData(Stream: TStream);",
+      "native_bound": 4716654,
+      "native_chunks": [],
+      "native_sha256": "21b39b4900c9c5fe38d3128e7e2ddc78f799cda06958447f53540790b71d7098",
+      "open_bindings": [],
+      "original_symbol": "imglist.tcustomimagelist.readdata",
+      "size": 138,
+      "source_path": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "ImgList.TCustomImageList.ReadData",
+      "va": 4716516
+    },
+    {
+      "carrier": "pascal-fast-vcl-117",
+      "compiled_va": 4556396,
+      "declaration": "procedure TCustomImageList.Assign(Source: TPersistent);",
+      "native_bound": 4714405,
+      "native_chunks": [],
+      "native_sha256": "573bc5ef155545b5401c1124d7f767e9487ebdd2a6765f3b7816eba7a4b961cd",
+      "open_bindings": [
+        {
+          "compiled": 4552520,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4710340,
+          "native_names": [],
+          "offset": 24
+        }
+      ],
+      "original_symbol": "imglist.tcustomimagelist.assign",
+      "size": 189,
+      "source_path": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "ImgList.TCustomImageList.Assign",
+      "va": 4714216
+    },
+    {
+      "carrier": "pascal-fast-vcl-117",
+      "compiled_va": 4556588,
+      "declaration": "procedure TCustomImageList.AssignTo(Dest: TPersistent);",
+      "native_bound": 4714584,
+      "native_chunks": [],
+      "native_sha256": "f93c956110e25381660c8468e83cf59e26a4068f6626405c7ba4a49900181db5",
+      "open_bindings": [
+        {
+          "compiled": 4552520,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4710340,
+          "native_names": [],
+          "offset": 10
+        }
+      ],
+      "original_symbol": "imglist.tcustomimagelist.assignto",
+      "size": 176,
+      "source_path": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "ImgList.TCustomImageList.AssignTo",
+      "va": 4714408
+    },
+    {
+      "carrier": "pascal-fast-vcl-117",
+      "compiled_va": 4559196,
+      "declaration": "destructor TChangeLink.Destroy;",
+      "native_bound": 4717067,
+      "native_chunks": [],
+      "native_sha256": "4a0095d936932fcbc2f19846a7626b89ea0e91fd2c7e8db05077a48ca0b0f2f7",
+      "open_bindings": [],
+      "original_symbol": "imglist.tchangelink.destroy",
+      "size": 51,
+      "source_path": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "ImgList.TChangeLink.Destroy",
+      "va": 4717016
+    },
+    {
+      "carrier": "pascal-fast-vcl-117",
+      "compiled_va": 4557400,
+      "declaration": "function DoWrite: Boolean;",
+      "native_bound": 4715310,
+      "native_chunks": [
+        {
+          "end": 4715310,
+          "start": 4715220
+        }
+      ],
+      "native_sha256": "adb028c776a337717dd6453837cdf34431d15e546993b5a582182eaf5803a018",
+      "open_bindings": [
+        {
+          "compiled": 4552520,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4710340,
+          "native_names": [],
+          "offset": 29
+        }
+      ],
+      "original_symbol": "imglist.dowrite",
+      "size": 90,
+      "source_path": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "ImgList.DoWrite",
+      "va": 4715220
+    },
+    {
+      "carrier": "pascal-fast-vcl-117",
+      "compiled_va": 4557492,
+      "declaration": "procedure TCustomImageList.DefineProperties(Filer: TFiler);",
+      "native_bound": 4715383,
+      "native_chunks": [],
+      "native_sha256": "db798d3b9e94fd79765c60df09cae5789a36e54314f8f8b5a4b0175d8495ff8a",
+      "open_bindings": [
+        {
+          "compiled": 4557572,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4715392,
+          "native_names": [],
+          "offset": 54
+        }
+      ],
+      "original_symbol": "imglist.tcustomimagelist.defineproperties",
+      "size": 71,
+      "source_path": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "ImgList.TCustomImageList.DefineProperties",
+      "va": 4715312
+    },
+    {
+      "carrier": "pascal-fast-vcl-117",
+      "compiled_va": 4559248,
+      "declaration": "procedure TChangeLink.Change;",
+      "native_bound": 4717089,
+      "native_chunks": [],
+      "native_sha256": "8bfac75a3c18e5b6d45f0e03a1d5b766da8e93404d7adc58388cc89dd8e8b23b",
+      "open_bindings": [],
+      "original_symbol": "imglist.tchangelink.change",
+      "size": 21,
+      "source_path": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "ImgList.TChangeLink.Change",
+      "va": 4717068
+    }
+  ]
+}

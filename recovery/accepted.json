@@ -188,6 +188,7 @@
     "decomp/experiments/gui-scroll-position/proof.json": "decomp/experiments/gui-scroll-position/verify.py",
     "decomp/experiments/heightfield-cache-93/edit-demo.json": "decomp/experiments/heightfield-cache-93/edit_demo.py",
     "decomp/experiments/heightfield-cache-93/proof.json": "decomp/experiments/heightfield-cache-93/verify.py",
+    "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json": "decomp/experiments/imagelist-assignment-and-streaming-20261120/verify.py",
     "decomp/experiments/imagelist-construction-20261118/proof.json": "decomp/experiments/imagelist-construction-20261118/verify.py",
     "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json": "decomp/experiments/imagelist-copy-and-stream-20261118/verify.py",
     "decomp/experiments/imagelist-d3-stream-20261118/proof.json": "decomp/experiments/imagelist-d3-stream-20261118/verify.py",
@@ -771,6 +772,7 @@
     "decomp/experiments/gui-scroll-position/proof.json",
     "decomp/experiments/heightfield-cache-93/edit-demo.json",
     "decomp/experiments/heightfield-cache-93/proof.json",
+    "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
     "decomp/experiments/imagelist-construction-20261118/proof.json",
     "decomp/experiments/imagelist-copy-and-stream-20261118/proof.json",
     "decomp/experiments/imagelist-d3-stream-20261118/proof.json",
@@ -46869,6 +46871,34 @@
       "va": 4714184
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
+        "recovered/project.json:set571"
+      ],
+      "ranges": [
+        [
+          4714216,
+          4714405
+        ]
+      ],
+      "va": 4714216
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
+        "recovered/project.json:set571"
+      ],
+      "ranges": [
+        [
+          4714408,
+          4714584
+        ]
+      ],
+      "va": 4714408
+    },
+    {
       "indexed_ranges": [
         [
           4714584,
@@ -47004,6 +47034,39 @@
     {
       "indexed_ranges": [
         [
+          4715220,
+          4715310
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
+        "recovered/project.json:set571"
+      ],
+      "ranges": [
+        [
+          4715220,
+          4715310
+        ]
+      ],
+      "va": 4715220
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
+        "recovered/project.json:set571"
+      ],
+      "ranges": [
+        [
+          4715312,
+          4715383
+        ]
+      ],
+      "va": 4715312
+    },
+    {
+      "indexed_ranges": [
+        [
           4715400,
           4715986
         ]
@@ -47038,6 +47101,20 @@
         ]
       ],
       "va": 4716060
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
+        "recovered/project.json:set571"
+      ],
+      "ranges": [
+        [
+          4716516,
+          4716654
+        ]
+      ],
+      "va": 4716516
     },
     {
       "indexed_ranges": [
@@ -47076,6 +47153,34 @@
         ]
       ],
       "va": 4716984
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
+        "recovered/project.json:set571"
+      ],
+      "ranges": [
+        [
+          4717016,
+          4717067
+        ]
+      ],
+      "va": 4717016
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/imagelist-assignment-and-streaming-20261120/proof.json",
+        "recovered/project.json:set571"
+      ],
+      "ranges": [
+        [
+          4717068,
+          4717089
+        ]
+      ],
+      "va": 4717068
     },
     {
       "indexed_ranges": [
@@ -242577,11 +242682,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.22563289513282,
-    "full_proved_bytes": 1328564,
-    "indexed_bytes": 1205666,
-    "outside_index_bytes": 122898,
-    "unique_bodies": 13079,
-    "unique_indexed_bodies": 11722
+    "byte_percentage": 40.2286356396413,
+    "full_proved_bytes": 1329300,
+    "indexed_bytes": 1205756,
+    "outside_index_bytes": 123544,
+    "unique_bodies": 13086,
+    "unique_indexed_bodies": 11723
   }
 }

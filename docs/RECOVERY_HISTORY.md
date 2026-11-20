@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены Delphi VCL методы потоков и событий списков изображений. [Доказательства](../decomp/experiments/imagelist-assignment-and-streaming-20261120/README.md).
+
 20 ноября 2026. Подключены Delphi ScktComp процедуры поиска адресов и передачи ошибок. [Доказательства](../decomp/experiments/scktcomp-lookup-and-error-routing-20261120/README.md).
 
 20 ноября 2026. Подключены Delphi ScktComp обработчики событий, активации и завершения работы компонентов. [Доказательства](../decomp/experiments/scktcomp-activation-and-events-20261120/README.md).
