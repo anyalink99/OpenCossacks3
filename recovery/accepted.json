@@ -80,6 +80,7 @@
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
+    "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json": "decomp/experiments/delphi-stock-clipboard-text-20261120/verify.py",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json": "decomp/experiments/delphi-stock-menu-merge-20261120/verify.py",
@@ -732,6 +733,7 @@
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
+    "decomp/experiments/delphi-local-bindings-20261121/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json",
@@ -19427,6 +19429,29 @@
     {
       "indexed_ranges": [
         [
+          4416280,
+          4416392
+        ],
+        [
+          4416399,
+          4416404
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4416280,
+          4416404
+        ]
+      ],
+      "va": 4416280
+    },
+    {
+      "indexed_ranges": [
+        [
           4416404,
           4416464
         ]
@@ -22942,6 +22967,20 @@
       "va": 4446064
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set645"
+      ],
+      "ranges": [
+        [
+          4446100,
+          4446165
+        ]
+      ],
+      "va": 4446100
+    },
+    {
       "indexed_ranges": [
         [
           4446168,
@@ -24007,6 +24046,20 @@
         ]
       ],
       "va": 4455916
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4455952,
+          4456013
+        ]
+      ],
+      "va": 4455952
     },
     {
       "indexed_ranges": [
@@ -26098,6 +26151,25 @@
       "va": 4485976
     },
     {
+      "indexed_ranges": [
+        [
+          4485988,
+          4486133
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4485988,
+          4486133
+        ]
+      ],
+      "va": 4485988
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json",
@@ -26322,6 +26394,25 @@
         ]
       ],
       "va": 4489696
+    },
+    {
+      "indexed_ranges": [
+        [
+          4489728,
+          4489915
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4489728,
+          4489915
+        ]
+      ],
+      "va": 4489728
     },
     {
       "indexed_ranges": [],
@@ -36049,6 +36140,29 @@
     {
       "indexed_ranges": [
         [
+          4581628,
+          4582303
+        ],
+        [
+          4582404,
+          4582413
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4581628,
+          4582413
+        ]
+      ],
+      "va": 4581628
+    },
+    {
+      "indexed_ranges": [
+        [
           4582416,
           4582524
         ]
@@ -39046,6 +39160,20 @@
         ]
       ],
       "va": 4625180
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4625396,
+          4625540
+        ]
+      ],
+      "va": 4625396
     },
     {
       "indexed_ranges": [],
@@ -45183,6 +45311,25 @@
       "va": 4673424
     },
     {
+      "indexed_ranges": [
+        [
+          4673480,
+          4673849
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4673480,
+          4673849
+        ]
+      ],
+      "va": 4673480
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-form-lifecycle-persistence-20261120/proof.json",
@@ -49884,6 +50031,20 @@
       "va": 4710588
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set644"
+      ],
+      "ranges": [
+        [
+          4710620,
+          4710694
+        ]
+      ],
+      "va": 4710620
+    },
+    {
       "indexed_ranges": [
         [
           4710780,
@@ -50451,6 +50612,29 @@
         ]
       ],
       "va": 4714912
+    },
+    {
+      "indexed_ranges": [
+        [
+          4714980,
+          4715171
+        ],
+        [
+          4715207,
+          4715217
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set644"
+      ],
+      "ranges": [
+        [
+          4714980,
+          4715217
+        ]
+      ],
+      "va": 4714980
     },
     {
       "indexed_ranges": [
@@ -63412,6 +63596,20 @@
         ]
       ],
       "va": 4806092
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4806312,
+          4806668
+        ]
+      ],
+      "va": 4806312
     },
     {
       "indexed_ranges": [],
@@ -236515,6 +236713,20 @@
       "va": 9118780
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set646"
+      ],
+      "ranges": [
+        [
+          9118820,
+          9119159
+        ]
+      ],
+      "va": 9118820
+    },
+    {
       "indexed_ranges": [
         [
           9119160,
@@ -239112,6 +239324,44 @@
         ]
       ],
       "va": 9162808
+    },
+    {
+      "indexed_ranges": [
+        [
+          9162840,
+          9162907
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set646"
+      ],
+      "ranges": [
+        [
+          9162840,
+          9162907
+        ]
+      ],
+      "va": 9162840
+    },
+    {
+      "indexed_ranges": [
+        [
+          9162916,
+          9162976
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set646"
+      ],
+      "ranges": [
+        [
+          9162916,
+          9162976
+        ]
+      ],
+      "va": 9162916
     },
     {
       "indexed_ranges": [
@@ -243617,6 +243867,20 @@
       "va": 9267532
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set643"
+      ],
+      "ranges": [
+        [
+          9267548,
+          9267602
+        ]
+      ],
+      "va": 9267548
+    },
+    {
       "indexed_ranges": [
         [
           9267692,
@@ -246574,6 +246838,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set643"
+      ],
+      "ranges": [
+        [
+          9298788,
+          9298873
+        ]
+      ],
+      "va": 9298788
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
         "recovered/project.json:set348"
       ],
@@ -248289,6 +248567,25 @@
       "va": 9306512
     },
     {
+      "indexed_ranges": [
+        [
+          9306624,
+          9306716
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set643"
+      ],
+      "ranges": [
+        [
+          9306624,
+          9306716
+        ]
+      ],
+      "va": 9306624
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-application-title-20261119/proof.json",
@@ -248457,6 +248754,25 @@
         ]
       ],
       "va": 9307620
+    },
+    {
+      "indexed_ranges": [
+        [
+          9308016,
+          9308170
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set643"
+      ],
+      "ranges": [
+        [
+          9308016,
+          9308170
+        ]
+      ],
+      "va": 9308016
     },
     {
       "indexed_ranges": [],
@@ -249205,6 +249521,25 @@
         ]
       ],
       "va": 9315572
+    },
+    {
+      "indexed_ranges": [
+        [
+          9316640,
+          9316708
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set643"
+      ],
+      "ranges": [
+        [
+          9316640,
+          9316708
+        ]
+      ],
+      "va": 9316640
     },
     {
       "indexed_ranges": [],
@@ -251200,6 +251535,25 @@
       "va": 9334656
     },
     {
+      "indexed_ranges": [
+        [
+          9334672,
+          9334755
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          9334672,
+          9334755
+        ]
+      ],
+      "va": 9334672
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
@@ -251549,6 +251903,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-local-bindings-20261121/proof.json",
+        "recovered/project.json:set643"
+      ],
+      "ranges": [
+        [
+          9336484,
+          9336737
+        ]
+      ],
+      "va": 9336484
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
         "recovered/project.json:set348"
       ],
@@ -251790,11 +252158,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.16295627536902,
-    "full_proved_bytes": 1381270,
-    "indexed_bytes": 1233760,
-    "outside_index_bytes": 147510,
-    "unique_bodies": 13618,
-    "unique_indexed_bodies": 12003
+    "byte_percentage": 41.23725752003998,
+    "full_proved_bytes": 1385072,
+    "indexed_bytes": 1235987,
+    "outside_index_bytes": 149085,
+    "unique_bodies": 13639,
+    "unique_indexed_bodies": 12015
   }
 }

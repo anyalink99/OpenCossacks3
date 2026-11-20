@@ -1,0 +1,2251 @@
+{
+  "pascal-fast-tnt-112": {
+    "first_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "tntforms.ttntappidleeventcontrol.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4713004,
+            "detail": "unresolved_address_identity: 004759d0 -> 008d7ee0 (image_memory)",
+            "fields": [
+              [
+                67,
+                "image_memory",
+                4676048,
+                9273056,
+                null
+              ],
+              [
+                87,
+                "image_immediate",
+                4713216,
+                9308228,
+                "TntForms.TTntAppIdleEventControl.OnIdle"
+              ],
+              [
+                116,
+                "image_immediate",
+                4713216,
+                9308228,
+                "TntForms.TTntAppIdleEventControl.OnIdle"
+              ],
+              [
+                121,
+                "image_memory",
+                4758584,
+                9460904,
+                null
+              ]
+            ],
+            "name": "tntforms.ttntappidleeventcontrol.create",
+            "native_top": 9308172,
+            "size": 154,
+            "why": "open_address"
+          }
+        ],
+        "va": 9308016
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntforms.ttntapplication.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4711612,
+            "detail": "unresolved_address_identity: 0047ec08 -> 008e094c (image_immediate)",
+            "fields": [
+              [
+                29,
+                "image_immediate",
+                4713480,
+                9308492,
+                "TntForms.TTntApplication.WndProc"
+              ],
+              [
+                60,
+                "image_memory",
+                4751968,
+                9420568,
+                null
+              ]
+            ],
+            "name": "tntforms.ttntapplication.create",
+            "native_top": 9306716,
+            "size": 92,
+            "why": "open_address"
+          }
+        ],
+        "va": 9306624
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntforms.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4713932,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntforms.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9308944
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntclasses.tansistringsforwidestringsadapter.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4665016,
+            "detail": "constructor_prologue",
+            "name": "tntclasses.tansistringsforwidestringsadapter.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 9262024
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntcontrols.twidecontrolhelper.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4721628,
+            "detail": "unresolved_address_identity: 004880e0 -> 008fb95c (image_memory)",
+            "fields": [
+              [
+                22,
+                "image_memory",
+                4751584,
+                9419100,
+                null
+              ],
+              [
+                34,
+                "relative_branch",
+                4670684,
+                9267692,
+                "TntClasses.TWideComponentHelper.CreateHelper"
+              ]
+            ],
+            "name": "tntcontrols.twidecontrolhelper.create",
+            "native_top": 9316744,
+            "size": 68,
+            "why": "open_address"
+          }
+        ],
+        "va": 9316640
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntmenus.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4720900,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntmenus.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9315912
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntclasses.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4670888,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntclasses.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9267896
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntactnlist.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4682444,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntactnlist.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9279452
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntbuttons.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4743308,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntbuttons.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9333016
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntstdctrls.ttntcustomcombobox.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4701780,
+            "detail": "unresolved_address_identity: 00477e10 -> 008da320 (image_memory)",
+            "fields": [
+              [
+                35,
+                "image_memory",
+                4685328,
+                9282336,
+                null
+              ],
+              [
+                40,
+                "relative_branch",
+                4665836,
+                9262844,
+                "TntClasses.TTntStrings.Create"
+              ]
+            ],
+            "name": "tntstdctrls.ttntcustomcombobox.create",
+            "native_top": 9298876,
+            "size": 85,
+            "why": "open_address"
+          }
+        ],
+        "va": 9298788
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntstdctrls.ttntcustomlistbox.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4706116,
+            "detail": "unresolved_address_identity: 00478d2c -> 008db23c (image_memory)",
+            "fields": [
+              [
+                35,
+                "image_memory",
+                4689196,
+                9286204,
+                null
+              ],
+              [
+                40,
+                "relative_branch",
+                4665836,
+                9262844,
+                "TntClasses.TTntStrings.Create"
+              ],
+              [
+                57,
+                "relative_branch",
+                4703000,
+                9300008,
+                "TntStdCtrls.TTntListBoxStrings.SetListBox"
+              ]
+            ],
+            "name": "tntstdctrls.ttntcustomlistbox.create",
+            "native_top": 9303216,
+            "size": 91,
+            "why": "open_address"
+          }
+        ],
+        "va": 9303124
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntstdctrls.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4707972,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntstdctrls.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9304980
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntcontrols.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4728524,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntcontrols.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9323536
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntcomctrls.ttntpagecontrol.cmdockclient"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4738032,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "tntcomctrls.ttntpagecontrol.cmdockclient",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 9337580
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "tntcomctrls.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4738716,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "tntcomctrls.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9338264
+      }
+    ],
+    "raw": 17,
+    "results": [
+      {
+        "size": 54,
+        "symbol": "TntClasses.TWideComponentHelper.Create",
+        "va": 9267548,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 253,
+        "symbol": "TntComCtrls.TTntTabSheet.WMSetText",
+        "va": 9336484,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 154,
+        "symbol": "TntForms.TTntAppIdleEventControl.Create",
+        "va": 9308016,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 92,
+        "symbol": "TntForms.TTntApplication.Create",
+        "va": 9306624,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 68,
+        "symbol": "TntControls.TWideControlHelper.Create",
+        "va": 9316640,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 85,
+        "symbol": "TntStdCtrls.TTntCustomComboBox.Create",
+        "va": 9298788,
+        "verdict": "exact_ready"
+      }
+    ],
+    "retry": 5,
+    "retry_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "tntstdctrls.ttntcustomlistbox.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4706116,
+            "detail": "unresolved_address_identity: 0047c318 -> 008de828 (relative_branch)",
+            "fields": [
+              [
+                57,
+                "relative_branch",
+                4703000,
+                9300008,
+                "TntStdCtrls.TTntListBoxStrings.SetListBox"
+              ]
+            ],
+            "name": "tntstdctrls.ttntcustomlistbox.create",
+            "native_top": 9303216,
+            "size": 91,
+            "why": "open_address"
+          }
+        ],
+        "va": 9303124
+      }
+    ]
+  },
+  "pascal-imagelist-construction": {
+    "first_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.tcustomimagelist.equal"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4569276,
+            "detail": "unresolved_address_identity: 00416980 -> 00422cfc (image_memory)",
+            "fields": [
+              [
+                80,
+                "image_memory",
+                4286848,
+                4336892,
+                null
+              ],
+              [
+                119,
+                "image_memory",
+                4286848,
+                4336892,
+                null
+              ]
+            ],
+            "name": "imglist.tcustomimagelist.equal",
+            "native_top": 4715220,
+            "size": 237,
+            "why": "open_address"
+          }
+        ],
+        "va": 4714980
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.tcustomimagelist.createsize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4565844,
+            "detail": "constructor_prologue",
+            "name": "imglist.tcustomimagelist.createsize",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4710696
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.tcustomimagelist.draw"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4567944,
+            "detail": "34/76",
+            "name": "imglist.tcustomimagelist.draw",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4567980,
+            "detail": "unresolved_address_identity: 00463dc8 -> 008f3d44 (image_memory)",
+            "fields": [
+              [
+                36,
+                "image_memory",
+                4603336,
+                9387332,
+                null
+              ],
+              [
+                48,
+                "image_memory",
+                4603352,
+                9387348,
+                null
+              ]
+            ],
+            "name": "imglist.tcustomimagelist.draw",
+            "native_top": 4713760,
+            "size": 76,
+            "why": "open_address"
+          }
+        ],
+        "va": 4713684
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "commctrl.initcomctl"
+        ],
+        "tries": [],
+        "va": 4434376
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "commctrl.initcommoncontrolsex"
+        ],
+        "tries": [],
+        "va": 4434472
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.tcustomimagelist.draw"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4567944,
+            "detail": "unresolved_address_identity: 0045b3ac -> 0047ecd4 (relative_branch)",
+            "fields": [
+              [
+                25,
+                "relative_branch",
+                4567980,
+                4713684,
+                "ImgList.TCustomImageList.Draw"
+              ]
+            ],
+            "name": "imglist.tcustomimagelist.draw",
+            "native_top": 4713684,
+            "size": 34,
+            "why": "open_address"
+          },
+          {
+            "compiled_va": 4567980,
+            "detail": "76/34",
+            "name": "imglist.tcustomimagelist.draw",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4713648
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "commctrl.finalization"
+        ],
+        "tries": [],
+        "va": 4435760
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.tcustomimagelist.writedata"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4570952,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "imglist.tcustomimagelist.writedata",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4716656
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4571388,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "imglist.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4717092
+      }
+    ],
+    "raw": 10,
+    "results": [
+      {
+        "size": 74,
+        "symbol": "ImgList.TCustomImageList.Create",
+        "va": 4710620,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 237,
+        "symbol": "ImgList.TCustomImageList.Equal",
+        "va": 4714980,
+        "verdict": "exact_ready"
+      }
+    ],
+    "retry": 3,
+    "retry_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.tcustomimagelist.draw"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4567944,
+            "detail": "34/76",
+            "name": "imglist.tcustomimagelist.draw",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4567980,
+            "detail": "unresolved_address_identity: 00463dc8 -> 008f3d44 (image_memory)",
+            "fields": [
+              [
+                36,
+                "image_memory",
+                4603336,
+                9387332,
+                null
+              ],
+              [
+                48,
+                "image_memory",
+                4603352,
+                9387348,
+                null
+              ]
+            ],
+            "name": "imglist.tcustomimagelist.draw",
+            "native_top": 4713760,
+            "size": 76,
+            "why": "open_address"
+          }
+        ],
+        "va": 4713684
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "imglist.tcustomimagelist.draw"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4567944,
+            "detail": "unresolved_address_identity: 0045b3ac -> 0047ecd4 (relative_branch)",
+            "fields": [
+              [
+                25,
+                "relative_branch",
+                4567980,
+                4713684,
+                "ImgList.TCustomImageList.Draw"
+              ]
+            ],
+            "name": "imglist.tcustomimagelist.draw",
+            "native_top": 4713684,
+            "size": 34,
+            "why": "open_address"
+          },
+          {
+            "compiled_va": 4567980,
+            "detail": "76/34",
+            "name": "imglist.tcustomimagelist.draw",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4713648
+      }
+    ]
+  },
+  "pascal-stock-support-20261120": {
+    "first_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "clipbrd.tclipboard.setbuffer"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4356776,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "clipbrd.tclipboard.setbuffer",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4481540
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "clipbrd.tclipboard.mainwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4358384,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "clipbrd.tclipboard.mainwndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4483060
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "clipbrd.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4358528,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "clipbrd.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4483204
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "registry.tregistry.closekey"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4359488,
+            "detail": "45/46",
+            "name": "registry.tregistry.closekey",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4497316
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "contnrs.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4341356,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "contnrs.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4434312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syncobjs.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4347424,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "syncobjs.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4441876
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "toolwin.ttooldockform.wmnchittest"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4352172,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "toolwin.ttooldockform.wmnchittest",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4446780
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "toolwin.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4352588,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "toolwin.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4447196
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "registry.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4360748,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "registry.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4499068
+      }
+    ],
+    "raw": 10,
+    "results": [
+      {
+        "size": 65,
+        "symbol": "ToolWin.TToolDockForm.Create",
+        "va": 4446100,
+        "verdict": "exact_ready"
+      }
+    ],
+    "retry": 0,
+    "retry_refusals": []
+  },
+  "pascal-synedit79": {
+    "first_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4596484,
+            "detail": "unresolved_address_identity: 0045bc34 -> 008a5334 (image_memory)",
+            "fields": [
+              [
+                35,
+                "image_memory",
+                4570164,
+                9065268,
+                null
+              ],
+              [
+                84,
+                "image_immediate",
+                4602240,
+                9097344,
+                "SynEdit.TCustomSynEdit.LinesChanging"
+              ],
+              [
+                94,
+                "image_immediate",
+                4626480,
+                9121648,
+                "SynEdit.TCustomSynEdit.ListCleared"
+              ],
+              [
+                104,
+                "image_immediate",
+                4626608,
+                9121776,
+                "SynEdit.TCustomSynEdit.ListDeleted"
+              ],
+              [
+                114,
+                "image_immediate",
+                4626716,
+                9121884,
+                "SynEdit.TCustomSynEdit.ListInserted"
+              ],
+              [
+                124,
+                "image_immediate",
+                4626884,
+                9122052,
+                "SynEdit.TCustomSynEdit.ListPutted"
+              ],
+              [
+                131,
+                "image_memory",
+                4335448,
+                4390624,
+                null
+              ],
+              [
+                149,
+                "image_memory",
+                4570716,
+                9065820,
+                null
+              ],
+              [
+                172,
+                "image_immediate",
+                4661660,
+                9158492,
+                "SynEdit.TCustomSynEdit.UndoRedoAdded"
+              ],
+              [
+                185,
+                "image_memory",
+                4570716,
+                9065820,
+                null
+              ],
+              [
+                208,
+                "image_immediate",
+                4661660,
+                9158492,
+                "SynEdit.TCustomSynEdit.UndoRedoAdded"
+              ],
+              [
+                238,
+                "image_memory",
+                4562748,
+                9057852,
+                null
+              ],
+              [
+                261,
+                "image_immediate",
+                4649464,
+                9144796,
+                "SynEdit.TCustomSynEdit.SelectedColorsChanged"
+              ],
+              [
+                270,
+                "image_memory",
+                4564036,
+                9059140,
+                null
+              ],
+              [
+                293,
+                "image_immediate",
+                4650056,
+                9146888,
+                "SynEdit.TCustomSynEdit.BookMarkOptionsChanged"
+              ],
+              [
+                310,
+                "image_memory",
+                4563108,
+                9058212,
+                null
+              ],
+              [
+                333,
+                "image_immediate",
+                4648900,
+                9144232,
+                "SynEdit.TCustomSynEdit.GutterChanged"
+              ],
+              [
+                347,
+                "image_immediate",
+                4597528,
+                9092632,
+                null
+              ],
+              [
+                358,
+                "image_memory",
+                4691552,
+                9426536,
+                null
+              ],
+              [
+                365,
+                "image_memory",
+                4564464,
+                9059568,
+                null
+              ],
+              [
+                388,
+                "image_immediate",
+                4665008,
+                9162548,
+                "SynEdit.TCustomSynEdit.WordWrapGlyphChange"
+              ],
+              [
+                412,
+                "image_memory",
+                4597544,
+                9092648,
+                null
+              ],
+              [
+                473,
+                "image_immediate",
+                4597556,
+                9092660,
+                null
+              ],
+              [
+                520,
+                "image_memory",
+                4597568,
+                9092672,
+                null
+              ],
+              [
+                527,
+                "image_memory",
+                4550724,
+                9045824,
+                null
+              ],
+              [
+                532,
+                "relative_branch",
+                4552620,
+                9047720,
+                "SynTextDrawer.TheTextDrawer.Create"
+              ],
+              [
+                545,
+                "relative_branch",
+                4598472,
+                9093576,
+                "SynEdit.TCustomSynEdit.GetFont"
+              ],
+              [
+                563,
+                "relative_branch",
+                4598472,
+                9093576,
+                "SynEdit.TCustomSynEdit.GetFont"
+              ],
+              [
+                573,
+                "image_immediate",
+                4598448,
+                9093552,
+                "SynEdit.TCustomSynEdit.SynFontChanged"
+              ],
+              [
+                666,
+                "image_memory",
+                4285132,
+                4334420,
+                null
+              ],
+              [
+                684,
+                "image_memory",
+                4583248,
+                9078352,
+                null
+              ],
+              [
+                689,
+                "relative_branch",
+                4583344,
+                9078448,
+                "SynEditKbdHandler.TSynEditKbdHandler.Create"
+              ],
+              [
+                704,
+                "image_memory",
+                4577340,
+                9072444,
+                null
+              ],
+              [
+                724,
+                "image_memory",
+                4590364,
+                9085468,
+                null
+              ],
+              [
+                747,
+                "image_immediate",
+                4648176,
+                9143384,
+                "SynEdit.TCustomSynEdit.MarkListChange"
+              ],
+              [
+                905,
+                "image_memory",
+                4597572,
+                9092676,
+                null
+              ],
+              [
+                920,
+                "image_memory",
+                4382036,
+                4462904,
+                null
+              ],
+              [
+                964,
+                "image_immediate",
+                4603440,
+                9098544,
+                "SynEdit.TCustomSynEdit.ScrollTimerHandler"
+              ],
+              [
+                1001,
+                "relative_branch",
+                4598448,
+                9093552,
+                "SynEdit.TCustomSynEdit.SynFontChanged"
+              ]
+            ],
+            "name": "synedit.tcustomsynedit.create",
+            "native_top": 9092680,
+            "size": 1035,
+            "why": "open_address"
+          }
+        ],
+        "va": 9091588
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.wmmousewheel"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4649128,
+            "detail": "unresolved_address_identity: 00478568 -> 008fcc3c (image_memory)",
+            "fields": [
+              [
+                39,
+                "image_memory",
+                4687208,
+                9423932,
+                null
+              ]
+            ],
+            "name": "synedit.tcustomsynedit.wmmousewheel",
+            "native_top": 9144652,
+            "size": 191,
+            "why": "open_address"
+          }
+        ],
+        "va": 9144460
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditkeycmds.tsyneditkeystroke.setshortcut"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4580200,
+            "detail": "unresolved_address_identity: 0045e734 -> 008a7e34 (relative_branch)",
+            "fields": [
+              [
+                47,
+                "relative_branch",
+                4581172,
+                9076276,
+                "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2"
+              ],
+              [
+                78,
+                "relative_branch",
+                4218080,
+                4225760,
+                "System.LoadResString"
+              ],
+              [
+                88,
+                "image_memory",
+                4576932,
+                9072036,
+                null
+              ],
+              [
+                140,
+                "relative_branch",
+                4580164,
+                9075268,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetKey"
+              ],
+              [
+                150,
+                "relative_branch",
+                4580176,
+                9075280,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetShift"
+              ]
+            ],
+            "name": "syneditkeycmds.tsyneditkeystroke.setshortcut",
+            "native_top": 9075496,
+            "size": 190,
+            "why": "open_address"
+          }
+        ],
+        "va": 9075304
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditkeycmds.tsyneditkeystroke.setshortcut2"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4580428,
+            "detail": "unresolved_address_identity: 0045e734 -> 008a7e34 (relative_branch)",
+            "fields": [
+              [
+                47,
+                "relative_branch",
+                4581172,
+                9076276,
+                "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2"
+              ],
+              [
+                78,
+                "relative_branch",
+                4218080,
+                4225760,
+                "System.LoadResString"
+              ],
+              [
+                88,
+                "image_memory",
+                4576932,
+                9072036,
+                null
+              ],
+              [
+                140,
+                "relative_branch",
+                4580392,
+                9075496,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetKey2"
+              ],
+              [
+                150,
+                "relative_branch",
+                4580404,
+                9075508,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetShift2"
+              ]
+            ],
+            "name": "syneditkeycmds.tsyneditkeystroke.setshortcut2",
+            "native_top": 9075724,
+            "size": 190,
+            "why": "open_address"
+          }
+        ],
+        "va": 9075532
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditmiscclasses.tsynglyph.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4567368,
+            "detail": "constructor_prologue",
+            "name": "syneditmiscclasses.tsynglyph.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 9062472
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedithighlighter.tsynhighlighterattributes.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4554988,
+            "detail": "constructor_fs_unlink",
+            "name": "synedithighlighter.tsynhighlighterattributes.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 9050088
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedithighlighter.tsyncustomhighlighter.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4558428,
+            "detail": "constructor_fs_unlink",
+            "name": "synedithighlighter.tsyncustomhighlighter.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 9053532
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.wmsettext"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4624856,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "synedit.tcustomsynedit.wmsettext",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 9120024
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditmiscclasses.tsyninternalimage.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4569240,
+            "detail": "constructor_prologue",
+            "name": "syneditmiscclasses.tsyninternalimage.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 9064344
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditmiscclasses.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4570056,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "syneditmiscclasses.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9065160
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4665604,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "synedit.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9163144
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synhighlighterpas.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4679132,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "synhighlighterpas.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9176320
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedithighlighter.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4560120,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "synedithighlighter.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9055224
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedittextbuffer.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4576876,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "synedittextbuffer.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9071980
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditkeycmds.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4583056,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "syneditkeycmds.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9078160
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.wmdropfiles"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4623652,
+            "detail": "unresolved_address_identity: 00416874 -> 004229d8 (image_memory)",
+            "fields": [
+              [
+                70,
+                "image_memory",
+                4286580,
+                4336088,
+                null
+              ]
+            ],
+            "name": "synedit.tcustomsynedit.wmdropfiles",
+            "native_top": 9119160,
+            "size": 339,
+            "why": "open_address"
+          }
+        ],
+        "va": 9118820
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.wmhscroll"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4624252,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "synedit.tcustomsynedit.wmhscroll",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 9119420
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.wmvscroll"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4625080,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "synedit.tcustomsynedit.wmvscroll",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 9120248
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.dragdrop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4634360,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "synedit.tcustomsynedit.dragdrop",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 9129568
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditsearch.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4680660,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "syneditsearch.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9177848
+      }
+    ],
+    "raw": 22,
+    "results": [
+      {
+        "size": 67,
+        "symbol": "SynEdit.TSynEditMark.Create",
+        "va": 9162840,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 60,
+        "symbol": "SynEdit.TSynEditMarkList.Create",
+        "va": 9162916,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 339,
+        "symbol": "SynEdit.TCustomSynEdit.WMDropFiles",
+        "va": 9118820,
+        "verdict": "exact_ready"
+      }
+    ],
+    "retry": 5,
+    "retry_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4596484,
+            "detail": "unresolved_address_identity: 00463980 -> 008ad080 (image_immediate)",
+            "fields": [
+              [
+                84,
+                "image_immediate",
+                4602240,
+                9097344,
+                "SynEdit.TCustomSynEdit.LinesChanging"
+              ],
+              [
+                94,
+                "image_immediate",
+                4626480,
+                9121648,
+                "SynEdit.TCustomSynEdit.ListCleared"
+              ],
+              [
+                104,
+                "image_immediate",
+                4626608,
+                9121776,
+                "SynEdit.TCustomSynEdit.ListDeleted"
+              ],
+              [
+                114,
+                "image_immediate",
+                4626716,
+                9121884,
+                "SynEdit.TCustomSynEdit.ListInserted"
+              ],
+              [
+                124,
+                "image_immediate",
+                4626884,
+                9122052,
+                "SynEdit.TCustomSynEdit.ListPutted"
+              ],
+              [
+                172,
+                "image_immediate",
+                4661660,
+                9158492,
+                "SynEdit.TCustomSynEdit.UndoRedoAdded"
+              ],
+              [
+                208,
+                "image_immediate",
+                4661660,
+                9158492,
+                "SynEdit.TCustomSynEdit.UndoRedoAdded"
+              ],
+              [
+                261,
+                "image_immediate",
+                4649464,
+                9144796,
+                "SynEdit.TCustomSynEdit.SelectedColorsChanged"
+              ],
+              [
+                293,
+                "image_immediate",
+                4650056,
+                9146888,
+                "SynEdit.TCustomSynEdit.BookMarkOptionsChanged"
+              ],
+              [
+                333,
+                "image_immediate",
+                4648900,
+                9144232,
+                "SynEdit.TCustomSynEdit.GutterChanged"
+              ],
+              [
+                347,
+                "image_immediate",
+                4597528,
+                9092632,
+                null
+              ],
+              [
+                358,
+                "image_memory",
+                4691552,
+                9426536,
+                null
+              ],
+              [
+                388,
+                "image_immediate",
+                4665008,
+                9162548,
+                "SynEdit.TCustomSynEdit.WordWrapGlyphChange"
+              ],
+              [
+                412,
+                "image_memory",
+                4597544,
+                9092648,
+                null
+              ],
+              [
+                473,
+                "image_immediate",
+                4597556,
+                9092660,
+                null
+              ],
+              [
+                520,
+                "image_memory",
+                4597568,
+                9092672,
+                null
+              ],
+              [
+                532,
+                "relative_branch",
+                4552620,
+                9047720,
+                "SynTextDrawer.TheTextDrawer.Create"
+              ],
+              [
+                545,
+                "relative_branch",
+                4598472,
+                9093576,
+                "SynEdit.TCustomSynEdit.GetFont"
+              ],
+              [
+                563,
+                "relative_branch",
+                4598472,
+                9093576,
+                "SynEdit.TCustomSynEdit.GetFont"
+              ],
+              [
+                573,
+                "image_immediate",
+                4598448,
+                9093552,
+                "SynEdit.TCustomSynEdit.SynFontChanged"
+              ],
+              [
+                689,
+                "relative_branch",
+                4583344,
+                9078448,
+                "SynEditKbdHandler.TSynEditKbdHandler.Create"
+              ],
+              [
+                747,
+                "image_immediate",
+                4648176,
+                9143384,
+                "SynEdit.TCustomSynEdit.MarkListChange"
+              ],
+              [
+                905,
+                "image_memory",
+                4597572,
+                9092676,
+                null
+              ],
+              [
+                964,
+                "image_immediate",
+                4603440,
+                9098544,
+                "SynEdit.TCustomSynEdit.ScrollTimerHandler"
+              ],
+              [
+                1001,
+                "relative_branch",
+                4598448,
+                9093552,
+                "SynEdit.TCustomSynEdit.SynFontChanged"
+              ]
+            ],
+            "name": "synedit.tcustomsynedit.create",
+            "native_top": 9092680,
+            "size": 1035,
+            "why": "open_address"
+          }
+        ],
+        "va": 9091588
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "synedit.tcustomsynedit.wmmousewheel"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4649128,
+            "detail": "unresolved_address_identity: 00478568 -> 008fcc3c (image_memory)",
+            "fields": [
+              [
+                39,
+                "image_memory",
+                4687208,
+                9423932,
+                null
+              ]
+            ],
+            "name": "synedit.tcustomsynedit.wmmousewheel",
+            "native_top": 9144652,
+            "size": 191,
+            "why": "open_address"
+          }
+        ],
+        "va": 9144460
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditkeycmds.tsyneditkeystroke.setshortcut"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4580200,
+            "detail": "unresolved_address_identity: 0045e734 -> 008a7e34 (relative_branch)",
+            "fields": [
+              [
+                47,
+                "relative_branch",
+                4581172,
+                9076276,
+                "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2"
+              ],
+              [
+                78,
+                "relative_branch",
+                4218080,
+                4225760,
+                "System.LoadResString"
+              ],
+              [
+                88,
+                "image_memory",
+                4576932,
+                9072036,
+                null
+              ],
+              [
+                140,
+                "relative_branch",
+                4580164,
+                9075268,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetKey"
+              ],
+              [
+                150,
+                "relative_branch",
+                4580176,
+                9075280,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetShift"
+              ]
+            ],
+            "name": "syneditkeycmds.tsyneditkeystroke.setshortcut",
+            "native_top": 9075496,
+            "size": 190,
+            "why": "open_address"
+          }
+        ],
+        "va": 9075304
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syneditkeycmds.tsyneditkeystroke.setshortcut2"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4580428,
+            "detail": "unresolved_address_identity: 0045e734 -> 008a7e34 (relative_branch)",
+            "fields": [
+              [
+                47,
+                "relative_branch",
+                4581172,
+                9076276,
+                "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2"
+              ],
+              [
+                78,
+                "relative_branch",
+                4218080,
+                4225760,
+                "System.LoadResString"
+              ],
+              [
+                88,
+                "image_memory",
+                4576932,
+                9072036,
+                null
+              ],
+              [
+                140,
+                "relative_branch",
+                4580392,
+                9075496,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetKey2"
+              ],
+              [
+                150,
+                "relative_branch",
+                4580404,
+                9075508,
+                "SynEditKeyCmds.TSynEditKeyStroke.SetShift2"
+              ]
+            ],
+            "name": "syneditkeycmds.tsyneditkeystroke.setshortcut2",
+            "native_top": 9075724,
+            "size": 190,
+            "why": "open_address"
+          }
+        ],
+        "va": 9075532
+      }
+    ]
+  },
+  "pascal-vcl-142": {
+    "first_refusals": [],
+    "raw": 209,
+    "results": [
+      {
+        "size": 785,
+        "symbol": "ComCtrls.TToolBar.CheckMenuDropdown",
+        "va": 4581628,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 369,
+        "symbol": "Forms.TCustomForm.CreateNew",
+        "va": 4673480,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 187,
+        "symbol": "Buttons.TSpeedButton.Create",
+        "va": 4489728,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 145,
+        "symbol": "Buttons.TButtonGlyph.Create",
+        "va": 4485988,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 124,
+        "symbol": "Graphics.DeselectBitmap",
+        "va": 4416280,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 83,
+        "symbol": "OleServer.TOleServer.Create",
+        "va": 9334672,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 61,
+        "symbol": "Dialogs.TReplaceDialog.Create",
+        "va": 4455952,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 144,
+        "symbol": "StdCtrls.TCustomMemo.Create",
+        "va": 4625396,
+        "verdict": "exact_ready"
+      },
+      {
+        "size": 356,
+        "symbol": "Controls.TDockTree.PaintSite",
+        "va": 4806312,
+        "verdict": "exact_ready"
+      }
+    ],
+    "retry": 16,
+    "retry_refusals": [
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.dragdone"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4830656,
+            "detail": "unresolved_address_identity: 004c6bc0 -> 009000bc (image_memory)",
+            "fields": [
+              [
+                64,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                417,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                425,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                447,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                458,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                479,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                489,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                499,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                508,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                550,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                558,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                575,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                586,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                631,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                639,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                659,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                665,
+                "image_memory",
+                4814644,
+                9380024,
+                null
+              ],
+              [
+                679,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                699,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ]
+            ],
+            "name": "controls.dragdone",
+            "native_top": 4760428,
+            "size": 728,
+            "why": "open_address"
+          }
+        ],
+        "va": 4759700
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tscreen.getimes"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4800452,
+            "detail": "unresolved_address_identity: 00494180 -> 0047a6cc (image_immediate)",
+            "fields": [
+              [
+                169,
+                "image_immediate",
+                4800896,
+                4695756,
+                null
+              ],
+              [
+                240,
+                "image_immediate",
+                4800952,
+                4695812,
+                null
+              ]
+            ],
+            "name": "forms.tscreen.getimes",
+            "native_top": 4695824,
+            "size": 441,
+            "why": "open_address"
+          }
+        ],
+        "va": 4695312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "appevnts.tmulticaster.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4981704,
+            "detail": "unresolved_address_identity: 0042d010 -> 0043a634 (relative_branch)",
+            "fields": [
+              [
+                48,
+                "relative_branch",
+                4378640,
+                4433460,
+                "Contnrs.TObjectList.Create"
+              ]
+            ],
+            "name": "appevnts.tmulticaster.create",
+            "native_top": 9243324,
+            "size": 373,
+            "why": "open_address"
+          }
+        ],
+        "va": 9242948
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "winhelpviewer.twinhelpviewer.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4755504,
+            "detail": "unresolved_address_identity: 004c6b50 -> 0090002c (image_immediate)",
+            "fields": [
+              [
+                28,
+                "image_immediate",
+                5008208,
+                9437228,
+                null
+              ]
+            ],
+            "name": "winhelpviewer.twinhelpviewer.create",
+            "native_top": 4648916,
+            "size": 72,
+            "why": "open_address"
+          }
+        ],
+        "va": 4648800
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcustomcomboboxex.createwnd"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4679652,
+            "detail": "unresolved_address_identity: 00476b04 -> 0045fed4 (image_immediate)",
+            "fields": [
+              [
+                635,
+                "image_immediate",
+                4680452,
+                4587220,
+                null
+              ],
+              [
+                644,
+                "image_memory",
+                5002524,
+                9419452,
+                null
+              ]
+            ],
+            "name": "comctrls.tcustomcomboboxex.createwnd",
+            "native_top": 4587236,
+            "size": 800,
+            "why": "open_address"
+          }
+        ],
+        "va": 4586420
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdocktree.savetostream"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4879900,
+            "detail": "unresolved_address_identity: 004c5358 -> 008f3f74 (image_immediate)",
+            "fields": [
+              [
+                274,
+                "image_immediate",
+                5002072,
+                9387892,
+                null
+              ]
+            ],
+            "name": "controls.tdocktree.savetostream",
+            "native_top": 4808796,
+            "size": 327,
+            "why": "open_address"
+          }
+        ],
+        "va": 4808468
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "appevnts.tcustomapplicationevents.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4981056,
+            "detail": "unresolved_address_identity: 004c5494 -> 008fb8a8 (image_memory)",
+            "fields": [
+              [
+                29,
+                "image_memory",
+                5002388,
+                9418920,
+                null
+              ],
+              [
+                39,
+                "image_memory",
+                5002388,
+                9418920,
+                null
+              ]
+            ],
+            "name": "appevnts.tcustomapplicationevents.create",
+            "native_top": 9242376,
+            "size": 74,
+            "why": "open_address"
+          }
+        ],
+        "va": 9242300
+      }
+    ]
+  }
+}
