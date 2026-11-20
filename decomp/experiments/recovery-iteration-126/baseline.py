@@ -70,7 +70,8 @@ def main():
     original_compiler = backend.inputs.compiler
     binder = ROOT / 'decomp/experiments/fixed-map-bindings-127'
     sys.path.insert(0, str(binder))
-    from install import build_function
+    from carrier_sources import compile_layer as compile_scoped_carrier
+    from install import build_function, compile_pascal as compile_fresh
     pe_cache_script = HERE.parent / 'canonical-pe-cache-20261120' / 'pe_cache.py'
     sys.path.insert(0, str(pe_cache_script.parent))
     from pe_cache import compiler_for_build
@@ -209,7 +210,19 @@ def main():
         compiler = compiler_for_build(backend, load_indexed_pe, cached_compile)
         # Manifest121 installs its JPEG cleanup adapter before calling baseline95.
         # The adapter needs its own globals and delegates to the scoped cache.
-        compile_layer = partial(backend.compile_pascal, compile_fn=compiler)
+        compile_cached = partial(backend.compile_pascal, compile_fn=compiler)
+        # The frozen SynEdit proof uses an isolated source and resource tree.
+        # Apply the same scope here without editing the pinned carrier helper.
+        compile_synedit = backend.clone(compile_scoped_carrier, {
+            **compile_scoped_carrier.__globals__,
+            'SCOPED_CARRIERS': {('pascal-synedit79', 'SynLocaleProbe.dpr')},
+        })
+
+        def compile_layer(project, settings):
+            if settings.get('module') == 'synedit79-restored-20261120':
+                return compile_synedit(project, settings, compile_cached, compile_fresh)
+            return compile_cached(project, settings)
+
         return build_function(compile_layer, lambda n, s, t: backend.assemble(n, s, t, ctx)), None
 
     parser = argparse.ArgumentParser(add_help=False)
