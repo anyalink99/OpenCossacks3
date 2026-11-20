@@ -1,0 +1,744 @@
+{
+  "claim": "Borrowed XSound parameter setters",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Pilot.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "0015c934e263bb1a738f0796a53e0288ab855abc9a21fc29583d8f2f48923d4a",
+      "file_offset": 4403068,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "0f7c278671dcf5f99038c305b1b265e48809660c797ce025db4b3395ee2d0b51",
+        "compiled_va": 4207792,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "0015c934e263bb1a738f0796a53e0288ab855abc9a21fc29583d8f2f48923d4a",
+        "native_va": 8600444,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a7010000",
+            "native_target": 8600880,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207704,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8c16ceff",
+            "native_target": 5329436,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetPriority",
+      "name": "TVolumeView.SetPriority",
+      "size": 23,
+      "unit": "XSoundSet",
+      "va": 8600444
+    },
+    {
+      "baseline_sha256": "df1c382d8302e89d165dc132e48498b649872586ba16ba32380a40a83b819676",
+      "file_offset": 4403116,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "b048d2a123c7f9ad3dc89cea1d802312d896384c2ff3caba544056ad454711c8",
+        "compiled_va": 4207816,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "df1c382d8302e89d165dc132e48498b649872586ba16ba32380a40a83b819676",
+        "native_va": 8600492,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "74010000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6f16ceff",
+            "native_target": 5329456,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetVolume",
+      "name": "TVolumeView.SetVolume",
+      "size": 26,
+      "unit": "XSoundSet",
+      "va": 8600492
+    },
+    {
+      "baseline_sha256": "4f3b3c3a336dae067eeb1706f0fe971eea43c23f3088f7db15b3d82cd366128d",
+      "file_offset": 4403168,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "91564cff4eef5c71fe45fa891fc1cc73b74bd1e6530fd296b109e71986586cc9",
+        "compiled_va": 4207844,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "4f3b3c3a336dae067eeb1706f0fe971eea43c23f3088f7db15b3d82cd366128d",
+        "native_va": 8600544,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "40010000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207716,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6716ceff",
+            "native_target": 5329500,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetMinDistance",
+      "name": "TVolumeView.SetMinDistance",
+      "size": 26,
+      "unit": "XSoundSet",
+      "va": 8600544
+    },
+    {
+      "baseline_sha256": "7b7b84450dd43e4198f69340ac47ac2cf3a89fae4d85f914d6a9b0978c04eb46",
+      "file_offset": 4403220,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "2e01359474db32548de86d5ca6f3fadf48bfd0bc4073e0e5ed4a7eb3d210754a",
+        "compiled_va": 4207872,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "7b7b84450dd43e4198f69340ac47ac2cf3a89fae4d85f914d6a9b0978c04eb46",
+        "native_va": 8600596,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c010000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207724,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5b16ceff",
+            "native_target": 5329540,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetMaxDistance",
+      "name": "TVolumeView.SetMaxDistance",
+      "size": 26,
+      "unit": "XSoundSet",
+      "va": 8600596
+    },
+    {
+      "baseline_sha256": "827293a3ac4d06970c754135431653f459ac218440d740ce20782cf88bffe1c2",
+      "file_offset": 4403272,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "e2ae8095f999f022b3fe4cee7debc70d7879265bc9c965f9344e18403378f395",
+        "compiled_va": 4207900,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "827293a3ac4d06970c754135431653f459ac218440d740ce20782cf88bffe1c2",
+        "native_va": 8600648,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d8000000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207732,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4f16ceff",
+            "native_target": 5329580,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetInsideConeAngle",
+      "name": "TVolumeView.SetInsideConeAngle",
+      "size": 26,
+      "unit": "XSoundSet",
+      "va": 8600648
+    },
+    {
+      "baseline_sha256": "956e9d0e0127fbfeb90d8a9c799c4926d7e27bb374741a9a9a1e250a735bfc3b",
+      "file_offset": 4403324,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "8c332057aa7dc2051a728573297e05d6ceceb81522fbad1820498ade52778b37",
+        "compiled_va": 4207928,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "956e9d0e0127fbfeb90d8a9c799c4926d7e27bb374741a9a9a1e250a735bfc3b",
+        "native_va": 8600700,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a4000000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207740,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4b16ceff",
+            "native_target": 5329628,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetOutsideConeAngle",
+      "name": "TVolumeView.SetOutsideConeAngle",
+      "size": 26,
+      "unit": "XSoundSet",
+      "va": 8600700
+    },
+    {
+      "baseline_sha256": "71ceaa193d781c424d190bf09b30e24ce1328c1b74932d912e1d60864f7de733",
+      "file_offset": 4403376,
+      "indexed_bytes": 26,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "3c91dc58ebd94338f82962632e2d8a8eaf5c1a5010c906f74a1aacd48edd856f",
+        "compiled_va": 4207956,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "71ceaa193d781c424d190bf09b30e24ce1328c1b74932d912e1d60864f7de733",
+        "native_va": 8600752,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "70000000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207748,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4716ceff",
+            "native_target": 5329676,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetConeOutsideVolume",
+      "name": "TVolumeView.SetConeOutsideVolume",
+      "size": 26,
+      "unit": "XSoundSet",
+      "va": 8600752
+    },
+    {
+      "baseline_sha256": "917750507d50bf8b3c7e30dc30ee1b40bb46aebbc37d30fce9f0b3be4b5dd9bd",
+      "file_offset": 4403420,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "d72aac04fe771825be0d94664cc115684503edf0e65855aa3f92b74b17c15643",
+        "compiled_va": 4207984,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "917750507d50bf8b3c7e30dc30ee1b40bb46aebbc37d30fce9f0b3be4b5dd9bd",
+        "native_va": 8600796,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "47000000",
+            "native_target": 8600880,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207756,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cc16ceff",
+            "native_target": 5329852,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetNbLoops",
+      "name": "TVolumeView.SetNbLoops",
+      "size": 23,
+      "unit": "XSoundSet",
+      "va": 8600796
+    },
+    {
+      "baseline_sha256": "2ab675f796fc56b220b6998e5434ee8dcf2c7bf36bc7c327b3c6c8674a2acae2",
+      "file_offset": 4403460,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "0bdd537c863b91ef2c122929bdba4a1bd275bd24086116699392b6e947a0d413",
+        "compiled_va": 4208008,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "2ab675f796fc56b220b6998e5434ee8dcf2c7bf36bc7c327b3c6c8674a2acae2",
+        "native_va": 8600836,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1f000000",
+            "native_target": 8600880,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b816ceff",
+            "native_target": 5329872,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetFrequency",
+      "name": "TVolumeView.SetFrequency",
+      "size": 23,
+      "unit": "XSoundSet",
+      "va": 8600836
+    },
+    {
+      "baseline_sha256": "7f05fa64bcda4f7e9a4a723118edf27f1ae02501ea5ec170a4d58eee046b4b78",
+      "file_offset": 4402824,
+      "indexed_bytes": 36,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_sha256": "21daad7d2d0c8183675ebfb251e9ff19713fb0853c2a77c01657dc1e41127ae7",
+        "compiled_va": 4208032,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          3,
+          2,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "7f05fa64bcda4f7e9a4a723118edf27f1ae02501ea5ec170a4d58eee046b4b78",
+        "native_va": 8600200,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "98020000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207764,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4719ceff",
+            "native_target": 5329892,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a9570400",
+            "native_target": 8884816,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetVolumeRadius",
+      "name": "TVolumeView.SetVolumeRadius",
+      "size": 36,
+      "unit": "XSoundSet",
+      "va": 8600200
+    },
+    {
+      "baseline_sha256": "2ce8260007e1d15ebf76d19ce567194c7708baeacdd48ba93c667b869e58396d",
+      "file_offset": 4402884,
+      "indexed_bytes": 36,
+      "instructions": 14,
+      "link_proof": {
+        "compiled_sha256": "b83b7e40ea9a7cfaffa60ffc3747b878a8eed98b53e9464cfeac9f54b2bd3e13",
+        "compiled_va": 4208068,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          2,
+          5,
+          5,
+          3,
+          2,
+          5,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "2ce8260007e1d15ebf76d19ce567194c7708baeacdd48ba93c667b869e58396d",
+        "native_va": 8600260,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5c020000",
+            "native_target": 8600880,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207772,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4319ceff",
+            "native_target": 5329948,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207784,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6d570400",
+            "native_target": 8884816,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 36
+      },
+      "map_symbol": "XSoundSet.TVolumeView.SetMaxVolumeRadius",
+      "name": "TVolumeView.SetMaxVolumeRadius",
+      "size": 36,
+      "unit": "XSoundSet",
+      "va": 8600260
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "xsound-set-20261120",
+  "origin": "recovered_pascal",
+  "output_image": "Pilot.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-xsound-set",
+  "sources": [
+    {
+      "path": "pascal-xsound-set/XSoundSet.pas",
+      "sha256": "8db24f12c4fb9c995ca06216adbaccdd58bdce1d90eeebc03a499d43af998ed5"
+    },
+    {
+      "path": "pascal-xsound-set/Pilot.dpr",
+      "sha256": "3c7ef2f9e63f484597db2ac350a1c09a212239358c8606c2ea3f8165f9b23c60"
+    },
+    {
+      "path": "pascal-xsound-set/ABI.dpr",
+      "sha256": "99afc71e2929412afe87dbf80dbd2e86b534322b85478a13e0e91cc9d667d87b"
+    }
+  ]
+}

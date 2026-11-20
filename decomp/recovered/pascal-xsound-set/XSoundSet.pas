@@ -1,0 +1,82 @@
+unit XSoundSet;
+{$C-}{$R-}{$Q-}{$B-}{$A4}
+interface
+type
+ TSourceView=class(TObject)
+  procedure SetPriority(Value:Integer);
+  procedure SetVolume(Value:Single);
+  procedure SetMinDistance(Value:Single);
+  procedure SetMaxDistance(Value:Single);
+  procedure SetInsideConeAngle(Value:Single);
+  procedure SetOutsideConeAngle(Value:Single);
+  procedure SetConeOutsideVolume(Value:Single);
+  procedure SetNbLoops(Value:Integer);
+  procedure SetFrequency(Value:Integer);
+  procedure SetVolumeRadius(Value:Single);
+  procedure SetMaxVolumeRadius(Value:Single);
+ end;
+ TVolumeView=class(TObject)
+  function GetSource:TSourceView;
+  procedure SetSphereRadius(Value:Single);
+  procedure SetPriority(Value:Integer);
+  procedure SetVolume(Value:Single);
+  procedure SetMinDistance(Value:Single);
+  procedure SetMaxDistance(Value:Single);
+  procedure SetInsideConeAngle(Value:Single);
+  procedure SetOutsideConeAngle(Value:Single);
+  procedure SetConeOutsideVolume(Value:Single);
+  procedure SetNbLoops(Value:Integer);
+  procedure SetFrequency(Value:Integer);
+  procedure SetVolumeRadius(Value:Single);
+  procedure SetMaxVolumeRadius(Value:Single);
+ end;
+implementation
+procedure TSourceView.SetPriority(Value:Integer);
+begin end;
+procedure TSourceView.SetVolume(Value:Single);
+begin end;
+procedure TSourceView.SetMinDistance(Value:Single);
+begin end;
+procedure TSourceView.SetMaxDistance(Value:Single);
+begin end;
+procedure TSourceView.SetInsideConeAngle(Value:Single);
+begin end;
+procedure TSourceView.SetOutsideConeAngle(Value:Single);
+begin end;
+procedure TSourceView.SetConeOutsideVolume(Value:Single);
+begin end;
+procedure TSourceView.SetNbLoops(Value:Integer);
+begin end;
+procedure TSourceView.SetFrequency(Value:Integer);
+begin end;
+procedure TSourceView.SetVolumeRadius(Value:Single);
+begin end;
+procedure TSourceView.SetMaxVolumeRadius(Value:Single);
+begin end;
+function TVolumeView.GetSource:TSourceView;
+begin Result:=nil; end;
+procedure TVolumeView.SetSphereRadius(Value:Single);
+begin end;
+procedure TVolumeView.SetPriority(Value:Integer);
+begin GetSource.SetPriority(Value); end;
+procedure TVolumeView.SetVolume(Value:Single);
+begin GetSource.SetVolume(Value); end;
+procedure TVolumeView.SetMinDistance(Value:Single);
+begin GetSource.SetMinDistance(Value); end;
+procedure TVolumeView.SetMaxDistance(Value:Single);
+begin GetSource.SetMaxDistance(Value); end;
+procedure TVolumeView.SetInsideConeAngle(Value:Single);
+begin GetSource.SetInsideConeAngle(Value); end;
+procedure TVolumeView.SetOutsideConeAngle(Value:Single);
+begin GetSource.SetOutsideConeAngle(Value); end;
+procedure TVolumeView.SetConeOutsideVolume(Value:Single);
+begin GetSource.SetConeOutsideVolume(Value); end;
+procedure TVolumeView.SetNbLoops(Value:Integer);
+begin GetSource.SetNbLoops(Value); end;
+procedure TVolumeView.SetFrequency(Value:Integer);
+begin GetSource.SetFrequency(Value); end;
+procedure TVolumeView.SetVolumeRadius(Value:Single);
+begin GetSource.SetVolumeRadius(Value); SetSphereRadius(Value); end;
+procedure TVolumeView.SetMaxVolumeRadius(Value:Single);
+begin GetSource.SetMaxVolumeRadius(Value); SetSphereRadius(Value); end;
+end.

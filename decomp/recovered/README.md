@@ -26,6 +26,8 @@ python decomp/experiments/fixed-map-bindings-127/mixed.py build --project decomp
 стадии описаны в [руководстве](../experiments/xsound-view-20261120/README.md).
 Дополнительные параметры источника представлены в `pascal-xsound-more/`;
 особенность native getter и границы владения описаны в [руководстве](../experiments/xsound-more-20261120/README.md).
+Их setters находятся в `pascal-xsound-set/` и вызывают ранее доказанные
+методы источника и сферы; [границы](../experiments/xsound-set-20261120/README.md).
 
 1 426 Pascal-тел / 95 725 полных байт (92 313 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
