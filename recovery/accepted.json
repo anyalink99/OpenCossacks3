@@ -380,6 +380,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json": "decomp/experiments/synedit-virtual-drawers-and-events-20261120/verify.py",
+    "decomp/experiments/synedit-width-one-tabs-20261121/proof.json": "decomp/experiments/synedit-width-one-tabs-20261121/verify.py",
     "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json": "decomp/experiments/synedit-word-motion-and-paint-20261120/verify.py",
     "decomp/experiments/synedit-wordwrap-length-20261121/proof.json": "decomp/experiments/synedit-wordwrap-length-20261121/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
@@ -1021,6 +1022,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+    "decomp/experiments/synedit-width-one-tabs-20261121/proof.json",
     "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
     "decomp/experiments/synedit-wordwrap-length-20261121/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
@@ -230122,6 +230124,20 @@
       "va": 9055896
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-width-one-tabs-20261121/proof.json",
+        "recovered/project.json:set629"
+      ],
+      "ranges": [
+        [
+          9055932,
+          9056011
+        ]
+      ],
+      "va": 9055932
+    },
+    {
       "indexed_ranges": [
         [
           9056012,
@@ -250282,10 +250298,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.83679149409227,
-    "full_proved_bytes": 1368994,
+    "full_proved_bytes": 1369073,
     "indexed_bytes": 1223984,
-    "outside_index_bytes": 145010,
-    "unique_bodies": 13541,
+    "outside_index_bytes": 145089,
+    "unique_bodies": 13542,
     "unique_indexed_bodies": 11934
   }
 }
