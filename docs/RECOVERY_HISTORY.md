@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлено Pascal-тело копирования блока стены с проверенным виртуальным вызовом коллекции. [Доказательства](../decomp/experiments/castle-wall-block-assign-20261121/README.md).
+
 21 ноября 2026. Добавлено точное Pascal-тело GetRowLength с проверенным нативным ресурсом. [Доказательства](../decomp/experiments/synedit-wordwrap-length-20261121/README.md).
 
 21 ноября 2026. Добавлены проверенные тела удаления выделения и снятия отступа по Shift+Tab. [Доказательства](../decomp/experiments/synedit-shift-tab-and-delete-20261121/README.md).
