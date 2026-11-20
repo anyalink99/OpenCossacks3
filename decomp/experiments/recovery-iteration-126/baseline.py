@@ -1,5 +1,6 @@
 """Canonical-cache95 with versioned inputs for native artifact production only."""
 import argparse
+from functools import partial
 import hashlib
 import json
 import os
@@ -49,6 +50,7 @@ def main():
     sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
     import fixed_image_cached
     backend = fixed_image_cached.backend
+    cached_compile = backend.compile_pascal
     inventory_dir = HERE.parent / 'compiler-inventory-20261120'
     sys.path.insert(0, str(inventory_dir))
     import compiler_inventory
@@ -170,8 +172,11 @@ def main():
     added_inputs[input_reads_script.relative_to(ROOT).as_posix()] = SHA(input_reads_script.read_bytes())
 
     def functions(ctx=None):
-        return build_function(
-            compiler_for_build(backend, load_indexed_pe), lambda n, s, t: backend.assemble(n, s, t, ctx)), None
+        compiler = compiler_for_build(backend, load_indexed_pe, cached_compile)
+        # Manifest121 installs its JPEG cleanup adapter before calling baseline95.
+        # The adapter needs its own globals and delegates to the scoped cache.
+        compile_layer = partial(backend.compile_pascal, compile_fn=compiler)
+        return build_function(compile_layer, lambda n, s, t: backend.assemble(n, s, t, ctx)), None
 
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--nonce', default='')

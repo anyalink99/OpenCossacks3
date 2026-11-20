@@ -52,8 +52,14 @@ class LastImageTests(unittest.TestCase):
                 a = first_build(project,{})
                 self.assertIs(first_build(project,{}),a)
                 self.assertEqual((project/'pascal/build/Cossacks.map').read_bytes(),b'second')
-                second_build = compiler_for_build(backend,backend.legacy.load_pe)
-                self.assertIsNot(second_build(project,{}),a)
+                cached_compile = backend.compile_pascal
+                def owned_compile(project, settings, compile_fn):
+                    return compile_fn(project, settings)
+                with patch.object(backend, 'compile_pascal', owned_compile):
+                    scoped = compiler_for_build(backend, backend.legacy.load_pe, cached_compile)
+                    self.assertIs(scoped.__code__, cached_compile.__code__)
+                    second_build = owned_compile(project, {}, scoped)
+                self.assertIsNot(second_build,a)
                 self.assertEqual((project/'pascal/build/Cossacks.map').read_bytes(),b'third')
                 self.assertIs(backend.legacy.load_pe,parse)
                 self.assertEqual(resolve.call_count,6)
