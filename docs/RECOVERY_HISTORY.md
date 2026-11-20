@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены Delphi Classes операции строковых списков и сериализации. [Доказательства](../decomp/experiments/classes-string-list-and-filer-20261120/README.md).
+
 20 ноября 2026. Подключены Delphi Classes методы потоков, сериализации и управления временем жизни. [Доказательства](../decomp/experiments/classes-streams-readers-and-lifetime-20261120/README.md).
 
 20 ноября 2026. Подключены конструкторы исключений Delphi SysUtils с проверкой таблиц ошибок и ресурсов. [Доказательства](../decomp/experiments/sysutils-exception-resource-maps-20261120/README.md).
