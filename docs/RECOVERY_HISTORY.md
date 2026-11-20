@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены два строковых примитива выделения и обёртка видимости каретки SynEdit с точной проверкой [Доказательства](../decomp/experiments/synedit-selection-primitives-20261120/README.md).
+
 20 ноября 2026. Восстановлены полные тела вставки, вырезания и установки выделения SynEdit с проверкой всех веток очистки [Доказательства](../decomp/experiments/synedit-clipboard-and-selection-20261120/README.md).
 
 20 ноября 2026. Подключены SynEdit чтение и запись клавиш и основная процедура Undo. [Доказательства](../decomp/experiments/synedit-keystroke-streams-and-undo-20261120/README.md).

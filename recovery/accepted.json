@@ -345,6 +345,7 @@
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json": "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/verify.py",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json": "decomp/experiments/synedit-published-accessors-20261119/verify.py",
+    "decomp/experiments/synedit-selection-primitives-20261120/proof.json": "decomp/experiments/synedit-selection-primitives-20261120/verify.py",
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
@@ -935,6 +936,7 @@
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json",
+    "decomp/experiments/synedit-selection-primitives-20261120/proof.json",
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
@@ -229713,6 +229715,25 @@
     {
       "indexed_ranges": [
         [
+          9113432,
+          9113465
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-selection-primitives-20261120/proof.json",
+        "recovered/project.json:set578"
+      ],
+      "ranges": [
+        [
+          9113432,
+          9113465
+        ]
+      ],
+      "va": 9113432
+    },
+    {
+      "indexed_ranges": [
+        [
           9114336,
           9114369
         ]
@@ -229747,6 +229768,25 @@
         ]
       ],
       "va": 9115328
+    },
+    {
+      "indexed_ranges": [
+        [
+          9116948,
+          9117156
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-selection-primitives-20261120/proof.json",
+        "recovered/project.json:set578"
+      ],
+      "ranges": [
+        [
+          9116948,
+          9117199
+        ]
+      ],
+      "va": 9116948
     },
     {
       "indexed_ranges": [
@@ -230551,6 +230591,25 @@
         ]
       ],
       "va": 9131320
+    },
+    {
+      "indexed_ranges": [
+        [
+          9131380,
+          9131388
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-selection-primitives-20261120/proof.json",
+        "recovered/project.json:set578"
+      ],
+      "ranges": [
+        [
+          9131380,
+          9131388
+        ]
+      ],
+      "va": 9131380
     },
     {
       "indexed_ranges": [],
@@ -243543,11 +243602,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.341905835266765,
-    "full_proved_bytes": 1337058,
-    "indexed_bytes": 1209151,
-    "outside_index_bytes": 127907,
-    "unique_bodies": 13136,
-    "unique_indexed_bodies": 11744
+    "byte_percentage": 40.350213428406896,
+    "full_proved_bytes": 1337350,
+    "indexed_bytes": 1209400,
+    "outside_index_bytes": 127950,
+    "unique_bodies": 13139,
+    "unique_indexed_bodies": 11747
   }
 }
