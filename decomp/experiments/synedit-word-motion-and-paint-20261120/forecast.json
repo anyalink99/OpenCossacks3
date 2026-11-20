@@ -1,0 +1,181 @@
+{
+  "bodies": [
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TCustomSynEdit",
+      "compiled_va": 4658132,
+      "compiled_vmt": 4591260,
+      "declaration": "function TCustomSynEdit.GetMatchingBracketEx(",
+      "native_bound": 9157394,
+      "native_chunks": [],
+      "native_sha256": "f3f7e3d95ba2369928370921bed86c6e9d5c5596992d63e0817dc65f217f5d10",
+      "size": 722,
+      "slot": 308,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "style": "vmt",
+      "symbol": "SynEdit.TCustomSynEdit.GetMatchingBracketEx",
+      "va": 9156672,
+      "vmt": 9085860,
+      "width": 1080
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TCustomSynEdit",
+      "compiled_va": 4604848,
+      "compiled_vmt": 4591260,
+      "declaration": "procedure TCustomSynEdit.Paint;",
+      "native_bound": 9099893,
+      "native_chunks": [
+        {
+          "end": 9099879,
+          "start": 9099472
+        }
+      ],
+      "native_sha256": "8252cb04dd7fb62b69f4be8e8e08fad2d5e24efe38491d39b37b1ee26afaaa47",
+      "size": 421,
+      "slot": 200,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "style": "vmt",
+      "symbol": "SynEdit.TCustomSynEdit.Paint",
+      "va": 9099472,
+      "vmt": 9085860,
+      "width": 1080
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TCustomSynEdit",
+      "compiled_va": 4646168,
+      "compiled_vmt": 4591260,
+      "declaration": "function TCustomSynEdit.PrevWordPosEx(const XY: TBufferCoord): TBufferCoord;",
+      "native_bound": 9143259,
+      "native_chunks": [],
+      "native_sha256": "a4a093e605d9c1b1709a3c992dd71da7ce0f3ce8fce115e2d7ffad20517fba36",
+      "size": 367,
+      "slot": 344,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "style": "vmt",
+      "symbol": "SynEdit.TCustomSynEdit.PrevWordPosEx",
+      "va": 9142892,
+      "vmt": 9085860,
+      "width": 1080
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TCustomSynEdit",
+      "compiled_va": 4645408,
+      "compiled_vmt": 4591260,
+      "declaration": "function TCustomSynEdit.NextWordPosEx(const XY: TBufferCoord): TBufferCoord;",
+      "native_bound": 9142496,
+      "native_chunks": [],
+      "native_sha256": "bccef410181603f8d4720c774aa84a71af561ccc04e8361bbaa6cc8b9304fb51",
+      "size": 364,
+      "slot": 320,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "style": "vmt",
+      "symbol": "SynEdit.TCustomSynEdit.NextWordPosEx",
+      "va": 9142132,
+      "vmt": 9085860,
+      "width": 1080
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TCustomSynEdit",
+      "compiled_va": 4645772,
+      "compiled_vmt": 4591260,
+      "declaration": "function TCustomSynEdit.WordStartEx(const XY: TBufferCoord): TBufferCoord;",
+      "native_bound": 9142708,
+      "native_chunks": [],
+      "native_sha256": "8fa7b9f99b430bc86cff2bd853e7510f7aace8064ddeb05ffccf455a755bd882",
+      "size": 212,
+      "slot": 328,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "style": "vmt",
+      "symbol": "SynEdit.TCustomSynEdit.WordStartEx",
+      "va": 9142496,
+      "vmt": 9085860,
+      "width": 1080
+    },
+    {
+      "carrier": "ui-synedit-20261116c",
+      "cls": "TCustomSynEdit",
+      "compiled_va": 4645984,
+      "compiled_vmt": 4591260,
+      "declaration": "function TCustomSynEdit.WordEndEx(const XY: TBufferCoord): TBufferCoord;",
+      "native_bound": 9142890,
+      "native_chunks": [],
+      "native_sha256": "b2e7def1fa1bd7c53b1a985ef1e371b27341c99f118659d4f8459dae2f2e9260",
+      "size": 182,
+      "slot": 336,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "style": "vmt",
+      "symbol": "SynEdit.TCustomSynEdit.WordEndEx",
+      "va": 9142708,
+      "vmt": 9085860,
+      "width": 1080
+    },
+    {
+      "compiled_va": 4561512,
+      "declaration": "function StrScanForCharInSet(const Line: string; Start: integer;",
+      "native_bound": 9056808,
+      "native_chunks": [
+        {
+          "end": 9056808,
+          "start": 9056676
+        }
+      ],
+      "native_sha256": "811efea7cf7f233a8585ec281a088830acb55db2d41302397249276920a232d3",
+      "size": 132,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscProcs.pas",
+      "symbol": "SynEditMiscProcs.StrScanForCharInSet",
+      "va": 9056676
+    },
+    {
+      "compiled_va": 4561644,
+      "declaration": "function StrRScanForCharInSet(const Line: string; Start: integer;",
+      "native_bound": 9056957,
+      "native_chunks": [
+        {
+          "end": 9056957,
+          "start": 9056808
+        }
+      ],
+      "native_sha256": "9ab95f9e77353568d35edda8ef5a4fd2da3cd43d6a296b21ff2b2859016f6949",
+      "size": 149,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscProcs.pas",
+      "symbol": "SynEditMiscProcs.StrRScanForCharInSet",
+      "va": 9056808
+    },
+    {
+      "compiled_va": 4561796,
+      "declaration": "function StrScanForMultiByteChar(const Line: string; Start: Integer): Integer;",
+      "native_bound": 9057054,
+      "native_chunks": [
+        {
+          "end": 9057054,
+          "start": 9056960
+        }
+      ],
+      "native_sha256": "79e7389847a3b9756d53f5eae231cb2c6f1d693d749eeb34a97d3d5fcfaace83",
+      "size": 94,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscProcs.pas",
+      "symbol": "SynEditMiscProcs.StrScanForMultiByteChar",
+      "va": 9056960
+    },
+    {
+      "compiled_va": 4561892,
+      "declaration": "function StrRScanForMultiByteChar(const Line: string; Start: Integer): Integer;",
+      "native_bound": 9057135,
+      "native_chunks": [
+        {
+          "end": 9057135,
+          "start": 9057056
+        }
+      ],
+      "native_sha256": "26315a3c1a39ce434e107d5c27897de58498e4d2cf249b4464526e6050ec2c8d",
+      "size": 79,
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscProcs.pas",
+      "symbol": "SynEditMiscProcs.StrRScanForMultiByteChar",
+      "va": 9057056
+    }
+  ]
+}

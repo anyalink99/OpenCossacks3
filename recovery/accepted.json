@@ -353,6 +353,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json": "decomp/experiments/synedit-virtual-drawers-and-events-20261120/verify.py",
+    "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json": "decomp/experiments/synedit-word-motion-and-paint-20261120/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
     "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json": "decomp/experiments/sysutils-bool-and-exception-display-20261120/verify.py",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json": "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/verify.py",
@@ -949,6 +950,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+    "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
     "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
@@ -226695,6 +226697,82 @@
     {
       "indexed_ranges": [
         [
+          9056676,
+          9056808
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9056676,
+          9056808
+        ]
+      ],
+      "va": 9056676
+    },
+    {
+      "indexed_ranges": [
+        [
+          9056808,
+          9056957
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9056808,
+          9056957
+        ]
+      ],
+      "va": 9056808
+    },
+    {
+      "indexed_ranges": [
+        [
+          9056960,
+          9057054
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9056960,
+          9057054
+        ]
+      ],
+      "va": 9056960
+    },
+    {
+      "indexed_ranges": [
+        [
+          9057056,
+          9057135
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9057056,
+          9057135
+        ]
+      ],
+      "va": 9057056
+    },
+    {
+      "indexed_ranges": [
+        [
           9057136,
           9057160
         ]
@@ -230078,6 +230156,25 @@
     {
       "indexed_ranges": [
         [
+          9099472,
+          9099879
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9099472,
+          9099893
+        ]
+      ],
+      "va": 9099472
+    },
+    {
+      "indexed_ranges": [
+        [
           9102408,
           9102506
         ]
@@ -231674,6 +231771,62 @@
       "va": 9142104
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9142132,
+          9142496
+        ]
+      ],
+      "va": 9142132
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9142496,
+          9142708
+        ]
+      ],
+      "va": 9142496
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9142708,
+          9142890
+        ]
+      ],
+      "va": 9142708
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9142892,
+          9143259
+        ]
+      ],
+      "va": 9142892
+    },
+    {
       "indexed_ranges": [
         [
           9143260,
@@ -232481,6 +232634,20 @@
         ]
       ],
       "va": 9156632
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
+        "recovered/project.json:set584"
+      ],
+      "ranges": [
+        [
+          9156672,
+          9157394
+        ]
+      ],
+      "va": 9156672
     },
     {
       "indexed_ranges": [
@@ -244560,11 +244727,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.377204765155355,
-    "full_proved_bytes": 1341799,
-    "indexed_bytes": 1210209,
-    "outside_index_bytes": 131590,
-    "unique_bodies": 13201,
-    "unique_indexed_bodies": 11763
+    "byte_percentage": 40.405931020953155,
+    "full_proved_bytes": 1344521,
+    "indexed_bytes": 1211070,
+    "outside_index_bytes": 133451,
+    "unique_bodies": 13211,
+    "unique_indexed_bodies": 11768
   }
 }
