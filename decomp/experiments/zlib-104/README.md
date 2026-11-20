@@ -117,3 +117,32 @@ python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_borland_objects.py INDY_ZIP
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_bc50_source.py ZLIB_ARCHIVE BC50_ZIP
 ```
+
+## Сверка `deflateInit_` до линковки
+
+Из публичного `deflate.c` zlib 1.0.4 собран `deflate.obj` с `bcc32.exe` и
+`bcc32i.exe` из того же закреплённого архива. Скрипт находит
+`@deflateInit_` по `PUBDEF`, извлекает инструкции до `ret` из `LEDATA` и
+проверяет поля `FIXUPP` внутри тела. Эталон взят из `DEFLATE.OBJ` Indy 9.
+
+| Сборка | Байтов в теле | Первое отличие от Indy |
+| --- | ---: | --- |
+| Indy 9 | 51 | |
+| BCC32 с основным профилем, с `-Od` вместо `-O` или с `-4` вместо `-3` | 49 | `+0x15` |
+| BCC32I с основным профилем | 80 | `+0x04` |
+
+Для всех трёх профилей BCC32 получились одни и те же байты тела. У Indy
+два аргумента проходят через `mov` и `push` регистра. У BCC32 эти аргументы
+кладутся в стек инструкциями `push` с операндом в памяти. В обоих объектах
+вызов разрешается по относительному смещению к `@deflateInit2_` в том же
+сегменте. У BCC32I другой пролог и есть `FIXUPP` внутри тела по `+0x40`.
+Его OMF-комментарий производителя гласит `Intel Reference Compiler`.
+У BCC32 он совпадает с Indy, `Borland C++ 5.0`. Точный профиль среди
+проверенных не найден. Сравнение тел `deflateInit2_` и `inflateInit2_` в этой
+пробе не запускалось.
+
+[Байты, инструкции и флаги](init-omf-comparison.json)
+
+```powershell
+python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_init_omf.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
+```
