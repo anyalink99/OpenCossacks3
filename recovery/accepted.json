@@ -78,6 +78,7 @@
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json": "decomp/experiments/delphi-stock-rtl-properties-20261120/verify.py",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
+    "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -688,6 +689,7 @@
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
+    "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -17447,6 +17449,25 @@
     {
       "indexed_ranges": [
         [
+          4409576,
+          4409650
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4409576,
+          4409650
+        ]
+      ],
+      "va": 4409576
+    },
+    {
+      "indexed_ranges": [
+        [
           4409652,
           4410035
         ]
@@ -17514,6 +17535,25 @@
         ]
       ],
       "va": 4410516
+    },
+    {
+      "indexed_ranges": [
+        [
+          4410576,
+          4410646
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4410576,
+          4410646
+        ]
+      ],
+      "va": 4410576
     },
     {
       "indexed_ranges": [
@@ -17717,6 +17757,44 @@
         ]
       ],
       "va": 4411844
+    },
+    {
+      "indexed_ranges": [
+        [
+          4411936,
+          4411971
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4411936,
+          4411971
+        ]
+      ],
+      "va": 4411936
+    },
+    {
+      "indexed_ranges": [
+        [
+          4411972,
+          4412019
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4411972,
+          4412019
+        ]
+      ],
+      "va": 4411972
     },
     {
       "indexed_ranges": [
@@ -21289,6 +21367,25 @@
         ]
       ],
       "va": 4439844
+    },
+    {
+      "indexed_ranges": [
+        [
+          4440216,
+          4440569
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4440216,
+          4440569
+        ]
+      ],
+      "va": 4440216
     },
     {
       "indexed_ranges": [],
@@ -37800,6 +37897,82 @@
       "va": 4627624
     },
     {
+      "indexed_ranges": [
+        [
+          4627684,
+          4627719
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4627684,
+          4627719
+        ]
+      ],
+      "va": 4627684
+    },
+    {
+      "indexed_ranges": [
+        [
+          4627720,
+          4627772
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4627720,
+          4627772
+        ]
+      ],
+      "va": 4627720
+    },
+    {
+      "indexed_ranges": [
+        [
+          4627772,
+          4627817
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4627772,
+          4627817
+        ]
+      ],
+      "va": 4627772
+    },
+    {
+      "indexed_ranges": [
+        [
+          4627820,
+          4627904
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4627820,
+          4627904
+        ]
+      ],
+      "va": 4627820
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-published-accessors-20261119/proof.json",
@@ -38316,6 +38489,25 @@
         ]
       ],
       "va": 4630984
+    },
+    {
+      "indexed_ranges": [
+        [
+          4631044,
+          4631159
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4631044,
+          4631159
+        ]
+      ],
+      "va": 4631044
     },
     {
       "indexed_ranges": [],
@@ -46978,6 +47170,25 @@
         ]
       ],
       "va": 4703112
+    },
+    {
+      "indexed_ranges": [
+        [
+          4703188,
+          4703330
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+        "recovered/project.json:set598"
+      ],
+      "ranges": [
+        [
+          4703188,
+          4703330
+        ]
+      ],
+      "va": 4703188
     },
     {
       "indexed_ranges": [
@@ -246806,11 +247017,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.57682054731358,
-    "full_proved_bytes": 1353536,
-    "indexed_bytes": 1216192,
+    "byte_percentage": 40.61191929423493,
+    "full_proved_bytes": 1354588,
+    "indexed_bytes": 1217244,
     "outside_index_bytes": 137344,
-    "unique_bodies": 13331,
-    "unique_indexed_bodies": 11841
+    "unique_bodies": 13342,
+    "unique_indexed_bodies": 11852
   }
 }

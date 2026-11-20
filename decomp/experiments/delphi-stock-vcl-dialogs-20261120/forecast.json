@@ -1,0 +1,202 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4404672,
+      "declaration": "procedure TApplication.SetTitle(const Value: string);",
+      "map_ambiguous": false,
+      "native_bound": 4703330,
+      "native_chunks": [
+        {
+          "end": 4703330,
+          "start": 4703188
+        }
+      ],
+      "native_sha256": "b712bf2b0f93996f25c806ebf2e4a56a2ef9804a9d759bc72553b535366e1737",
+      "original_symbol": "forms.tapplication.settitle",
+      "size": 142,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TApplication.SetTitle",
+      "va": 4703188
+    },
+    {
+      "compiled_va": 4357036,
+      "declaration": "function TCustomComboBox.GetSelText: string;",
+      "map_ambiguous": false,
+      "native_bound": 4631159,
+      "native_chunks": [
+        {
+          "end": 4631159,
+          "start": 4631044
+        }
+      ],
+      "native_sha256": "6e8c132bf341e5a0ffa850d1f0e0e6858525de086d50ef95ca7f0f36e0f4f809",
+      "original_symbol": "stdctrls.tcustomcombobox.getseltext",
+      "size": 115,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomComboBox.GetSelText",
+      "va": 4631044
+    },
+    {
+      "compiled_va": 4356952,
+      "declaration": "procedure TCustomCombo.SetSelLength(Value: Integer);",
+      "map_ambiguous": false,
+      "native_bound": 4627904,
+      "native_chunks": [
+        {
+          "end": 4627904,
+          "start": 4627820
+        }
+      ],
+      "native_sha256": "31423462524f5f11a1f1fef9e8dcdc5dbc2404054595f1adf2a2039ee5d57f4f",
+      "original_symbol": "stdctrls.tcustomcombo.setsellength",
+      "size": 84,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCombo.SetSelLength",
+      "va": 4627820
+    },
+    {
+      "compiled_va": 4322832,
+      "declaration": "procedure TClipboardFormats.Remove(AClass: TGraphicClass);",
+      "map_ambiguous": false,
+      "native_bound": 4410646,
+      "native_chunks": [
+        {
+          "end": 4410646,
+          "start": 4410576
+        }
+      ],
+      "native_sha256": "20ff5cbe71249447611e655166b704ecfd573482beeab25f90b0d6ae1513b259",
+      "original_symbol": "graphics.tclipboardformats.remove",
+      "size": 70,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TClipboardFormats.Remove",
+      "va": 4410576
+    },
+    {
+      "compiled_va": 4356852,
+      "declaration": "procedure TCustomCombo.SetSelStart(Value: Integer);",
+      "map_ambiguous": false,
+      "native_bound": 4627772,
+      "native_chunks": [
+        {
+          "end": 4627772,
+          "start": 4627720
+        }
+      ],
+      "native_sha256": "cd5dfb8af67cf7c2f2185bd8ce87ccd6bf547a063e42d4bc575945e872eec865",
+      "original_symbol": "stdctrls.tcustomcombo.setselstart",
+      "size": 52,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCombo.SetSelStart",
+      "va": 4627720
+    },
+    {
+      "compiled_va": 4356904,
+      "declaration": "function TCustomCombo.GetSelLength: Integer;",
+      "map_ambiguous": false,
+      "native_bound": 4627817,
+      "native_chunks": [
+        {
+          "end": 4627817,
+          "start": 4627772
+        }
+      ],
+      "native_sha256": "9da7224fa6b9232c0e48b4f4a7be7daf82bbf49ad2823d1227d96405687b26b7",
+      "original_symbol": "stdctrls.tcustomcombo.getsellength",
+      "size": 45,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCombo.GetSelLength",
+      "va": 4627772
+    },
+    {
+      "compiled_va": 4322756,
+      "declaration": "procedure TFileFormatsList.Remove(AClass: TGraphicClass);",
+      "map_ambiguous": false,
+      "native_bound": 4409650,
+      "native_chunks": [
+        {
+          "end": 4409650,
+          "start": 4409576
+        }
+      ],
+      "native_sha256": "721939370866981f834e96181a17df832b20354853369613bb25d5d32a30ed5b",
+      "original_symbol": "graphics.tfileformatslist.remove",
+      "size": 74,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TFileFormatsList.Remove",
+      "va": 4409576
+    },
+    {
+      "compiled_va": 4323476,
+      "declaration": "class procedure TPicture.RegisterFileFormat(const AExtension,",
+      "map_ambiguous": false,
+      "native_bound": 4411971,
+      "native_chunks": [
+        {
+          "end": 4411971,
+          "start": 4411936
+        }
+      ],
+      "native_sha256": "4d676129d12aeff3f6f40771b050f4cde09852ed276f4852892db41d1b1ce816",
+      "original_symbol": "graphics.tpicture.registerfileformat",
+      "size": 35,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPicture.RegisterFileFormat",
+      "va": 4411936
+    },
+    {
+      "compiled_va": 4356816,
+      "declaration": "function TCustomCombo.GetSelStart: Integer;",
+      "map_ambiguous": false,
+      "native_bound": 4627719,
+      "native_chunks": [
+        {
+          "end": 4627719,
+          "start": 4627684
+        }
+      ],
+      "native_sha256": "35c5d007d323f293c4967cb168b100406c0888e08e6134d0b522de0d34b507d4",
+      "original_symbol": "stdctrls.tcustomcombo.getselstart",
+      "size": 35,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomCombo.GetSelStart",
+      "va": 4627684
+    },
+    {
+      "compiled_va": 4323512,
+      "declaration": "class procedure TPicture.UnRegisterGraphicClass(AClass: TGraphicClass);",
+      "map_ambiguous": false,
+      "native_bound": 4412019,
+      "native_chunks": [
+        {
+          "end": 4412019,
+          "start": 4411972
+        }
+      ],
+      "native_sha256": "7fec664fbfeef2a4a11d58c915005e319d1f9aa4e4c1584132dce38d3dfebac5",
+      "original_symbol": "graphics.tpicture.unregistergraphicclass",
+      "size": 47,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.TPicture.UnregisterGraphicClass",
+      "va": 4411972
+    },
+    {
+      "compiled_va": 4345444,
+      "declaration": "procedure InitFlatSB;",
+      "map_ambiguous": false,
+      "native_bound": 4440569,
+      "native_chunks": [
+        {
+          "end": 4440569,
+          "start": 4440216
+        }
+      ],
+      "native_sha256": "2562796f98dce55e518ae08a1d5529b158917a931bfee0581340b8fc9d423329",
+      "original_symbol": "flatsb.initflatsb",
+      "size": 353,
+      "source_path": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+      "symbol": "FlatSB.InitFlatSB",
+      "va": 4440216
+    }
+  ]
+}

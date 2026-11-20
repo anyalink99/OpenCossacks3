@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Stock VCL controls, registry and FlatSB [Доказательства](../decomp/experiments/delphi-stock-vcl-dialogs-20261120/README.md).
+
 20 ноября 2026. SynEdit font setup and lexical registry branches [Доказательства](../decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/README.md).
 
 20 ноября 2026. Stock Delphi Classes and Math [Доказательства](../decomp/experiments/delphi-stock-rtl-properties-20261120/README.md).
