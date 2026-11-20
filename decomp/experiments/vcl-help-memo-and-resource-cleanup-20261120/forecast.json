@@ -1,0 +1,161 @@
+{
+  "bodies": [
+    {
+      "symbol": "WinHelpViewer.TWinHelpViewer.DisplayTopic",
+      "compiled_va": 4754104,
+      "va": 4647400,
+      "size": 259,
+      "native_bound": 4647659,
+      "native_chunks": [
+        {
+          "end": 4647646,
+          "start": 4647400
+        }
+      ],
+      "native_sha256": "45c7a543d95e4e05aef20b33af322af4b143cdae410b046e59b3ef5c3d8de703",
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "declaration": "procedure TWinHelpViewer.DisplayTopic(const Topic: String);",
+      "original_symbol": "winhelpviewer.twinhelpviewer.displaytopic"
+    },
+    {
+      "symbol": "StdCtrls.TMemoStrings.SetTextStr",
+      "compiled_va": 4729936,
+      "va": 4625180,
+      "size": 214,
+      "native_bound": 4625394,
+      "native_chunks": [
+        {
+          "end": 4625381,
+          "start": 4625180
+        }
+      ],
+      "native_sha256": "b7ccf927f0d7b50e2bd35edd26bf39cf53a0f811c5fe212c0e3fe8fabd248039",
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "declaration": "procedure TMemoStrings.SetTextStr(const Value: string);",
+      "original_symbol": "stdctrls.tmemostrings.settextstr",
+      "cls": "TMemoStrings",
+      "vmt": 4618252,
+      "compiled_vmt": 4723008,
+      "width": 20,
+      "style": "vmt",
+      "slot": 44
+    },
+    {
+      "symbol": "Buttons.DestroyLocals",
+      "compiled_va": 4485184,
+      "va": 4493140,
+      "size": 26,
+      "native_bound": 4493166,
+      "native_chunks": [
+        {
+          "end": 4493166,
+          "start": 4493140
+        }
+      ],
+      "native_sha256": "ff6da23af34452824228151be3d477497d776828a82064528be47afd18465a72",
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "declaration": "procedure DestroyLocals; far;",
+      "original_symbol": "buttons.destroylocals"
+    },
+    {
+      "symbol": "Forms.FreeObjectInstance",
+      "compiled_va": 4771424,
+      "va": 4667188,
+      "size": 6,
+      "native_bound": 4667194,
+      "native_chunks": [
+        {
+          "end": 4667194,
+          "start": 4667188
+        }
+      ],
+      "native_sha256": "0e9aa8192436b3722bab92cded5058b5fcf0b1fc8edbfc79a5778508d6ac4405",
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "declaration": "procedure FreeObjectInstance(ObjectInstance: Pointer);",
+      "accepted_callers": [
+        {
+          "caller_compiled": 4678660,
+          "caller_symbol": "ComCtrls.TCustomComboBoxEx.Destroy",
+          "caller_va": 4585500,
+          "offset": 61,
+          "path": "decomp/experiments/vcl-combo-ex-dispatch-20261120/proof.json"
+        }
+      ]
+    },
+    {
+      "symbol": "Graphics.TSharedImage.Reference",
+      "compiled_va": 4364176,
+      "va": 4416904,
+      "size": 4,
+      "native_bound": 4416908,
+      "native_chunks": [
+        {
+          "end": 4416908,
+          "start": 4416904
+        }
+      ],
+      "native_sha256": "29deb619e55bd3024a65ea4b15af086e0e77494471457f9c3f3cc284aeb0dc9d",
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "declaration": "procedure TSharedImage.Reference;",
+      "accepted_callers": [
+        {
+          "caller_compiled": 4373420,
+          "caller_symbol": "Graphics.TIcon.Create",
+          "caller_va": 4426980,
+          "offset": 52,
+          "path": "decomp/experiments/official-vcl-110/proof.json"
+        }
+      ]
+    },
+    {
+      "symbol": "ComCtrls.TListColumns.Owner",
+      "compiled_va": 4612096,
+      "va": 4540476,
+      "size": 4,
+      "native_bound": 4540480,
+      "native_chunks": [
+        {
+          "end": 4540480,
+          "start": 4540476
+        }
+      ],
+      "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "declaration": "function TListColumns.Owner: TCustomListView;",
+      "accepted_callers": [
+        {
+          "caller_compiled": 4611388,
+          "caller_symbol": "ComCtrls.TListColumn.SetIndex",
+          "caller_va": 4539768,
+          "offset": 116,
+          "path": "decomp/experiments/vcl-listview-notify-20261120/proof.json"
+        }
+      ]
+    },
+    {
+      "symbol": "Controls.TDockZone.SetZoneLimit",
+      "compiled_va": 4873732,
+      "va": 4802300,
+      "size": 4,
+      "native_bound": 4802304,
+      "native_chunks": [
+        {
+          "end": 4802304,
+          "start": 4802300
+        }
+      ],
+      "native_sha256": "c37a058c16b05cb0bda407f798e941336d7cf3fb0e6eab21221300c4c6020a77",
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "declaration": "procedure TDockZone.SetZoneLimit(const Value: Integer);",
+      "accepted_callers": [
+        {
+          "caller_compiled": 4874796,
+          "caller_symbol": "Controls.TDockTree.InsertControl",
+          "caller_va": 4803364,
+          "offset": 337,
+          "path": "decomp/experiments/vcl-dock-tree-20261120/proof.json"
+        }
+      ]
+    }
+  ]
+}

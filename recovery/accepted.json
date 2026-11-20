@@ -516,6 +516,7 @@
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json": "decomp/experiments/vcl-help-clipboard-20261120/verify.py",
     "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json": "decomp/experiments/vcl-help-list-and-mask-20261120/verify.py",
     "decomp/experiments/vcl-help-manager-20261120/proof.json": "decomp/experiments/vcl-help-manager-20261120/verify.py",
+    "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json": "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/verify.py",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json": "decomp/experiments/vcl-ime-edit-20261119/verify.py",
     "decomp/experiments/vcl-item-objects-20261120/proof.json": "decomp/experiments/vcl-item-objects-20261120/verify.py",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json": "decomp/experiments/vcl-jpeg-image-methods-20261119/verify.py",
@@ -1122,6 +1123,7 @@
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json",
     "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
     "decomp/experiments/vcl-help-manager-20261120/proof.json",
+    "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json",
     "decomp/experiments/vcl-item-objects-20261120/proof.json",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
@@ -18253,6 +18255,25 @@
     {
       "indexed_ranges": [
         [
+          4416904,
+          4416908
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+        "recovered/project.json:set594"
+      ],
+      "ranges": [
+        [
+          4416904,
+          4416908
+        ]
+      ],
+      "va": 4416904
+    },
+    {
+      "indexed_ranges": [
+        [
           4416908,
           4416939
         ]
@@ -24458,6 +24479,25 @@
     {
       "indexed_ranges": [
         [
+          4493140,
+          4493166
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+        "recovered/project.json:set594"
+      ],
+      "ranges": [
+        [
+          4493140,
+          4493166
+        ]
+      ],
+      "va": 4493140
+    },
+    {
+      "indexed_ranges": [
+        [
           4495032,
           4495056
         ]
@@ -28376,6 +28416,25 @@
         ]
       ],
       "va": 4540456
+    },
+    {
+      "indexed_ranges": [
+        [
+          4540476,
+          4540480
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+        "recovered/project.json:set594"
+      ],
+      "ranges": [
+        [
+          4540476,
+          4540480
+        ]
+      ],
+      "va": 4540476
     },
     {
       "indexed_ranges": [],
@@ -36267,6 +36326,25 @@
       "va": 4625160
     },
     {
+      "indexed_ranges": [
+        [
+          4625180,
+          4625381
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+        "recovered/project.json:set594"
+      ],
+      "ranges": [
+        [
+          4625180,
+          4625394
+        ]
+      ],
+      "va": 4625180
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
@@ -39771,6 +39849,25 @@
       "va": 4647296
     },
     {
+      "indexed_ranges": [
+        [
+          4647400,
+          4647646
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+        "recovered/project.json:set594"
+      ],
+      "ranges": [
+        [
+          4647400,
+          4647659
+        ]
+      ],
+      "va": 4647400
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-winhelp-viewer-20261120/proof.json",
@@ -41209,6 +41306,25 @@
         ]
       ],
       "va": 4667032
+    },
+    {
+      "indexed_ranges": [
+        [
+          4667188,
+          4667194
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+        "recovered/project.json:set594"
+      ],
+      "ranges": [
+        [
+          4667188,
+          4667194
+        ]
+      ],
+      "va": 4667188
     },
     {
       "indexed_ranges": [
@@ -59634,6 +59750,25 @@
         ]
       ],
       "va": 4802260
+    },
+    {
+      "indexed_ranges": [
+        [
+          4802300,
+          4802304
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+        "recovered/project.json:set594"
+      ],
+      "ranges": [
+        [
+          4802300,
+          4802304
+        ]
+      ],
+      "va": 4802300
     },
     {
       "indexed_ranges": [
@@ -245621,11 +245756,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.47999871882901,
-    "full_proved_bytes": 1349445,
-    "indexed_bytes": 1213290,
-    "outside_index_bytes": 136155,
-    "unique_bodies": 13264,
-    "unique_indexed_bodies": 11794
+    "byte_percentage": 40.49638035831416,
+    "full_proved_bytes": 1349962,
+    "indexed_bytes": 1213781,
+    "outside_index_bytes": 136181,
+    "unique_bodies": 13271,
+    "unique_indexed_bodies": 11801
   }
 }
