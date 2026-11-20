@@ -1,0 +1,283 @@
+{
+  "claim": "Delphi managed string resource lookup.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLResourceLookupProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "253c49c55bead971d281300890314f55859adfbcec1c4cf9f2ff52f60225ada6",
+      "file_offset": 49316,
+      "indexed_bytes": 115,
+      "instructions": 42,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4206620
+        ],
+        "compiled_sha256": "c3760d686b03d3d7ac90e9c1372fb20f3b86ed7da09b7cfc86da7a49012865eb",
+        "compiled_va": 4216360,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          2,
+          2,
+          3,
+          6,
+          5,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          3,
+          5,
+          3,
+          5,
+          5,
+          2,
+          3,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          6,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "253c49c55bead971d281300890314f55859adfbcec1c4cf9f2ff52f60225ada6",
+        "native_va": 4246692,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4216268,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "48cc4000",
+            "native_target": 4246600,
+            "offset": 17,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209332,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9694ffff",
+            "native_target": 4219220,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216462,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "0acd4000",
+            "native_target": 4246794,
+            "offset": 30,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208252,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2987ffff",
+            "native_target": 4215808,
+            "offset": 47,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216300,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "68cc4000",
+            "native_target": 4246632,
+            "offset": 55,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4211140,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "50a7ffff",
+            "native_target": 4224052,
+            "offset": 60,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208336,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6687ffff",
+            "native_target": 4215892,
+            "offset": 70,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216469,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "11cd4000",
+            "native_target": 4246801,
+            "offset": 83,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4216268,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "48cc4000",
+            "native_target": 4246600,
+            "offset": 92,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209528,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1b95ffff",
+            "native_target": 4219428,
+            "offset": 97,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206620,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0d80ffff",
+            "native_target": 4214044,
+            "offset": 103,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216447,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ea",
+            "native_target": 4246779,
+            "offset": 108,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 115
+      },
+      "map_symbol": "SysUtils.FindStringResource",
+      "name": "FindStringResource",
+      "size": 115,
+      "unit": "SysUtils",
+      "va": 4246692
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "rtl-resource-lookup-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "RTLResourceLookupProbe.dll",
+  "source_directory": "pascal-rtl-resource-lookup-20261120",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/RTLProbe123.dpr",
+      "sha256": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243"
+    },
+    {
+      "path": "pascal-fast-rtl-123/SysUtils.pas",
+      "sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-rtl-resource-lookup-20261120/RTLResourceLookupProbe.dpr",
+      "sha256": "f19c39ac88922eb0c79e9befba37ea5525024f85a7f0203c1928c7654aa4d5e3"
+    }
+  ],
+  "unit_directories": [
+    "pascal-fast-rtl-123"
+  ]
+}
