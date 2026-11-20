@@ -262,6 +262,7 @@
     "decomp/experiments/regex-62/proof.json": "decomp/experiments/regex-62/verify.py",
     "decomp/experiments/render-settings-62/edit-demo.json": "decomp/experiments/render-settings-62/edit_demo.py",
     "decomp/experiments/render-settings-62/proof.json": "decomp/experiments/render-settings-62/verify.py",
+    "decomp/experiments/rtl-ansi-copy-delimiters-20261121/proof.json": "decomp/experiments/rtl-ansi-copy-delimiters-20261121/verify.py",
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json": "decomp/experiments/rtl-class-collection-methods-20261118/verify.py",
     "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json": "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/verify.py",
     "decomp/experiments/rtl-container-event-constructors-20261120/proof.json": "decomp/experiments/rtl-container-event-constructors-20261120/verify.py",
@@ -907,6 +908,7 @@
     "decomp/experiments/regex-62/proof.json",
     "decomp/experiments/render-settings-62/edit-demo.json",
     "decomp/experiments/render-settings-62/proof.json",
+    "decomp/experiments/rtl-ansi-copy-delimiters-20261121/proof.json",
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json",
     "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json",
     "decomp/experiments/rtl-container-event-constructors-20261120/proof.json",
@@ -2733,6 +2735,44 @@
     {
       "indexed_ranges": [
         [
+          4247580,
+          4247635
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-ansi-copy-delimiters-20261121/proof.json",
+        "recovered/project.json:set634"
+      ],
+      "ranges": [
+        [
+          4247580,
+          4247635
+        ]
+      ],
+      "va": 4247580
+    },
+    {
+      "indexed_ranges": [
+        [
+          4247636,
+          4247715
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-ansi-copy-delimiters-20261121/proof.json",
+        "recovered/project.json:set634"
+      ],
+      "ranges": [
+        [
+          4247636,
+          4247715
+        ]
+      ],
+      "va": 4247636
+    },
+    {
+      "indexed_ranges": [
+        [
           4247716,
           4247756
         ]
@@ -2995,6 +3035,25 @@
         ]
       ],
       "va": 4249864
+    },
+    {
+      "indexed_ranges": [
+        [
+          4249884,
+          4249936
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-ansi-copy-delimiters-20261121/proof.json",
+        "recovered/project.json:set634"
+      ],
+      "ranges": [
+        [
+          4249884,
+          4249936
+        ]
+      ],
+      "va": 4249884
     },
     {
       "indexed_ranges": [
@@ -250926,11 +250985,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.91823259792784,
-    "full_proved_bytes": 1371530,
-    "indexed_bytes": 1226425,
+    "byte_percentage": 40.92443826991203,
+    "full_proved_bytes": 1371716,
+    "indexed_bytes": 1226611,
     "outside_index_bytes": 145105,
-    "unique_bodies": 13573,
-    "unique_indexed_bodies": 11971
+    "unique_bodies": 13576,
+    "unique_indexed_bodies": 11974
   }
 }
