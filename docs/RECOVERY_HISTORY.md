@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026, локально. Подключены чтение и запись файловых потоков Classes и стандартные диалоги VCL. Восстановлены полные продолжения `finally` в `GetFormText` и `MessageDlgPosHelp`. [Доказательства](../decomp/experiments/delphi-file-dialog-20261120/README.md).
+
 20 ноября 2026, локально. Подключён `TypInfo.GetEnumValue` с проверкой именованного вызова и двух элементов таблицы `BooleanIdents`. [Доказательства](../decomp/experiments/typinfo-enum-value-20261120/README.md).
 
 20 ноября 2026, локально. Восемь методов редактора скриптов подключены из сохранённого SynEdit 2.0.3 после повторной проверки на DLL и MAP штатного сборщика. [Доказательства](../decomp/experiments/synedit79-restored-20261120/README.md).
