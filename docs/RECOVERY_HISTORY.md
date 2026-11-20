@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026, локально. Подключены шесть конструкторов VCL для колонок, списков, комбинированного поля и файловых диалогов. [Доказательства](../decomp/experiments/vcl-constructors-20261120/README.md).
+
 20 ноября 2026, локально. Подключены чтение и запись файловых потоков Classes и стандартные диалоги VCL. Восстановлены полные продолжения `finally` в `GetFormText` и `MessageDlgPosHelp`. [Доказательства](../decomp/experiments/delphi-file-dialog-20261120/README.md).
 
 20 ноября 2026, локально. Подключён `TypInfo.GetEnumValue` с проверкой именованного вызова и двух элементов таблицы `BooleanIdents`. [Доказательства](../decomp/experiments/typinfo-enum-value-20261120/README.md).
