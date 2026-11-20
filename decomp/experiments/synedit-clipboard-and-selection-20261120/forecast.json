@@ -1,0 +1,68 @@
+{
+  "bodies": [
+    {
+      "symbol": "SynEdit.TCustomSynEdit.CutToClipboard",
+      "va": 9091416,
+      "size": 171,
+      "compiled_va": 4596860,
+      "compiled_map_extent": 172,
+      "native_chunks": [
+        {
+          "end": 9091547,
+          "start": 9091416
+        },
+        {
+          "end": 9091576,
+          "start": 9091554
+        }
+      ],
+      "native_sha256": "b2826fe5c8ffaa800cd8cee318c1f11f28849f1bdbae8820028784d35a297405",
+      "declaration": "procedure TCustomSynEdit.CutToClipboard;",
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas"
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.PasteFromClipboard",
+      "va": 9108464,
+      "size": 1336,
+      "compiled_va": 4613888,
+      "compiled_map_extent": 1384,
+      "native_chunks": [
+        {
+          "end": 9109165,
+          "start": 9108464
+        },
+        {
+          "end": 9109218,
+          "start": 9109172
+        },
+        {
+          "end": 9109626,
+          "start": 9109225
+        },
+        {
+          "end": 9109787,
+          "start": 9109760
+        }
+      ],
+      "native_sha256": "39da12cf8a6094e56e1f6bc85bac3253ef95f3cf96f4dacd2d1dbd1d8e2cfd3f",
+      "declaration": "procedure TCustomSynEdit.PasteFromClipboard;",
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas"
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetSelTextExternal",
+      "va": 9143872,
+      "size": 342,
+      "compiled_va": 4647024,
+      "compiled_map_extent": 344,
+      "native_chunks": [
+        {
+          "end": 9144173,
+          "start": 9143872
+        }
+      ],
+      "native_sha256": "4fda64f7a96bc1134f9ca3b3bbfc278c3215a7610001213a67840ea4312e37e8",
+      "declaration": "procedure TCustomSynEdit.SetSelTextExternal(const Value: string);",
+      "source_path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas"
+    }
+  ]
+}

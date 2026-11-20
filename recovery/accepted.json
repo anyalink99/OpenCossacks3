@@ -337,6 +337,7 @@
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json": "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/verify.py",
+    "decomp/experiments/synedit-clipboard-and-selection-20261120/proof.json": "decomp/experiments/synedit-clipboard-and-selection-20261120/verify.py",
     "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/proof.json": "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/verify.py",
     "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json": "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
@@ -926,6 +927,7 @@
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
+    "decomp/experiments/synedit-clipboard-and-selection-20261120/proof.json",
     "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/proof.json",
     "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
@@ -228533,6 +228535,29 @@
       "va": 9091208
     },
     {
+      "indexed_ranges": [
+        [
+          9091416,
+          9091547
+        ],
+        [
+          9091554,
+          9091576
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-clipboard-and-selection-20261120/proof.json",
+        "recovered/project.json:set577"
+      ],
+      "ranges": [
+        [
+          9091416,
+          9091587
+        ]
+      ],
+      "va": 9091416
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
@@ -229274,6 +229299,37 @@
         ]
       ],
       "va": 9104992
+    },
+    {
+      "indexed_ranges": [
+        [
+          9108464,
+          9109165
+        ],
+        [
+          9109172,
+          9109218
+        ],
+        [
+          9109225,
+          9109626
+        ],
+        [
+          9109760,
+          9109787
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-clipboard-and-selection-20261120/proof.json",
+        "recovered/project.json:set577"
+      ],
+      "ranges": [
+        [
+          9108464,
+          9109800
+        ]
+      ],
+      "va": 9108464
     },
     {
       "indexed_ranges": [
@@ -230765,6 +230821,25 @@
         ]
       ],
       "va": 9143844
+    },
+    {
+      "indexed_ranges": [
+        [
+          9143872,
+          9144173
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-clipboard-and-selection-20261120/proof.json",
+        "recovered/project.json:set577"
+      ],
+      "ranges": [
+        [
+          9143872,
+          9144214
+        ]
+      ],
+      "va": 9143872
     },
     {
       "indexed_ranges": [
@@ -243468,11 +243543,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.28755615966327,
-    "full_proved_bytes": 1335209,
-    "indexed_bytes": 1207522,
-    "outside_index_bytes": 127687,
-    "unique_bodies": 13133,
-    "unique_indexed_bodies": 11741
+    "byte_percentage": 40.341905835266765,
+    "full_proved_bytes": 1337058,
+    "indexed_bytes": 1209151,
+    "outside_index_bytes": 127907,
+    "unique_bodies": 13136,
+    "unique_indexed_bodies": 11744
   }
 }
