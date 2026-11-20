@@ -1,0 +1,209 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4950216,
+          6203668
+        ],
+        [
+          4952312,
+          6205764
+        ]
+      ],
+      "compiled_va": 4951040,
+      "declaration": "procedure TCustomGrid.Paint;",
+      "native_bound": 6205754,
+      "native_chunks": [],
+      "native_names": [
+        "Grids.sub_005EAC4C"
+      ],
+      "native_sha256": "aea04e429098f33ac05cb4caa0fef619b83f23f6350e978a34b3fb7b4a8af4ea",
+      "open_bindings": [
+        {
+          "compiled": 4378096,
+          "compiled_names": [
+            "math.max"
+          ],
+          "kind": "relative_branch",
+          "native": 4432372,
+          "native_names": [
+            "Math.Max"
+          ],
+          "offset": 135
+        },
+        {
+          "compiled": 4952304,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 6205756,
+          "native_names": [],
+          "offset": 714
+        },
+        {
+          "compiled": 4952304,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 6205756,
+          "native_names": [],
+          "offset": 752
+        },
+        {
+          "compiled": 4952304,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 6205756,
+          "native_names": [],
+          "offset": 807
+        },
+        {
+          "compiled": 4952308,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 6205760,
+          "native_names": [],
+          "offset": 850
+        },
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 1136
+        },
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 1208
+        }
+      ],
+      "size": 1262,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.Paint",
+      "va": 6204492
+    },
+    {
+      "anchors": [
+        [
+          4723908,
+          4619152
+        ],
+        [
+          4724880,
+          4620124
+        ]
+      ],
+      "compiled_va": 4723924,
+      "declaration": "procedure TCustomGroupBox.Paint;",
+      "native_bound": 4620112,
+      "native_chunks": [
+        {
+          "end": 4620098,
+          "start": 4619168
+        }
+      ],
+      "native_names": [
+        "StdCtrls.sub_00467BA0"
+      ],
+      "native_sha256": "060f38798cc484d378c0f1f9b6e4a32f2be97888898b7161f4a8a7f333b92800",
+      "open_bindings": [
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 160
+        },
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 230
+        },
+        {
+          "compiled": 4692156,
+          "compiled_names": [
+            "themes.tthemeservices.getelementdetails"
+          ],
+          "kind": "relative_branch",
+          "native": 4591328,
+          "native_names": [
+            "Themes.TThemeServices.GetElementDetails"
+          ],
+          "offset": 322
+        },
+        {
+          "compiled": 4724876,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4620120,
+          "native_names": [],
+          "offset": 450
+        },
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 489
+        },
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 635
+        },
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 688
+        }
+      ],
+      "size": 944,
+      "source_path": "pascal-vcl-142/StdCtrls.pas",
+      "symbol": "StdCtrls.TCustomGroupBox.Paint",
+      "va": 4619168
+    }
+  ]
+}

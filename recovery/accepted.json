@@ -444,6 +444,7 @@
     "decomp/experiments/vcl-graphics-form-owners-20261119/proof.json": "decomp/experiments/vcl-graphics-form-owners-20261119/verify.py",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json": "decomp/experiments/vcl-graphics-grids-off-index-20261119/verify.py",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
+    "decomp/experiments/vcl-grid-group-paint-20261120/proof.json": "decomp/experiments/vcl-grid-group-paint-20261120/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
@@ -963,6 +964,7 @@
     "decomp/experiments/vcl-graphics-form-owners-20261119/proof.json",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
+    "decomp/experiments/vcl-grid-group-paint-20261120/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
@@ -30581,6 +30583,25 @@
         ]
       ],
       "va": 4619152
+    },
+    {
+      "indexed_ranges": [
+        [
+          4619168,
+          4620098
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-group-paint-20261120/proof.json",
+        "recovered/project.json:set507"
+      ],
+      "ranges": [
+        [
+          4619168,
+          4620112
+        ]
+      ],
+      "va": 4619168
     },
     {
       "indexed_ranges": [],
@@ -95450,6 +95471,20 @@
         ]
       ],
       "va": 6203668
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-group-paint-20261120/proof.json",
+        "recovered/project.json:set507"
+      ],
+      "ranges": [
+        [
+          6204492,
+          6205754
+        ]
+      ],
+      "va": 6204492
     },
     {
       "indexed_ranges": [
@@ -235092,11 +235127,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.62394962328902,
-    "full_proved_bytes": 1278995,
-    "indexed_bytes": 1187632,
-    "outside_index_bytes": 91363,
-    "unique_bodies": 12601,
-    "unique_indexed_bodies": 11589
+    "byte_percentage": 39.65497798320999,
+    "full_proved_bytes": 1281201,
+    "indexed_bytes": 1188562,
+    "outside_index_bytes": 92639,
+    "unique_bodies": 12603,
+    "unique_indexed_bodies": 11590
   }
 }
