@@ -65,3 +65,55 @@ SHA-256 закреплён в скрипте и отчёте. Сборки со�
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_c_source.py ZLIB_ARCHIVE BORLAND_ARCHIVE
 ```
+
+## Происхождение объектов Borland
+
+`IdCompressionIntercept.pas`, переданный Borland проекту Indy, идентифицирует
+версию 1.0.4 и перечисляет те же девять `.obj`, что и `ZLib.pas` Delphi 7.
+Во всех девяти файлах из закреплённого архива Indy OMF-комментарий производителя
+гласит `Borland C++ 5.0`. Записи о зависимостях указывают на C-файлы и каталог
+`c:\bc4\include`. У `deflate.c` и `inflate.c` в записях указано 10 декабря 1996,
+у `inftrees.c` и `trees.c` — 24 июля 1996. Эти записи отражают даты файлов.
+Исходных C-файлов и строки запуска компилятора в найденном архиве нет.
+[Коммит Indy](https://github.com/IndySockets/Indy9/tree/853621a57783c731c0ec4b5cd8ea8546c3a2f675)
+· [Исходный Pascal-модуль в поставке](../../reference/delphi7/Source/Indy/IdCompressionIntercept.pas)
+
+После свежей линковки этих объектов с исходным `ZLib.pas` Delphi 7 проверены
+51 индексированный интервал на 29 319 байт. В позициях 108 полей `HIGHLOW`
+у трёх образов совпали места и типы релокаций. Все байты вне этих полей совпали
+между сборкой Indy, сборкой из штатного `ZLIB.DCU` и игровым EXE. Четыре
+таблицы совпали полностью. Этот результат связывает метку компилятора с ядром
+игры. Он не устанавливает эквивалентность всех целей релокаций.
+[Сверка объектов](borland-objects-comparison.json)
+
+## Повторная C-сборка на Borland C++ 5.0
+
+Архивный `bcc32.exe` представился как Borland C++ 5.0 for Win32.
+Проверены флаги `-3 -a4 -pr -O -r- -k- -d`. Это профиль эксперимента.
+По объектам и инструкциям подтверждены регистровые вызовы ядра
+(`EAX/EDX/ECX`) и `cdecl` на границе с `_memcpy` и `_memset`.
+Вызовы `fastcall` соответствуют `-pr`, который применялся в пробе.
+Исторический набор ключей и точную ревизию компилятора комментарии не содержат.
+
+Оба варианта с этим профилем дали **1 точное тело из 25**, `adler32`
+на 567 байт, и совпадение всех четырёх таблиц. Публичный C-релиз прошёл
+штатный автономный пример. Второй вариант перелинкован с обёрткой Delphi 7
+после ограниченной реконструкции поведения аллокаторов и сообщений.
+В оригинале `deflateInit2_` требует оба callback, `inflateInit2_`
+использует переданный аллокатор, а сообщения `deflate` ссылаются на литерал
+из одного пробела. Оригинальные объекты не ссылаются на `zcalloc`, `zcfree`
+и `z_errmsg`. Это дополнительное свидетельство отличий от публичного C-релиза.
+Реконструкция прошла линковку, её проверка ограничена статическим сравнением.
+Доказательства для установки исходного ядра остаются открытыми.
+[Сравнение C-сборок](bc50-source-comparison.json)
+
+Для воспроизведения используйте ZIP-снимки закреплённых коммитов
+[Indy](https://codeload.github.com/IndySockets/Indy9/zip/853621a57783c731c0ec4b5cd8ea8546c3a2f675)
+и [Borland C++ 5.0](https://codeload.github.com/earthsiege2/borland-cpp-ide/zip/68856aab0269a3f2ccc314c2b54380ed3979bf12).
+Пробы сверяют SHA архивов. Вторая проба также проверяет SHA `bcc32.exe`
+и `tlink32.exe`.
+
+```powershell
+python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_borland_objects.py INDY_ZIP
+python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_bc50_source.py ZLIB_ARCHIVE BC50_ZIP
+```
