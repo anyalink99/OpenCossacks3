@@ -346,6 +346,7 @@
     "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/proof.json": "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/verify.py",
     "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json": "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
+    "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json": "decomp/experiments/synedit-font-and-highlighter-data-20261120/verify.py",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json": "decomp/experiments/synedit-keyboard-and-drag-events-20261120/verify.py",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json": "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/verify.py",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
@@ -944,6 +945,7 @@
     "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/proof.json",
     "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
+    "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
@@ -225441,6 +225443,58 @@
     {
       "indexed_ranges": [
         [
+          9045984,
+          9046016
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9045984,
+          9046016
+        ]
+      ],
+      "va": 9045984
+    },
+    {
+      "indexed_ranges": [
+        [
+          9046016,
+          9046020
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9046016,
+          9046020
+        ]
+      ],
+      "va": 9046016
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9046724,
+          9046972
+        ]
+      ],
+      "va": 9046724
+    },
+    {
+      "indexed_ranges": [
+        [
           9047088,
           9047095
         ]
@@ -225532,6 +225586,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9047132,
+          9047200
+        ]
+      ],
+      "va": 9047132
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
         "recovered/project.json:set581"
       ],
@@ -225561,6 +225629,39 @@
         ]
       ],
       "va": 9047228
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9047508,
+          9047689
+        ]
+      ],
+      "va": 9047508
+    },
+    {
+      "indexed_ranges": [
+        [
+          9047692,
+          9047720
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9047692,
+          9047720
+        ]
+      ],
+      "va": 9047692
     },
     {
       "indexed_ranges": [],
@@ -225786,6 +225887,39 @@
         ]
       ],
       "va": 9048460
+    },
+    {
+      "indexed_ranges": [
+        [
+          9048488,
+          9048586
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9048488,
+          9048586
+        ]
+      ],
+      "va": 9048488
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9048588,
+          9048671
+        ]
+      ],
+      "va": 9048588
     },
     {
       "indexed_ranges": [
@@ -226315,6 +226449,25 @@
         ]
       ],
       "va": 9054744
+    },
+    {
+      "indexed_ranges": [
+        [
+          9054764,
+          9054783
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9054764,
+          9054783
+        ]
+      ],
+      "va": 9054764
     },
     {
       "indexed_ranges": [],
@@ -232860,6 +233013,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9158240,
+          9158315
+        ]
+      ],
+      "va": 9158240
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/synedit-source-methods-20261118/proof.json",
         "recovered/project.json:set355"
       ],
@@ -233906,6 +234073,25 @@
     {
       "indexed_ranges": [
         [
+          9175984,
+          9176003
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9175984,
+          9176003
+        ]
+      ],
+      "va": 9175984
+    },
+    {
+      "indexed_ranges": [
+        [
           9176088,
           9176105
         ]
@@ -233940,6 +234126,20 @@
         ]
       ],
       "va": 9176108
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9176136,
+          9176222
+        ]
+      ],
+      "va": 9176136
     },
     {
       "indexed_ranges": [],
@@ -234236,6 +234436,20 @@
         ]
       ],
       "va": 9177784
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+        "recovered/project.json:set586"
+      ],
+      "ranges": [
+        [
+          9177808,
+          9177845
+        ]
+      ],
+      "va": 9177808
     },
     {
       "indexed_ranges": [
@@ -244827,11 +245041,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.405931020953155,
-    "full_proved_bytes": 1345037,
-    "indexed_bytes": 1211070,
-    "outside_index_bytes": 133967,
-    "unique_bodies": 13218,
-    "unique_indexed_bodies": 11768
+    "byte_percentage": 40.412603786527555,
+    "full_proved_bytes": 1346015,
+    "indexed_bytes": 1211270,
+    "outside_index_bytes": 134745,
+    "unique_bodies": 13231,
+    "unique_indexed_bodies": 11774
   }
 }
