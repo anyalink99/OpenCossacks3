@@ -90,6 +90,8 @@ def builder_timers():
     import install
     sys.path.insert(0, str(HERE.parent/'compiler-inventory-20261120'))
     import compiler_inventory
+    sys.path.insert(0,str(HERE.parents[2]/'tools'))
+    import recovery_pe_index
     backend = fixed_image_cached.backend
     timers = OperationTimers()
     with ExitStack() as hooks:
@@ -103,7 +105,7 @@ def builder_timers():
             (install.MapBindings,'__init__','map_index_build'), (install.MapBindings,'resolve','map_lookup'),
         ]:
             hooks.enter_context(timers.wrap(obj,attr,label))
-        for obj, attr, label in [(backend.legacy,'load_pe','layer_pe_load'),
+        for obj, attr, label in [(recovery_pe_index,'load_indexed_pe','layer_pe_load'),
                                  (Path,'write_bytes','layer_file_write'),
                                  (Path,'read_bytes','layer_file_read'),
                                  (backend.Store,'key','layer_cache_key')]:

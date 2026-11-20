@@ -47,12 +47,12 @@ class LastImageTests(unittest.TestCase):
                   patch.object(backend.inputs,'compiler',resolve),
                   patch.object(backend._local,'context',{'test':True},create=True),
                   patch.object(backend.legacy,'load_pe',parse)):
-                first_build = compiler_for_build(backend)
+                first_build = compiler_for_build(backend,backend.legacy.load_pe)
                 self.assertIs(first_build.__code__,backend.compile_pascal.__code__)
                 a = first_build(project,{})
                 self.assertIs(first_build(project,{}),a)
                 self.assertEqual((project/'pascal/build/Cossacks.map').read_bytes(),b'second')
-                second_build = compiler_for_build(backend)
+                second_build = compiler_for_build(backend,backend.legacy.load_pe)
                 self.assertIsNot(second_build(project,{}),a)
                 self.assertEqual((project/'pascal/build/Cossacks.map').read_bytes(),b'third')
                 self.assertIs(backend.legacy.load_pe,parse)

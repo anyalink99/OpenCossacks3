@@ -1,0 +1,227 @@
+{
+  "medians": {
+    "stock": {
+      "wall_seconds": 22.460299899990787,
+      "pe_seconds": 17.330908699907013,
+      "map_seconds": 4.484144800109789,
+      "peak_mib": 139.05859375
+    },
+    "pe": {
+      "wall_seconds": 6.6763128000020515,
+      "pe_seconds": 1.9086237998708384,
+      "map_seconds": 4.152723499952117,
+      "peak_mib": 102.71875
+    },
+    "map": {
+      "wall_seconds": 21.233364400002756,
+      "pe_seconds": 17.361165000023902,
+      "map_seconds": 3.1119799998996314,
+      "peak_mib": 142.27734375
+    },
+    "combined": {
+      "wall_seconds": 4.961242999997921,
+      "pe_seconds": 1.9149654000793817,
+      "map_seconds": 2.37127919998602,
+      "peak_mib": 107.25390625
+    }
+  },
+  "controls": {
+    "pe": {
+      "images": 294,
+      "indexed": 294,
+      "fallback": 0,
+      "controls": 4
+    },
+    "map": {
+      "image_map_pairs": 269,
+      "entries": 331371
+    }
+  },
+  "samples": [
+    {
+      "mode": "stock",
+      "map_builds": 294,
+      "map_seconds": 4.484144800109789,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 17.941734399893903,
+      "wall_seconds": 23.055117199997767,
+      "peak_mib": 139.05859375,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "pe",
+      "map_builds": 294,
+      "map_seconds": 4.671101100044325,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 2.0828495000168914,
+      "wall_seconds": 7.399051300002611,
+      "peak_mib": 102.71875,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "map",
+      "map_builds": 294,
+      "map_seconds": 4.652045800015912,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 29.55800069992256,
+      "wall_seconds": 35.142033600001014,
+      "peak_mib": 141.90234375,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "combined",
+      "map_builds": 294,
+      "map_seconds": 2.915438399912091,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 2.424132500003907,
+      "wall_seconds": 6.1725272000039695,
+      "peak_mib": 107.3828125,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "combined",
+      "map_builds": 294,
+      "map_seconds": 2.37127919998602,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 1.9149654000793817,
+      "wall_seconds": 4.961242999997921,
+      "peak_mib": 107.03515625,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "map",
+      "map_builds": 294,
+      "map_seconds": 3.1119799998996314,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 17.361165000023902,
+      "wall_seconds": 21.233364400002756,
+      "peak_mib": 142.27734375,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "pe",
+      "map_builds": 294,
+      "map_seconds": 4.152723499952117,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 1.9086237998708384,
+      "wall_seconds": 6.6763128000020515,
+      "peak_mib": 103.23828125,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "stock",
+      "map_builds": 294,
+      "map_seconds": 4.486600000178441,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 17.330908699907013,
+      "wall_seconds": 22.460299899990787,
+      "peak_mib": 138.703125,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "map",
+      "map_builds": 294,
+      "map_seconds": 2.676860999985365,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 15.703030200107605,
+      "wall_seconds": 19.014539299998432,
+      "peak_mib": 142.421875,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "stock",
+      "map_builds": 294,
+      "map_seconds": 4.1267192001396324,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 15.501492699753726,
+      "wall_seconds": 20.27980899999966,
+      "peak_mib": 139.265625,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "combined",
+      "map_builds": 294,
+      "map_seconds": 2.2269202000752557,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 1.7545656999136554,
+      "wall_seconds": 4.508061799991992,
+      "peak_mib": 107.25390625,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "pe",
+      "map_builds": 294,
+      "map_seconds": 3.9554651000798913,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 1.8521695000963518,
+      "wall_seconds": 6.3189248999988195,
+      "peak_mib": 102.63671875,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    }
+  ],
+  "archive_replay_regression": {
+    "bodies": 17,
+    "same_verdicts_and_proof_hashes": true,
+    "shared_binding_controls": 8
+  }
+}

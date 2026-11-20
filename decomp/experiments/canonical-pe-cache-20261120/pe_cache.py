@@ -18,8 +18,8 @@ class LastParsedImage:
         return image
 
 
-def compiler_for_build(backend):
+def compiler_for_build(backend, parse):
     """Keep the cache inside this compiler instance and leave legacy globals intact."""
     legacy = SimpleNamespace(compile_pascal=backend.legacy.compile_pascal,
-                             load_pe=LastParsedImage(backend.legacy.load_pe))
+                             load_pe=LastParsedImage(parse))
     return backend.clone(backend.compile_pascal, dict(vars(backend), legacy=legacy))

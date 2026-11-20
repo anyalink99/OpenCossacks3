@@ -3,7 +3,16 @@ import struct
 
 import pefile
 from address_link import load_pe
-from retry_inputs import RetryPE
+
+
+class IndexedPE(pefile.PE):
+    """Expose the raw relocation directory on demand for direct PE consumers."""
+    def __getattr__(self, name):
+        if name == 'DIRECTORY_ENTRY_BASERELOC':
+            self.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']])
+            if name in vars(self):
+                return vars(self)[name]
+        raise AttributeError(name)
 
 
 def highlow_index(raw, image_base, image_size):
@@ -38,7 +47,7 @@ def highlow_index(raw, image_base, image_size):
 
 
 def load_indexed_pe(data):
-    pe = RetryPE(data=data, fast_load=True)
+    pe = IndexedPE(data=data, fast_load=True)
     header = pe.OPTIONAL_HEADER
     slot = pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_BASERELOC']
     if header.Magic != 0x10b or pe.FILE_HEADER.Machine != 0x14c or len(header.DATA_DIRECTORY) <= slot:

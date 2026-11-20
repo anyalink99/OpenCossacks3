@@ -2,7 +2,7 @@
 from collections import defaultdict, OrderedDict
 from hashlib import sha256
 
-from library_batch import map_entries
+from map_entries_indexed import map_entries
 from rtl_catalog import canonical
 
 

@@ -8,7 +8,9 @@ import unittest
 from unittest.mock import patch
 
 from install import apply_pascal, legacy, FallbackIndex, validate_ranges
+from library_batch import map_entries as scalar_entries
 from map_binding import MapBindings, MapCache
+from map_entries_indexed import map_entries as indexed_entries
 
 
 class MapBindingTests(unittest.TestCase):
@@ -103,6 +105,39 @@ class MapBindingTests(unittest.TestCase):
             for end in range(lo,20):
                 rows = [r for c in chunks for r in c['fallbacks'] if lo <= r['va'] < end]
                 self.assertEqual(index.totals(dict(va=lo,size=end-lo)),(sum(r['size'] for r in rows),len(rows)))
+
+    def test_indexed_owners_preserve_half_open_and_ambiguous_ranges(self):
+        image = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x400000),sections=[
+            SimpleNamespace(Name=b'.text',Characteristics=0x20,VirtualAddress=0x1000),
+            SimpleNamespace(Name=b'.data',Characteristics=0x40,VirtualAddress=0x2000)])
+        text = """
+ 0001:00000020 00000010 M=Beta
+ 0001:00000010 00000010 M=Alpha
+ 0001:00000014 00000004 M=Alpha
+ 0001:00000014 00000004 M=Alpha
+ 0001:00000019 00000002 M=ALPHA
+ 0001:00000021 00000000 M=Ignored
+ 0002:00000010 00000010 M=DataUnit
+ 0002:00000010 DataValue
+ 0001:0000000F Outside
+ 0001:00000010 Beginning
+ 0001:00000014 SharedOwner
+ 0001:00000014 SharedOwner
+ 0001:00000015 .Anonymous
+ 0001:00000019 Ambiguous
+ 0001:0000001B UnambiguousAgain
+ 0001:00000020 bETA.Boundary
+ 0001:00000021 EmptyContribution
+ 0001:00000030 OutsideEnd
+"""
+        found = indexed_entries(text,image)
+        self.assertEqual(found,scalar_entries(text,image))
+        self.assertEqual([row['symbol'] for row in found],
+                         ['Alpha.Beginning','Alpha.SharedOwner','Alpha.UnambiguousAgain',
+                          'bETA.Boundary','Beta.EmptyContribution','DataUnit.DataValue'])
+        for parser in (scalar_entries,indexed_entries):
+            with self.assertRaises(ValueError):
+                parser(text+' 0001:00000020 xyz M=Malformed\n',image)
 
     def test_map_content_layout_and_ambiguity(self):
         def image(base=4096, code=256, data=512):
