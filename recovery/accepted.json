@@ -455,6 +455,7 @@
     "decomp/experiments/vcl-geometry-callers-20261119/proof.json": "decomp/experiments/vcl-geometry-callers-20261119/verify.py",
     "decomp/experiments/vcl-graphic-save-file-20261119/proof.json": "decomp/experiments/vcl-graphic-save-file-20261119/verify.py",
     "decomp/experiments/vcl-graphics-form-owners-20261119/proof.json": "decomp/experiments/vcl-graphics-form-owners-20261119/verify.py",
+    "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json": "decomp/experiments/vcl-graphics-formats-and-stock-20261120/verify.py",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json": "decomp/experiments/vcl-graphics-grids-off-index-20261119/verify.py",
     "decomp/experiments/vcl-graphics-image-lifetime-20261120/proof.json": "decomp/experiments/vcl-graphics-image-lifetime-20261120/verify.py",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json": "decomp/experiments/vcl-grid-collection-methods-20261118/verify.py",
@@ -1005,6 +1006,7 @@
     "decomp/experiments/vcl-geometry-callers-20261119/proof.json",
     "decomp/experiments/vcl-graphic-save-file-20261119/proof.json",
     "decomp/experiments/vcl-graphics-form-owners-20261119/proof.json",
+    "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
     "decomp/experiments/vcl-graphics-grids-off-index-20261119/proof.json",
     "decomp/experiments/vcl-graphics-image-lifetime-20261120/proof.json",
     "decomp/experiments/vcl-grid-collection-methods-20261118/proof.json",
@@ -14152,6 +14154,48 @@
       "va": 4402720
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
+        "recovered/project.json:set538"
+      ],
+      "ranges": [
+        [
+          4402844,
+          4402874
+        ]
+      ],
+      "va": 4402844
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
+        "recovered/project.json:set538"
+      ],
+      "ranges": [
+        [
+          4402876,
+          4402906
+        ]
+      ],
+      "va": 4402876
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
+        "recovered/project.json:set538"
+      ],
+      "ranges": [
+        [
+          4402908,
+          4402938
+        ]
+      ],
+      "va": 4402908
+    },
+    {
       "indexed_ranges": [
         [
           4402940,
@@ -14688,6 +14732,20 @@
       "va": 4407924
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
+        "recovered/project.json:set538"
+      ],
+      "ranges": [
+        [
+          4408336,
+          4408419
+        ]
+      ],
+      "va": 4408336
+    },
+    {
       "indexed_ranges": [
         [
           4408420,
@@ -14778,6 +14836,20 @@
       "va": 4408580
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
+        "recovered/project.json:set538"
+      ],
+      "ranges": [
+        [
+          4409056,
+          4409132
+        ]
+      ],
+      "va": 4409056
+    },
+    {
       "indexed_ranges": [
         [
           4409280,
@@ -14814,6 +14886,25 @@
         ]
       ],
       "va": 4409432
+    },
+    {
+      "indexed_ranges": [
+        [
+          4409652,
+          4410035
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
+        "recovered/project.json:set538"
+      ],
+      "ranges": [
+        [
+          4409652,
+          4410051
+        ]
+      ],
+      "va": 4409652
     },
     {
       "indexed_ranges": [
@@ -238754,11 +238845,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.83400828357119,
-    "full_proved_bytes": 1307976,
-    "indexed_bytes": 1193928,
-    "outside_index_bytes": 114048,
-    "unique_bodies": 12846,
-    "unique_indexed_bodies": 11623
+    "byte_percentage": 39.84678662964616,
+    "full_proved_bytes": 1308624,
+    "indexed_bytes": 1194311,
+    "outside_index_bytes": 114313,
+    "unique_bodies": 12852,
+    "unique_indexed_bodies": 11624
   }
 }
