@@ -1,0 +1,1169 @@
+{
+  "schema": 1,
+  "bodies": [
+    {
+      "symbol": "Types.Rect",
+      "map_ordinal": 0,
+      "va": 4226624,
+      "size": 26,
+      "native_upper": 4226650,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Types.Point",
+      "map_ordinal": 0,
+      "va": 4226652,
+      "size": 6,
+      "native_upper": 4226658,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SysUtils.ByteTypeTest",
+      "map_ordinal": 0,
+      "va": 4265832,
+      "size": 117,
+      "native_upper": 4265949,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SysUtils.ByteType",
+      "map_ordinal": 0,
+      "va": 4265952,
+      "size": 35,
+      "native_upper": 4265987,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SysUtils.StrByteType",
+      "map_ordinal": 0,
+      "va": 4265988,
+      "size": 21,
+      "native_upper": 4266009,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SysUtils.CountChars",
+      "map_ordinal": 0,
+      "va": 4266144,
+      "size": 141,
+      "native_upper": 4266285,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SysUtils.CharToByteIndex",
+      "map_ordinal": 0,
+      "va": 4266288,
+      "size": 100,
+      "native_upper": 4266388,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SysUtils.StrCharLength",
+      "map_ordinal": 0,
+      "va": 4266484,
+      "size": 29,
+      "native_upper": 4266513,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SysUtils.NextCharIndex",
+      "map_ordinal": 0,
+      "va": 4266596,
+      "size": 57,
+      "native_upper": 4266653,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Classes.Point",
+      "map_ordinal": 0,
+      "va": 4339328,
+      "size": 24,
+      "native_upper": 4339352,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Classes.Rect",
+      "map_ordinal": 0,
+      "va": 4339368,
+      "size": 38,
+      "native_upper": 4339408,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Math.Min",
+      "map_ordinal": 0,
+      "va": 4432188,
+      "size": 7,
+      "native_upper": 4432196,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Math.Max",
+      "map_ordinal": 0,
+      "va": 4432372,
+      "size": 7,
+      "native_upper": 4432380,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Math.Max",
+      "map_ordinal": 1,
+      "va": 4432380,
+      "size": 64,
+      "native_upper": 4432444,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TControl.GetClientWidth",
+      "map_ordinal": 0,
+      "va": 4764984,
+      "size": 24,
+      "native_upper": 4765008,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TControl.GetClientHeight",
+      "map_ordinal": 0,
+      "va": 4765052,
+      "size": 24,
+      "native_upper": 4765076,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TWinControl.HandleNeeded",
+      "map_ordinal": 0,
+      "va": 4793088,
+      "size": 36,
+      "native_upper": 4793124,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TWinControl.GetHandle",
+      "map_ordinal": 0,
+      "va": 4793124,
+      "size": 18,
+      "native_upper": 4793142,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "Controls.TWinControl.HandleAllocated",
+      "map_ordinal": 0,
+      "va": 4793896,
+      "size": 11,
+      "native_upper": 4793907,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditMiscProcs.MinMax",
+      "map_ordinal": 0,
+      "va": 9055812,
+      "size": 19,
+      "native_upper": 9055832,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditMiscProcs.SwapInt",
+      "map_ordinal": 0,
+      "va": 9055832,
+      "size": 11,
+      "native_upper": 9055843,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditMiscProcs.StrScanForCharInSet",
+      "map_ordinal": 0,
+      "va": 9056676,
+      "size": 132,
+      "native_upper": 9056808,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.StrRScanForCharInSet",
+      "map_ordinal": 0,
+      "va": 9056808,
+      "size": 149,
+      "native_upper": 9056957,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.StrScanForMultiByteChar",
+      "map_ordinal": 0,
+      "va": 9056960,
+      "size": 94,
+      "native_upper": 9057054,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.StrRScanForMultiByteChar",
+      "map_ordinal": 0,
+      "va": 9057056,
+      "size": 79,
+      "native_upper": 9057135,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditMiscProcs.IsStringType",
+      "map_ordinal": 0,
+      "va": 9057160,
+      "size": 109,
+      "native_upper": 9057269,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.ExpandString",
+      "map_ordinal": 0,
+      "va": 9068088,
+      "size": 114,
+      "native_upper": 9068202,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.GetExpandedString",
+      "map_ordinal": 0,
+      "va": 9068260,
+      "size": 72,
+      "native_upper": 9068332,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditTextBuffer.TSynEditStringList.GetLengthOfLongestLine",
+      "map_ordinal": 0,
+      "va": 9068452,
+      "size": 177,
+      "native_upper": 9068629,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.GrowLines",
+      "map_ordinal": 0,
+      "va": 9080908,
+      "size": 56,
+      "native_upper": 9080964,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.GrowRows",
+      "map_ordinal": 0,
+      "va": 9080964,
+      "size": 53,
+      "native_upper": 9081017,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.WrapLines",
+      "map_ordinal": 0,
+      "va": 9082276,
+      "size": 574,
+      "native_upper": 9082850,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.RowCount",
+      "map_ordinal": 0,
+      "va": 9082852,
+      "size": 18,
+      "native_upper": 9082870,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.SetEmpty",
+      "map_ordinal": 0,
+      "va": 9082872,
+      "size": 11,
+      "native_upper": 9082883,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEditWordWrap.TSynWordWrapPlugin.TrimArrays",
+      "map_ordinal": 0,
+      "va": 9082884,
+      "size": 52,
+      "native_upper": 9082936,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.PixelsToNearestRowColumn",
+      "map_ordinal": 0,
+      "va": 9090136,
+      "size": 147,
+      "native_upper": 9090284,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.RowColumnToPixels",
+      "map_ordinal": 0,
+      "va": 9090380,
+      "size": 40,
+      "native_upper": 9090420,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.ComputeCaret",
+      "map_ordinal": 0,
+      "va": 9090420,
+      "size": 66,
+      "native_upper": 9090486,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.DecPaintLock",
+      "map_ordinal": 0,
+      "va": 9092784,
+      "size": 255,
+      "native_upper": 9093048,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetBlockBegin",
+      "map_ordinal": 0,
+      "va": 9093392,
+      "size": 78,
+      "native_upper": 9093470,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetBlockEnd",
+      "map_ordinal": 0,
+      "va": 9093472,
+      "size": 78,
+      "native_upper": 9093550,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetSelAvail",
+      "map_ordinal": 0,
+      "va": 9093648,
+      "size": 43,
+      "native_upper": 9093691,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.CopyAndForward",
+      "map_ordinal": 0,
+      "va": 9093872,
+      "size": 96,
+      "native_upper": 9093968,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.CopyPaddedAndForward",
+      "map_ordinal": 0,
+      "va": 9093968,
+      "size": 95,
+      "native_upper": 9094064,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetSelText",
+      "map_ordinal": 0,
+      "va": 9094064,
+      "size": 1244,
+      "native_upper": 9095308,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetWordAtCursor",
+      "map_ordinal": 0,
+      "va": 9095344,
+      "size": 114,
+      "native_upper": 9095458,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.HideCaret",
+      "map_ordinal": 0,
+      "va": 9095460,
+      "size": 39,
+      "native_upper": 9095499,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.IncPaintLock",
+      "map_ordinal": 0,
+      "va": 9095868,
+      "size": 7,
+      "native_upper": 9095875,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateGutterLines",
+      "map_ordinal": 0,
+      "va": 9095888,
+      "size": 384,
+      "native_upper": 9096272,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateLines",
+      "map_ordinal": 0,
+      "va": 9096272,
+      "size": 435,
+      "native_upper": 9096708,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.InvalidateSelection",
+      "map_ordinal": 0,
+      "va": 9096708,
+      "size": 48,
+      "native_upper": 9096756,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.ColumnToXValue",
+      "map_ordinal": 0,
+      "va": 9103100,
+      "size": 30,
+      "native_upper": 9103130,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.PaintToken",
+      "map_ordinal": 0,
+      "va": 9103132,
+      "size": 748,
+      "native_upper": 9103880,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetBlockBegin",
+      "map_ordinal": 0,
+      "va": 9110032,
+      "size": 493,
+      "native_upper": 9110525,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetBlockEnd",
+      "map_ordinal": 0,
+      "va": 9110532,
+      "size": 585,
+      "native_upper": 9111117,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetCaretXY",
+      "map_ordinal": 0,
+      "va": 9111252,
+      "size": 18,
+      "native_upper": 9111270,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayX",
+      "map_ordinal": 0,
+      "va": 9111272,
+      "size": 22,
+      "native_upper": 9111294,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayY",
+      "map_ordinal": 0,
+      "va": 9111296,
+      "size": 42,
+      "native_upper": 9111338,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayXY",
+      "map_ordinal": 0,
+      "va": 9111340,
+      "size": 88,
+      "native_upper": 9111428,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetCaretXY",
+      "map_ordinal": 0,
+      "va": 9111428,
+      "size": 178,
+      "native_upper": 9111606,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.UpdateLastCaretX",
+      "map_ordinal": 0,
+      "va": 9111624,
+      "size": 25,
+      "native_upper": 9111649,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetLeftChar",
+      "map_ordinal": 0,
+      "va": 9112736,
+      "size": 343,
+      "native_upper": 9113088,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetTopLine",
+      "map_ordinal": 0,
+      "va": 9117212,
+      "size": 177,
+      "native_upper": 9117396,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.ShowCaret",
+      "map_ordinal": 0,
+      "va": 9117396,
+      "size": 51,
+      "native_upper": 9117447,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.UpdateCaret",
+      "map_ordinal": 0,
+      "va": 9117448,
+      "size": 281,
+      "native_upper": 9117729,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.UpdateScrollBars",
+      "map_ordinal": 0,
+      "va": 9117732,
+      "size": 966,
+      "native_upper": 9118698,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.IsBreakChar",
+      "map_ordinal": 0,
+      "va": 9122420,
+      "size": 90,
+      "native_upper": 9122510,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetMaxScrollWidth",
+      "map_ordinal": 0,
+      "va": 9131320,
+      "size": 59,
+      "native_upper": 9131379,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetActiveSelectionMode",
+      "map_ordinal": 0,
+      "va": 9143280,
+      "size": 73,
+      "native_upper": 9143360,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.MBCSGetSelRangeInLineWhenColumnSelectionMode",
+      "map_ordinal": 0,
+      "va": 9146304,
+      "size": 83,
+      "native_upper": 9146387,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetOptions",
+      "map_ordinal": 0,
+      "va": 9146896,
+      "size": 9,
+      "native_upper": 9146905,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetOptions",
+      "map_ordinal": 0,
+      "va": 9146908,
+      "size": 322,
+      "native_upper": 9147230,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.StatusChanged",
+      "map_ordinal": 0,
+      "va": 9149352,
+      "size": 55,
+      "native_upper": 9149407,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.LastCharInRow",
+      "map_ordinal": 0,
+      "va": 9152568,
+      "size": 115,
+      "native_upper": 9152683,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.CaretInLastRow",
+      "map_ordinal": 0,
+      "va": 9153092,
+      "size": 107,
+      "native_upper": 9153199,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.FirstCharInRow",
+      "map_ordinal": 0,
+      "va": 9153200,
+      "size": 51,
+      "native_upper": 9153251,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.DoOnPaintTransient",
+      "map_ordinal": 0,
+      "va": 9158224,
+      "size": 13,
+      "native_upper": 9158237,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.BufferToDisplayPos",
+      "map_ordinal": 0,
+      "va": 9158584,
+      "size": 237,
+      "native_upper": 9158821,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.DisplayToBufferPos",
+      "map_ordinal": 0,
+      "va": 9158824,
+      "size": 279,
+      "native_upper": 9159103,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetWordWrap",
+      "map_ordinal": 0,
+      "va": 9161952,
+      "size": 11,
+      "native_upper": 9161963,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.GetDisplayLineCount",
+      "map_ordinal": 0,
+      "va": 9162212,
+      "size": 57,
+      "native_upper": 9162269,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.LineToRow",
+      "map_ordinal": 0,
+      "va": 9162272,
+      "size": 58,
+      "native_upper": 9162332,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.RowToLine",
+      "map_ordinal": 0,
+      "va": 9162332,
+      "size": 58,
+      "native_upper": 9162392,
+      "profile": "ordinary",
+      "selected": false
+    },
+    {
+      "symbol": "SynEdit.TCustomSynEdit.SetInternalDisplayXY",
+      "map_ordinal": 0,
+      "va": 9162392,
+      "size": 127,
+      "native_upper": 9162519,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TSynEditMark.GetIsBookmark",
+      "map_ordinal": 0,
+      "va": 9162660,
+      "size": 8,
+      "native_upper": 9162668,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TSynEditMark.SetInternalImage",
+      "map_ordinal": 0,
+      "va": 9162708,
+      "size": 33,
+      "native_upper": 9162741,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TSynEditMark.SetVisible",
+      "map_ordinal": 0,
+      "va": 9162808,
+      "size": 32,
+      "native_upper": 9162840,
+      "profile": "ordinary",
+      "selected": true
+    },
+    {
+      "symbol": "SynEdit.TSynEditMarkList.Notify",
+      "map_ordinal": 0,
+      "va": 9163112,
+      "size": 32,
+      "native_upper": 9163144,
+      "profile": "ordinary",
+      "selected": true
+    }
+  ],
+  "terminals": [
+    {
+      "symbol": "System.TObject.Free",
+      "va": 4212084,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.TObject.Free"
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.UnionRect",
+      "va": 4230804,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "UnionRect",
+          "compiled_iat": 4699260,
+          "native_iat": 9467588
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrLen",
+      "va": 4216512,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrLen"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrClr",
+      "va": 4215808,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrClr"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@HandleFinally",
+      "va": 4214044,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@HandleFinally"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@CallDynaInst",
+      "va": 4212604,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@CallDynaInst"
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.SetCaretPos",
+      "va": 4230484,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "SetCaretPos",
+          "compiled_iat": 4699376,
+          "native_iat": 9467740
+        }
+      ]
+    },
+    {
+      "symbol": "Imm.ImmGetContext",
+      "va": 4435816,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "imm32.dll",
+          "entry": "ImmGetContext",
+          "compiled_iat": 4700072,
+          "native_iat": 9468664
+        }
+      ]
+    },
+    {
+      "symbol": "Imm.ImmSetCompositionWindow",
+      "va": 4435848,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "imm32.dll",
+          "entry": "ImmSetCompositionWindow",
+          "compiled_iat": 4700056,
+          "native_iat": 9468648
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.HideCaret",
+      "va": 4229996,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "HideCaret",
+          "compiled_iat": 4699556,
+          "native_iat": 9467972
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.ShowCaret",
+      "va": 4230716,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "ShowCaret",
+          "compiled_iat": 4699300,
+          "native_iat": 9467632
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrToPChar",
+      "va": 4217024,
+      "evidence": [
+        {
+          "kind": "certified_historical_explicit_ABI_boundary",
+          "symbol": "System.@LStrToPChar",
+          "files": [
+            "experiments\\regex-62\\build.py:16",
+            "experiments\\save-replay-04\\build.py:53"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.MulDiv",
+      "va": 4227988,
+      "evidence": [
+        {
+          "kind": "unit_named_complete6byte_import_thunk_identity",
+          "dll": "kernel32.dll",
+          "entry": "MulDiv",
+          "compiled_iat": 4698744,
+          "native_iat": 9466832
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.ShowScrollBar",
+      "va": 4230740,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "ShowScrollBar",
+          "compiled_iat": 4699288,
+          "native_iat": 9467620
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.SetScrollInfo",
+      "va": 4230596,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "SetScrollInfo",
+          "compiled_iat": 4699332,
+          "native_iat": 9467684
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.EnableScrollBar",
+      "va": 4229428,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "EnableScrollBar",
+          "compiled_iat": 4699772,
+          "native_iat": 9468248
+        }
+      ]
+    },
+    {
+      "symbol": "ShellAPI.DragAcceptFiles",
+      "va": 4447252,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "shell32.dll",
+          "entry": "DragAcceptFiles",
+          "compiled_iat": 4700092,
+          "native_iat": 9468692
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrArrayClr",
+      "va": 4215844,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrArrayClr"
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.ScrollWindow",
+      "va": 4230428,
+      "evidence": [
+        {
+          "kind": "unique_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "ScrollWindow",
+          "compiled_iat": 4699392,
+          "native_iat": 9467764
+        }
+      ]
+    },
+    {
+      "symbol": "Windows.CharNext",
+      "va": 4229116,
+      "evidence": [
+        {
+          "kind": "unit_named_complete6byte_import_thunk_identity",
+          "dll": "user32.dll",
+          "entry": "CharNextA",
+          "compiled_iat": 4699888,
+          "native_iat": 9468408
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrAddRef",
+      "va": 4217008,
+      "evidence": [
+        {
+          "kind": "certified_historical_explicit_ABI_boundary",
+          "symbol": "System.@LStrAddRef",
+          "files": [
+            "experiments\\3ds-support-47\\build.py:32",
+            "experiments\\regex-62\\build.py:16",
+            "experiments\\save-replay-08\\build.py:45",
+            "experiments\\save-replay-09\\build.py:29",
+            "experiments\\save-replay-10\\build.py:29",
+            "experiments\\save-replay-11\\build.py:29",
+            "experiments\\save-replay-12\\build.py:29",
+            "experiments\\save-replay-13\\build.py:34",
+            "experiments\\save-replay-14\\build.py:33",
+            "experiments\\save-replay-15\\build.py:35",
+            "experiments\\save-replay-16\\build.py:34",
+            "experiments\\script-values-61\\build.py:17"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrLAsg",
+      "va": 4215960,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrLAsg"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@UniqueStringA",
+      "va": 4217112,
+      "evidence": [
+        {
+          "kind": "certified_historical_explicit_ABI_boundary",
+          "symbol": "System.@UniqueStringA",
+          "files": [
+            "experiments\\save-replay-04\\build.py:53"
+          ]
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrPos",
+      "va": 4217348,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrPos"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrCopy",
+      "va": 4217120,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrCopy"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrSetLength",
+      "va": 4217420,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrSetLength"
+        }
+      ]
+    },
+    {
+      "symbol": "System.Move",
+      "va": 4206852,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.Move"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@FillChar",
+      "va": 4209132,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@FillChar"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@ROUND",
+      "va": 4207712,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@ROUND"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@ReallocMem",
+      "va": 4206284,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@ReallocMem"
+        }
+      ]
+    },
+    {
+      "symbol": "System.@LStrAsg",
+      "va": 4215892,
+      "evidence": [
+        {
+          "kind": "existing_pinned_RTL_catalog",
+          "symbol": "System.@LStrAsg"
+        }
+      ]
+    }
+  ]
+}
