@@ -300,6 +300,7 @@
     "decomp/experiments/scene-resource-parameters-62/edit-demo.json": "decomp/experiments/scene-resource-parameters-62/edit_demo.py",
     "decomp/experiments/scene-resource-parameters-62/proof.json": "decomp/experiments/scene-resource-parameters-62/verify.py",
     "decomp/experiments/scktcomp-activation-and-events-20261120/proof.json": "decomp/experiments/scktcomp-activation-and-events-20261120/verify.py",
+    "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json": "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/verify.py",
     "decomp/experiments/script-api-58/edit-demo.json": "decomp/experiments/script-api-58/edit_demo.py",
     "decomp/experiments/script-api-58/proof.json": "decomp/experiments/script-api-58/verify.py",
     "decomp/experiments/script-diagnostics-20261116/proof.json": "decomp/experiments/script-diagnostics-20261116/verify.py",
@@ -882,6 +883,7 @@
     "decomp/experiments/scene-resource-parameters-62/edit-demo.json",
     "decomp/experiments/scene-resource-parameters-62/proof.json",
     "decomp/experiments/scktcomp-activation-and-events-20261120/proof.json",
+    "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
     "decomp/experiments/script-api-58/edit-demo.json",
     "decomp/experiments/script-api-58/proof.json",
     "decomp/experiments/script-diagnostics-20261116/proof.json",
@@ -94520,6 +94522,25 @@
     {
       "indexed_ranges": [
         [
+          5945240,
+          5945286
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5945240,
+          5945286
+        ]
+      ],
+      "va": 5945240
+    },
+    {
+      "indexed_ranges": [
+        [
           5945292,
           5945443
         ]
@@ -94558,6 +94579,20 @@
         ]
       ],
       "va": 5945964
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5946232,
+          5946275
+        ]
+      ],
+      "va": 5946232
     },
     {
       "indexed_ranges": [],
@@ -94728,6 +94763,20 @@
       "va": 5947640
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5947688,
+          5948005
+        ]
+      ],
+      "va": 5947688
+    },
+    {
       "indexed_ranges": [
         [
           5948032,
@@ -94745,6 +94794,20 @@
         ]
       ],
       "va": 5948032
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5948052,
+          5948123
+        ]
+      ],
+      "va": 5948052
     },
     {
       "indexed_ranges": [
@@ -95006,6 +95069,20 @@
       "va": 5949628
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5949704,
+          5949775
+        ]
+      ],
+      "va": 5949704
+    },
+    {
       "indexed_ranges": [
         [
           5949784,
@@ -95027,6 +95104,20 @@
         ]
       ],
       "va": 5949784
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5949940,
+          5950001
+        ]
+      ],
+      "va": 5949940
     },
     {
       "indexed_ranges": [],
@@ -95198,6 +95289,25 @@
       "va": 5950740
     },
     {
+      "indexed_ranges": [
+        [
+          5950800,
+          5950876
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5950800,
+          5950876
+        ]
+      ],
+      "va": 5950800
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/scktcomp-activation-and-events-20261120/proof.json",
@@ -95309,6 +95419,39 @@
         ]
       ],
       "va": 5951004
+    },
+    {
+      "indexed_ranges": [
+        [
+          5951024,
+          5951126
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5951024,
+          5951126
+        ]
+      ],
+      "va": 5951024
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5951296,
+          5951464
+        ]
+      ],
+      "va": 5951296
     },
     {
       "indexed_ranges": [
@@ -95444,6 +95587,20 @@
       "va": 5951636
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5951660,
+          5951786
+        ]
+      ],
+      "va": 5951660
+    },
+    {
       "indexed_ranges": [
         [
           5951788,
@@ -95480,6 +95637,20 @@
         ]
       ],
       "va": 5951916
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/scktcomp-lookup-and-error-routing-20261120/proof.json",
+        "recovered/project.json:set570"
+      ],
+      "ranges": [
+        [
+          5951960,
+          5952086
+        ]
+      ],
+      "va": 5951960
     },
     {
       "indexed_ranges": [
@@ -242406,11 +242577,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.21815939768949,
-    "full_proved_bytes": 1327357,
-    "indexed_bytes": 1205442,
-    "outside_index_bytes": 121915,
-    "unique_bodies": 13068,
-    "unique_indexed_bodies": 11719
+    "byte_percentage": 40.22563289513282,
+    "full_proved_bytes": 1328564,
+    "indexed_bytes": 1205666,
+    "outside_index_bytes": 122898,
+    "unique_bodies": 13079,
+    "unique_indexed_bodies": 11722
   }
 }

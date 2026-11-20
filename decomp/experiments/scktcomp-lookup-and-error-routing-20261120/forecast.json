@@ -1,0 +1,448 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4612452,
+      "declaration": "procedure TCustomWinSocket.CMLookupComplete(var Message: TCMLookupComplete);",
+      "native_bound": 5948005,
+      "native_chunks": [],
+      "native_sha256": "7cb1d2ec5740c4f0146210e549ca2c6254e76b6fef371fe11063714c01c3d447",
+      "open_bindings": [
+        {
+          "compiled": 4612780,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 5948016,
+          "native_names": [],
+          "offset": 137
+        },
+        {
+          "compiled": 4624900,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423192,
+          "native_names": [],
+          "offset": 156
+        },
+        {
+          "compiled": 4604048,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5938804,
+          "native_names": [],
+          "offset": 163
+        },
+        {
+          "compiled": 4608788,
+          "compiled_names": [
+            "ScktComp.TCustomWinSocket.AsyncInitSocket"
+          ],
+          "kind": "relative_branch",
+          "native": 5943420,
+          "native_names": [],
+          "offset": 223
+        },
+        {
+          "compiled": 4608788,
+          "compiled_names": [
+            "ScktComp.TCustomWinSocket.AsyncInitSocket"
+          ],
+          "kind": "relative_branch",
+          "native": 5943420,
+          "native_names": [],
+          "offset": 277
+        }
+      ],
+      "original_symbol": "scktcomp.tcustomwinsocket.cmlookupcomplete",
+      "size": 317,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TCustomWinSocket.CMLookupComplete",
+      "va": 5947688
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4616396,
+      "declaration": "procedure TAbstractSocket.SetAddress(Value: string);",
+      "native_bound": 5951786,
+      "native_chunks": [],
+      "native_sha256": "4243c8a630fe04e5c0f9f8b32ed3ec666897f489501ac61951bf7196455ac969",
+      "open_bindings": [
+        {
+          "compiled": 4624704,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422224,
+          "native_names": [],
+          "offset": 61
+        },
+        {
+          "compiled": 4604048,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5938804,
+          "native_names": [],
+          "offset": 68
+        }
+      ],
+      "original_symbol": "scktcomp.tabstractsocket.setaddress",
+      "size": 126,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TAbstractSocket.SetAddress",
+      "va": 5951660
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4616696,
+      "declaration": "procedure TAbstractSocket.SetService(Value: string);",
+      "native_bound": 5952086,
+      "native_chunks": [],
+      "native_sha256": "b17efb6704cfb280e7c10c711ee78aa5eafff9c494ef550c86d8698a4a834bab",
+      "open_bindings": [
+        {
+          "compiled": 4624704,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422224,
+          "native_names": [],
+          "offset": 61
+        },
+        {
+          "compiled": 4604048,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5938804,
+          "native_names": [],
+          "offset": 68
+        }
+      ],
+      "original_symbol": "scktcomp.tabstractsocket.setservice",
+      "size": 126,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TAbstractSocket.SetService",
+      "va": 5951960
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4616032,
+      "declaration": "procedure TServerClientThread.ClientExecute;",
+      "native_bound": 5951464,
+      "native_chunks": [],
+      "native_sha256": "961de8710759e115e1462ed8a8407ea2fb8a8f9b2487f3e65c6b444a3c67f5ab",
+      "open_bindings": [
+        {
+          "compiled": 4615612,
+          "compiled_names": [
+            "ScktComp.TServerClientThread.DoRead"
+          ],
+          "kind": "image_immediate",
+          "native": 5950876,
+          "native_names": [
+            "scktcomp.tserverclientthread.doread"
+          ],
+          "offset": 92
+        },
+        {
+          "compiled": 4314816,
+          "compiled_names": [
+            "Classes.TThread.Synchronize"
+          ],
+          "kind": "relative_branch",
+          "native": 4383296,
+          "native_names": [
+            "classes.tthread.synchronize"
+          ],
+          "offset": 99
+        },
+        {
+          "compiled": 4615668,
+          "compiled_names": [
+            "ScktComp.TServerClientThread.DoWrite"
+          ],
+          "kind": "image_immediate",
+          "native": 5950932,
+          "native_names": [
+            "scktcomp.tserverclientthread.dowrite"
+          ],
+          "offset": 128
+        },
+        {
+          "compiled": 4314816,
+          "compiled_names": [
+            "Classes.TThread.Synchronize"
+          ],
+          "kind": "relative_branch",
+          "native": 4383296,
+          "native_names": [
+            "classes.tthread.synchronize"
+          ],
+          "offset": 135
+        }
+      ],
+      "original_symbol": "scktcomp.tserverclientthread.clientexecute",
+      "size": 168,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TServerClientThread.ClientExecute",
+      "va": 5951296
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4614676,
+      "declaration": "function TServerWinSocket.GetClientSocket(Socket: TSocket): TServerClientWinSocket;",
+      "native_bound": 5950001,
+      "native_chunks": [],
+      "native_sha256": "51a738017d91f675c5d43757d346e93b369e3f9965f8839b3dab578045fc8746",
+      "open_bindings": [
+        {
+          "compiled": 4605144,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5939900,
+          "native_names": [],
+          "offset": 42
+        }
+      ],
+      "original_symbol": "scktcomp.tserverwinsocket.getclientsocket",
+      "size": 61,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TServerWinSocket.GetClientSocket",
+      "va": 5949940
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4615760,
+      "declaration": "procedure TServerClientThread.HandleException;",
+      "native_bound": 5951126,
+      "native_chunks": [
+        {
+          "end": 5951126,
+          "start": 5951024
+        }
+      ],
+      "native_sha256": "ed7e8e81c04ac7f93dba4f529cd4b8d10acfe4e8d3ed77b2021538a5f53df94f",
+      "open_bindings": [
+        {
+          "compiled": 4223580,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4239264,
+          "native_names": [],
+          "offset": 39
+        },
+        {
+          "compiled": 4615536,
+          "compiled_names": [
+            "ScktComp.TServerClientThread.DoHandleException"
+          ],
+          "kind": "image_immediate",
+          "native": 5950800,
+          "native_names": [
+            "scktcomp.tserverclientthread.dohandleexception"
+          ],
+          "offset": 57
+        },
+        {
+          "compiled": 4314816,
+          "compiled_names": [
+            "Classes.TThread.Synchronize"
+          ],
+          "kind": "relative_branch",
+          "native": 4383296,
+          "native_names": [
+            "classes.tthread.synchronize"
+          ],
+          "offset": 65
+        }
+      ],
+      "original_symbol": "scktcomp.tserverclientthread.handleexception",
+      "size": 102,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TServerClientThread.HandleException",
+      "va": 5951024
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4615536,
+      "declaration": "procedure TServerClientThread.DoHandleException;",
+      "native_bound": 5950876,
+      "native_chunks": [
+        {
+          "end": 5950876,
+          "start": 5950800
+        }
+      ],
+      "native_sha256": "9cd4c9ffe67fc3418446d0e2d9114dccc3363557b11423372b0c952d7c41f34a",
+      "open_bindings": [
+        {
+          "compiled": 4624800,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422668,
+          "native_names": [],
+          "offset": 39
+        },
+        {
+          "compiled": 4624800,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422668,
+          "native_names": [],
+          "offset": 52
+        }
+      ],
+      "original_symbol": "scktcomp.tserverclientthread.dohandleexception",
+      "size": 76,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TServerClientThread.DoHandleException",
+      "va": 5950800
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4610328,
+      "declaration": "function TCustomWinSocket.LookupService(const Service: string): Integer;",
+      "native_bound": 5945286,
+      "native_chunks": [
+        {
+          "end": 5945286,
+          "start": 5945240
+        }
+      ],
+      "native_sha256": "f1ff6c6fb2b3426e2a14cba501fae0c04a6abd54122bfaef99cebd4408cf405a",
+      "open_bindings": [
+        {
+          "compiled": 4610376,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 5945288,
+          "native_names": [],
+          "offset": 4
+        }
+      ],
+      "original_symbol": "scktcomp.tcustomwinsocket.lookupservice",
+      "size": 46,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TCustomWinSocket.LookupService",
+      "va": 5945240
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4611320,
+      "declaration": "procedure TCustomWinSocket.DefaultHandler(var Message);",
+      "native_bound": 5946275,
+      "native_chunks": [],
+      "native_sha256": "770040f6ca9e6bfcbf500731d5ec4dd7c8e3ec147ceb4f5c4eb1cde18fbf48b1",
+      "open_bindings": [
+        {
+          "compiled": 4220708,
+          "compiled_names": [
+            "Windows.DefWindowProc"
+          ],
+          "kind": "image_immediate",
+          "native": 4229260,
+          "native_names": [
+            "windows.user32.defwindowproca"
+          ],
+          "offset": 27
+        }
+      ],
+      "original_symbol": "scktcomp.tcustomwinsocket.defaulthandler",
+      "size": 43,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TCustomWinSocket.DefaultHandler",
+      "va": 5946232
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4612816,
+      "declaration": "procedure TClientWinSocket.SetClientType(Value: TClientType);",
+      "native_bound": 5948123,
+      "native_chunks": [],
+      "native_sha256": "cf625da215f5dfadf191992918fd3b850d2eaec68529bdf86cb654aaf44ac53a",
+      "open_bindings": [
+        {
+          "compiled": 4612888,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5948124,
+          "native_names": [],
+          "offset": 23
+        },
+        {
+          "compiled": 4612892,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5948128,
+          "native_names": [],
+          "offset": 36
+        },
+        {
+          "compiled": 4624704,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422224,
+          "native_names": [],
+          "offset": 49
+        },
+        {
+          "compiled": 4604048,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5938804,
+          "native_names": [],
+          "offset": 56
+        }
+      ],
+      "original_symbol": "scktcomp.tclientwinsocket.setclienttype",
+      "size": 71,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TClientWinSocket.SetClientType",
+      "va": 5948052
+    },
+    {
+      "carrier": "pascal-fast-vcl-120",
+      "compiled_va": 4614440,
+      "declaration": "procedure TServerWinSocket.SetServerType(Value: TServerType);",
+      "native_bound": 5949775,
+      "native_chunks": [],
+      "native_sha256": "4c44b0feb8c2a8a04a7dba8661ad04fb35fc09c5685e148b9f14e6675fa8d7ad",
+      "open_bindings": [
+        {
+          "compiled": 4614512,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5949776,
+          "native_names": [],
+          "offset": 23
+        },
+        {
+          "compiled": 4614516,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5949780,
+          "native_names": [],
+          "offset": 36
+        },
+        {
+          "compiled": 4624704,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9422224,
+          "native_names": [],
+          "offset": 49
+        },
+        {
+          "compiled": 4604048,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 5938804,
+          "native_names": [],
+          "offset": 56
+        }
+      ],
+      "original_symbol": "scktcomp.tserverwinsocket.setservertype",
+      "size": 71,
+      "source_path": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "ScktComp.TServerWinSocket.SetServerType",
+      "va": 5949704
+    }
+  ]
+}
