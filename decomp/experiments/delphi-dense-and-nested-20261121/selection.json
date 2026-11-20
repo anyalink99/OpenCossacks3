@@ -1,0 +1,97 @@
+{
+  "carriers": {
+    "pascal-fast-rtl-123": {
+      "artifact": {
+        ".dll": "a4cc070e8392170d86ba44bfc37550716cc27684f8094dc12453e4de8c5447fd",
+        ".map": "9f5b4a3b563a9ef0fa9d90bacd86d9581af31e5bef026595fd12a089220d8ed8"
+      },
+      "folder": "p-fast-rtl-12",
+      "seed": "fast-rtl-123",
+      "targets": [
+        {
+          "native_top": 4328764,
+          "ownership": {
+            "entry": 4328732,
+            "independent_successor": 4328764,
+            "range_end": 4328763,
+            "snapshot_claims": []
+          },
+          "parent": null,
+          "signature": "function GetPropInfo(Instance: TObject; const PropName: string; AKinds: TTypeKinds): PPropInfo;",
+          "size": 31,
+          "symbol": "TypInfo.GetPropInfo",
+          "va": 4328732
+        }
+      ]
+    },
+    "pascal-terra-libraries-20261116": {
+      "artifact": {
+        ".dll": "2db416aea63f9c8da03bf78ecd8b8a2e4d01a784fcaa723f2f05e16af50dc32d",
+        ".map": "cae4f62d9ad5687e37ef77464fd1fd5ffe1a5a0db6bf778f270928d150f51376"
+      },
+      "folder": "p-terra-libra",
+      "seed": "terra-libraries-20261116",
+      "targets": [
+        {
+          "native_top": 6211152,
+          "ownership": {
+            "entry": 6210724,
+            "independent_successor": 6211152,
+            "range_end": 6211140,
+            "snapshot_claims": []
+          },
+          "parent": "procedure TCustomGrid.ModifyScrollBar(ScrollBar, ScrollCode, Pos: Cardinal; UseRightToLeft: Boolean);",
+          "signature": "procedure ModifyPixelScrollBar(Code, Pos: Cardinal);",
+          "size": 416,
+          "symbol": "Grids.ModifyPixelScrollBar",
+          "va": 6210724
+        },
+        {
+          "native_top": 6216032,
+          "ownership": {
+            "entry": 6214836,
+            "independent_successor": 6216032,
+            "range_end": 6215968,
+            "snapshot_claims": []
+          },
+          "parent": null,
+          "signature": "procedure TCustomGrid.KeyDown(var Key: Word; Shift: TShiftState);",
+          "size": 1132,
+          "symbol": "Grids.TCustomGrid.KeyDown",
+          "va": 6214836
+        },
+        {
+          "native_top": 4542692,
+          "ownership": {
+            "entry": 4542588,
+            "independent_successor": 4542692,
+            "range_end": 4542692,
+            "snapshot_claims": []
+          },
+          "parent": null,
+          "signature": "function TListItem.GetState(Index: Integer): Boolean;",
+          "size": 104,
+          "symbol": "ComCtrls.TListItem.GetState",
+          "va": 4542588
+        },
+        {
+          "native_top": 4558052,
+          "ownership": {
+            "entry": 4557736,
+            "independent_successor": 4558052,
+            "range_end": 4557946,
+            "snapshot_claims": []
+          },
+          "parent": null,
+          "signature": "function TCustomListView.GetNextItem(StartItem: TListItem; Direction: TSearchDirection; States: TItemStates): TListItem;",
+          "size": 210,
+          "symbol": "ComCtrls.TCustomListView.GetNextItem",
+          "va": 4557736
+        }
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "2f0a7ca5b2477e07cb23c90819fc1f0c52b8478a4e28dfe06cb8bc085c344234",
+  "manifest_sha256": "2b891d11be2e06a232fb45710160123fac57db393fb4dde29e07bd954d66db50"
+}
