@@ -406,6 +406,7 @@
     "decomp/experiments/validation-flow-63/proof.json": "decomp/experiments/validation-flow-63-v2/archive_v1.py",
     "decomp/experiments/validation-history-85/proof.json": "decomp/experiments/validation-history-85/verify.py",
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
+    "decomp/experiments/variants-stock-string-conversions-20261120/proof.json": "decomp/experiments/variants-stock-string-conversions-20261120/verify.py",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-app-events-exception-20261119/proof.json": "decomp/experiments/vcl-app-events-exception-20261119/verify.py",
     "decomp/experiments/vcl-app-multicast-20261120/proof.json": "decomp/experiments/vcl-app-multicast-20261120/verify.py",
@@ -975,6 +976,7 @@
     "decomp/experiments/validation-flow-63/proof.json",
     "decomp/experiments/validation-history-85/proof.json",
     "decomp/experiments/validation-policy-80/proof.json",
+    "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-app-events-exception-20261119/proof.json",
     "decomp/experiments/vcl-app-multicast-20261120/proof.json",
@@ -4485,6 +4487,44 @@
     {
       "indexed_ranges": [
         [
+          4301432,
+          4301505
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
+        "recovered/project.json:set557"
+      ],
+      "ranges": [
+        [
+          4301432,
+          4301505
+        ]
+      ],
+      "va": 4301432
+    },
+    {
+      "indexed_ranges": [
+        [
+          4302452,
+          4302615
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
+        "recovered/project.json:set557"
+      ],
+      "ranges": [
+        [
+          4302452,
+          4302630
+        ]
+      ],
+      "va": 4302452
+    },
+    {
+      "indexed_ranges": [
+        [
           4302632,
           4302689
         ]
@@ -4523,6 +4563,25 @@
     {
       "indexed_ranges": [
         [
+          4305176,
+          4305414
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
+        "recovered/project.json:set557"
+      ],
+      "ranges": [
+        [
+          4305176,
+          4305432
+        ]
+      ],
+      "va": 4305176
+    },
+    {
+      "indexed_ranges": [
+        [
           4305540,
           4305615
         ]
@@ -4538,6 +4597,25 @@
         ]
       ],
       "va": 4305540
+    },
+    {
+      "indexed_ranges": [
+        [
+          4306708,
+          4306891
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
+        "recovered/project.json:set557"
+      ],
+      "ranges": [
+        [
+          4306708,
+          4306906
+        ]
+      ],
+      "va": 4306708
     },
     {
       "indexed_ranges": [
@@ -4580,6 +4658,25 @@
     {
       "indexed_ranges": [
         [
+          4308000,
+          4308181
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
+        "recovered/project.json:set557"
+      ],
+      "ranges": [
+        [
+          4308000,
+          4308196
+        ]
+      ],
+      "va": 4308000
+    },
+    {
+      "indexed_ranges": [
+        [
           4308196,
           4308271
         ]
@@ -4614,6 +4711,25 @@
         ]
       ],
       "va": 4308372
+    },
+    {
+      "indexed_ranges": [
+        [
+          4309768,
+          4309988
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
+        "recovered/project.json:set557"
+      ],
+      "ranges": [
+        [
+          4309768,
+          4310003
+        ]
+      ],
+      "va": 4309768
     },
     {
       "indexed_ranges": [
@@ -4671,6 +4787,25 @@
         ]
       ],
       "va": 4310276
+    },
+    {
+      "indexed_ranges": [
+        [
+          4311200,
+          4311372
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
+        "recovered/project.json:set557"
+      ],
+      "ranges": [
+        [
+          4311200,
+          4311387
+        ]
+      ],
+      "va": 4311200
     },
     {
       "indexed_ranges": [
@@ -239911,11 +240046,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.94190690290926,
-    "full_proved_bytes": 1314448,
-    "indexed_bytes": 1197162,
-    "outside_index_bytes": 117286,
-    "unique_bodies": 12917,
-    "unique_indexed_bodies": 11648
+    "byte_percentage": 39.98294441119183,
+    "full_proved_bytes": 1315771,
+    "indexed_bytes": 1198392,
+    "outside_index_bytes": 117379,
+    "unique_bodies": 12924,
+    "unique_indexed_bodies": 11655
   }
 }
