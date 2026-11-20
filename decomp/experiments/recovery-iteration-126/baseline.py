@@ -49,6 +49,10 @@ def main():
     sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
     import fixed_image_cached
     backend = fixed_image_cached.backend
+    inventory_dir = HERE.parent / 'compiler-inventory-20261120'
+    sys.path.insert(0, str(inventory_dir))
+    import compiler_inventory
+    original_compiler = backend.inputs.compiler
     binder = ROOT / 'decomp/experiments/fixed-map-bindings-127'
     sys.path.insert(0, str(binder))
     from install import build_function
@@ -147,6 +151,8 @@ def main():
     for name in ('install.py', 'map_binding.py', 'carrier_sources.py', 'mixed_data_image.py', 'setdown_data.py'):
         path = binder / name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
+    inventory_script = inventory_dir / 'compiler_inventory.py'
+    added_inputs[inventory_script.relative_to(ROOT).as_posix()] = SHA(inventory_script.read_bytes())
 
     def functions(ctx=None):
         return build_function(
@@ -159,6 +165,8 @@ def main():
     backend.Store = LeafStore
     backend.functions = functions
     backend.inputs.implementation = implementation
+    backend.inputs.compiler = lambda project, settings, tool_scan=None: compiler_inventory.compiler(
+        backend.inputs, project, settings, tool_scan)
     subprocess.run = launch
     sys.argv = [str(TRANSPORT), str(BASELINE), *sys.argv[1:]]
     try:
@@ -167,6 +175,7 @@ def main():
         backend.Store = store_type
         backend.functions = original_functions
         backend.inputs.implementation = prior
+        backend.inputs.compiler = original_compiler
         subprocess.run = original_run
         folder = ROOT / '.local/baseline95'
         folder.mkdir(parents=True, exist_ok=True)

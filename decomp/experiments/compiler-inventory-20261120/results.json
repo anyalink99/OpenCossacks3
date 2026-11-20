@@ -1,0 +1,107 @@
+{
+  "base": "b6fd2b9d81a3ad2aebc3b6dbda095a590c60d9e8",
+  "project": {
+    "matched_jobs": 498,
+    "matching_refusals": 5
+  },
+  "shared": {
+    "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bytes": 5768048,
+    "input_digest": "255c5a51f8e184cca1bc266eef277627a241ab8d5a9e1014bed790503d21fc37",
+    "artifact_events": 575,
+    "key_set_sha256": "5e8d5f5c326b85712f46b56ac6bf669e0c2d11b0d47ee4e4726da74e6f0cbf7b",
+    "hits": 575
+  },
+  "counts": {
+    "legacy": {
+      "calls": 1995,
+      "declared_pins": 1601985,
+      "selectors": 297,
+      "scans": 3,
+      "location_entries": 0
+    },
+    "indexed": {
+      "calls": 1995,
+      "declared_pins": 1601985,
+      "selectors": 297,
+      "scans": 3,
+      "location_entries": 2409
+    }
+  },
+  "runs": [
+    {
+      "variant": "legacy",
+      "nonce": "legacy-1",
+      "wall_seconds": 244.10084359999746,
+      "compiler_seconds": 85.7349999997241
+    },
+    {
+      "variant": "indexed",
+      "nonce": "indexed-1",
+      "wall_seconds": 208.2325020999997,
+      "compiler_seconds": 51.29966000017885
+    },
+    {
+      "variant": "indexed",
+      "nonce": "indexed-2",
+      "wall_seconds": 213.974644300004,
+      "compiler_seconds": 50.48217249872687
+    },
+    {
+      "variant": "legacy",
+      "nonce": "legacy-2",
+      "wall_seconds": 243.0352242999943,
+      "compiler_seconds": 84.0495822004159
+    },
+    {
+      "variant": "legacy",
+      "nonce": "legacy-3",
+      "wall_seconds": 240.01614950000658,
+      "compiler_seconds": 83.56190979997336
+    },
+    {
+      "variant": "indexed",
+      "nonce": "indexed-3",
+      "wall_seconds": 206.70600559999002,
+      "compiler_seconds": 49.491200899894466
+    }
+  ],
+  "medians": {
+    "wall_seconds": {
+      "legacy": 243.0352242999943,
+      "indexed": 208.2325020999997,
+      "saved": 34.802722199994605,
+      "percent": 14.320032127127105
+    },
+    "compiler_seconds": {
+      "legacy": 84.0495822004159,
+      "indexed": 50.48217249872687,
+      "saved": 33.56740970168903,
+      "percent": 39.93762826999862
+    }
+  },
+  "indexed_warmup": {
+    "variant": "indexed",
+    "nonce": "indexed-warmup",
+    "sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bytes": 5768048,
+    "input_digest": "255c5a51f8e184cca1bc266eef277627a241ab8d5a9e1014bed790503d21fc37",
+    "wall_seconds": 348.6267460999952,
+    "compiler_seconds": 51.47728009984712,
+    "counts": {
+      "calls": 2290,
+      "declared_pins": 1838870,
+      "selectors": 297,
+      "scans": 3,
+      "location_entries": 2409
+    },
+    "artifact_events": 575,
+    "hits": 197,
+    "key_set_sha256": "5e8d5f5c326b85712f46b56ac6bf669e0c2d11b0d47ee4e4726da74e6f0cbf7b"
+  },
+  "substitution": {
+    "negative_seconds": 9.67046229999687,
+    "negative_dcu": "tools/Delphi7/lib/ACCCTRL.DCU",
+    "exit_code": 1
+  }
+}

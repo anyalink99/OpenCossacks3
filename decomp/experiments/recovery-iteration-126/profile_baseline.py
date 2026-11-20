@@ -85,13 +85,15 @@ def builder_timers():
     from _c3_validation54.engine import Workspace
     sys.path.insert(0,str(HERE.parent/'fixed-map-bindings-127'))
     import install
+    sys.path.insert(0, str(HERE.parent/'compiler-inventory-20261120'))
+    import compiler_inventory
     backend = fixed_image_cached.backend
     timers = OperationTimers()
     with ExitStack() as hooks:
         for obj,attr,label in [
             (Workspace,'prepare','workspace_prepare'), (backend,'context','builder_context'),
             (backend,'project_inputs','project_inventory'), (backend.inputs,'files','file_inventory'),
-            (backend.inputs,'compiler','compiler_inventory'), (install,'compile_layer','layer_carrier'),
+            (compiler_inventory,'compiler','compiler_inventory'), (install,'compile_layer','layer_carrier'),
             (install.MapBindings,'__init__','map_index_build'), (install.MapBindings,'resolve','map_lookup'),
         ]:
             hooks.enter_context(timers.wrap(obj,attr,label))
