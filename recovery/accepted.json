@@ -274,6 +274,7 @@
     "decomp/experiments/rtl-probe123-batch-20261120/proof.json": "decomp/experiments/rtl-probe123-batch-20261120/verify.py",
     "decomp/experiments/rtl-relative-path-20261121/proof.json": "decomp/experiments/rtl-relative-path-20261121/verify.py",
     "decomp/experiments/rtl-streaming-20261116/proof.json": "decomp/experiments/rtl-streaming-20261116/verify.py",
+    "decomp/experiments/rtl-strfmt-20261121/proof.json": "decomp/experiments/rtl-strfmt-20261121/verify.py",
     "decomp/experiments/rtl-string-buffers-20261121/proof.json": "decomp/experiments/rtl-string-buffers-20261121/verify.py",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json": "decomp/experiments/rtl-thread-methods-20261120/verify.py",
     "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
@@ -921,6 +922,7 @@
     "decomp/experiments/rtl-probe123-batch-20261120/proof.json",
     "decomp/experiments/rtl-relative-path-20261121/proof.json",
     "decomp/experiments/rtl-streaming-20261116/proof.json",
+    "decomp/experiments/rtl-strfmt-20261121/proof.json",
     "decomp/experiments/rtl-string-buffers-20261121/proof.json",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json",
     "decomp/experiments/save-replay-01/proof.json",
@@ -3132,6 +3134,25 @@
         ]
       ],
       "va": 4250076
+    },
+    {
+      "indexed_ranges": [
+        [
+          4250976,
+          4251049
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-strfmt-20261121/proof.json",
+        "recovered/project.json:set636"
+      ],
+      "ranges": [
+        [
+          4250976,
+          4251049
+        ]
+      ],
+      "va": 4250976
     },
     {
       "indexed_ranges": [
@@ -251025,11 +251046,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.94248810079079,
-    "full_proved_bytes": 1372257,
-    "indexed_bytes": 1227152,
+    "byte_percentage": 40.94492366022545,
+    "full_proved_bytes": 1372330,
+    "indexed_bytes": 1227225,
     "outside_index_bytes": 145105,
-    "unique_bodies": 13578,
-    "unique_indexed_bodies": 11976
+    "unique_bodies": 13579,
+    "unique_indexed_bodies": 11977
   }
 }
