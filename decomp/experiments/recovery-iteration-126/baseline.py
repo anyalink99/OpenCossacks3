@@ -96,6 +96,17 @@ def main():
     admission_file = HERE / 'admitted-tasks.json'
     admission_bytes = admission_file.read_bytes()
     admission = json.loads(admission_bytes)
+    extension_file = native_inputs_script.with_name('admitted-compiler-recipes.json')
+    extension_bytes = extension_file.read_bytes()
+    extension = json.loads(extension_bytes)
+    extra = set(extension['compiled'])
+    if (extension['schema'] != 1 or extension['base_admission_sha256'] != SHA(admission_bytes)
+            or extension['producer_inventory'] != admission['producer_inventory']
+            or extension['baseline_sha256'] != SHA((ROOT / 'decomp/game/cossacks.exe').read_bytes())
+            or extra.intersection(admission['compile'])):
+        raise ValueError('Additional compiler admission differs from the pinned cohort')
+    admission['compile'] = set(admission['compile']) | extra
+    admission['assembly'] = set(admission['assembly'])
 
     class LeafStore(store_type):
         def eligible(self, kind, job, implementation):
@@ -192,6 +203,7 @@ def main():
     added_inputs[index_script.relative_to(ROOT).as_posix()] = SHA(index_script.read_bytes())
     added_inputs[input_reads_script.relative_to(ROOT).as_posix()] = SHA(input_reads_script.read_bytes())
     added_inputs[native_inputs_script.relative_to(ROOT).as_posix()] = SHA(native_inputs_script.read_bytes())
+    added_inputs[extension_file.relative_to(ROOT).as_posix()] = SHA(extension_bytes)
 
     def functions(ctx=None):
         compiler = compiler_for_build(backend, load_indexed_pe, cached_compile)
