@@ -629,6 +629,7 @@
     "decomp/experiments/xgroup-tail-20261116/proof.json": "decomp/experiments/xgroup-tail-20261116/verify.py",
     "decomp/experiments/xsound-more-20261120/proof.json": "decomp/experiments/xsound-more-20261120/verify.py",
     "decomp/experiments/xsound-set-20261120/proof.json": "decomp/experiments/xsound-set-20261120/verify.py",
+    "decomp/experiments/xsound-state-20261120/proof.json": "decomp/experiments/xsound-state-20261120/verify.py",
     "decomp/experiments/xsound-view-20261120/proof.json": "decomp/experiments/xsound-view-20261120/verify.py",
     "decomp/experiments/zlib-104/proof.json": "decomp/experiments/zlib-104/verify_checkpoint.py"
   },
@@ -1256,6 +1257,7 @@
     "decomp/experiments/xgroup-tail-20261116/proof.json",
     "decomp/experiments/xsound-more-20261120/proof.json",
     "decomp/experiments/xsound-set-20261120/proof.json",
+    "decomp/experiments/xsound-state-20261120/proof.json",
     "decomp/experiments/xsound-view-20261120/proof.json",
     "decomp/experiments/zlib-104/proof.json"
   ],
@@ -214747,6 +214749,25 @@
     {
       "indexed_ranges": [
         [
+          8600380,
+          8600397
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-state-20261120/proof.json",
+        "recovered/project.json:set615"
+      ],
+      "ranges": [
+        [
+          8600380,
+          8600397
+        ]
+      ],
+      "va": 8600380
+    },
+    {
+      "indexed_ranges": [
+        [
           8600428,
           8600443
         ]
@@ -215104,6 +215125,120 @@
         ]
       ],
       "va": 8600880
+    },
+    {
+      "indexed_ranges": [
+        [
+          8600896,
+          8600911
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-state-20261120/proof.json",
+        "recovered/project.json:set615"
+      ],
+      "ranges": [
+        [
+          8600896,
+          8600911
+        ]
+      ],
+      "va": 8600896
+    },
+    {
+      "indexed_ranges": [
+        [
+          8600936,
+          8600954
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-state-20261120/proof.json",
+        "recovered/project.json:set615"
+      ],
+      "ranges": [
+        [
+          8600936,
+          8600954
+        ]
+      ],
+      "va": 8600936
+    },
+    {
+      "indexed_ranges": [
+        [
+          8600956,
+          8600982
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-state-20261120/proof.json",
+        "recovered/project.json:set615"
+      ],
+      "ranges": [
+        [
+          8600956,
+          8600982
+        ]
+      ],
+      "va": 8600956
+    },
+    {
+      "indexed_ranges": [
+        [
+          8600984,
+          8600999
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-state-20261120/proof.json",
+        "recovered/project.json:set615"
+      ],
+      "ranges": [
+        [
+          8600984,
+          8600999
+        ]
+      ],
+      "va": 8600984
+    },
+    {
+      "indexed_ranges": [
+        [
+          8601024,
+          8601042
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-state-20261120/proof.json",
+        "recovered/project.json:set615"
+      ],
+      "ranges": [
+        [
+          8601024,
+          8601042
+        ]
+      ],
+      "va": 8601024
+    },
+    {
+      "indexed_ranges": [
+        [
+          8601044,
+          8601070
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-state-20261120/proof.json",
+        "recovered/project.json:set615"
+      ],
+      "ranges": [
+        [
+          8601044,
+          8601070
+        ]
+      ],
+      "va": 8601044
     },
     {
       "indexed_ranges": [
@@ -249322,11 +249457,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.69165884284903,
-    "full_proved_bytes": 1362502,
-    "indexed_bytes": 1219634,
+    "byte_percentage": 40.696162959611755,
+    "full_proved_bytes": 1362637,
+    "indexed_bytes": 1219769,
     "outside_index_bytes": 142868,
-    "unique_bodies": 13489,
-    "unique_indexed_bodies": 11895
+    "unique_bodies": 13496,
+    "unique_indexed_bodies": 11902
   }
 }
