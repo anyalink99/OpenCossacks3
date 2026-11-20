@@ -1,18 +1,18 @@
 # История восстановления
 
-21 ноября 2026, локально. Delphi ScktComp server thread constructor. Прирост 117 байт. [Доказательства](../decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/README.md).
+21 ноября 2026, локально. Delphi ScktComp server thread constructor. Прирост 117 байт. [Доказательства](../decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json).
 
-21 ноября 2026, локально. Установлены case-графы окна, диалога и прокрутки Grids. Прирост 1 091 байт. [Доказательства](../decomp/experiments/delphi-window-dispatch-cases-20261121/README.md).
+21 ноября 2026, локально. Установлены case-графы окна, диалога и прокрутки Grids. Прирост 1 091 байт. [Доказательства](../decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json).
 
-21 ноября 2026, локально. Установлены Menus, Variants и виртуальные методы VCL по независимым слотам. Прирост 2 189 байт. [Доказательства](../decomp/experiments/delphi-menus-variants-and-visuals-20261121/README.md).
+21 ноября 2026, локально. Установлены Menus, Variants и виртуальные методы VCL по независимым слотам. Прирост 2 189 байт. [Доказательства](../decomp/experiments/delphi-menus-variants-and-visuals-20261121/proof.json).
 
-21 ноября 2026, локально. Установлены сериализация стыковки, перечисление раскладок и конструкторы списков VCL и TNT. Прирост 1 232 байт. [Доказательства](../decomp/experiments/delphi-typed-stream-and-controls-20261121/README.md).
+21 ноября 2026, локально. Установлены сериализация стыковки, перечисление раскладок и конструкторы списков VCL и TNT. Прирост 1 232 байт. [Доказательства](../decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json).
 
-21 ноября 2026, локально. Установлен пакет VCL, SynEdit и TNT с доказанными привязками классов и адресов. Прирост 3 802 байт. [Доказательства](../decomp/experiments/delphi-local-bindings-20261121/README.md).
+21 ноября 2026, локально. Установлен пакет VCL, SynEdit и TNT с доказанными привязками классов и адресов. Прирост 3 802 байт. [Доказательства](../decomp/experiments/delphi-local-bindings-20261121/proof.json).
 
-21 ноября 2026, локально. Установлены таблицы переходов Delphi VCL и следующая перегрузка GetPropInfo. Прирост 1 893 байт. [Доказательства](../decomp/experiments/delphi-dense-and-nested-20261121/README.md).
+21 ноября 2026, локально. Установлены таблицы переходов Delphi VCL и следующая перегрузка GetPropInfo. Прирост 1 893 байт. [Доказательства](../decomp/experiments/delphi-dense-and-nested-20261121/proof.json).
 
-21 ноября 2026, локально. Установлен пакет Delphi VCL и RTL для графики, окон, элементов управления и RTTI. Прирост 6 657 байт. [Доказательства](../decomp/experiments/delphi-local-batch-20261121/README.md).
+21 ноября 2026, локально. Установлен пакет Delphi VCL и RTL для графики, окон, элементов управления и RTTI. Прирост 6 657 байт. [Доказательства](../decomp/experiments/delphi-local-batch-20261121/proof.json).
 
 21 ноября 2026, локально. Восстановлены два конструктора Delphi Exception с форматированием. Прирост 275 байт. [Доказательства](../decomp/experiments/rtl-exception-formats-20261121/README.md).
 
