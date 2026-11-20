@@ -610,6 +610,7 @@
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json": "decomp/experiments/vcl-standard-control-methods-20261118/verify.py",
     "decomp/experiments/vcl-standard-control-styles-20261120/proof.json": "decomp/experiments/vcl-standard-control-styles-20261120/verify.py",
     "decomp/experiments/vcl-standard-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-standard-dispatch-off-index-20261119/verify.py",
+    "decomp/experiments/vcl-stock-overloads-20261120/proof.json": "decomp/experiments/vcl-stock-overloads-20261120/verify.py",
     "decomp/experiments/vcl-tab-text-window-20261120/proof.json": "decomp/experiments/vcl-tab-text-window-20261120/verify.py",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json": "decomp/experiments/vcl-theme-detail-conversions-20261118/verify.py",
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json": "decomp/experiments/vcl-themed-button-paint-20261119/verify.py",
@@ -1250,6 +1251,7 @@
     "decomp/experiments/vcl-standard-control-methods-20261118/proof.json",
     "decomp/experiments/vcl-standard-control-styles-20261120/proof.json",
     "decomp/experiments/vcl-standard-dispatch-off-index-20261119/proof.json",
+    "decomp/experiments/vcl-stock-overloads-20261120/proof.json",
     "decomp/experiments/vcl-tab-text-window-20261120/proof.json",
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json",
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json",
@@ -43256,6 +43258,25 @@
         ]
       ],
       "va": 4667280
+    },
+    {
+      "indexed_ranges": [
+        [
+          4667340,
+          4667409
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-stock-overloads-20261120/proof.json",
+        "recovered/project.json:set628"
+      ],
+      "ranges": [
+        [
+          4667340,
+          4667409
+        ]
+      ],
+      "va": 4667340
     },
     {
       "indexed_ranges": [
@@ -105795,6 +105816,25 @@
     {
       "indexed_ranges": [
         [
+          6206124,
+          6206218
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-stock-overloads-20261120/proof.json",
+        "recovered/project.json:set629"
+      ],
+      "ranges": [
+        [
+          6206124,
+          6206218
+        ]
+      ],
+      "va": 6206124
+    },
+    {
+      "indexed_ranges": [
+        [
           6206220,
           6206262
         ]
@@ -106114,6 +106154,25 @@
         ]
       ],
       "va": 6209400
+    },
+    {
+      "indexed_ranges": [
+        [
+          6209492,
+          6209709
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-stock-overloads-20261120/proof.json",
+        "recovered/project.json:set629"
+      ],
+      "ranges": [
+        [
+          6209492,
+          6209709
+        ]
+      ],
+      "va": 6209492
     },
     {
       "indexed_ranges": [
@@ -250511,11 +250570,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.86858722205429,
-    "full_proved_bytes": 1367899,
-    "indexed_bytes": 1224937,
+    "byte_percentage": 40.88126547664565,
+    "full_proved_bytes": 1368279,
+    "indexed_bytes": 1225317,
     "outside_index_bytes": 142962,
-    "unique_bodies": 13550,
-    "unique_indexed_bodies": 11956
+    "unique_bodies": 13553,
+    "unique_indexed_bodies": 11959
   }
 }
