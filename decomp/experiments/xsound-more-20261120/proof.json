@@ -1,0 +1,1047 @@
+{
+  "module": "xsound-more-20261120",
+  "functions": [
+    {
+      "symbol": "XSoundMore.TVolumeView.GetPriority",
+      "map_symbol": "XSoundMore.TVolumeView.GetPriority",
+      "name": "TVolumeView.GetPriority",
+      "va": 8600428,
+      "compiled_va": 4207708,
+      "size": 15,
+      "indexed_bytes": 15,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600428,
+          "end": 8600443
+        }
+      ],
+      "code": "538bd88bc3e8f2ffffff8b40185bc3",
+      "native": "538bd88bc3e8ba0100008b40185bc3",
+      "compiled_sha256": "df6bc337db431dcce7d6e793d5e50d655ed142c9e5886bf40cd4c3169d92778e",
+      "native_sha256": "89e75f7540071f342610527366a01e2bb10d9eedae6b368e9c81957334392ef1",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "ba010000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 27,
+        "end_line": 29,
+        "declaration": "function TVolumeView.GetPriority:Integer;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207708,
+        "native_va": 8600428,
+        "size": 15,
+        "compiled_sha256": "df6bc337db431dcce7d6e793d5e50d655ed142c9e5886bf40cd4c3169d92778e",
+        "native_sha256": "89e75f7540071f342610527366a01e2bb10d9eedae6b368e9c81957334392ef1",
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 6,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "ba010000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "Priority"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetVolume",
+      "map_symbol": "XSoundMore.TVolumeView.GetVolume",
+      "name": "TVolumeView.GetVolume",
+      "va": 8600468,
+      "compiled_va": 4207724,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600468,
+          "end": 8600491
+        }
+      ],
+      "code": "53518bd88bc3e8e1ffffff8b401c890424d904245a5bc3",
+      "native": "53518bd88bc3e8910100008b401c890424d904245a5bc3",
+      "compiled_sha256": "0466b670c176b2de9225ca1be94a067386bd5176be1747af81bf69cf45ddcc22",
+      "native_sha256": "71ed02a15083a0c6c0c167adb7e47a486695767778f1fdebc2572d192f6027d3",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "91010000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 29,
+        "end_line": 31,
+        "declaration": "function TVolumeView.GetVolume:Single;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207724,
+        "native_va": 8600468,
+        "size": 23,
+        "compiled_sha256": "0466b670c176b2de9225ca1be94a067386bd5176be1747af81bf69cf45ddcc22",
+        "native_sha256": "71ed02a15083a0c6c0c167adb7e47a486695767778f1fdebc2572d192f6027d3",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "91010000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "Volume"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetMinDistance",
+      "map_symbol": "XSoundMore.TVolumeView.GetMinDistance",
+      "name": "TVolumeView.GetMinDistance",
+      "va": 8600520,
+      "compiled_va": 4207748,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600520,
+          "end": 8600543
+        }
+      ],
+      "code": "53518bd88bc3e8c9ffffff8b4020890424d904245a5bc3",
+      "native": "53518bd88bc3e85d0100008b4020890424d904245a5bc3",
+      "compiled_sha256": "2b206c91257231bf59a98e3b7f6fdf19b46d47b131190feb8b3227a9a59628ea",
+      "native_sha256": "725387f4b11497af85a8ab87ef488bbe9179a0c0a53625504bdc441d59750b9f",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "5d010000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 31,
+        "end_line": 33,
+        "declaration": "function TVolumeView.GetMinDistance:Single;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207748,
+        "native_va": 8600520,
+        "size": 23,
+        "compiled_sha256": "2b206c91257231bf59a98e3b7f6fdf19b46d47b131190feb8b3227a9a59628ea",
+        "native_sha256": "725387f4b11497af85a8ab87ef488bbe9179a0c0a53625504bdc441d59750b9f",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "5d010000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "MinDistance"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetMaxDistance",
+      "map_symbol": "XSoundMore.TVolumeView.GetMaxDistance",
+      "name": "TVolumeView.GetMaxDistance",
+      "va": 8600572,
+      "compiled_va": 4207772,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600572,
+          "end": 8600595
+        }
+      ],
+      "code": "53518bd88bc3e8b1ffffff8b4024890424d904245a5bc3",
+      "native": "53518bd88bc3e8290100008b4024890424d904245a5bc3",
+      "compiled_sha256": "73de4eb0de63b24ec503badfba1abf4ed0d015da1ddea826146f09489a75957a",
+      "native_sha256": "243cc080920e95129de478a86d2f8f2d4c082b9e65191d6967b827ef6e967ed2",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "29010000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 33,
+        "end_line": 35,
+        "declaration": "function TVolumeView.GetMaxDistance:Single;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207772,
+        "native_va": 8600572,
+        "size": 23,
+        "compiled_sha256": "73de4eb0de63b24ec503badfba1abf4ed0d015da1ddea826146f09489a75957a",
+        "native_sha256": "243cc080920e95129de478a86d2f8f2d4c082b9e65191d6967b827ef6e967ed2",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "29010000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "MaxDistance"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetInsideConeAngle",
+      "map_symbol": "XSoundMore.TVolumeView.GetInsideConeAngle",
+      "name": "TVolumeView.GetInsideConeAngle",
+      "va": 8600624,
+      "compiled_va": 4207796,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600624,
+          "end": 8600647
+        }
+      ],
+      "code": "53518bd88bc3e899ffffff8b4028890424d904245a5bc3",
+      "native": "53518bd88bc3e8f50000008b4028890424d904245a5bc3",
+      "compiled_sha256": "4ddd48339efe8f6e51919c324eb250f8529a1a4c3652a99030f4ea80c90beb66",
+      "native_sha256": "080e00c6e872cc55ece76eaaaf0a2f1080349cb554cefe8f8cfef404ca139f2f",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f5000000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 35,
+        "end_line": 37,
+        "declaration": "function TVolumeView.GetInsideConeAngle:Single;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207796,
+        "native_va": 8600624,
+        "size": 23,
+        "compiled_sha256": "4ddd48339efe8f6e51919c324eb250f8529a1a4c3652a99030f4ea80c90beb66",
+        "native_sha256": "080e00c6e872cc55ece76eaaaf0a2f1080349cb554cefe8f8cfef404ca139f2f",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f5000000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "InsideConeAngle"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetOutsideConeAngle",
+      "map_symbol": "XSoundMore.TVolumeView.GetOutsideConeAngle",
+      "name": "TVolumeView.GetOutsideConeAngle",
+      "va": 8600676,
+      "compiled_va": 4207820,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600676,
+          "end": 8600699
+        }
+      ],
+      "code": "53518bd88bc3e881ffffff8b402c890424d904245a5bc3",
+      "native": "53518bd88bc3e8c10000008b402c890424d904245a5bc3",
+      "compiled_sha256": "7da186f609062b4671fbe3767034be5ca8be2d68034e305f645126e5620ba581",
+      "native_sha256": "01fa2250e0ec61a093b3ff988b730a016d827dd9192c1e2d4d7794d44147064b",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c1000000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 37,
+        "end_line": 39,
+        "declaration": "function TVolumeView.GetOutsideConeAngle:Single;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207820,
+        "native_va": 8600676,
+        "size": 23,
+        "compiled_sha256": "7da186f609062b4671fbe3767034be5ca8be2d68034e305f645126e5620ba581",
+        "native_sha256": "01fa2250e0ec61a093b3ff988b730a016d827dd9192c1e2d4d7794d44147064b",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "c1000000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "OutsideConeAngle"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetConeOutsideVolume",
+      "map_symbol": "XSoundMore.TVolumeView.GetConeOutsideVolume",
+      "name": "TVolumeView.GetConeOutsideVolume",
+      "va": 8600728,
+      "compiled_va": 4207844,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600728,
+          "end": 8600751
+        }
+      ],
+      "code": "53518bd88bc3e869ffffff8b402c890424d904245a5bc3",
+      "native": "53518bd88bc3e88d0000008b402c890424d904245a5bc3",
+      "compiled_sha256": "c453055c718c52869aeb4ce1af99df39be9b3c530419847cf42463ccba077a59",
+      "native_sha256": "0c98e4eb02634b1a3ee213eec5ff2e7fef6165098a1b31910c46166192f3eefa",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "8d000000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 39,
+        "end_line": 41,
+        "declaration": "function TVolumeView.GetConeOutsideVolume:Single;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207844,
+        "native_va": 8600728,
+        "size": 23,
+        "compiled_sha256": "c453055c718c52869aeb4ce1af99df39be9b3c530419847cf42463ccba077a59",
+        "native_sha256": "0c98e4eb02634b1a3ee213eec5ff2e7fef6165098a1b31910c46166192f3eefa",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "8d000000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "ConeOutsideVolume"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetNbLoops",
+      "map_symbol": "XSoundMore.TVolumeView.GetNbLoops",
+      "name": "TVolumeView.GetNbLoops",
+      "va": 8600780,
+      "compiled_va": 4207868,
+      "size": 15,
+      "indexed_bytes": 15,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600780,
+          "end": 8600795
+        }
+      ],
+      "code": "538bd88bc3e852ffffff8b40445bc3",
+      "native": "538bd88bc3e85a0000008b40445bc3",
+      "compiled_sha256": "204f62b7f3314723a8348cc87c105f4e74a2d8927cdc7152c54f3f25792b841a",
+      "native_sha256": "60c683de3ab20841d50695a494a9b99ae3cb8f5ec7a5ef1f59ff616615f9fc1e",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "5a000000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 41,
+        "end_line": 43,
+        "declaration": "function TVolumeView.GetNbLoops:Integer;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207868,
+        "native_va": 8600780,
+        "size": 15,
+        "compiled_sha256": "204f62b7f3314723a8348cc87c105f4e74a2d8927cdc7152c54f3f25792b841a",
+        "native_sha256": "60c683de3ab20841d50695a494a9b99ae3cb8f5ec7a5ef1f59ff616615f9fc1e",
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 6,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "5a000000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "NbLoops"
+    },
+    {
+      "symbol": "XSoundMore.TVolumeView.GetFrequency",
+      "map_symbol": "XSoundMore.TVolumeView.GetFrequency",
+      "name": "TVolumeView.GetFrequency",
+      "va": 8600820,
+      "compiled_va": 4207884,
+      "size": 15,
+      "indexed_bytes": 15,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600820,
+          "end": 8600835
+        }
+      ],
+      "code": "538bd88bc3e842ffffff8b40485bc3",
+      "native": "538bd88bc3e8320000008b40485bc3",
+      "compiled_sha256": "0a75d6c48a0eb19532ae4c34e4fc2343111a057eaaf810019effe1e08b0ee0e9",
+      "native_sha256": "65612101da48324a328ff51151a78ca05044a33c7d942ee7fccc674a2b9e7279",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "32000000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundMore.pas",
+        "first_line": 43,
+        "end_line": 46,
+        "declaration": "function TVolumeView.GetFrequency:Integer;",
+        "path": "pascal-xsound-more/XSoundMore.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207884,
+        "native_va": 8600820,
+        "size": 15,
+        "compiled_sha256": "0a75d6c48a0eb19532ae4c34e4fc2343111a057eaaf810019effe1e08b0ee0e9",
+        "native_sha256": "65612101da48324a328ff51151a78ca05044a33c7d942ee7fccc674a2b9e7279",
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 6,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "32000000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "Frequency"
+    }
+  ],
+  "accepted_count": 9,
+  "full_native_bytes": 183,
+  "indexed_bytes": 183,
+  "outside_index_bytes": 0,
+  "sources": {
+    "pascal-xsound-more/XSoundMore.pas": "d2e1ca38df1bac256b91c1ac0c1cade461d88eb7a6e1b4c993733a8db9e35829",
+    "pascal-xsound-more/Pilot.dpr": "8ebe0997aa63a1607d4eeb00709a5efcd6b2e5b7b242429e0f8bc859af689b82",
+    "pascal-xsound-more/ABI.dpr": "5b8a91fd381d07c3408e96ba3dcfc32c3e2a8984c5acd7e446f2fd101206e2f1"
+  },
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "bindings": {
+    "GetSource": {
+      "compiled": 4207704,
+      "native": 8600880,
+      "basis": "TXSoundVolume.SoundSource RTTI and prior accepted body"
+    }
+  },
+  "abi": "ABI.dpr passed; actual Single and Integer field offsets, native VMT extent 88; ConeOutsideVolume reads native offset 0x2c",
+  "source_edit_completed": false,
+  "runtime_tested": false
+}
