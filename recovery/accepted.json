@@ -368,6 +368,7 @@
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json": "decomp/experiments/synedit-keyboard-and-drag-events-20261120/verify.py",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json": "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/verify.py",
     "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json": "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/verify.py",
+    "decomp/experiments/synedit-mousedown-20261121/proof.json": "decomp/experiments/synedit-mousedown-20261121/verify.py",
     "decomp/experiments/synedit-native-registry-20261121/proof.json": "decomp/experiments/synedit-native-registry-20261121/verify.py",
     "decomp/experiments/synedit-pascal-keyword-dispatch-20261120/proof.json": "decomp/experiments/synedit-pascal-keyword-dispatch-20261120/verify.py",
     "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json": "decomp/experiments/synedit-pascal-token-dispatch-20261120/verify.py",
@@ -1010,6 +1011,7 @@
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json",
     "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+    "decomp/experiments/synedit-mousedown-20261121/proof.json",
     "decomp/experiments/synedit-native-registry-20261121/proof.json",
     "decomp/experiments/synedit-pascal-keyword-dispatch-20261120/proof.json",
     "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
@@ -232794,6 +232796,29 @@
     {
       "indexed_ranges": [
         [
+          9079176,
+          9079310
+        ],
+        [
+          9079317,
+          9079326
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mousedown-20261121/proof.json",
+        "recovered/project.json:set630"
+      ],
+      "ranges": [
+        [
+          9079176,
+          9079326
+        ]
+      ],
+      "va": 9079176
+    },
+    {
+      "indexed_ranges": [
+        [
           9079328,
           9079462
         ],
@@ -250297,11 +250322,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.83679149409227,
-    "full_proved_bytes": 1369073,
-    "indexed_bytes": 1223984,
-    "outside_index_bytes": 145089,
-    "unique_bodies": 13542,
-    "unique_indexed_bodies": 11934
+    "byte_percentage": 40.84156252147796,
+    "full_proved_bytes": 1369223,
+    "indexed_bytes": 1224127,
+    "outside_index_bytes": 145096,
+    "unique_bodies": 13543,
+    "unique_indexed_bodies": 11935
   }
 }
