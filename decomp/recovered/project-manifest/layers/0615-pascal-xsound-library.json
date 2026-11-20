@@ -1,0 +1,229 @@
+{
+  "claim": "Borrowed XSound library and name accessors",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Pilot.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "784f7d952d1f06cccfc657e4d7e1010a2684518532a22bc22bcc993a769fc704",
+      "file_offset": 4402756,
+      "indexed_bytes": 17,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_sha256": "5ec7a4506248b0b5873c7209759efebb7c3ea1fcb7a8cc1db7cfd4a0a611f04e",
+        "compiled_va": 4207784,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "784f7d952d1f06cccfc657e4d7e1010a2684518532a22bc22bcc993a769fc704",
+        "native_va": 8600132,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e2020000",
+            "native_target": 8600880,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207772,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e918ceff",
+            "native_target": 5329724,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 17
+      },
+      "map_symbol": "XSoundLibrary.TVolumeView.GetSoundLibrary",
+      "name": "TVolumeView.GetSoundLibrary",
+      "size": 17,
+      "unit": "XSoundLibrary",
+      "va": 8600132
+    },
+    {
+      "baseline_sha256": "20b7707f49e86db22ba57ac3bdd85320f07a3269740744d7b2f580db2f1ff47f",
+      "file_offset": 4402776,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "6245e6b16bed3a530c55adec579510c98c7b81db8aaa0aa650a3cc70f212c1c9",
+        "compiled_va": 4207804,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "20b7707f49e86db22ba57ac3bdd85320f07a3269740744d7b2f580db2f1ff47f",
+        "native_va": 8600152,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cb020000",
+            "native_target": 8600880,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f018ceff",
+            "native_target": 5329756,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "XSoundLibrary.TVolumeView.SetSoundLibrary",
+      "name": "TVolumeView.SetSoundLibrary",
+      "size": 23,
+      "unit": "XSoundLibrary",
+      "va": 8600152
+    },
+    {
+      "baseline_sha256": "1aa75cabc1b4441c810f722606709a1e84bbf95611e0a58ad1f845bc9586aeb8",
+      "file_offset": 4402920,
+      "indexed_bytes": 26,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_sha256": "1558758945fa1b957ad1cb55353b2f950d2e2f819e2471cb4dff35c2427a4399",
+        "compiled_va": 4207828,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          3,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "1aa75cabc1b4441c810f722606709a1e84bbf95611e0a58ad1f845bc9586aeb8",
+        "native_va": 8600296,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3b020000",
+            "native_target": 8600880,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206488,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5519bdff",
+            "native_target": 4215892,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "XSoundLibrary.TVolumeView.GetSoundName",
+      "name": "TVolumeView.GetSoundName",
+      "size": 26,
+      "unit": "XSoundLibrary",
+      "va": 8600296
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "xsound-library-20261120",
+  "origin": "recovered_pascal",
+  "output_image": "Pilot.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-xsound-library",
+  "sources": [
+    {
+      "path": "pascal-xsound-library/XSoundLibrary.pas",
+      "sha256": "7e1bfab299f752b39da142e60668fe0900764b70da9b3bd246a2bf3b2ffae521"
+    },
+    {
+      "path": "pascal-xsound-library/Pilot.dpr",
+      "sha256": "5002e728879fc703662579de1a6415a2c4811046bf8395783e241d270473f452"
+    },
+    {
+      "path": "pascal-xsound-library/ABI.dpr",
+      "sha256": "c61ac2dd567156c34c1d0074c338dfab2754ec2765115db57e494402a873c503"
+    }
+  ]
+}

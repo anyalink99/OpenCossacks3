@@ -1,0 +1,506 @@
+{
+  "module": "xsound-library-20261120",
+  "functions": [
+    {
+      "symbol": "XSoundLibrary.TVolumeView.GetSoundLibrary",
+      "map_symbol": "XSoundLibrary.TVolumeView.GetSoundLibrary",
+      "name": "TVolumeView.GetSoundLibrary",
+      "va": 8600132,
+      "compiled_va": 4207784,
+      "size": 17,
+      "indexed_bytes": 17,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600132,
+          "end": 8600149
+        }
+      ],
+      "code": "538bd88bc3e8f2ffffffe8e5ffffff5bc3",
+      "native": "538bd88bc3e8e2020000e8e918ceff5bc3",
+      "compiled_sha256": "5ec7a4506248b0b5873c7209759efebb7c3ea1fcb7a8cc1db7cfd4a0a611f04e",
+      "native_sha256": "784f7d952d1f06cccfc657e4d7e1010a2684518532a22bc22bcc993a769fc704",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        5,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207780,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e2020000",
+          "dependency": null
+        },
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207772,
+          "native_target": 5329724,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e918ceff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207780,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207772,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5329724,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundLibrary.pas",
+        "first_line": 41,
+        "end_line": 46,
+        "declaration": "function TVolumeView.GetSoundLibrary: TSoundLibrary;",
+        "path": "pascal-xsound-library/XSoundLibrary.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207784,
+        "native_va": 8600132,
+        "size": 17,
+        "compiled_sha256": "5ec7a4506248b0b5873c7209759efebb7c3ea1fcb7a8cc1db7cfd4a0a611f04e",
+        "native_sha256": "784f7d952d1f06cccfc657e4d7e1010a2684518532a22bc22bcc993a769fc704",
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          5,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 6,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207780,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "e2020000",
+            "dependency": null
+          },
+          {
+            "offset": 11,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207772,
+            "native_target": 5329724,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "e918ceff",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "SoundLibrary"
+    },
+    {
+      "symbol": "XSoundLibrary.TVolumeView.SetSoundLibrary",
+      "map_symbol": "XSoundLibrary.TVolumeView.SetSoundLibrary",
+      "name": "TVolumeView.SetSoundLibrary",
+      "va": 8600152,
+      "compiled_va": 4207804,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600152,
+          "end": 8600175
+        }
+      ],
+      "code": "53568bf28bd88bc3e8dbffffff8bd6e8d0ffffff5e5bc3",
+      "native": "53568bf28bd88bc3e8cb0200008bd6e8f018ceff5e5bc3",
+      "compiled_sha256": "6245e6b16bed3a530c55adec579510c98c7b81db8aaa0aa650a3cc70f212c1c9",
+      "native_sha256": "20b7707f49e86db22ba57ac3bdd85320f07a3269740744d7b2f580db2f1ff47f",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207780,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "cb020000",
+          "dependency": null
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207776,
+          "native_target": 5329756,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f018ceff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207780,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207776,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5329756,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundLibrary.pas",
+        "first_line": 46,
+        "end_line": 51,
+        "declaration": "procedure TVolumeView.SetSoundLibrary(Value: TSoundLibrary);",
+        "path": "pascal-xsound-library/XSoundLibrary.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207804,
+        "native_va": 8600152,
+        "size": 23,
+        "compiled_sha256": "6245e6b16bed3a530c55adec579510c98c7b81db8aaa0aa650a3cc70f212c1c9",
+        "native_sha256": "20b7707f49e86db22ba57ac3bdd85320f07a3269740744d7b2f580db2f1ff47f",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 9,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207780,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "cb020000",
+            "dependency": null
+          },
+          {
+            "offset": 16,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207776,
+            "native_target": 5329756,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f018ceff",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "SoundLibrary"
+    },
+    {
+      "symbol": "XSoundLibrary.TVolumeView.GetSoundName",
+      "map_symbol": "XSoundLibrary.TVolumeView.GetSoundName",
+      "name": "TVolumeView.GetSoundName",
+      "va": 8600296,
+      "compiled_va": 4207828,
+      "size": 26,
+      "indexed_bytes": 26,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600296,
+          "end": 8600322
+        }
+      ],
+      "code": "53568bf28bd88bc3e8c3ffffff8b503c8bc6e8adfaffff5e5bc3",
+      "native": "53568bf28bd88bc3e83b0200008b503c8bc6e85519bdff5e5bc3",
+      "compiled_sha256": "1558758945fa1b957ad1cb55353b2f950d2e2f819e2471cb4dff35c2427a4399",
+      "native_sha256": "1aa75cabc1b4441c810f722606709a1e84bbf95611e0a58ad1f845bc9586aeb8",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207780,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "3b020000",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4206488,
+          "native_target": 4215892,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "5519bdff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207780,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4206488,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4215892,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundLibrary.pas",
+        "first_line": 51,
+        "end_line": 57,
+        "declaration": "function TVolumeView.GetSoundName: AnsiString;",
+        "path": "pascal-xsound-library/XSoundLibrary.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207828,
+        "native_va": 8600296,
+        "size": 26,
+        "compiled_sha256": "1558758945fa1b957ad1cb55353b2f950d2e2f819e2471cb4dff35c2427a4399",
+        "native_sha256": "1aa75cabc1b4441c810f722606709a1e84bbf95611e0a58ad1f845bc9586aeb8",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          3,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 9,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207780,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "3b020000",
+            "dependency": null
+          },
+          {
+            "offset": 19,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4206488,
+            "native_target": 4215892,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "5519bdff",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "SoundName"
+    }
+  ],
+  "accepted_count": 3,
+  "full_native_bytes": 66,
+  "indexed_bytes": 66,
+  "outside_index_bytes": 0,
+  "sources": {
+    "pascal-xsound-library/XSoundLibrary.pas": "7e1bfab299f752b39da142e60668fe0900764b70da9b3bd246a2bf3b2ffae521",
+    "pascal-xsound-library/Pilot.dpr": "5002e728879fc703662579de1a6415a2c4811046bf8395783e241d270473f452",
+    "pascal-xsound-library/ABI.dpr": "c61ac2dd567156c34c1d0074c338dfab2754ec2765115db57e494402a873c503"
+  },
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "bindings": {
+    "XSoundLibrary.TVolumeView.GetSource": 8600880,
+    "XSoundLibrary.TSourceView.GetSoundLibrary": 5329724,
+    "XSoundLibrary.TSourceView.SetSoundLibrary": 5329756,
+    "System.@LStrAsg": 4215892
+  },
+  "abi": "ABI.dpr passed; pointer and AnsiString 4 bytes, source SoundName at 0x3c",
+  "source_edit_completed": false,
+  "runtime_tested": false
+}
