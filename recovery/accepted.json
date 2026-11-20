@@ -354,6 +354,7 @@
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
+    "decomp/experiments/synedit-attribute-registry-20261121/proof.json": "decomp/experiments/synedit-attribute-registry-20261121/verify.py",
     "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json": "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/verify.py",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json": "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/verify.py",
     "decomp/experiments/synedit-buffer-io-20261121/proof.json": "decomp/experiments/synedit-buffer-io-20261121/verify.py",
@@ -997,6 +998,7 @@
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
+    "decomp/experiments/synedit-attribute-registry-20261121/proof.json",
     "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
     "decomp/experiments/synedit-buffer-io-20261121/proof.json",
@@ -229512,6 +229514,20 @@
       "va": 9052780
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-attribute-registry-20261121/proof.json",
+        "recovered/project.json:set631"
+      ],
+      "ranges": [
+        [
+          9053092,
+          9053273
+        ]
+      ],
+      "va": 9053092
+    },
+    {
       "indexed_ranges": [
         [
           9053344,
@@ -250323,10 +250339,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.84156252147796,
-    "full_proved_bytes": 1369223,
+    "full_proved_bytes": 1369404,
     "indexed_bytes": 1224127,
-    "outside_index_bytes": 145096,
-    "unique_bodies": 13543,
+    "outside_index_bytes": 145277,
+    "unique_bodies": 13544,
     "unique_indexed_bodies": 11935
   }
 }

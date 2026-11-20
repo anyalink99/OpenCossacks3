@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлено Pascal-тело сохранения атрибутов подсветки с проверенными нативными строками. [Доказательства](../decomp/experiments/synedit-attribute-registry-20261121/README.md).
+
 21 ноября 2026. Добавлено Pascal-тело ExecuteMouseDown с проверенным снятием флага повторного входа. [Доказательства](../decomp/experiments/synedit-mousedown-20261121/README.md).
 
 21 ноября 2026. Добавлено проверенное тело ConvertTabs1Ex со сверкой ранее принятого сканера табуляции. [Доказательства](../decomp/experiments/synedit-width-one-tabs-20261121/README.md).
