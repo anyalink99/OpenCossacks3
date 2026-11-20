@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Условия сохранения свойств VCL [Доказательства](../decomp/experiments/vcl-property-storage-selectors-20261120/README.md).
+
 20 ноября 2026. Перечисление окон и завершение WinHelp Viewer [Доказательства](../decomp/experiments/vcl-winhelp-window-enumeration-20261120/README.md).
 
 20 ноября 2026. Оконные обработчики VCL Forms [Доказательства](../decomp/experiments/vcl-form-window-callbacks-20261120/README.md).

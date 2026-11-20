@@ -514,6 +514,7 @@
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json": "decomp/experiments/vcl-pen-handle-owner-20261119/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-property-constants-20261119/proof.json": "decomp/experiments/vcl-property-constants-20261119/verify.py",
+    "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json": "decomp/experiments/vcl-property-storage-selectors-20261120/verify.py",
     "decomp/experiments/vcl-property-writes-and-identifiers-20261120/proof.json": "decomp/experiments/vcl-property-writes-and-identifiers-20261120/verify.py",
     "decomp/experiments/vcl-published-accessors-20261119/proof.json": "decomp/experiments/vcl-published-accessors-20261119/verify.py",
     "decomp/experiments/vcl-registry-data-contract-20261119/proof.json": "decomp/experiments/vcl-registry-data-contract-20261119/verify.py",
@@ -1070,6 +1071,7 @@
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-property-constants-20261119/proof.json",
+    "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json",
     "decomp/experiments/vcl-property-writes-and-identifiers-20261120/proof.json",
     "decomp/experiments/vcl-published-accessors-20261119/proof.json",
     "decomp/experiments/vcl-registry-data-contract-20261119/proof.json",
@@ -25683,6 +25685,20 @@
       "va": 4539984
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json",
+        "recovered/project.json:set544"
+      ],
+      "ranges": [
+        [
+          4540028,
+          4540034
+        ]
+      ],
+      "va": 4540028
+    },
+    {
       "indexed_ranges": [
         [
           4540036,
@@ -38774,6 +38790,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json",
+        "recovered/project.json:set544"
+      ],
+      "ranges": [
+        [
+          4667864,
+          4667870
+        ]
+      ],
+      "va": 4667864
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set415"
       ],
@@ -50151,6 +50181,20 @@
       "va": 4766796
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json",
+        "recovered/project.json:set544"
+      ],
+      "ranges": [
+        [
+          4766808,
+          4766814
+        ]
+      ],
+      "va": 4766808
+    },
+    {
       "indexed_ranges": [
         [
           4766816,
@@ -50225,6 +50269,20 @@
         ]
       ],
       "va": 4766932
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json",
+        "recovered/project.json:set544"
+      ],
+      "ranges": [
+        [
+          4766960,
+          4766966
+        ]
+      ],
+      "va": 4766960
     },
     {
       "indexed_ranges": [
@@ -239217,10 +239275,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.86013216079497,
-    "full_proved_bytes": 1310208,
+    "full_proved_bytes": 1310232,
     "indexed_bytes": 1194711,
-    "outside_index_bytes": 115497,
-    "unique_bodies": 12876,
+    "outside_index_bytes": 115521,
+    "unique_bodies": 12880,
     "unique_indexed_bodies": 11629
   }
 }
