@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Восстановлены четыре виртуальных метода Indy после сверки владельцев по VMT и таблице функций Winsock [Доказательства](../decomp/experiments/indy-virtual-socket-options-and-errors-20261120/README.md).
+
 20 ноября 2026. Восстановлены методы жизненного цикла и присваивания JPEG, обратный вызов прогресса и проверка ширины [Доказательства](../decomp/experiments/jpeg-ownership-and-image-size-20261120/README.md).
 
 20 ноября 2026. Подключены виртуальные методы отрисовки текста, событий и освобождения ресурсов SynEdit по проверенным VMT [Доказательства](../decomp/experiments/synedit-virtual-drawers-and-events-20261120/README.md).

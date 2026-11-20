@@ -1,0 +1,91 @@
+{
+  "bodies": [
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSTranslateSocketErrorMsg",
+      "compiled_va": 4302900,
+      "va": 5965640,
+      "size": 175,
+      "carrier": "fast-script-98ab",
+      "cls": "TIdStackWindows",
+      "vmt": 5961748,
+      "compiled_vmt": 4299008,
+      "width": 16,
+      "style": "vmt",
+      "slot": 104,
+      "native_bound": 5965815,
+      "native_chunks": [
+        {
+          "end": 5965801,
+          "start": 5965640
+        }
+      ],
+      "native_sha256": "2f837f8a7926a7f9537e3be8b30a454563262460e8c3a574b96a674adddb083b",
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSTranslateSocketErrorMsg(const AErr: integer): string;"
+    },
+    {
+      "symbol": "IdThread.TIdThread.TerminateAndWaitFor",
+      "compiled_va": 4309104,
+      "va": 5972040,
+      "size": 121,
+      "carrier": "fast-script-98ab",
+      "cls": "TIdThread",
+      "vmt": 5971952,
+      "compiled_vmt": 4309016,
+      "width": 104,
+      "style": "vmt",
+      "slot": 56,
+      "native_bound": 5972161,
+      "native_chunks": [],
+      "native_sha256": "8eeed95d827ad2b160d11263fce59c5e323da4892a7679ac242a29f6272d64a1",
+      "source_path": "pascal-fast-script-98ab/IdThread.pas",
+      "declaration": "procedure TIdThread.TerminateAndWaitFor;"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSSetSockOpt",
+      "compiled_va": 4300980,
+      "va": 5963720,
+      "size": 30,
+      "carrier": "fast-script-98ab",
+      "cls": "TIdStackWindows",
+      "vmt": 5961748,
+      "compiled_vmt": 4299008,
+      "width": 16,
+      "style": "vmt",
+      "slot": 92,
+      "native_bound": 5963750,
+      "native_chunks": [
+        {
+          "end": 5963750,
+          "start": 5963720
+        }
+      ],
+      "native_sha256": "1361d67c5fbf43a9acdfb5aa735e2ad6ca205ce135997f2a31412abc131a7759",
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSSetSockOpt(ASocket: TIdStackSocketHandle;"
+    },
+    {
+      "symbol": "IdStackWindows.TIdStackWindows.WSGetSockOpt",
+      "compiled_va": 4302608,
+      "va": 5965348,
+      "size": 30,
+      "carrier": "fast-script-98ab",
+      "cls": "TIdStackWindows",
+      "vmt": 5961748,
+      "compiled_vmt": 4299008,
+      "width": 16,
+      "style": "vmt",
+      "slot": 120,
+      "native_bound": 5965378,
+      "native_chunks": [
+        {
+          "end": 5965378,
+          "start": 5965348
+        }
+      ],
+      "native_sha256": "0b3203ee206f9e6c37be2cb134f958ca3f33ae36dea914d35e4ff2168b748788",
+      "source_path": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "declaration": "function TIdStackWindows.WSGetSockOpt(ASocket: TIdStackSocketHandle; Alevel, AOptname: Integer; AOptval: PChar; var AOptlen: Integer): Integer;"
+    }
+  ]
+}
