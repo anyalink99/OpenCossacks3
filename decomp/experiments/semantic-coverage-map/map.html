@@ -13,7 +13,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 </style>
 <main><header><h1>Карта восстановления Cossacks 3</h1><p class="meta" id="rev"></p></header>
 <div class="stats" id="stats"></div>
-<div class="bar"><h2>Распределение байтов EXE</h2><div class="tabs"><button id="area" aria-pressed="true">По назначению</button><button id="addr" aria-pressed="false">По адресу</button></div></div>
+<div class="bar"><h2>Распределение байтов EXE</h2><div class="tabs"><button id="area" aria-pressed="true">Назначение</button><button id="addr" aria-pressed="false">Адреса</button></div></div>
 <p class="hint" id="legend"></p><svg id="plot" role="group" aria-label="Интерактивная карта байтов"></svg><p id="detail" aria-live="polite"></p>
 <h2>Покрытие по категориям</h2><div class="scroll"><table><thead><tr><th>Назначение</th><th>Байт в EXE</th><th>Доля EXE</th><th>Из исходников, байт</th><th>Покрыто в категории</th></tr></thead><tbody id="rows"></tbody><tfoot id="total"></tfoot></table></div>
 <h2>Области только в памяти</h2><p class="memory" id="mem"></p>
@@ -26,6 +26,11 @@ const d=/*REPORT*/null, by=Object.fromEntries(d.rows.map(r=>[r[0],r])), $=s=>doc
 const num=n=>n.toLocaleString('ru-RU'), pct=(n,t)=>(100*n/t).toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+'%', hex=n=>'0x'+n.toString(16).toUpperCase();
 const ns='http://www.w3.org/2000/svg', svg=(tag,attrs,parent)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e};
 const box=(x,y,w,h,fill,parent)=>svg('rect',{x,y,width:w,height:h,fill},parent);
+function selectionOutline(x,y,w,h,parent){
+  const stroke=Math.min(4,w/4,h/4);
+  svg('rect',{x:x+stroke,y:y+stroke,width:w-2*stroke,height:h-2*stroke,fill:'none',
+    stroke:'#fff','stroke-width':stroke,'pointer-events':'none'},parent);
+}
 function label(x,y,str,parent,size){const t=svg('text',{x,y},parent);t.style.fontSize=size+'px';t.textContent=str;return t}
 const categoryNames=/*CATEGORY_NAMES*/null;
 const physicalTypes={
@@ -84,7 +89,8 @@ for(const v of ['Весь EXE',num(d.file),'100%',num(d.source),pct(d.source,d.f
 $('mem').textContent=d.memory.map(([name,va,n])=>name+' · '+num(n)+' байт · VA '+hex(va)).join('     /     ')+'     ·     0 байт в файле';
 $('foot').textContent='Engine API: '+num(d.callbacks)+' обработчиков и '+num(d.registrars)+' регистраторов. Адресов без установленных границ: '+num(d.unbounded)+'.';
 function tiles(rows,x,y,w,h){if(rows.length===1){const r=rows[0],g=svg('g',{},$('plot'));box(x,y,w,h,r[2],g);const sy=h*r[4]/r[3];box(x,y+h-sy,w,sy,'#000',g).setAttribute('opacity','.32');
-svg('rect',{x,y,width:w,height:h,fill:'none',stroke:'#fff','stroke-width':selected===r[0]?5:1.5},g);
+svg('rect',{x,y,width:w,height:h,fill:'none',stroke:'#fff','stroke-width':1.5},g);
+if(selected===r[0])selectionOutline(x,y,w,h,g);
 tileLabel(g,r,x,y,w,h);action(g,describe(r),()=>select(r[0]));return}
 const sum=rows.reduce((a,r)=>a+r[3],0);let cut=1,n=rows[0][3];while(cut<rows.length-1 && Math.abs(n+rows[cut][3]-sum/2)<Math.abs(n-sum/2))n+=rows[cut++][3];
 // Give groups of small tiles more room for horizontal captions.
@@ -105,7 +111,7 @@ else{
     let a=x;
     for(const [k,v] of parts){
       const width=cw*v/d.bucket,el=box(a,y,width,rh-1,by[k][2],g);
-      if(selected&&selected!==k)el.setAttribute('opacity','.25');
+      if(selected===k)selectionOutline(a,y,width,rh-1,g);
       const part=d.bin_details[i][k];
       const types=[...new Set(part.kinds.map(kind=>physicalTypes[kind] ?? kind))];
       const msg=categoryTitle(by[k])+' · '+types.join(', ')+' · '+coverage(part.source,v)+' | '+cellInfo;
