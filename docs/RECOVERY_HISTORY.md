@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Удалённая активация COM Delphi [Доказательства](../decomp/experiments/comobj-remote-activation-20261120/README.md).
+
 20 ноября 2026. Ошибки COM и преобразование ProgID Delphi [Доказательства](../decomp/experiments/comobj-hresult-and-progid-20261120/README.md).
 
 20 ноября 2026. Создание COM-объекта и преобразование идентификаторов Delphi [Доказательства](../decomp/experiments/comobj-activation-and-id-20261120/README.md).

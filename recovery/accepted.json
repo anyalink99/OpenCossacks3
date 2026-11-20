@@ -56,6 +56,7 @@
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json": "decomp/experiments/commctrl-listview-methods-20261118/verify.py",
     "decomp/experiments/comobj-activation-and-id-20261120/proof.json": "decomp/experiments/comobj-activation-and-id-20261120/verify.py",
     "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json": "decomp/experiments/comobj-hresult-and-progid-20261120/verify.py",
+    "decomp/experiments/comobj-remote-activation-20261120/proof.json": "decomp/experiments/comobj-remote-activation-20261120/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/contained-action-parenting-20261118/proof.json": "decomp/experiments/contained-action-parenting-20261118/verify.py",
@@ -620,6 +621,7 @@
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json",
     "decomp/experiments/comobj-activation-and-id-20261120/proof.json",
     "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json",
+    "decomp/experiments/comobj-remote-activation-20261120/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/contained-action-parenting-20261118/proof.json",
@@ -107802,6 +107804,25 @@
         ]
       ],
       "va": 6317904
+    },
+    {
+      "indexed_ranges": [
+        [
+          6317960,
+          6318284
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-remote-activation-20261120/proof.json",
+        "recovered/project.json:set552"
+      ],
+      "ranges": [
+        [
+          6317960,
+          6318298
+        ]
+      ],
+      "va": 6317960
     },
     {
       "indexed_ranges": [
@@ -239650,11 +239671,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.879383089477116,
-    "full_proved_bytes": 1312138,
-    "indexed_bytes": 1195288,
-    "outside_index_bytes": 116850,
-    "unique_bodies": 12903,
-    "unique_indexed_bodies": 11637
+    "byte_percentage": 39.89019296970765,
+    "full_proved_bytes": 1312476,
+    "indexed_bytes": 1195612,
+    "outside_index_bytes": 116864,
+    "unique_bodies": 12904,
+    "unique_indexed_bodies": 11638
   }
 }
