@@ -409,6 +409,7 @@
     "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json": "decomp/experiments/vcl-bitmap-dib-transfer-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-pixel-format-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json": "decomp/experiments/vcl-bitmap-set-format-20261119/verify.py",
+    "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json": "decomp/experiments/vcl-button-and-trackbar-state-20261120/verify.py",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json": "decomp/experiments/vcl-button-glyph-caller-20261119/verify.py",
     "decomp/experiments/vcl-click-20261118/proof.json": "decomp/experiments/vcl-click-20261118/verify.py",
     "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json": "decomp/experiments/vcl-clipboard-graphics-20261120/verify.py",
@@ -969,6 +970,7 @@
     "decomp/experiments/vcl-bitmap-dib-transfer-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-pixel-format-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-set-format-20261119/proof.json",
+    "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json",
     "decomp/experiments/vcl-button-glyph-caller-20261119/proof.json",
     "decomp/experiments/vcl-click-20261118/proof.json",
     "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
@@ -21208,6 +21210,20 @@
       "va": 4485976
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json",
+        "recovered/project.json:set548"
+      ],
+      "ranges": [
+        [
+          4486136,
+          4486228
+        ]
+      ],
+      "va": 4486136
+    },
+    {
       "indexed_ranges": [
         [
           4486228,
@@ -21418,6 +21434,20 @@
         ]
       ],
       "va": 4489696
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json",
+        "recovered/project.json:set548"
+      ],
+      "ranges": [
+        [
+          4489920,
+          4489974
+        ]
+      ],
+      "va": 4489920
     },
     {
       "indexed_ranges": [
@@ -21777,6 +21807,20 @@
         ]
       ],
       "va": 4492108
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json",
+        "recovered/project.json:set548"
+      ],
+      "ranges": [
+        [
+          4492136,
+          4492192
+        ]
+      ],
+      "va": 4492136
     },
     {
       "indexed_ranges": [],
@@ -24992,6 +25036,20 @@
         ]
       ],
       "va": 4536080
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-button-and-trackbar-state-20261120/proof.json",
+        "recovered/project.json:set548"
+      ],
+      "ranges": [
+        [
+          4536128,
+          4536202
+        ]
+      ],
+      "va": 4536128
     },
     {
       "indexed_ranges": [],
@@ -239412,10 +239470,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.86980767087785,
-    "full_proved_bytes": 1311434,
+    "full_proved_bytes": 1311710,
     "indexed_bytes": 1195001,
-    "outside_index_bytes": 116433,
-    "unique_bodies": 12889,
+    "outside_index_bytes": 116709,
+    "unique_bodies": 12893,
     "unique_indexed_bodies": 11630
   }
 }
