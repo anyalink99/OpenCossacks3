@@ -350,6 +350,7 @@
     "decomp/experiments/synedit-selection-primitives-20261120/proof.json": "decomp/experiments/synedit-selection-primitives-20261120/verify.py",
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
+    "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json": "decomp/experiments/synedit-virtual-drawers-and-events-20261120/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
     "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json": "decomp/experiments/sysutils-bool-and-exception-display-20261120/verify.py",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json": "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/verify.py",
@@ -943,6 +944,7 @@
     "decomp/experiments/synedit-selection-primitives-20261120/proof.json",
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
+    "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
     "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
@@ -225218,6 +225220,25 @@
     {
       "indexed_ranges": [
         [
+          9047112,
+          9047123
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9047112,
+          9047123
+        ]
+      ],
+      "va": 9047112
+    },
+    {
+      "indexed_ranges": [
+        [
           9047124,
           9047131
         ]
@@ -225232,6 +225253,124 @@
         ]
       ],
       "va": 9047124
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9047200,
+          9047227
+        ]
+      ],
+      "va": 9047200
+    },
+    {
+      "indexed_ranges": [
+        [
+          9047228,
+          9047258
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9047228,
+          9047258
+        ]
+      ],
+      "va": 9047228
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9047836,
+          9047887
+        ]
+      ],
+      "va": 9047836
+    },
+    {
+      "indexed_ranges": [
+        [
+          9047888,
+          9047917
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9047888,
+          9047917
+        ]
+      ],
+      "va": 9047888
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9047920,
+          9047999
+        ]
+      ],
+      "va": 9047920
+    },
+    {
+      "indexed_ranges": [
+        [
+          9048000,
+          9048046
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048000,
+          9048046
+        ]
+      ],
+      "va": 9048000
+    },
+    {
+      "indexed_ranges": [
+        [
+          9048048,
+          9048057
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048048,
+          9048057
+        ]
+      ],
+      "va": 9048048
     },
     {
       "indexed_ranges": [
@@ -225250,6 +225389,147 @@
         ]
       ],
       "va": 9048060
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048216,
+          9048281
+        ]
+      ],
+      "va": 9048216
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048284,
+          9048322
+        ]
+      ],
+      "va": 9048284
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048324,
+          9048342
+        ]
+      ],
+      "va": 9048324
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048344,
+          9048384
+        ]
+      ],
+      "va": 9048344
+    },
+    {
+      "indexed_ranges": [
+        [
+          9048384,
+          9048424
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048384,
+          9048424
+        ]
+      ],
+      "va": 9048384
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048424,
+          9048444
+        ]
+      ],
+      "va": 9048424
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048444,
+          9048459
+        ]
+      ],
+      "va": 9048444
+    },
+    {
+      "indexed_ranges": [
+        [
+          9048460,
+          9048488
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048460,
+          9048488
+        ]
+      ],
+      "va": 9048460
+    },
+    {
+      "indexed_ranges": [
+        [
+          9048672,
+          9048681
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9048672,
+          9048681
+        ]
+      ],
+      "va": 9048672
     },
     {
       "indexed_ranges": [
@@ -228480,6 +228760,20 @@
       "va": 9076400
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9078584,
+          9078669
+        ]
+      ],
+      "va": 9078584
+    },
+    {
       "indexed_ranges": [
         [
           9078672,
@@ -228572,6 +228866,20 @@
       "va": 9079328
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9079684,
+          9079717
+        ]
+      ],
+      "va": 9079684
+    },
+    {
       "indexed_ranges": [
         [
           9079720,
@@ -228607,6 +228915,20 @@
         ]
       ],
       "va": 9079736
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9080456,
+          9080509
+        ]
+      ],
+      "va": 9080456
     },
     {
       "indexed_ranges": [
@@ -231058,6 +231380,25 @@
     {
       "indexed_ranges": [
         [
+          9131800,
+          9131812
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9131800,
+          9131812
+        ]
+      ],
+      "va": 9131800
+    },
+    {
+      "indexed_ranges": [
+        [
           9131812,
           9131988
         ]
@@ -232448,6 +232789,20 @@
         ]
       ],
       "va": 9160828
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
+        "recovered/project.json:set581"
+      ],
+      "ranges": [
+        [
+          9160988,
+          9161017
+        ]
+      ],
+      "va": 9160988
     },
     {
       "indexed_ranges": [],
@@ -244032,11 +244387,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.362691500031026,
-    "full_proved_bytes": 1340062,
-    "indexed_bytes": 1209774,
-    "outside_index_bytes": 130288,
-    "unique_bodies": 13168,
-    "unique_indexed_bodies": 11751
+    "byte_percentage": 40.369831359195636,
+    "full_proved_bytes": 1340829,
+    "indexed_bytes": 1209988,
+    "outside_index_bytes": 130841,
+    "unique_bodies": 13190,
+    "unique_indexed_bodies": 11760
   }
 }
