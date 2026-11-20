@@ -456,6 +456,7 @@
     "decomp/experiments/vcl-grid-navigation-20261120/proof.json": "decomp/experiments/vcl-grid-navigation-20261120/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json": "decomp/experiments/vcl-help-clipboard-20261120/verify.py",
+    "decomp/experiments/vcl-help-manager-20261120/proof.json": "decomp/experiments/vcl-help-manager-20261120/verify.py",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json": "decomp/experiments/vcl-ime-edit-20261119/verify.py",
     "decomp/experiments/vcl-item-objects-20261120/proof.json": "decomp/experiments/vcl-item-objects-20261120/verify.py",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json": "decomp/experiments/vcl-jpeg-image-methods-20261119/verify.py",
@@ -988,6 +989,7 @@
     "decomp/experiments/vcl-grid-navigation-20261120/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json",
+    "decomp/experiments/vcl-help-manager-20261120/proof.json",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json",
     "decomp/experiments/vcl-item-objects-20261120/proof.json",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
@@ -17705,6 +17707,25 @@
     {
       "indexed_ranges": [
         [
+          4437272,
+          4437529
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4437272,
+          4437543
+        ]
+      ],
+      "va": 4437272
+    },
+    {
+      "indexed_ranges": [
+        [
           4437624,
           4437669
         ]
@@ -17720,6 +17741,114 @@
         ]
       ],
       "va": 4437624
+    },
+    {
+      "indexed_ranges": [
+        [
+          4438088,
+          4438317
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4438088,
+          4438335
+        ]
+      ],
+      "va": 4438088
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4438352,
+          4438883
+        ]
+      ],
+      "va": 4438352
+    },
+    {
+      "indexed_ranges": [
+        [
+          4438884,
+          4439127
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4438884,
+          4439141
+        ]
+      ],
+      "va": 4438884
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4439168,
+          4439401
+        ]
+      ],
+      "va": 4439168
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4439420,
+          4439510
+        ]
+      ],
+      "va": 4439420
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4439512,
+          4439678
+        ]
+      ],
+      "va": 4439512
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-manager-20261120/proof.json",
+        "recovered/project.json:set520"
+      ],
+      "ranges": [
+        [
+          4439684,
+          4439703
+        ]
+      ],
+      "va": 4439684
     },
     {
       "indexed_ranges": [
@@ -236228,11 +236357,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.69738340843531,
-    "full_proved_bytes": 1292593,
-    "indexed_bytes": 1189833,
-    "outside_index_bytes": 102760,
-    "unique_bodies": 12676,
-    "unique_indexed_bodies": 11601
+    "byte_percentage": 39.721705638954006,
+    "full_proved_bytes": 1294407,
+    "indexed_bytes": 1190562,
+    "outside_index_bytes": 103845,
+    "unique_bodies": 12684,
+    "unique_indexed_bodies": 11604
   }
 }
