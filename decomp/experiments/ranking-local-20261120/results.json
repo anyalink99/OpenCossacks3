@@ -1,0 +1,360 @@
+{
+  "forecast_sha256": "d1c0dae64cf909b61f950153c7b94c1dc367c67d7bd4c1f25557df1326d56d52",
+  "samples": [
+    {
+      "rep": 1,
+      "policy": "size",
+      "producer_receipt_sha256": "a29ebc70fa4d99ed565b8e895869cf63a2e9583ed81927cbb0812377364eaba0",
+      "setup_seconds": 2.6957012999919243,
+      "fresh_compile_seconds": 0.6648447000188753,
+      "first_attempt_bytes": 0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "attempts": 2,
+      "strict_bytes": 0,
+      "seconds": 2.9291846999840345,
+      "bytes_per_hour": 0.0,
+      "observations": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "va": 4693924,
+          "forecast_bytes": 342,
+          "strict_bytes": 0,
+          "verdict": "regex62_unregistered_segment",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 2.846125399984885,
+          "remaining": [
+            [
+              5002760,
+              9420404
+            ],
+            [
+              5002776,
+              9420424
+            ]
+          ],
+          "witnesses": []
+        },
+        {
+          "symbol": "Controls.InitWndProc",
+          "va": 4753580,
+          "forecast_bytes": 183,
+          "strict_bytes": 0,
+          "verdict": "Unresolved Pascal implementation",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 2.9291846999840345,
+          "remaining": [],
+          "witnesses": [
+            {
+              "compiled": 5001784,
+              "native": 9387604,
+              "evidence": "decomp/recovered/project-manifest/layers/0434-pascal-vcl-142.json#/functions/1/link_proof/patches/25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rep": 1,
+      "policy": "ready",
+      "producer_receipt_sha256": "a29ebc70fa4d99ed565b8e895869cf63a2e9583ed81927cbb0812377364eaba0",
+      "setup_seconds": 2.6957012999919243,
+      "fresh_compile_seconds": 0.6648447000188753,
+      "first_attempt_bytes": 0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "attempts": 2,
+      "strict_bytes": 0,
+      "seconds": 2.9515114999958314,
+      "bytes_per_hour": 0.0,
+      "observations": [
+        {
+          "symbol": "Controls.InitWndProc",
+          "va": 4753580,
+          "forecast_bytes": 183,
+          "strict_bytes": 0,
+          "verdict": "Unresolved Pascal implementation",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 2.7947769000020344,
+          "remaining": [],
+          "witnesses": [
+            {
+              "compiled": 5001784,
+              "native": 9387604,
+              "evidence": "decomp/recovered/project-manifest/layers/0434-pascal-vcl-142.json#/functions/1/link_proof/patches/25"
+            }
+          ]
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "va": 4693924,
+          "forecast_bytes": 342,
+          "strict_bytes": 0,
+          "verdict": "regex62_unregistered_segment",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 2.9515114999958314,
+          "remaining": [
+            [
+              5002760,
+              9420404
+            ],
+            [
+              5002776,
+              9420424
+            ]
+          ],
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "rep": 1,
+      "policy": "screened",
+      "producer_receipt_sha256": "a29ebc70fa4d99ed565b8e895869cf63a2e9583ed81927cbb0812377364eaba0",
+      "setup_seconds": 2.6957012999919243,
+      "fresh_compile_seconds": 0.6648447000188753,
+      "first_attempt_bytes": 0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "attempts": 1,
+      "strict_bytes": 0,
+      "seconds": 3.3646651999733876,
+      "bytes_per_hour": 0.0,
+      "observations": [
+        {
+          "symbol": "Controls.InitWndProc",
+          "va": 4753580,
+          "forecast_bytes": 183,
+          "strict_bytes": 0,
+          "verdict": "inline_asm",
+          "proof_sha256": null,
+          "attempts": 0,
+          "seconds": 2.8207503999583423
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "va": 4693924,
+          "forecast_bytes": 342,
+          "strict_bytes": 0,
+          "verdict": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 3.3646651999733876,
+          "remaining": [
+            [
+              5002760,
+              9420404
+            ],
+            [
+              5002776,
+              9420424
+            ]
+          ],
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "policy": "screened",
+      "producer_receipt_sha256": "ca6c7360746c7e68716f0966e3c7b6cc72ce6328c8a4e0873cfe55b2b83124ce",
+      "setup_seconds": 3.716700099990703,
+      "fresh_compile_seconds": 0.8735832999809645,
+      "first_attempt_bytes": 0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "attempts": 1,
+      "strict_bytes": 0,
+      "seconds": 4.573609899991425,
+      "bytes_per_hour": 0.0,
+      "observations": [
+        {
+          "symbol": "Controls.InitWndProc",
+          "va": 4753580,
+          "forecast_bytes": 183,
+          "strict_bytes": 0,
+          "verdict": "inline_asm",
+          "proof_sha256": null,
+          "attempts": 0,
+          "seconds": 3.833067499974277
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "va": 4693924,
+          "forecast_bytes": 342,
+          "strict_bytes": 0,
+          "verdict": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 4.573609899991425,
+          "remaining": [
+            [
+              5002760,
+              9420404
+            ],
+            [
+              5002776,
+              9420424
+            ]
+          ],
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "policy": "ready",
+      "producer_receipt_sha256": "ca6c7360746c7e68716f0966e3c7b6cc72ce6328c8a4e0873cfe55b2b83124ce",
+      "setup_seconds": 3.716700099990703,
+      "fresh_compile_seconds": 0.8735832999809645,
+      "first_attempt_bytes": 0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "attempts": 2,
+      "strict_bytes": 0,
+      "seconds": 4.013478100008797,
+      "bytes_per_hour": 0.0,
+      "observations": [
+        {
+          "symbol": "Controls.InitWndProc",
+          "va": 4753580,
+          "forecast_bytes": 183,
+          "strict_bytes": 0,
+          "verdict": "Unresolved Pascal implementation",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 3.8567023999930825,
+          "remaining": [],
+          "witnesses": [
+            {
+              "compiled": 5001784,
+              "native": 9387604,
+              "evidence": "decomp/recovered/project-manifest/layers/0434-pascal-vcl-142.json#/functions/1/link_proof/patches/25"
+            }
+          ]
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "va": 4693924,
+          "forecast_bytes": 342,
+          "strict_bytes": 0,
+          "verdict": "regex62_unregistered_segment",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 4.013478100008797,
+          "remaining": [
+            [
+              5002760,
+              9420404
+            ],
+            [
+              5002776,
+              9420424
+            ]
+          ],
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "rep": 2,
+      "policy": "size",
+      "producer_receipt_sha256": "ca6c7360746c7e68716f0966e3c7b6cc72ce6328c8a4e0873cfe55b2b83124ce",
+      "setup_seconds": 3.716700099990703,
+      "fresh_compile_seconds": 0.8735832999809645,
+      "first_attempt_bytes": 0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "attempts": 2,
+      "strict_bytes": 0,
+      "seconds": 3.988340900017647,
+      "bytes_per_hour": 0.0,
+      "observations": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "va": 4693924,
+          "forecast_bytes": 342,
+          "strict_bytes": 0,
+          "verdict": "regex62_unregistered_segment",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 3.8778936000016984,
+          "remaining": [
+            [
+              5002760,
+              9420404
+            ],
+            [
+              5002776,
+              9420424
+            ]
+          ],
+          "witnesses": []
+        },
+        {
+          "symbol": "Controls.InitWndProc",
+          "va": 4753580,
+          "forecast_bytes": 183,
+          "strict_bytes": 0,
+          "verdict": "Unresolved Pascal implementation",
+          "proof_sha256": null,
+          "attempts": 1,
+          "seconds": 3.988340900017647,
+          "remaining": [],
+          "witnesses": [
+            {
+              "compiled": 5001784,
+              "native": 9387604,
+              "evidence": "decomp/recovered/project-manifest/layers/0434-pascal-vcl-142.json#/functions/1/link_proof/patches/25"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "median": {
+    "size": {
+      "first_attempt_bytes": 0.0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "strict_bytes": 0.0,
+      "seconds": 3.458762800000841,
+      "bytes_per_hour": 0.0,
+      "setup_seconds": 3.2062006999913137,
+      "fresh_compile_seconds": 0.7692139999999199,
+      "attempts": 2.0
+    },
+    "ready": {
+      "first_attempt_bytes": 0.0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "strict_bytes": 0.0,
+      "seconds": 3.482494800002314,
+      "bytes_per_hour": 0.0,
+      "setup_seconds": 3.2062006999913137,
+      "fresh_compile_seconds": 0.7692139999999199,
+      "attempts": 2.0
+    },
+    "screened": {
+      "first_attempt_bytes": 0.0,
+      "first_accepted_seconds": null,
+      "attempts_to_first": null,
+      "strict_bytes": 0.0,
+      "seconds": 3.969137549982406,
+      "bytes_per_hour": 0.0,
+      "setup_seconds": 3.2062006999913137,
+      "fresh_compile_seconds": 0.7692139999999199,
+      "attempts": 1.0
+    }
+  },
+  "preflight_routes": {
+    "Controls.InitWndProc": "inline_asm",
+    "Forms.TScreen.Create": "constructor_profile"
+  },
+  "source_preflight_seconds": 0.11265219998313114,
+  "new_ledger_bytes": 0
+}

@@ -1,0 +1,674 @@
+{
+  "selection": {
+    "head": "2764a53aebbda33c70a9fd5c4a835a4d8ec9014b",
+    "remote_main": "af92e6e83710945ec5d4b0f55d719de91d842a8d",
+    "coordination": "d5128eb0fbaae2f243de2fce2df8c5c78207d407",
+    "archive": "decomp/experiments/official-vcl-142/excluded.json"
+  },
+  "input_sha256": {
+    "decomp/experiments/official-vcl-142/excluded.json": "3bf34c3cbe009fd8868590fb3fb6886cad74b2920f3fe1347ab028dd28fc2679",
+    "decomp/game/cossacks.exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "decomp/experiments/official-vcl-142/proof.json": "707f8858928c9408eb78b525ddb2bfe4dfbe3616be68eb06b129cce8d202bd82",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map": "d2ddf98c49c59e6730279db1717657346190bc842825cdf3ada7862c15f6eafb",
+    "decomp/recovered/project-manifest.json": "f1eec26aa280cbdc87b6ac08e7a1227f5476db74f0a2b5748c0d63bc3ef7fe7e",
+    "decomp/recovered/project-manifest/layers/0227-pascal-vcl-142.json": "9e6a062688cf32ae454565b9aa0067403b323d460320a4baefa7de76f9478502",
+    "decomp/recovered/project-manifest/layers/0239-pascal-vcl-142.json": "575ffbb116718ecbbb1cd1e29eee3e15218fb852ab5631f04e68456b978cd015",
+    "decomp/recovered/project-manifest/layers/0240-pascal-vcl-142.json": "8b01e527e183b9df174996a97726469872f0db0262f3c25720c11a019ebff2dd",
+    "decomp/recovered/project-manifest/layers/0241-pascal-vcl-142.json": "177d1d68943edf697330c30fbc9307381ce9f9d06c6782d74c2c95a71ef83af8",
+    "decomp/recovered/project-manifest/layers/0244-pascal-vcl-142.json": "628ab3fa65403a2a2e67a261d44237610a13f5cdc32b8c46f263819e93c62c93",
+    "decomp/recovered/project-manifest/layers/0245-pascal-vcl-142.json": "ae53a32fa09c15ef1b50debad2f132e6a493253415299f601960a8816860393a",
+    "decomp/recovered/project-manifest/layers/0324-pascal-vcl-142.json": "3c9cce81a72b0d58fb318ea8fdda1fe3c74ca0214d0375a925359b0da05d8928",
+    "decomp/recovered/project-manifest/layers/0325-pascal-vcl-142.json": "dd9f4c2157c0e7503e08adf26e14fa8d616d0f6cc5f18ed85ee96249515aac60",
+    "decomp/recovered/project-manifest/layers/0333-pascal-vcl-142.json": "8e287da7b31202be127114c9c6dd27961e0509f06d98653cba2e5adb99ec3caa",
+    "decomp/recovered/project-manifest/layers/0334-pascal-vcl-142.json": "e7e08c8fb894ec18fdfbed17bd02166eaf2369f3d89733d8d5a9e1e9518730fe",
+    "decomp/recovered/project-manifest/layers/0335-pascal-vcl-142.json": "fbc898a3fabbef5fec6bd7b1ba2657fd99bd559b99ad881432db5c1580cfddfa",
+    "decomp/recovered/project-manifest/layers/0336-pascal-vcl-142.json": "52d65b428fa69bf1fdb5ebb37d53de7cba4f0ced985a4615356291a0edda80d2",
+    "decomp/recovered/project-manifest/layers/0337-pascal-vcl-142.json": "041e520060a411eaa1a96bee97a6c3e18084750961bf80cb76ada9af2b4064e4",
+    "decomp/recovered/project-manifest/layers/0338-pascal-vcl-142.json": "62dd1e69a3ea1be4d0fd934340d2f94750fb9b6c47b733676c977ccf393dd596",
+    "decomp/recovered/project-manifest/layers/0339-pascal-vcl-142.json": "e9a0a08d106a4ee66d29e40d7d476c5c094842afd6ffda05b47ecedd7cdef012",
+    "decomp/recovered/project-manifest/layers/0340-pascal-vcl-142.json": "2f3670a5167d486955cefddd92c80773e00f30afa4fa21f4e5039564b884e877",
+    "decomp/recovered/project-manifest/layers/0341-pascal-vcl-142.json": "e90728feab3a3b992c3562520df830f88bd9d1a5d79dfb1887f2457030e6543c",
+    "decomp/recovered/project-manifest/layers/0342-pascal-vcl-142.json": "763cc4acbd366d111f666352324e4f3a8852c1c130b457a6454e233e29b8cb67",
+    "decomp/recovered/project-manifest/layers/0343-pascal-vcl-142.json": "4993cdb44d9ed0167877a942beb05698d68a5c3095a4724a090fd3c83286a99a",
+    "decomp/recovered/project-manifest/layers/0344-pascal-vcl-142.json": "0d8edfb08f5e036c03fe6622333a7d010c01a693ad95661a27ee4f455c7857ae",
+    "decomp/recovered/project-manifest/layers/0345-pascal-vcl-142.json": "68762cfadcb49ad944b19c5b68dc93301d59f368d0008657b755ce0cdc79a714",
+    "decomp/recovered/project-manifest/layers/0346-pascal-vcl-142.json": "d9c3e78b5b36b66e0b0012a49218b90ee13ff96f24573e3c1971a3a4c4aa5b80",
+    "decomp/recovered/project-manifest/layers/0350-pascal-vcl-142.json": "5e6de6b0c9202e5d3e0d32bb3c91126df7b1aabcbacf959016e6e72514759bfe",
+    "decomp/recovered/project-manifest/layers/0352-pascal-vcl-142.json": "1c943642817b05fb76e452f1531615a44cfbcc89ad9013a81955174574131c1a",
+    "decomp/recovered/project-manifest/layers/0353-pascal-vcl-142.json": "19e2dace8a0d8db4972558efc78f0c2c0b58ec43d2bc97624b4a4ff44eb2a52a",
+    "decomp/recovered/project-manifest/layers/0358-pascal-vcl-142.json": "d9a791ec965dc1cd7037d084d31052eba325d264dfe56ba7ff38ccbff8ff2e07",
+    "decomp/recovered/project-manifest/layers/0363-pascal-vcl-142.json": "533cc70e8f8aafee0025e668627d62f02c93914905c0ac9586796de9ac72dccd",
+    "decomp/recovered/project-manifest/layers/0364-pascal-vcl-142.json": "fa67b07fd7a9e01982517aaf78cd2da56194de0dfa81cdf541d2fa55f616c544",
+    "decomp/recovered/project-manifest/layers/0367-pascal-vcl-142.json": "399498e598d6fc136811712903dcfefeed21cdfbd44f910001212bfd4f403dd3",
+    "decomp/recovered/project-manifest/layers/0369-pascal-vcl-142.json": "7a0dbb7960485fe75924a55010497c2f7299c1113fc6b0e4169900e223956f09",
+    "decomp/recovered/project-manifest/layers/0371-pascal-vcl-142.json": "5b866da605ec81ff5900f97142c39982b1f8d056ae9a891f504a14687f550342",
+    "decomp/recovered/project-manifest/layers/0375-pascal-vcl-142.json": "ba1d81c852e108751ab686f74e5b408e818bd938c867e7a0f3bfb61c94891dbd",
+    "decomp/recovered/project-manifest/layers/0376-pascal-vcl-142.json": "4ca4f3f56d6824efed20338733c37ad46a799e72cfd7a973067d47e7c745b9cf",
+    "decomp/recovered/project-manifest/layers/0377-pascal-vcl-142.json": "2dc8ec7c9cf8e36a815ff372465c131f533cf0a6ae2d9a67928e2f7e9b3c5199",
+    "decomp/recovered/project-manifest/layers/0378-pascal-vcl-142.json": "903d42a75d92b9bb268ad0c0fc0bc553c37e62a0cea085440a0b933f9bb8afb6",
+    "decomp/recovered/project-manifest/layers/0379-pascal-vcl-142.json": "aab97a3b7f0c88473b4585849504275ccc117c51137dbfdbc317b22a2ee75474",
+    "decomp/recovered/project-manifest/layers/0380-pascal-vcl-142.json": "08a2cfafee83f6912b0dad8d09778db2dc7f7bbceb79357934621775556969da",
+    "decomp/recovered/project-manifest/layers/0381-pascal-vcl-142.json": "156a2c240fb6ab8ba5a15c8b3d8df43652f8e156e10d002a414a1e039ca12349",
+    "decomp/recovered/project-manifest/layers/0382-pascal-vcl-142.json": "4de1e7a6716dc8de86fc6db2e957d2cf4d624ec3461481b885763a049db80bab",
+    "decomp/recovered/project-manifest/layers/0383-pascal-vcl-142.json": "3c10866b40ad2817614134efecc247ae3cb8a53a3db834adf1c9365a388dc68e",
+    "decomp/recovered/project-manifest/layers/0384-pascal-vcl-142.json": "ef82584c296848153083682834e1e81c3d802f6f78d00470bcdee19c0f970bde",
+    "decomp/recovered/project-manifest/layers/0385-pascal-vcl-142.json": "070eb8e7f7714afc81289468d43bf9cd52e48fd56fcd75e0da6ac5addc0cf401",
+    "decomp/recovered/project-manifest/layers/0386-pascal-vcl-142.json": "cdeff5df0acdecc90dae42bbdbd1a8b077e500f2d6c31b2f74b4e0a8146d853c",
+    "decomp/recovered/project-manifest/layers/0387-pascal-vcl-142.json": "431a653b91900e47fbc8f6ed90c55cf2b4b5a79884fb6a2fcb93188967c09cf2",
+    "decomp/recovered/project-manifest/layers/0388-pascal-vcl-142.json": "ef37d7683f21cbfe26dd79fc6302a06d6ec305ad88765a1a990d813089224c82",
+    "decomp/recovered/project-manifest/layers/0389-pascal-vcl-142.json": "206df4d7992bacde9c97f6c58078ffcf16825a85554e4f5359f676b5d7a1ff03",
+    "decomp/recovered/project-manifest/layers/0390-pascal-vcl-142.json": "564f0dbeb9fc00edc410b2666b96589e73c4c0e167035cf5dd066e561bf8d169",
+    "decomp/recovered/project-manifest/layers/0391-pascal-vcl-142.json": "d8a5e521087ebc83a6763b935617b0ebe9b2468e5ea74b9646b2b4c794631201",
+    "decomp/recovered/project-manifest/layers/0392-pascal-vcl-142.json": "d742d60a412750b9d10b9fc886414212688cff31eb7802499c136a6f614ad2a2",
+    "decomp/recovered/project-manifest/layers/0393-pascal-vcl-142.json": "90a7e5bdac82e357c8af7c810fd00d633a2e2676c616559d5e6750999bc5a30b",
+    "decomp/recovered/project-manifest/layers/0394-pascal-vcl-142.json": "7909c3f6c9e12adac6cf1aeb7b2a891f7aa6a6ab49fc22d1fa543448ef558e15",
+    "decomp/recovered/project-manifest/layers/0395-pascal-vcl-142.json": "1912e4f5996eb5e25a9bb4fe8963ed79776679afaf55a37ccedb339f3decac44",
+    "decomp/recovered/project-manifest/layers/0396-pascal-vcl-142.json": "3ef9a4c54040d0bb8fb9f8dd9d6ac4cb97d84ffeacd3ec3896d8e93018b607b8",
+    "decomp/recovered/project-manifest/layers/0397-pascal-vcl-142.json": "15c85edc630f7504e780fe07165cb61d726d737300f3e3381978a4cc686bec1d",
+    "decomp/recovered/project-manifest/layers/0398-pascal-vcl-142.json": "96cb67357e220e2086d6ccac2120a06bdfb67ff15b2bff924710c09e17f606f2",
+    "decomp/recovered/project-manifest/layers/0400-pascal-vcl-142.json": "840a963cb873885a8ceceddb3e425af0ee4c41e2e27d578684bfa581192b5df7",
+    "decomp/recovered/project-manifest/layers/0401-pascal-vcl-142.json": "f50601618da78cf8ac92050c6d1273af8e0346252718a3dcef6d91934a2cfd8b",
+    "decomp/recovered/project-manifest/layers/0403-pascal-vcl-142.json": "fae49e3ba27f816f322d6d6cf400b0412c65f137bc3dcbb31cca76113c68c08b",
+    "decomp/recovered/project-manifest/layers/0405-pascal-vcl-142.json": "07919b1105e332bdf8b5ad4132bae8942537ff85cc9a5a3a27278fc96813945f",
+    "decomp/recovered/project-manifest/layers/0406-pascal-vcl-142.json": "ad1c1c2b827e1c4e5819c04f0727262b3b45ba3bfaeb01c85c205b9f0970ace7",
+    "decomp/recovered/project-manifest/layers/0407-pascal-vcl-142.json": "0bd2ce82ae0bc7788a223a9a56d344a79988d01842971e496aed80efef06cd69",
+    "decomp/recovered/project-manifest/layers/0408-pascal-vcl-142.json": "77319f5a1eed4a15b0b3a9a22adc100066ffdace64f0b6c973687eb9d2cf3dce",
+    "decomp/recovered/project-manifest/layers/0411-pascal-vcl-142.json": "e3a1cbf90118104a6697c3150adc5eb7954b26f5385938bffd6198b152d9c376",
+    "decomp/recovered/project-manifest/layers/0412-pascal-vcl-142.json": "b5036e55acac971e9038bfe32e1facb8c38ee35f275cf7ad15ff80c3fae47810",
+    "decomp/recovered/project-manifest/layers/0413-pascal-vcl-142.json": "a05affca3109d60beaf138fa2a9bd2ec66e53d487e7c9043c23f500a49b02149",
+    "decomp/recovered/project-manifest/layers/0414-pascal-vcl-142.json": "05bf8516a0914505388dcab4705ebd00f82ce5c1afbf620240d693193d055be5",
+    "decomp/recovered/project-manifest/layers/0415-pascal-vcl-142.json": "d36084744932333283080f4b09433075aac9fa1167a2f7580f739014423967d5",
+    "decomp/recovered/project-manifest/layers/0416-pascal-vcl-142.json": "281b418963580c5a0c29508c017f5bec70afe2edeac8cae95f599ca1ad658235",
+    "decomp/recovered/project-manifest/layers/0417-pascal-vcl-142.json": "66a6a079a6c82a9ded45e09d26bbcbf9711dd1970bad8d99986ccf6fca078588",
+    "decomp/recovered/project-manifest/layers/0419-pascal-vcl-142.json": "4ae40e2448e5dcc5290dabae4201cf4e6b680283dd32593bfdfeae9490a6ec4a",
+    "decomp/recovered/project-manifest/layers/0423-pascal-vcl-142.json": "6fd0695ae3ae1817fe19536863359e32d266fc684bdb6542a388aa8ce98f05ef",
+    "decomp/recovered/project-manifest/layers/0424-pascal-vcl-142.json": "9a6e1fece9d53f5d4f87c4ab5caf9be1667c90acbf9755fe514ac1dfce824709",
+    "decomp/recovered/project-manifest/layers/0428-pascal-vcl-142.json": "c9f4961b62267a389e8881180a74edfb83e886eac2fed318e75aaf5f6dc89a50",
+    "decomp/recovered/project-manifest/layers/0430-pascal-vcl-142.json": "c08b5de564cc5b72d4f2bf05220300872e80225bf47e0946ffb5e0da67f44a11",
+    "decomp/recovered/project-manifest/layers/0432-pascal-vcl-142.json": "5a0c05dd679ef667620bc7a787206bbf7142e0673d2acd68861e69db9c3fa6aa",
+    "decomp/recovered/project-manifest/layers/0433-pascal-vcl-142.json": "d2ed8f99bad0a74db558a33c6b610165dc030c6d0928ddb163972c4843c5a2ef",
+    "decomp/recovered/project-manifest/layers/0434-pascal-vcl-142.json": "774d311372c45d75be453841c5fa9e3798befd8dfd3f7416f7cba12ce52516cc",
+    "decomp/recovered/project-manifest/layers/0435-pascal-vcl-142.json": "56067a37bce4f97cc943792309dfb0ddd413aac295a4f3fc78a16ba33280c290",
+    "decomp/recovered/project-manifest/layers/0436-pascal-vcl-142.json": "5c271888cc12eb32ecd60e03ad5c5a1e32b6479849d363ba1ab08e0e85b2d0cc",
+    "decomp/recovered/project-manifest/layers/0437-pascal-vcl-142.json": "bebde032e61119295b3c85cca86b28cf6077db17b832e83e8c3471eb1d5dedcf",
+    "decomp/recovered/project-manifest/layers/0438-pascal-vcl-142.json": "3d36652254286b781d570ef8cbbbcdb2af9dacd3512f2f0291588f3b506af40b",
+    "decomp/recovered/project-manifest/layers/0439-pascal-vcl-142.json": "daba925e4612ce2579ca8fbebae8f968b7fef23c05ba19d1649695097ee27cea",
+    "decomp/recovered/project-manifest/layers/0442-pascal-vcl-142.json": "ba089f8ce0e5430e9b2bebe7df3e3f11e975c1763395bb12d98e1cd99c0d2300",
+    "decomp/recovered/project-manifest/layers/0444-pascal-vcl-142.json": "ba4f34249ead11c6070a3d7261d5e643af22ab6af03f92c6e42e3bae017fafc9",
+    "decomp/recovered/project-manifest/layers/0456-pascal-vcl-142.json": "85f1e9e6c079fa8ab37913e2ea28b6dfa9a7ddd6b4d3f0ffb56864c6879cfd55",
+    "decomp/recovered/project-manifest/layers/0457-pascal-vcl-142.json": "8c1aca741388634ab052bebdbb118b813758560044c6102c1702da3949e6bc91",
+    "decomp/recovered/project-manifest/layers/0465-pascal-vcl-142.json": "860c9ab1af3ed2172ca1aabe5c98dd0561d7bed5ce2cc640631db6f15009f8a8",
+    "decomp/recovered/project-manifest/layers/0466-pascal-vcl-142.json": "4d22fe2fbc78a6f5c0b2a2334979eb8ab9fe9b51eb87754a55e9fd56c259f26a",
+    "decomp/recovered/project-manifest/layers/0467-pascal-vcl-142.json": "210fa25e9501ec807d412a7fb43278a0928f583634b442613baabfaec5b9170b",
+    "decomp/recovered/project-manifest/layers/0468-pascal-vcl-142.json": "fc322dfd2f04ce7a31db0e398ebf87a58b38db230a361833afbcb1b3cdba0243",
+    "decomp/recovered/project-manifest/layers/0470-pascal-vcl-142.json": "6c793e2b10eba8135e56f7d1d988ac890609f16f357c12fdab8db65bbc3ea6ef",
+    "decomp/recovered/project-manifest/layers/0471-pascal-vcl-142.json": "c25c1a04d1994fc590c24870c107c1aa180fb93abb06855a22ef383a39f55bd9",
+    "decomp/recovered/project-manifest/layers/0484-pascal-vcl-142.json": "a8484449ba92ef6c5557dcd4255cdb81c5c1c7ffc12ed09056c783e060043f1b",
+    "decomp/recovered/project-manifest/layers/0485-pascal-vcl-142.json": "6b4fe366e3c198bd7f17834e1e7f7fdc9bb83633f0ec03f86544db07fa4bc274",
+    "decomp/recovered/project-manifest/layers/0487-pascal-vcl-142.json": "01e7c1e88d80724fe8cbbc7609cfe56124a87f1cb3b238e7237df55d0dff8459",
+    "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97"
+  },
+  "options": [
+    {
+      "rank": 2,
+      "storage": 9387604,
+      "bodies": [
+        {
+          "va": 4753580,
+          "symbol": "Controls.InitWndProc",
+          "size": 183,
+          "bindings": [
+            {
+              "compiled": 4221956,
+              "native": 4229924,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.GetWindowLong"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222460,
+              "native": 4230580,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.SetProp"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222508,
+              "native": 4230628,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.SetWindowLong"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5001784,
+              "native": 9387604,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4753589,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4753603,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4753674,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4753697,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4753732,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4753738,
+                  "effect": "write",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "compiled": 5008256,
+              "native": 9437308,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4753705,
+                  "effect": "read",
+                  "access_bytes": 2,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "compiled": 5008258,
+              "native": 9437310,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4753682,
+                  "effect": "read",
+                  "access_bytes": 2,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            }
+          ],
+          "open_count": 0,
+          "blocked": false,
+          "unmatched_offsets": [],
+          "differing_observations": false,
+          "conflicting_compiled_targets": []
+        }
+      ],
+      "score": {
+        "size": 183,
+        "ready": 183,
+        "last": 0,
+        "expected_bytes": 183.0,
+        "work_units": 2,
+        "estimated_seconds": 2,
+        "bytes_min": 5490.0
+      }
+    },
+    {
+      "rank": 1,
+      "storage": 9420404,
+      "bodies": [
+        {
+          "va": 4693924,
+          "symbol": "Forms.TScreen.Create",
+          "size": 342,
+          "bindings": [
+            {
+              "compiled": 4207088,
+              "native": 4212036,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "System.TObject.Create"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4208004,
+              "native": 4212972,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "System.@ClassCreate"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4208092,
+              "native": 4213060,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "System.@AfterConstruction"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4220788,
+              "native": 4228556,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.GetDeviceCaps"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221660,
+              "native": 4229612,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.GetDC"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4221740,
+              "native": 4229700,
+              "statuses": [
+                "native_only"
+              ],
+              "names": [
+                "Windows.GetKeyboardLayout"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4222308,
+              "native": 4230396,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Windows.ReleaseDC"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4285968,
+              "native": 4334420,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "TList.cell"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4694004,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4694019,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4694034,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4694049,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4694064,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "compiled": 4331492,
+              "native": 4383680,
+              "statuses": [
+                "native_only"
+              ],
+              "names": [
+                "Classes.TComponent.Create"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4338516,
+              "native": 4390624,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "TFont.cell"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4694130,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4694148,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                },
+                {
+                  "field_va": 4694166,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "compiled": 4344860,
+              "native": 4396664,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Graphics.TFont.Create"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4784824,
+              "native": 4679544,
+              "statuses": [
+                "native_only"
+              ],
+              "names": [
+                "Forms.EnumMonitorsProc"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4694109,
+                  "effect": "address",
+                  "access_bytes": null
+                }
+              ]
+            },
+            {
+              "compiled": 4800132,
+              "native": 4694856,
+              "statuses": [
+                "candidate"
+              ],
+              "names": [
+                "Forms.TScreen.AddDataModule"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4693966,
+                  "effect": "address",
+                  "access_bytes": null
+                }
+              ]
+            },
+            {
+              "compiled": 4800144,
+              "native": 4694868,
+              "statuses": [
+                "candidate"
+              ],
+              "names": [
+                "Forms.TScreen.RemoveDataModule"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4693980,
+                  "effect": "address",
+                  "access_bytes": null
+                }
+              ]
+            },
+            {
+              "compiled": 4800156,
+              "native": 4694880,
+              "statuses": [
+                "native_only"
+              ],
+              "names": [
+                "Forms.TScreen.CreateCursors"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 4800992,
+              "native": 4695852,
+              "statuses": [
+                "candidate"
+              ],
+              "names": [
+                "Forms.TScreen.IconFontChanged"
+              ],
+              "storage_sites": [
+                {
+                  "field_va": 4694200,
+                  "effect": "address",
+                  "access_bytes": null
+                },
+                {
+                  "field_va": 4694216,
+                  "effect": "address",
+                  "access_bytes": null
+                },
+                {
+                  "field_va": 4694232,
+                  "effect": "address",
+                  "access_bytes": null
+                }
+              ]
+            },
+            {
+              "compiled": 4801284,
+              "native": 4696236,
+              "statuses": [
+                "recorded_pair"
+              ],
+              "names": [
+                "Forms.TScreen.GetMetricSettings"
+              ],
+              "storage_sites": []
+            },
+            {
+              "compiled": 5002760,
+              "native": 9420404,
+              "statuses": [
+                "unresolved"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4693957,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "compiled": 5002776,
+              "native": 9420424,
+              "statuses": [
+                "unresolved"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4693971,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            },
+            {
+              "compiled": 5003156,
+              "native": 9421848,
+              "statuses": [
+                "unresolved"
+              ],
+              "names": [],
+              "storage_sites": [
+                {
+                  "field_va": 4694119,
+                  "effect": "read",
+                  "access_bytes": 4,
+                  "base": null,
+                  "index": null,
+                  "segment": null,
+                  "scale": 1
+                }
+              ]
+            }
+          ],
+          "open_count": 10,
+          "blocked": false,
+          "unmatched_offsets": [],
+          "differing_observations": false,
+          "conflicting_compiled_targets": []
+        }
+      ],
+      "score": {
+        "size": 342,
+        "ready": 0,
+        "last": 0,
+        "expected_bytes": 24.428571428571427,
+        "work_units": 15,
+        "estimated_seconds": 15,
+        "bytes_min": 97.71428571428571
+      }
+    }
+  ],
+  "orders": {
+    "size": [
+      9420404,
+      9387604
+    ],
+    "ready": [
+      9387604,
+      9420404
+    ],
+    "rate": [
+      9387604,
+      9420404
+    ],
+    "selector": [
+      9420404,
+      9387604
+    ]
+  },
+  "freeze_seconds": 7.891922600014368
+}

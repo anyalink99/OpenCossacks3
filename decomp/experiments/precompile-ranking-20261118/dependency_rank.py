@@ -125,7 +125,19 @@ def order_key(plan):
     return (-plan['review_bytes'], path is None, *(path or [0, 0]), plan['previous_rank'])
 
 
-def rank_dependencies(snapshot, families):
+def source_route(implementation):
+    """Classify an already hash-checked VCL source fragment for the ordinary verifier."""
+    if not implementation:
+        return 'source_review'
+    tokens = re.sub(r"'(?:(?:'')|[^'\n])*'|\{[^}]*\}|\(\*.*?\*\)|//[^\n]*", ' ', implementation, flags=re.S)
+    if re.search(r'\b(?:asm|assembler)\b', tokens, re.I):
+        return 'inline_asm'
+    if re.match(r'\s*constructor\b', tokens, re.I):
+        return 'constructor_profile'
+    return 'ordinary'
+
+
+def rank_dependencies(snapshot, families, *, source_preflight=False):
     if not families:
         return [], {}
     evidence = Evidence(snapshot)
@@ -135,6 +147,12 @@ def rank_dependencies(snapshot, families):
         for row in evidence.describe(family)['bodies']:
             rows[row['va']].append(row)
         bodies = [inspect_body(evidence.pe, c, rows[c['va']]) for c in family['candidates']]
+        if source_preflight:
+            for body in bodies:
+                _, implementation, path = evidence.source(body['symbol'])
+                route = source_route(implementation)
+                body['source_preflight'] = dict(route=route, path=path)
+                body['blocked'] |= route != 'ordinary'
         mark_conflicts(bodies)
         plan = family_plan(bodies, family['rank'])
         plans.append(dict(storage_va=family['storage_va'], plan=plan, bodies=bodies))
@@ -161,13 +179,14 @@ def main():
             (args.order!='carrier' or not re.fullmatch(r'[a-f0-9]{32}',args.run_id))):
         ap.error('Use --order carrier with a run ID and its receipt SHA256')
     snap = Snapshot(decision(args.snapshot))
-    plans, inputs = rank_dependencies(snap, snap.ranking())
+    plans, inputs = rank_dependencies(snap, snap.ranking(), source_preflight=args.snapshot == 'current')
     if args.order == 'carrier':
         from refusal_review import review, carrier_priority
         from vcl_trial_replay import RUN, RECEIPT
-        names = [b['symbol'] for p in plans for b in p['bodies']]
+        names = [b['symbol'] for p in plans for b in p['bodies']
+                 if b.get('source_preflight', {}).get('route', 'ordinary') == 'ordinary']
         run=RUN.parent/args.run_id if args.run_id else RUN
-        diagnostic = review(names,args.snapshot,run,args.receipt or RECEIPT,snap=snap,diagnose_storage=True)
+        diagnostic = review(names,args.snapshot,run,args.receipt or RECEIPT,snap=snap,diagnose_storage=True) if names else {'cases': []}
         by_symbol = {r['symbol']:r for r in diagnostic['cases']}
         for p in plans:
             rows = [by_symbol[b['symbol']] for b in p['bodies'] if b['symbol'] in by_symbol
@@ -184,11 +203,18 @@ def main():
     if args.order == 'selector':
         plans.sort(key=lambda p: p['plan']['previous_rank'])
     selected = [p for p in plans if args.storage in (None, p['storage_va'])][:args.limit]
+    eligible = sum(any(not body['blocked'] for body in p['bodies']) for p in plans)
     if args.json:
-        print(json.dumps(dict(selection=snap.selection, order=args.order, eligible=len(plans),
-                              input_sha256=inputs, families=selected), indent=2))
+        result = dict(selection=snap.selection, order=args.order, eligible=len(plans),
+                      input_sha256=inputs, families=selected)
+        if args.snapshot == 'current':
+            result['ordinary_trial_families'] = eligible
+        print(json.dumps(result, indent=2))
         return
-    print(f'{args.snapshot} | {len(plans)} eligible families')
+    if args.snapshot == 'current':
+        print(f'{args.snapshot} | {len(plans)} candidate families | {eligible} eligible for ordinary trials')
+    else:
+        print(f'{args.snapshot} | {len(plans)} eligible families')
     for p in selected:
         plan = p['plan']
         print(f"#{p['rank']} (previous #{plan['previous_rank']}) 0x{p['storage_va']:08X} | "
@@ -200,6 +226,9 @@ def main():
             print(f"  0x{o['compiled']:08X} -> 0x{o['native']:08X}: {o['bodies']} bodies / {o['bytes']} bytes, lead={o['has_lead']}")
         for b in p['bodies']:
             print(f"  {b['symbol']} ({b['size']} bytes) | {b['open_count']} open pairs | incomplete/conflicting={b['blocked']}")
+            route = b.get('source_preflight', {}).get('route')
+            if route and route != 'ordinary':
+                print('    source preflight: ' + route)
             if args.storage is not None:
                 for binding in b['bindings']:
                     print(f"    0x{binding['compiled']:08X} -> 0x{binding['native']:08X} "

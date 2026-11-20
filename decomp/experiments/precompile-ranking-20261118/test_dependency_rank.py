@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from backtest import evaluate, summarize
-from dependency_rank import family_plan, inspect_body, mark_conflicts, order_key
+from dependency_rank import family_plan, inspect_body, mark_conflicts, order_key, source_route
 from snapshot import HERE, datasets
 
 
@@ -16,6 +16,13 @@ def body(va, size, *bindings):
 
 
 class BindingOpportunities(unittest.TestCase):
+    def test_source_route_rejects_assembly_and_separates_constructor_profile(self):
+        self.assertEqual(source_route(''), 'source_review')
+        self.assertEqual(source_route('function F: Integer; begin asm nop end; end;'), 'inline_asm')
+        self.assertEqual(source_route('procedure P; assembler;'), 'inline_asm')
+        self.assertEqual(source_route("procedure P; begin S := 'asm'; { assembler } end;"), 'ordinary')
+        self.assertEqual(source_route('constructor T.Create; begin inherited; end;'), 'constructor_profile')
+
     def test_only_shared_last_binding_pools_bytes(self):
         a, b = binding(10, 20), binding(30, 20)
         known = dict(binding(40, 50), statuses=['recorded_pair'])
