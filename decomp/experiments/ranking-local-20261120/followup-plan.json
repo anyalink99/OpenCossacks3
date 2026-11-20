@@ -1,0 +1,26 @@
+{
+  "earlier": "6f6497b8",
+  "witness": "a8a21f9dbdf372990ee32becbccc1fd1680a701b",
+  "screen_forecast_sha256": "49202655a35f99a4af250caf0834d70d4296a084ac91a0a418b5cf09169cb9ba",
+  "families": {
+    "Forms.TScreen.Create": {
+      "va": 4693924,
+      "size": 342
+    },
+    "Forms.TScreen.GetMetricSettings": {
+      "va": 4696236,
+      "size": 337
+    }
+  },
+  "orders": {
+    "size": [
+      "Forms.TScreen.Create",
+      "Forms.TScreen.GetMetricSettings"
+    ],
+    "dependency": [
+      "Forms.TScreen.GetMetricSettings",
+      "Forms.TScreen.Create"
+    ]
+  },
+  "decision": "Metrics has reachable established bindings. Create needs two callback witnesses."
+}

@@ -35,8 +35,8 @@ The constructor check spends the remaining attempt on the next unresolved fact.
 The trials did not add a ledger entry or measure a throughput gain.
 
 The ordinary ranking shows source-ineligible candidates and constructors with
-explicit routes. Historical forecasts use their original ranking. Item 15 still
-needs a comparison on fresh comparable families where strict acceptance occurs.
+explicit routes. Historical forecasts use their original ranking. The next
+comparison exercised successful strict acceptance in both arms.
 
 ## Repeat locally
 
@@ -45,3 +45,45 @@ command prints its SHA-256. Then use `compare.py measure PLAN --plan-sha256 HASH
 --work NEW_LOCAL_DIRECTORY`. The measure command expects the registered shape of
 two one-body families and two distinct orders. It recompiles only their Delphi
 carrier and compares the saved per-body verdicts across the two fresh DLLs.
+
+## Matched follow-up on TScreen
+
+The previously unresolved references belong to `Classes.AddDataModule` and
+`Classes.RemoveDataModule`. Their native storage references are `0x008FBE74` and
+`0x008FBE88`. The same carrier MAP and complete byte replay of the separately
+accepted `TScreen.Destroy` validated both bindings from the pinned `a8a21f9d`
+ledger and layer. Changing either address by four bytes caused the expected
+strict refusal. `TScreen.Create` passed its constructor CFG, relocation and
+byte replay over all 342 bytes.
+
+The comparator was `TScreen.GetMetricSettings`, 337 bytes from the same source
+unit and compiler profile. It was already accepted in `a8a21f9d`. The measured
+run proved it again using independent MAP, IDR, import and historical witnesses.
+After timing stopped, its full proof matched the published record. The trial
+counted the entire proven extent of the comparator, including 12 bytes beyond
+its older index record. Both bodies were verified anew on four fresh DLL/MAP pairs with
+the execution order of the four modes rotated across pairs.
+
+| Order and binding preparation | Attempts for both | Attempts to first pass | Seconds to first pass | Seconds to both | Proven bytes/hour |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Size, react to refusal | 3 | 2 | 3.077 | 3.097 | 790,570 |
+| Size, prepare before first trial | 2 | 1 | 2.981 | 3.005 | 815,647 |
+| Dependencies, react to refusal | 3 | 1 | 2.743 | 3.129 | 783,120 |
+| Dependencies, prepare before first trial | 2 | 1 | 2.748 | 2.984 | 820,810 |
+
+Each mode proved the same 679 bytes. The dependency order alone reached the
+first pass earlier and completed both bodies slightly later. Preparing the
+bindings before the first attempt removed one strict check. Combining both
+changes improved the median rate by 3.8% against size order with reactive
+binding discovery.
+
+Per-mode medians include fresh carrier preparation, input authentication,
+binding checks and strict proofs. Each mode in a matched run is charged for
+the same carrier preparation time. Shared Git snapshot preparation, coding
+and installation sit outside the timed interval. These are rates for proof
+work in this pair. The comparison had one newly proved body and one published
+control and earned zero ledger credit. [Frozen pair](followup-plan.json) ·
+[Proof, rejected substitutions and timed trials](followup-results.json)
+
+Run `screen_followup.py NEW_LOCAL_DIRECTORY` to repeat the paired comparison
+with the pinned Git objects and existing local Delphi environment.

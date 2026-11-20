@@ -1,0 +1,1331 @@
+{
+  "plan_sha256": "7844ec5c55c2e3edc64aa4e05ee1fcb1e8e8be599bbc0da87f598a74a99e8957",
+  "constructor_proof": {
+    "va": 4693924,
+    "compiled_va": 4799200,
+    "size": 342,
+    "compiled_sha256": "8f9f72a966612431e1081b2c5072b53d8c4c5422e76d5b698f0dea46ec1036a7",
+    "native_sha256": "7fb568129ea1efb5155328d7b6b1569b06f904ce9701b6e9b25244ed04c8ca1c",
+    "instruction_sizes": [
+      1,
+      2,
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      5,
+      3,
+      2,
+      2,
+      2,
+      5,
+      5,
+      3,
+      6,
+      5,
+      3,
+      6,
+      2,
+      5,
+      2,
+      5,
+      3,
+      2,
+      5,
+      5,
+      3,
+      2,
+      5,
+      5,
+      3,
+      2,
+      5,
+      5,
+      3,
+      2,
+      5,
+      5,
+      3,
+      2,
+      5,
+      5,
+      3,
+      2,
+      5,
+      2,
+      2,
+      1,
+      5,
+      3,
+      1,
+      2,
+      5,
+      3,
+      1,
+      5,
+      1,
+      2,
+      2,
+      5,
+      2,
+      2,
+      2,
+      5,
+      5,
+      6,
+      2,
+      5,
+      5,
+      6,
+      2,
+      5,
+      5,
+      6,
+      2,
+      5,
+      6,
+      3,
+      7,
+      6,
+      3,
+      7,
+      6,
+      3,
+      7,
+      2,
+      4,
+      2,
+      5,
+      7,
+      3,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "patches": [
+      {
+        "offset": 9,
+        "width": 1,
+        "kind": "relative_branch",
+        "compiled_target": 4799218,
+        "native_target": 4693942,
+        "relative": true,
+        "evidence": "same_internal_instruction",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "08",
+        "dependency": null
+      },
+      {
+        "offset": 14,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4208004,
+        "native_target": 4212972,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "36a9f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 28,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4331492,
+        "native_target": 4383680,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "fc43fbff",
+        "dependency": null
+      },
+      {
+        "offset": 33,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 5002760,
+        "native_target": 9420404,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "74be8f00",
+        "dependency": null
+      },
+      {
+        "offset": 42,
+        "width": 4,
+        "kind": "image_immediate",
+        "compiled_target": 4800132,
+        "native_target": 4694856,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "48a34700",
+        "dependency": null
+      },
+      {
+        "offset": 47,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 5002776,
+        "native_target": 9420424,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "88be8f00",
+        "dependency": null
+      },
+      {
+        "offset": 56,
+        "width": 4,
+        "kind": "image_immediate",
+        "compiled_target": 4800144,
+        "native_target": 4694868,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "54a34700",
+        "dependency": null
+      },
+      {
+        "offset": 63,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4800156,
+        "native_target": 4694880,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "79030000",
+        "dependency": null
+      },
+      {
+        "offset": 70,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4221740,
+        "native_target": 4229700,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "56eaf8ff",
+        "dependency": null
+      },
+      {
+        "offset": 80,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4285968,
+        "native_target": 4334420,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "54234200",
+        "dependency": null
+      },
+      {
+        "offset": 85,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4207088,
+        "native_target": 4212036,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "47a5f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 95,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4285968,
+        "native_target": 4334420,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "54234200",
+        "dependency": null
+      },
+      {
+        "offset": 100,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4207088,
+        "native_target": 4212036,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "38a5f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 110,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4285968,
+        "native_target": 4334420,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "54234200",
+        "dependency": null
+      },
+      {
+        "offset": 115,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4207088,
+        "native_target": 4212036,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "29a5f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 125,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4285968,
+        "native_target": 4334420,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "54234200",
+        "dependency": null
+      },
+      {
+        "offset": 130,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4207088,
+        "native_target": 4212036,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "1aa5f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 140,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4285968,
+        "native_target": 4334420,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "54234200",
+        "dependency": null
+      },
+      {
+        "offset": 145,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4207088,
+        "native_target": 4212036,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "0ba5f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 155,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4221660,
+        "native_target": 4229612,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "a9e9f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 165,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4220788,
+        "native_target": 4228556,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "7fe5f8ff",
+        "dependency": null
+      },
+      {
+        "offset": 176,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4222308,
+        "native_target": 4230396,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "a4ecf8ff",
+        "dependency": null
+      },
+      {
+        "offset": 185,
+        "width": 4,
+        "kind": "image_immediate",
+        "compiled_target": 4784824,
+        "native_target": 4679544,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "78674700",
+        "dependency": null
+      },
+      {
+        "offset": 195,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 5003156,
+        "native_target": 9421848,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "18c48f00",
+        "dependency": null
+      },
+      {
+        "offset": 206,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4338516,
+        "native_target": 4390624,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "e0fe4200",
+        "dependency": null
+      },
+      {
+        "offset": 211,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4344860,
+        "native_target": 4396664,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "fd75fbff",
+        "dependency": null
+      },
+      {
+        "offset": 224,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4338516,
+        "native_target": 4390624,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "e0fe4200",
+        "dependency": null
+      },
+      {
+        "offset": 229,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4344860,
+        "native_target": 4396664,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "eb75fbff",
+        "dependency": null
+      },
+      {
+        "offset": 242,
+        "width": 4,
+        "kind": "image_memory",
+        "compiled_target": 4338516,
+        "native_target": 4390624,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 4,
+        "literal_read": true,
+        "native_field_hex": "e0fe4200",
+        "dependency": null
+      },
+      {
+        "offset": 247,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4344860,
+        "native_target": 4396664,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "d975fbff",
+        "dependency": null
+      },
+      {
+        "offset": 260,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4801284,
+        "native_target": 4696236,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "00080000",
+        "dependency": null
+      },
+      {
+        "offset": 276,
+        "width": 4,
+        "kind": "image_immediate",
+        "compiled_target": 4800992,
+        "native_target": 4695852,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "2ca74700",
+        "dependency": null
+      },
+      {
+        "offset": 292,
+        "width": 4,
+        "kind": "image_immediate",
+        "compiled_target": 4800992,
+        "native_target": 4695852,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "2ca74700",
+        "dependency": null
+      },
+      {
+        "offset": 308,
+        "width": 4,
+        "kind": "image_immediate",
+        "compiled_target": 4800992,
+        "native_target": 4695852,
+        "relative": false,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "2ca74700",
+        "dependency": null
+      },
+      {
+        "offset": 319,
+        "width": 1,
+        "kind": "relative_branch",
+        "compiled_target": 4799535,
+        "native_target": 4694259,
+        "relative": true,
+        "evidence": "same_internal_instruction",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "0f",
+        "dependency": null
+      },
+      {
+        "offset": 321,
+        "width": 4,
+        "kind": "relative_branch",
+        "compiled_target": 4208092,
+        "native_target": 4213060,
+        "relative": true,
+        "evidence": "pinned_symbol_binding",
+        "access_width": 0,
+        "literal_read": false,
+        "native_field_hex": "5ba8f8ff",
+        "dependency": null
+      }
+    ],
+    "compiled_finally_handlers": [],
+    "graph": {
+      "kind": "d7_conditional_constructor_cleanup",
+      "entry": 4799200,
+      "end": 4799542,
+      "classcreate": 4208004,
+      "afterconstruction": 4208092,
+      "fs_unlink": 4799525,
+      "allocation_guard": 4799206,
+      "saved_flag": "807dff00",
+      "prologue": "558bec515356"
+    },
+    "native_graph": {
+      "kind": "d7_conditional_constructor_cleanup",
+      "entry": 4693924,
+      "end": 4694266,
+      "classcreate": 4212972,
+      "afterconstruction": 4213060,
+      "fs_unlink": 4694249,
+      "allocation_guard": 4693930,
+      "saved_flag": "807dff00",
+      "prologue": "558bec515356"
+    },
+    "profile": "constructor",
+    "status": "full_pascal_exact"
+  },
+  "negative_controls": [
+    {
+      "symbol": "Classes.AddDataModule",
+      "wrong_address": 9420408,
+      "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+    },
+    {
+      "symbol": "Classes.RemoveDataModule",
+      "wrong_address": 9420428,
+      "refusal": "unresolved_address_identity: 004c5618 -> 008fbe88 (image_memory)"
+    }
+  ],
+  "medians": {
+    "size_reactive": {
+      "strict_attempts": 3.0,
+      "attempts_to_first": 2.0,
+      "seconds_to_first": 3.0769433500099694,
+      "seconds_to_both": 3.0971544999920297,
+      "bytes_per_hour": 790570.1742811317
+    },
+    "size_prepared": {
+      "strict_attempts": 2.0,
+      "attempts_to_first": 1.0,
+      "seconds_to_first": 2.9805750499945134,
+      "seconds_to_both": 3.0052837999974145,
+      "bytes_per_hour": 815647.0007416598
+    },
+    "dependency_reactive": {
+      "strict_attempts": 3.0,
+      "attempts_to_first": 1.0,
+      "seconds_to_first": 2.742933900008211,
+      "seconds_to_both": 3.1291139999957522,
+      "bytes_per_hour": 783119.7030412517
+    },
+    "dependency_prepared": {
+      "strict_attempts": 2.0,
+      "attempts_to_first": 1.0,
+      "seconds_to_first": 2.7475185499934014,
+      "seconds_to_both": 2.984338199996273,
+      "bytes_per_hour": 820810.3166406999
+    }
+  },
+  "samples": [
+    {
+      "run": 1,
+      "mode": "size_reactive",
+      "receipt": "bcc45c8b5f577442ccb013971347e287e3a646cc1950e2bfe7ba45371e6bc2f6",
+      "common_seconds": 6.630248700006632,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 6.792905900016194,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 7.029573500010883,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 7.136993399995845,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 2,
+      "seconds_to_first": 7.029573500010883,
+      "seconds_to_both": 7.136993399995845,
+      "strict_bytes": 679,
+      "bytes_per_hour": 342497.1641421755,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "mode": "size_prepared",
+      "receipt": "bcc45c8b5f577442ccb013971347e287e3a646cc1950e2bfe7ba45371e6bc2f6",
+      "common_seconds": 6.630248700006632,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 6.853855499997735,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 6.874205300002359,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 6.853855499997735,
+      "seconds_to_both": 6.874205300002359,
+      "strict_bytes": 679,
+      "bytes_per_hour": 355590.1945493483,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "mode": "dependency_reactive",
+      "receipt": "bcc45c8b5f577442ccb013971347e287e3a646cc1950e2bfe7ba45371e6bc2f6",
+      "common_seconds": 6.630248700006632,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 6.662000100011937,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 6.799460900016129,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 7.034605399996508,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 1,
+      "seconds_to_first": 6.662000100011937,
+      "seconds_to_both": 7.034605399996508,
+      "strict_bytes": 679,
+      "bytes_per_hour": 347482.17718099913,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "mode": "dependency_prepared",
+      "receipt": "bcc45c8b5f577442ccb013971347e287e3a646cc1950e2bfe7ba45371e6bc2f6",
+      "common_seconds": 6.630248700006632,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 6.660627000004752,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 6.900537000008626,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 6.660627000004752,
+      "seconds_to_both": 6.900537000008626,
+      "strict_bytes": 679,
+      "bytes_per_hour": 354233.3009730901,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "mode": "size_prepared",
+      "receipt": "b19c5f915dd761c78887198bfd4309726ba0be81b8886ff64d2de8958e642d84",
+      "common_seconds": 2.851574400003301,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 3.1350901999976486,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 3.164160299987998,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 3.1350901999976486,
+      "seconds_to_both": 3.164160299987998,
+      "strict_bytes": 679,
+      "bytes_per_hour": 772527.2325834036,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "mode": "dependency_reactive",
+      "receipt": "b19c5f915dd761c78887198bfd4309726ba0be81b8886ff64d2de8958e642d84",
+      "common_seconds": 2.851574400003301,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.877375400013989,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 3.0297629999986384,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 3.2848612999951,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.877375400013989,
+      "seconds_to_both": 3.2848612999951,
+      "strict_bytes": 679,
+      "bytes_per_hour": 744141.0083292242,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "mode": "dependency_prepared",
+      "receipt": "b19c5f915dd761c78887198bfd4309726ba0be81b8886ff64d2de8958e642d84",
+      "common_seconds": 2.851574400003301,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.8806737999839243,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 3.1215154999808874,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.8806737999839243,
+      "seconds_to_both": 3.1215154999808874,
+      "strict_bytes": 679,
+      "bytes_per_hour": 783081.1668290504,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "mode": "size_reactive",
+      "receipt": "b19c5f915dd761c78887198bfd4309726ba0be81b8886ff64d2de8958e642d84",
+      "common_seconds": 2.851574400003301,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.9758015999977943,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 3.20364600000903,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 3.2241688999929465,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 2,
+      "seconds_to_first": 3.20364600000903,
+      "seconds_to_both": 3.2241688999929465,
+      "strict_bytes": 679,
+      "bytes_per_hour": 758148.8674508794,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "mode": "dependency_reactive",
+      "receipt": "f8fc15758ceab31e05495c12f19843d14ebfe9b10a661eed4a5cc74dac14badb",
+      "common_seconds": 2.5845426000014413,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.608492400002433,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.7350167999975383,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.9733666999964043,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.608492400002433,
+      "seconds_to_both": 2.9733666999964043,
+      "strict_bytes": 679,
+      "bytes_per_hour": 822098.3977532794,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "mode": "dependency_prepared",
+      "receipt": "f8fc15758ceab31e05495c12f19843d14ebfe9b10a661eed4a5cc74dac14badb",
+      "common_seconds": 2.5845426000014413,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.6143633000028785,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.8471609000116587,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.6143633000028785,
+      "seconds_to_both": 2.8471609000116587,
+      "strict_bytes": 679,
+      "bytes_per_hour": 858539.4664523493,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "mode": "size_reactive",
+      "receipt": "f8fc15758ceab31e05495c12f19843d14ebfe9b10a661eed4a5cc74dac14badb",
+      "common_seconds": 2.5845426000014413,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.7049536000122316,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.9502407000109088,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.970140099991113,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 2,
+      "seconds_to_first": 2.9502407000109088,
+      "seconds_to_both": 2.970140099991113,
+      "strict_bytes": 679,
+      "bytes_per_hour": 822991.4811113839,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "mode": "size_prepared",
+      "receipt": "f8fc15758ceab31e05495c12f19843d14ebfe9b10a661eed4a5cc74dac14badb",
+      "common_seconds": 2.5845426000014413,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.826059899991378,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.846407300006831,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.826059899991378,
+      "seconds_to_both": 2.846407300006831,
+      "strict_bytes": 679,
+      "bytes_per_hour": 858766.768899916,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "mode": "dependency_prepared",
+      "receipt": "b26c16cc5c962fe8df2b4ac650c459f9194d5a5dbb89594cb742d4055db7af09",
+      "common_seconds": 2.2669677000085358,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.2869544999848586,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.5284202999901026,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.2869544999848586,
+      "seconds_to_both": 2.5284202999901026,
+      "strict_bytes": 679,
+      "bytes_per_hour": 966769.6466483711,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "mode": "size_reactive",
+      "receipt": "b26c16cc5c962fe8df2b4ac650c459f9194d5a5dbb89594cb742d4055db7af09",
+      "common_seconds": 2.2669677000085358,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.425090900011128,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.6759432000108063,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.6966320000065025,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 2,
+      "seconds_to_first": 2.6759432000108063,
+      "seconds_to_both": 2.6966320000065025,
+      "strict_bytes": 679,
+      "bytes_per_hour": 906464.0633182821,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "mode": "size_prepared",
+      "receipt": "b26c16cc5c962fe8df2b4ac650c459f9194d5a5dbb89594cb742d4055db7af09",
+      "common_seconds": 2.2669677000085358,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.5030085000034887,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.5228130999894347,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        }
+      ],
+      "strict_attempts": 2,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.5030085000034887,
+      "seconds_to_both": 2.5228130999894347,
+      "strict_bytes": 679,
+      "bytes_per_hour": 968918.3871806583,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "mode": "dependency_reactive",
+      "receipt": "b26c16cc5c962fe8df2b4ac650c459f9194d5a5dbb89594cb742d4055db7af09",
+      "common_seconds": 2.2669677000085358,
+      "attempts": [
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "seconds": 2.2968928000191227,
+          "bytes": 337,
+          "proof_sha256": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.4875441000040155,
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "seconds": 2.753687300020829,
+          "bytes": 342,
+          "proof_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56"
+        }
+      ],
+      "strict_attempts": 3,
+      "attempts_to_first": 1,
+      "seconds_to_first": 2.2968928000191227,
+      "seconds_to_both": 2.753687300020829,
+      "strict_bytes": 679,
+      "bytes_per_hour": 887682.4903036414,
+      "witnesses": [
+        {
+          "symbol": "Classes.AddDataModule",
+          "compiled": 5002760,
+          "native": 9420404,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "symbol": "Classes.RemoveDataModule",
+          "compiled": 5002776,
+          "native": 9420424,
+          "proof": "decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    }
+  ],
+  "source_credit": 0
+}
