@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены SynEdit чтение и запись клавиш и основная процедура Undo. [Доказательства](../decomp/experiments/synedit-keystroke-streams-and-undo-20261120/README.md).
+
 20 ноября 2026. Подключены SynEdit обработчики и вспомогательные тела, установленные по доказанным вызовам. [Доказательства](../decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/README.md).
 
 20 ноября 2026. Подключены SynEdit команды редактирования и регистрация свойств клавиш. [Доказательства](../decomp/experiments/synedit-edit-actions-and-key-filer-20261120/README.md).
