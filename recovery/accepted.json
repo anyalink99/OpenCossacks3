@@ -91,6 +91,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
+    "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -746,6 +747,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
+    "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -23493,6 +23495,29 @@
         ]
       ],
       "va": 4451876
+    },
+    {
+      "indexed_ranges": [
+        [
+          4451916,
+          4451984
+        ],
+        [
+          4452154,
+          4452168
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
+        "recovered/project.json:set655"
+      ],
+      "ranges": [
+        [
+          4451916,
+          4452168
+        ]
+      ],
+      "va": 4451916
     },
     {
       "indexed_ranges": [],
@@ -46517,6 +46542,29 @@
         ]
       ],
       "va": 4681104
+    },
+    {
+      "indexed_ranges": [
+        [
+          4681956,
+          4682131
+        ],
+        [
+          4682306,
+          4682484
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
+        "recovered/project.json:set655"
+      ],
+      "ranges": [
+        [
+          4681956,
+          4682484
+        ]
+      ],
+      "va": 4681956
     },
     {
       "indexed_ranges": [],
@@ -107946,6 +107994,29 @@
         ]
       ],
       "va": 6210328
+    },
+    {
+      "indexed_ranges": [
+        [
+          6210412,
+          6210444
+        ],
+        [
+          6210476,
+          6210723
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
+        "recovered/project.json:set655"
+      ],
+      "ranges": [
+        [
+          6210412,
+          6210723
+        ]
+      ],
+      "va": 6210412
     },
     {
       "indexed_ranges": [
@@ -252454,11 +252525,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.303217807742946,
-    "full_proved_bytes": 1388493,
-    "indexed_bytes": 1237964,
-    "outside_index_bytes": 150529,
-    "unique_bodies": 13656,
-    "unique_indexed_bodies": 12025
+    "byte_percentage": 41.32703958084356,
+    "full_proved_bytes": 1389584,
+    "indexed_bytes": 1238678,
+    "outside_index_bytes": 150906,
+    "unique_bodies": 13659,
+    "unique_indexed_bodies": 12028
   }
 }

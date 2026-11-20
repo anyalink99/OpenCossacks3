@@ -1,0 +1,177 @@
+{
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "67294ec7b3e5c82bdf49ff905c59a61f1b000e6460b7dd86909bf5b7bf3c3e1f",
+  "producer": {
+    ".dll": "0d97a829379e819a229b273711c0deb8a074f3df1b76667bf3ff83c4823964d3",
+    ".map": "4a40e5be53f59c9872421fbaed03c9092aab7629077cab3e9ed4e29844dd41cb"
+  },
+  "targets": [
+    {
+      "bindings": [
+        {
+          "compiled": 4956780,
+          "native": 6210232,
+          "witness": {
+            "map_and_idr": "grids.pageup"
+          }
+        },
+        {
+          "compiled": 4956876,
+          "native": 6210328,
+          "witness": {
+            "map_and_idr": "grids.pagedown"
+          }
+        },
+        {
+          "compiled": 4207644,
+          "native": 4212604,
+          "witness": {
+            "map_and_idr": "system.@calldynainst"
+          }
+        },
+        {
+          "compiled": 4956752,
+          "native": 6210204,
+          "witness": {
+            "map_and_idr": "grids.max"
+          }
+        },
+        {
+          "compiled": 4956712,
+          "native": 6210164,
+          "witness": {
+            "map_and_idr": "grids.min"
+          }
+        },
+        {
+          "compiled": 4944376,
+          "native": 6197888,
+          "witness": {
+            "import_entry": [
+              "kernel32.dll",
+              "MulDiv"
+            ]
+          }
+        }
+      ],
+      "compiled_sha256": "c805107092e5d513f0551f4c9c91b4a188d85041fbb0b36dfef364e7890c42fa",
+      "native_sha256": "00774a89c0673a8bc275a9b870b5b68d3ca72827a72fa7c8b62016c3488cfcc0",
+      "native_top": 6210724,
+      "size": 311,
+      "symbol": "Grids.CalcScrollBar",
+      "va": 6210412
+    },
+    {
+      "bindings": [
+        {
+          "compiled": 4405564,
+          "native": 4451876,
+          "witness": {
+            "map_and_idr": "dialogs.topendialog.canclose"
+          }
+        },
+        {
+          "compiled": 4222508,
+          "native": 4230628,
+          "witness": {
+            "import_entry": [
+              "user32.dll",
+              "SetWindowLongA"
+            ]
+          }
+        },
+        {
+          "compiled": 4207644,
+          "native": 4212604,
+          "witness": {
+            "map_and_idr": "system.@calldynainst"
+          }
+        },
+        {
+          "compiled": 4404924,
+          "native": 4451236,
+          "witness": {
+            "map_and_idr": "dialogs.tcommondialog.wndproc"
+          }
+        }
+      ],
+      "compiled_sha256": "37ac910cd18f6d74fb4ec1337a61371a3aa823c757e6a0bfc4a911b129a80843",
+      "native_sha256": "72603138d3cde17924903020271723d0decca0a8b33a2fd75ee96271831e854f",
+      "native_top": 4452168,
+      "size": 252,
+      "symbol": "Dialogs.TOpenDialog.WndProc",
+      "va": 4451916
+    },
+    {
+      "bindings": [
+        {
+          "compiled": 4775092,
+          "native": 4670864,
+          "witness": {
+            "map_and_idr": "forms.tscrollingwincontrol.createparams"
+          }
+        },
+        {
+          "compiled": 4797896,
+          "native": 4692624,
+          "witness": {
+            "map_and_idr": "forms.tcustomform.initalphablending"
+          }
+        },
+        {
+          "compiled": 4851660,
+          "native": 4780360,
+          "witness": {
+            "map_and_idr": "controls.twincontrol.addbidimodeexstyle"
+          }
+        },
+        {
+          "compiled": 4221356,
+          "native": 4229252,
+          "witness": {
+            "import_entry": [
+              "user32.dll",
+              "DefMDIChildProcA"
+            ]
+          }
+        },
+        {
+          "compiled": 5008212,
+          "native": 9437236,
+          "witness": {
+            "compiled_owner": 4804948,
+            "compiled_sha256": "47b40092097e89acd5ee1bc6ad810bc7e4e14cb52b7f6b427f1ec11c87a2d338",
+            "kind": "replayed_archival_body",
+            "module": "official-vcl-142",
+            "native_owner": 4699920,
+            "native_sha256": "4ef00e9a4af13699d13d96c609f1d1b40d4c7ccd94b8c71ae1548d39a7a63bc1",
+            "offset": 22,
+            "symbol": "Forms.GetTopMostWindows",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 5003044,
+          "native": 9421412,
+          "witness": {
+            "compiled_owner": 4610220,
+            "compiled_sha256": "f434c0bb8836ce9d113680f6af5b79295eac7a09d0de75f520cf1c66fb167e60",
+            "kind": "replayed_archival_body",
+            "module": "official-vcl-142",
+            "native_owner": 4623764,
+            "native_sha256": "dbe3b60505b8b6506696244486cf3f2fee2dc390b0e5eab75adc0f6d31b173ee",
+            "offset": 68,
+            "symbol": "ComCtrls.TCustomHotKey.AdjustHeight",
+            "width": 4
+          }
+        }
+      ],
+      "compiled_sha256": "cc978ecfa635b21aa0df79be34b85978c6dd7d0024b4634eb11c45126cba374f",
+      "native_sha256": "900e077efdcb1897985c7fd216e22cf7acb386e85685498625fecad40c62243c",
+      "native_top": 4682496,
+      "size": 528,
+      "symbol": "Forms.TCustomForm.CreateParams",
+      "va": 4681956
+    }
+  ]
+}
