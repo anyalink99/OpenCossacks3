@@ -627,6 +627,7 @@
     "decomp/experiments/xgroup-ops-20261116/proof.json": "decomp/experiments/xgroup-ops-20261116/verify.py",
     "decomp/experiments/xgroup-remove-20261116/proof.json": "decomp/experiments/xgroup-remove-20261116/verify.py",
     "decomp/experiments/xgroup-tail-20261116/proof.json": "decomp/experiments/xgroup-tail-20261116/verify.py",
+    "decomp/experiments/xsound-controls-20261120/proof.json": "decomp/experiments/xsound-controls-20261120/verify.py",
     "decomp/experiments/xsound-library-20261120/proof.json": "decomp/experiments/xsound-library-20261120/verify.py",
     "decomp/experiments/xsound-more-20261120/proof.json": "decomp/experiments/xsound-more-20261120/verify.py",
     "decomp/experiments/xsound-set-20261120/proof.json": "decomp/experiments/xsound-set-20261120/verify.py",
@@ -1256,6 +1257,7 @@
     "decomp/experiments/xgroup-ops-20261116/proof.json",
     "decomp/experiments/xgroup-remove-20261116/proof.json",
     "decomp/experiments/xgroup-tail-20261116/proof.json",
+    "decomp/experiments/xsound-controls-20261120/proof.json",
     "decomp/experiments/xsound-library-20261120/proof.json",
     "decomp/experiments/xsound-more-20261120/proof.json",
     "decomp/experiments/xsound-set-20261120/proof.json",
@@ -81103,6 +81105,25 @@
     {
       "indexed_ranges": [
         [
+          5329384,
+          5329433
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          5329384,
+          5329433
+        ]
+      ],
+      "va": 5329384
+    },
+    {
+      "indexed_ranges": [
+        [
           5329436,
           5329453
         ]
@@ -81232,6 +81253,63 @@
         ]
       ],
       "va": 5329676
+    },
+    {
+      "indexed_ranges": [
+        [
+          5329724,
+          5329755
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          5329724,
+          5329755
+        ]
+      ],
+      "va": 5329724
+    },
+    {
+      "indexed_ranges": [
+        [
+          5329756,
+          5329807
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          5329756,
+          5329807
+        ]
+      ],
+      "va": 5329756
+    },
+    {
+      "indexed_ranges": [
+        [
+          5329808,
+          5329850
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          5329808,
+          5329850
+        ]
+      ],
+      "va": 5329808
     },
     {
       "indexed_ranges": [
@@ -214808,6 +214886,25 @@
     {
       "indexed_ranges": [
         [
+          8600324,
+          8600379
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          8600324,
+          8600379
+        ]
+      ],
+      "va": 8600324
+    },
+    {
+      "indexed_ranges": [
+        [
           8600380,
           8600397
         ]
@@ -214823,6 +214920,25 @@
         ]
       ],
       "va": 8600380
+    },
+    {
+      "indexed_ranges": [
+        [
+          8600400,
+          8600427
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          8600400,
+          8600427
+        ]
+      ],
+      "va": 8600400
     },
     {
       "indexed_ranges": [
@@ -215169,6 +215285,25 @@
     {
       "indexed_ranges": [
         [
+          8600860,
+          8600877
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          8600860,
+          8600877
+        ]
+      ],
+      "va": 8600860
+    },
+    {
+      "indexed_ranges": [
+        [
           8600880,
           8600895
         ]
@@ -215203,6 +215338,25 @@
         ]
       ],
       "va": 8600896
+    },
+    {
+      "indexed_ranges": [
+        [
+          8600912,
+          8600935
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          8600912,
+          8600935
+        ]
+      ],
+      "va": 8600912
     },
     {
       "indexed_ranges": [
@@ -215260,6 +215414,25 @@
         ]
       ],
       "va": 8600984
+    },
+    {
+      "indexed_ranges": [
+        [
+          8601000,
+          8601023
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/xsound-controls-20261120/proof.json",
+        "recovered/project.json:set617"
+      ],
+      "ranges": [
+        [
+          8601000,
+          8601023
+        ]
+      ],
+      "va": 8601000
     },
     {
       "indexed_ranges": [
@@ -249516,11 +249689,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.698364972251305,
-    "full_proved_bytes": 1362703,
-    "indexed_bytes": 1219835,
+    "byte_percentage": 40.7089746695146,
+    "full_proved_bytes": 1363021,
+    "indexed_bytes": 1220153,
     "outside_index_bytes": 142868,
-    "unique_bodies": 13499,
-    "unique_indexed_bodies": 11905
+    "unique_bodies": 13508,
+    "unique_indexed_bodies": 11914
   }
 }

@@ -1,0 +1,2111 @@
+{
+  "module": "xsound-controls-20261120",
+  "functions": [
+    {
+      "symbol": "XSoundControls.TSourceView.ResolveSample",
+      "map_symbol": "XSoundControls.TSourceView.ResolveSample",
+      "name": "TSourceView.ResolveSample",
+      "va": 5329384,
+      "compiled_va": 4226704,
+      "size": 49,
+      "indexed_bytes": 49,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 5329384,
+          "end": 5329433
+        }
+      ],
+      "code": "538bd88bc3e876ffffff85c07419837b100075188b43388b40308b533ce83affffff894310eb0533c08943108b43105bc3",
+      "native": "538bd88bc3e84a01000085c07419837b100075188b43388b40308b533ce802fbffff894310eb0533c08943108b43105bc3",
+      "compiled_sha256": "772c8463a27410841fb62bb5a20f2a070a18f7e870c951f2ccdb75460053ceab",
+      "native_sha256": "358026dfb8333d88ff98d99082eff915e1271b3f6860b47448b596b522cde6d8",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        2,
+        2,
+        4,
+        2,
+        3,
+        3,
+        3,
+        5,
+        3,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226576,
+          "native_target": 5329724,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "4a010000",
+          "dependency": null
+        },
+        {
+          "offset": 13,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226743,
+          "native_target": 5329423,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "19",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226748,
+          "native_target": 5329428,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "18",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226540,
+          "native_target": 5328140,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "02fbffff",
+          "dependency": null
+        },
+        {
+          "offset": 38,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226748,
+          "native_target": 5329428,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "05",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226576,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 13,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226743,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226748,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226540,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 38,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226748,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5329724,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 13,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329423,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329428,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5328140,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 38,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329428,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 134,
+        "end_line": 146,
+        "declaration": "function TSourceView.ResolveSample: TSampleView;",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226704,
+        "native_va": 5329384,
+        "size": 49,
+        "compiled_sha256": "772c8463a27410841fb62bb5a20f2a070a18f7e870c951f2ccdb75460053ceab",
+        "native_sha256": "358026dfb8333d88ff98d99082eff915e1271b3f6860b47448b596b522cde6d8",
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          2,
+          2,
+          4,
+          2,
+          3,
+          3,
+          3,
+          5,
+          3,
+          2,
+          2,
+          3,
+          3,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 6,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226576,
+            "native_target": 5329724,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "4a010000",
+            "dependency": null
+          },
+          {
+            "offset": 13,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226743,
+            "native_target": 5329423,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "19",
+            "dependency": null
+          },
+          {
+            "offset": 19,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226748,
+            "native_target": 5329428,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "18",
+            "dependency": null
+          },
+          {
+            "offset": 30,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226540,
+            "native_target": 5328140,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "02fbffff",
+            "dependency": null
+          },
+          {
+            "offset": 38,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226748,
+            "native_target": 5329428,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "05",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TSourceView.GetSoundLibrary",
+      "map_symbol": "XSoundControls.TSourceView.GetSoundLibrary",
+      "name": "TSourceView.GetSoundLibrary",
+      "va": 5329724,
+      "compiled_va": 4226576,
+      "size": 31,
+      "indexed_bytes": 31,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 5329724,
+          "end": 5329755
+        }
+      ],
+      "code": "538bd8837b38007511837b3400740b8b4334e8c9ffffff8943388b43385bc3",
+      "native": "538bd8837b38007511837b3400740b8b4334e8d5f5ffff8943388b43385bc3",
+      "compiled_sha256": "db8cb99dad20032da1642f0ead75c72c48a8fe8bb0fa79c1fb0279d2c28210ce",
+      "native_sha256": "da34d235bd8dc7c42c3d562c6203309ed6736fcebf3829992d8a5d26ce352c37",
+      "instruction_sizes": [
+        1,
+        2,
+        4,
+        2,
+        4,
+        2,
+        3,
+        5,
+        3,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226602,
+          "native_target": 5329750,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "11",
+          "dependency": null
+        },
+        {
+          "offset": 14,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226602,
+          "native_target": 5329750,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226544,
+          "native_target": 5327144,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d5f5ffff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226602,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 14,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226602,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226544,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329750,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 14,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329750,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5327144,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 103,
+        "end_line": 110,
+        "declaration": "function TSourceView.GetSoundLibrary: TLibraryView;",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226576,
+        "native_va": 5329724,
+        "size": 31,
+        "compiled_sha256": "db8cb99dad20032da1642f0ead75c72c48a8fe8bb0fa79c1fb0279d2c28210ce",
+        "native_sha256": "da34d235bd8dc7c42c3d562c6203309ed6736fcebf3829992d8a5d26ce352c37",
+        "instruction_sizes": [
+          1,
+          2,
+          4,
+          2,
+          4,
+          2,
+          3,
+          5,
+          3,
+          3,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 8,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226602,
+            "native_target": 5329750,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "11",
+            "dependency": null
+          },
+          {
+            "offset": 14,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226602,
+            "native_target": 5329750,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "dependency": null
+          },
+          {
+            "offset": 19,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226544,
+            "native_target": 5327144,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "d5f5ffff",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TSourceView.SetSoundLibrary",
+      "map_symbol": "XSoundControls.TSourceView.SetSoundLibrary",
+      "name": "TSourceView.SetSoundLibrary",
+      "va": 5329756,
+      "compiled_va": 4226608,
+      "size": 51,
+      "indexed_bytes": 51,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 5329756,
+          "end": 5329807
+        }
+      ],
+      "code": "53568bd83b5338742733c08943108bf289733885f6740d8d43348b5608e87eb8ffffeb088d4334e820b8ffff804b40025e5bc3",
+      "native": "53568bd83b5338742733c08943108bf289733885f6740d8d43348b5608e8d600efffeb088d4334e87800efff804b40025e5bc3",
+      "compiled_sha256": "be8aa25ca97bd5f9d899c66b83d2c8c7776e9ff1c7723ae37bcbc92152fc94e0",
+      "native_sha256": "7228cacdd27b5a2baa9c01ba0b788c242108035157ac1d5442b92b4c51f328ee",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        5,
+        2,
+        3,
+        5,
+        4,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226656,
+          "native_target": 5329804,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "27",
+          "dependency": null
+        },
+        {
+          "offset": 22,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226644,
+          "native_target": 5329792,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "dependency": null
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4208336,
+          "native_target": 4215892,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "d600efff",
+          "dependency": null
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226652,
+          "native_target": 5329800,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "08",
+          "dependency": null
+        },
+        {
+          "offset": 40,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4208252,
+          "native_target": 4215808,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7800efff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226656,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 22,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226644,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4208336,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226652,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 40,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4208252,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 8,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329804,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 22,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329792,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 30,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4215892,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329800,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 40,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4215808,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 110,
+        "end_line": 124,
+        "declaration": "procedure TSourceView.SetSoundLibrary(Value: TLibraryView);",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226608,
+        "native_va": 5329756,
+        "size": 51,
+        "compiled_sha256": "be8aa25ca97bd5f9d899c66b83d2c8c7776e9ff1c7723ae37bcbc92152fc94e0",
+        "native_sha256": "7228cacdd27b5a2baa9c01ba0b788c242108035157ac1d5442b92b4c51f328ee",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          3,
+          2,
+          2,
+          3,
+          2,
+          3,
+          2,
+          2,
+          3,
+          3,
+          5,
+          2,
+          3,
+          5,
+          4,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 8,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226656,
+            "native_target": 5329804,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "27",
+            "dependency": null
+          },
+          {
+            "offset": 22,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226644,
+            "native_target": 5329792,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "0d",
+            "dependency": null
+          },
+          {
+            "offset": 30,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208336,
+            "native_target": 4215892,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "d600efff",
+            "dependency": null
+          },
+          {
+            "offset": 35,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226652,
+            "native_target": 5329800,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "08",
+            "dependency": null
+          },
+          {
+            "offset": 40,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208252,
+            "native_target": 4215808,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "7800efff",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TSourceView.SetSoundName",
+      "map_symbol": "XSoundControls.TSourceView.SetSoundName",
+      "name": "TSourceView.SetSoundName",
+      "va": 5329808,
+      "compiled_va": 4226660,
+      "size": 42,
+      "indexed_bytes": 42,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 5329808,
+          "end": 5329850
+        }
+      ],
+      "code": "53568bf28bd88b533c8bc6e86cd5ffff84c0751333c08943108d433c8bd6e849b8ffff804b40025e5bc3",
+      "native": "53568bf28bd88b533c8bc6e8906aefff84c0751333c08943108d433c8bd6e8a100efff804b40025e5bc3",
+      "compiled_sha256": "dba0385f2d41e9a83118111f2e8dd7883770db32018caf0c980ea573e441bf25",
+      "native_sha256": "24d51080f63d6fc1d6187008afcbfe4ee97394f5bc58c909f17a981056c243d8",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        5,
+        2,
+        2,
+        2,
+        3,
+        3,
+        2,
+        5,
+        4,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4215776,
+          "native_target": 4242992,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "906aefff",
+          "dependency": null
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226699,
+          "native_target": 5329847,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "13",
+          "dependency": null
+        },
+        {
+          "offset": 31,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4208336,
+          "native_target": 4215892,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "a100efff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4215776,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226699,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 31,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4208336,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 12,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4242992,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 19,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 5329847,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 31,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4215892,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 124,
+        "end_line": 134,
+        "declaration": "procedure TSourceView.SetSoundName(const Value: AnsiString);",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226660,
+        "native_va": 5329808,
+        "size": 42,
+        "compiled_sha256": "dba0385f2d41e9a83118111f2e8dd7883770db32018caf0c980ea573e441bf25",
+        "native_sha256": "24d51080f63d6fc1d6187008afcbfe4ee97394f5bc58c909f17a981056c243d8",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          3,
+          3,
+          2,
+          5,
+          4,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 12,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4215776,
+            "native_target": 4242992,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "906aefff",
+            "dependency": null
+          },
+          {
+            "offset": 19,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226699,
+            "native_target": 5329847,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "13",
+            "dependency": null
+          },
+          {
+            "offset": 31,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4208336,
+            "native_target": 4215892,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "a100efff",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TVolumeView.SetSoundName",
+      "map_symbol": "XSoundControls.TVolumeView.SetSoundName",
+      "name": "TVolumeView.SetSoundName",
+      "va": 8600324,
+      "compiled_va": 4226776,
+      "size": 55,
+      "indexed_bytes": 55,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600324,
+          "end": 8600379
+        }
+      ],
+      "code": "53568bf28bd88bc3e827ffffff8bd6e878ffffff8bc3e819ffffffe898ffffff85c074108bc3e809ffffffe888ffffffc64045015e5bc3",
+      "native": "53568bf28bd88bc3e81f0200008bd6e87818ceff8bc3e811020000e8c416ceff85c074108bc3e801020000e8b416ceffc64045015e5bc3",
+      "compiled_sha256": "0bb2caf2287c36acbafdcde4b9b9f0d4c599249768812b08fb0773acf4e0ea18",
+      "native_sha256": "557ea2ebc29e7a42c11fcfc1a868589e228f156596380e0db493d505e47a25bb",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        2,
+        5,
+        5,
+        2,
+        2,
+        2,
+        5,
+        5,
+        4,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226572,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "1f020000",
+          "dependency": null
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226660,
+          "native_target": 5329808,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "7818ceff",
+          "dependency": null
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226572,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "11020000",
+          "dependency": null
+        },
+        {
+          "offset": 28,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226704,
+          "native_target": 5329384,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "c416ceff",
+          "dependency": null
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "compiled_target": 4226828,
+          "native_target": 8600376,
+          "relative": true,
+          "evidence": "same_internal_instruction",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "10",
+          "dependency": null
+        },
+        {
+          "offset": 39,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226572,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "01020000",
+          "dependency": null
+        },
+        {
+          "offset": 44,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226704,
+          "native_target": 5329384,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "b416ceff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226572,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226660,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226572,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 28,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 4226828,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 39,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226572,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 44,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5329808,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 23,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 28,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5329384,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 35,
+          "width": 1,
+          "kind": "relative_branch",
+          "target": 8600376,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 39,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 44,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5329384,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 151,
+        "end_line": 158,
+        "declaration": "procedure TVolumeView.SetSoundName(const Value: AnsiString);",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226776,
+        "native_va": 8600324,
+        "size": 55,
+        "compiled_sha256": "0bb2caf2287c36acbafdcde4b9b9f0d4c599249768812b08fb0773acf4e0ea18",
+        "native_sha256": "557ea2ebc29e7a42c11fcfc1a868589e228f156596380e0db493d505e47a25bb",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          2,
+          5,
+          5,
+          2,
+          2,
+          2,
+          5,
+          5,
+          4,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 9,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226572,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "1f020000",
+            "dependency": null
+          },
+          {
+            "offset": 16,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226660,
+            "native_target": 5329808,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "7818ceff",
+            "dependency": null
+          },
+          {
+            "offset": 23,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226572,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "11020000",
+            "dependency": null
+          },
+          {
+            "offset": 28,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226704,
+            "native_target": 5329384,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "c416ceff",
+            "dependency": null
+          },
+          {
+            "offset": 35,
+            "width": 1,
+            "kind": "relative_branch",
+            "compiled_target": 4226828,
+            "native_target": 8600376,
+            "relative": true,
+            "evidence": "same_internal_instruction",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "10",
+            "dependency": null
+          },
+          {
+            "offset": 39,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226572,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "01020000",
+            "dependency": null
+          },
+          {
+            "offset": 44,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226704,
+            "native_target": 5329384,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "b416ceff",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TVolumeView.SetPlaying",
+      "map_symbol": "XSoundControls.TVolumeView.SetPlaying",
+      "name": "TVolumeView.SetPlaying",
+      "va": 8600400,
+      "compiled_va": 4226832,
+      "size": 27,
+      "indexed_bytes": 27,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600400,
+          "end": 8600427
+        }
+      ],
+      "code": "53568bda8bf06a008bc6e8a5ffffff33c98bd3e8ccfeffff5e5bc3",
+      "native": "53568bda8bf06a008bc6e8bd01000033c98bd3e80830ceff5e5bc3",
+      "compiled_sha256": "5d176b5bdb88b112365b6c42115a14e3faed350d35cacc39d230fd858320c177",
+      "native_sha256": "eca60fb6d87665ebfd36136884b3245159d5639eb82012bf598a279d3ef89554",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226756,
+          "native_target": 8600860,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "bd010000",
+          "dependency": null
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226548,
+          "native_target": 5335920,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "0830ceff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226756,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226548,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600860,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 20,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5335920,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 158,
+        "end_line": 163,
+        "declaration": "procedure TVolumeView.SetPlaying(Value: Boolean);",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226832,
+        "native_va": 8600400,
+        "size": 27,
+        "compiled_sha256": "5d176b5bdb88b112365b6c42115a14e3faed350d35cacc39d230fd858320c177",
+        "native_sha256": "eca60fb6d87665ebfd36136884b3245159d5639eb82012bf598a279d3ef89554",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 11,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226756,
+            "native_target": 8600860,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "bd010000",
+            "dependency": null
+          },
+          {
+            "offset": 20,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226548,
+            "native_target": 5335920,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "0830ceff",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TVolumeView.GetSoundEmitter",
+      "map_symbol": "XSoundControls.TVolumeView.GetSoundEmitter",
+      "name": "TVolumeView.GetSoundEmitter",
+      "va": 8600860,
+      "compiled_va": 4226756,
+      "size": 17,
+      "indexed_bytes": 17,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600860,
+          "end": 8600877
+        }
+      ],
+      "code": "538bd88bc3e83affffffe831ffffff5bc3",
+      "native": "538bd88bc3e8be86c9ffe8510cceff5bc3",
+      "compiled_sha256": "c108321532aad8253049c36a8b7084e49e00b1a2e0e1f0fcd4764061997deb2e",
+      "native_sha256": "d7234cbc470967a9e80f89c1de092486b1e8082c017959b8f9690b2e0c8e62d8",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        5,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226568,
+          "native_target": 5030884,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "be86c9ff",
+          "dependency": null
+        },
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226564,
+          "native_target": 5327228,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "510cceff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226568,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226564,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5030884,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 11,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5327228,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 146,
+        "end_line": 151,
+        "declaration": "function TVolumeView.GetSoundEmitter: TEmitterView;",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226756,
+        "native_va": 8600860,
+        "size": 17,
+        "compiled_sha256": "c108321532aad8253049c36a8b7084e49e00b1a2e0e1f0fcd4764061997deb2e",
+        "native_sha256": "d7234cbc470967a9e80f89c1de092486b1e8082c017959b8f9690b2e0c8e62d8",
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          5,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 6,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226568,
+            "native_target": 5030884,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "be86c9ff",
+            "dependency": null
+          },
+          {
+            "offset": 11,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226564,
+            "native_target": 5327228,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "510cceff",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TVolumeView.SetMute",
+      "map_symbol": "XSoundControls.TVolumeView.SetMute",
+      "name": "TVolumeView.SetMute",
+      "va": 8600912,
+      "compiled_va": 4226860,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600912,
+          "end": 8600935
+        }
+      ],
+      "code": "53568bda8bf08bc6e88bffffff8bd3e8bcfeffff5e5bc3",
+      "native": "53568bda8bf08bc6e8bfffffff8bd3e8f02eceff5e5bc3",
+      "compiled_sha256": "bf651141c60ca060ae249d44ec453269402916859f5b686ee69882fb1c9f8a11",
+      "native_sha256": "f46e798e3e709fbbe4c23fa40df63798bbf97f99315539d9ba929ce8015b01ed",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226756,
+          "native_target": 8600860,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "bfffffff",
+          "dependency": null
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226556,
+          "native_target": 5336148,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "f02eceff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226756,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226556,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600860,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5336148,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 163,
+        "end_line": 168,
+        "declaration": "procedure TVolumeView.SetMute(Value: Boolean);",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226860,
+        "native_va": 8600912,
+        "size": 23,
+        "compiled_sha256": "bf651141c60ca060ae249d44ec453269402916859f5b686ee69882fb1c9f8a11",
+        "native_sha256": "f46e798e3e709fbbe4c23fa40df63798bbf97f99315539d9ba929ce8015b01ed",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 9,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226756,
+            "native_target": 8600860,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "bfffffff",
+            "dependency": null
+          },
+          {
+            "offset": 16,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226556,
+            "native_target": 5336148,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "f02eceff",
+            "dependency": null
+          }
+        ]
+      }
+    },
+    {
+      "symbol": "XSoundControls.TVolumeView.SetPause",
+      "map_symbol": "XSoundControls.TVolumeView.SetPause",
+      "name": "TVolumeView.SetPause",
+      "va": 8601000,
+      "compiled_va": 4226884,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8601000,
+          "end": 8601023
+        }
+      ],
+      "code": "53568bda8bf08bc6e873ffffff8bd3e8a8feffff5e5bc3",
+      "native": "53568bda8bf08bc6e867ffffff8bd3e8bc2eceff5e5bc3",
+      "compiled_sha256": "7f83ecf4328f67f37c79809a298ec12296c2020bae085364774ff461b8f3a940",
+      "native_sha256": "c50bdf9c1a0a18b526f878736f4ac88e581b14efc8c23902c3a1d5930aad298b",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226756,
+          "native_target": 8600860,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "67ffffff",
+          "dependency": null
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4226560,
+          "native_target": 5336184,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "bc2eceff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226756,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4226560,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 9,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600860,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        },
+        {
+          "offset": 16,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 5336184,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundControls.pas",
+        "first_line": 168,
+        "end_line": 174,
+        "declaration": "procedure TVolumeView.SetPause(Value: Boolean);",
+        "path": "pascal-xsound-controls/XSoundControls.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4226884,
+        "native_va": 8601000,
+        "size": 23,
+        "compiled_sha256": "7f83ecf4328f67f37c79809a298ec12296c2020bae085364774ff461b8f3a940",
+        "native_sha256": "c50bdf9c1a0a18b526f878736f4ac88e581b14efc8c23902c3a1d5930aad298b",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 9,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226756,
+            "native_target": 8600860,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "67ffffff",
+            "dependency": null
+          },
+          {
+            "offset": 16,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4226560,
+            "native_target": 5336184,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "bc2eceff",
+            "dependency": null
+          }
+        ]
+      }
+    }
+  ],
+  "accepted_count": 9,
+  "full_native_bytes": 318,
+  "indexed_bytes": 318,
+  "outside_index_bytes": 0,
+  "sources": {
+    "pascal-xsound-controls/XSoundControls.pas": "d29ad99c25b29f4b0bc6f6c28244e9de9190fadb421e0343ede8ae6447f2a44f",
+    "pascal-xsound-controls/Pilot.dpr": "bdcfdbf8ea6938f4455576d0bd66d148c9d319bd6bcbdde811884a1e18848028",
+    "pascal-xsound-controls/ABI.dpr": "3acacef440e3651b1ca53955526277651fca51076619233a07ff866ca6d4e086"
+  },
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "bindings": {
+    "XSoundControls.TSamplesView.Find": 5328140,
+    "XSoundControls.FindLibrary": 5327144,
+    "XSoundControls.TEmitterView.SetPlaying": 5335920,
+    "XSoundControls.TEmitterView.SetMute": 5336148,
+    "XSoundControls.TEmitterView.SetPause": 5336184,
+    "XSoundControls.TBehavioursView.FindOrCreateEmitter": 5327228,
+    "XSoundControls.TVolumeView.GetBehaviours": 5030884,
+    "System.@LStrAsg": 4215892,
+    "System.@LStrClr": 4215808,
+    "SysUtils.SameText": 4242992,
+    "XSoundControls.TVolumeView.GetSource": 8600880,
+    "XSoundControls.TSourceView.ResolveSample": 5329384,
+    "XSoundControls.TSourceView.GetSoundLibrary": 5329724,
+    "XSoundControls.TSourceView.SetSoundLibrary": 5329756,
+    "XSoundControls.TSourceView.SetSoundName": 5329808,
+    "XSoundControls.TVolumeView.SetSoundName": 8600324,
+    "XSoundControls.TVolumeView.SetPlaying": 8600400,
+    "XSoundControls.TVolumeView.GetSoundEmitter": 8600860,
+    "XSoundControls.TVolumeView.SetMute": 8600912,
+    "XSoundControls.TVolumeView.SetPause": 8601000
+  },
+  "abi": "ABI.dpr passed; scalar sizes and borrowed source, library and sample field layout",
+  "source_edit_completed": false,
+  "runtime_tested": false
+}

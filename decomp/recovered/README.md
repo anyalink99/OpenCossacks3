@@ -30,6 +30,7 @@ python decomp/experiments/fixed-map-bindings-127/mixed.py build --project decomp
 методы источника и сферы; [границы](../experiments/xsound-set-20261120/README.md).
 Состояние emitter доступно через `pascal-xsound-state/`; [владение и проверки](../experiments/xsound-state-20261120/README.md).
 Методы библиотеки и имени звука доступны через `pascal-xsound-library/`. [Владение и проверки](../experiments/xsound-library-20261120/README.md).
+Кэш библиотеки, выбор sample и управление emitter доступны через `pascal-xsound-controls/`. [Владение и проверки](../experiments/xsound-controls-20261120/README.md).
 
 1 426 Pascal-тел / 95 725 полных байт (92 313 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
