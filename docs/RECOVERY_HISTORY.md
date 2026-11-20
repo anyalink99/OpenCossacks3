@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Принято два VCL-тела на 159 байт. Подтверждены IID, ленивый HelpManager, callback окна и ресурс ошибки буфера обмена. [Доказательства](../decomp/experiments/vcl-help-clipboard-20261120/README.md).
+
 19 ноября 2026. Принято 339 байт TTntPopupList.WndProc. Подтверждены виртуальный слот, возврат VCL PopupList и обновление подсказки. [Доказательства](../decomp/experiments/tnt-popup-dispatch-20261119/README.md).
 
 19 ноября 2026. Принято два тела TNT на 506 байт. Подтверждены VMT, слабые ссылки на классы, IID и передача Unicode-свойств. [Доказательства](../decomp/experiments/tnt-action-propagation-20261119/README.md).
