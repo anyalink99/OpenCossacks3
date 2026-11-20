@@ -1,0 +1,182 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4556140,
+      "declaration": "function TTabStrings.Get(Index: Integer): string;",
+      "dispatch": {
+        "cls": "TTabStrings",
+        "kind": "VMT",
+        "slot": 12
+      },
+      "native_bound": 4526274,
+      "native_chunks": [],
+      "native_sha256": "dadf0844ee2c3ec13f09cb7adb37d00ab3629f6ab262fa9fcacd3d1cc1aa9d66",
+      "open_bindings": [
+        {
+          "compiled": 5000204,
+          "compiled_names": [
+            "ComCtrls.RTL"
+          ],
+          "kind": "image_memory",
+          "native": 9386144,
+          "native_names": [],
+          "offset": 64
+        },
+        {
+          "compiled": 5003152,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421820,
+          "native_names": [],
+          "offset": 132
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "System.LoadResString"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 137
+        }
+      ],
+      "size": 246,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTabStrings.Get",
+      "va": 4526028
+    },
+    {
+      "compiled_va": 4556960,
+      "declaration": "procedure TTabStrings.Insert(Index: Integer; const S: string);",
+      "dispatch": {
+        "cls": "TTabStrings",
+        "kind": "VMT",
+        "slot": 96
+      },
+      "native_bound": 4527072,
+      "native_chunks": [],
+      "native_sha256": "915b269bba8ee0a0b3162082dbfa9aba71d50384d08095065ee1fa4f6bbcbd12",
+      "open_bindings": [
+        {
+          "compiled": 5000220,
+          "compiled_names": [
+            "ComCtrls.RTL"
+          ],
+          "kind": "image_memory",
+          "native": 9386160,
+          "native_names": [],
+          "offset": 51
+        },
+        {
+          "compiled": 5003492,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423224,
+          "native_names": [],
+          "offset": 126
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "System.LoadResString"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 131
+        }
+      ],
+      "size": 224,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TTabStrings.Insert",
+      "va": 4526848
+    },
+    {
+      "compiled_va": 4557604,
+      "declaration": "procedure TCustomTabControl.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TCustomTabControl",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4527736,
+      "native_chunks": [],
+      "native_sha256": "d479f59902d668bd903613634db97abf443879c1190b0795481743d11c3fbf82",
+      "open_bindings": [
+        {
+          "compiled": 4557848,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4527736,
+          "native_names": [],
+          "offset": 27
+        },
+        {
+          "compiled": 5000228,
+          "compiled_names": [
+            "ComCtrls.AlignStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386168,
+          "native_names": [],
+          "offset": 59
+        },
+        {
+          "compiled": 5000260,
+          "compiled_names": [
+            "ComCtrls.TabStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386200,
+          "native_names": [],
+          "offset": 96
+        },
+        {
+          "compiled": 5000272,
+          "compiled_names": [
+            "ComCtrls.RRStyles"
+          ],
+          "kind": "image_memory",
+          "native": 9386212,
+          "native_names": [],
+          "offset": 111
+        }
+      ],
+      "size": 244,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.CreateParams",
+      "va": 4527492
+    },
+    {
+      "compiled_va": 4564068,
+      "declaration": "procedure TPageControl.ShowControl(AControl: TControl);",
+      "dispatch": {
+        "cls": "TPageControl",
+        "kind": "VMT",
+        "slot": 192
+      },
+      "native_bound": 4533972,
+      "native_chunks": [],
+      "native_sha256": "5aa173dc0a06df24a805e012f381c9a42236ea368ede1d3975de0564212b5cf2",
+      "open_bindings": [
+        {
+          "compiled": 4492596,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4507424,
+          "native_names": [],
+          "offset": 10
+        }
+      ],
+      "size": 52,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TPageControl.ShowControl",
+      "va": 4533920
+    }
+  ]
+}
