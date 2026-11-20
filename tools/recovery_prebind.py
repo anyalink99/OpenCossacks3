@@ -137,7 +137,7 @@ def extra(family, images, mapped, idr, index, check=frozen_controls_extra):
     return check(family,images,mapped,idr,index)
 
 
-def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, family_evidence=None):
+def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, family_evidence=None, installed=None):
     """Use on a verified carrier. Returned pairs go directly to the unchanged strict checker."""
     family={'bodies':bodies}
     base,_=boundary_evidence(family,images,entries,mapped,idr,frozen)
@@ -205,6 +205,14 @@ def prepare_first_trial(bodies, images, entries, mapped, idr, index, frozen, fam
             valid[pair].append(a is not None and a==readonly_literal(images[1],r.target,r.read_width))
         literals[b['symbol']]={p for p,checks in valid.items() if all(checks)}
     plan=opportunities(bodies,base,prepared,literals)
+    if installed is not None:
+        wanted = {(r['compiled'], r['native']) for r in plan['bindings'] if r['basis'] is None
+                  and any(n not in plan['ineligible'] for n in r['consumers']['symbols'])}
+        for ca, va, proof in installed.find(images, mapped, wanted, exclude={b['va'] for b in bodies}):
+            add(ca, va, proof)
+        if wanted:
+            plan=opportunities(bodies,base,prepared,literals)
+        plan['installed_witnesses'] = dict(revision=installed.revision, **installed.stats)
     plan['unresolved_providers']=gaps
     return base,prepared,plan
 
@@ -232,6 +240,7 @@ class Carrier:
         m,self.manifest_mode=for_carrier(project,pins['manifest_sha256'],ROOT/'.local/prebind-manifest-cache')
         self.frozen=read(forms.FROZEN)
         require(pins['binary_sha256']==self.frozen['pins']['binary_sha256'],'Native image differs')
+        self.compiler_config = m['pascal']
         native_done=perf_counter()
         folder=home/v.UNIT
         from recovery_compiler_context import saved_context
@@ -266,14 +275,17 @@ class Carrier:
     def index_bounds(self):
         self.bound_index=self._map_index
 
-    def plan(self,bodies,family_evidence=None):
+    def plan(self,bodies,family_evidence=None,installed=None):
         return prepare_first_trial(bodies,self.images,self.entries,self.mapped,self.idr,self.index,self.frozen,
-                                   family_evidence)
+                                   family_evidence,installed)
 
     def prove(self,b,pairs):
         name=b['symbol']
         impl=[s for s in self.sources.get(name.lower(),[]) if not re.search(r'\bforward\s*;',s,re.I)]
         require(len(impl)==1 and not re.search(r'\b(?:asm|assembler)\b',impl[0],re.I),'Unresolved Pascal implementation')
+        if b.get('verification_profile') == 'constructor':
+            require(re.match(r'\s*constructor\b', impl[0], re.I), 'Constructor source declaration differs')
+            return self.prove_constructor(b, pairs)
         unit=name.partition('.')[0]
         if unit not in self.bounds:
             self.bounds[unit]=(self.bound_index.for_unit(unit) if self.bound_index is not None else
@@ -282,6 +294,29 @@ class Carrier:
         index=(self.native_owners.for_strict(b['va'],b['va']+b['size'])
                if self.native_owners is not None else self.index)
         return strict(b,self.images,index,self.bounds[unit],self.mapped,self.idr,pairs,[])
+
+    def prove_constructor(self, body, pairs):
+        name, va, size = body['symbol'], body['va'], body['size']
+        require(self.idr[name.casefold()] == {va}, 'Missing unique native IDR name')
+        require(self.index['ranges'][str(va)]['chunks'] == [dict(start=va, end=va + size)]
+                and not any(p['start'] < va + size and va < p['end'] for key, row in self.index['ranges'].items()
+                            if int(key) != va for p in row['chunks']), 'Constructor owner differs')
+        left, right = self.images
+        at, = self.mapped[1, name.casefold()]
+        bound = self._map_index.for_unit(name.partition('.')[0])[at]['upper_bound']
+        helpers = v.ctor.runtime_pairs(self.map_text, left, right, v.D)
+        names = ('System.@ClassCreate', 'System.@AfterConstruction')
+        compiled_helpers, native_helpers = zip(*(helpers[key] for key in names))
+        code, graph = v.ctor.constructor_body(left, at, bound, compiled_helpers)
+        baseline, native_graph = v.ctor.constructor_body(right, va, va + size, native_helpers)
+        require(len(code) == len(baseline) == size, 'Constructor extent differs')
+        patches = v.prove_body(code, at, left, baseline, va, right, pairs, finally_handlers=(0x404d1c,))
+        proof = dict(va=va, compiled_va=at, size=size, compiled_sha256=v.sha(code), native_sha256=v.sha(baseline),
+                     instruction_sizes=[i.size for i in v.decode(code, at)], patches=patches,
+                     compiled_finally_handlers=[], graph=graph, native_graph=native_graph,
+                     profile='constructor', status='full_pascal_exact')
+        require(v.replay_link(code, at, left, va, v.proof(proof)) == baseline, 'Constructor replay differs')
+        return proof
 
 
 def verify_queue(carrier, bodies, plan, pairs, providers):
@@ -367,7 +402,12 @@ def run(a):
     if queued or getattr(a, 'family_evidence', False):
         from recovery_family_evidence import FamilyEvidence
         evidence=FamilyEvidence(carrier)
-    base,prepared,plan=carrier.plan(bodies,evidence)
+    installed = None
+    if getattr(a, 'accepted_witnesses', None):
+        from recovery_installed_witnesses import InstalledWitnesses
+        installed = InstalledWitnesses(ROOT, a.accepted_witnesses, carrier.frozen['pins']['binary_sha256'],
+                                       carrier.compiler_config, carrier.frozen['sources'])
+    base,prepared,plan=carrier.plan(bodies,evidence,installed)
     if evidence is not None:
         plan["family_priority"]=family_priority(families,plan)
     plan['producer_sha256']=a.receipt

@@ -1,0 +1,132 @@
+{
+  "scope": "saved rejected Delphi bodies",
+  "cases": [
+    {
+      "native_va": 6198400,
+      "compiled_va": 4207828,
+      "rejected": "body_size_differs",
+      "compiled_bytes": 17,
+      "native_bytes": 15,
+      "stack": {
+        "sides": {
+          "compiled": {
+            "canonical_frame": true,
+            "entry_register_pushes": [
+              "ebp"
+            ],
+            "return_cleanup": [
+              0
+            ],
+            "slots": [
+              {
+                "base": "ebp",
+                "offset": 8,
+                "width": 4,
+                "index": "",
+                "scale": 1,
+                "segment": "",
+                "region": "above_frame_header",
+                "occurrences": 1
+              }
+            ]
+          },
+          "native": {
+            "canonical_frame": true,
+            "entry_register_pushes": [
+              "ebp"
+            ],
+            "return_cleanup": [
+              0
+            ],
+            "slots": [
+              {
+                "base": "ebp",
+                "offset": 8,
+                "width": 4,
+                "index": "",
+                "scale": 1,
+                "segment": "",
+                "region": "above_frame_header",
+                "occurrences": 1
+              }
+            ]
+          }
+        },
+        "differing_fields": [],
+        "comparable": true
+      },
+      "first_difference": "instruction only on one side",
+      "second_pass": "compile_rejected",
+      "proposed_variants": 0,
+      "decision": "No independently established ABI or compiler-option correction"
+    },
+    {
+      "native_va": 9154608,
+      "compiled_va": 4208436,
+      "rejected": "body_size_differs",
+      "compiled_bytes": 89,
+      "native_bytes": 80,
+      "stack": {
+        "sides": {
+          "compiled": {
+            "canonical_frame": true,
+            "entry_register_pushes": [
+              "ebp"
+            ],
+            "return_cleanup": [
+              0
+            ],
+            "slots": [
+              {
+                "base": "ebp",
+                "offset": 8,
+                "width": 4,
+                "index": "",
+                "scale": 1,
+                "segment": "",
+                "region": "above_frame_header",
+                "occurrences": 1
+              }
+            ]
+          },
+          "native": {
+            "canonical_frame": true,
+            "entry_register_pushes": [
+              "ebp"
+            ],
+            "return_cleanup": [
+              0
+            ],
+            "slots": [
+              {
+                "base": "ebp",
+                "offset": 8,
+                "width": 4,
+                "index": "",
+                "scale": 1,
+                "segment": "",
+                "region": "above_frame_header",
+                "occurrences": 5
+              }
+            ]
+          }
+        },
+        "differing_fields": [
+          "slots"
+        ],
+        "comparable": true
+      },
+      "first_difference": "instruction only on one side",
+      "second_pass": "compile_rejected",
+      "proposed_variants": 0,
+      "decision": "No independently established ABI or compiler-option correction"
+    }
+  ],
+  "source_credit": 0,
+  "observation_inputs": {
+    "decomp/experiments/workflow-audit-20261016/calibration/report.json": "11e4a1435d94904fa6d7c31741249264d99d865f654a6d6893b59716353645e1",
+    "decomp/experiments/workflow-audit-20261016/calibration/compile/pass1-mechanical1/report.json": "aca3dfc12b49bfb72d58d1c16be4fb14202b81667289432f84688b1caf2a04ac",
+    "decomp/experiments/workflow-audit-20261016/calibration/compile/pass1-mechanical1/build/Pilot.dll": "abbe575de6a45a1698aca8a3fef9ab5f02aa7a4720e4c61253fb50a6fdcb3fd2",
+    "decomp/experiments/workflow-audit-20261016/calibration/compile/pass1-mechanical1/build/Pilot.map": "19028fb542ebb25ab1a6fda1a7139f65276918d6b5f3f0c1a567515a9cd02cb2"
+  }
+}

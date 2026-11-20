@@ -111,6 +111,10 @@ adds stack diagnostics and portable type hints, and tests guided Delphi probes.
 On six VCL142 families, indexed witness preparation removed one strict attempt
 and reproduced all 16 proofs on four fresh carriers. The timing gain concerns
 the archived proof route and depends on two compatible bindings. [Paired comparison](../decomp/experiments/recovery-techniques-20261120/README.md#сравнение-двух-маршрутов-на-шести-семействах)
+Batch Git reads and one donor replay lowered the corresponding cold witness
+route from 12.641 to 3.942 s. The opted-in `prepare-bindings` path reproduced
+the same proofs and rejected changed DLL, MAP and addresses.
+[Cold and warm trial, saved refusals and archive VA lookup](../decomp/experiments/witness-preparation-20261120/README.md)
 It also assesses SA-MP-dashr's conflicting Delphi settings, resource forms and
 explicit native boundaries.
 The separate SA-MP 0.3.DL-R1 assessment adds consumer layout contracts, explicit

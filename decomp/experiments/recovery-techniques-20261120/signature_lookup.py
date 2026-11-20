@@ -129,7 +129,9 @@ def moved_controls(left, right, references):
         begin = perf_counter()
         matches = exact.get(tokens, ())
         runtimes.append(perf_counter()-begin)
-        cases.append(dict(label=name, **measure(dict.fromkeys(matches, 1.0), name)))
+        cases.append(dict(label=name, query_dll_va=hex(right.records[name]['address']),
+                          matches=[dict(symbol=match, dll_va=hex(library[match]['address'])) for match in matches],
+                          **measure(dict.fromkeys(matches, 1.0), name)))
     return dict(cases=cases, library=len(library), median_index_probe_seconds=median(runtimes),
                 unique_correct=sum(r['unique_correct'] for r in cases),
                 unique_wrong=sum(r['unique_wrong'] for r in cases), no_result=sum(not r['leaders'] for r in cases),

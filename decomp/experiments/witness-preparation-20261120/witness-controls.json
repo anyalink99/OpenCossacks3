@@ -1,0 +1,35 @@
+{
+  "plan": {
+    "revision": "a8a21f9dbdf372990ee32becbccc1fd1680a701b",
+    "blob_reads": 123,
+    "parsed_blobs": 123,
+    "requested_pairs": 2,
+    "indexed_pairs": 2,
+    "donor_replays": 1
+  },
+  "strict_sha256": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56",
+  "source_credit": 0,
+  "address": [
+    {
+      "symbol": "Classes.AddDataModule",
+      "wrong_address": 9420408,
+      "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)"
+    },
+    {
+      "symbol": "Classes.RemoveDataModule",
+      "wrong_address": 9420428,
+      "refusal": "unresolved_address_identity: 004c5618 -> 008fbe88 (image_memory)"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact": "dll",
+      "error": "Changed DLL/MAP/DCU"
+    },
+    {
+      "artifact": "map",
+      "error": "Changed DLL/MAP/DCU"
+    }
+  ],
+  "excluded_donor": true
+}

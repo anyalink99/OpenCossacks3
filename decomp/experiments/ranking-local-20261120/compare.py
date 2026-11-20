@@ -81,27 +81,7 @@ def checked_manifest_pairs(carrier, evidence, needs):
 
 
 def constructor_trial(carrier, body, pairs):
-    """Exercise the existing named Delphi constructor profile on both images."""
-    name, va, size = body['symbol'], body['va'], body['size']
-    require(carrier.idr[name.casefold()] == {va}, 'Missing unique native IDR name')
-    require(carrier.index['ranges'][str(va)]['chunks'] == [dict(start=va, end=va + size)]
-            and not any(p['start'] < va + size and va < p['end'] for key, row in carrier.index['ranges'].items()
-                        if int(key) != va for p in row['chunks']), 'Constructor owner differs')
-    left, right = carrier.images
-    at, = carrier.mapped[1, name.casefold()]
-    bound = carrier._map_index.for_unit(name.partition('.')[0])[at]['upper_bound']
-    helpers = v.ctor.runtime_pairs(carrier.map_text, left, right, v.D)
-    compiled_helpers, native_helpers = zip(*(helpers[key] for key in ('System.@ClassCreate', 'System.@AfterConstruction')))
-    code, graph = v.ctor.constructor_body(left, at, bound, compiled_helpers)
-    baseline, native_graph = v.ctor.constructor_body(right, va, va + size, native_helpers)
-    require(len(code) == len(baseline) == size, 'Constructor extent differs')
-    patches = v.prove_body(code, at, left, baseline, va, right, pairs, finally_handlers=(0x404d1c,))
-    proof = dict(va=va, compiled_va=at, size=size, compiled_sha256=v.sha(code), native_sha256=v.sha(baseline),
-                 instruction_sizes=[i.size for i in v.decode(code, at)], patches=patches,
-                 compiled_finally_handlers=[], graph=graph, native_graph=native_graph,
-                 profile='constructor', status='full_pascal_exact')
-    require(v.replay_link(code, at, left, va, v.proof(proof)) == baseline, 'Constructor replay differs')
-    return proof
+    return carrier.prove_constructor(body, pairs)
 
 
 def evaluate(carrier, evidence, order, options, start_seconds, routes):

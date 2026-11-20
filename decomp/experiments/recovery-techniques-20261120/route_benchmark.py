@@ -64,9 +64,13 @@ def trial(carrier, body, pairs):
     return carrier.prove(body, pairs)
 
 
-def run_arm(carrier, sets, chosen, earlier, later, setup_seconds, use_index):
+def run_arm(carrier, sets, chosen, earlier, later, setup_seconds, use_index, *, lookup=None):
     start = perf_counter()
-    index = WitnessIndex(later) if use_index else None
+    if lookup is None:
+        index = WitnessIndex(later) if use_index else None
+
+        def lookup(needs):
+            return witness_lookup(carrier, later, index, needs, chosen)
     witness_seconds = 0.0
     clock = perf_counter()
     screen_bindings, screen_needs = initial_bindings(carrier, {k: sets[k][0] for k in (CREATE, METRICS)}, earlier)
@@ -79,7 +83,7 @@ def run_arm(carrier, sets, chosen, earlier, later, setup_seconds, use_index):
         additions = {}
         searched = False
         if use_index and needs:
-            additions = witness_lookup(carrier, later, index, needs, chosen)
+            additions = lookup(needs)
             pairs.update(additions)
             searched = True
         witness_seconds += perf_counter()-begin
@@ -96,7 +100,7 @@ def run_arm(carrier, sets, chosen, earlier, later, setup_seconds, use_index):
                     require(not searched and needs and reason.startswith('unresolved_address_identity:'),
                             'Unexpected refusal: '+name+' '+reason)
                     clock = perf_counter()
-                    additions = witness_lookup(carrier, later, index, needs, chosen)
+                    additions = lookup(needs)
                     witness_seconds += perf_counter()-clock
                     require(bool(additions), 'No independent accepted witness for '+name)
                     searched = True

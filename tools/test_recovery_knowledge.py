@@ -70,6 +70,19 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(len(self.bank.consumers(0x407000)), 2)
         self.assertFalse(self.bank.consumers(0x405000))
 
+    def test_archive_va_prefers_unique_signature_and_scopes_fallback_to_image(self):
+        images = dict(archive_images=['ref', 'query'], archive_maps=['ref-map', 'query-map'])
+        one = dict(label='Unit.Run', query_dll_va='0x10', matches=[{'dll_va': '0x20'}])
+        ambiguous = dict(label='Unit.Other', query_dll_va='0x11', matches=[{'dll_va':'0x30'}, {'dll_va':'0x40'}])
+        self.write('exact.json', dict(schema='exact-signature-archive-v1', pairs=[one, ambiguous], **images))
+        self.write('bsim.json', dict(schema='bsim-archive-v1', pairs=[one, ambiguous], **images))
+        self.write(k.BANK, {kind: [dict(path=path, sha256=k.digest((self.root/path).read_bytes()))]
+                            for kind, path in (('exact_signature_archives', 'exact.json'), ('bsim_archives', 'bsim.json'))})
+        self.assertEqual(k.archived_analogs(self.root, 0x10, 'query', 5)['method'], 'exact_signature')
+        self.assertEqual(k.archived_analogs(self.root, 0x11, 'query', 5)['method'], 'bsim')
+        wrong = k.archived_analogs(self.root, 0x10, 'ref', 5)
+        self.assertEqual((wrong['method'], wrong['rows'], wrong['source_credit']), ('unobserved', [], 0))
+
     def test_bundle_detects_unavailable_source(self):
         self.write('draft.json', dict(schema='pascal-draft-v1', pins=dict(binary_sha256='target'),
                                      producer=k.BANK, producer_sha256=k.digest((self.root/k.BANK).read_bytes()),

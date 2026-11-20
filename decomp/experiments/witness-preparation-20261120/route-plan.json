@@ -1,0 +1,106 @@
+{
+  "head": "f9188d403812cbaca1b38cd80eaf3b5473277f3c",
+  "selection": {
+    "head": "f9188d403812cbaca1b38cd80eaf3b5473277f3c",
+    "remote_main": "e0a21b96812ae092b9b2b425e0df176e1f442ff8",
+    "coordination": "b0b49a3d08413045bb0a6d3f93a9d511b56de665",
+    "archive": "decomp/experiments/official-vcl-142/excluded.json"
+  },
+  "witness_revision": "a8a21f9dbdf372990ee32becbccc1fd1680a701b",
+  "control_forecast_sha256": "c2532c2a2bb6b2fe0bda7dfde6310d8089fb158f32fdc8481a5af16eb32f19ca",
+  "screen_forecast_sha256": "49202655a35f99a4af250caf0834d70d4296a084ac91a0a418b5cf09169cb9ba",
+  "families": {
+    "Controls rank 12": [
+      {
+        "symbol": "Controls.DoDragOver",
+        "va": 4757836,
+        "size": 59
+      },
+      {
+        "symbol": "Controls.GetDropCtl",
+        "va": 4757896,
+        "size": 147
+      },
+      {
+        "symbol": "Controls.DragInit",
+        "va": 4758764,
+        "size": 368
+      },
+      {
+        "symbol": "Controls.CheckUndock",
+        "va": 4759584,
+        "size": 114
+      },
+      {
+        "symbol": "Controls.CancelDrag",
+        "va": 4760428,
+        "size": 24
+      },
+      {
+        "symbol": "Controls.TControl.SendDockNotification",
+        "va": 4765396,
+        "size": 99
+      }
+    ],
+    "Controls rank 2": [
+      {
+        "symbol": "Controls.DragMessage",
+        "va": 4757528,
+        "size": 85
+      },
+      {
+        "symbol": "Controls.DragTo",
+        "va": 4758044,
+        "size": 718
+      }
+    ],
+    "Controls rank 1": [
+      {
+        "symbol": "Controls.SetCaptureControl",
+        "va": 4754652,
+        "size": 66
+      },
+      {
+        "symbol": "Controls.TWinControl.IsControlMouseMsg",
+        "va": 4783268,
+        "size": 147
+      },
+      {
+        "symbol": "Controls.TGraphicControl.Destroy",
+        "va": 4797896,
+        "size": 63
+      }
+    ],
+    "Controls rank 18": [
+      {
+        "symbol": "Controls.TWinControl.CreateHandle",
+        "va": 4782020,
+        "size": 150
+      },
+      {
+        "symbol": "Controls.TWinControl.WMDestroy",
+        "va": 4789624,
+        "size": 52
+      },
+      {
+        "symbol": "Controls.DoneControls",
+        "va": 4812984,
+        "size": 134
+      }
+    ],
+    "Forms.TScreen.Create": [
+      {
+        "symbol": "Forms.TScreen.Create",
+        "va": 4693924,
+        "size": 342
+      }
+    ],
+    "Forms.TScreen.GetMetricSettings": [
+      {
+        "symbol": "Forms.TScreen.GetMetricSettings",
+        "va": 4696236,
+        "size": 337
+      }
+    ]
+  }
+}

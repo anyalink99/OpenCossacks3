@@ -1,8 +1,8 @@
 {
   "files": {
     "CONTRIBUTING.md": {
-      "after": "b64b9814e2fef3ee00a045088e789b49a4a9b0eb",
-      "before": "0202d8a68c7003adcf517f942be78107144a1d8c"
+      "after": "34a3740b6faab1786c81bcd9ba185dc807019f27",
+      "before": "b64b9814e2fef3ee00a045088e789b49a4a9b0eb"
     },
     "decomp/decomp.py": {
       "after": "7678f9f2377644b3f19ee5fefd90c5f4dfbae364",
@@ -112,6 +112,10 @@
       "after": "6f9ec727b3899308b63198dabc4c338351e53de2",
       "before": "0fa6df680a6e3d9ca55f6fb56e117276eee7fc8d"
     },
+    "decomp/experiments/ranking-local-20261120/compare.py": {
+      "after": "78b932557fa3b6978867ec2f1eb019c19f319ed4",
+      "before": null
+    },
     "decomp/experiments/recovery-iteration-126/baseline.py": {
       "after": "bf9b4f821ce6db247a55713a7d032159b124ee0b",
       "before": "73de69be23c5294d5b6287539122c19f25891019"
@@ -154,6 +158,14 @@
     },
     "decomp/experiments/recovery-optimization-pilots-20261120/bsim_trial.py": {
       "after": "f8cc616451e36386689c5c5b7137ad9f0c1f4dd3",
+      "before": null
+    },
+    "decomp/experiments/recovery-techniques-20261120/route_benchmark.py": {
+      "after": "265d0a986dce2c2ffd2ba42fae5a7a4663d64ad2",
+      "before": null
+    },
+    "decomp/experiments/recovery-techniques-20261120/signature_lookup.py": {
+      "after": "e4819acf25c69f389de93520e9a97f9c7cecbe59",
       "before": null
     },
     "decomp/experiments/semantic-coverage-map/README.md": {
@@ -205,11 +217,11 @@
       "before": "55f6876e6effc49bf6ee8b26d2e75e23906fe3a5"
     },
     "docs/RECOVERY_TOOLCHAIN_ROADMAP.md": {
-      "after": "e60f3f3bc98851845b69244e24fbfd952feb0e9a",
+      "after": "7c0cb8a5f239636fca2727ba29ca60be39ad4df7",
       "before": "23f9d72dff03e4a229b15b63f125e57edfd7a243"
     },
     "recovery/knowledge.json": {
-      "after": "076e1da5f510b963e0b5593110028b9c426e9c1b",
+      "after": "dc27811e0646ca4b59b52b0ebfd55a5600defc73",
       "before": "6b25c4b42e92c2a42bf0888cfe8f9b3a8bb8e3c5"
     },
     "tools/attempt_process.py": {
@@ -233,8 +245,8 @@
       "before": "a37384172d3f2a80349199a8cfe9de41b9a0ceb5"
     },
     "tools/recovery.py": {
-      "after": "d54d56a6b1b421c9cc421481e30a082dc7476959",
-      "before": "c4de69d6aacff5359fc96881f068693a5aa82f85"
+      "after": "cb8621ed5fb03f825415c3752b5a26e060dec344",
+      "before": "d54d56a6b1b421c9cc421481e30a082dc7476959"
     },
     "tools/recovery_archive_evidence.py": {
       "after": "4333b039708370773608840cf2140d79f8e92fab",
@@ -268,12 +280,16 @@
       "after": "6fabb352fd08fe7a2c5a7273a5b4ebc77a4fb9c4",
       "before": "7b8ac9b635a85ba57e07e78e8591a9803a4638b5"
     },
+    "tools/recovery_installed_witnesses.py": {
+      "after": "68d268caa495de2f38cc89c61467b285cd02563f",
+      "before": null
+    },
     "tools/recovery_investigation.py": {
       "after": "c87ab048c28d6c234983c3eb1aeb6fd1c96ac3d4",
       "before": null
     },
     "tools/recovery_knowledge.py": {
-      "after": "45524837b858d780d55bd080a632abcdd2845444",
+      "after": "9f679a1233dae45d4ad4727dcaf3ea8db7fd5e56",
       "before": "80a5b61ce2db66b8b89c6295e3f0675ada2d0a9e"
     },
     "tools/recovery_manifest_view.py": {
@@ -293,8 +309,8 @@
       "before": "6adf65f5bc7827e7aedd36e3cd764783b8157d3e"
     },
     "tools/recovery_prebind.py": {
-      "after": "fcf18ec6f5798c4e19bfd304582fe74043a45231",
-      "before": "d217378b62a662f6eb5afa4ed09d13e542527d0d"
+      "after": "79b24c7541e74101e4551febb9ead7c2219fa553",
+      "before": "fcf18ec6f5798c4e19bfd304582fe74043a45231"
     },
     "tools/recovery_queue_witnesses.py": {
       "after": "8725a95d55aa996ae508f1ca502b852fb588662f",
@@ -305,8 +321,8 @@
       "before": null
     },
     "tools/recovery_supplemental_idr.py": {
-      "after": "efb16e656e00c1068c11e0e120c5632e06d6281d",
-      "before": null
+      "after": "472c339d58361bc1b781b574c9e9b9369f6803c2",
+      "before": "efb16e656e00c1068c11e0e120c5632e06d6281d"
     },
     "tools/recovery_trial.py": {
       "after": "ecdb985b2c8f0249f3e9d3654c8d755d404eadf5",
@@ -353,7 +369,7 @@
       "before": null
     },
     "tools/test_recovery_knowledge.py": {
-      "after": "111b9403195cbdb9d30137544b111572b6bebc62",
+      "after": "24433b392a82908e31e039c9e713ebd0b2aab279",
       "before": "9158674a46321d364a774a020614088aafbbd887"
     },
     "tools/test_recovery_manifest_view.py": {
@@ -377,5 +393,5 @@
       "before": null
     }
   },
-  "schema": 145
+  "schema": 146
 }

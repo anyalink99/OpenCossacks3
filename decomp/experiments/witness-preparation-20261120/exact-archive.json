@@ -1,0 +1,278 @@
+{
+  "schema": "exact-signature-archive-v1",
+  "archive_images": [
+    "03fb53a8df64b73d9c038fda04405c99b40cbc771638d28d8b086013a3a0bed9",
+    "f0b17f6df26bf809b466b1488e1540abf0261aab1aebd165959af2a17630179e"
+  ],
+  "archive_maps": [
+    "822849c71e0f5df54135e62d155fc542a1fc04064df5ffb909aad12d79185fa1",
+    "d8e388c651daddb70655eb5f36cdf9eaca0be7503f1e47e46e8e2f7245803b44"
+  ],
+  "pairs": [
+    {
+      "label": "ActiveX.Finalization",
+      "query_dll_va": "0x415374",
+      "matches": [],
+      "rank": null,
+      "leaders": 0,
+      "unique_correct": false,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.Finalization",
+      "query_dll_va": "0x43829c",
+      "matches": [],
+      "rank": null,
+      "leaders": 0,
+      "unique_correct": false,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.Destroy",
+      "query_dll_va": "0x437558",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.Destroy",
+          "dll_va": "0x44fefc"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.Execute",
+      "query_dll_va": "0x4376c4",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.Execute",
+          "dll_va": "0x450068"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.GetIndex",
+      "query_dll_va": "0x43758c",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.GetIndex",
+          "dll_va": "0x44ff30"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.ReadState",
+      "query_dll_va": "0x4375c8",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.ReadState",
+          "dll_va": "0x44ff6c"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.SetActionList",
+      "query_dll_va": "0x437670",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.SetActionList",
+          "dll_va": "0x450014"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.SetCategory",
+      "query_dll_va": "0x437644",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.SetCategory",
+          "dll_va": "0x44ffe8"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.SetIndex",
+      "query_dll_va": "0x4375fc",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.SetIndex",
+          "dll_va": "0x44ffa0"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.SetParentComponent",
+      "query_dll_va": "0x437698",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.SetParentComponent",
+          "dll_va": "0x45003c"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TContainedAction.Update",
+      "query_dll_va": "0x43771c",
+      "matches": [
+        {
+          "symbol": "ActnList.TContainedAction.Update",
+          "dll_va": "0x4500c0"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.AssignTo",
+      "query_dll_va": "0x437c58",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.AssignTo",
+          "dll_va": "0x4505fc"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.Create",
+      "query_dll_va": "0x437bb4",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.Create",
+          "dll_va": "0x450558"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.Destroy",
+      "query_dll_va": "0x437c08",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.Destroy",
+          "dll_va": "0x4505ac"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.DoHint",
+      "query_dll_va": "0x438170",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.DoHint",
+          "dll_va": "0x450b14"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.Execute",
+      "query_dll_va": "0x438198",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.Execute",
+          "dll_va": "0x450b3c"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.GetSecondaryShortCuts",
+      "query_dll_va": "0x4381f8",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.GetSecondaryShortCuts",
+          "dll_va": "0x450b9c"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.SetCaption",
+      "query_dll_va": "0x437d04",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.SetCaption",
+          "dll_va": "0x4506a8"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.SetChecked",
+      "query_dll_va": "0x437d64",
+      "matches": [],
+      "rank": null,
+      "leaders": 0,
+      "unique_correct": false,
+      "unique_wrong": false
+    },
+    {
+      "label": "ActnList.TCustomAction.SetEnabled",
+      "query_dll_va": "0x437e6c",
+      "matches": [
+        {
+          "symbol": "ActnList.TCustomAction.SetEnabled",
+          "dll_va": "0x450810"
+        }
+      ],
+      "rank": 1,
+      "leaders": 1,
+      "unique_correct": true,
+      "unique_wrong": false
+    }
+  ]
+}

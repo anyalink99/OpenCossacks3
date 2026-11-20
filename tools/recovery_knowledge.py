@@ -22,7 +22,7 @@ def read(root, path, expected=None):
     return json.loads(raw)
 
 
-def archived_similarities(root, symbol, limit):
+def archived_similarities(root, symbol, limit, *, query_va=None, image=None):
     bank = read(root, BANK)
     rows = []
     for spec in bank.get('bsim_archives', []):
@@ -32,12 +32,41 @@ def archived_similarities(root, symbol, limit):
         ref_image, query_image = report['archive_images']
         ref_map, query_map = report['archive_maps']
         for i, pair in enumerate(report['pairs']):
-            if symbol.casefold() in pair['label'].casefold():
+            matches = (query_image == image and address(pair['query_dll_va']) == query_va if query_va is not None
+                       else symbol.casefold() in pair['label'].casefold())
+            if matches:
                 rows.append(dict(symbol=pair['label'], dll_va=pair['query_dll_va'],
                                  query_sha256=query_image, query_map_sha256=query_map,
                                  reference_sha256=ref_image, reference_map_sha256=ref_map,
                                  matches=pair['matches'], evidence=f"{spec['path']}#/pairs/{i}"))
     return dict(scope='archive DLLs', source_credit=0, total=len(rows), rows=rows[:limit])
+
+
+def archived_analogs(root, query_va, image, limit):
+    bank = read(root, BANK)
+    exact = []
+    for spec in bank.get('exact_signature_archives', []):
+        report = read(root, spec['path'], spec['sha256'])
+        if report['schema'] != 'exact-signature-archive-v1':
+            raise ValueError('Unsupported exact signature report: ' + spec['path'])
+        ref_image, query_image = report['archive_images']
+        ref_map, query_map = report['archive_maps']
+        if query_image == image:
+            for i, pair in enumerate(report['pairs']):
+                if address(pair['query_dll_va']) != query_va:
+                    continue
+                exact.append(dict(symbol=pair['label'], dll_va=pair['query_dll_va'],
+                                  query_sha256=query_image, query_map_sha256=query_map,
+                                  reference_sha256=ref_image, reference_map_sha256=ref_map,
+                                  matches=pair['matches'], evidence=f"{spec['path']}#/pairs/{i}"))
+    if len(exact) == 1 and len(exact[0]['matches']) == 1:
+        method = 'exact_signature'
+        rows = exact
+    else:
+        rows = archived_similarities(root, '', limit, query_va=query_va, image=image)['rows']
+        method = 'bsim' if rows else 'exact_ambiguous' if any(r['matches'] for r in exact) else 'unobserved'
+    return dict(method=method, scope='archive DLLs', source_credit=0, image_sha256=image,
+                dll_va=hex(query_va), rows=rows[:limit], exact_observations=exact[:limit])
 
 
 def lessons(bank, reason, difference=None):
@@ -370,6 +399,8 @@ def main(argv=None, root=ROOT):
     mode.add_argument('--candidate', nargs='+', type=address, help='Catalog VAs in hex, with accepted analogs and draft inputs')
     mode.add_argument('--diagnose', metavar='REPORT', help='Explain a report and match the first difference to lessons')
     mode.add_argument('--bsim-archive', metavar='SYMBOL', help='Find advisory matches for archived DLL symbols')
+    mode.add_argument('--archive-va', type=address, metavar='VA', help='Find saved exact or BSim matches by archived DLL address')
+    parser.add_argument('--image-sha256', help='SHA256 of the query DLL for --archive-va')
     mode.add_argument('--pack', metavar='REPORT', help='Export a pinned failed report and its declared sources')
     parser.add_argument('--va', type=address, help='Native VA in hex for --diagnose or --pack')
     parser.add_argument('--source-dir')
@@ -383,6 +414,11 @@ def main(argv=None, root=ROOT):
     args = parser.parse_args(argv)
     if args.limit < 1:
         parser.error('--limit must be positive')
+    if args.archive_va is not None:
+        if not re.fullmatch(r'[0-9a-f]{64}', (args.image_sha256 or '').lower()):
+            parser.error('--archive-va requires the query DLL SHA256')
+    elif args.image_sha256 is not None:
+        parser.error('--image-sha256 requires --archive-va')
     if bool(args.diagnose or args.pack) != (args.va is not None):
         parser.error('--diagnose and --pack require --va')
     pack_inputs = (args.source_dir, args.producer, args.needed, args.out)
@@ -392,6 +428,9 @@ def main(argv=None, root=ROOT):
         parser.error('--verify requires --changed')
     if args.bsim_archive is not None:
         print(json.dumps(archived_similarities(root, args.bsim_archive, args.limit), indent=2))
+        return 0
+    if args.archive_va is not None:
+        print(json.dumps(archived_analogs(root, args.archive_va, args.image_sha256.lower(), args.limit), indent=2))
         return 0
     bank = Knowledge(root, args.report, drafts=args.draft)
     if args.pack:

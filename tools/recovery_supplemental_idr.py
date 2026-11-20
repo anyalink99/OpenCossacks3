@@ -11,9 +11,12 @@ SYMBOL = re.compile(r'^\s*0001:[\da-f]+\s+(\S+)_([\da-f]{8})\s*$', re.I | re.M)
 
 
 class GitMapReader:
-    """Read current HEAD blobs through one read-only Git subprocess per queue."""
-    def __init__(self,root,resources):
+    """Read blobs through one read-only Git subprocess per queue."""
+    def __init__(self,root,resources,revision='HEAD'):
+        if revision != 'HEAD' and not re.fullmatch(r'[0-9a-f]{40}', revision):
+            raise ValueError('Expected an immutable Git revision')
         self.root,self.resources = root,resources
+        self.revision = revision
         self.process = None
 
     def __call__(self,path):
@@ -22,7 +25,9 @@ class GitMapReader:
                 ['git','cat-file','--batch'],cwd=self.root,stdin=subprocess.PIPE,stdout=subprocess.PIPE))
         p = self.process
         rel = path.relative_to(self.root).as_posix()
-        p.stdin.write(('HEAD:'+rel+'\n').encode('utf-8'))
+        if '\n' in rel or '\r' in rel:
+            raise ValueError('Invalid Git blob path')
+        p.stdin.write((self.revision+':'+rel+'\n').encode('utf-8'))
         p.stdin.flush()
         header = p.stdout.readline().split()
         if len(header)!=3:
