@@ -1,0 +1,359 @@
+{
+  "claim": "Delphi COM HRESULT and ProgID handling.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ComActivationProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "f1dfd8db1f9f25cb53faa3a11b730297936a4fb89a7dbc1d742c68e12d8c98c9",
+      "file_offset": 2120296,
+      "indexed_bytes": 27,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8dd139f643d1c8aef3766c6a976d720f0bb4466d1b45bc122298b48e116247aa",
+        "compiled_va": 4264796,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          2,
+          2,
+          5,
+          5,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "f1dfd8db1f9f25cb53faa3a11b730297936a4fb89a7dbc1d742c68e12d8c98c9",
+        "native_va": 6317672,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4264080,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "9c636000",
+            "native_target": 6316956,
+            "offset": 11,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4264436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "84feffff",
+            "native_target": 6317312,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207304,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d3e6dfff",
+            "native_target": 4214100,
+            "offset": 21,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "ComObj.OleError",
+      "name": "OleError",
+      "size": 27,
+      "unit": "ComObj",
+      "va": 6317672
+    },
+    {
+      "baseline_sha256": "9b5efb30a6e3d8507921ac02e0b91b760dba7a9cf3f442d1a7b7155b319f2e00",
+      "file_offset": 2120324,
+      "indexed_bytes": 23,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "9906e99bb8a1d3aa6fdc63da190fdf27d33b34aebb6512d77a4233356fbcde98",
+        "compiled_va": 4264824,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "9b5efb30a6e3d8507921ac02e0b91b760dba7a9cf3f442d1a7b7155b319f2e00",
+        "native_va": 6317700,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4263828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "42b5e1ff",
+            "native_target": 4332496,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4264845,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 6317721,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4264796,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cfffffff",
+            "native_target": 6317672,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "ComObj.OleCheck",
+      "name": "OleCheck",
+      "size": 23,
+      "unit": "ComObj",
+      "va": 6317700
+    },
+    {
+      "baseline_sha256": "06570161d635f252dcd8515905c3b930b5935c62c2202b6805431aa21730004b",
+      "file_offset": 2120392,
+      "indexed_bytes": 89,
+      "instructions": 37,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207248
+        ],
+        "compiled_sha256": "445e174b24fd4fb9b078fa909f2e950996b612ef68028d389e0c2d322aa8bbe2",
+        "compiled_va": 4264984,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          1,
+          3,
+          2,
+          5,
+          3,
+          5,
+          1,
+          5,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "06570161d635f252dcd8515905c3b930b5935c62c2202b6805431aa21730004b",
+        "native_va": 6317768,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4265061,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "15676000",
+            "native_target": 6317845,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210508,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0cf6dfff",
+            "native_target": 4218104,
+            "offset": 32,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210524,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "80f6dfff",
+            "native_target": 4218228,
+            "offset": 40,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4263796,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a6b4e1ff",
+            "native_target": 4332448,
+            "offset": 46,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4264824,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "85ffffff",
+            "native_target": 6317700,
+            "offset": 51,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265068,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "1c676000",
+            "native_target": 6317852,
+            "offset": 64,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210176,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "34f4dfff",
+            "native_target": 4217672,
+            "offset": 72,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207248,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02e6dfff",
+            "native_target": 4214044,
+            "offset": 78,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265052,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f0",
+            "native_target": 6317836,
+            "offset": 83,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 89
+      },
+      "map_symbol": "ComObj.ProgIDToClassID",
+      "name": "ProgIDToClassID",
+      "size": 89,
+      "unit": "ComObj",
+      "va": 6317768
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "comobj-hresult-and-progid-20261120",
+  "output_image": "ComActivationProbe.dll",
+  "source_directory": "pascal-com-activation-20261120",
+  "sources": [
+    {
+      "path": "pascal-com-activation-20261120/ComObj.pas",
+      "sha256": "ff18db558f99625bde6ffcd910a24c0fd407f3e1e268479a7a37bc03c33630bd"
+    },
+    {
+      "path": "pascal-com-activation-20261120/ComActivationProbe.dpr",
+      "sha256": "745b0122bd43bedcdd2837fd6df591f81b5e194adf9797b0114eb7faca677abe"
+    }
+  ],
+  "unit_directories": []
+}

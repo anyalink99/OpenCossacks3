@@ -55,6 +55,7 @@
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json": "decomp/experiments/comctrls-toolbar-message-hook-20261119/verify.py",
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json": "decomp/experiments/commctrl-listview-methods-20261118/verify.py",
     "decomp/experiments/comobj-activation-and-id-20261120/proof.json": "decomp/experiments/comobj-activation-and-id-20261120/verify.py",
+    "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json": "decomp/experiments/comobj-hresult-and-progid-20261120/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/contained-action-parenting-20261118/proof.json": "decomp/experiments/contained-action-parenting-20261118/verify.py",
@@ -618,6 +619,7 @@
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json",
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json",
     "decomp/experiments/comobj-activation-and-id-20261120/proof.json",
+    "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/contained-action-parenting-20261118/proof.json",
@@ -107690,6 +107692,44 @@
     {
       "indexed_ranges": [
         [
+          6317672,
+          6317699
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json",
+        "recovered/project.json:set551"
+      ],
+      "ranges": [
+        [
+          6317672,
+          6317699
+        ]
+      ],
+      "va": 6317672
+    },
+    {
+      "indexed_ranges": [
+        [
+          6317700,
+          6317723
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json",
+        "recovered/project.json:set551"
+      ],
+      "ranges": [
+        [
+          6317700,
+          6317723
+        ]
+      ],
+      "va": 6317700
+    },
+    {
+      "indexed_ranges": [
+        [
           6317724,
           6317766
         ]
@@ -107705,6 +107745,25 @@
         ]
       ],
       "va": 6317724
+    },
+    {
+      "indexed_ranges": [
+        [
+          6317768,
+          6317857
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json",
+        "recovered/project.json:set551"
+      ],
+      "ranges": [
+        [
+          6317768,
+          6317857
+        ]
+      ],
+      "va": 6317768
     },
     {
       "indexed_ranges": [
@@ -239591,11 +239650,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.87474551740291,
-    "full_proved_bytes": 1311999,
-    "indexed_bytes": 1195149,
+    "byte_percentage": 39.879383089477116,
+    "full_proved_bytes": 1312138,
+    "indexed_bytes": 1195288,
     "outside_index_bytes": 116850,
-    "unique_bodies": 12900,
-    "unique_indexed_bodies": 11634
+    "unique_bodies": 12903,
+    "unique_indexed_bodies": 11637
   }
 }
