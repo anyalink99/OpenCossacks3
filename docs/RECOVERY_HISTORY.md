@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Принято три тела VCL на 482 байта. Подтверждены HDC, сохранение области GDI, тематическая рамка и DMT. [Доказательства](../decomp/experiments/vcl-window-paint-20261120/README.md).
+
 20 ноября 2026. Принято два тела TNT на 140 байт. Подтверждены VMT, копирование TCreateParams и FarEast-ветка. [Доказательства](../decomp/experiments/tnt-edit-window-20261120/README.md).
 
 20 ноября 2026. Принято два VCL-тела на 159 байт. Подтверждены IID, ленивый HelpManager, callback окна и ресурс ошибки буфера обмена. [Доказательства](../decomp/experiments/vcl-help-clipboard-20261120/README.md).

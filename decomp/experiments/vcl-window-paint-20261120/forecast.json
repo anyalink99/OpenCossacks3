@@ -1,0 +1,92 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4855732,
+          4784432
+        ],
+        [
+          4856984,
+          4785684
+        ]
+      ],
+      "compiled_va": 4856292,
+      "declaration": "procedure TWinControl.PaintTo(DC: HDC; X, Y: Integer);",
+      "native_bound": 4785332,
+      "native_chunks": [
+        {
+          "end": 4785332,
+          "start": 4784992
+        }
+      ],
+      "native_names": [],
+      "native_sha256": "47f783dab59c4a9e6f9a0e5ab1485df2b1e38fcd7e2ac7112b44595561431ed0",
+      "open_bindings": [],
+      "size": 340,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.PaintTo",
+      "va": 4784992
+    },
+    {
+      "anchors": [
+        [
+          4870796,
+          4799364
+        ],
+        [
+          4871036,
+          4799604
+        ]
+      ],
+      "compiled_va": 4870928,
+      "declaration": "procedure THintWindow.NCPaint(DC: HDC);",
+      "native_bound": 4799602,
+      "native_chunks": [],
+      "native_names": [
+        "Controls.sub_00493C08"
+      ],
+      "native_sha256": "161f862973ac3494b720fe69939d7091610ab29792b0c36f9ea1c5cab8809c21",
+      "open_bindings": [
+        {
+          "compiled": 4290652,
+          "compiled_names": [
+            "classes.rect"
+          ],
+          "kind": "relative_branch",
+          "native": 4339368,
+          "native_names": [
+            "Classes.Bounds"
+          ],
+          "offset": 26
+        },
+        {
+          "compiled": 4693180,
+          "compiled_names": [
+            "themes.tthemeservices.getelementdetails"
+          ],
+          "kind": "relative_branch",
+          "native": 4592228,
+          "native_names": [
+            "Themes.TThemeServices.GetElementDetails"
+          ],
+          "offset": 73
+        }
+      ],
+      "size": 106,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.THintWindow.NCPaint",
+      "va": 4799496
+    },
+    {
+      "declaration": "procedure THintWindow.WMPrint(var Message: TMessage);",
+      "native_bound": 4799640,
+      "native_chunks": [],
+      "native_sha256": "189ce58217f54a53142f22d19f1b2ebb28b6161854d0c84f4eac35638c190c70",
+      "size": 36,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.THintWindow.WMPrint",
+      "va": 4799604
+    }
+  ]
+}
