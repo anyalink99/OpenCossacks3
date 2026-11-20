@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. SynEdit published Pascal compatibility version setter [Доказательства](../decomp/experiments/synedit-pascal-version-property-20261120/README.md).
+
 20 ноября 2026. 3DS importer and owned record list destruction [Доказательства](../decomp/experiments/file3ds-owned-destructors-20261120/README.md).
 
 20 ноября 2026. SynEdit editor event bindings and callbacks [Доказательства](../decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/README.md).
