@@ -21,6 +21,10 @@ python decomp/experiments/fixed-map-bindings-127/mixed.py build --project decomp
 оставшиеся native-границы и непроверенные стадии изменения описаны в
 [руководстве партии](../experiments/vcl-screen-constructor-20261120/README.md).
 
+`pascal-xsound-view/` содержит три getter звукового объёма. Представления
+объектов заимствованы у движка; смещения, нативные границы и непроверенные
+стадии описаны в [руководстве](../experiments/xsound-view-20261120/README.md).
+
 1 426 Pascal-тел / 95 725 полных байт (92 313 внутри индекса)  отдельно
 94 DCU-тела / 4115 байт. [Модуль камеры](CAMERA.md) включён в основной manifest;
 его compiler-only границы не устанавливаются в EXE.

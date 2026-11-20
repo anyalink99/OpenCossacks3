@@ -1,0 +1,189 @@
+{
+  "claim": "Borrowed XSound source and radius getters",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Pilot.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "93ccebc951c3882b5ec51ebcd9ca8b1588f7ff2cbdc6ce0858d47602ccab312d",
+      "file_offset": 4403504,
+      "indexed_bytes": 15,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_sha256": "df6bc337db431dcce7d6e793d5e50d655ed142c9e5886bf40cd4c3169d92778e",
+        "compiled_va": 4207708,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "93ccebc951c3882b5ec51ebcd9ca8b1588f7ff2cbdc6ce0858d47602ccab312d",
+        "native_va": 8600880,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207704,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e2ffffff",
+            "native_target": 8600860,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 15
+      },
+      "map_symbol": "XSoundProbe.TVolumeView.GetSource",
+      "name": "TVolumeView.GetSource",
+      "size": 15,
+      "unit": "XSoundProbe",
+      "va": 8600880
+    },
+    {
+      "baseline_sha256": "7554dc12076aee0dc317d1c961354be39ce4ffeaf1c853a0b433561fc9f0fc36",
+      "file_offset": 4402800,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "70d888d789c62fee0857dec1254fd51d2f354e70509e38e5bb806fa59aedc0aa",
+        "compiled_va": 4207724,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "7554dc12076aee0dc317d1c961354be39ce4ffeaf1c853a0b433561fc9f0fc36",
+        "native_va": 8600176,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b5020000",
+            "native_target": 8600880,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "XSoundProbe.TVolumeView.GetRadius",
+      "name": "TVolumeView.GetRadius",
+      "size": 23,
+      "unit": "XSoundProbe",
+      "va": 8600176
+    },
+    {
+      "baseline_sha256": "929bffaf403a66866b26c8805a6b3b8a6dd550be1ca5434d8802ec2adda6063b",
+      "file_offset": 4402860,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_sha256": "0e6c2c2ce7ef2c5b84bbaf917e6e52e2433014245d41ca28f50fa1d92ca0ca2b",
+        "compiled_va": 4207748,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "929bffaf403a66866b26c8805a6b3b8a6dd550be1ca5434d8802ec2adda6063b",
+        "native_va": 8600236,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207708,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "79020000",
+            "native_target": 8600880,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "XSoundProbe.TVolumeView.GetMaxRadius",
+      "name": "TVolumeView.GetMaxRadius",
+      "size": 23,
+      "unit": "XSoundProbe",
+      "va": 8600236
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "xsound-view-20261120",
+  "origin": "recovered_pascal",
+  "output_image": "Pilot.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-xsound-view",
+  "sources": [
+    {
+      "path": "pascal-xsound-view/XSoundProbe.pas",
+      "sha256": "0f8608ff1ce4c200515c64748d342f2711ccb659565cefe7d0995a760fe589a7"
+    },
+    {
+      "path": "pascal-xsound-view/Pilot.dpr",
+      "sha256": "4665b5bc56cad2f763cbe3eb9375de7e5c98acca941cdf885f014707823aeee3"
+    },
+    {
+      "path": "pascal-xsound-view/ABI.dpr",
+      "sha256": "4ffa3a0001fd18e2a9de27c080671565999e83eef6ca2c33bec1829b1ef261dc"
+    }
+  ]
+}

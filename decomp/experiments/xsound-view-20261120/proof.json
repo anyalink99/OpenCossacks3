@@ -1,0 +1,378 @@
+{
+  "module": "xsound-view-20261120",
+  "functions": [
+    {
+      "symbol": "XSoundProbe.TVolumeView.GetSource",
+      "map_symbol": "XSoundProbe.TVolumeView.GetSource",
+      "name": "TVolumeView.GetSource",
+      "va": 8600880,
+      "compiled_va": 4207708,
+      "size": 15,
+      "indexed_bytes": 15,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600880,
+          "end": 8600895
+        }
+      ],
+      "code": "538bd88bc3e8f2ffffff8b40185bc3",
+      "native": "538bd88bc3e8e2ffffff8b40185bc3",
+      "compiled_sha256": "df6bc337db431dcce7d6e793d5e50d655ed142c9e5886bf40cd4c3169d92778e",
+      "native_sha256": "93ccebc951c3882b5ec51ebcd9ca8b1588f7ff2cbdc6ce0858d47602ccab312d",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        5,
+        3,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207704,
+          "native_target": 8600860,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "e2ffffff",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207704,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 6,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600860,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundProbe.pas",
+        "first_line": 22,
+        "end_line": 24,
+        "declaration": "function TVolumeView.GetSource:TSourceView;",
+        "path": "pascal-xsound-view/XSoundProbe.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207708,
+        "native_va": 8600880,
+        "size": 15,
+        "compiled_sha256": "df6bc337db431dcce7d6e793d5e50d655ed142c9e5886bf40cd4c3169d92778e",
+        "native_sha256": "93ccebc951c3882b5ec51ebcd9ca8b1588f7ff2cbdc6ce0858d47602ccab312d",
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          3,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 6,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207704,
+            "native_target": 8600860,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "e2ffffff",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "SoundSource"
+    },
+    {
+      "symbol": "XSoundProbe.TVolumeView.GetRadius",
+      "map_symbol": "XSoundProbe.TVolumeView.GetRadius",
+      "name": "TVolumeView.GetRadius",
+      "va": 8600176,
+      "compiled_va": 4207724,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600176,
+          "end": 8600199
+        }
+      ],
+      "code": "53518bd88bc3e8e5ffffff8b404c890424d904245a5bc3",
+      "native": "53518bd88bc3e8b50200008b404c890424d904245a5bc3",
+      "compiled_sha256": "70d888d789c62fee0857dec1254fd51d2f354e70509e38e5bb806fa59aedc0aa",
+      "native_sha256": "7554dc12076aee0dc317d1c961354be39ce4ffeaf1c853a0b433561fc9f0fc36",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207708,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "b5020000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207708,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundProbe.pas",
+        "first_line": 24,
+        "end_line": 26,
+        "declaration": "function TVolumeView.GetRadius:Single;",
+        "path": "pascal-xsound-view/XSoundProbe.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207724,
+        "native_va": 8600176,
+        "size": 23,
+        "compiled_sha256": "70d888d789c62fee0857dec1254fd51d2f354e70509e38e5bb806fa59aedc0aa",
+        "native_sha256": "7554dc12076aee0dc317d1c961354be39ce4ffeaf1c853a0b433561fc9f0fc36",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207708,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "b5020000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "VolumeRadius"
+    },
+    {
+      "symbol": "XSoundProbe.TVolumeView.GetMaxRadius",
+      "map_symbol": "XSoundProbe.TVolumeView.GetMaxRadius",
+      "name": "TVolumeView.GetMaxRadius",
+      "va": 8600236,
+      "compiled_va": 4207748,
+      "size": 23,
+      "indexed_bytes": 23,
+      "outside_index_bytes": 0,
+      "native_chunks": [
+        {
+          "start": 8600236,
+          "end": 8600259
+        }
+      ],
+      "code": "53518bd88bc3e8cdffffff8b4050890424d904245a5bc3",
+      "native": "53518bd88bc3e8790200008b4050890424d904245a5bc3",
+      "compiled_sha256": "0e6c2c2ce7ef2c5b84bbaf917e6e52e2433014245d41ca28f50fa1d92ca0ca2b",
+      "native_sha256": "929bffaf403a66866b26c8805a6b3b8a6dd550be1ca5434d8802ec2adda6063b",
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "patches": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "compiled_target": 4207708,
+          "native_target": 8600880,
+          "relative": true,
+          "evidence": "pinned_symbol_binding",
+          "access_width": 0,
+          "literal_read": false,
+          "native_field_hex": "79020000",
+          "dependency": null
+        }
+      ],
+      "graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 4207708,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "native_graph": [
+        {
+          "offset": 7,
+          "width": 4,
+          "kind": "relative_branch",
+          "target": 8600880,
+          "relative": true,
+          "read_width": 0,
+          "literal_read": false
+        }
+      ],
+      "source": {
+        "file": "XSoundProbe.pas",
+        "first_line": 26,
+        "end_line": 29,
+        "declaration": "function TVolumeView.GetMaxRadius:Single;",
+        "path": "pascal-xsound-view/XSoundProbe.pas"
+      },
+      "status": "full_pascal_exact",
+      "link_proof": {
+        "schema": 1,
+        "compiled_va": 4207748,
+        "native_va": 8600236,
+        "size": 23,
+        "compiled_sha256": "0e6c2c2ce7ef2c5b84bbaf917e6e52e2433014245d41ca28f50fa1d92ca0ca2b",
+        "native_sha256": "929bffaf403a66866b26c8805a6b3b8a6dd550be1ca5434d8802ec2adda6063b",
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1
+        ],
+        "patches": [
+          {
+            "offset": 7,
+            "width": 4,
+            "kind": "relative_branch",
+            "compiled_target": 4207708,
+            "native_target": 8600880,
+            "relative": true,
+            "evidence": "pinned_symbol_binding",
+            "access_width": 0,
+            "literal_read": false,
+            "native_field_hex": "79020000",
+            "dependency": null
+          }
+        ]
+      },
+      "property": "MaxVolumeRadius"
+    }
+  ],
+  "accepted_count": 3,
+  "full_native_bytes": 61,
+  "indexed_bytes": 61,
+  "outside_index_bytes": 0,
+  "sources": {
+    "pascal-xsound-view/XSoundProbe.pas": "0f8608ff1ce4c200515c64748d342f2711ccb659565cefe7d0995a760fe589a7",
+    "pascal-xsound-view/Pilot.dpr": "4665b5bc56cad2f763cbe3eb9375de7e5c98acca941cdf885f014707823aeee3",
+    "pascal-xsound-view/ABI.dpr": "4ffa3a0001fd18e2a9de27c080671565999e83eef6ca2c33bec1829b1ef261dc"
+  },
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722"
+  },
+  "bindings": {
+    "GetEmitter": {
+      "compiled": 4207704,
+      "native": 8600860,
+      "basis": "TXSoundVolume.SoundEmitter published RTTI"
+    },
+    "GetSource": {
+      "compiled": 4207708,
+      "native": 8600880,
+      "basis": "TXSoundVolume.SoundSource published RTTI and complete body"
+    }
+  },
+  "abi": "ABI.dpr passed; pointer 4, source offset 0x18, Single fields 0x4c and 0x50",
+  "source_edit_completed": false,
+  "runtime_tested": false
+}
