@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены SynEdit методы управления строками, подсветкой и оконным состоянием. [Доказательства](../decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/README.md).
+
 20 ноября 2026. Подключены Delphi VCL методы потоков и событий списков изображений. [Доказательства](../decomp/experiments/imagelist-assignment-and-streaming-20261120/README.md).
 
 20 ноября 2026. Подключены Delphi ScktComp процедуры поиска адресов и передачи ошибок. [Доказательства](../decomp/experiments/scktcomp-lookup-and-error-routing-20261120/README.md).
