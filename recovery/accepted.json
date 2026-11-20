@@ -270,6 +270,7 @@
     "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json": "decomp/experiments/rtl-managed-file-and-collections-20261120/verify.py",
     "decomp/experiments/rtl-math-collections-20261119/proof.json": "decomp/experiments/rtl-math-collections-20261119/verify.py",
     "decomp/experiments/rtl-probe123-batch-20261120/proof.json": "decomp/experiments/rtl-probe123-batch-20261120/verify.py",
+    "decomp/experiments/rtl-relative-path-20261121/proof.json": "decomp/experiments/rtl-relative-path-20261121/verify.py",
     "decomp/experiments/rtl-streaming-20261116/proof.json": "decomp/experiments/rtl-streaming-20261116/verify.py",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json": "decomp/experiments/rtl-thread-methods-20261120/verify.py",
     "decomp/experiments/save-replay-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
@@ -913,6 +914,7 @@
     "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
     "decomp/experiments/rtl-math-collections-20261119/proof.json",
     "decomp/experiments/rtl-probe123-batch-20261120/proof.json",
+    "decomp/experiments/rtl-relative-path-20261121/proof.json",
     "decomp/experiments/rtl-streaming-20261116/proof.json",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json",
     "decomp/experiments/save-replay-01/proof.json",
@@ -2801,6 +2803,25 @@
         ]
       ],
       "va": 4248128
+    },
+    {
+      "indexed_ranges": [
+        [
+          4248188,
+          4248288
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-relative-path-20261121/proof.json",
+        "recovered/project.json:set632"
+      ],
+      "ranges": [
+        [
+          4248188,
+          4248288
+        ]
+      ],
+      "va": 4248188
     },
     {
       "indexed_ranges": [
@@ -250827,11 +250848,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.90795653894326,
-    "full_proved_bytes": 1371222,
-    "indexed_bytes": 1226117,
+    "byte_percentage": 40.911292921730464,
+    "full_proved_bytes": 1371322,
+    "indexed_bytes": 1226217,
     "outside_index_bytes": 145105,
-    "unique_bodies": 13568,
-    "unique_indexed_bodies": 11966
+    "unique_bodies": 13569,
+    "unique_indexed_bodies": 11967
   }
 }
