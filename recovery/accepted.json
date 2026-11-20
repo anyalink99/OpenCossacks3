@@ -393,6 +393,7 @@
     "decomp/experiments/texture-users-86/proof.json": "decomp/experiments/texture-users-86/verify.py",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json": "decomp/experiments/tnt-action-link-selection-20261118/verify.py",
     "decomp/experiments/tnt-action-propagation-20261119/proof.json": "decomp/experiments/tnt-action-propagation-20261119/verify.py",
+    "decomp/experiments/tnt-action-property-setters-20261120/proof.json": "decomp/experiments/tnt-action-property-setters-20261120/verify.py",
     "decomp/experiments/tnt-action-text-20261119/proof.json": "decomp/experiments/tnt-action-text-20261119/verify.py",
     "decomp/experiments/tnt-application-message-20261119/proof.json": "decomp/experiments/tnt-application-message-20261119/verify.py",
     "decomp/experiments/tnt-application-title-20261119/proof.json": "decomp/experiments/tnt-application-title-20261119/verify.py",
@@ -1009,6 +1010,7 @@
     "decomp/experiments/texture-users-86/proof.json",
     "decomp/experiments/tnt-action-link-selection-20261118/proof.json",
     "decomp/experiments/tnt-action-propagation-20261119/proof.json",
+    "decomp/experiments/tnt-action-property-setters-20261120/proof.json",
     "decomp/experiments/tnt-action-text-20261119/proof.json",
     "decomp/experiments/tnt-application-message-20261119/proof.json",
     "decomp/experiments/tnt-application-title-20261119/proof.json",
@@ -240272,6 +240274,25 @@
     {
       "indexed_ranges": [
         [
+          9278116,
+          9278122
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-property-setters-20261120/proof.json",
+        "recovered/project.json:set604"
+      ],
+      "ranges": [
+        [
+          9278116,
+          9278122
+        ]
+      ],
+      "va": 9278116
+    },
+    {
+      "indexed_ranges": [
+        [
           9278124,
           9278142
         ]
@@ -240287,6 +240308,25 @@
         ]
       ],
       "va": 9278124
+    },
+    {
+      "indexed_ranges": [
+        [
+          9278144,
+          9278150
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-property-setters-20261120/proof.json",
+        "recovered/project.json:set604"
+      ],
+      "ranges": [
+        [
+          9278144,
+          9278150
+        ]
+      ],
+      "va": 9278144
     },
     {
       "indexed_ranges": [],
@@ -243666,6 +243706,25 @@
         ]
       ],
       "va": 9306216
+    },
+    {
+      "indexed_ranges": [
+        [
+          9306236,
+          9306242
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-action-property-setters-20261120/proof.json",
+        "recovered/project.json:set604"
+      ],
+      "ranges": [
+        [
+          9306236,
+          9306242
+        ]
+      ],
+      "va": 9306236
     },
     {
       "indexed_ranges": [
@@ -247169,11 +247228,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.62823420606434,
-    "full_proved_bytes": 1355171,
-    "indexed_bytes": 1217733,
+    "byte_percentage": 40.628834754966036,
+    "full_proved_bytes": 1355189,
+    "indexed_bytes": 1217751,
     "outside_index_bytes": 137438,
-    "unique_bodies": 13350,
-    "unique_indexed_bodies": 11858
+    "unique_bodies": 13353,
+    "unique_indexed_bodies": 11861
   }
 }
