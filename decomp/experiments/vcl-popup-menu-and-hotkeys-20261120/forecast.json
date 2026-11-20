@@ -1,0 +1,207 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-fast-vcl-129",
+      "compiled_va": 4489600,
+      "declaration": "procedure TPopupMenu.Popup(X, Y: Integer);",
+      "native_bound": 4742492,
+      "native_chunks": [],
+      "native_sha256": "2b8504ba95bcff332760c8619458face161a6e6d48fa7b199920da3b484d85eb",
+      "open_bindings": [
+        {
+          "compiled": 4472216,
+          "compiled_names": [
+            "Menus.TMenuItem.RebuildHandle"
+          ],
+          "kind": "relative_branch",
+          "native": 4724772,
+          "native_names": [],
+          "offset": 77
+        },
+        {
+          "compiled": 4558044,
+          "compiled_names": [
+            "Menus.Flags"
+          ],
+          "kind": "image_memory",
+          "native": 9387584,
+          "native_names": [],
+          "offset": 104
+        },
+        {
+          "compiled": 4558056,
+          "compiled_names": [
+            "Menus.Buttons"
+          ],
+          "kind": "image_memory",
+          "native": 9387596,
+          "native_names": [],
+          "offset": 126
+        },
+        {
+          "compiled": 4565920,
+          "compiled_names": [
+            "Menus.PopupList"
+          ],
+          "kind": "image_memory",
+          "native": 9437280,
+          "native_names": [],
+          "offset": 146
+        }
+      ],
+      "size": 180,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TPopupMenu.Popup",
+      "va": 4742312
+    },
+    {
+      "carrier": "pascal-fast-vcl-129",
+      "compiled_va": 4481940,
+      "declaration": "procedure InsertHotkeyFarEastFormat(var ACaption: string; const AHotKey: string; AColumn: Integer);",
+      "native_bound": 4734908,
+      "native_chunks": [
+        {
+          "end": 4734894,
+          "start": 4734604
+        }
+      ],
+      "native_sha256": "37e197f74eff1c9a485f429560f4e09e9e57792378255213fc75d3327efed6f9",
+      "open_bindings": [
+        {
+          "compiled": 4559408,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9424268,
+          "native_names": [],
+          "offset": 65
+        },
+        {
+          "compiled": 4482252,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734916,
+          "native_names": [],
+          "offset": 129
+        },
+        {
+          "compiled": 4482264,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734928,
+          "native_names": [],
+          "offset": 172
+        },
+        {
+          "compiled": 4482276,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734940,
+          "native_names": [],
+          "offset": 177
+        },
+        {
+          "compiled": 4482288,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734952,
+          "native_names": [],
+          "offset": 185
+        },
+        {
+          "compiled": 4482252,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734916,
+          "native_names": [],
+          "offset": 190
+        },
+        {
+          "compiled": 4482264,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734928,
+          "native_names": [],
+          "offset": 211
+        },
+        {
+          "compiled": 4482276,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734940,
+          "native_names": [],
+          "offset": 216
+        },
+        {
+          "compiled": 4482288,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734952,
+          "native_names": [],
+          "offset": 224
+        },
+        {
+          "compiled": 4482276,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4734940,
+          "native_names": [],
+          "offset": 254
+        }
+      ],
+      "size": 304,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.InsertHotkeyFarEastFormat",
+      "va": 4734604
+    },
+    {
+      "carrier": "pascal-fast-vcl-129",
+      "compiled_va": 4471868,
+      "declaration": "function AddIn(MenuItem: TMenuItem): Boolean;",
+      "native_bound": 4724451,
+      "native_chunks": [],
+      "native_sha256": "7a05cbeee5223b28952fc9226154b5c4d7c2dc48d7618d8335c61dd2257b7d57",
+      "open_bindings": [],
+      "size": 27,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.AddIn",
+      "va": 4724424
+    },
+    {
+      "carrier": "pascal-fast-vcl-129",
+      "compiled_va": 4489364,
+      "declaration": "destructor TPopupMenu.Destroy;",
+      "native_bound": 4742125,
+      "native_chunks": [],
+      "native_sha256": "af80ac140c15ba791c3621d0e5c451489d39c62b3b158d77c21ea6228f1ceef7",
+      "open_bindings": [
+        {
+          "compiled": 4565920,
+          "compiled_names": [
+            "Menus.PopupList"
+          ],
+          "kind": "image_memory",
+          "native": 9437280,
+          "native_names": [],
+          "offset": 14
+        }
+      ],
+      "size": 49,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TPopupMenu.Destroy",
+      "va": 4742076
+    },
+    {
+      "carrier": "pascal-fast-vcl-129",
+      "compiled_va": 4486328,
+      "declaration": "procedure TMenu.ImageListChange(Sender: TObject);",
+      "native_bound": 4739051,
+      "native_chunks": [],
+      "native_sha256": "e562255fd6f27d43e5b07ca0f7d0a3890e7886b9f13e3e07213e9a31f30cda3b",
+      "open_bindings": [],
+      "size": 11,
+      "source_path": "pascal-fast-vcl-129/Menus.pas",
+      "symbol": "Menus.TMenu.ImageListChange",
+      "va": 4739040
+    }
+  ]
+}

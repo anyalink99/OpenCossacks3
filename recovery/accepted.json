@@ -513,6 +513,7 @@
     "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json": "decomp/experiments/vcl-ole-event-dispatch-20261120/verify.py",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json": "decomp/experiments/vcl-palette-sparse-list-20261119/verify.py",
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json": "decomp/experiments/vcl-pen-handle-owner-20261119/verify.py",
+    "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json": "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
     "decomp/experiments/vcl-property-constants-20261119/proof.json": "decomp/experiments/vcl-property-constants-20261119/verify.py",
     "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json": "decomp/experiments/vcl-property-storage-selectors-20261120/verify.py",
@@ -1071,6 +1072,7 @@
     "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json",
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json",
+    "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
     "decomp/experiments/vcl-property-constants-20261119/proof.json",
     "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json",
@@ -45377,6 +45379,20 @@
       "va": 4723780
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json",
+        "recovered/project.json:set546"
+      ],
+      "ranges": [
+        [
+          4724424,
+          4724451
+        ]
+      ],
+      "va": 4724424
+    },
+    {
       "indexed_ranges": [
         [
           4724452,
@@ -46566,6 +46582,25 @@
       "va": 4734472
     },
     {
+      "indexed_ranges": [
+        [
+          4734604,
+          4734894
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json",
+        "recovered/project.json:set546"
+      ],
+      "ranges": [
+        [
+          4734604,
+          4734908
+        ]
+      ],
+      "va": 4734604
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-menu-published-accessors-20261119/proof.json",
@@ -47025,6 +47060,20 @@
       "va": 4738980
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json",
+        "recovered/project.json:set546"
+      ],
+      "ranges": [
+        [
+          4739040,
+          4739051
+        ]
+      ],
+      "va": 4739040
+    },
+    {
       "indexed_ranges": [
         [
           4739052,
@@ -47444,6 +47493,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json",
+        "recovered/project.json:set546"
+      ],
+      "ranges": [
+        [
+          4742076,
+          4742125
+        ]
+      ],
+      "va": 4742076
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set419"
       ],
@@ -47530,6 +47593,20 @@
         ]
       ],
       "va": 4742236
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json",
+        "recovered/project.json:set546"
+      ],
+      "ranges": [
+        [
+          4742312,
+          4742492
+        ]
+      ],
+      "va": 4742312
     },
     {
       "indexed_ranges": [
@@ -239304,11 +239381,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.86013216079497,
-    "full_proved_bytes": 1310436,
-    "indexed_bytes": 1194711,
-    "outside_index_bytes": 115725,
-    "unique_bodies": 12882,
-    "unique_indexed_bodies": 11629
+    "byte_percentage": 39.86980767087785,
+    "full_proved_bytes": 1311007,
+    "indexed_bytes": 1195001,
+    "outside_index_bytes": 116006,
+    "unique_bodies": 12887,
+    "unique_indexed_bodies": 11630
   }
 }
