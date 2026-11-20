@@ -450,6 +450,7 @@
     "decomp/experiments/vcl-grid-group-paint-20261120/proof.json": "decomp/experiments/vcl-grid-group-paint-20261120/verify.py",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
+    "decomp/experiments/vcl-grid-navigation-20261120/proof.json": "decomp/experiments/vcl-grid-navigation-20261120/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json": "decomp/experiments/vcl-help-clipboard-20261120/verify.py",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json": "decomp/experiments/vcl-ime-edit-20261119/verify.py",
@@ -977,6 +978,7 @@
     "decomp/experiments/vcl-grid-group-paint-20261120/proof.json",
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
+    "decomp/experiments/vcl-grid-navigation-20261120/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json",
@@ -94946,6 +94948,20 @@
       "va": 6198228
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-navigation-20261120/proof.json",
+        "recovered/project.json:set515"
+      ],
+      "ranges": [
+        [
+          6198248,
+          6198299
+        ]
+      ],
+      "va": 6198248
+    },
+    {
       "indexed_ranges": [
         [
           6198300,
@@ -95019,6 +95035,48 @@
         ]
       ],
       "va": 6198416
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-navigation-20261120/proof.json",
+        "recovered/project.json:set515"
+      ],
+      "ranges": [
+        [
+          6198452,
+          6198509
+        ]
+      ],
+      "va": 6198452
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-navigation-20261120/proof.json",
+        "recovered/project.json:set515"
+      ],
+      "ranges": [
+        [
+          6198512,
+          6198600
+        ]
+      ],
+      "va": 6198512
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-navigation-20261120/proof.json",
+        "recovered/project.json:set515"
+      ],
+      "ranges": [
+        [
+          6198600,
+          6198673
+        ]
+      ],
+      "va": 6198600
     },
     {
       "indexed_ranges": [],
@@ -235610,10 +235668,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.66705568889965,
-    "full_proved_bytes": 1286833,
+    "full_proved_bytes": 1287102,
     "indexed_bytes": 1188924,
-    "outside_index_bytes": 97909,
-    "unique_bodies": 12635,
+    "outside_index_bytes": 98178,
+    "unique_bodies": 12639,
     "unique_indexed_bodies": 11594
   }
 }
