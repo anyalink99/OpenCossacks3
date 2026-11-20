@@ -1,0 +1,3370 @@
+{
+  "accepted_count": 7,
+  "bindings": {
+    "4206488": {
+      "callers": [
+        "Classes.RegisterFindGlobalComponentProc"
+      ],
+      "compiled": 4206488,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "system.tobject.create"
+      ],
+      "native": 4212036
+    },
+    "4218344": {
+      "callers": [
+        "Classes.InitThreadSynchronization"
+      ],
+      "compiled": 4218344,
+      "entry": "CreateEventA",
+      "kind": "identical import thunk",
+      "library": "kernel32.dll",
+      "native": 4227372
+    },
+    "4218448": {
+      "callers": [
+        "Classes.RemoveThread"
+      ],
+      "compiled": 4218448,
+      "entry": "InterlockedDecrement",
+      "kind": "identical import thunk",
+      "library": "kernel32.dll",
+      "native": 4227572
+    },
+    "4218488": {
+      "callers": [
+        "Classes.TThread.WaitFor"
+      ],
+      "compiled": 4218488,
+      "entry": "GetCurrentThreadId",
+      "kind": "identical import thunk",
+      "library": "kernel32.dll",
+      "native": 4227652
+    },
+    "4218512": {
+      "callers": [
+        "Classes.TThread.WaitFor"
+      ],
+      "compiled": 4218512,
+      "entry": "GetExitCodeThread",
+      "kind": "identical import thunk",
+      "library": "kernel32.dll",
+      "native": 4227676
+    },
+    "4218664": {
+      "callers": [
+        "Classes.InitThreadSynchronization"
+      ],
+      "compiled": 4218664,
+      "entry": "InitializeCriticalSection",
+      "kind": "identical import thunk",
+      "library": "kernel32.dll",
+      "native": 4227932
+    },
+    "4218800": {
+      "callers": [
+        "Classes.TThread.WaitFor"
+      ],
+      "compiled": 4218800,
+      "entry": "WaitForSingleObject",
+      "kind": "identical import thunk",
+      "library": "kernel32.dll",
+      "native": 4228196
+    },
+    "4218936": {
+      "callers": [
+        "Classes.TThread.WaitFor"
+      ],
+      "compiled": 4218936,
+      "entry": "MsgWaitForMultipleObjects",
+      "kind": "identical import thunk",
+      "library": "user32.dll",
+      "native": 4230268
+    },
+    "4218944": {
+      "callers": [
+        "Classes.TThread.WaitFor"
+      ],
+      "compiled": 4218944,
+      "entry": "PeekMessageA",
+      "kind": "identical import thunk",
+      "library": "user32.dll",
+      "native": 4230300
+    },
+    "4248124": {
+      "callers": [
+        "Classes.InitThreadSynchronization"
+      ],
+      "compiled": 4248124,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "sysutils.raiselastoserror"
+      ],
+      "native": 4269376
+    },
+    "4285432": {
+      "kind": "Relocated Delphi TList class and matching ABI"
+    },
+    "4295160": {
+      "callers": [
+        "Classes.RegisterFindGlobalComponentProc"
+      ],
+      "compiled": 4295160,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "classes.tlist.add"
+      ],
+      "native": 4344740
+    },
+    "4295556": {
+      "callers": [
+        "Classes.FindGlobalComponent"
+      ],
+      "compiled": 4295556,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "classes.tlist.get"
+      ],
+      "native": 4345168
+    },
+    "4295648": {
+      "callers": [
+        "Classes.RegisterFindGlobalComponentProc"
+      ],
+      "compiled": 4295648,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "classes.tlist.indexof"
+      ],
+      "native": 4345260
+    },
+    "4295968": {
+      "callers": [
+        "Classes.UnregisterFindGlobalComponentProc"
+      ],
+      "compiled": 4295968,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "classes.tlist.remove"
+      ],
+      "native": 4345580
+    },
+    "4329392": {
+      "kind": "Zero-terminated empty event name"
+    },
+    "4329484": {
+      "callers": [
+        "Classes.TThread.WaitFor"
+      ],
+      "compiled": 4329484,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "classes.checksynchronize"
+      ],
+      "native": 4381776
+    },
+    "4330140": {
+      "kind": "Complete Boolean overload and Win32 error adoption ABI",
+      "proof": {
+        "compiled_sha256": "2550c5fbf4153823cc3e567b3af8badddd0214b2abd0d196e7448f6903601bbe",
+        "native_sha256": "9ec05943959859b34a04848f6637d73c1448c8f1715025115ce0cea7d2a34649",
+        "size": 23
+      }
+    },
+    "4330164": {
+      "kind": "Paired method callback for TThread.CallOnTerminate"
+    },
+    "4330524": {
+      "kind": "Complete method-pointer overload with retained synchronization record",
+      "proof": {
+        "compiled_sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+        "native_sha256": "8102c31065468b33f0d6af42bd708e06baca2f547006a82580183ea231eabf7c",
+        "size": 37
+      }
+    },
+    "4339464": {
+      "kind": "Paired System.MainThreadID initialization from GetCurrentThreadId",
+      "slots": [
+        4341808,
+        9424948
+      ]
+    },
+    "4343888": {
+      "kind": "Paired initialized manual-reset unsignaled synchronization event"
+    },
+    "4343904": {
+      "kind": "Paired TList callback registry and all three use sites"
+    },
+    "4343912": {
+      "kind": "Paired initialized Win32 critical section with 24-byte 32-bit extent"
+    },
+    "4343936": {
+      "kind": "Paired Integer ThreadCount after the critical section",
+      "width": 4
+    }
+  },
+  "full_native_bytes": 386,
+  "functions": [
+    {
+      "code": "535683c4d88bf08b460489442404e8f149feff8b15083742003b02755833dba1504842008944240883fb0275126a006a006a006a008d44241c50e88d4bfeff6a4068e80300006a008d442410506a02e8704bfeff8bd883fbff0f95c28bc6e8c5fdffff83fb01750733c0e829fbffff85db75b5eb0c6aff8b44240850e8bb4afeff548b44240850e89049feff83f8011bd2428bc6e88ffdffff8b042483c4285e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9ca77a7014c1b37a2167345c7f02d7383a3f86310702707e1d0945ebcdab3e60",
+      "compiled_va": 4330612,
+      "graph": {
+        "MAP_upper": 4330776,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218488,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 21,
+            "read_width": 4,
+            "relative": false,
+            "target": 4339464,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330729,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 32,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 44,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330675,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 59,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218944,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 80,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218936,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 95,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330140,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 103,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330723,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 107,
+            "read_width": 0,
+            "relative": true,
+            "target": 4329484,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 114,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330652,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 116,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330741,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 125,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218800,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 136,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218512,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 149,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330140,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            5
+          ],
+          [
+            36,
+            4
+          ],
+          [
+            40,
+            3
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            4
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            5
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            65,
+            5
+          ],
+          [
+            70,
+            2
+          ],
+          [
+            72,
+            4
+          ],
+          [
+            76,
+            1
+          ],
+          [
+            77,
+            2
+          ],
+          [
+            79,
+            5
+          ],
+          [
+            84,
+            2
+          ],
+          [
+            86,
+            3
+          ],
+          [
+            89,
+            3
+          ],
+          [
+            92,
+            2
+          ],
+          [
+            94,
+            5
+          ],
+          [
+            99,
+            3
+          ],
+          [
+            102,
+            2
+          ],
+          [
+            104,
+            2
+          ],
+          [
+            106,
+            5
+          ],
+          [
+            111,
+            2
+          ],
+          [
+            113,
+            2
+          ],
+          [
+            115,
+            2
+          ],
+          [
+            117,
+            2
+          ],
+          [
+            119,
+            4
+          ],
+          [
+            123,
+            1
+          ],
+          [
+            124,
+            5
+          ],
+          [
+            129,
+            1
+          ],
+          [
+            130,
+            4
+          ],
+          [
+            134,
+            1
+          ],
+          [
+            135,
+            5
+          ],
+          [
+            140,
+            3
+          ],
+          [
+            143,
+            2
+          ],
+          [
+            145,
+            1
+          ],
+          [
+            146,
+            2
+          ],
+          [
+            148,
+            5
+          ],
+          [
+            153,
+            3
+          ],
+          [
+            156,
+            3
+          ],
+          [
+            159,
+            1
+          ],
+          [
+            160,
+            1
+          ],
+          [
+            161,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 162
+      },
+      "indexed_bytes": 162,
+      "instruction_sizes": [
+        1,
+        1,
+        3,
+        2,
+        3,
+        4,
+        5,
+        6,
+        2,
+        2,
+        2,
+        5,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        1,
+        5,
+        2,
+        5,
+        2,
+        4,
+        1,
+        2,
+        5,
+        2,
+        3,
+        3,
+        2,
+        5,
+        3,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        2,
+        4,
+        1,
+        5,
+        1,
+        4,
+        1,
+        5,
+        3,
+        2,
+        1,
+        2,
+        5,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Classes.TThread.WaitFor",
+      "name": "TThread.WaitFor",
+      "native": "535683c4d88bf08b460489442404e8159ffdff8b15dccd8f003b02755833dba110fd8f008944240883fb0275126a006a006a006a008d44241c50e841a9fdff6a4068e80300006a008d442410506a02e80ca9fdff8bd883fbff0f95c28bc6e8d9fcffff83fb01750733c0e8c5f8ffff85db75b5eb0c6aff8b44240850e8c7a0fdff548b44240850e8b49efdff83f8011bd2428bc6e8a3fcffff8b042483c4285e5bc3",
+      "native_chunks": [
+        {
+          "end": 4383678,
+          "start": 4383516
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4383678,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227652,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 21,
+            "read_width": 4,
+            "relative": false,
+            "target": 9424348,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383633,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 32,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436432,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 44,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383579,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 59,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230300,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 80,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230268,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 95,
+            "read_width": 0,
+            "relative": true,
+            "target": 4382808,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 103,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383627,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 107,
+            "read_width": 0,
+            "relative": true,
+            "target": 4381776,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 114,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383556,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 116,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383645,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 125,
+            "read_width": 0,
+            "relative": true,
+            "target": 4228196,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 136,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227676,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 149,
+            "read_width": 0,
+            "relative": true,
+            "target": 4382808,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            5
+          ],
+          [
+            36,
+            4
+          ],
+          [
+            40,
+            3
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            4
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            5
+          ],
+          [
+            63,
+            2
+          ],
+          [
+            65,
+            5
+          ],
+          [
+            70,
+            2
+          ],
+          [
+            72,
+            4
+          ],
+          [
+            76,
+            1
+          ],
+          [
+            77,
+            2
+          ],
+          [
+            79,
+            5
+          ],
+          [
+            84,
+            2
+          ],
+          [
+            86,
+            3
+          ],
+          [
+            89,
+            3
+          ],
+          [
+            92,
+            2
+          ],
+          [
+            94,
+            5
+          ],
+          [
+            99,
+            3
+          ],
+          [
+            102,
+            2
+          ],
+          [
+            104,
+            2
+          ],
+          [
+            106,
+            5
+          ],
+          [
+            111,
+            2
+          ],
+          [
+            113,
+            2
+          ],
+          [
+            115,
+            2
+          ],
+          [
+            117,
+            2
+          ],
+          [
+            119,
+            4
+          ],
+          [
+            123,
+            1
+          ],
+          [
+            124,
+            5
+          ],
+          [
+            129,
+            1
+          ],
+          [
+            130,
+            4
+          ],
+          [
+            134,
+            1
+          ],
+          [
+            135,
+            5
+          ],
+          [
+            140,
+            3
+          ],
+          [
+            143,
+            2
+          ],
+          [
+            145,
+            1
+          ],
+          [
+            146,
+            2
+          ],
+          [
+            148,
+            5
+          ],
+          [
+            153,
+            3
+          ],
+          [
+            156,
+            3
+          ],
+          [
+            159,
+            1
+          ],
+          [
+            160,
+            1
+          ],
+          [
+            161,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 162
+      },
+      "native_sha256": "53994887777eec24bd1f85144d83f965467ea95b7d3c4298e124ddb185b03e9d",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4218488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "159ffdff",
+          "native_target": 4227652,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4339464,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "dccd8f00",
+          "native_target": 9424348,
+          "offset": 21,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330729,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "58",
+          "native_target": 4383633,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "10fd8f00",
+          "native_target": 9436432,
+          "offset": 32,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330675,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12",
+          "native_target": 4383579,
+          "offset": 44,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218944,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "41a9fdff",
+          "native_target": 4230300,
+          "offset": 59,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218936,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0ca9fdff",
+          "native_target": 4230268,
+          "offset": 80,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330140,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d9fcffff",
+          "native_target": 4382808,
+          "offset": 95,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330723,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 4383627,
+          "offset": 103,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4329484,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c5f8ffff",
+          "native_target": 4381776,
+          "offset": 107,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330652,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b5",
+          "native_target": 4383556,
+          "offset": 114,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330741,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4383645,
+          "offset": 116,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218800,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c7a0fdff",
+          "native_target": 4228196,
+          "offset": 125,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218512,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b49efdff",
+          "native_target": 4227676,
+          "offset": 136,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330140,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a3fcffff",
+          "native_target": 4382808,
+          "offset": 149,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 162,
+      "source": {
+        "declaration": "function TThread.WaitFor: LongWord;\n\nvar\n  H: array[0..1] of THandle;\n  WaitResult: Cardinal;\n  Msg: TMsg;",
+        "end_line": 9742,
+        "file": "Classes.pas",
+        "first_line": 9699,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TThread.WaitFor",
+      "va": 4383516
+    },
+    {
+      "code": "5356578bf033c0833d6048420000742b8b15604842008b5a084b83fb007c1c8bd3a160484200e8450600008bf88bc6ffd785c075064b83fbff75e45f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "4a9569e52fe2ce1adc75d82577ccaf0e5391de2561c2bd3d1a6a9b007fa30136",
+      "compiled_va": 4293908,
+      "graph": {
+        "MAP_upper": 4293972,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 9,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293967,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293967,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 34,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4295556,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293967,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293939,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            6
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            5
+          ],
+          [
+            38,
+            5
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 63
+      },
+      "indexed_bytes": 63,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        7,
+        2,
+        6,
+        3,
+        1,
+        3,
+        2,
+        2,
+        5,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Classes.FindGlobalComponent",
+      "name": "FindGlobalComponent",
+      "native": "5356578bf033c0833d20fd8f0000742b8b1520fd8f008b5a084b83fb007c1c8bd3a120fd8f00e8650600008bf88bc6ffd785c075064b83fbff75e45f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4343551,
+          "start": 4343488
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4343551,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 9,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4343547,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4343547,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 34,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345168,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4343547,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 4343519,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            6
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            5
+          ],
+          [
+            38,
+            5
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 63
+      },
+      "native_sha256": "813e6dfe963a638802602cbfdd674855b4b0afec69f4f15f9bfeffc65e9112b4",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 9,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293967,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2b",
+          "native_target": 4343547,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293967,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1c",
+          "native_target": 4343547,
+          "offset": 30,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 34,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295556,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "65060000",
+          "native_target": 4345168,
+          "offset": 39,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293967,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "06",
+          "native_target": 4343547,
+          "offset": 52,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293939,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e4",
+          "native_target": 4343519,
+          "offset": 58,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "profile": "ordinary",
+      "size": 63,
+      "source": {
+        "declaration": "function FindGlobalComponent(const Name: string): TComponent;\nvar\n  I: Integer;",
+        "end_line": 2487,
+        "file": "Classes.pas",
+        "first_line": 2472,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.FindGlobalComponent",
+      "va": 4343488
+    },
+    {
+      "code": "53568bd8833d60484200007511b201a1f8634100e8c3aafeffa3604842008bf38bd6a160484200e8f806000085c07d0c8bd6a160484200e8000500005e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "7729e218d4f67ef74ea133fec8b4e0bbd9539783c3e95b0d716823a96bcc418f",
+      "compiled_va": 4293820,
+      "graph": {
+        "MAP_upper": 4293884,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 6,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293850,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 16,
+            "read_width": 4,
+            "relative": false,
+            "target": 4285432,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206488,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 35,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4295648,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 47,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293880,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 51,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 4295160,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            5
+          ],
+          [
+            39,
+            5
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            2
+          ],
+          [
+            48,
+            2
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 63
+      },
+      "indexed_bytes": 63,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        7,
+        2,
+        2,
+        5,
+        5,
+        5,
+        2,
+        2,
+        5,
+        5,
+        2,
+        2,
+        2,
+        5,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Classes.RegisterFindGlobalComponentProc",
+      "name": "RegisterFindGlobalComponentProc",
+      "native": "53568bd8833d20fd8f00007511b201a154234200e8c3fefdffa320fd8f008bf38bd6a120fd8f00e81807000085c07d0c8bd6a120fd8f00e8000500005e5bc3",
+      "native_chunks": [
+        {
+          "end": 4343463,
+          "start": 4343400
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4343463,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 6,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4343430,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 16,
+            "read_width": 4,
+            "relative": false,
+            "target": 4334420,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212036,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 35,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345260,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 47,
+            "read_width": 0,
+            "relative": true,
+            "target": 4343460,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 51,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 4344740,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            5
+          ],
+          [
+            39,
+            5
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            2
+          ],
+          [
+            48,
+            2
+          ],
+          [
+            50,
+            5
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 63
+      },
+      "native_sha256": "63ef8431503a84eafeed49bc1d6e86ebfb2cadeb7793ad65e1ce03c1df15e14b",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 6,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293850,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "11",
+          "native_target": 4343430,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4285432,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "54234200",
+          "native_target": 4334420,
+          "offset": 16,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c3fefdff",
+          "native_target": 4212036,
+          "offset": 21,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 26,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 35,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295648,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "18070000",
+          "native_target": 4345260,
+          "offset": 40,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293880,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4343460,
+          "offset": 47,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 51,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295160,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "00050000",
+          "native_target": 4344740,
+          "offset": 56,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 63,
+      "source": {
+        "declaration": "procedure RegisterFindGlobalComponentProc(AFindGlobalComponent: TFindGlobalComponent);",
+        "end_line": 2466,
+        "file": "Classes.pas",
+        "first_line": 2458,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.RegisterFindGlobalComponentProc",
+      "va": 4343400
+    },
+    {
+      "code": "6868484200e89e4ffeff68b00f42006a006aff6a00e84e4efeffa350484200833d50484200007505e88fc2feffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8a62608efeac13854dc0aabfd151526c4484744ae45523a1161f916542a793a6",
+      "compiled_va": 4329344,
+      "graph": {
+        "MAP_upper": 4329396,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": false,
+            "target": 4343912,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218664,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": false,
+            "target": 4329392,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218344,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343888,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 33,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4329389,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4248124,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            7
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "indexed_bytes": 46,
+      "instruction_sizes": [
+        5,
+        5,
+        5,
+        2,
+        2,
+        2,
+        5,
+        5,
+        7,
+        2,
+        5,
+        1
+      ],
+      "map_symbol": "Classes.InitThreadSynchronization",
+      "name": "InitThreadSynchronization",
+      "native": "6828fd8f00e89aa7fdff68e8db42006a006aff6a00e85aa5fdffa310fd8f00833d10fd8f00007505e85b49feffc3",
+      "native_chunks": [
+        {
+          "end": 4381670,
+          "start": 4381624
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4381670,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": false,
+            "target": 9436456,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227932,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": false,
+            "target": 4381672,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227372,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436432,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 33,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436432,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4381669,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4269376,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            7
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 46
+      },
+      "native_sha256": "fb543ea90a9f287bf2181ca1d29bf5897825c1497823a5f59de5ed52300db59c",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4343912,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "28fd8f00",
+          "native_target": 9436456,
+          "offset": 1,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218664,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9aa7fdff",
+          "native_target": 4227932,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4329392,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "e8db4200",
+          "native_target": 4381672,
+          "offset": 11,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218344,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5aa5fdff",
+          "native_target": 4227372,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "10fd8f00",
+          "native_target": 9436432,
+          "offset": 27,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "10fd8f00",
+          "native_target": 9436432,
+          "offset": 33,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4329389,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 4381669,
+          "offset": 39,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4248124,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5b49feff",
+          "native_target": 4269376,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 46,
+      "source": {
+        "declaration": "procedure InitThreadSynchronization;",
+        "end_line": 9241,
+        "file": "Classes.pas",
+        "first_line": 9228,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.InitThreadSynchronization",
+      "va": 4381624
+    },
+    {
+      "code": "833d6048420000740c8bd0a160484200e80f080000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "5100aae7b42f53e623e0d0c8e93b42a30458b5fc290d43c8e3e7f5df020fe989",
+      "compiled_va": 4293884,
+      "graph": {
+        "MAP_upper": 4293908,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293905,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 12,
+            "read_width": 4,
+            "relative": false,
+            "target": 4343904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4295968,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "indexed_bytes": 22,
+      "instruction_sizes": [
+        7,
+        2,
+        2,
+        5,
+        5,
+        1
+      ],
+      "map_symbol": "Classes.UnregisterFindGlobalComponentProc",
+      "name": "UnregisterFindGlobalComponentProc",
+      "native": "833d20fd8f0000740c8bd0a120fd8f00e82f080000c3",
+      "native_chunks": [
+        {
+          "end": 4343486,
+          "start": 4343464
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4343486,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4343485,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 12,
+            "read_width": 4,
+            "relative": false,
+            "target": 9436448,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345580,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            21,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 22
+      },
+      "native_sha256": "bce9951d7a46b5471de13f2d70362d78b1834e6848cb9818f9c8dc8b9f78bebb",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 2,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293905,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 4343485,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "20fd8f00",
+          "native_target": 9436448,
+          "offset": 12,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4295968,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2f080000",
+          "native_target": 4345580,
+          "offset": 17,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 22,
+      "source": {
+        "declaration": "procedure UnregisterFindGlobalComponentProc(AFindGlobalComponent: TFindGlobalComponent);",
+        "end_line": 2472,
+        "file": "Classes.pas",
+        "first_line": 2466,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.UnregisterFindGlobalComponentProc",
+      "va": 4343464
+    },
+    {
+      "code": "6683781a00740b5068b4124200e842010000c3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "a2e99da76a8b141e234a40688e0e9397b6a1f3a92985b2c0f4240b69ab52c815",
+      "compiled_va": 4330184,
+      "graph": {
+        "MAP_upper": 4330204,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330202,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": false,
+            "target": 4330164,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4330524,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "indexed_bytes": 19,
+      "instruction_sizes": [
+        5,
+        2,
+        1,
+        5,
+        5,
+        1
+      ],
+      "map_symbol": "Classes.TThread.DoTerminate",
+      "name": "TThread.DoTerminate",
+      "native": "6683781a00740b506870e04200e8aa010000c3",
+      "native_chunks": [
+        {
+          "end": 4382871,
+          "start": 4382852
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4382871,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4382870,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": false,
+            "target": 4382832,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383296,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 19
+      },
+      "native_sha256": "d8abbc65f4c0a11a74d2cf7059f643e3e4cf20bc8c4cd370f92ea65fe13d10a9",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4330202,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0b",
+          "native_target": 4382870,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330164,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "70e04200",
+          "native_target": 4382832,
+          "offset": 9,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4330524,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "aa010000",
+          "native_target": 4383296,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 19,
+      "source": {
+        "declaration": "procedure TThread.DoTerminate;",
+        "end_line": 9479,
+        "file": "Classes.pas",
+        "first_line": 9467,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.TThread.DoTerminate",
+      "va": 4382852
+    },
+    {
+      "code": "6880484200e8464efeffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "083cfc4d3f71f6286123983719160c92e8fdcaef522b2693865f4b9b433b804b",
+      "compiled_va": 4329472,
+      "graph": {
+        "MAP_upper": 4329484,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": false,
+            "target": 4343936,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218448,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 11
+      },
+      "indexed_bytes": 11,
+      "instruction_sizes": [
+        5,
+        5,
+        1
+      ],
+      "map_symbol": "Classes.RemoveThread",
+      "name": "RemoveThread",
+      "native": "6840fd8f00e8a6a5fdffc3",
+      "native_chunks": [
+        {
+          "end": 4381775,
+          "start": 4381764
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 4381775,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 0,
+            "relative": false,
+            "target": 9436480,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4227572,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            10,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 11
+      },
+      "native_sha256": "f709dccf53df34d22719d6616fb53c65e9b93dcd60aff2a1cab7898f02f92559",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4343936,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "40fd8f00",
+          "native_target": 9436480,
+          "offset": 1,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a6a5fdff",
+          "native_target": 4227572,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 11,
+      "source": {
+        "declaration": "procedure RemoveThread;",
+        "end_line": 9313,
+        "file": "Classes.pas",
+        "first_line": 9308,
+        "path": "pascal-fast-rtl-123/Classes.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Classes.RemoveThread",
+      "va": 4381764
+    }
+  ],
+  "indexed_bytes": 386,
+  "module": "classes-threads-and-global-components-20261120",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-fast-rtl-123/RTLProbe123.dpr": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243",
+    "pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+  }
+}

@@ -53,6 +53,7 @@
     "decomp/experiments/classes-property-and-reader-20261120/proof.json": "decomp/experiments/classes-property-and-reader-20261120/verify.py",
     "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json": "decomp/experiments/classes-streams-readers-and-lifetime-20261120/verify.py",
     "decomp/experiments/classes-string-list-and-filer-20261120/proof.json": "decomp/experiments/classes-string-list-and-filer-20261120/verify.py",
+    "decomp/experiments/classes-threads-and-global-components-20261120/proof.json": "decomp/experiments/classes-threads-and-global-components-20261120/verify.py",
     "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json": "decomp/experiments/comctrls-hook-lifecycle-20261119/verify.py",
     "decomp/experiments/comctrls-toolbar-menu-20261119/proof.json": "decomp/experiments/comctrls-toolbar-menu-20261119/verify.py",
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json": "decomp/experiments/comctrls-toolbar-message-hook-20261119/verify.py",
@@ -633,6 +634,7 @@
     "decomp/experiments/classes-property-and-reader-20261120/proof.json",
     "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
     "decomp/experiments/classes-string-list-and-filer-20261120/proof.json",
+    "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
     "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json",
     "decomp/experiments/comctrls-toolbar-menu-20261119/proof.json",
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json",
@@ -7537,6 +7539,63 @@
     {
       "indexed_ranges": [
         [
+          4343400,
+          4343463
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+        "recovered/project.json:set568"
+      ],
+      "ranges": [
+        [
+          4343400,
+          4343463
+        ]
+      ],
+      "va": 4343400
+    },
+    {
+      "indexed_ranges": [
+        [
+          4343464,
+          4343486
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+        "recovered/project.json:set568"
+      ],
+      "ranges": [
+        [
+          4343464,
+          4343486
+        ]
+      ],
+      "va": 4343464
+    },
+    {
+      "indexed_ranges": [
+        [
+          4343488,
+          4343551
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+        "recovered/project.json:set568"
+      ],
+      "ranges": [
+        [
+          4343488,
+          4343551
+        ]
+      ],
+      "va": 4343488
+    },
+    {
+      "indexed_ranges": [
+        [
           4343588,
           4343704
         ],
@@ -13068,6 +13127,25 @@
     {
       "indexed_ranges": [
         [
+          4381624,
+          4381670
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+        "recovered/project.json:set568"
+      ],
+      "ranges": [
+        [
+          4381624,
+          4381670
+        ]
+      ],
+      "va": 4381624
+    },
+    {
+      "indexed_ranges": [
+        [
           4381676,
           4381698
         ]
@@ -13140,6 +13218,25 @@
         ]
       ],
       "va": 4381740
+    },
+    {
+      "indexed_ranges": [
+        [
+          4381764,
+          4381775
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+        "recovered/project.json:set568"
+      ],
+      "ranges": [
+        [
+          4381764,
+          4381775
+        ]
+      ],
+      "va": 4381764
     },
     {
       "indexed_ranges": [
@@ -13229,6 +13326,25 @@
     {
       "indexed_ranges": [
         [
+          4382852,
+          4382871
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+        "recovered/project.json:set568"
+      ],
+      "ranges": [
+        [
+          4382852,
+          4382871
+        ]
+      ],
+      "va": 4382852
+    },
+    {
+      "indexed_ranges": [
+        [
           4383336,
           4383358
         ]
@@ -13282,6 +13398,25 @@
         ]
       ],
       "va": 4383508
+    },
+    {
+      "indexed_ranges": [
+        [
+          4383516,
+          4383678
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/classes-threads-and-global-components-20261120/proof.json",
+        "recovered/project.json:set568"
+      ],
+      "ranges": [
+        [
+          4383516,
+          4383678
+        ]
+      ],
+      "va": 4383516
     },
     {
       "indexed_ranges": [
@@ -241928,11 +242063,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.20067675188456,
-    "full_proved_bytes": 1325785,
-    "indexed_bytes": 1204918,
+    "byte_percentage": 40.21355518944315,
+    "full_proved_bytes": 1326171,
+    "indexed_bytes": 1205304,
     "outside_index_bytes": 120867,
-    "unique_bodies": 13037,
-    "unique_indexed_bodies": 11711
+    "unique_bodies": 13044,
+    "unique_indexed_bodies": 11718
   }
 }
