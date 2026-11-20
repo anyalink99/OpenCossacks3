@@ -1,0 +1,241 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4792052,
+      "declaration": "procedure TCustomForm.WMShowWindow(var Message: TWMShowWindow);",
+      "dispatch": {
+        "cls": "TCustomForm",
+        "kind": "DMT",
+        "slot": 24
+      },
+      "native_bound": 4686930,
+      "native_chunks": [],
+      "native_sha256": "c6043a3d1945b89b32ab417d998f4492e59a11f30f64363695c99b9c4e47a13a",
+      "open_bindings": [
+        {
+          "compiled": 5001592,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9387144,
+          "native_names": [],
+          "offset": 110
+        }
+      ],
+      "size": 150,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.WMShowWindow",
+      "va": 4686780
+    },
+    {
+      "compiled_va": 4787776,
+      "declaration": "procedure TCustomForm.CreateWnd;",
+      "dispatch": {
+        "cls": "TCustomForm",
+        "kind": "VMT",
+        "slot": 160
+      },
+      "native_bound": 4682806,
+      "native_chunks": [],
+      "native_sha256": "9fd5273a3974962d296117278d886bd003ef7b21e22a195135db4cde7e7060aa",
+      "open_bindings": [
+        {
+          "compiled": 5003044,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9421412,
+          "native_names": [],
+          "offset": 15
+        },
+        {
+          "compiled": 5006952,
+          "compiled_names": [
+            "SysInit.HInstance"
+          ],
+          "kind": "image_memory",
+          "native": 9426536,
+          "native_names": [],
+          "offset": 187
+        },
+        {
+          "compiled": 4788088,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 4682808,
+          "native_names": [],
+          "offset": 198
+        },
+        {
+          "compiled": 4783488,
+          "compiled_names": [
+            "Forms.TCustomForm.ClientWndProc"
+          ],
+          "kind": "image_immediate",
+          "native": 4678208,
+          "native_names": [
+            "Forms.TCustomForm.ClientWndProc"
+          ],
+          "offset": 222
+        }
+      ],
+      "size": 310,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.CreateWnd",
+      "va": 4682496
+    },
+    {
+      "compiled_va": 4796580,
+      "declaration": "procedure TCustomForm.UpdateActions;",
+      "dispatch": {
+        "cls": "TCustomForm",
+        "kind": "VMT",
+        "slot": 220
+      },
+      "native_bound": 4691411,
+      "native_chunks": [],
+      "native_sha256": "db854d8b90dbe3def62f91f6a52cb08c6b567bc6a1fd42df3f6787e3d3b50fe8",
+      "open_bindings": [
+        {
+          "compiled": 4796468,
+          "compiled_names": [
+            "Forms.TraverseClients"
+          ],
+          "kind": "relative_branch",
+          "native": 4691196,
+          "native_names": [],
+          "offset": 93
+        }
+      ],
+      "size": 103,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.UpdateActions",
+      "va": 4691308
+    },
+    {
+      "compiled_va": 4790540,
+      "declaration": "procedure TCustomForm.WMPaint(var Message: TWMPaint);",
+      "dispatch": {
+        "cls": "TCustomForm",
+        "kind": "DMT",
+        "slot": 15
+      },
+      "native_bound": 4685389,
+      "native_chunks": [],
+      "native_sha256": "016ba818ab5476e01e89fe38b2314e454e0bd5aa5c7189b4b3f58b363920915a",
+      "open_bindings": [
+        {
+          "compiled": 4790664,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4685392,
+          "native_names": [],
+          "offset": 28
+        },
+        {
+          "compiled": 4856632,
+          "compiled_names": [
+            "Controls.TWinControl.WMPaint"
+          ],
+          "kind": "relative_branch",
+          "native": 4785332,
+          "native_names": [],
+          "offset": 45
+        },
+        {
+          "compiled": 4790664,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4685392,
+          "native_names": [],
+          "offset": 51
+        }
+      ],
+      "size": 121,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.WMPaint",
+      "va": 4685268
+    },
+    {
+      "compiled_va": 4782044,
+      "declaration": "procedure TCustomForm.VisibleChanging;",
+      "dispatch": {
+        "cls": "TCustomForm",
+        "kind": "DMT",
+        "slot": -51
+      },
+      "native_bound": 4676863,
+      "native_chunks": [],
+      "native_sha256": "1d546d796c99557104c4b9c369f538806c5d8152714f4161137b5f510db29a24",
+      "open_bindings": [
+        {
+          "compiled": 5002604,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419760,
+          "native_names": [],
+          "offset": 38
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "System.LoadResString"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 43
+        },
+        {
+          "compiled": 4285872,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 4334324,
+          "native_names": [],
+          "offset": 53
+        }
+      ],
+      "size": 99,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.VisibleChanging",
+      "va": 4676764
+    },
+    {
+      "compiled_va": 4791772,
+      "declaration": "procedure TCustomForm.WMClose(var Message: TWMClose);",
+      "dispatch": {
+        "cls": "TCustomForm",
+        "kind": "DMT",
+        "slot": 16
+      },
+      "native_bound": 4686506,
+      "native_chunks": [
+        {
+          "end": 4686506,
+          "start": 4686500
+        }
+      ],
+      "native_sha256": "cd678c4d38197fb626890215d5e7daf5e352fdd213ed99351ab7f92663b89309",
+      "open_bindings": [],
+      "size": 6,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TCustomForm.WMClose",
+      "va": 4686500
+    },
+    {
+      "declaration": "procedure TraverseClients(Container: TWinControl);",
+      "native_bound": 4691306,
+      "native_chunks": [
+        {
+          "end": 4691306,
+          "start": 4691196
+        }
+      ],
+      "native_sha256": "2c3e55adbd3931555eb75e885a44cc3affe4a990ed2b07b50084c9d9cf409d3f",
+      "size": 110,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TraverseClients",
+      "va": 4691196
+    }
+  ]
+}
