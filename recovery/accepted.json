@@ -163,6 +163,7 @@
     "decomp/experiments/fast-vcl-117/proof.json": "decomp/experiments/fast-vcl-117/verify.py",
     "decomp/experiments/fast-vcl-120/proof.json": "decomp/experiments/fast-vcl-120/verify.py",
     "decomp/experiments/fast-vcl-129/proof.json": "decomp/experiments/fast-vcl-129/verify.py",
+    "decomp/experiments/file3ds-owned-destructors-20261120/proof.json": "decomp/experiments/file3ds-owned-destructors-20261120/verify.py",
     "decomp/experiments/forms-focus-callbacks-20261119/proof.json": "decomp/experiments/forms-focus-callbacks-20261119/verify.py",
     "decomp/experiments/forms-hints-20261118/proof.json": "decomp/experiments/forms-hints-20261118/verify.py",
     "decomp/experiments/game-ambient-handles-20261116/proof.json": "decomp/experiments/game-ambient-handles-20261116/verify.py",
@@ -783,6 +784,7 @@
     "decomp/experiments/fast-vcl-117/proof.json",
     "decomp/experiments/fast-vcl-120/proof.json",
     "decomp/experiments/fast-vcl-129/proof.json",
+    "decomp/experiments/file3ds-owned-destructors-20261120/proof.json",
     "decomp/experiments/forms-focus-callbacks-20261119/proof.json",
     "decomp/experiments/forms-hints-20261118/proof.json",
     "decomp/experiments/game-ambient-handles-20261116/proof.json",
@@ -86895,6 +86897,20 @@
       "va": 5548624
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/file3ds-owned-destructors-20261120/proof.json",
+        "recovered/project.json:set608"
+      ],
+      "ranges": [
+        [
+          5548688,
+          5548733
+        ]
+      ],
+      "va": 5548688
+    },
+    {
       "indexed_ranges": [
         [
           5548736,
@@ -86990,6 +87006,20 @@
       "va": 5549160
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/file3ds-owned-destructors-20261120/proof.json",
+        "recovered/project.json:set608"
+      ],
+      "ranges": [
+        [
+          5549268,
+          5549344
+        ]
+      ],
+      "va": 5549268
+    },
+    {
       "indexed_ranges": [
         [
           5549344,
@@ -87066,6 +87096,20 @@
       "va": 5549776
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/file3ds-owned-destructors-20261120/proof.json",
+        "recovered/project.json:set608"
+      ],
+      "ranges": [
+        [
+          5549884,
+          5549960
+        ]
+      ],
+      "va": 5549884
+    },
+    {
       "indexed_ranges": [
         [
           5549960,
@@ -87121,6 +87165,20 @@
         ]
       ],
       "va": 5550248
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/file3ds-owned-destructors-20261120/proof.json",
+        "recovered/project.json:set608"
+      ],
+      "ranges": [
+        [
+          5550344,
+          5550419
+        ]
+      ],
+      "va": 5550344
     },
     {
       "indexed_ranges": [
@@ -248509,10 +248567,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.628834754966036,
-    "full_proved_bytes": 1359856,
+    "full_proved_bytes": 1360128,
     "indexed_bytes": 1217751,
-    "outside_index_bytes": 142105,
-    "unique_bodies": 13444,
+    "outside_index_bytes": 142377,
+    "unique_bodies": 13448,
     "unique_indexed_bodies": 11861
   }
 }
