@@ -1,0 +1,874 @@
+{
+  "accepted_count": 5,
+  "bindings": {
+    "4206100": {
+      "callers": [
+        "Contnrs.TObjectList.Create@0043A5F8",
+        "Contnrs.TObjectList.Create@0043A634",
+        "Contnrs.TOrderedList.Create@0043A8D4"
+      ],
+      "compiled": 4206100,
+      "map_idr_names": [
+        "system.tobject.create"
+      ],
+      "native": 4212036
+    },
+    "4206732": {
+      "compiled": 4206732,
+      "native": 4212972,
+      "symbol": "System.@ClassCreate"
+    },
+    "4206820": {
+      "compiled": 4206820,
+      "native": 4213060,
+      "symbol": "System.@AfterConstruction"
+    },
+    "4210188": {
+      "callers": [
+        "SyncObjs.TEvent.Create@0043C584"
+      ],
+      "compiled": 4210188,
+      "map_idr_names": [
+        "system.@lstrtopchar"
+      ],
+      "native": 4217024
+    },
+    "4216480": {
+      "callers": [
+        "SyncObjs.TEvent.Create@0043C584"
+      ],
+      "compiled": 4216480,
+      "import_entry": "CreateEventA",
+      "import_library": "kernel32.dll",
+      "native": 4227372
+    },
+    "4255228": {
+      "compiled": 4255228,
+      "native": 4334420,
+      "offset": -76,
+      "symbol": "TList.vmtSelfPtr",
+      "vmts": [
+        4255304,
+        4334496
+      ]
+    },
+    "4268936": {
+      "callers": [
+        "SyncObjs.TSimpleEvent.Create@0043C63C"
+      ],
+      "compiled": 4268936,
+      "map_idr_names": [
+        "syncobjs.tevent.create"
+      ],
+      "native": 4441476
+    }
+  },
+  "full_native_bytes": 341,
+  "functions": [
+    {
+      "code": "535684d2740883c4f0e84210ffff8bda8bf033d28bc6e8bd0dffffc64610018bc684db740fe87e10ffff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f7f9b2c77457d90f67cbbd26fcbbf5c356da7cfac6608b1af3393ea0cf56e44a",
+      "compiled_va": 4268092,
+      "graph": {
+        "afterconstruction": 4206820,
+        "allocation_guard": 4268094,
+        "classcreate": 4206732,
+        "end": 4268149,
+        "entry": 4268092,
+        "fs_unlink": 4268134,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 57,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        4,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Contnrs.TObjectList.Create",
+      "name": "TObjectList.Create",
+      "native": "535684d2740883c4f0e8e6a2fcff8bda8bf033d28bc6e8319ffcffc64610018bc684db740fe822a3fcff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 4433457,
+          "start": 4433400
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 4433402,
+        "classcreate": 4212972,
+        "end": 4433457,
+        "entry": 4433400,
+        "fs_unlink": 4433442,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "native_sha256": "1b869f0d5a16109e5cafef3edf713da03328ddb92ad892d6d7cff2b89e3376b7",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268106,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4433414,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e6a2fcff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206100,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "319ffcff",
+          "native_target": 4212036,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268144,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4433452,
+          "offset": 36,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "22a3fcff",
+          "native_target": 4213060,
+          "offset": 38,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 57,
+      "source": {
+        "declaration": "constructor TObjectList.Create;",
+        "end_line": 247,
+        "file": "Contnrs.pas",
+        "first_line": 241,
+        "path": "pascal-stock-support-20261120/Contnrs.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Contnrs.TObjectList.Create",
+      "va": 4433400
+    },
+    {
+      "code": "558bec51535684d2740883c4f0e80210ffff8bd98855ff8bf033d28bc6e87a0dffff885e108bc6807dff00740fe83a10ffff648f050000000083c40c8bc65e5b595dc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "2baefd7ea563b3176d6434431c23e52278039baf0b35e66e29c3748aa165d6c3",
+      "compiled_va": 4268152,
+      "graph": {
+        "afterconstruction": 4206820,
+        "allocation_guard": 4268158,
+        "classcreate": 4206732,
+        "end": 4268219,
+        "entry": 4268152,
+        "fs_unlink": 4268202,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "558bec515356",
+        "saved_flag": "807dff00"
+      },
+      "indexed_bytes": 67,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        4,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Contnrs.TObjectList.Create",
+      "name": "TObjectList.Create",
+      "native": "558bec51535684d2740883c4f0e8a6a2fcff8bd98855ff8bf033d28bc6e8ee9efcff885e108bc6807dff00740fe8dea2fcff648f050000000083c40c8bc65e5b595dc3",
+      "native_chunks": [
+        {
+          "end": 4433527,
+          "start": 4433460
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 4433466,
+        "classcreate": 4212972,
+        "end": 4433527,
+        "entry": 4433460,
+        "fs_unlink": 4433510,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "558bec515356",
+        "saved_flag": "807dff00"
+      },
+      "native_sha256": "1412149eb5fb0797efab91ca7aecb4bca1227553c134fc8ee3cee275114fb052",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268170,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4433478,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a6a2fcff",
+          "native_target": 4212972,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206100,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ee9efcff",
+          "native_target": 4212036,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268212,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4433520,
+          "offset": 44,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dea2fcff",
+          "native_target": 4213060,
+          "offset": 46,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 67,
+      "source": {
+        "declaration": "constructor TObjectList.Create(AOwnsObjects: Boolean);",
+        "end_line": 253,
+        "file": "Contnrs.pas",
+        "first_line": 247,
+        "path": "pascal-stock-support-20261120/Contnrs.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Contnrs.TObjectList.Create",
+      "va": 4433460
+    },
+    {
+      "code": "535684d2740883c4f0e8960fffff8bda8bf033d28bc6e8110dffffb201a1fced4000e8050dffff8946048bc684db740fe8c70fffff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "e3f48febf50acee34deb5a3873123fe1adf89d6b95d48c988726cc69ebae5165",
+      "compiled_va": 4268264,
+      "graph": {
+        "afterconstruction": 4206820,
+        "allocation_guard": 4268266,
+        "classcreate": 4206732,
+        "end": 4268332,
+        "entry": 4268264,
+        "fs_unlink": 4268317,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 68,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        5,
+        5,
+        3,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "Contnrs.TOrderedList.Create",
+      "name": "TOrderedList.Create",
+      "native": "535684d2740883c4f0e80aa0fcff8bda8bf033d28bc6e8559cfcffb201a154234200e8499cfcff8946048bc684db740fe83ba0fcff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 4434200,
+          "start": 4434132
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 4434134,
+        "classcreate": 4212972,
+        "end": 4434200,
+        "entry": 4434132,
+        "fs_unlink": 4434185,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "native_sha256": "fa571f154e6462a08525bc51b6de1c36f3f6a44c9019d1d8d3e13e798eb8762d",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268278,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4434146,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0aa0fcff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206100,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "559cfcff",
+          "native_target": 4212036,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4255228,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "54234200",
+          "native_target": 4334420,
+          "offset": 30,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206100,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "499cfcff",
+          "native_target": 4212036,
+          "offset": 35,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268327,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4434195,
+          "offset": 47,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3ba0fcff",
+          "native_target": 4213060,
+          "offset": 49,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 68,
+      "source": {
+        "declaration": "constructor TOrderedList.Create;",
+        "end_line": 500,
+        "file": "Contnrs.pas",
+        "first_line": 494,
+        "path": "pascal-stock-support-20261120/Contnrs.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Contnrs.TOrderedList.Create",
+      "va": 4434132
+    },
+    {
+      "code": "558bec53565784d2740883c4f0e8f20cffff8bf18bda8bf88b4508e8641affff50807d0c01f51bc050807d1001f51bc05056e8e132ffff8947048bc784db740fe8170dffff648f050000000083c40c8bc75f5e5b5dc20c00",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "13387c7ed1c34ea72eb72b6c0a630e3d278b3db82fe6302ae4f7b6bd649e2d34",
+      "compiled_va": 4268936,
+      "graph": {
+        "afterconstruction": 4206820,
+        "classcreate": 4206732,
+        "end": 4269024,
+        "entry": 4268936,
+        "fs_unlink": 4269005,
+        "upper_bound": 4269024
+      },
+      "indexed_bytes": 88,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        3,
+        5,
+        1,
+        4,
+        1,
+        2,
+        1,
+        4,
+        1,
+        2,
+        1,
+        1,
+        5,
+        3,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "SyncObjs.TEvent.Create",
+      "name": "TEvent.Create",
+      "native": "558bec53565784d2740883c4f0e85683fcff8bf18bda8bf88b4508e81c93fcff50807d0c01f51bc050807d1001f51bc05056e871bbfcff8947048bc784db740fe87b83fcff648f050000000083c40c8bc75f5e5b5dc20c00",
+      "native_chunks": [
+        {
+          "end": 4441564,
+          "start": 4441476
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "classcreate": 4212972,
+        "end": 4441564,
+        "entry": 4441476,
+        "fs_unlink": 4441545,
+        "upper_bound": 4441564
+      },
+      "native_sha256": "5fa812ce89996e368ee11d16ae0b7fd634e40d66aacc2fe701c64a0255de2515",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268954,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4441494,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5683fcff",
+          "native_target": 4212972,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210188,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1c93fcff",
+          "native_target": 4217024,
+          "offset": 28,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216480,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "71bbfcff",
+          "native_target": 4227372,
+          "offset": 51,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4269015,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4441555,
+          "offset": 63,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7b83fcff",
+          "native_target": 4213060,
+          "offset": 65,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 88,
+      "source": {
+        "declaration": "constructor TEvent.Create(EventAttributes: PSecurityAttributes; ManualReset,\n  InitialState: Boolean; const Name: string);",
+        "end_line": 129,
+        "file": "SyncObjs.pas",
+        "first_line": 107,
+        "path": "pascal-stock-support-20261120/SyncObjs.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SyncObjs.TEvent.Create",
+      "va": 4441476
+    },
+    {
+      "code": "535684d2740883c4f0e89e0cffff8bda8bf06a016a006a0033c933d28bc6e885ffffff8bc684db740fe8d60cffff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c343bcb4eb87f2d28140a494288f5b0ba1b66a975a29589eb8e4426bdf4c72bb",
+      "compiled_va": 4269024,
+      "graph": {
+        "afterconstruction": 4206820,
+        "allocation_guard": 4269026,
+        "classcreate": 4206732,
+        "end": 4269085,
+        "entry": 4269024,
+        "fs_unlink": 4269070,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 61,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "SyncObjs.TSimpleEvent.Create",
+      "name": "TSimpleEvent.Create",
+      "native": "535684d2740883c4f0e8a282fcff8bda8bf06a016a006a0033c933d28bc6e825ffffff8bc684db740fe8da82fcff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 4441721,
+          "start": 4441660
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 4441662,
+        "classcreate": 4212972,
+        "end": 4441721,
+        "entry": 4441660,
+        "fs_unlink": 4441706,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "native_sha256": "340f8f6530cb4708e2f95efe500e4ef530a1950bfae163e34f0149875c6e7d4a",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4269038,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4441674,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206732,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a282fcff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268936,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "25ffffff",
+          "native_target": 4441476,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4269080,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4441716,
+          "offset": 40,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "da82fcff",
+          "native_target": 4213060,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "constructor",
+      "size": 61,
+      "source": {
+        "declaration": "constructor TSimpleEvent.Create;",
+        "end_line": 193,
+        "file": "SyncObjs.pas",
+        "first_line": 186,
+        "path": "pascal-stock-support-20261120/SyncObjs.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SyncObjs.TSimpleEvent.Create",
+      "va": 4441660
+    }
+  ],
+  "indexed_bytes": 341,
+  "module": "rtl-container-event-constructors-20261120",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-rtl-constructors-20261120/RTLConstructors.dpr": "44a20ffae1df46ff925ad99be39e25462fe1ed45e71fb3222d797f4192eb55d8",
+    "pascal-stock-support-20261120/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-stock-support-20261120/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-stock-support-20261120/Clipbrd.pas": "68a94b27af5f369b1a2e91774d8abd6f32e94430a3e9e30cc86242e8f49839ef",
+    "pascal-stock-support-20261120/Contnrs.pas": "6a9b1f7dce2c21eb1ed827c022586553534e208a2a8110f132338db5faf868ac",
+    "pascal-stock-support-20261120/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-stock-support-20261120/Registry.pas": "2dbfddc77aa7084e194c35b4f885c4b2dda87a5bce58ffc8e3b3225208c0cc18",
+    "pascal-stock-support-20261120/SyncObjs.pas": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153",
+    "pascal-stock-support-20261120/ToolWin.pas": "3ac159b6a91495668f2ddb1f07f54028c54d35bcf0bae7ded9bb2e43a0b46cdc",
+    "pascal-stock-support-20261120/upstream.json": "d0c7c1c6932acce276d7ab6cf51c71409578869252eb256af4a2680e065faa9b"
+  }
+}
