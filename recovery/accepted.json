@@ -418,6 +418,7 @@
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json": "decomp/experiments/vcl-comboboxex-methods-20261118/verify.py",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json": "decomp/experiments/vcl-common-control-messages-20261118/verify.py",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json": "decomp/experiments/vcl-common-controls-methods-20261118/verify.py",
+    "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json": "decomp/experiments/vcl-common-controls-styles-and-links-20261120/verify.py",
     "decomp/experiments/vcl-common-controls-version-20261119/proof.json": "decomp/experiments/vcl-common-controls-version-20261119/verify.py",
     "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json": "decomp/experiments/vcl-common-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/vcl-context-dispatch-20261118/proof.json": "decomp/experiments/vcl-context-dispatch-20261118/verify.py",
@@ -971,6 +972,7 @@
     "decomp/experiments/vcl-comboboxex-methods-20261118/proof.json",
     "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
     "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
+    "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
     "decomp/experiments/vcl-common-controls-version-20261119/proof.json",
     "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/vcl-context-dispatch-20261118/proof.json",
@@ -21550,6 +21552,25 @@
     {
       "indexed_ranges": [
         [
+          4491724,
+          4491730
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4491724,
+          4491730
+        ]
+      ],
+      "va": 4491724
+    },
+    {
+      "indexed_ranges": [
+        [
           4491732,
           4491742
         ]
@@ -21776,6 +21797,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4492248,
+          4492297
+        ]
+      ],
+      "va": 4492248
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
         "recovered/project.json:set370"
       ],
@@ -21980,6 +22015,20 @@
         ]
       ],
       "va": 4495564
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4495792,
+          4495830
+        ]
+      ],
+      "va": 4495792
     },
     {
       "indexed_ranges": [],
@@ -24836,6 +24885,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4535540,
+          4535698
+        ]
+      ],
+      "va": 4535540
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-common-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set414"
       ],
@@ -25204,6 +25267,20 @@
         ]
       ],
       "va": 4537820
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4537960,
+          4538032
+        ]
+      ],
+      "va": 4537960
     },
     {
       "indexed_ranges": [],
@@ -28529,6 +28606,25 @@
         ]
       ],
       "va": 4561872
+    },
+    {
+      "indexed_ranges": [
+        [
+          4561960,
+          4561966
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4561960,
+          4561966
+        ]
+      ],
+      "va": 4561960
     },
     {
       "indexed_ranges": [],
@@ -39337,6 +39433,20 @@
         ]
       ],
       "va": 4672636
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4672876,
+          4672954
+        ]
+      ],
+      "va": 4672876
     },
     {
       "indexed_ranges": [],
@@ -51774,6 +51884,25 @@
       "va": 4774668
     },
     {
+      "indexed_ranges": [
+        [
+          4774704,
+          4774710
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4774704,
+          4774710
+        ]
+      ],
+      "va": 4774704
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-published-accessors-20261119/proof.json",
@@ -55567,6 +55696,25 @@
         ]
       ],
       "va": 4795892
+    },
+    {
+      "indexed_ranges": [
+        [
+          4795956,
+          4795962
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
+        "recovered/project.json:set541"
+      ],
+      "ranges": [
+        [
+          4795956,
+          4795962
+        ]
+      ],
+      "va": 4795956
     },
     {
       "indexed_ranges": [],
@@ -238966,11 +239114,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.85933142892604,
-    "full_proved_bytes": 1309198,
-    "indexed_bytes": 1194687,
-    "outside_index_bytes": 114511,
-    "unique_bodies": 12860,
-    "unique_indexed_bodies": 11625
+    "byte_percentage": 39.86013216079497,
+    "full_proved_bytes": 1309617,
+    "indexed_bytes": 1194711,
+    "outside_index_bytes": 114906,
+    "unique_bodies": 12869,
+    "unique_indexed_bodies": 11629
   }
 }
