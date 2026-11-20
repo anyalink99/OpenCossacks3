@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены Delphi Classes процедуры RTTI, чтения компонентов и обработки ошибок. [Доказательства](../decomp/experiments/classes-property-and-reader-20261120/README.md).
+
 20 ноября 2026. Подключены Delphi Classes операции строковых списков и сериализации. [Доказательства](../decomp/experiments/classes-string-list-and-filer-20261120/README.md).
 
 20 ноября 2026. Подключены Delphi Classes методы потоков, сериализации и управления временем жизни. [Доказательства](../decomp/experiments/classes-streams-readers-and-lifetime-20261120/README.md).
