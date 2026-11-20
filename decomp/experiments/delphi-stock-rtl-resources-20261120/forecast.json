@@ -1,0 +1,62 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4223592,
+      "declaration": "function EnumStringModules(Instance: Longint; Data: Pointer): Boolean;",
+      "native_bound": 4246691,
+      "native_chunks": [],
+      "native_sha256": "4df7288c38ad39f969dd2452ac2e98c42fd8ee137e60386f8e7709c315da5ca7",
+      "original_symbol": "sysutils.enumstringmodules",
+      "size": 59,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.EnumStringModules",
+      "va": 4246632
+    },
+    {
+      "compiled_va": 4297176,
+      "declaration": "procedure AddThread;",
+      "native_bound": 4381763,
+      "native_chunks": [
+        {
+          "end": 4381763,
+          "start": 4381752
+        }
+      ],
+      "native_sha256": "3a934cbf064cfad00fa9ca19509d690cab9367b51b2eded7d3fa129700de3f9c",
+      "original_symbol": "classes.addthread",
+      "size": 11,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.AddThread",
+      "va": 4381752
+    },
+    {
+      "compiled_va": 4297012,
+      "declaration": "procedure TWriter.GetLookupInfo(var Ancestor: TPersistent; var Root,",
+      "native_bound": 4381623,
+      "native_chunks": [],
+      "native_sha256": "834a8b0e6e3b5c5799805cd73119f14db8cdcb47ee57593221b05ccdfada9e4a",
+      "original_symbol": "classes.twriter.getlookupinfo",
+      "size": 35,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TWriter.GetLookupInfo",
+      "va": 4381588
+    },
+    {
+      "compiled_va": 4231952,
+      "declaration": "function TimeToStr(const DateTime: TDateTime): string;",
+      "native_bound": 4258948,
+      "native_chunks": [
+        {
+          "end": 4258948,
+          "start": 4258924
+        }
+      ],
+      "native_sha256": "431fd008203a5c71a8283c09953a21f81b6f53357a6a1e209928ff5e90ff3950",
+      "original_symbol": "sysutils.datetostr",
+      "size": 24,
+      "source_path": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.TimeToStr",
+      "va": 4258924
+    }
+  ]
+}

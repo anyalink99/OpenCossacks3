@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Stock RTL resource reader, writer context and cached locale [Доказательства](../decomp/experiments/delphi-stock-rtl-resources-20261120/README.md).
+
 20 ноября 2026. Delphi clipboard text setter [Доказательства](../decomp/experiments/delphi-stock-clipboard-text-20261120/README.md).
 
 20 ноября 2026. Delphi menu merge Pascal parent [Доказательства](../decomp/experiments/delphi-stock-menu-merge-20261120/README.md).

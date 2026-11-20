@@ -1,0 +1,302 @@
+{
+  "claim": "Delphi resource string callback, writer context, thread bookkeeping, and time formatting.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "StockRtlResources.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "4df7288c38ad39f969dd2452ac2e98c42fd8ee137e60386f8e7709c315da5ca7",
+      "file_offset": 49256,
+      "indexed_bytes": 0,
+      "instructions": 22,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a6c546532d1059f945f4b734433ca8451b933bc45b9209fade217771f2458ae3",
+        "compiled_va": 4223592,
+        "instruction_sizes": [
+          1,
+          1,
+          6,
+          2,
+          2,
+          5,
+          4,
+          1,
+          2,
+          1,
+          1,
+          5,
+          2,
+          2,
+          3,
+          5,
+          4,
+          3,
+          6,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "4df7288c38ad39f969dd2452ac2e98c42fd8ee137e60386f8e7709c315da5ca7",
+        "native_va": 4246632,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4218048,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b5bfffff",
+            "native_target": 4230204,
+            "offset": 27,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5d88ffff",
+            "native_target": 4216048,
+            "offset": 39,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 59
+      },
+      "map_symbol": "SysUtils.EnumStringModules",
+      "name": "EnumStringModules",
+      "size": 59,
+      "unit": "SysUtils",
+      "va": 4246632
+    },
+    {
+      "baseline_sha256": "3a934cbf064cfad00fa9ca19509d690cab9367b51b2eded7d3fa129700de3f9c",
+      "file_offset": 184376,
+      "indexed_bytes": 11,
+      "instructions": 3,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "dc23ca700c6ccd50549728c980fe9aee22c34e48103108fd5012c54522cb4fc6",
+        "compiled_va": 4297176,
+        "instruction_sizes": [
+          5,
+          5,
+          1
+        ],
+        "native_sha256": "3a934cbf064cfad00fa9ca19509d690cab9367b51b2eded7d3fa129700de3f9c",
+        "native_va": 4381752,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4307068,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "40fd8f00",
+            "native_target": 9436480,
+            "offset": 1,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4217744,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c2a5fdff",
+            "native_target": 4227588,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 11
+      },
+      "map_symbol": "Classes.AddThread",
+      "name": "AddThread",
+      "size": 11,
+      "unit": "Classes",
+      "va": 4381752
+    },
+    {
+      "baseline_sha256": "834a8b0e6e3b5c5799805cd73119f14db8cdcb47ee57593221b05ccdfada9e4a",
+      "file_offset": 184212,
+      "indexed_bytes": 0,
+      "instructions": 16,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "834a8b0e6e3b5c5799805cd73119f14db8cdcb47ee57593221b05ccdfada9e4a",
+        "compiled_va": 4297012,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          3,
+          2,
+          3,
+          3,
+          2,
+          3,
+          3,
+          2,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "834a8b0e6e3b5c5799805cd73119f14db8cdcb47ee57593221b05ccdfada9e4a",
+        "native_va": 4381588,
+        "patches": [],
+        "schema": 1,
+        "size": 35
+      },
+      "map_symbol": "Classes.TWriter.GetLookupInfo",
+      "name": "TWriter.GetLookupInfo",
+      "size": 35,
+      "unit": "Classes",
+      "va": 4381588
+    },
+    {
+      "baseline_sha256": "431fd008203a5c71a8283c09953a21f81b6f53357a6a1e209928ff5e90ff3950",
+      "file_offset": 61548,
+      "indexed_bytes": 24,
+      "instructions": 8,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "01c1fc97ceaff0f3ee9abaa315f33a25abfdc4cef16663ab69c43de9e43359d8",
+        "compiled_va": 4231952,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          6,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "431fd008203a5c71a8283c09953a21f81b6f53357a6a1e209928ff5e90ff3950",
+        "native_va": 4258924,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4306596,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "c8f88f00",
+            "native_target": 9435336,
+            "offset": 11,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4231860,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "90ffffff",
+            "native_target": 4258832,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 24
+      },
+      "map_symbol": "SysUtils.TimeToStr",
+      "name": "TimeToStr",
+      "size": 24,
+      "unit": "SysUtils",
+      "va": 4258924
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-stock-rtl-resources-20261120",
+  "origin": "recovered_pascal",
+  "output_image": "StockRtlResources.dll",
+  "source_directory": "pascal-stock-rtl-resource-20261120",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-108/Math.pas",
+      "sha256": "11da494bbfb6c89e3906c7b31f66290c5fc0045eb4a1627f13b29fc2e219ebb7"
+    },
+    {
+      "path": "pascal-fast-rtl-108/RTLProbe108.dpr",
+      "sha256": "939b7017beca86b9f34802f568e4718710ab1ae395625e552516f692e2eadf0b"
+    },
+    {
+      "path": "pascal-fast-rtl-108/StrUtils.pas",
+      "sha256": "4856d56f382ffcab34b2bee6be2aa5a7d53a903865d83cb2e8f00cec67bb0a4b"
+    },
+    {
+      "path": "pascal-fast-rtl-108/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/RTLProbe123.dpr",
+      "sha256": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243"
+    },
+    {
+      "path": "pascal-fast-rtl-123/SysUtils.pas",
+      "sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-stock-rtl-resource-20261120/StockRtlResources.dpr",
+      "sha256": "b317845ae0f735422b6e0fb2fdbf32b6a19b2c8673987dfc0280aa187f756bc8"
+    },
+    {
+      "path": "pascal-stock-rtl-resource-20261120/upstream.json",
+      "sha256": "3cc7dd69d9a0b5a2f9eebd220909d43688a98338d628607707ca2e3acca2a742"
+    }
+  ],
+  "unit_directories": [
+    "pascal-fast-rtl-123",
+    "pascal-fast-rtl-108"
+  ]
+}
