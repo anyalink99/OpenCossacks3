@@ -1,4 +1,4 @@
-"""Render the daily CSV as a standalone SVG with a zoomed view."""
+"""Render the daily CSV as a standalone SVG with a milestone table."""
 import argparse
 import csv
 from datetime import date, timedelta
@@ -6,7 +6,7 @@ from html import escape
 from math import ceil
 from pathlib import Path
 
-WIDTH, HEIGHT = 1280, 852
+WIDTH, HEIGHT = 1280, 760
 INK, MUTED, GRID = "#172937", "#4b606d", "#dce5e8"
 GROWTH, FLAT, LOWER = "#007869", "#8c9ba4", "#a14421"
 MONTHS = ("", "янв", "фев", "мар", "апр", "мая", "июн", "июл",
@@ -76,8 +76,6 @@ def render(rows):
     peak = max(row["value"] for row in rows)
     maximum = max(5, ceil(peak / 5) * 5)
     start, end = first["day"], last["day"]
-    zoom_start = next((row["day"] for row in rows if row["delta"] != 0), start)
-    zoom = [row for row in rows if row["day"] >= zoom_start]
     rise_days = sum(row["delta"] > 0 for row in rows)
     flat_days = sum(row["delta"] == 0 for row in rows)
     down_days = len(rows) - rise_days - flat_days
@@ -93,36 +91,33 @@ def render(rows):
         label(50, 103, f"{period}  ·  доля всего EXE ({size} байт)", 18, MUTED),
         label(1227, 65, f"{number(last['value'])}%", 42, GROWTH, 700, "end"),
         label(1227, 96, f"на {short_date(end)}", 16, MUTED, align="end"),
-        '<rect x="34" y="126" width="1212" height="528" rx="16" fill="#fff" stroke="#dce5e8"/>',
+        '<rect x="34" y="126" width="1212" height="434" rx="16" fill="#fff" stroke="#dce5e8"/>',
     ]
-    elements += panel(rows, "Весь период", 184, 143, spaced_ticks(start, end, 24), maximum)
-    elements += panel(zoom, "Крупнее · с первой смешанной сборки", 414, 156,
-                      spaced_ticks(zoom_start, end, 7), maximum)
+    elements += panel(rows, "Накопленное покрытие", 184, 296, spaced_ticks(start, end, 7), maximum)
     elements += [
-        line(59, 626, 85, 626, GROWTH, 3.2), label(94, 631, f"Рост · {rise_days} дн.", 15, MUTED),
-        line(240, 626, 266, 626, FLAT, 3.2), label(275, 631, f"Без прироста · {flat_days} дн.", 15, MUTED),
+        line(59, 532, 85, 532, GROWTH, 3.2), label(94, 537, f"Рост · {rise_days} дн.", 15, MUTED),
+        line(240, 532, 266, 532, FLAT, 3.2), label(275, 537, f"Без прироста · {flat_days} дн.", 15, MUTED),
     ]
     if down_days:
-        elements += [line(484, 626, 510, 626, LOWER, 3.2),
-                     label(519, 631, f"Снижение · {down_days} дн.", 15, MUTED)]
+        elements += [line(484, 532, 510, 532, LOWER, 3.2),
+                     label(519, 537, f"Снижение · {down_days} дн.", 15, MUTED)]
 
     elements += [
-        label(50, 691, "Дата", 14, MUTED, 650),
-        label(225, 691, "Событие", 14, MUTED, 650),
-        label(1050, 691, "Исходных байт", 14, MUTED, 650, "end"),
-        label(1228, 691, "Доля EXE", 14, MUTED, 650, "end"),
+        label(50, 597, "Дата", 14, MUTED, 650),
+        label(225, 597, "Событие", 14, MUTED, 650),
+        label(1050, 597, "Исходных байт", 14, MUTED, 650, "end"),
+        label(1228, 597, "Доля EXE", 14, MUTED, 650, "end"),
     ]
-    milestones = [(first, "Первый день истории проекта")]
-    if zoom[0]["day"] != start:
-        milestones.append((zoom[0], "День первой смешанной сборки с Pascal"))
-    audit_day = date(2026, 11, 16)
-    if zoom_start < audit_day < end:
-        audit = next(row for row in rows if row["day"] == audit_day)
-        milestones.append((audit, "Переход проекта к учёту всего файла"))
-    if end not in (start, zoom_start):
+    events = {
+        date(2026, 10, 3): "Первое доказанное тело Pascal · вне сборки",
+        date(2026, 10, 4): "День первой смешанной сборки с Pascal",
+        date(2026, 11, 16): "Переход проекта к учёту всего файла",
+    }
+    milestones = [(row, events[row["day"]]) for row in rows if row["day"] in events]
+    if end not in events:
         milestones.append((last, "Последний учтённый снимок"))
     for i, (row, name) in enumerate(milestones):
-        top = 702 + i * 33
+        top = 608 + i * 33
         elements.extend([
             line(50, top, 1228, top, "#cdd9dd"),
             label(50, top + 23, row["date"], 16),

@@ -187,7 +187,7 @@ class History:
         }
 
 
-def daily_rows(revision, end):
+def daily_rows(revision, start, end):
     commits = day_commits(revision, end)
     if not commits:
         raise ValueError("No commits on or before the requested date")
@@ -199,14 +199,15 @@ def daily_rows(revision, end):
             commit = commits[day]
             snapshot = history.snapshot(commit)
         total = snapshot["source_bytes"]
-        yield {
-            "date": day.isoformat(),
-            "snapshot_commit": commit,
-            "snapshot_on_date": int(day in commits),
-            **snapshot,
-            "daily_delta_bytes": total - previous,
-            "daily_delta_pp": percent(total - previous, EXE_BYTES),
-        }
+        if day >= start:
+            yield {
+                "date": day.isoformat(),
+                "snapshot_commit": commit,
+                "snapshot_on_date": int(day in commits),
+                **snapshot,
+                "daily_delta_bytes": total - previous,
+                "daily_delta_pp": percent(total - previous, EXE_BYTES),
+            }
         previous = total
         day += timedelta(days=1)
 
@@ -214,10 +215,14 @@ def daily_rows(revision, end):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ref", default="HEAD", help="Local revision to follow by first parents")
+    parser.add_argument("--from", dest="start", type=date.fromisoformat, default=date(2026, 10, 3),
+                        help="Inclusive YYYY-MM-DD in Kyiv (default: first verified Pascal proof)")
     parser.add_argument("--through", type=date.fromisoformat, required=True, help="Inclusive YYYY-MM-DD in Kyiv")
     parser.add_argument("--output", type=Path, default=Path(__file__).with_name("daily.csv"))
     args = parser.parse_args()
-    rows = list(daily_rows(args.ref, args.through))
+    if args.start > args.through:
+        parser.error("--from must be on or before --through")
+    rows = list(daily_rows(args.ref, args.start, args.through))
     with args.output.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
