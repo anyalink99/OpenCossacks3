@@ -379,6 +379,7 @@
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json": "decomp/experiments/synedit-virtual-drawers-and-events-20261120/verify.py",
     "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json": "decomp/experiments/synedit-word-motion-and-paint-20261120/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
+    "decomp/experiments/synedit-wordwrap-updates-20261121/proof.json": "decomp/experiments/synedit-wordwrap-updates-20261121/verify.py",
     "decomp/experiments/synedit79-restored-20261120/proof.json": "decomp/experiments/synedit79-restored-20261120/verify.py",
     "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json": "decomp/experiments/sysutils-bool-and-exception-display-20261120/verify.py",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json": "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/verify.py",
@@ -1013,6 +1014,7 @@
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
     "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+    "decomp/experiments/synedit-wordwrap-updates-20261121/proof.json",
     "decomp/experiments/synedit79-restored-20261120/proof.json",
     "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
@@ -232802,6 +232804,20 @@
       "va": 9080456
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-wordwrap-updates-20261121/proof.json",
+        "recovered/project.json:set622"
+      ],
+      "ranges": [
+        [
+          9080512,
+          9080536
+        ]
+      ],
+      "va": 9080512
+    },
+    {
       "indexed_ranges": [
         [
           9080536,
@@ -232859,6 +232875,20 @@
       "va": 9080964
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-wordwrap-updates-20261121/proof.json",
+        "recovered/project.json:set622"
+      ],
+      "ranges": [
+        [
+          9081020,
+          9081148
+        ]
+      ],
+      "va": 9081020
+    },
+    {
       "indexed_ranges": [
         [
           9081148,
@@ -232876,6 +232906,20 @@
         ]
       ],
       "va": 9081148
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-wordwrap-updates-20261121/proof.json",
+        "recovered/project.json:set622"
+      ],
+      "ranges": [
+        [
+          9081308,
+          9081366
+        ]
+      ],
+      "va": 9081308
     },
     {
       "indexed_ranges": [
@@ -250103,10 +250147,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.790982958424,
-    "full_proved_bytes": 1367193,
+    "full_proved_bytes": 1367403,
     "indexed_bytes": 1222611,
-    "outside_index_bytes": 144582,
-    "unique_bodies": 13531,
+    "outside_index_bytes": 144792,
+    "unique_bodies": 13534,
     "unique_indexed_bodies": 11929
   }
 }
