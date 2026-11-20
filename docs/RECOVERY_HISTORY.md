@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. SynEdit editor event bindings and callbacks [Доказательства](../decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/README.md).
+
 20 ноября 2026. SynEdit Pascal token, comment and delimiter dispatch [Доказательства](../decomp/experiments/synedit-pascal-token-dispatch-20261120/README.md).
 
 20 ноября 2026. SynEdit Pascal highlighter keyword dispatch and immutable strings [Доказательства](../decomp/experiments/synedit-pascal-keyword-dispatch-20261120/README.md).

@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+20 ноября 2026. SynEdit scrolling and buffer notifications Установлено **1 355 034 / 5 768 048 байт всего EXE (23,492072188%)**. В ledger 13 444 тел и 1 359 856 доказанных байтов Pascal, из них 142 105 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/README.md).
+
 20 ноября 2026. SynEdit Pascal token scanning Установлено **1 354 134 / 5 768 048 байт всего EXE (23,476468989%)**. В ledger 13 438 тел и 1 358 956 доказанных байтов Pascal, из них 141 205 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/synedit-pascal-token-dispatch-20261120/README.md).
 
 20 ноября 2026. SynEdit Pascal keyword recognition Установлено **1 353 221 / 5 768 048 байт всего EXE (23,460640411%)**. В ledger 13 423 тел и 1 358 043 доказанных байтов Pascal, из них 140 292 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/synedit-pascal-keyword-dispatch-20261120/README.md).

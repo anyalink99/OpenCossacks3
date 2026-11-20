@@ -352,6 +352,7 @@
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
+    "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json": "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/verify.py",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json": "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/verify.py",
     "decomp/experiments/synedit-clipboard-and-selection-20261120/proof.json": "decomp/experiments/synedit-clipboard-and-selection-20261120/verify.py",
     "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/proof.json": "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/verify.py",
@@ -971,6 +972,7 @@
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
+    "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
     "decomp/experiments/synedit-clipboard-and-selection-20261120/proof.json",
     "decomp/experiments/synedit-dispatch-and-editor-helpers-20261120/proof.json",
@@ -229738,6 +229740,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "recovered/project.json:set607"
+      ],
+      "ranges": [
+        [
+          9063068,
+          9063088
+        ]
+      ],
+      "va": 9063068
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/synedit-published-accessors-20261119/proof.json",
         "recovered/project.json:set442"
       ],
@@ -232496,6 +232512,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "recovered/project.json:set607"
+      ],
+      "ranges": [
+        [
+          9098544,
+          9099008
+        ]
+      ],
+      "va": 9098544
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
         "recovered/project.json:set573"
       ],
@@ -233538,6 +233568,34 @@
       "va": 9121408
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "recovered/project.json:set607"
+      ],
+      "ranges": [
+        [
+          9121648,
+          9121773
+        ]
+      ],
+      "va": 9121648
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "recovered/project.json:set607"
+      ],
+      "ranges": [
+        [
+          9121776,
+          9121884
+        ]
+      ],
+      "va": 9121776
+    },
+    {
       "indexed_ranges": [
         [
           9121884,
@@ -233555,6 +233613,20 @@
         ]
       ],
       "va": 9121884
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "recovered/project.json:set607"
+      ],
+      "ranges": [
+        [
+          9122052,
+          9122229
+        ]
+      ],
+      "va": 9122052
     },
     {
       "indexed_ranges": [
@@ -234530,6 +234602,20 @@
         ]
       ],
       "va": 9146632
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "recovered/project.json:set607"
+      ],
+      "ranges": [
+        [
+          9146888,
+          9146894
+        ]
+      ],
+      "va": 9146888
     },
     {
       "indexed_ranges": [
@@ -248423,10 +248509,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.628834754966036,
-    "full_proved_bytes": 1358956,
+    "full_proved_bytes": 1359856,
     "indexed_bytes": 1217751,
-    "outside_index_bytes": 141205,
-    "unique_bodies": 13438,
+    "outside_index_bytes": 142105,
+    "unique_bodies": 13444,
     "unique_indexed_bodies": 11861
   }
 }
