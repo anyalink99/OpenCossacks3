@@ -528,6 +528,7 @@
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json": "decomp/experiments/vcl-theme-detail-conversions-20261118/verify.py",
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json": "decomp/experiments/vcl-themed-button-paint-20261119/verify.py",
     "decomp/experiments/vcl-themed-tab-paint-20261119/proof.json": "decomp/experiments/vcl-themed-tab-paint-20261119/verify.py",
+    "decomp/experiments/vcl-toolbar-window-20261120/proof.json": "decomp/experiments/vcl-toolbar-window-20261120/verify.py",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json": "decomp/experiments/vcl-winapi-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json": "decomp/experiments/vcl-window-control-tables-20261119/verify.py",
     "decomp/experiments/vcl-window-creation-hints-20261119/proof.json": "decomp/experiments/vcl-window-creation-hints-20261119/verify.py",
@@ -1072,6 +1073,7 @@
     "decomp/experiments/vcl-theme-detail-conversions-20261118/proof.json",
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json",
     "decomp/experiments/vcl-themed-tab-paint-20261119/proof.json",
+    "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
     "decomp/experiments/vcl-window-creation-hints-20261119/proof.json",
@@ -28805,6 +28807,25 @@
       "va": 4565468
     },
     {
+      "indexed_ranges": [
+        [
+          4565560,
+          4565566
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+        "recovered/project.json:set532"
+      ],
+      "ranges": [
+        [
+          4565560,
+          4565566
+        ]
+      ],
+      "va": 4565560
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
@@ -28845,6 +28866,20 @@
         ]
       ],
       "va": 4566168
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+        "recovered/project.json:set532"
+      ],
+      "ranges": [
+        [
+          4566348,
+          4566507
+        ]
+      ],
+      "va": 4566348
     },
     {
       "indexed_ranges": [],
@@ -29267,6 +29302,20 @@
       "va": 4570880
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+        "recovered/project.json:set532"
+      ],
+      "ranges": [
+        [
+          4571004,
+          4571039
+        ]
+      ],
+      "va": 4571004
+    },
+    {
       "indexed_ranges": [
         [
           4571040,
@@ -29305,6 +29354,20 @@
       "va": 4571084
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+        "recovered/project.json:set532"
+      ],
+      "ranges": [
+        [
+          4571168,
+          4571203
+        ]
+      ],
+      "va": 4571168
+    },
+    {
       "indexed_ranges": [
         [
           4571204,
@@ -29341,6 +29404,20 @@
         ]
       ],
       "va": 4571248
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+        "recovered/project.json:set532"
+      ],
+      "ranges": [
+        [
+          4571332,
+          4571367
+        ]
+      ],
+      "va": 4571332
     },
     {
       "indexed_ranges": [
@@ -29781,6 +29858,25 @@
       "va": 4573916
     },
     {
+      "indexed_ranges": [
+        [
+          4576016,
+          4576022
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+        "recovered/project.json:set532"
+      ],
+      "ranges": [
+        [
+          4576016,
+          4576022
+        ]
+      ],
+      "va": 4576016
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-common-control-messages-20261118/proof.json",
@@ -30053,6 +30149,20 @@
         ]
       ],
       "va": 4580108
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+        "recovered/project.json:set532"
+      ],
+      "ranges": [
+        [
+          4580224,
+          4580232
+        ]
+      ],
+      "va": 4580224
     },
     {
       "indexed_ranges": [
@@ -237821,11 +237931,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.81642554628264,
-    "full_proved_bytes": 1304594,
-    "indexed_bytes": 1193401,
-    "outside_index_bytes": 111193,
-    "unique_bodies": 12782,
-    "unique_indexed_bodies": 11618
+    "byte_percentage": 39.8168259122171,
+    "full_proved_bytes": 1304878,
+    "indexed_bytes": 1193413,
+    "outside_index_bytes": 111465,
+    "unique_bodies": 12789,
+    "unique_indexed_bodies": 11620
   }
 }

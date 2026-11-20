@@ -1,0 +1,106 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4646236,
+      "declaration": "procedure TToolBar.ImageListChange(Sender: TObject);",
+      "native_bound": 4571039,
+      "native_chunks": [],
+      "native_sha256": "dcea54b9305b9f2b1f45d66cd1b5358ce33b27930b55e7a65d88d4fe440ec60b",
+      "size": 35,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolBar.ImageListChange",
+      "va": 4571004
+    },
+    {
+      "compiled_va": 4646400,
+      "declaration": "procedure TToolBar.DisabledImageListChange(Sender: TObject);",
+      "native_bound": 4571203,
+      "native_chunks": [],
+      "native_sha256": "565947f1f31942de0b08e999cbdaa1e73cee7a2d565e662b38de30fd7dbf8ed1",
+      "size": 35,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolBar.DisabledImageListChange",
+      "va": 4571168
+    },
+    {
+      "compiled_va": 4646564,
+      "declaration": "procedure TToolBar.HotImageListChange(Sender: TObject);",
+      "native_bound": 4571367,
+      "native_chunks": [],
+      "native_sha256": "11c37f1644f420bd087eb5760ad75f0966c87a11a228d4905747db1f0c652545",
+      "size": 35,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolBar.HotImageListChange",
+      "va": 4571332
+    },
+    {
+      "compiled_va": 4641580,
+      "declaration": "procedure TToolBar.CreateParams(var Params: TCreateParams);",
+      "dispatch": {
+        "cls": "TToolBar",
+        "kind": "VMT",
+        "slot": 152
+      },
+      "native_bound": 4566507,
+      "native_chunks": [],
+      "native_sha256": "9fb0c76aa89cf496b2cdc7b8bd51498e908a8e44a94959a255545735616a1e9e",
+      "size": 159,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolBar.CreateParams",
+      "va": 4566348
+    },
+    {
+      "compiled_va": 4655412,
+      "declaration": "procedure TToolBar.CanvasChanged(Sender: TObject);",
+      "native_bound": 4580232,
+      "native_chunks": [],
+      "native_sha256": "878e210426467a641856567d7213b2a5a1911818462ff6ac05450d8f2f0f4978",
+      "size": 8,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolBar.CanvasChanged",
+      "va": 4580224
+    },
+    {
+      "compiled_va": 4651204,
+      "declaration": "function TToolBar.CanAutoSize(var NewWidth, NewHeight: Integer): Boolean;",
+      "dispatch": {
+        "cls": "TToolBar",
+        "kind": "VMT",
+        "slot": 52
+      },
+      "native_bound": 4576022,
+      "native_chunks": [
+        {
+          "end": 4576022,
+          "start": 4576016
+        }
+      ],
+      "native_sha256": "dc3db79d78fc8322006e117058414998f70f39b2d8ac62a5119699060e3474da",
+      "size": 6,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolBar.CanAutoSize",
+      "va": 4576016
+    },
+    {
+      "compiled_va": 4640792,
+      "declaration": "function TToolButton.GetActionLinkClass: TControlActionLinkClass;",
+      "dispatch": {
+        "cls": "TToolButton",
+        "kind": "DMT",
+        "slot": -39
+      },
+      "native_bound": 4565566,
+      "native_chunks": [
+        {
+          "end": 4565566,
+          "start": 4565560
+        }
+      ],
+      "native_sha256": "f7715e599fd0502bb5c51fdbd0a8ca120cda9a89dc5fcd0a033f44b33807f23a",
+      "size": 6,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TToolButton.GetActionLinkClass",
+      "va": 4565560
+    }
+  ]
+}
