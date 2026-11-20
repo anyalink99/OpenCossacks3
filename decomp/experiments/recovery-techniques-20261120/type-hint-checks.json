@@ -1,0 +1,25 @@
+{
+  "first": "apply",
+  "independent_copy": "apply",
+  "repeat": "unchanged",
+  "manual_edit": "conflict",
+  "rejected": [
+    {
+      "case": "image",
+      "reason": "Type hint belongs to a different image"
+    },
+    {
+      "case": "instruction",
+      "reason": "Type hint instruction changed or is absent"
+    },
+    {
+      "case": "register",
+      "reason": "Type hint location is absent from the instruction"
+    },
+    {
+      "case": "evidence",
+      "reason": "Type hint evidence changed: decomp/experiments/vcl-setdown-20261118/proof.json"
+    }
+  ],
+  "source_credit": 0
+}

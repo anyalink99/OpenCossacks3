@@ -1,0 +1,27 @@
+{
+  "schema": "instruction-type-hints-v1",
+  "entries": [
+    {
+      "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+      "body": 4564456,
+      "site": 4564521,
+      "instruction_sha256": "a1dd6c13113d8063d1aa15a4d9f3688dac95a6a896dd4037884607552015cc97",
+      "location": {
+        "kind": "register_read",
+        "name": "eax"
+      },
+      "type": {
+        "name": "Boolean ordinal",
+        "values": [
+          0,
+          1
+        ]
+      },
+      "evidence": {
+        "path": "decomp/experiments/vcl-setdown-20261118/proof.json",
+        "sha256": "2fec7e65ad212a53aba8036f8cac6ce32dd5ed5bf78de2da5d72d38f8d1d00a1",
+        "record": "/down_message/native_access"
+      }
+    }
+  ]
+}

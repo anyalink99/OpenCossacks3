@@ -1,0 +1,177 @@
+{
+  "base": "f1adb652",
+  "pinned_inputs": {
+    "bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+    "bin/RLINK32.DLL": "833364ab71da405335820b3c1eb731c1791c863a79a8b05f15ccef04a3ad7267",
+    "lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+    "lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f"
+  },
+  "flags": [
+    "-B",
+    "-Q",
+    "-GD",
+    "-U../lib",
+    "VariantProbe.dpr"
+  ],
+  "cases": [
+    {
+      "abi": "register",
+      "overflow_check": "+",
+      "stack": {
+        "canonical_frame": false,
+        "entry_register_pushes": [],
+        "return_cleanup": [
+          0
+        ],
+        "slots": []
+      },
+      "matching": {
+        "full": {
+          "compilations": 2,
+          "compile_seconds": 0.07695109999622218,
+          "exact": true,
+          "attempts": [
+            {
+              "abi": "register",
+              "overflow_check": "-",
+              "seconds": 0.041955399996368214,
+              "exact": false
+            },
+            {
+              "abi": "register",
+              "overflow_check": "+",
+              "seconds": 0.03499569999985397,
+              "exact": true
+            }
+          ]
+        },
+        "guided": {
+          "compilations": 1,
+          "compile_seconds": 0.05916470001102425,
+          "exact": true,
+          "attempts": [
+            {
+              "abi": "register",
+              "overflow_check": "+",
+              "seconds": 0.05916470001102425,
+              "exact": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "abi": "stdcall",
+      "overflow_check": "+",
+      "stack": {
+        "canonical_frame": true,
+        "entry_register_pushes": [
+          "ebp"
+        ],
+        "return_cleanup": [
+          12
+        ],
+        "slots": [
+          {
+            "base": "ebp",
+            "offset": 8,
+            "width": 4,
+            "index": "",
+            "scale": 1,
+            "segment": "",
+            "region": "above_frame_header",
+            "occurrences": 1
+          },
+          {
+            "base": "ebp",
+            "offset": 12,
+            "width": 4,
+            "index": "",
+            "scale": 1,
+            "segment": "",
+            "region": "above_frame_header",
+            "occurrences": 1
+          },
+          {
+            "base": "ebp",
+            "offset": 16,
+            "width": 4,
+            "index": "",
+            "scale": 1,
+            "segment": "",
+            "region": "above_frame_header",
+            "occurrences": 1
+          }
+        ]
+      },
+      "matching": {
+        "guided": {
+          "compilations": 1,
+          "compile_seconds": 0.027025000017601997,
+          "exact": true,
+          "attempts": [
+            {
+              "abi": "stdcall",
+              "overflow_check": "+",
+              "seconds": 0.027025000017601997,
+              "exact": true
+            }
+          ]
+        },
+        "full": {
+          "compilations": 4,
+          "compile_seconds": 0.12342659998103045,
+          "exact": true,
+          "attempts": [
+            {
+              "abi": "register",
+              "overflow_check": "-",
+              "seconds": 0.03111499999067746,
+              "exact": false
+            },
+            {
+              "abi": "register",
+              "overflow_check": "+",
+              "seconds": 0.03642409999156371,
+              "exact": false
+            },
+            {
+              "abi": "stdcall",
+              "overflow_check": "-",
+              "seconds": 0.030213699996238574,
+              "exact": false
+            },
+            {
+              "abi": "stdcall",
+              "overflow_check": "+",
+              "seconds": 0.025673800002550706,
+              "exact": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "negative": {
+    "compilations": 1,
+    "compile_seconds": 0.03033149999100715,
+    "exact": false,
+    "attempts": [
+      {
+        "abi": "stdcall",
+        "overflow_check": "+",
+        "seconds": 0.03033149999100715,
+        "exact": false
+      }
+    ]
+  },
+  "source_credit": 0,
+  "total_compilations": {
+    "full": 6,
+    "guided": 2
+  },
+  "total_compilation_seconds": {
+    "full": 0.20037769997725263,
+    "guided": 0.08618970002862625
+  }
+}

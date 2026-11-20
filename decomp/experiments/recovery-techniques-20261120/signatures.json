@@ -1,0 +1,758 @@
+{
+  "source_credit": 0,
+  "archive_images": [
+    "03fb53a8df64b73d9c038fda04405c99b40cbc771638d28d8b086013a3a0bed9",
+    "f0b17f6df26bf809b466b1488e1540abf0261aab1aebd165959af2a17630179e"
+  ],
+  "archive_maps": [
+    "822849c71e0f5df54135e62d155fc542a1fc04064df5ffb909aad12d79185fa1",
+    "d8e388c651daddb70655eb5f36cdf9eaca0be7503f1e47e46e8e2f7245803b44"
+  ],
+  "unique_leaf_anchors": 258,
+  "setup_seconds": 7.600983399985125,
+  "median_combined_query_seconds": 0.0010543000098550692,
+  "totals": {
+    "exact": {
+      "top5": 0,
+      "ambiguous": 0,
+      "no_result": 20,
+      "correct_first": 0,
+      "wrong_first": 0
+    },
+    "shape": {
+      "top5": 7,
+      "ambiguous": 0,
+      "no_result": 13,
+      "correct_first": 7,
+      "wrong_first": 0
+    },
+    "shape_neighbors": {
+      "top5": 7,
+      "ambiguous": 0,
+      "no_result": 13,
+      "correct_first": 7,
+      "wrong_first": 0
+    }
+  },
+  "previous_top5": {
+    "baseline_rank": 12,
+    "bsim_rank": 20
+  },
+  "cases": [
+    {
+      "label": "ApplicationFileIO.CreateFileStream",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.00044169998727738857,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Buttons.DestroyLocals",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.00033260000054724514,
+      "baseline_rank": 6,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Classes.ActivateClassGroup",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0010616000217851251,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Classes.InvalidPoint",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0005017000075895339,
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Classes.IsDefaultPropertyValue",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.005040699994424358,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Classes.TFiler.SetRoot",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0010469999979250133,
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Controls.InsertBefore",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0007143999973777682,
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Controls.SetCaptureControl",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0003259000077378005,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Dialogs.InitGlobals",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0005317000031936914,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Forms.DoPosition",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0021053999953437597,
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0001680999994277954,
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLContext.CheckOpenGLError",
+      "decoded": true,
+      "anchors": 2,
+      "lookup_seconds": 0.004245399992214516,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLContext.ClearGLError",
+      "decoded": true,
+      "anchors": 1,
+      "lookup_seconds": 0.001455499994335696,
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLContext.TGLContext.Activate",
+      "decoded": true,
+      "anchors": 0,
+      "lookup_seconds": 0.012323200004175305,
+      "baseline_rank": 2,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLContext.TGLContext.Deactivate",
+      "decoded": true,
+      "anchors": 0,
+      "lookup_seconds": 0.01457299999310635,
+      "baseline_rank": 3,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLCrossPlatform.Finalization",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.00044850000995211303,
+      "baseline_rank": null,
+      "bsim_rank": 2,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLGraphics.TGLBitmap32.RegisterAsOpenGLTexture",
+      "decoded": true,
+      "anchors": 5,
+      "lookup_seconds": 0.013453699997626245,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLMisc.TGLCoordinates.Assign",
+      "decoded": true,
+      "anchors": 0,
+      "lookup_seconds": 0.002271399978781119,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLMisc.TGLCoordinates.CreateInitialized",
+      "decoded": true,
+      "anchors": 0,
+      "lookup_seconds": 0.0039010999898891896,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": 1,
+          "leaders": 1,
+          "unique_correct": true,
+          "unique_wrong": false
+        }
+      }
+    },
+    {
+      "label": "GLMisc.TGLCoordinates.DefineProperties",
+      "decoded": false,
+      "anchors": 0,
+      "lookup_seconds": 0.0004831000114791095,
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "results": {
+        "exact": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        },
+        "shape_neighbors": {
+          "rank": null,
+          "leaders": 0,
+          "unique_correct": false,
+          "unique_wrong": false
+        }
+      }
+    }
+  ],
+  "controls": {
+    "numeric_constant_preserved": true,
+    "duplicate_left_ambiguous": true,
+    "distinct_callee_disambiguates": true
+  },
+  "moved": {
+    "cases": [
+      {
+        "label": "ActiveX.Finalization",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.Finalization",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.Destroy",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.Execute",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.GetIndex",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.ReadState",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.SetActionList",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.SetCategory",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.SetIndex",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.SetParentComponent",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TContainedAction.Update",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.AssignTo",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.Create",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.Destroy",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.DoHint",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.Execute",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.GetSecondaryShortCuts",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.SetCaption",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.SetChecked",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "ActnList.TCustomAction.SetEnabled",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      }
+    ],
+    "library": 80,
+    "median_index_probe_seconds": 5.150010110810399e-06,
+    "unique_correct": 17,
+    "unique_wrong": 0,
+    "no_result": 3,
+    "ambiguous": 0
+  }
+}

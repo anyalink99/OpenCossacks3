@@ -105,6 +105,9 @@ findings, measured Cossacks bottlenecks and remaining uncertainties.
 state and string discovery, table recovery and verified matcher counterexamples.
 [External tools research](EXTERNAL_RECOVERY_TOOLS_RESEARCH.md) assesses both IDR
 implementations, objdiff, decompify, awesome-rea and Byte Tactics at pinned revisions.
+The [local five-technique series](../decomp/experiments/recovery-techniques-20261120/README.md)
+identifies accepted operand witnesses, measures an exact signature index,
+adds stack diagnostics and portable type hints, and tests guided Delphi probes.
 It also assesses SA-MP-dashr's conflicting Delphi settings, resource forms and
 explicit native boundaries.
 The separate SA-MP 0.3.DL-R1 assessment adds consumer layout contracts, explicit

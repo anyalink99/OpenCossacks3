@@ -112,10 +112,22 @@ class DiagnosticTests(unittest.TestCase):
     def test_stack_register_changes_and_calls_are_explicit(self):
         r=self.run_case('8b45fcc3','8b45f8c3')
         self.assertIn('stack location',r['first_difference']['kind'])
+        self.assertFalse(r['stack_comparison']['sides']['compiled']['canonical_frame'])
+        self.assertEqual(r['stack_comparison']['differing_fields'], ['slots'])
         r=self.run_case('89d8c3','89c8c3')
         self.assertIn('register usage',r['first_difference']['kind'])
         r=self.run_case('e800000000c3','e800000000c3')
         self.assertIn('target difference',r['first_difference']['kind'])
+
+    def test_stack_summary_reports_frame_slot_width_and_return_cleanup(self):
+        result = self.run_case('558bec8b45085dc20400', '558bec668b45085dc20800')
+        stacks = result['stack_comparison']
+        self.assertEqual(stacks['differing_fields'], ['return_cleanup', 'slots'])
+        compiled, native = stacks['sides']['compiled'], stacks['sides']['native']
+        self.assertTrue(compiled['canonical_frame'])
+        self.assertEqual(compiled['slots'][0]['region'], 'above_frame_header')
+        self.assertEqual((compiled['slots'][0]['width'], native['slots'][0]['width']), (4, 2))
+        self.assertEqual((compiled['return_cleanup'], native['return_cleanup']), ([4], [8]))
 
     def test_summary_only_failure_reports_missing_bytes(self):
         self.write('report.json',[dict(va=0x1000,symbol='Example',error='body_size_differs')])

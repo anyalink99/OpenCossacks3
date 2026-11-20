@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "original": {
+        "record": "/functions/0",
+        "category": "accepted_record",
+        "va": 4564456,
+        "symbol": "ComCtrls.TToolButton.SetDown",
+        "status": "full_pascal_exact"
+      },
+      "artifact": {
+        "path": "decomp/experiments/vcl-setdown-20261118/proof.json",
+        "sha256": "2fec7e65ad212a53aba8036f8cac6ce32dd5ed5bf78de2da5d72d38f8d1d00a1"
+      },
+      "comparison": {
+        "sides": {
+          "compiled": {
+            "canonical_frame": false,
+            "entry_register_pushes": [
+              "ebx",
+              "esi",
+              "edi"
+            ],
+            "return_cleanup": [
+              0
+            ],
+            "slots": []
+          },
+          "native": {
+            "canonical_frame": false,
+            "entry_register_pushes": [
+              "ebx",
+              "esi",
+              "edi"
+            ],
+            "return_cleanup": [
+              0
+            ],
+            "slots": []
+          }
+        },
+        "differing_fields": [],
+        "comparable": true
+      }
+    },
+    {
+      "original": {
+        "record": "/0",
+        "category": "deferred",
+        "va": 5361680,
+        "symbol": "DsDebugger.DebugPoint",
+        "error": "body_size_differs"
+      },
+      "artifact": {
+        "path": "decomp/experiments/script-diagnostics-20261116/deferred.json",
+        "sha256": "e1c2abed22f24f5990104850f23bd0d0c0a00afd91e02c6f65295743e3135851"
+      },
+      "comparison": {
+        "sides": {},
+        "differing_fields": [],
+        "comparable": false
+      }
+    },
+    {
+      "original": {
+        "record": "/1",
+        "category": "deferred",
+        "va": 5361860,
+        "symbol": "DsDebugger.DebugEnter",
+        "error": "body_size_differs"
+      },
+      "artifact": {
+        "path": "decomp/experiments/script-diagnostics-20261116/deferred.json",
+        "sha256": "e1c2abed22f24f5990104850f23bd0d0c0a00afd91e02c6f65295743e3135851"
+      },
+      "comparison": {
+        "sides": {},
+        "differing_fields": [],
+        "comparable": false
+      }
+    }
+  ],
+  "source_credit": 0
+}

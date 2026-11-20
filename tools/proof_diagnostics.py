@@ -1,5 +1,6 @@
 """Explain saved x86 proof artifacts without executing a producer or verifier."""
 import argparse
+from collections import Counter
 import difflib
 import hashlib
 import json
@@ -159,6 +160,45 @@ def difference_kind(left, right):
     return 'encoding difference'
 
 
+def stack_summary(side):
+    """Describe observed x86 stack operands without inferring variable identities."""
+    instructions = side['instructions']
+    entry = side['entry']
+    frame = ([i['hex'] for i in instructions[:2]] in (['55', '8bec'], ['55', '89e5'])
+             and instructions[0]['va'] == entry and instructions[1]['va'] == entry+1)
+    if frame:
+        frame = all('ebp' not in i['registers_written'] or i['mnemonic'] in ('pop', 'leave')
+                    for i in instructions[2:])
+    slots = Counter()
+    cleanup = set()
+    entry_pushes = []
+    expected = entry
+    for ins in instructions:
+        if ins['mnemonic'] != 'push' or ins['va'] != expected or ins['operands'][0]['kind'] != 'register':
+            break
+        entry_pushes.append(ins['operands'][0]['name'])
+        expected += ins['size']
+    for ins in instructions:
+        for op in ins['stack_accesses']:
+            base, offset = op['base'], op['displacement']
+            region = 'register_relative'
+            if frame and base == 'ebp' and not op['index'] and not op['segment']:
+                region = 'below_frame' if offset < 0 else 'above_frame_header' if offset >= 8 else 'frame_header'
+            slots[base, offset, op['width'], op['index'] or '', op['scale'], op['segment'] or '', region] += 1
+        if ins['mnemonic'] == 'ret':
+            cleanup.add(ins['operands'][0]['value'] if ins['operands'] else 0)
+    return dict(canonical_frame=frame, entry_register_pushes=entry_pushes, return_cleanup=sorted(cleanup),
+                slots=[dict(base=b, offset=o, width=w, index=i, scale=s, segment=seg, region=area, occurrences=n)
+                       for (b,o,w,i,s,seg,area), n in sorted(slots.items())])
+
+
+def compare_stack(compiled, native):
+    sides = {label: stack_summary(side) for label, side in (('compiled', compiled), ('native', native)) if side}
+    fields = ('canonical_frame', 'entry_register_pushes', 'return_cleanup', 'slots')
+    changed = [key for key in fields if sides['compiled'][key] != sides['native'][key]] if len(sides) == 2 else []
+    return dict(sides=sides, differing_fields=changed, comparable=len(sides) == 2)
+
+
 def compare_sides(compiled, native, cshape, nshape, bindings):
     left,right=compiled['instructions'],native['instructions']
     differences=[]
@@ -246,7 +286,8 @@ def explain(root, report_path, target, bundle_path=None, bundle_data=None):
             gaps.append('Recorded compiler-context uncertainty/conflicts remain unresolved')
         compiled,cshape=decode_side(sides.get('compiled'),'compiled',gaps)
         native,nshape=decode_side(sides.get('native'),'native',gaps)
-        result.update(sides=dict(compiled=compiled,native=native),recorded_bindings=bindings,compiler_context=context)
+        result.update(sides=dict(compiled=compiled,native=native),recorded_bindings=bindings,
+                      compiler_context=context, stack_comparison=compare_stack(compiled, native))
         if native and native['entry']!=target:
             raise ValueError('Native entry disagrees with selected report record')
         differences=compare_sides(compiled,native,cshape,nshape,bindings) if compiled and native else []
@@ -269,6 +310,7 @@ def explain(root, report_path, target, bundle_path=None, bundle_data=None):
                              'Inspect the first difference and recorded identities; use the original strict proof workflow for any correction.')
     except (ValueError,KeyError,OSError,TypeError) as error:
         result.update(diagnostic_status='blocked',error=str(error),sides=None,differences=[],first_difference=None,
+                      stack_comparison=None,
                       next_fact='Repair the artifact identity/format discrepancy; do not interpret a partial decode as a match.')
     return result
 
@@ -303,6 +345,11 @@ def text_report(report):
         lines.append('Recorded binding annotations: '+json.dumps(difference['recorded_bindings']))
     else:
         lines.append('No decoded difference displayed; this is not an acceptance result.')
+    stack = report.get('stack_comparison')
+    if stack and stack['differing_fields']:
+        lines.append('Observed stack differences: ' + ', '.join(stack['differing_fields']))
+        for label, side in stack['sides'].items():
+            lines.append(f"  {label}: {len(side['slots'])} access patterns, return cleanup {side['return_cleanup']}")
     lines.append('Next: '+report['next_fact'])
     lines.append('Use JSON for all instructions, differences, chunks, bindings and saved CFG/exception records.')
     return '\n'.join(lines)

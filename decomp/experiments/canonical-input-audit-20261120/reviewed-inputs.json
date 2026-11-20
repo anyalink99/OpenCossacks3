@@ -205,7 +205,7 @@
       "before": "55f6876e6effc49bf6ee8b26d2e75e23906fe3a5"
     },
     "docs/RECOVERY_TOOLCHAIN_ROADMAP.md": {
-      "after": "6085696cdbd6eda1aa47d5cd91b3af69408b64de",
+      "after": "a3bd9e0f2c6f624415fc0435260e567dee34536a",
       "before": "23f9d72dff03e4a229b15b63f125e57edfd7a243"
     },
     "recovery/knowledge.json": {
@@ -229,8 +229,8 @@
       "before": "1fc7a168b597ebd9309c9ef5cb3076b586cc5493"
     },
     "tools/proof_diagnostics.py": {
-      "after": "a37384172d3f2a80349199a8cfe9de41b9a0ceb5",
-      "before": null
+      "after": "04f72c645485cfdd4617228c070085f002cb6c90",
+      "before": "a37384172d3f2a80349199a8cfe9de41b9a0ceb5"
     },
     "tools/recovery.py": {
       "after": "d54d56a6b1b421c9cc421481e30a082dc7476959",
@@ -312,6 +312,10 @@
       "after": "ecdb985b2c8f0249f3e9d3654c8d755d404eadf5",
       "before": null
     },
+    "tools/recovery_type_hints.py": {
+      "after": "b0f728aa3d1cf6792791d9d8fd8d49f73834a608",
+      "before": null
+    },
     "tools/recovery_vcl_receipt.py": {
       "after": "b1972abd253a405c06da064e10df1ea1da0ba03e",
       "before": null
@@ -329,8 +333,8 @@
       "before": "0a7341dee7ff95644f9488a5acb4d0c026f4b9d9"
     },
     "tools/test_proof_diagnostics.py": {
-      "after": "4327487e82b087dbe74946f4fb066a9291faa978",
-      "before": null
+      "after": "7bd3c0365b7ce197ed3d29bebfc0f69c6c67d57d",
+      "before": "4327487e82b087dbe74946f4fb066a9291faa978"
     },
     "tools/test_recovery_attempt.py": {
       "after": "703a1e3384b335caac333e128f05583e50d845cb",
@@ -373,5 +377,5 @@
       "before": null
     }
   },
-  "schema": 143
+  "schema": 144
 }
