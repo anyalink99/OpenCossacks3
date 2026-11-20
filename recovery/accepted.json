@@ -429,6 +429,7 @@
     "decomp/experiments/vcl-direct-call-closure-20261119/proof.json": "decomp/experiments/vcl-direct-call-closure-20261119/verify.py",
     "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json": "decomp/experiments/vcl-direct-call-frontier-20261119/verify.py",
     "decomp/experiments/vcl-dock-tree-20261120/proof.json": "decomp/experiments/vcl-dock-tree-20261120/verify.py",
+    "decomp/experiments/vcl-dock-window-20261120/proof.json": "decomp/experiments/vcl-dock-window-20261120/verify.py",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json": "decomp/experiments/vcl-docking-capture-messages-20261119/verify.py",
     "decomp/experiments/vcl-drag-colors-20261119/proof.json": "decomp/experiments/vcl-drag-colors-20261119/verify.py",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json": "decomp/experiments/vcl-drag-cursor-20261118/verify.py",
@@ -951,6 +952,7 @@
     "decomp/experiments/vcl-direct-call-closure-20261119/proof.json",
     "decomp/experiments/vcl-direct-call-frontier-20261119/proof.json",
     "decomp/experiments/vcl-dock-tree-20261120/proof.json",
+    "decomp/experiments/vcl-dock-window-20261120/proof.json",
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
     "decomp/experiments/vcl-drag-colors-20261119/proof.json",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json",
@@ -47642,6 +47644,20 @@
       "va": 4769196
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-dock-window-20261120/proof.json",
+        "recovered/project.json:set510"
+      ],
+      "ranges": [
+        [
+          4769272,
+          4769569
+        ]
+      ],
+      "va": 4769272
+    },
+    {
       "indexed_ranges": [
         [
           4769572,
@@ -50736,6 +50752,20 @@
       "va": 4787796
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-dock-window-20261120/proof.json",
+        "recovered/project.json:set510"
+      ],
+      "ranges": [
+        [
+          4787860,
+          4787965
+        ]
+      ],
+      "va": 4787860
+    },
+    {
       "indexed_ranges": [
         [
           4787968,
@@ -51860,6 +51890,20 @@
         ]
       ],
       "va": 4792268
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-dock-window-20261120/proof.json",
+        "recovered/project.json:set510"
+      ],
+      "ranges": [
+        [
+          4792484,
+          4792579
+        ]
+      ],
+      "va": 4792484
     },
     {
       "indexed_ranges": [],
@@ -235254,10 +235298,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.6631854848665,
-    "full_proved_bytes": 1282575,
+    "full_proved_bytes": 1283072,
     "indexed_bytes": 1188808,
-    "outside_index_bytes": 93767,
-    "unique_bodies": 12611,
+    "outside_index_bytes": 94264,
+    "unique_bodies": 12614,
     "unique_indexed_bodies": 11592
   }
 }

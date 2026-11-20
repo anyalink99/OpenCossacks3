@@ -1,0 +1,77 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4840296,
+      "declaration": "procedure TControl.DefaultDockImage(DragDockObject: TDragDockObject;",
+      "dispatch": {
+        "cls": "TControl",
+        "kind": "DMT",
+        "slot": -24
+      },
+      "native_bound": 4769569,
+      "native_chunks": [],
+      "native_sha256": "82e7d22e9cc487acaa02750432e81793fffb10ce45ee86ec729f6fe726d0c240",
+      "open_bindings": [],
+      "size": 297,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.DefaultDockImage",
+      "va": 4769272
+    },
+    {
+      "compiled_va": 4859292,
+      "declaration": "function TWinControl.CreateDockManager: IDockManager;",
+      "dispatch": {
+        "cls": "TWinControl",
+        "kind": "DMT",
+        "slot": -58
+      },
+      "native_bound": 4787965,
+      "native_chunks": [],
+      "native_sha256": "ee4de7e3a21c134b22a2b4f8649e6b23aa56690d086b2a5d1b5d96f9525bcad6",
+      "open_bindings": [
+        {
+          "compiled": 5001788,
+          "compiled_names": [
+            "Controls.DefaultDockTreeClass"
+          ],
+          "kind": "image_memory",
+          "native": 9387608,
+          "native_names": [],
+          "offset": 38
+        }
+      ],
+      "size": 105,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.CreateDockManager",
+      "va": 4787860
+    },
+    {
+      "compiled_va": 4863916,
+      "declaration": "procedure TWinControl.SetZOrder(TopMost: Boolean);",
+      "dispatch": {
+        "cls": "TWinControl",
+        "kind": "DMT",
+        "slot": -50
+      },
+      "native_bound": 4792579,
+      "native_chunks": [],
+      "native_sha256": "7ccb770c09b8fe5ed2869073fa24ddbe687bfd183db2be2f4448ebf6c0adeae1",
+      "open_bindings": [
+        {
+          "compiled": 5001984,
+          "compiled_names": [
+            "Controls.WindowPos"
+          ],
+          "kind": "image_memory",
+          "native": 9387804,
+          "native_names": [],
+          "offset": 81
+        }
+      ],
+      "size": 95,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.SetZOrder",
+      "va": 4792484
+    }
+  ]
+}
