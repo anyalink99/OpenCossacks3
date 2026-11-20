@@ -1,0 +1,50 @@
+{
+  "bodies": [
+    {
+      "symbol": "ApplicationFileIO.TDataFile.Destroy",
+      "compiled_va": 4342928,
+      "va": 4996456,
+      "size": 37,
+      "carrier": "fast-sound-159",
+      "cls": "TDataFile",
+      "vmt": 4993120,
+      "compiled_vmt": 4342388,
+      "width": 12,
+      "style": "vmt",
+      "slot": -4,
+      "native_bound": 4996493,
+      "native_chunks": [
+        {
+          "end": 4996493,
+          "start": 4996456
+        }
+      ],
+      "native_sha256": "06e74d2d344ad3aa8899b3ff49578717e74601c9874ac5c7040b4c51d5a4c845",
+      "source_path": "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+      "declaration": "destructor TDataFile.Destroy;"
+    },
+    {
+      "symbol": "ApplicationFileIO.TDataFile.Capabilities",
+      "compiled_va": 4342968,
+      "va": 4996496,
+      "size": 6,
+      "carrier": "fast-sound-159",
+      "cls": "TDataFile",
+      "vmt": 4993120,
+      "compiled_vmt": 4342388,
+      "width": 12,
+      "style": "vmt",
+      "slot": 16,
+      "native_bound": 4996502,
+      "native_chunks": [
+        {
+          "end": 4996502,
+          "start": 4996496
+        }
+      ],
+      "native_sha256": "19f6582c4e7d55d7d9ba7b83f7bfff24d663e8a4bbeefccbe34d6283990f095e",
+      "source_path": "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+      "declaration": "class function TDataFile.Capabilities : TDataFileCapabilities;"
+    }
+  ]
+}
