@@ -1,0 +1,1451 @@
+{
+  "accepted_count": 4,
+  "bindings": {
+    "4299112": {
+      "callers": [
+        "TntStdActns.TTntHintAction.Assign"
+      ],
+      "compiled": 4299112,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "classes.tpersistent.assign"
+      ],
+      "native": 4347544
+    },
+    "4399620": {
+      "callers": [
+        "TntButtons.TTntSpeedButton.ActionChange"
+      ],
+      "compiled": 4399620,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "buttons.tspeedbutton.actionchange"
+      ],
+      "native": 4492980
+    },
+    "4481520": {
+      "callers": [
+        "TntStdCtrls.TTntCustomComboBox.ComboWndProc"
+      ],
+      "compiled": 4481520,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "stdctrls.tcustomcombo.combowndproc"
+      ],
+      "native": 4628476
+    },
+    "4492988": {
+      "callers": [
+        "TntStdCtrls.TTntCustomListBox.LBGetTextLen"
+      ],
+      "compiled": 4492988,
+      "kind": "unique MAP and native IDR",
+      "names": [
+        "stdctrls.tcustomlistbox.lbgettextlen"
+      ],
+      "native": 4640688
+    },
+    "4680264": {
+      "kind": "Previously proved TNT helper exact replay",
+      "native_sha256": "ceea6438a278948279e9ac4804d467e65715446006289e510d42f2772477a000",
+      "proof": "experiments/ui-unicode-20261116c/proof.json",
+      "symbol": "TntActnList.TntControl_BeforeInherited_ActionChange"
+    },
+    "4698652": {
+      "body_size": 421,
+      "evidence": [
+        {
+          "code_sha256": "78934212ef185357c93368c05e2e183e6c78419b10b55d89041d0fa97d868a9f",
+          "imports": [
+            {
+              "import_name": "IsWindowUnicode",
+              "offset": 59
+            },
+            {
+              "import_name": "IsWindowUnicode",
+              "offset": 172
+            },
+            {
+              "import_name": "IsWindowUnicode",
+              "offset": 267
+            },
+            {
+              "import_name": "SendMessageW",
+              "offset": 363
+            }
+          ]
+        },
+        {
+          "code_sha256": "676aa83b6fe2f595d2d64c6531924c575ca5a41fca578b607d07bcabe5b4dbf5",
+          "imports": [
+            {
+              "import_name": "IsWindowUnicode",
+              "offset": 59
+            },
+            {
+              "import_name": "IsWindowUnicode",
+              "offset": 172
+            },
+            {
+              "import_name": "IsWindowUnicode",
+              "offset": 267
+            },
+            {
+              "import_name": "SendMessageW",
+              "offset": 363
+            }
+          ]
+        }
+      ],
+      "kind": "Complete combo helper instruction shape and Win32 import identities"
+    },
+    "4705936": {
+      "kind": "Previously proved TNT helper exact replay",
+      "native_sha256": "ab7462f9ec3e508fda9bc60233a76ca0afd24cb673287532f062fc8ced81d258",
+      "proof": "experiments/tnt-unicode-text-controls-20261119/proof.json",
+      "symbol": "TntStdCtrls.TntCustomListBox_LBGetTextLen"
+    },
+    "4708856": {
+      "kind": "Previously proved TNT helper exact replay",
+      "native_sha256": "a839e6fec3150c86425948d9ad1cda0a9f63f869c837bc24309ef0b2359614a3",
+      "proof": "experiments/tnt-action-propagation-20261119/proof.json",
+      "symbol": "TntStdActns.TntStdActn_AfterInherited_Assign"
+    }
+  },
+  "full_native_bytes": 168,
+  "functions": [
+    {
+      "code": "558bec5356578bf98bf28bd88b450850538b038b801c010000508bd68bcf8bc3e8e3f1ffff84c0750f8b4508508bd68bcf8bc3e8a4a1fcff5f5e5b5dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0b912085c8b42bd591058d9e95e213b4e2b13628014886866972ce5bf4627244",
+      "compiled_va": 4702228,
+      "graph": {
+        "MAP_upper": 4702292,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 33,
+            "read_width": 0,
+            "relative": true,
+            "target": 4698652,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4702284,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4481520,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            5
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            1
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 63
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        1,
+        1,
+        2,
+        6,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "TntStdCtrls.TTntCustomComboBox.ComboWndProc",
+      "name": "TTntCustomComboBox.ComboWndProc",
+      "native": "558bec5356578bf98bf28bd88b450850538b038b801c010000508bd68bcf8bc3e8e3f1ffff84c0750f8b4508508bd68bcf8bc3e8a0bab8ff5f5e5b5dc20400",
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 9299299,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 33,
+            "read_width": 0,
+            "relative": true,
+            "target": 9295660,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 9299292,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4628476,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            6
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            2
+          ],
+          [
+            28,
+            2
+          ],
+          [
+            30,
+            2
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            3
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            2
+          ],
+          [
+            49,
+            2
+          ],
+          [
+            51,
+            5
+          ],
+          [
+            56,
+            1
+          ],
+          [
+            57,
+            1
+          ],
+          [
+            58,
+            1
+          ],
+          [
+            59,
+            1
+          ],
+          [
+            60,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 63
+      },
+      "native_sha256": "f14b9c009c039b5c70ea259160bf0ca51cdfcba21f9f59650bd9d22fdb1dfbf5",
+      "outside_index_bytes": 63,
+      "ownership": {
+        "cls": "TTntCustomComboBox",
+        "compiled": {
+          "cell": 4686336,
+          "va": 4702228
+        },
+        "kind": "VMT",
+        "native": {
+          "cell": 9283344,
+          "va": 9299236
+        },
+        "slot": 244
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4698652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e3f1ffff",
+          "native_target": 9295660,
+          "offset": 33,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4702284,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 9299292,
+          "offset": 40,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4481520,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a0bab8ff",
+          "native_target": 4628476,
+          "offset": 52,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 63,
+      "source": {
+        "declaration": "procedure TTntCustomComboBox.ComboWndProc(var Message: TMessage; ComboWnd: HWnd; ComboProc: Pointer);",
+        "end_line": 1995,
+        "file": "TntStdCtrls.pas",
+        "first_line": 1989,
+        "path": "pascal-fast-tnt-112/TntStdCtrls.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "TntStdCtrls.TTntCustomComboBox.ComboWndProc",
+      "va": 9299236
+    },
+    {
+      "code": "53568bf28bd8ffb394020000ffb3900200008bd68bc3e8edfcffff84c075098bd68bc3e80cbdfcff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "cf165d64350075487d3abb8df065976fa75abe3f948cbd5affd5e14b36a2f2db",
+      "compiled_va": 4706696,
+      "graph": {
+        "MAP_upper": 4706740,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4705936,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4706736,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4492988,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 43
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        6,
+        6,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "TntStdCtrls.TTntCustomListBox.LBGetTextLen",
+      "name": "TTntCustomListBox.LBGetTextLen",
+      "native": "53568bf28bd8ffb394020000ffb3900200008bd68bc3e8edfcffff84c075098bd68bc3e8f0d8b8ff5e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 9303747,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 9302944,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 9303744,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4640688,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 43
+      },
+      "native_sha256": "a91b37ad99177c5bcd6bb9c22d2cb7333643316f5744a512aa47b966945aac39",
+      "outside_index_bytes": 43,
+      "ownership": {
+        "cls": "TTntCustomListBox",
+        "compiled": {
+          "cell": 4689942,
+          "va": 4706696
+        },
+        "kind": "DMT",
+        "native": {
+          "cell": 9286950,
+          "va": 9303704
+        },
+        "slot": 394
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4705936,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "edfcffff",
+          "native_target": 9302944,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4706736,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 9303744,
+          "offset": 30,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4492988,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f0d8b8ff",
+          "native_target": 4640688,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 43,
+      "source": {
+        "declaration": "procedure TTntCustomListBox.LBGetTextLen(var Message: TMessage);",
+        "end_line": 2532,
+        "file": "TntStdCtrls.pas",
+        "first_line": 2522,
+        "path": "pascal-fast-tnt-112/TntStdCtrls.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "TntStdCtrls.TTntCustomListBox.LBGetTextLen",
+      "va": 9303704
+    },
+    {
+      "code": "5356578bd98bf28bf88bcb8bd68bc7e8cc09ffff8bcb8bd68bc7e87dc1faff5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1ed2ba3d176b2d433a5ccbb5461a6ca4d09f571a78407da321ef3d66a7f78289",
+      "compiled_va": 4743272,
+      "graph": {
+        "MAP_upper": 4743308,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4680264,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4399620,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "TntButtons.TTntSpeedButton.ActionChange",
+      "name": "TTntSpeedButton.ActionChange",
+      "native": "5356578bd98bf28bf88bcb8bd68bc7e85026ffff8bcb8bd68bc7e8a125b6ff5f5e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "MAP_upper": 9333015,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 9277272,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4492980,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            5
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "75bbf98a57dc9e99c4e14e437d32f71b0044092247c12e26d47da304be439f18",
+      "outside_index_bytes": 35,
+      "ownership": {
+        "cls": "TTntSpeedButton",
+        "compiled": {
+          "cell": 4739214,
+          "va": 4743272
+        },
+        "kind": "DMT",
+        "native": {
+          "cell": 9328922,
+          "va": 9332980
+        },
+        "slot": -17
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4680264,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5026ffff",
+          "native_target": 9277272,
+          "offset": 16,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4399620,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a125b6ff",
+          "native_target": 4492980,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 35,
+      "source": {
+        "declaration": "procedure TTntSpeedButton.ActionChange(Sender: TObject; CheckDefaults: Boolean);\n\n\ntype\n  CallActionChange = procedure(Sender: TObject; CheckDefaults: Boolean) of object;\nvar\n  M: TMethod;",
+        "end_line": 709,
+        "file": "TntButtons.pas",
+        "first_line": 676,
+        "path": "pascal-fast-tnt-112/TntButtons.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "TntButtons.TTntSpeedButton.ActionChange",
+      "va": 9332980
+    },
+    {
+      "code": "53568bf28bd88bd68bc3e839bef9ff8bd68bc3e8c0feffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "6161f25c9301ccac6299c7d2dd1eba3f1214b89987e6088d50e93ad52d124588",
+      "compiled_va": 4709152,
+      "graph": {
+        "MAP_upper": 4709180,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4299112,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4708856,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 27
+      },
+      "indexed_bytes": 27,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "map_symbol": "TntStdActns.TTntHintAction.Assign",
+      "name": "TTntHintAction.Assign",
+      "native": "53568bf28bd88bd68bc3e85956b4ff8bd68bc3e8c0feffff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 9306187,
+          "start": 9306160
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 9306187,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4347544,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 9305864,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            1
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 27
+      },
+      "native_sha256": "b99eaca3df854081b318efc58fcdee43affbb2e3b3cdac0851052640cffb5455",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "cls": "TTntHintAction",
+        "compiled": {
+          "cell": 4708688,
+          "va": 4709152
+        },
+        "kind": "VMT",
+        "native": {
+          "cell": 9305696,
+          "va": 9306160
+        },
+        "slot": 8
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4299112,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5956b4ff",
+          "native_target": 4347544,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4708856,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c0feffff",
+          "native_target": 9305864,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 27,
+      "source": {
+        "declaration": "procedure TTntHintAction.Assign(Source: TPersistent);",
+        "end_line": 661,
+        "file": "TntStdActns.pas",
+        "first_line": 655,
+        "path": "pascal-fast-tnt-112/TntStdActns.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "TntStdActns.TTntHintAction.Assign",
+      "va": 9306160
+    }
+  ],
+  "indexed_bytes": 27,
+  "module": "tnt-control-and-action-wrappers-20261120",
+  "outside_index_bytes": 141,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-fast-tnt-112/ActiveIMM_TLB.pas": "8e42082e37e4575268145fb0a45307a8ac1cdca8629973a8fba7e68f00ad4e89",
+    "pascal-fast-tnt-112/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-fast-tnt-112/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-fast-tnt-112/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-fast-tnt-112/TntActnList.pas": "0a9a20dc27de86c2491075535da44bd2fcd8ed3dadaa4739d1d76c877f2b87b9",
+    "pascal-fast-tnt-112/TntAxCtrls.pas": "f2212a77d16f1cc1e55777279710cf4fde86290d4fbe4430101b11f1c9368123",
+    "pascal-fast-tnt-112/TntBandActn.pas": "cbda72bf22c834b7e30a2579e6b9c459ae59d249051458b6c3539362212cbe5a",
+    "pascal-fast-tnt-112/TntButtons.pas": "a9e484c386c27da5a20107b44223e684fa2873e26178eb3497120d4aeb0b9186",
+    "pascal-fast-tnt-112/TntCheckLst.pas": "44611d0de8bfdca619af3f79682c953da0f0a627dd752a5daea3c11d7cc4ccb1",
+    "pascal-fast-tnt-112/TntClasses.pas": "17dd618c470353dfca757968bf18c302d4e7d45b003f0ad0a19b5ba45e3e4c24",
+    "pascal-fast-tnt-112/TntClipBrd.pas": "267b69df0027773c80507fdb76a53681bc4aef12defe39ce5b72ed86a4ff1459",
+    "pascal-fast-tnt-112/TntComCtrls.pas": "d48c2244bdc09c2aae990e72987a400678ab4e9684be3e9c57783ca2c7e616e9",
+    "pascal-fast-tnt-112/TntCompilers.inc": "73ffdcdfc24ec1929f07e5fc30149ab12827877ab667da9d0af7454062d7cc26",
+    "pascal-fast-tnt-112/TntControls.pas": "b1e57b1f5a98c5011277fb6925f5b5b0dfb8648cd748b391ae66e262a3dba109",
+    "pascal-fast-tnt-112/TntDB.pas": "f06051a8de654fd849854ba359cae29647c67fcf571a16d24de763ead60dd17b",
+    "pascal-fast-tnt-112/TntDBActns.pas": "9e0b138a78e41a00d0fabdc7e6f9d8567a9a1a4b7c67c9e5f29eeb8277841ca1",
+    "pascal-fast-tnt-112/TntDBClientActns.pas": "ede9c95b3d9d4a97ae3f942344cad51290d44ff8e231479990d3d863fedcf556",
+    "pascal-fast-tnt-112/TntDBCtrls.pas": "84ccf0bf480edb56b4bf544623a76385293ec723974e36205833c02a221afe66",
+    "pascal-fast-tnt-112/TntDBGrids.pas": "1396b24ddd3b78e8ee9a9f68675aa53057a794205ecd41a235d7773b9c42265e",
+    "pascal-fast-tnt-112/TntDBLogDlg.pas": "0e457791014d35d1f3d4645d40cf31cf2763720388b26f3ccd527e617087aaaf",
+    "pascal-fast-tnt-112/TntDialogs.pas": "8cffdf35bf0f7be77e00d5185c0ad799758d66981be53ee78c2682a6dd94a958",
+    "pascal-fast-tnt-112/TntExtActns.pas": "2c1935658dd25135a437b7b17a61af2fbb5a8e618466c48d9ab36893a27beb05",
+    "pascal-fast-tnt-112/TntExtCtrls.pas": "e94b426bb44ed0cfee32334f40da825a5bc1c95c02cf9be8f3c777b914e89350",
+    "pascal-fast-tnt-112/TntExtDlgs.pas": "5ddd27f91f32e8236d63b557309796d8a5ed44972509421385de40410dc50e1a",
+    "pascal-fast-tnt-112/TntFileCtrl.pas": "463eff7b3398327f46d6de2640c3932ba8099cc051f66ca7fb752106576c4aa9",
+    "pascal-fast-tnt-112/TntFormatStrUtils.pas": "9899e033a0343586c39a5e5108675a6dfaf9bb5ebcbc40016f5249110f0516e6",
+    "pascal-fast-tnt-112/TntForms.pas": "9b934d2f72a3de9ad82925ec57337604f6c77da8d9a932c77ea361c0ce36f59b",
+    "pascal-fast-tnt-112/TntGraphics.pas": "467810ba57aef1db28a7ac7083442fdbb1065995d1f271a500193f7d10ae506b",
+    "pascal-fast-tnt-112/TntGrids.pas": "a7a48e270c5b4b9f4449bb21775be89b35d80e3e46e3c0c7b39f49f5a76b30b3",
+    "pascal-fast-tnt-112/TntListActns.pas": "929f2665d8ca3c5713a4527b62a68557512e53bd8b3da01c71d5cc6f7d92e709",
+    "pascal-fast-tnt-112/TntMenus.pas": "9be27b1a9a86d09959e6f24f7c29b00f15016310977332d83ca63b29251f232a",
+    "pascal-fast-tnt-112/TntProbe112.dpr": "31d84090d8fb0be89be19151eb39289c0d76d4023e9d02196fe2a72eec48e9db",
+    "pascal-fast-tnt-112/TntRegistry.pas": "654fe84be4a5f50f9ac6bee5f3a0bb35a21ca875bf9dae2229e4ef681b09bd5e",
+    "pascal-fast-tnt-112/TntStdActns.pas": "fc0a02820a8160d38f1eca05ad09414d7ee66a35d3c7725aad9c71258f37a470",
+    "pascal-fast-tnt-112/TntStdCtrls.pas": "c7d666aa8d50fcb03c200a1043aebeaad427de71e43c04273a09fea2ae27832c",
+    "pascal-fast-tnt-112/TntSysUtils.pas": "3f4ab6a9ccc27e1b43624366432dd20fb9a71e54073ecf01e0dd6b0e79584824",
+    "pascal-fast-tnt-112/TntSystem.pas": "4d47cdeac3ee96aa7ec77ac24761877f46fe20728cfb0470fd25c8b5104535c4",
+    "pascal-fast-tnt-112/TntWideStrUtils.pas": "d417712dbb5290116ad8fc4146186ff9b3ad871447ba240a7fa99e7737da943d",
+    "pascal-fast-tnt-112/TntWideStrings.pas": "471a558bb7fb46bb28f3a69f7c3a3c6472028281ba8bc69ea02b6c056fa1a452",
+    "pascal-fast-tnt-112/TntWindows.pas": "c0f3d02faaa4542b3ab7fbd9d97b09869a0903549c8b951c0442de5f65110aef"
+  }
+}

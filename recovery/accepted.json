@@ -350,6 +350,7 @@
     "decomp/experiments/tnt-application-title-20261119/proof.json": "decomp/experiments/tnt-application-title-20261119/verify.py",
     "decomp/experiments/tnt-atom-init-20261119/proof.json": "decomp/experiments/tnt-atom-init-20261119/verify.py",
     "decomp/experiments/tnt-combo-keyboard-20261119/proof.json": "decomp/experiments/tnt-combo-keyboard-20261119/verify.py",
+    "decomp/experiments/tnt-control-and-action-wrappers-20261120/proof.json": "decomp/experiments/tnt-control-and-action-wrappers-20261120/verify.py",
     "decomp/experiments/tnt-edit-window-20261120/proof.json": "decomp/experiments/tnt-edit-window-20261120/verify.py",
     "decomp/experiments/tnt-file-helpers-20261119/proof.json": "decomp/experiments/tnt-file-helpers-20261119/verify.py",
     "decomp/experiments/tnt-file-primitives-20261119/proof.json": "decomp/experiments/tnt-file-primitives-20261119/verify.py",
@@ -911,6 +912,7 @@
     "decomp/experiments/tnt-application-title-20261119/proof.json",
     "decomp/experiments/tnt-atom-init-20261119/proof.json",
     "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+    "decomp/experiments/tnt-control-and-action-wrappers-20261120/proof.json",
     "decomp/experiments/tnt-edit-window-20261120/proof.json",
     "decomp/experiments/tnt-file-helpers-20261119/proof.json",
     "decomp/experiments/tnt-file-primitives-20261119/proof.json",
@@ -234435,6 +234437,20 @@
       "va": 9299112
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-control-and-action-wrappers-20261120/proof.json",
+        "recovered/project.json:set549"
+      ],
+      "ranges": [
+        [
+          9299236,
+          9299299
+        ]
+      ],
+      "va": 9299236
+    },
+    {
       "indexed_ranges": [
         [
           9299300,
@@ -235452,6 +235468,20 @@
       "va": 9303660
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-control-and-action-wrappers-20261120/proof.json",
+        "recovered/project.json:set549"
+      ],
+      "ranges": [
+        [
+          9303704,
+          9303747
+        ]
+      ],
+      "va": 9303704
+    },
+    {
       "indexed_ranges": [
         [
           9303748,
@@ -235942,6 +235972,25 @@
         ]
       ],
       "va": 9305864
+    },
+    {
+      "indexed_ranges": [
+        [
+          9306160,
+          9306187
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-control-and-action-wrappers-20261120/proof.json",
+        "recovered/project.json:set549"
+      ],
+      "ranges": [
+        [
+          9306160,
+          9306187
+        ]
+      ],
+      "va": 9306160
     },
     {
       "indexed_ranges": [
@@ -238749,6 +238798,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/tnt-control-and-action-wrappers-20261120/proof.json",
+        "recovered/project.json:set549"
+      ],
+      "ranges": [
+        [
+          9332980,
+          9333015
+        ]
+      ],
+      "va": 9332980
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-ole-interface-and-server-20261120/proof.json",
         "recovered/project.json:set547"
       ],
@@ -239469,11 +239532,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.86980767087785,
-    "full_proved_bytes": 1311710,
-    "indexed_bytes": 1195001,
-    "outside_index_bytes": 116709,
-    "unique_bodies": 12893,
-    "unique_indexed_bodies": 11630
+    "byte_percentage": 39.87070849423039,
+    "full_proved_bytes": 1311878,
+    "indexed_bytes": 1195028,
+    "outside_index_bytes": 116850,
+    "unique_bodies": 12897,
+    "unique_indexed_bodies": 11631
   }
 }
