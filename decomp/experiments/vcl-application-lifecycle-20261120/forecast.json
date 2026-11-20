@@ -1,0 +1,69 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4809632,
+      "declaration": "procedure TApplication.ShowException(E: Exception);",
+      "native_bound": 4705348,
+      "native_chunks": [
+        {
+          "end": 4705335,
+          "start": 4705148
+        }
+      ],
+      "native_sha256": "ee0fb4575f8aaf524416bad75b7963f9ad32afee305b5b3268e33c1b0a8c8e35",
+      "size": 200,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TApplication.ShowException",
+      "va": 4705148
+    },
+    {
+      "compiled_va": 4811072,
+      "declaration": "procedure TApplication.IconChanged(Sender: TObject);",
+      "native_bound": 4706877,
+      "native_chunks": [],
+      "native_sha256": "d5fe417e7b3147baf17d44391caa29491dca375a5502561ed569f4f7b0814f97",
+      "size": 97,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TApplication.IconChanged",
+      "va": 4706780
+    },
+    {
+      "compiled_va": 4804136,
+      "declaration": "destructor TApplication.Destroy;",
+      "native_bound": 4699392,
+      "native_chunks": [],
+      "native_sha256": "4673fdc4865e1de2cab43e64a25dff123c47b185cf59b08f48ddfbbbf4c461d3",
+      "size": 284,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TApplication.Destroy",
+      "va": 4699108
+    },
+    {
+      "compiled_va": 4814112,
+      "declaration": "procedure TApplication.WakeMainThread(Sender: TObject);",
+      "native_bound": 4709872,
+      "native_chunks": [],
+      "native_sha256": "4875ded6863b3827d3f428203705a5766eb083e0545a8da515110c5f58f61e68",
+      "size": 16,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TApplication.WakeMainThread",
+      "va": 4709856
+    },
+    {
+      "compiled_va": 4810416,
+      "declaration": "function TApplication.HelpCommand(Command: Integer; Data: Longint): Boolean;",
+      "native_bound": 4706114,
+      "native_chunks": [
+        {
+          "end": 4706114,
+          "start": 4706108
+        }
+      ],
+      "native_sha256": "ef95432912f2155e60c56e4b2d91f277a579e30a80bd94ce7aaad7bc81221d56",
+      "size": 6,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.TApplication.HelpCommand",
+      "va": 4706108
+    }
+  ]
+}

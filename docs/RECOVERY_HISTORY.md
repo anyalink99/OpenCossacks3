@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены освобождение TApplication, обработка исключений и связанные методы VCL. [Доказательства](../decomp/experiments/vcl-application-lifecycle-20261120/README.md).
+
 20 ноября 2026. Подключены освобождение, свойства сохранения форм и расчёт размера полосы прокрутки. [Доказательства](../decomp/experiments/vcl-form-lifecycle-persistence-20261120/README.md).
 
 20 ноября 2026. Подключены перенос изображений VCL через буфер обмена и освобождение объекта TClipboard. [Доказательства](../decomp/experiments/vcl-clipboard-graphics-20261120/README.md).

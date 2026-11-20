@@ -401,6 +401,7 @@
     "decomp/experiments/vcl-app-events-exception-20261119/proof.json": "decomp/experiments/vcl-app-events-exception-20261119/verify.py",
     "decomp/experiments/vcl-app-multicast-20261120/proof.json": "decomp/experiments/vcl-app-multicast-20261120/verify.py",
     "decomp/experiments/vcl-application-exception-20261119/proof.json": "decomp/experiments/vcl-application-exception-20261119/verify.py",
+    "decomp/experiments/vcl-application-lifecycle-20261120/proof.json": "decomp/experiments/vcl-application-lifecycle-20261120/verify.py",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json": "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-assign-stream-20261119/proof.json": "decomp/experiments/vcl-bitmap-assign-stream-20261119/verify.py",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json": "decomp/experiments/vcl-bitmap-canvas-methods-20261118/verify.py",
@@ -940,6 +941,7 @@
     "decomp/experiments/vcl-app-events-exception-20261119/proof.json",
     "decomp/experiments/vcl-app-multicast-20261120/proof.json",
     "decomp/experiments/vcl-application-exception-20261119/proof.json",
+    "decomp/experiments/vcl-application-lifecycle-20261120/proof.json",
     "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-assign-stream-20261119/proof.json",
     "decomp/experiments/vcl-bitmap-canvas-methods-20261118/proof.json",
@@ -41815,6 +41817,20 @@
       "va": 4698532
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-application-lifecycle-20261120/proof.json",
+        "recovered/project.json:set527"
+      ],
+      "ranges": [
+        [
+          4699108,
+          4699392
+        ]
+      ],
+      "va": 4699108
+    },
+    {
       "indexed_ranges": [
         [
           4699824,
@@ -42363,6 +42379,25 @@
     {
       "indexed_ranges": [
         [
+          4705148,
+          4705335
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-application-lifecycle-20261120/proof.json",
+        "recovered/project.json:set527"
+      ],
+      "ranges": [
+        [
+          4705148,
+          4705348
+        ]
+      ],
+      "va": 4705148
+    },
+    {
+      "indexed_ranges": [
+        [
           4705364,
           4705724
         ]
@@ -42378,6 +42413,25 @@
         ]
       ],
       "va": 4705364
+    },
+    {
+      "indexed_ranges": [
+        [
+          4706108,
+          4706114
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-application-lifecycle-20261120/proof.json",
+        "recovered/project.json:set527"
+      ],
+      "ranges": [
+        [
+          4706108,
+          4706114
+        ]
+      ],
+      "va": 4706108
     },
     {
       "indexed_ranges": [
@@ -42473,6 +42527,20 @@
         ]
       ],
       "va": 4706720
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-application-lifecycle-20261120/proof.json",
+        "recovered/project.json:set527"
+      ],
+      "ranges": [
+        [
+          4706780,
+          4706877
+        ]
+      ],
+      "va": 4706780
     },
     {
       "indexed_ranges": [
@@ -42838,6 +42906,20 @@
         ]
       ],
       "va": 4709780
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-application-lifecycle-20261120/proof.json",
+        "recovered/project.json:set527"
+      ],
+      "ranges": [
+        [
+          4709856,
+          4709872
+        ]
+      ],
+      "va": 4709856
     },
     {
       "indexed_ranges": [
@@ -237338,11 +237420,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.785830916124006,
-    "full_proved_bytes": 1300435,
-    "indexed_bytes": 1192484,
-    "outside_index_bytes": 107951,
-    "unique_bodies": 12750,
-    "unique_indexed_bodies": 11613
+    "byte_percentage": 39.792270134903305,
+    "full_proved_bytes": 1301038,
+    "indexed_bytes": 1192677,
+    "outside_index_bytes": 108361,
+    "unique_bodies": 12755,
+    "unique_indexed_bodies": 11615
   }
 }
