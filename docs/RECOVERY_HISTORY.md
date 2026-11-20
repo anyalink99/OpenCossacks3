@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены диспетчеризация вызова COM, методы интерфейсов и освобождение TOleServer. [Доказательства](../decomp/experiments/vcl-ole-event-dispatch-20261120/README.md).
+
 20 ноября 2026. Подключены создание окна TListView, освобождение и вспомогательные преобразования VCL. [Доказательства](../decomp/experiments/vcl-list-view-window-20261120/README.md).
 
 20 ноября 2026. Подключены освобождение TApplication, обработка исключений и связанные методы VCL. [Доказательства](../decomp/experiments/vcl-application-lifecycle-20261120/README.md).

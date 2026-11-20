@@ -502,6 +502,7 @@
     "decomp/experiments/vcl-named-finally-20261119/proof.json": "decomp/experiments/vcl-named-finally-20261119/verify.py",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json": "decomp/experiments/vcl-notification-callers-20261119/verify.py",
+    "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json": "decomp/experiments/vcl-ole-event-dispatch-20261120/verify.py",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json": "decomp/experiments/vcl-palette-sparse-list-20261119/verify.py",
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json": "decomp/experiments/vcl-pen-handle-owner-20261119/verify.py",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json": "decomp/experiments/vcl-property-and-named-methods-20261118/verify.py",
@@ -1043,6 +1044,7 @@
     "decomp/experiments/vcl-named-finally-20261119/proof.json",
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json",
+    "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json",
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json",
     "decomp/experiments/vcl-property-and-named-methods-20261118/proof.json",
@@ -237018,6 +237020,20 @@
       "va": 9332956
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+        "recovered/project.json:set529"
+      ],
+      "ranges": [
+        [
+          9334128,
+          9334159
+        ]
+      ],
+      "va": 9334128
+    },
+    {
       "indexed_ranges": [
         [
           9334160,
@@ -237039,6 +237055,72 @@
     {
       "indexed_ranges": [
         [
+          9334192,
+          9334208
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+        "recovered/project.json:set529"
+      ],
+      "ranges": [
+        [
+          9334192,
+          9334208
+        ]
+      ],
+      "va": 9334192
+    },
+    {
+      "indexed_ranges": [
+        [
+          9334208,
+          9334227
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+        "recovered/project.json:set529"
+      ],
+      "ranges": [
+        [
+          9334208,
+          9334227
+        ]
+      ],
+      "va": 9334208
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+        "recovered/project.json:set529"
+      ],
+      "ranges": [
+        [
+          9334228,
+          9334240
+        ]
+      ],
+      "va": 9334228
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+        "recovered/project.json:set529"
+      ],
+      "ranges": [
+        [
+          9334240,
+          9334656
+        ]
+      ],
+      "va": 9334240
+    },
+    {
+      "indexed_ranges": [
+        [
           9334656,
           9334671
         ]
@@ -237054,6 +237136,20 @@
         ]
       ],
       "va": 9334656
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+        "recovered/project.json:set529"
+      ],
+      "ranges": [
+        [
+          9334756,
+          9334835
+        ]
+      ],
+      "va": 9334756
     },
     {
       "indexed_ranges": [
@@ -237179,6 +237275,20 @@
         ]
       ],
       "va": 9335272
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+        "recovered/project.json:set529"
+      ],
+      "ranges": [
+        [
+          9335312,
+          9335328
+        ]
+      ],
+      "va": 9335312
     },
     {
       "indexed_ranges": [
@@ -237576,11 +237686,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.792270134903305,
-    "full_proved_bytes": 1302123,
-    "indexed_bytes": 1192677,
-    "outside_index_bytes": 109446,
-    "unique_bodies": 12766,
-    "unique_indexed_bodies": 11615
+    "byte_percentage": 39.79343786887882,
+    "full_proved_bytes": 1302712,
+    "indexed_bytes": 1192712,
+    "outside_index_bytes": 110000,
+    "unique_bodies": 12773,
+    "unique_indexed_bodies": 11617
   }
 }
