@@ -1,0 +1,168 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4773012,
+      "declaration": "function GetRealScrollPosition: Integer;",
+      "native_bound": 4668871,
+      "native_chunks": [],
+      "native_sha256": "f7487156021beb287c47541dcfb22b504707219a932eb8787cff578b9e3fd297",
+      "open_bindings": [
+        {
+          "compiled": 5002576,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419644,
+          "native_names": [],
+          "offset": 72
+        }
+      ],
+      "size": 95,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.GetRealScrollPosition",
+      "va": 4668776
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4771276,
+      "declaration": "function FindGlobalComponent(const Name: string): TComponent;",
+      "native_bound": 4667157,
+      "native_chunks": [],
+      "native_sha256": "b17b2d1a9a86a84a2075ad7e43a4a1c245f9fa75c3d67077327fb194a7d3e1ed",
+      "open_bindings": [
+        {
+          "compiled": 5008216,
+          "compiled_names": [
+            "Forms.Screen"
+          ],
+          "kind": "image_memory",
+          "native": 9437240,
+          "native_names": [],
+          "offset": 7
+        },
+        {
+          "compiled": 5008216,
+          "compiled_names": [
+            "Forms.Screen"
+          ],
+          "kind": "image_memory",
+          "native": 9437240,
+          "native_names": [],
+          "offset": 29
+        },
+        {
+          "compiled": 5008216,
+          "compiled_names": [
+            "Forms.Screen"
+          ],
+          "kind": "image_memory",
+          "native": 9437240,
+          "native_names": [],
+          "offset": 65
+        },
+        {
+          "compiled": 5008216,
+          "compiled_names": [
+            "Forms.Screen"
+          ],
+          "kind": "image_memory",
+          "native": 9437240,
+          "native_names": [],
+          "offset": 87
+        }
+      ],
+      "size": 125,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.FindGlobalComponent",
+      "va": 4667032
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4803076,
+      "declaration": "procedure HintMouseThread(Param: Integer); stdcall;",
+      "native_bound": 4698120,
+      "native_chunks": [],
+      "native_sha256": "55ab39a019bf678971268e7701b825b78a557135463972c7d6fc4ba4d05acc88",
+      "open_bindings": [
+        {
+          "compiled": 5008212,
+          "compiled_names": [
+            "Forms.Application"
+          ],
+          "kind": "image_immediate",
+          "native": 9437236,
+          "native_names": [],
+          "offset": 8
+        },
+        {
+          "compiled": 5008228,
+          "compiled_names": [
+            "Forms.HintThreadID"
+          ],
+          "kind": "image_memory",
+          "native": 9437252,
+          "native_names": [],
+          "offset": 18
+        },
+        {
+          "compiled": 5008232,
+          "compiled_names": [
+            "Forms.HintDoneEvent"
+          ],
+          "kind": "image_memory",
+          "native": 9437256,
+          "native_names": [],
+          "offset": 68
+        }
+      ],
+      "size": 92,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.HintMouseThread",
+      "va": 4698028
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4770692,
+      "declaration": "function DoDisableWindow(Window: HWnd; Data: Longint): Bool; stdcall;",
+      "native_bound": 4666501,
+      "native_chunks": [],
+      "native_sha256": "0af8d5af5056ebe0acd7d5fd21b77808780bbc8f1ff7d52b47b7e363d432fd6f",
+      "open_bindings": [
+        {
+          "compiled": 5001492,
+          "compiled_names": [
+            "Forms.TaskActiveWindow"
+          ],
+          "kind": "image_memory",
+          "native": 9387044,
+          "native_names": [],
+          "offset": 9
+        },
+        {
+          "compiled": 5001504,
+          "compiled_names": [
+            "Forms.TaskWindowList"
+          ],
+          "kind": "image_memory",
+          "native": 9387056,
+          "native_names": [],
+          "offset": 47
+        },
+        {
+          "compiled": 5001504,
+          "compiled_names": [
+            "Forms.TaskWindowList"
+          ],
+          "kind": "image_memory",
+          "native": 9387056,
+          "native_names": [],
+          "offset": 57
+        }
+      ],
+      "size": 77,
+      "source_path": "pascal-vcl-142/Forms.pas",
+      "symbol": "Forms.DoDisableWindow",
+      "va": 4666424
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Оконные обработчики VCL Forms [Доказательства](../decomp/experiments/vcl-form-window-callbacks-20261120/README.md).
+
 20 ноября 2026. Подключены стили ползунка и индикатора, выбор классов действий и шаблон диалога VCL. [Доказательства](../decomp/experiments/vcl-common-controls-styles-and-links-20261120/README.md).
 
 20 ноября 2026. Подключён InitControls с нативным префиксом Unicor, регистрацией сообщений и привязками к общим объектам. [Доказательства](../decomp/experiments/vcl-unicor-controls-init-20261120/README.md).
