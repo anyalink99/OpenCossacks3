@@ -261,11 +261,42 @@ def batch_records(blob, summary):
     for lo, hi, name in report['data']:
         if not start <= lo < hi <= end:
             raise ValueError(f'Invalid RTTI evidence at file offset {lo:#x}')
-        data.append((lo, hi, name, 'Delphi 7 RTTI', 'delphi_rtti_record'))
+        data.append((lo, hi, name, 'Delphi 7 RTTI', 'delphi_rtti_record', 'data'))
     return bodies, data
 
 
-def produce(physical, output, snapshot=None, *, include_batch=True):
+def residual_records(blob, summary):
+    report = read(HERE / 'residual-native.json')
+    if report['input_sha256']['decomp/game/cossacks.exe'] != summary['binary_sha256']:
+        raise ValueError('Residual evidence is for a different EXE')
+    section = next(s for s in summary['sections'] if s['name'] == 'CODE')
+    start, end = section['raw_offset'], section['raw_offset'] + section['raw_size']
+    bodies = []
+    for lo, hi, offset, digest, category, name, evidence in report['code']:
+        finish = offset + hi - lo
+        if (not start <= offset < finish <= end or lo != section['va'] + offset - start
+                or category not in SCHEMA or category in {'unknown', 'api'}
+                or hashlib.sha256(blob[offset:finish]).hexdigest() != digest):
+            raise ValueError(f'Invalid residual body at {lo:#x}')
+        bodies.append((lo, hi, category, 'Native CFG: ' + evidence, lo, name))
+    owners = {}
+    for va, category, basis in report['owners']:
+        if va in owners or category not in SCHEMA or category in {'unknown', 'api'}:
+            raise ValueError(f'Invalid residual body attribution at {va:#x}')
+        owners[va] = (category, basis)
+    data = []
+    for lo, hi, category, name, kind in report['data']:
+        if not 0 <= lo < hi <= len(blob) or category not in {'data', 'pe_services'}:
+            raise ValueError(f'Invalid residual data evidence at file offset {lo:#x}')
+        data.append((lo, hi, name, 'Native layout: ' + name, kind, category))
+    for lo, hi in report['padding']:
+        if not start <= lo < hi <= end or not 1 <= hi - lo <= 3:
+            raise ValueError(f'Invalid alignment evidence at file offset {lo:#x}')
+        data.append((lo, hi, '', 'Four-byte function alignment', 'alignment_padding', 'data'))
+    return bodies, owners, data
+
+
+def produce(physical, output, snapshot=None, *, include_batch=True, include_residual=True):
     summary, owners = (read(physical / n) for n in ('summary.json', 'owners.json'))
     for path, digest in summary['input_sha256'].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
@@ -277,16 +308,21 @@ def produce(physical, output, snapshot=None, *, include_batch=True):
     blob = (ROOT/'decomp/game/cossacks.exe').read_bytes()
     api, evidence, registrars, sites, literals = api_bindings(sections, blob)
     literal_starts = [a for a,_ in literals]
-    observed_data = [(lo, hi, name, 'opengl32.dll!wglGetProcAddress', 'opengl_symbol_name')
+    observed_data = [(lo, hi, name, 'opengl32.dll!wglGetProcAddress', 'opengl_symbol_name', 'data')
                      for lo, hi, name in opengl_names(blob, summary['binary_sha256'])]
     terrain = terrain_borders_body(blob, summary)
     lo, hi = terrain['va_range']
     name = terrain['symbol']
     supplemental = [(lo, hi, 'world_navigation', 'VMT + CFG: ' + name, lo, name)]
+    owner_categories = {}
     if include_batch:
         more_bodies, more_data = batch_records(blob, summary)
         supplemental.extend(more_bodies)
         observed_data.extend(more_data)
+        if include_residual:
+            more_bodies, owner_categories, more_data = residual_records(blob, summary)
+            supplemental.extend(more_bodies)
+            observed_data.extend(more_data)
     observed_data.sort()
     if any(a[1] > b[0] for a, b in zip(observed_data, observed_data[1:])):
         raise ValueError('Overlapping semantic data evidence')
@@ -325,6 +361,8 @@ def produce(physical, output, snapshot=None, *, include_batch=True):
                 segment_kind = kind
                 if basis.startswith('VMT + CFG: ') and kind == 'executable_unresolved':
                     segment_kind = 'vmt_cfg_body'
+                elif basis.startswith('Native CFG: ') and kind == 'executable_unresolved':
+                    segment_kind = 'native_cfg_body'
                 signature = False
                 if va is not None:
                     i = bisect.bisect_right(literal_starts,va)-1
@@ -349,12 +387,15 @@ def produce(physical, output, snapshot=None, *, include_batch=True):
                         key, basis = r['system_hint'], 'подсказка описи по функции или принятой партии'
                     else:
                         basis = 'нет установленного назначения'
-                    if owner is None and kind == 'executable_unresolved':
+                    if key == 'unknown' and owner in owner_categories:
+                        key, basis = owner_categories[owner]
+                        if r['section'] == '.bind':
+                            segment_kind = 'pe_wrapper_bootstrap'
+                    if owner is None and kind in {'executable_unresolved', 'zero_runs'}:
                         i = bisect.bisect_right(data_starts, cursor) - 1
                         if i >= 0 and cursor < observed_data[i][1]:
-                            _, stop, name, basis, segment_kind = observed_data[i]
+                            _, stop, name, basis, segment_kind, key = observed_data[i]
                             end = min(end, stop)
-                            key = 'data'
                         elif i + 1 < len(data_starts):
                             end = min(end, data_starts[i + 1])
                 length = end-cursor
@@ -436,11 +477,13 @@ if __name__ == '__main__':
     parser.add_argument('--snapshot',type=Path,help='Also write a standalone HTML map with aggregate data only')
     parser.add_argument('--accepted-base', help='Accepted Git revision for daily coverage reuse')
     parser.add_argument('--omit-native-batch', action='store_true', help='Recreate the input map for the native batch audit')
+    parser.add_argument('--omit-residual-audit', action='store_true', help='Recreate the input map for the residual audit')
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         physical = args.physical or Path(tmp)
         if not args.physical:
             subprocess.run([sys.executable,str(EXP/'native-index-audit-20261116/physical/inventory.py'),'--output',tmp],check=True)
-        produce(physical,args.output,args.snapshot,include_batch=not args.omit_native_batch)
+        produce(physical,args.output,args.snapshot,include_batch=not args.omit_native_batch,
+                include_residual=not args.omit_residual_audit)
     build_history(args.output.resolve(), args.accepted_base)

@@ -87,10 +87,11 @@ def decoded_extent(decoder, raw, start, known_entries):
     return dict(end=end, instructions=len(visited), returns=sorted(returns), calls=sorted(calls)), None
 
 
-def incoming(pe, ranges, highlow, existing_spans):
+def incoming(pe, ranges, highlow, existing_spans, noncode_spans=()):
     starts = sorted(ranges)
     spans = sorted(existing_spans + [(start, ranges[start]['end']) for start in starts])
     span_starts = [start for start, _ in spans]
+    noncode_starts = [start for start, _ in noncode_spans]
     sheet = {}
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     image_base = pe.OPTIONAL_HEADER.ImageBase
@@ -116,6 +117,10 @@ def incoming(pe, ranges, highlow, existing_spans):
             site = base + offset
             end = ranges[start]['end']
             if not start < target < end or start <= site < end:
+                continue
+            j = bisect_right(noncode_starts, site) - 1
+            if j >= 0 and site < noncode_spans[j][1]:
+                false_hits['inside_verified_data'] += 1
                 continue
             # A HIGHLOW relocation on the opcode byte identifies a raw pointer, not a direct branch.
             if any(site - delta in highlow for delta in range(4)):
