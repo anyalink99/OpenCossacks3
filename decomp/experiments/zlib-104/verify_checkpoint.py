@@ -30,7 +30,7 @@ def main():
     manifest = verify.read(verify.RECOVERED / "project.json")
     config = verify.stock.settings(manifest)
     config.update(source_directory=verify.UNIT, entry_point=verify.FILES[1], output_image="ZlibProbe.dll")
-    with tempfile.TemporaryDirectory(prefix="c3-zlib-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="c3-zlib-", dir=verify.ROOT / ".local") as temporary:
         project = Path(temporary)
         source = project / verify.UNIT
         source.mkdir()
