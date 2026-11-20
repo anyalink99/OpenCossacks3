@@ -1,0 +1,1420 @@
+{
+  "remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "local_head": "bf2fae2f1d76e5fa7da5771373acbe86740b6fd7",
+  "eligible": [
+    {
+      "va": 4246692,
+      "names": [
+        "sysutils.excludetrailingpathdelimiter"
+      ],
+      "chunks": [
+        {
+          "start": 4246692,
+          "end": 4246807
+        }
+      ]
+    },
+    {
+      "va": 4247268,
+      "names": [
+        "sysutils.findmatchingfile"
+      ],
+      "chunks": [
+        {
+          "start": 4247268,
+          "end": 4247373
+        }
+      ]
+    },
+    {
+      "va": 4265588,
+      "names": [
+        "sysutils.getfileversion"
+      ],
+      "chunks": [
+        {
+          "start": 4265588,
+          "end": 4265773
+        },
+        {
+          "start": 4265780,
+          "end": 4265802
+        }
+      ],
+      "extent": {
+        "end": 4265817,
+        "native_upper": 4265824,
+        "compiled_va": 4244420,
+        "compiled_upper": 4244656,
+        "compiled_sha256": "0148c6d25c451f57b0765a8b267844f3397d4403a5e566633ff13cde2f9ea2bd",
+        "native_sha256": "349be7f5305a5fda7dc2bc3e0399c4b21793215f68c6416174a5699c9333acca",
+        "declaration": "function GetFileVersion(const AFileName: string): Cardinal;",
+        "parent": null
+      }
+    },
+    {
+      "va": 4269900,
+      "names": [
+        "sysutils.tthreadlocalcounter.open"
+      ],
+      "chunks": [
+        {
+          "start": 4269900,
+          "end": 4270046
+        }
+      ]
+    },
+    {
+      "va": 4344420,
+      "names": [
+        "classes.collectionsequal"
+      ],
+      "chunks": [
+        {
+          "start": 4344420,
+          "end": 4344660
+        },
+        {
+          "start": 4344696,
+          "end": 4344708
+        }
+      ],
+      "extent": {
+        "end": 4344708,
+        "native_upper": 4344708,
+        "compiled_va": 4294840,
+        "compiled_upper": 4295128,
+        "compiled_sha256": "23ee67015ea8d1dfd54fa0d921a2a3a91b63254f4ef48a26fa6af6210ced7901",
+        "native_sha256": "ef61333b9ffe09f556a29a59183bfc8bc3cc9cc936d5fd4151cff43b8a0cc32c",
+        "declaration": "function CollectionsEqual(C1, C2: TCollection; Owner1, Owner2: TComponent): Boolean;",
+        "parent": null
+      }
+    },
+    {
+      "va": 4357372,
+      "names": [
+        "classes.tstream.setsize"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4357454,
+        "native_upper": 4357456,
+        "compiled_va": 4305884,
+        "compiled_upper": 4305968,
+        "compiled_sha256": "29517bad20cc0566376b66eb463eeb7e8f78968e6388f0ba082082ab7bca09c8",
+        "native_sha256": "08e6d216b90629baf413cfe9e3d9a29fcb17caef14f344c49291c99ab909a506",
+        "declaration": "procedure TStream.SetSize(const NewSize: Int64);",
+        "parent": null
+      }
+    },
+    {
+      "va": 4362000,
+      "names": [
+        "classes.tmemorystream.clear"
+      ],
+      "chunks": [
+        {
+          "start": 4362000,
+          "end": 4362119
+        },
+        {
+          "start": 4362126,
+          "end": 4362132
+        }
+      ]
+    },
+    {
+      "va": 4363476,
+      "names": [
+        "classes.treader.read"
+      ],
+      "chunks": [
+        {
+          "start": 4363476,
+          "end": 4363549
+        }
+      ]
+    },
+    {
+      "va": 4364772,
+      "names": [
+        "classes.findexistingcomponent"
+      ],
+      "chunks": [
+        {
+          "start": 4364772,
+          "end": 4364895
+        },
+        {
+          "start": 4364930,
+          "end": 4364935
+        }
+      ]
+    },
+    {
+      "va": 4364936,
+      "names": [
+        "classes.treader.readcomponent"
+      ],
+      "chunks": [
+        {
+          "start": 4364936,
+          "end": 4365367
+        },
+        {
+          "start": 4365401,
+          "end": 4365433
+        },
+        {
+          "start": 4365440,
+          "end": 4365481
+        }
+      ]
+    },
+    {
+      "va": 4365508,
+      "names": [
+        "classes.treader.readdata"
+      ],
+      "chunks": [
+        {
+          "start": 4365508,
+          "end": 4365599
+        },
+        {
+          "start": 4365606,
+          "end": 4365620
+        }
+      ]
+    },
+    {
+      "va": 4366112,
+      "names": [
+        "classes.treader.readident"
+      ],
+      "chunks": [
+        {
+          "start": 4366112,
+          "end": 4366151
+        },
+        {
+          "start": 4366189,
+          "end": 4366305
+        }
+      ]
+    },
+    {
+      "va": 4366908,
+      "names": [
+        "classes.treader.readproperty"
+      ],
+      "chunks": [
+        {
+          "start": 4366908,
+          "end": 4367258
+        },
+        {
+          "start": 4367287,
+          "end": 4367297
+        },
+        {
+          "start": 4367350,
+          "end": 4367372
+        }
+      ]
+    },
+    {
+      "va": 4367808,
+      "names": [
+        "classes.treader.readpropvalue"
+      ],
+      "chunks": [
+        {
+          "start": 4367808,
+          "end": 4367952
+        },
+        {
+          "start": 4368020,
+          "end": 4368571
+        }
+      ]
+    },
+    {
+      "va": 4369492,
+      "names": [
+        "classes.treader.readset"
+      ],
+      "chunks": [
+        {
+          "start": 4369492,
+          "end": 4369617
+        },
+        {
+          "start": 4369640,
+          "end": 4369662
+        }
+      ]
+    },
+    {
+      "va": 4370464,
+      "names": [
+        "classes.treader.skipvalue"
+      ],
+      "chunks": [
+        {
+          "start": 4370464,
+          "end": 4370519
+        },
+        {
+          "start": 4370608,
+          "end": 4370863
+        }
+      ]
+    },
+    {
+      "va": 4372008,
+      "names": [
+        "classes.treader.readvariant"
+      ],
+      "chunks": [
+        {
+          "start": 4372008,
+          "end": 4372074
+        },
+        {
+          "start": 4372158,
+          "end": 4372514
+        }
+      ]
+    },
+    {
+      "va": 4372776,
+      "names": [
+        "classes.twriter.write"
+      ],
+      "chunks": [
+        {
+          "start": 4372776,
+          "end": 4372849
+        }
+      ]
+    },
+    {
+      "va": 4373692,
+      "names": [
+        "classes.twriter.writedata"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4374693,
+        "native_upper": 4374716,
+        "compiled_va": 4321408,
+        "compiled_upper": 4322432,
+        "compiled_sha256": "4344de0e44be680fb2bf318f7a4b803e105938d31a791aef308bb51585d4ec30",
+        "native_sha256": "c35ad7ffed4b122ee93d7c4379a2599f8834ff7286d0ae36523ccbd14dc7aa77",
+        "declaration": "procedure TWriter.WriteData(Instance: TComponent);",
+        "parent": null
+      }
+    },
+    {
+      "va": 4377720,
+      "names": [
+        "classes.writecollectionprop"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4377881,
+        "native_upper": 4377884,
+        "compiled_va": 4325396,
+        "compiled_upper": 4325560,
+        "compiled_sha256": "e823c5acabea33a372cdb3cf70c68e2d7ae218a49f165425aeeb149e61788c8d",
+        "native_sha256": "2cc66b83654f995b22379d85cd76250ede1c21eeae44f99229936efe5080eefd",
+        "declaration": "procedure WriteCollectionProp(Collection: TCollection);",
+        "parent": "procedure TWriter.WriteProperty(Instance: TPersistent; PropInfo: PPropInfo);"
+      }
+    },
+    {
+      "va": 4379628,
+      "names": [
+        "classes.twriter.writeproperty"
+      ],
+      "chunks": [
+        {
+          "start": 4379628,
+          "end": 4379818
+        },
+        {
+          "start": 4379886,
+          "end": 4379960
+        }
+      ]
+    },
+    {
+      "va": 4379960,
+      "names": [
+        "classes.twriter.writevariant"
+      ],
+      "chunks": [
+        {
+          "start": 4379960,
+          "end": 4380086
+        },
+        {
+          "start": 4380114,
+          "end": 4380749
+        },
+        {
+          "start": 4380846,
+          "end": 4380856
+        },
+        {
+          "start": 4380889,
+          "end": 4380948
+        }
+      ]
+    },
+    {
+      "va": 4382976,
+      "names": [
+        "classes.tthread.synchronize"
+      ],
+      "chunks": [
+        {
+          "start": 4382976,
+          "end": 4383205
+        },
+        {
+          "start": 4383290,
+          "end": 4383295
+        }
+      ]
+    },
+    {
+      "va": 4386636,
+      "names": [
+        "classes.tstreamadapter.read"
+      ],
+      "chunks": [
+        {
+          "start": 4386636,
+          "end": 4386715
+        },
+        {
+          "start": 4386730,
+          "end": 4386739
+        }
+      ]
+    },
+    {
+      "va": 4242668,
+      "names": [
+        "sysutils.uppercase"
+      ],
+      "chunks": [
+        {
+          "start": 4242668,
+          "end": 4242748
+        }
+      ]
+    },
+    {
+      "va": 4242992,
+      "names": [
+        "sysutils.sametext"
+      ],
+      "chunks": [
+        {
+          "start": 4242992,
+          "end": 4243027
+        }
+      ]
+    },
+    {
+      "va": 4243848,
+      "names": [
+        "sysutils.trim"
+      ],
+      "chunks": [
+        {
+          "start": 4243848,
+          "end": 4243927
+        }
+      ]
+    },
+    {
+      "va": 4244032,
+      "names": [
+        "sysutils.ansiquotedstr"
+      ],
+      "chunks": [
+        {
+          "start": 4244032,
+          "end": 4244347
+        }
+      ]
+    },
+    {
+      "va": 4244364,
+      "names": [
+        "sysutils.ansiextractquotedstr"
+      ],
+      "chunks": [
+        {
+          "start": 4244364,
+          "end": 4244638
+        }
+      ]
+    },
+    {
+      "va": 4245164,
+      "names": [
+        "sysutils.cvtint"
+      ],
+      "chunks": [
+        {
+          "start": 4245164,
+          "end": 4245186
+        }
+      ]
+    },
+    {
+      "va": 4245336,
+      "names": [
+        "sysutils.inttostr"
+      ],
+      "chunks": [
+        {
+          "start": 4245336,
+          "end": 4245365
+        }
+      ]
+    },
+    {
+      "va": 4245596,
+      "names": [
+        "sysutils.cvtint64"
+      ],
+      "chunks": [
+        {
+          "start": 4245596,
+          "end": 4245648
+        }
+      ]
+    },
+    {
+      "va": 4245800,
+      "names": [
+        "sysutils.inttostr"
+      ],
+      "chunks": [
+        {
+          "start": 4245800,
+          "end": 4245838
+        }
+      ]
+    },
+    {
+      "va": 4245840,
+      "names": [
+        "sysutils.inttohex"
+      ],
+      "chunks": [
+        {
+          "start": 4245840,
+          "end": 4245877
+        }
+      ]
+    },
+    {
+      "va": 4247580,
+      "names": [
+        "sysutils.ansilastchar"
+      ],
+      "chunks": [
+        {
+          "start": 4247580,
+          "end": 4247635
+        }
+      ]
+    },
+    {
+      "va": 4247636,
+      "names": [
+        "sysutils.lastdelimiter"
+      ],
+      "chunks": [
+        {
+          "start": 4247636,
+          "end": 4247715
+        }
+      ]
+    },
+    {
+      "va": 4249256,
+      "names": [
+        "sysutils.strend"
+      ],
+      "chunks": [
+        {
+          "start": 4249256,
+          "end": 4249275
+        }
+      ]
+    },
+    {
+      "va": 4249276,
+      "names": [
+        "sysutils.strmove"
+      ],
+      "chunks": [
+        {
+          "start": 4249276,
+          "end": 4249291
+        }
+      ]
+    },
+    {
+      "va": 4249292,
+      "names": [
+        "sysutils.strcopy"
+      ],
+      "chunks": [
+        {
+          "start": 4249292,
+          "end": 4249332
+        }
+      ]
+    },
+    {
+      "va": 4249384,
+      "names": [
+        "sysutils.strpcopy"
+      ],
+      "chunks": [
+        {
+          "start": 4249384,
+          "end": 4249426
+        }
+      ]
+    },
+    {
+      "va": 4249428,
+      "names": [
+        "sysutils.strplcopy"
+      ],
+      "chunks": [
+        {
+          "start": 4249428,
+          "end": 4249467
+        }
+      ]
+    },
+    {
+      "va": 4249500,
+      "names": [
+        "sysutils.strcomp"
+      ],
+      "chunks": [
+        {
+          "start": 4249500,
+          "end": 4249534
+        }
+      ]
+    },
+    {
+      "va": 4249536,
+      "names": [
+        "sysutils.stricomp"
+      ],
+      "chunks": [
+        {
+          "start": 4249536,
+          "end": 4249597
+        }
+      ]
+    },
+    {
+      "va": 4249600,
+      "names": [
+        "sysutils.strlcomp"
+      ],
+      "chunks": [
+        {
+          "start": 4249600,
+          "end": 4249639
+        }
+      ]
+    },
+    {
+      "va": 4249708,
+      "names": [
+        "sysutils.strscan"
+      ],
+      "chunks": [
+        {
+          "start": 4249708,
+          "end": 4249739
+        }
+      ]
+    },
+    {
+      "va": 4249864,
+      "names": [
+        "sysutils.strbufsize"
+      ],
+      "chunks": [
+        {
+          "start": 4249864,
+          "end": 4249882
+        }
+      ]
+    },
+    {
+      "va": 4249884,
+      "names": [
+        "sysutils.strnew"
+      ],
+      "chunks": [
+        {
+          "start": 4249884,
+          "end": 4249936
+        }
+      ]
+    },
+    {
+      "va": 4250088,
+      "names": [
+        "sysutils.formatbuf"
+      ],
+      "chunks": [
+        {
+          "start": 4250088,
+          "end": 4250314
+        }
+      ]
+    },
+    {
+      "va": 4250976,
+      "names": [
+        "sysutils.strfmt"
+      ],
+      "chunks": [
+        {
+          "start": 4250976,
+          "end": 4251049
+        }
+      ]
+    },
+    {
+      "va": 4251148,
+      "names": [
+        "sysutils.fmtstr"
+      ],
+      "chunks": [
+        {
+          "start": 4251148,
+          "end": 4251345
+        }
+      ]
+    },
+    {
+      "va": 4251512,
+      "names": [
+        "sysutils.wideformatbuf"
+      ],
+      "chunks": [
+        {
+          "start": 4251512,
+          "end": 4251750
+        }
+      ]
+    },
+    {
+      "va": 4252464,
+      "names": [
+        "sysutils.widefmtstr"
+      ],
+      "chunks": [
+        {
+          "start": 4252464,
+          "end": 4252673
+        }
+      ]
+    },
+    {
+      "va": 4252696,
+      "names": [
+        "sysutils.putexponent"
+      ],
+      "chunks": [
+        {
+          "start": 4252696,
+          "end": 4252763
+        }
+      ]
+    },
+    {
+      "va": 4252764,
+      "names": [
+        "sysutils.floattotext"
+      ],
+      "chunks": [
+        {
+          "start": 4252764,
+          "end": 4252984
+        }
+      ]
+    },
+    {
+      "va": 4253488,
+      "names": [
+        "sysutils.floattodecimal"
+      ],
+      "chunks": [
+        {
+          "start": 4253488,
+          "end": 4253533
+        }
+      ]
+    },
+    {
+      "va": 4254044,
+      "names": [
+        "sysutils.texttofloat"
+      ],
+      "chunks": [
+        {
+          "start": 4254044,
+          "end": 4254227
+        }
+      ]
+    },
+    {
+      "va": 4254620,
+      "names": [
+        "sysutils.datetimetotimestamp"
+      ],
+      "chunks": [
+        {
+          "start": 4254620,
+          "end": 4254688
+        }
+      ]
+    },
+    {
+      "va": 4255016,
+      "names": [
+        "sysutils.tryencodedate"
+      ],
+      "chunks": [
+        {
+          "start": 4255016,
+          "end": 4255222
+        }
+      ]
+    },
+    {
+      "va": 4255272,
+      "names": [
+        "sysutils.decodedatefully"
+      ],
+      "chunks": [
+        {
+          "start": 4255272,
+          "end": 4255607
+        }
+      ]
+    },
+    {
+      "va": 4256824,
+      "names": [
+        "sysutils.appendformat"
+      ],
+      "chunks": [
+        {
+          "start": 4256824,
+          "end": 4257055
+        },
+        {
+          "start": 4257176,
+          "end": 4258782
+        }
+      ]
+    },
+    {
+      "va": 4259692,
+      "names": [
+        "sysutils.scandate"
+      ],
+      "chunks": [
+        {
+          "start": 4259692,
+          "end": 4260310
+        },
+        {
+          "start": 4260312,
+          "end": 4260487
+        }
+      ]
+    },
+    {
+      "va": 4262736,
+      "names": [
+        "sysutils.exceptionerrormessage"
+      ],
+      "chunks": [
+        {
+          "start": 4262736,
+          "end": 4263136
+        }
+      ]
+    },
+    {
+      "va": 4263440,
+      "names": [
+        "sysutils.exception.createfmt"
+      ],
+      "chunks": [
+        {
+          "start": 4263440,
+          "end": 4263568
+        }
+      ]
+    },
+    {
+      "va": 4263628,
+      "names": [
+        "sysutils.exception.createresfmt"
+      ],
+      "chunks": [
+        {
+          "start": 4263628,
+          "end": 4263775
+        }
+      ]
+    },
+    {
+      "va": 4264020,
+      "names": [
+        "sysutils.errorhandler"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4264100,
+        "native_upper": 4264104,
+        "compiled_va": 4242860,
+        "compiled_upper": 4242944,
+        "compiled_sha256": "ef527f776b7dc1e85d4ec039d76d5ce24dcf95009de8358c7f95137da3f0e1ec",
+        "native_sha256": "120af09a414a353f810a9b3f8343006240cbe2d5dcef39333a0f832fb2652fbe",
+        "declaration": "procedure ErrorHandler(ErrorCode: Byte; ErrorAddr: Pointer);",
+        "parent": null
+      }
+    },
+    {
+      "va": 4264276,
+      "names": [
+        "sysutils.raiseassertexception"
+      ],
+      "chunks": [
+        {
+          "start": 4264276,
+          "end": 4264289
+        }
+      ]
+    },
+    {
+      "va": 4264496,
+      "names": [
+        "sysutils.createavobject"
+      ],
+      "chunks": [
+        {
+          "start": 4264496,
+          "end": 4264947
+        }
+      ]
+    },
+    {
+      "va": 4266052,
+      "names": [
+        "sysutils.bytetocharindex"
+      ],
+      "chunks": [
+        {
+          "start": 4266052,
+          "end": 4266143
+        }
+      ]
+    },
+    {
+      "va": 4266896,
+      "names": [
+        "sysutils.ansipos"
+      ],
+      "chunks": [
+        {
+          "start": 4266896,
+          "end": 4266955
+        }
+      ]
+    },
+    {
+      "va": 4267224,
+      "names": [
+        "sysutils.ansistrpos"
+      ],
+      "chunks": [
+        {
+          "start": 4267224,
+          "end": 4267413
+        }
+      ]
+    },
+    {
+      "va": 4267488,
+      "names": [
+        "sysutils.ansistrscan"
+      ],
+      "chunks": [
+        {
+          "start": 4267488,
+          "end": 4267560
+        }
+      ]
+    },
+    {
+      "va": 4267796,
+      "names": [
+        "sysutils.initsyslocale"
+      ],
+      "chunks": [
+        {
+          "start": 4267796,
+          "end": 4268140
+        }
+      ]
+    },
+    {
+      "va": 4269548,
+      "names": [
+        "sysutils.callterminateprocs"
+      ],
+      "chunks": [
+        {
+          "start": 4269548,
+          "end": 4269592
+        }
+      ]
+    },
+    {
+      "va": 4270404,
+      "names": [
+        "sysutils.tmultireadexclusivewritesynchronizer.beginwrite"
+      ],
+      "chunks": [
+        {
+          "start": 4270404,
+          "end": 4270575
+        }
+      ]
+    },
+    {
+      "va": 4271076,
+      "names": [
+        "sysutils.supports"
+      ],
+      "chunks": [
+        {
+          "start": 4271076,
+          "end": 4271144
+        }
+      ]
+    },
+    {
+      "va": 4271160,
+      "names": [
+        "sysutils.safeloadlibrary"
+      ],
+      "chunks": [
+        {
+          "start": 4271160,
+          "end": 4271244
+        }
+      ]
+    },
+    {
+      "va": 4342156,
+      "names": [
+        "classes.getfieldclasstable"
+      ],
+      "chunks": [
+        {
+          "start": 4342156,
+          "end": 4342167
+        }
+      ]
+    },
+    {
+      "va": 4344912,
+      "names": [
+        "classes.returnaddr"
+      ],
+      "chunks": [
+        {
+          "start": 4344912,
+          "end": 4344916
+        }
+      ]
+    },
+    {
+      "va": 4350468,
+      "names": [
+        "classes.tstrings.addstrings"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4350649,
+        "native_upper": 4350652,
+        "compiled_va": 4300836,
+        "compiled_upper": 4301020,
+        "compiled_sha256": "6aaeee77becbf8fb9d700b752db2395d1151ee253803870545453766fc7f5716",
+        "native_sha256": "11d6db0f094ad376486036832e5f437498824cd4acd485be45a94e457b1b9f38",
+        "declaration": "procedure TStrings.AddStrings(Strings: TStrings);",
+        "parent": null
+      }
+    },
+    {
+      "va": 4350652,
+      "names": [
+        "classes.tstrings.assign"
+      ],
+      "chunks": [
+        {
+          "start": 4350652,
+          "end": 4350780
+        },
+        {
+          "start": 4350787,
+          "end": 4350802
+        }
+      ]
+    },
+    {
+      "va": 4351328,
+      "names": [
+        "classes.tstrings.exchange"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4351558,
+        "native_upper": 4351560,
+        "compiled_va": 4301696,
+        "compiled_upper": 4301928,
+        "compiled_sha256": "ca7a421fdf3b8ab849aba18d740131d8d42b08f2790098c558e8ca637a4362e8",
+        "native_sha256": "cca112c041c85715212f5802accf8d20a3df6cbe5b1509b52f8f734f8aec3906",
+        "declaration": "procedure TStrings.Exchange(Index1, Index2: Integer);",
+        "parent": null
+      }
+    },
+    {
+      "va": 4353652,
+      "names": [
+        "classes.tstrings.move"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4353827,
+        "native_upper": 4353828,
+        "compiled_va": 4303028,
+        "compiled_upper": 4303204,
+        "compiled_sha256": "ab070c7ac5b87616e5168036cef52f3cd524b83c02dd2a52e6d685c89ea22aec",
+        "native_sha256": "11305a42c7dc9e5da54e503e0950d3103823ddd601cb81d4e86270ecb237ba44",
+        "declaration": "procedure TStrings.Move(CurIndex, NewIndex: Integer);",
+        "parent": null
+      }
+    },
+    {
+      "va": 4353884,
+      "names": [
+        "classes.tstrings.readdata"
+      ],
+      "chunks": [],
+      "extent": {
+        "end": 4354059,
+        "native_upper": 4354060,
+        "compiled_va": 4303260,
+        "compiled_upper": 4303436,
+        "compiled_sha256": "e8a79579685548a8a69f0f41129bdee9349e90de76629d6ff6cb11b61275773f",
+        "native_sha256": "989d7017f6bc59304be6028bc789ad2eb369f686125c88d2aabbb5752ea35293",
+        "declaration": "procedure TStrings.ReadData(Reader: TReader);",
+        "parent": null
+      }
+    },
+    {
+      "va": 4361404,
+      "names": [
+        "classes.globalfixupreferences"
+      ],
+      "chunks": [
+        {
+          "start": 4361404,
+          "end": 4361669
+        },
+        {
+          "start": 4361758,
+          "end": 4361782
+        }
+      ]
+    },
+    {
+      "va": 4364340,
+      "names": [
+        "classes.createcomponent"
+      ],
+      "chunks": [
+        {
+          "start": 4364340,
+          "end": 4364526
+        },
+        {
+          "start": 4364549,
+          "end": 4364570
+        },
+        {
+          "start": 4364605,
+          "end": 4364610
+        }
+      ]
+    },
+    {
+      "va": 4364612,
+      "names": [
+        "classes.setcompname"
+      ],
+      "chunks": [
+        {
+          "start": 4364612,
+          "end": 4364732
+        },
+        {
+          "start": 4364767,
+          "end": 4364772
+        }
+      ]
+    },
+    {
+      "va": 4377020,
+      "names": [
+        "classes.isdefaultpropertyvalue"
+      ],
+      "chunks": [
+        {
+          "start": 4377020,
+          "end": 4377214
+        },
+        {
+          "start": 4377282,
+          "end": 4377377
+        }
+      ]
+    },
+    {
+      "va": 4378616,
+      "names": [
+        "classes.writeobjectprop"
+      ],
+      "chunks": [
+        {
+          "start": 4378616,
+          "end": 4378989
+        },
+        {
+          "start": 4379089,
+          "end": 4379116
+        }
+      ],
+      "diagnostic_end": 4379127
+    },
+    {
+      "va": 4381776,
+      "names": [
+        "classes.checksynchronize"
+      ],
+      "chunks": [
+        {
+          "start": 4381776,
+          "end": 4382042
+        },
+        {
+          "start": 4382065,
+          "end": 4382089
+        },
+        {
+          "start": 4382108,
+          "end": 4382143
+        }
+      ]
+    },
+    {
+      "va": 4384704,
+      "names": [
+        "classes.tcomponent.hasparent"
+      ],
+      "chunks": [
+        {
+          "start": 4384704,
+          "end": 4384707
+        }
+      ]
+    },
+    {
+      "va": 4384752,
+      "names": [
+        "classes.tcomponent.getparentcomponent"
+      ],
+      "chunks": [
+        {
+          "start": 4384752,
+          "end": 4384755
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "va": 4341672,
+      "names": [
+        "classes.tclassfinder.create"
+      ],
+      "reason": "occupied_claim",
+      "claims": [
+        "82948b5f-4a3e-4362-ae5d-9147cc4ca62c"
+      ]
+    },
+    {
+      "va": 4368680,
+      "names": [
+        "classes.treader.readrootcomponent"
+      ],
+      "reason": "occupied_claim",
+      "claims": [
+        "3c9ca762-4ca0-4080-bbbf-3f25785eb18e"
+      ]
+    },
+    {
+      "va": 4386740,
+      "names": [
+        "classes.tstreamadapter.write"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4386844,
+      "names": [
+        "classes.tstreamadapter.seek"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4386976,
+      "names": [
+        "classes.tstreamadapter.setsize"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4387076,
+      "names": [
+        "classes.tstreamadapter.copyto"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4387636,
+      "names": [
+        "classes.tstreamadapter.stat"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4245240,
+      "names": [
+        "sysutils.cvtintw"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4245368,
+      "names": [
+        "sysutils.cvtint64w"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4248800,
+      "names": [
+        "sysutils.backfillgetdiskfreespaceex"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4263344,
+      "names": [
+        "sysutils.returnaddr"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4272012,
+      "names": [
+        "sysutils.finalization"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4343552,
+      "names": [
+        "classes.isuniqueglobalcomponentname"
+      ],
+      "reason": "occupied_claim",
+      "claims": [
+        "82948b5f-4a3e-4362-ae5d-9147cc4ca62c"
+      ]
+    },
+    {
+      "va": 4344116,
+      "names": [
+        "classes.initinheritedcomponent"
+      ],
+      "reason": "occupied_claim",
+      "claims": [
+        "82948b5f-4a3e-4362-ae5d-9147cc4ca62c"
+      ]
+    },
+    {
+      "va": 4371552,
+      "names": [
+        "classes.readcustomvariant"
+      ],
+      "reason": "occupied_claim",
+      "claims": [
+        "82948b5f-4a3e-4362-ae5d-9147cc4ca62c"
+      ]
+    },
+    {
+      "va": 4387900,
+      "names": [
+        "classes.stdwndproc"
+      ],
+      "reason": "native_ownership_pending"
+    },
+    {
+      "va": 4388348,
+      "names": [
+        "classes.finalization"
+      ],
+      "reason": "native_ownership_pending"
+    }
+  ],
+  "already_installed": 570
+}
