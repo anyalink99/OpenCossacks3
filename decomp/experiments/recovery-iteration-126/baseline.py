@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import sys
@@ -16,13 +17,25 @@ ROOT = HERE.parents[2]
 TRANSPORT = ROOT / 'decomp/experiments/validation-catalog-122/compiler_paths.py'
 BASELINE = ROOT / 'decomp/experiments/validation-manifest-121/baseline.py'
 CATALOG = 'native_index_v2.json'
-CHAT_IDS = {'CODEX_SESSION_ID', 'CODEX_THREAD_ID'}
+TRANSPORT_NAMES = {
+    'CODEX_SESSION_ID', 'CODEX_THREAD_ID', 'CODEX_TOOL_CALL_ID',
+    'CODEX_APP_TOOLS_PIPE_PATH', 'CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY',
+    'BROWSER_USE_ACCESS_EXECUTOR_ID', 'BROWSER_USE_ACCESS_PIPE_PATH',
+    'BROWSER_USE_ACCESS_VERIFYING_IDENTITY', 'GIT_CONFIG_COUNT', 'LESS',
+}
+COMMAND_CONFIG = re.compile(r'GIT_CONFIG_(?:KEY|VALUE)_\d+')
 SOURCE_SUFFIXES = {'.asm', '.inc', '.dpr', '.pas', '.rc'}
 SHA = lambda data: hashlib.sha256(data).hexdigest()
 
 
-def tool_environment(env):
-    return {k: v for k, v in env.items() if k.upper() not in CHAT_IDS}
+def tool_environment(env, tool):
+    # The admitted jobs invoke the pinned tool directly. Host PATH entries and
+    # transport variables remain available to Python, Git and junction setup.
+    result = {k: v for k, v in env.items()
+              if k.upper() not in TRANSPORT_NAMES | {'PATH'} and not COMMAND_CONFIG.fullmatch(k.upper())}
+    system = next((v for k, v in env.items() if k.upper() == 'SYSTEMROOT'), r'C:\Windows')
+    result['PATH'] = os.pathsep.join(map(str, (Path(tool).parent, Path(system) / 'System32', system)))
+    return result
 
 
 def task_identity(job, project, encode):
@@ -30,7 +43,7 @@ def task_identity(job, project, encode):
     return SHA(encode(job).replace(encode(str(project))[1:-1], b'<canonical-project>'))
 
 
-def leaf_key(inputs, task, env, encode):
+def leaf_key(inputs, task, env, native_env, encode):
     """Keep native/compiler/checker/runtime inputs. Preserve explicit catalog dependencies."""
     context = inputs['context']
     environment = context['environment']
@@ -39,8 +52,8 @@ def leaf_key(inputs, task, env, encode):
         raise ValueError('Build environment changed during artifact lookup')
     refs = dict(context['reference_inputs'])
     del refs[CATALOG]
-    effective = {**environment, 'environment': SHA(encode(tool_environment(full)))}
-    return {'policy': 'canonical-offline-tools-126-v1', task: inputs[task],
+    effective = {**environment, 'environment': SHA(encode(native_env))}
+    return {'policy': 'canonical-offline-tools-126-v2', task: inputs[task],
             'context': {**context, 'reference_inputs': refs, 'environment': effective}}
 
 
@@ -66,7 +79,11 @@ def main():
     input_reads_script = HERE.parent/'canonical-input-audit-20261120'/'input_reads.py'
     sys.path.insert(0,str(input_reads_script.parent))
     from input_reads import SourceReads, scoped_builder
+    native_inputs_script = HERE.parent / 'checkpoint-performance-20261120' / 'native_inputs.py'
+    sys.path.insert(0, str(native_inputs_script.parent))
+    from native_inputs import AssemblyReads
     original_source_reads = backend.inputs.source_inventory
+    original_assembly_reads = backend.inputs.assembly
     original_build = fixed_image_cached.build_project
     original_functions = backend.functions
     store_type = backend.Store
@@ -126,14 +143,18 @@ def main():
             name = Path(job['directory'] if kind == 'compile' else job['source']).name
             started = time.perf_counter()
             scoped = self.eligible(kind, job, inputs['context']['implementation'])
-            key = leaf_key(inputs, task, os.environ, ENC) if scoped else inputs
+            native_env = None
+            if scoped:
+                tool = job['nasm'] if kind == 'assembly' else Path(job['project']) / job['settings']['compiler']
+                native_env = tool_environment(os.environ, tool)
+            key = leaf_key(inputs, task, os.environ, native_env, ENC) if scoped else inputs
 
             def produce():
-                local.offline = scoped
+                local.native_env = native_env
                 try:
                     return producer()
                 finally:
-                    local.offline = False
+                    local.native_env = None
 
             hit = None
             try:
@@ -146,9 +167,9 @@ def main():
                         passed=hit is not None, seconds=time.perf_counter()-started))
 
     def launch(args, *positional, **kwargs):
-        if (getattr(local, 'offline', False) and isinstance(args, (tuple, list))
+        if (getattr(local, 'native_env', None) is not None and isinstance(args, (tuple, list))
                 and Path(str(args[0])).name.lower() in ('dcc32.exe', 'nasm.exe')):
-            kwargs['env'] = tool_environment(kwargs.get('env', os.environ))
+            kwargs['env'] = local.native_env
         return original_run(args, *positional, **kwargs)
 
     prior = backend.inputs.implementation
@@ -170,6 +191,7 @@ def main():
     index_script = ROOT/'tools/recovery_pe_index.py'
     added_inputs[index_script.relative_to(ROOT).as_posix()] = SHA(index_script.read_bytes())
     added_inputs[input_reads_script.relative_to(ROOT).as_posix()] = SHA(input_reads_script.read_bytes())
+    added_inputs[native_inputs_script.relative_to(ROOT).as_posix()] = SHA(native_inputs_script.read_bytes())
 
     def functions(ctx=None):
         compiler = compiler_for_build(backend, load_indexed_pe, cached_compile)
@@ -186,6 +208,7 @@ def main():
     backend.functions = functions
     fixed_image_cached.build_project = scoped_builder(backend,original_build)
     backend.inputs.source_inventory = SourceReads(backend.inputs)
+    backend.inputs.assembly = AssemblyReads(backend.inputs)
     backend.inputs.implementation = implementation
     backend.inputs.compiler = lambda project, settings, tool_scan=None: compiler_inventory.compiler(
         backend.inputs, project, settings, tool_scan)
@@ -198,6 +221,7 @@ def main():
         backend.functions = original_functions
         fixed_image_cached.build_project = original_build
         backend.inputs.source_inventory = original_source_reads
+        backend.inputs.assembly = original_assembly_reads
         backend.inputs.implementation = prior
         backend.inputs.compiler = original_compiler
         subprocess.run = original_run

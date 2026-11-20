@@ -27,10 +27,11 @@ def compare_inputs(previous, current, tooling, root, compare):
     return compare(previous, current)
 
 
-def verify(root, head, size, output, log, timings, process):
+def verify(root, head, size, output, log, timings, process, *, accepted_base=None):
     output.mkdir(parents=True, exist_ok=True)
     candidate = output / 'index.html'
-    process.command([sys.executable, str(root / DIRECTORY / 'build.py'), str(output),
+    history = ['--accepted-base', accepted_base] if accepted_base else []
+    process.command([sys.executable, str(root / DIRECTORY / 'build.py'), str(output), *history,
                      '--snapshot', str(candidate)], root, log, timings, 'coverage_map_build')
     with timings.span('coverage_map_check'):
         report = json.loads((output / 'summary.json').read_bytes())

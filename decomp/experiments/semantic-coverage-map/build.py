@@ -314,13 +314,14 @@ def produce(physical, output, snapshot=None):
     print(json.dumps({k:v for k,v in report.items() if k not in {'bins','bin_source','bin_details','rows'}},ensure_ascii=True))
 
 
-def build_history(output):
+def build_history(output, accepted_base=None):
     scripts = ROOT / 'docs/recovery-progress-history'
     history = output / 'history'
     history.mkdir(exist_ok=True)
     csv_path = history / 'daily.csv'
+    options = ['--accepted-base', accepted_base] if accepted_base else []
     subprocess.run([sys.executable, str(scripts / 'collect.py'), '--coverage-map',
-                    str(output / 'summary.json'), '--output', str(csv_path)], cwd=ROOT, check=True)
+                    str(output / 'summary.json'), '--output', str(csv_path), *options], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(scripts / 'plot.py'), '--input', str(csv_path),
                     '--output', str(history / 'progress.svg')], cwd=ROOT, check=True)
 
@@ -330,6 +331,7 @@ if __name__ == '__main__':
     parser.add_argument('output',type=Path)
     parser.add_argument('--physical',type=Path,help='Existing current physical inventory')
     parser.add_argument('--snapshot',type=Path,help='Also write a standalone HTML map with aggregate data only')
+    parser.add_argument('--accepted-base', help='Accepted Git revision for daily coverage reuse')
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -337,4 +339,4 @@ if __name__ == '__main__':
         if not args.physical:
             subprocess.run([sys.executable,str(EXP/'native-index-audit-20261116/physical/inventory.py'),'--output',tmp],check=True)
         produce(physical,args.output,args.snapshot)
-    build_history(args.output.resolve())
+    build_history(args.output.resolve(), args.accepted_base)

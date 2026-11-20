@@ -1,4 +1,5 @@
 """Validate frozen inputs, the canonical whole image and all new proofs."""
+from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import json
 from pathlib import Path
@@ -10,13 +11,17 @@ import coverage_map
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+PERFORMANCE = HERE.parent / 'checkpoint-performance-20261120'
+perf_spec = importlib.util.spec_from_file_location('_checkpoint_audit', PERFORMANCE / 'audit.py')
+perf_audit = importlib.util.module_from_spec(perf_spec)
+perf_spec.loader.exec_module(perf_audit)
 spec = importlib.util.spec_from_file_location('_growth125',
     ROOT / 'decomp/experiments/validation-catalog-growth-125/runner.py')
 growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = HERE.parent / 'coverage-history-integration' / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = PERFORMANCE / 'reviewed-inputs.json'
 
 
 def compare_checkpoint_inputs(previous, current):
@@ -30,6 +35,7 @@ EARLY = ('tools/test_native_catalog_cli.py',
          'decomp/experiments/validation-catalog-growth-125/test_catalog_growth.py',
          'decomp/experiments/action-family-acceptance-20261118/test_serialization.py',
          'decomp/experiments/fixed-map-bindings-127/test_map_binding.py')
+COORDINATION = 'tools/test_recovery_coordination.py'
 
 
 def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True):
@@ -53,7 +59,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                   'decomp/experiments/checkpoint-coverage-map/test_coverage_map.py',
                   'decomp/experiments/compiler-inventory-20261120/test_inventory.py',
                   'decomp/experiments/canonical-pe-cache-20261120/test_pe_cache.py',
-                  'decomp/experiments/canonical-input-audit-20261120/test_readers.py')
+                  'decomp/experiments/canonical-input-audit-20261120/test_readers.py',
+                  (PERFORMANCE / 'test_performance.py').relative_to(ROOT).as_posix())
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)
@@ -62,10 +69,14 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
             with timings.span('new_proofs'):
                 pool = process.Workers(ROOT, state, head, base, timings, mode, resume)
                 actual = run_proofs(pool, before['audit']['new'], workers, nonce, logs, timings)
-        process.command([sys.executable, str(HERE/'profile_baseline.py'), '--cache', str(cache),
-                         '--workers', str(workers), '--nonce', nonce],
-                        ROOT, logs/'baseline.log', timings, 'canonical_whole_exe')
-        tests.extend(test(script) for script in suites if script not in EARLY)
+        # Coordination tests exercise their own temporary clones and remote.
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            coordination = executor.submit(test, COORDINATION)
+            process.command([sys.executable, str(HERE/'profile_baseline.py'), '--cache', str(cache),
+                             '--workers', str(workers), '--nonce', nonce],
+                            ROOT, logs/'baseline.log', timings, 'canonical_whole_exe')
+            tests.extend(coordination.result() if script == COORDINATION else test(script)
+                         for script in suites if script not in EARLY)
         evidence = json.loads((ROOT/'.local/baseline95/current.json').read_bytes())
         audit = before['audit']
         process.require(evidence.get('route') == 'canonical-cache95' and evidence.get('request_nonce') == nonce
@@ -78,7 +89,7 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
         ledger = process.command([sys.executable, 'tools/recovery.py', 'ledger', '--check'], ROOT,
                                  logs/'ledger.log', timings, 'ledger')
         coverage = coverage_map.verify(ROOT, head, len(image), ROOT/'.local/coverage-map',
-                                       logs/'coverage-map.log', timings, process)
+                                       logs/'coverage-map.log', timings, process, accepted_base=base)
         with timings.span('final_input_audit'):
             process.require(legacy.audit(ROOT, base, head) == audit, 'Checkpoint inputs changed')
         return dict(schema=126, route='iteration126', passed=True, complete=True, head=head,
@@ -93,7 +104,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                     worker_mode=mode, timing_file=str(logs/'timings.json'))
 
     try:
-        return legacy.old.finish(destination, perform)
+        with perf_audit.committed_inputs(growth.tooling, ROOT, base, head):
+            return legacy.old.finish(destination, perform)
     finally:
         timings.write(logs/'timings.json')
 
