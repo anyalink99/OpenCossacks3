@@ -19,6 +19,8 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 [![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg)](decomp/experiments/semantic-coverage-map/index.html)
 
+[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg)](docs/recovery-progress-history/README.md)
+
 Этап ds/TDS и TX64 добавил **55 уникальных тел /4166 байт** в основной сборке.
 Результат общего checkpoint сохраняется в локальном guarded receipt.
 Source-edit и engine runtime нового этапа pending; ограниченный CPU fixture пройден.

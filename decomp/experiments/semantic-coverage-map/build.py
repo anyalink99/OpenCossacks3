@@ -314,6 +314,17 @@ def produce(physical, output, snapshot=None):
     print(json.dumps({k:v for k,v in report.items() if k not in {'bins','bin_source','bin_details','rows'}},ensure_ascii=True))
 
 
+def build_history(output):
+    scripts = ROOT / 'docs/recovery-progress-history'
+    history = output / 'history'
+    history.mkdir(exist_ok=True)
+    csv_path = history / 'daily.csv'
+    subprocess.run([sys.executable, str(scripts / 'collect.py'), '--coverage-map',
+                    str(output / 'summary.json'), '--output', str(csv_path)], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(scripts / 'plot.py'), '--input', str(csv_path),
+                    '--output', str(history / 'progress.svg')], cwd=ROOT, check=True)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
@@ -326,3 +337,4 @@ if __name__ == '__main__':
         if not args.physical:
             subprocess.run([sys.executable,str(EXP/'native-index-audit-20261116/physical/inventory.py'),'--output',tmp],check=True)
         produce(physical,args.output,args.snapshot)
+    build_history(args.output.resolve())

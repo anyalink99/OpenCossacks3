@@ -22,6 +22,7 @@ class CoverageMapTests(unittest.TestCase):
             coverage.compare_inputs(old, current, tooling, HERE, compare)
         check(new)
         check({**new, coverage.PREVIEW: 'picture'})
+        check({**new, coverage.DAILY: 'data', coverage.CHART: 'chart'})
         with self.assertRaisesRegex(ValueError, 'Historical input changed'):
             check({**new, 'historic.py': 'other'})
         with self.assertRaisesRegex(ValueError, 'Historical input removed'):
@@ -55,6 +56,9 @@ class CoverageMapTests(unittest.TestCase):
                     ledger_sha256=hashlib.sha256(ledger.read_bytes()).hexdigest(), file=10, source=2)))
                 Path(args[-1]).write_bytes(b'fresh')
                 (out/'preview.svg').write_bytes(b'fresh svg')
+                (out/'history').mkdir(exist_ok=True)
+                (out/'history/daily.csv').write_bytes(b'fresh csv')
+                (out/'history/progress.svg').write_bytes(b'fresh chart')
             def run():
                 return coverage.verify(root, git('rev-parse', 'HEAD').decode().strip(), 10, out,
                                        root/'.local/map.log', Timings(), process)
@@ -73,9 +77,19 @@ class CoverageMapTests(unittest.TestCase):
                 picture.write_bytes((out/'update/preview.svg').read_bytes())
                 git('add', coverage.PREVIEW)
                 git('commit', '-m', 'refresh preview')
+                with self.assertRaisesRegex(ValueError, 'daily history is stale'):
+                    run()
+                for path in (coverage.DAILY, coverage.CHART):
+                    target = root / path
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes((out/'update/history'/target.name).read_bytes())
+                    git('add', path)
+                git('commit', '-m', 'refresh daily history')
                 receipt = run()
                 self.assertEqual(receipt['sha256'], hashlib.sha256(b'fresh').hexdigest())
                 self.assertEqual(receipt['preview_sha256'], hashlib.sha256(b'fresh svg').hexdigest())
+                self.assertEqual(receipt['history']['csv_sha256'], hashlib.sha256(b'fresh csv').hexdigest())
+                self.assertEqual(receipt['history']['chart_sha256'], hashlib.sha256(b'fresh chart').hexdigest())
                 tracked.write_bytes(b'outdated html')
                 git('add', coverage.SNAPSHOT)
                 git('commit', '-m', 'change HTML only')
