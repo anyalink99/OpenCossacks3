@@ -38,6 +38,20 @@ SCHEMA = {
     'persistence': ('Сериализация и архивы', '#876942'),
     'math_containers': ('Математика и контейнеры', '#576c94'),
 }
+IDR_CLASS_CATEGORIES = {
+    'TDSCompiler': 'script_compiler', 'TDSManager': 'script_compiler',
+    'TDSTypeString': 'script_compiler', 'TX64_Commands': 'script_compiler',
+    'TXPHDR': 'render_assets', 'TXPHDRItem': 'render_assets', 'TXPHDRCollection': 'render_assets',
+    'TXWaterItem': 'render_assets', 'TXWaterManager': 'render_assets', 'TXWaterCollection': 'render_assets',
+    'TXMapGenerator': 'world_navigation', 'TXTopology': 'world_navigation',
+    'TXTerrainDataLite': 'world_navigation', 'TXGameObjectsGrid': 'world_navigation',
+    'TXGameManager': 'gameplay', 'TXScenario': 'gameplay', 'TXScenarioList': 'gameplay',
+    'TXEditManager': 'game_ui_tools',
+    'TSynEditKbdHandler': 'rtl_vcl', 'TSynWordWrapPlugin': 'rtl_vcl',
+    'TOSWZipWriter': 'persistence', 'TXLan': 'network',
+}
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -126,8 +140,10 @@ def classify_unit(unit, prior):
         return 'castle'
     if u == 'xairegion':
         return 'ai_region'
-    if u == 'xairegionviewer':
+    if u in {'xairegionviewer', 'xminimap', 'xselectionbrush', 'xarmiesviewer'}:
         return 'game_ui_tools'
+    if u == 'xstretchbrush':
+        return 'gameplay'
     if u in {'xcamera', 'xcameratrack'}:
         return 'camera'
     key = prior.subsystem(unit)
@@ -142,7 +158,7 @@ def semantic_owners(owners, api, registrars, prior):
             va = 0x401000 + int(m[1], 16)
             suffix = re.search(r'_([0-9A-Fa-f]{8})$', m[2])
             if not suffix or int(suffix[1], 16) == va:
-                idr[va] = m[2].split('.')[0]
+                idr[va] = m[2].split('.')
     metadata = {r['address']: r['candidate_units'] for r in read(ROOT / 'decomp/reference/metadata_links.json')['entrypoints']}
     installed = {o['va']: o for o in owners if o.get('name') and 'va' in o}
     records = []
@@ -154,7 +170,8 @@ def semantic_owners(owners, api, registrars, prior):
         bounded.add(va)
         o = installed.get(va, {})
         name = o.get('name') or next(iter(r['names']), '')
-        unit = idr.get(va, '')
+        parts = idr.get(va, [''])
+        unit = parts[0]
         key = classify_unit(unit, prior)
         basis = 'IDR: ' + unit
         if va in api:
@@ -180,12 +197,32 @@ def semantic_owners(owners, api, registrars, prior):
                     if directory.startswith(prefix):
                         key, basis = target, 'исходник: ' + directory
                         break
+            if (key == 'unknown' and not units and re.fullmatch(r'_Unit\d+', unit)
+                    and len(parts) >= 3 and parts[1] in IDR_CLASS_CATEGORIES):
+                key = IDR_CLASS_CATEGORIES[parts[1]]
+                basis = 'IDR: ' + unit + '.' + parts[1]
         for p in r['ranges']:
             records.append((p['start'], p['end'], key, basis, va, name))
     records.sort()
     if any(a[1] > b[0] for a, b in zip(records, records[1:])):
         raise ValueError('Overlapping catalog ownership')
     return records, bounded
+
+
+def opengl_names(blob, image_sha256):
+    report = read(EXP / 'native-index-completion-20261116/regions/report.json')
+    if report['input_sha256']['decomp/game/cossacks.exe'] != image_sha256:
+        raise ValueError('OpenGL name evidence is for a different EXE')
+    names = []
+    for row in report['regions']:
+        if row['kind'] != 'opengl_symbol_name' or row['status'] != 'evidenced':
+            continue
+        lo, hi, name = row['file_start'], row['file_end'], row['evidence']['name']
+        if (not 0 <= lo < hi <= len(blob) or (names and names[-1][1] > lo)
+                or blob[lo:hi] != name.encode('ascii') + b'\0'):
+            raise ValueError(f'Invalid OpenGL name interval at file offset {lo:#x}')
+        names.append((lo, hi, name))
+    return names
 
 
 def produce(physical, output, snapshot=None):
@@ -197,8 +234,11 @@ def produce(physical, output, snapshot=None):
     prior = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(prior)
     sections = summary['sections']
-    api, evidence, registrars, sites, literals = api_bindings(sections, (ROOT/'decomp/game/cossacks.exe').read_bytes())
+    blob = (ROOT/'decomp/game/cossacks.exe').read_bytes()
+    api, evidence, registrars, sites, literals = api_bindings(sections, blob)
     literal_starts = [a for a,_ in literals]
+    gl_names = opengl_names(blob, summary['binary_sha256'])
+    gl_starts = [a for a, _, _ in gl_names]
     records, bounded = semantic_owners(owners, api, registrars, prior)
     starts = [r[0] for r in records]
     totals = defaultdict(Counter)
@@ -230,6 +270,7 @@ def produce(physical, output, snapshot=None):
                     elif i+1 < len(starts):
                         end = min(end,cursor+starts[i+1]-va)
                 kind, status = r['physical_kind'], r['source_availability']
+                segment_kind = kind
                 signature = False
                 if va is not None:
                     i = bisect.bisect_right(literal_starts,va)-1
@@ -242,6 +283,7 @@ def produce(physical, output, snapshot=None):
                     if owner is not None:
                         raise ValueError('API declaration overlaps a function')
                     key, basis = 'data', 'Engine API: строка декларации из вызова регистрации'
+                    segment_kind = 'api_declaration'
                 elif status == 'source_owned_data' or kind in physical_data:
                     key, basis = 'data', kind if status != 'source_owned_data' else 'source-data.json'
                 elif kind == 'delphi_string_candidates':
@@ -253,6 +295,15 @@ def produce(physical, output, snapshot=None):
                         key, basis = r['system_hint'], 'подсказка описи по функции или принятой партии'
                     else:
                         basis = 'нет установленного назначения'
+                    if owner is None and kind == 'executable_unresolved':
+                        i = bisect.bisect_right(gl_starts, cursor) - 1
+                        if i >= 0 and cursor < gl_names[i][1]:
+                            _, stop, name = gl_names[i]
+                            end = min(end, stop)
+                            key, basis = 'data', 'opengl32.dll!wglGetProcAddress'
+                            segment_kind = 'opengl_symbol_name'
+                        elif i + 1 < len(gl_starts):
+                            end = min(end, gl_starts[i + 1])
                 length = end-cursor
                 credit = length if status in {'installed_pascal','source_owned_data'} else 0
                 totals[key]['bytes'] += length
@@ -261,7 +312,6 @@ def produce(physical, output, snapshot=None):
                     api_bytes[owner] += length
                 writer.writerow([hex(cursor),hex(end),length,hex(va) if va is not None else '',r['section'],SCHEMA[key][0],
                                  basis,credit,kind,status,r['system_hint'],r['attribution_tier'],hex(owner) if owner else '',name])
-                segment_kind = 'api_declaration' if signature else kind
                 for b in range(cursor//bucket,(end-1)//bucket+1):
                     span = min(end,(b+1)*bucket)-max(cursor,b*bucket)
                     bins[b][key] += span
