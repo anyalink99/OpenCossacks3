@@ -1,0 +1,58 @@
+{
+  "bodies": [
+    {
+      "symbol": "GLSilhouette.TConnectivity.CreateSilhouette",
+      "compiled_va": 4590052,
+      "va": 5004856,
+      "size": 620,
+      "carrier": "glscene-scene-svn-2004-06-30-GLObjects",
+      "cls": "TConnectivity",
+      "vmt": 5004236,
+      "compiled_vmt": 4589432,
+      "width": 36,
+      "style": "vmt",
+      "slot": 8,
+      "native_bound": 5005476,
+      "native_chunks": [],
+      "native_sha256": "140a7541f88cda350404c1f558ae447d9799c962ae22d909850f52f50dca81c7",
+      "source_path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLSilhouette.pas",
+      "declaration": "procedure TConnectivity.CreateSilhouette("
+    },
+    {
+      "symbol": "VectorLists.TByteList.Assign",
+      "compiled_va": 4355024,
+      "va": 4892744,
+      "size": 63,
+      "carrier": "glscene-scene-svn-2004-06-30-GLObjects",
+      "cls": "TByteList",
+      "vmt": 4886336,
+      "compiled_vmt": 4351888,
+      "width": 40,
+      "style": "vmt",
+      "slot": 8,
+      "native_bound": 4892807,
+      "native_chunks": [],
+      "native_sha256": "9a97b51b7e38b7c860b89614c98c8d9e86fcd2bb8062af5904d01b7fedfc237c",
+      "source_path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/VectorLists.pas",
+      "declaration": "procedure TByteList.Assign(Src : TPersistent);"
+    },
+    {
+      "symbol": "GLSilhouette.TConnectivity.GetEdgeCount",
+      "compiled_va": 4590676,
+      "va": 5005480,
+      "size": 14,
+      "carrier": "glscene-scene-svn-2004-06-30-GLObjects",
+      "cls": "TConnectivity",
+      "vmt": 5004236,
+      "compiled_vmt": 4589432,
+      "width": 36,
+      "style": "vmt",
+      "slot": 0,
+      "native_bound": 5005494,
+      "native_chunks": [],
+      "native_sha256": "e4cbbc606b3a15b060ef748cdfdfc7c896921f432077a6f4778040ff60c35a57",
+      "source_path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLSilhouette.pas",
+      "declaration": "function TConnectivity.GetEdgeCount: integer;"
+    }
+  ]
+}

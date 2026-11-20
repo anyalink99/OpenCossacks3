@@ -177,6 +177,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json": "decomp/experiments/glscene-silhouette-and-byte-list-20261120/verify.py",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json": "decomp/experiments/glscene-vector-list-assignment-20261120/verify.py",
     "decomp/experiments/graphics-dpi-20261118/proof.json": "decomp/experiments/graphics-dpi-20261118/verify.py",
     "decomp/experiments/graphics-format-storage-20261119/proof.json": "decomp/experiments/graphics-format-storage-20261119/verify.py",
@@ -777,6 +778,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
+    "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
     "decomp/experiments/graphics-dpi-20261118/proof.json",
     "decomp/experiments/graphics-format-storage-20261119/proof.json",
@@ -64844,6 +64846,20 @@
       "va": 4892676
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
+        "recovered/project.json:set588"
+      ],
+      "ranges": [
+        [
+          4892744,
+          4892807
+        ]
+      ],
+      "va": 4892744
+    },
+    {
       "indexed_ranges": [
         [
           4892852,
@@ -69666,6 +69682,34 @@
         ]
       ],
       "va": 5004788
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
+        "recovered/project.json:set588"
+      ],
+      "ranges": [
+        [
+          5004856,
+          5005476
+        ]
+      ],
+      "va": 5004856
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
+        "recovered/project.json:set588"
+      ],
+      "ranges": [
+        [
+          5005480,
+          5005494
+        ]
+      ],
+      "va": 5005480
     },
     {
       "indexed_ranges": [
@@ -245124,10 +245168,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.413004152462015,
-    "full_proved_bytes": 1346141,
+    "full_proved_bytes": 1346838,
     "indexed_bytes": 1211282,
-    "outside_index_bytes": 134859,
-    "unique_bodies": 13236,
+    "outside_index_bytes": 135556,
+    "unique_bodies": 13239,
     "unique_indexed_bodies": 11776
   }
 }

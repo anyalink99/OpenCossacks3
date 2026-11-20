@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Восстановлены построение силуэта, получение числа рёбер и присваивание списка байтов GLScene [Доказательства](../decomp/experiments/glscene-silhouette-and-byte-list-20261120/README.md).
+
 20 ноября 2026. Восстановлены деструкторы шрифта, пера и кисти по VMT и проверенным инициализаторам кэшей Graphics [Доказательства](../decomp/experiments/vcl-graphics-resource-destruction-20261120/README.md).
 
 20 ноября 2026. Восстановлены методы отрисовки и измерения шрифтов, наборы символов подсветки и настройки поиска SynEdit [Доказательства](../decomp/experiments/synedit-font-and-highlighter-data-20261120/README.md).
