@@ -146,3 +146,47 @@ python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_init_omf.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
 ```
+
+## Сверка `deflateInit2_` и `inflateInit2_` до линковки
+
+Проба использует тот же `bcc32.exe` и исходный профиль `-3 -a4 -pr -O -r- -k- -d`.
+Тела извлечены из `DEFLATE.OBJ` и `INFLATE.OBJ` по `PUBDEF` и `LEDATA`.
+Выравнивающие `nop` после `ret` учтены отдельно. Все выпуски получены с `-c`.
+
+**Правки исходников.** На исходном профиле публичная версия даёт 699 и 332 байта,
+Indy — 680 и 286. С теми же флагами ранее восстановленные правки C дают 680 и 286
+байт. В `deflateInit2_` Indy проверяет оба callback и возвращает `Z_MEM_ERROR`, если
+один отсутствует. При ошибке выделения рабочих буферов сообщение ссылается на
+строку из одного пробела. В `inflateInit2_` Indy вызывает переданный аллокатор,
+убрав автоустановку `zcalloc`, `zcfree` и обнуление `opaque` в этой ветке.
+Эти наблюдения воспроизведены изменениями из `compare_bc50_source.adapt`.
+
+**Флаги компилятора.** При неизменных адаптированных C-исходниках `-a1` вместо `-a4`
+воспроизводит размеры и смещения полей `deflate_state` из Indy. В частности,
+`sizeof(deflate_state)` меняется с `0x16b8` на `0x16b1`, `w_size` с `+0x20` на `+0x1e`,
+а `lit_bufsize` с `+0x1690` на `+0x168b`. `-OS` воспроизводит порядок независимых
+инструкций в обоих телах. Например, в `inflateInit2_` вызов аллокатора получает
+те же аргументы, а `test eax,eax` выполняется перед записью `state`, как в Indy.
+[Руководство Borland C++ 5, раздел Pentium instruction scheduling](https://www.bitsavers.org/pdf/borland/borland_C%2B%2B/Borland_C%2B%2B_Version_5_Users_Guide_1997.pdf)
+
+| Адаптированная сборка | Отличающихся байтов `deflateInit2_` | Отличающихся байтов `inflateInit2_` |
+| --- | ---: | ---: |
+| Исходный профиль | 241 | 51 |
+| `-a1` вместо `-a4` | 224 | 51 |
+| Добавлен `-OS` | 34 | 3 |
+| `-a1` и `-OS` | 2 | 3 |
+
+На последнем профиле оба тела совпадают после проверки адресных полей по цели.
+Все пять отличающихся сырых байтов лежат в относительных смещениях вызовов
+`deflateEnd`, `deflateReset`, `inflateEnd` и `inflateReset`. Цели подтверждены
+по `PUBDEF`. `FIXUPP` указывает на те же строки, `adler32` и `inflate_blocks_new`.
+Внутренние переходы проверены побайтово. Вне этих двух тел обёртка `deflateInit_`
+по-прежнему занимает 49 вместо 51 байта. Историческая строка сборки и совпадение
+целых `.obj` не установлены.
+[Спецификация OMF, раздел FIXUPP](https://refspecs.linuxfoundation.org/elf/TIS1.1.pdf)
+
+[Отчёт с инструкциями, целями и флагами](init2-omf-comparison.json)
+
+```powershell
+python tools/recovery.py run --claim CLAIM -- python decomp/experiments/zlib-104/compare_init2_omf.py ZLIB_ARCHIVE BC50_ZIP INDY_ZIP
+```
