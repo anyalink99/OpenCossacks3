@@ -510,6 +510,7 @@
     "decomp/experiments/vcl-grid-storage-and-destruction-20261120/proof.json": "decomp/experiments/vcl-grid-storage-and-destruction-20261120/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json": "decomp/experiments/vcl-help-clipboard-20261120/verify.py",
+    "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json": "decomp/experiments/vcl-help-list-and-mask-20261120/verify.py",
     "decomp/experiments/vcl-help-manager-20261120/proof.json": "decomp/experiments/vcl-help-manager-20261120/verify.py",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json": "decomp/experiments/vcl-ime-edit-20261119/verify.py",
     "decomp/experiments/vcl-item-objects-20261120/proof.json": "decomp/experiments/vcl-item-objects-20261120/verify.py",
@@ -1111,6 +1112,7 @@
     "decomp/experiments/vcl-grid-storage-and-destruction-20261120/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json",
+    "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
     "decomp/experiments/vcl-help-manager-20261120/proof.json",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json",
     "decomp/experiments/vcl-item-objects-20261120/proof.json",
@@ -20467,6 +20469,25 @@
     {
       "indexed_ranges": [
         [
+          4437560,
+          4437623
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
+        "recovered/project.json:set589"
+      ],
+      "ranges": [
+        [
+          4437560,
+          4437623
+        ]
+      ],
+      "va": 4437560
+    },
+    {
+      "indexed_ranges": [
+        [
           4437624,
           4437669
         ]
@@ -20609,6 +20630,20 @@
         ]
       ],
       "va": 4439704
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
+        "recovered/project.json:set589"
+      ],
+      "ranges": [
+        [
+          4439844,
+          4439926
+        ]
+      ],
+      "va": 4439844
     },
     {
       "indexed_ranges": [
@@ -20841,6 +20876,20 @@
         ]
       ],
       "va": 4446036
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
+        "recovered/project.json:set589"
+      ],
+      "ranges": [
+        [
+          4446064,
+          4446096
+        ]
+      ],
+      "va": 4446064
     },
     {
       "indexed_ranges": [
@@ -25271,6 +25320,25 @@
         ]
       ],
       "va": 4505640
+    },
+    {
+      "indexed_ranges": [
+        [
+          4505740,
+          4505746
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
+        "recovered/project.json:set589"
+      ],
+      "ranges": [
+        [
+          4505740,
+          4505746
+        ]
+      ],
+      "va": 4505740
     },
     {
       "indexed_ranges": [],
@@ -100481,6 +100549,25 @@
         ]
       ],
       "va": 6180252
+    },
+    {
+      "indexed_ranges": [
+        [
+          6180376,
+          6180408
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
+        "recovered/project.json:set589"
+      ],
+      "ranges": [
+        [
+          6180376,
+          6180408
+        ]
+      ],
+      "va": 6180376
     },
     {
       "indexed_ranges": [
@@ -245167,11 +245254,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.413004152462015,
-    "full_proved_bytes": 1346838,
-    "indexed_bytes": 1211282,
-    "outside_index_bytes": 135556,
-    "unique_bodies": 13239,
-    "unique_indexed_bodies": 11776
+    "byte_percentage": 40.41637389907709,
+    "full_proved_bytes": 1347053,
+    "indexed_bytes": 1211383,
+    "outside_index_bytes": 135670,
+    "unique_bodies": 13244,
+    "unique_indexed_bodies": 11779
   }
 }
