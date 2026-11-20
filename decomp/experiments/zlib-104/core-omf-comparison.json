@@ -1,0 +1,7567 @@
+{
+  "bc50_archive_sha256": "4b11deed8d1266c26744fc38047d68a00a1b6607549a92285deea336e70b7745",
+  "compiler_sha256": "30740914bef525244166b5920cb404f27b3f7ef875c091f1088d8b47ac491ee5",
+  "edited_source_sha256": {
+    "deflate.c": "6563b93cbde0061fc59aa02af805e894652b8e158dfe36ad2b308fb808c4b1bc",
+    "inflate.c": "cf632180b0b7ed0afde9a71423b29a04e66518f6b5c603698bddb6b1166bd5c1",
+    "zutil.h": "678c8f227366fc4b1f8c44db77fd61ac1108443d8320fd4417ea915365d745e9"
+  },
+  "flags": [
+    "-3",
+    "-a1",
+    "-pr",
+    "-O",
+    "-r-",
+    "-k-",
+    "-d",
+    "-OS"
+  ],
+  "indy_archive_sha256": "459e8b7c6df3adb208c222452e455c63b0f4c2cc0927414f03a4561ef171658d",
+  "modules": {
+    "adler32": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 6,
+        "8b": 1,
+        "90": 1,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "a0": 1
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [],
+      "changed_record_tags": [
+        "88"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 6,
+        "8b": 1,
+        "90": 1,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "a0": 1
+      },
+      "indy_segments": [],
+      "indy_sha256": "3942fc360536ddbe8ffe00bb5b485b731fd4bc8782f83dd9947c36cea95075c2",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": true,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 0,
+          "built_size": 567,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 0,
+          "indy_size": 567,
+          "spans": {
+            "@adler32": {
+              "built": [
+                0,
+                567
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                567
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        }
+      }
+    },
+    "deflate": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "8c": 1,
+        "90": 9,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 8,
+        "a0": 8
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [
+        "@deflateCopy",
+        "@deflateInit2_",
+        "@deflateParams",
+        "@deflateReset",
+        "@deflateSetDictionary"
+      ],
+      "changed_record_tags": [
+        "88",
+        "90",
+        "98",
+        "9d",
+        "a0"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "8c": 1,
+        "90": 9,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 8,
+        "a0": 8
+      },
+      "indy_segments": [],
+      "indy_sha256": "c2adbf5dd417d6f5c9abb2cc87aa9fec2aecab20847b2261f24c63ed66478181",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": false,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 10,
+          "built_size": 184,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 10,
+          "indy_size": 184,
+          "spans": {
+            "_deflate_copyright": {
+              "built": [
+                0,
+                184
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 10,
+              "delta_bytes_after_padding": 10,
+              "delta_fields": [
+                [
+                  61,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      4696
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      4656
+                    ]
+                  ]
+                ],
+                [
+                  73,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5084
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5044
+                    ]
+                  ]
+                ],
+                [
+                  85,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5084
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5044
+                    ]
+                  ]
+                ],
+                [
+                  97,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5084
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5044
+                    ]
+                  ]
+                ],
+                [
+                  109,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5940
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5899
+                    ]
+                  ]
+                ],
+                [
+                  121,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5940
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5899
+                    ]
+                  ]
+                ],
+                [
+                  133,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5940
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5899
+                    ]
+                  ]
+                ],
+                [
+                  145,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5940
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5899
+                    ]
+                  ]
+                ],
+                [
+                  157,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5940
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5899
+                    ]
+                  ]
+                ],
+                [
+                  169,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5940
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      5899
+                    ]
+                  ]
+                ]
+              ],
+              "first_other_deltas": [
+                61,
+                73,
+                85,
+                97,
+                109,
+                121,
+                133,
+                145,
+                157,
+                169
+              ],
+              "indy": [
+                0,
+                184
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 10,
+              "result": "different"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 40,
+          "built_size": 6991,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 40,
+          "indy_size": 7032,
+          "spans": {
+            "@deflate": {
+              "built": [
+                1904,
+                2796
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 144,
+              "delta_fields": [
+                [
+                  750,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memset",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  751,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memset",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                45,
+                121,
+                150,
+                321,
+                349,
+                370,
+                398,
+                425,
+                471,
+                513,
+                543,
+                560
+              ],
+              "indy": [
+                1924,
+                2820
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 144,
+              "result": "different"
+            },
+            "@deflateCopy": {
+              "built": [
+                3014,
+                6991
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 3683,
+              "delta_fields": [
+                [
+                  161,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@adler32",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  163,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@adler32",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  186,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  191,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  277,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memset",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  286,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memset",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  300,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      55
+                    ]
+                  ]
+                ],
+                [
+                  309,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      55
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  323,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      53
+                    ]
+                  ]
+                ],
+                [
+                  332,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      53
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  346,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      57
+                    ]
+                  ]
+                ],
+                [
+                  355,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      57
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  372,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      59
+                    ]
+                  ]
+                ],
+                [
+                  381,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      59
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1273,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1286,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1852,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1866,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1957,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1971,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2322,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2336,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2625,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2639,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2705,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2719,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2812,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2826,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3319,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3334,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3568,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3583,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3657,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3672,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3714,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3729,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3833,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3848,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_tally",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3904,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3919,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@_tr_flush_block",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81
+              ],
+              "indy": [
+                3040,
+                7032
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 3683,
+              "result": "different"
+            },
+            "@deflateEnd": {
+              "built": [
+                2796,
+                3014
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                2820,
+                3040
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 0,
+              "result": "padding only"
+            },
+            "@deflateInit2_": {
+              "built": [
+                49,
+                729
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 2,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                52,
+                732
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "address fields only"
+            },
+            "@deflateInit_": {
+              "built": [
+                0,
+                49
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 27,
+              "delta_fields": [
+                [
+                  39,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@deflateInit2_"
+                    ]
+                  ]
+                ],
+                [
+                  41,
+                  [
+                    "call",
+                    [
+                      "@deflateInit2_"
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                21,
+                22,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                32,
+                33,
+                34
+              ],
+              "indy": [
+                0,
+                52
+              ],
+              "indy_trailing_nops": 1,
+              "other_delta_bytes": 27,
+              "result": "different"
+            },
+            "@deflateParams": {
+              "built": [
+                1357,
+                1904
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 217,
+              "delta_fields": [
+                [
+                  442,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  449,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                309,
+                310,
+                311,
+                312,
+                313,
+                314,
+                315,
+                316,
+                317,
+                318,
+                319,
+                323
+              ],
+              "indy": [
+                1368,
+                1924
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 216,
+              "result": "different"
+            },
+            "@deflateReset": {
+              "built": [
+                1159,
+                1357
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 1,
+              "delta_fields": [],
+              "first_other_deltas": [
+                189
+              ],
+              "indy": [
+                1168,
+                1368
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 1,
+              "result": "different"
+            },
+            "@deflateSetDictionary": {
+              "built": [
+                729,
+                1159
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 258,
+              "delta_fields": [
+                [
+                  184,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  187,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                68,
+                117,
+                168,
+                169,
+                172,
+                173,
+                174,
+                175,
+                176,
+                177,
+                178,
+                179
+              ],
+              "indy": [
+                732,
+                1168
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 258,
+              "result": "different"
+            }
+          }
+        }
+      }
+    },
+    "infblock": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 17,
+        "8b": 1,
+        "8c": 1,
+        "90": 5,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 6,
+        "a0": 7
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [
+        "@inflate_blocks",
+        "@inflate_blocks_free",
+        "@inflate_blocks_new",
+        "@inflate_set_dictionary"
+      ],
+      "changed_record_tags": [
+        "88",
+        "90",
+        "98",
+        "9d",
+        "a0"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 17,
+        "8b": 1,
+        "8c": 1,
+        "90": 5,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 6,
+        "a0": 7
+      },
+      "indy_segments": [],
+      "indy_sha256": "4f389dac9dc782750634b8d44ed61ff5686f12768966e209a05592b7e3dc0e6b",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": false,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 0,
+          "built_size": 188,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 0,
+          "indy_size": 188,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                188
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                188
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 60,
+          "built_size": 5289,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 60,
+          "indy_size": 5310,
+          "spans": {
+            "@inflate_blocks": {
+              "built": [
+                373,
+                5153
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 11,
+              "delta_bytes_after_padding": 4151,
+              "delta_fields": [
+                [
+                  130,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      784
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      782
+                    ]
+                  ]
+                ],
+                [
+                  134,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1157
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1155
+                    ]
+                  ]
+                ],
+                [
+                  138,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1750
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1745
+                    ]
+                  ]
+                ],
+                [
+                  142,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2480
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2475
+                    ]
+                  ]
+                ],
+                [
+                  146,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      3515
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      3509
+                    ]
+                  ]
+                ],
+                [
+                  150,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4011
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4002
+                    ]
+                  ]
+                ],
+                [
+                  154,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4314
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4305
+                    ]
+                  ]
+                ],
+                [
+                  158,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4501
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4492
+                    ]
+                  ]
+                ],
+                [
+                  162,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4598
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      4589
+                    ]
+                  ]
+                ],
+                [
+                  475,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes_new",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  477,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes_new",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  582,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  584,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  681,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid block type"
+                    ]
+                  ]
+                ],
+                [
+                  683,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid block type"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  773,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  775,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  888,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  890,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  986,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid stored block lengths"
+                    ]
+                  ]
+                ],
+                [
+                  988,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid stored block lengths"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1078,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1080,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1242,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1244,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1370,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1372,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1589,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1591,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1663,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1668,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1851,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1856,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1967,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "too many length or distance symbols"
+                    ]
+                  ]
+                ],
+                [
+                  1972,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "too many length or distance symbols"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2059,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2064,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2233,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2238,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2380,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2385,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2445,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2450,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2513,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2518,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2573,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_bits",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2579,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_bits",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2692,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2698,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2842,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2848,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2908,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2914,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3144,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3150,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3227,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3233,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3342,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid bit length repeat"
+                    ]
+                  ]
+                ],
+                [
+                  3348,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid bit length repeat"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3434,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3440,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3566,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3572,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3659,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_dynamic",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3666,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_dynamic",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3778,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3785,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3808,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes_new",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3817,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes_new",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3829,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3838,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3842,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3851,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3934,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3943,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4082,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4091,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4105,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4114,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4131,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes_free",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4140,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_codes_free",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4146,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4155,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4161,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4170,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_trees_free",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4327,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4336,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4474,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4483,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4580,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4589,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4677,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4686,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  4771,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  4780,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                115,
+                130,
+                134,
+                138,
+                142,
+                146,
+                150,
+                154,
+                158,
+                162,
+                277,
+                365
+              ],
+              "indy": [
+                376,
+                5168
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 4149,
+              "result": "different"
+            },
+            "@inflate_blocks_free": {
+              "built": [
+                5153,
+                5226
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 1,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                5168,
+                5244
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 0,
+              "result": "address fields and padding only"
+            },
+            "@inflate_blocks_new": {
+              "built": [
+                205,
+                373
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 1,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                208,
+                376
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "address fields only"
+            },
+            "@inflate_blocks_reset": {
+              "built": [
+                0,
+                205
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                208
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 0,
+              "result": "padding only"
+            },
+            "@inflate_set_dictionary": {
+              "built": [
+                5226,
+                5289
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 44,
+              "delta_fields": [
+                [
+                  30,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  33,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "indy": [
+                5244,
+                5310
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 44,
+              "result": "different"
+            }
+          }
+        }
+      }
+    },
+    "infcodes": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 18,
+        "8b": 1,
+        "8c": 1,
+        "90": 3,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 4,
+        "a0": 5
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [
+        "@inflate_codes",
+        "@inflate_codes_free"
+      ],
+      "changed_record_tags": [
+        "88",
+        "90",
+        "98",
+        "9d",
+        "a0"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 18,
+        "8b": 1,
+        "8c": 1,
+        "90": 3,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 4,
+        "a0": 5
+      },
+      "indy_segments": [],
+      "indy_sha256": "e50f518734a67906b995bd1823196a2477073661834cdb4df10efa56fc095976",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": false,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 0,
+          "built_size": 52,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 0,
+          "indy_size": 52,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                52
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                52
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 33,
+          "built_size": 3409,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 33,
+          "indy_size": 3418,
+          "spans": {
+            "@inflate_codes": {
+              "built": [
+                98,
+                3379
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 11,
+              "delta_bytes_after_padding": 2962,
+              "delta_fields": [
+                [
+                  140,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      483
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      480
+                    ]
+                  ]
+                ],
+                [
+                  144,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      989
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      986
+                    ]
+                  ]
+                ],
+                [
+                  148,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1243
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1240
+                    ]
+                  ]
+                ],
+                [
+                  152,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1691
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1688
+                    ]
+                  ]
+                ],
+                [
+                  156,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1915
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      1912
+                    ]
+                  ]
+                ],
+                [
+                  160,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2424
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2419
+                    ]
+                  ]
+                ],
+                [
+                  164,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2811
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2806
+                    ]
+                  ]
+                ],
+                [
+                  168,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2999
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      2994
+                    ]
+                  ]
+                ],
+                [
+                  172,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      3096
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "within span",
+                      3091
+                    ]
+                  ]
+                ],
+                [
+                  309,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_fast",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  312,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_fast",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  600,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  603,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  670,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  673,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  885,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid literal/length code"
+                    ]
+                  ]
+                ],
+                [
+                  888,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid literal/length code"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  977,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  980,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1106,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1109,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1173,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1176,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1360,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1363,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1430,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1433,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1587,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid distance code"
+                    ]
+                  ]
+                ],
+                [
+                  1590,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "invalid distance code"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1679,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1682,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1808,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1811,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1875,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1878,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_inflate_mask",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2105,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2110,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2324,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2329,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2538,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2543,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2757,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2762,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2828,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2833,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  2975,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  2980,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3082,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3087,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3179,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3184,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  3273,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  3278,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "@inflate_flush",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                125,
+                140,
+                144,
+                148,
+                152,
+                156,
+                160,
+                164,
+                168,
+                172,
+                186,
+                197
+              ],
+              "indy": [
+                100,
+                3388
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 2960,
+              "result": "different"
+            },
+            "@inflate_codes_free": {
+              "built": [
+                3379,
+                3409
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                3388,
+                3418
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            },
+            "@inflate_codes_new": {
+              "built": [
+                0,
+                98
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                100
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 0,
+              "result": "padding only"
+            }
+          }
+        }
+      }
+    },
+    "inffast": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 18,
+        "8b": 1,
+        "8c": 1,
+        "90": 1,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 1,
+        "a0": 3
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [],
+      "changed_record_tags": [
+        "88"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 18,
+        "8b": 1,
+        "8c": 1,
+        "90": 1,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 1,
+        "a0": 3
+      },
+      "indy_segments": [],
+      "indy_sha256": "79bda0a10e76a40c03b88bbff3bf07485547559b417a71d2a70a7b0e6d0bc67e",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": true,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 0,
+          "built_size": 52,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 0,
+          "indy_size": 52,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                52
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                52
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 8,
+          "built_size": 1174,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 8,
+          "indy_size": 1174,
+          "spans": {
+            "@inflate_fast": {
+              "built": [
+                0,
+                1174
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                1174
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        }
+      }
+    },
+    "inflate": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "8c": 1,
+        "90": 7,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 3,
+        "a0": 4
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [
+        "@inflate",
+        "@inflateEnd",
+        "@inflateInit2_",
+        "@inflateInit_",
+        "@inflateSetDictionary",
+        "@inflateSync"
+      ],
+      "changed_record_tags": [
+        "88",
+        "90",
+        "98",
+        "9d",
+        "a0"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "8c": 1,
+        "90": 7,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 3,
+        "a0": 4
+      },
+      "indy_segments": [],
+      "indy_sha256": "36ff88ac18fc6a996fb496821c43f13fdc1e196799a6dd255c0908e0ede608c6",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": false,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 0,
+          "built_size": 116,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 0,
+          "indy_size": 116,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                116
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                116
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 29,
+          "built_size": 2401,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 29,
+          "indy_size": 2412,
+          "spans": {
+            "@inflate": {
+              "built": [
+                533,
+                1885
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 16,
+              "delta_bytes_after_padding": 16,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                544,
+                1896
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "address fields only"
+            },
+            "@inflateEnd": {
+              "built": [
+                105,
+                207
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                108,
+                212
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 0,
+              "result": "padding only"
+            },
+            "@inflateInit2_": {
+              "built": [
+                207,
+                493
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 3,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                212,
+                500
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 0,
+              "result": "address fields and padding only"
+            },
+            "@inflateInit_": {
+              "built": [
+                493,
+                533
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 22,
+              "delta_fields": [
+                [
+                  32,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@inflateInit2_"
+                    ]
+                  ]
+                ],
+                [
+                  33,
+                  [
+                    "call",
+                    [
+                      "@inflateInit2_"
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                27,
+                28,
+                29
+              ],
+              "indy": [
+                500,
+                544
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 22,
+              "result": "different"
+            },
+            "@inflateReset": {
+              "built": [
+                0,
+                105
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                108
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 0,
+              "result": "padding only"
+            },
+            "@inflateSetDictionary": {
+              "built": [
+                1885,
+                2081
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                1896,
+                2092
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            },
+            "@inflateSync": {
+              "built": [
+                2081,
+                2401
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 1,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                2092,
+                2412
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "address fields only"
+            }
+          }
+        }
+      }
+    },
+    "inftrees": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "90": 5,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 2,
+        "a0": 4,
+        "a2": 1
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [
+        "@inflate_trees_bits",
+        "@inflate_trees_dynamic",
+        "@inflate_trees_free"
+      ],
+      "changed_record_tags": [
+        "88",
+        "90",
+        "98",
+        "9d",
+        "a0"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "90": 5,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 2,
+        "a0": 4,
+        "a2": 1
+      },
+      "indy_segments": [],
+      "indy_sha256": "e0006701843bca65a7809bf3146a3f53adcf5c4298450b4339f96a4d4bc8ec2e",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": false,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 4256,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 4256,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                4256
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                4256
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 0,
+          "built_size": 684,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 0,
+          "indy_size": 684,
+          "spans": {
+            "_inflate_copyright": {
+              "built": [
+                0,
+                684
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                684
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 28,
+          "built_size": 2307,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 28,
+          "indy_size": 2441,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                1359
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 1132,
+              "delta_fields": [
+                [
+                  893,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ]
+                ],
+                [
+                  960,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                5,
+                21,
+                220,
+                235,
+                261,
+                268,
+                269,
+                270,
+                271,
+                272,
+                273,
+                274
+              ],
+              "indy": [
+                0,
+                1428
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 1132,
+              "result": "different"
+            },
+            "@inflate_trees_bits": {
+              "built": [
+                1359,
+                1471
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 90,
+              "delta_fields": [
+                [
+                  61,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "oversubscribed dynamic bit lengths tree"
+                    ]
+                  ]
+                ],
+                [
+                  64,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "oversubscribed dynamic bit lengths tree"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  82,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ]
+                ],
+                [
+                  85,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  92,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "incomplete dynamic bit lengths tree"
+                    ]
+                  ]
+                ],
+                [
+                  95,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "incomplete dynamic bit lengths tree"
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                19,
+                20,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                32,
+                33
+              ],
+              "indy": [
+                1428,
+                1544
+              ],
+              "indy_trailing_nops": 1,
+              "other_delta_bytes": 90,
+              "result": "different"
+            },
+            "@inflate_trees_dynamic": {
+              "built": [
+                1471,
+                1768
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 265,
+              "delta_fields": [
+                [
+                  69,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "oversubscribed literal/length tree"
+                    ]
+                  ]
+                ],
+                [
+                  72,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "oversubscribed literal/length tree"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  90,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ]
+                ],
+                [
+                  93,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  100,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "incomplete literal/length tree"
+                    ]
+                  ]
+                ],
+                [
+                  103,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "incomplete literal/length tree"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  117,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      296
+                    ]
+                  ]
+                ],
+                [
+                  120,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      296
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  122,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      416
+                    ]
+                  ]
+                ],
+                [
+                  125,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      416
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  173,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "oversubscribed literal/length tree"
+                    ]
+                  ]
+                ],
+                [
+                  179,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "oversubscribed literal/length tree"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  194,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ]
+                ],
+                [
+                  200,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  204,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "incomplete literal/length tree"
+                    ]
+                  ]
+                ],
+                [
+                  210,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "literal",
+                      "_DATA",
+                      "incomplete literal/length tree"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  224,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ]
+                ],
+                [
+                  230,
+                  [
+                    "call",
+                    [
+                      "@inflate_trees_free"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  289,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  296,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                25,
+                26,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37
+              ],
+              "indy": [
+                1544,
+                1848
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 265,
+              "result": "different"
+            },
+            "@inflate_trees_fixed": {
+              "built": [
+                1768,
+                2170
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 2,
+              "delta_bytes_after_padding": 390,
+              "delta_fields": [
+                [
+                  44,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      1792
+                    ]
+                  ],
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_TEXT",
+                      1712
+                    ]
+                  ]
+                ],
+                [
+                  203,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4240
+                    ]
+                  ]
+                ],
+                [
+                  212,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      48
+                    ]
+                  ]
+                ],
+                [
+                  217,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      172
+                    ]
+                  ]
+                ],
+                [
+                  222,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4248
+                    ]
+                  ]
+                ],
+                [
+                  227,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4240
+                    ]
+                  ]
+                ],
+                [
+                  247,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4240
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  256,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      48
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  261,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      172
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  266,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4248
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  271,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4240
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  289,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4244
+                    ]
+                  ]
+                ],
+                [
+                  298,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      296
+                    ]
+                  ]
+                ],
+                [
+                  303,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      416
+                    ]
+                  ]
+                ],
+                [
+                  308,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4252
+                    ]
+                  ]
+                ],
+                [
+                  313,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4244
+                    ]
+                  ]
+                ],
+                [
+                  341,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4244
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  344,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      536
+                    ]
+                  ]
+                ],
+                [
+                  350,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      296
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  353,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4240
+                    ]
+                  ]
+                ],
+                [
+                  355,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      416
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  360,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4252
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  365,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4244
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  366,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4244
+                    ]
+                  ]
+                ],
+                [
+                  377,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4248
+                    ]
+                  ]
+                ],
+                [
+                  388,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4252
+                    ]
+                  ]
+                ],
+                [
+                  396,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      536
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  409,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4240
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  419,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4244
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  430,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4248
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  441,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      4252
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                5,
+                27,
+                40,
+                44,
+                45,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56
+              ],
+              "indy": [
+                1848,
+                2304
+              ],
+              "indy_trailing_nops": 1,
+              "other_delta_bytes": 390,
+              "result": "different"
+            },
+            "@inflate_trees_free": {
+              "built": [
+                2170,
+                2307
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                2304,
+                2441
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        }
+      }
+    },
+    "infutil": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 17,
+        "8b": 1,
+        "8c": 1,
+        "90": 2,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 1,
+        "a0": 2
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [],
+      "changed_record_tags": [
+        "88",
+        "98",
+        "9d",
+        "a0"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 17,
+        "8b": 1,
+        "8c": 1,
+        "90": 2,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 1,
+        "a0": 2
+      },
+      "indy_segments": [],
+      "indy_sha256": "244bac579e03b55a550f06306c2c57d6b089289137768fac4b52f1f5f347e24f",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": false,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 0,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 0,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                0
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                0
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 0,
+          "built_size": 68,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 0,
+          "indy_size": 68,
+          "spans": {
+            "_inflate_mask": {
+              "built": [
+                0,
+                68
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                68
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 2,
+          "built_size": 454,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 2,
+          "indy_size": 460,
+          "spans": {
+            "@inflate_flush": {
+              "built": [
+                0,
+                454
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 258,
+              "delta_fields": [
+                [
+                  191,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  194,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  401,
+                  null,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  407,
+                  [
+                    "fixup",
+                    false,
+                    [
+                      5
+                    ],
+                    [
+                      "external",
+                      "_memcpy",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                178,
+                179,
+                182,
+                183,
+                184,
+                185,
+                186,
+                187,
+                188,
+                189,
+                190,
+                191
+              ],
+              "indy": [
+                0,
+                460
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 258,
+              "result": "different"
+            }
+          }
+        }
+      }
+    },
+    "trees": {
+      "built_externals": [],
+      "built_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "90": 5,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 8,
+        "a0": 13,
+        "a2": 1
+      },
+      "built_segments": [],
+      "built_unaligned_code_publics": [
+        "@_tr_align",
+        "@_tr_flush_block",
+        "@_tr_init"
+      ],
+      "changed_record_tags": [
+        "88",
+        "90",
+        "98",
+        "9d",
+        "a0"
+      ],
+      "indy_externals": [],
+      "indy_records": {
+        "80": 1,
+        "88": 14,
+        "8b": 1,
+        "90": 5,
+        "96": 1,
+        "98": 3,
+        "9a": 1,
+        "9d": 8,
+        "a0": 13,
+        "a2": 1
+      },
+      "indy_segments": [],
+      "indy_sha256": "0f7c7cc4c4ad0321bebd3b12e97ed403a4904c6c2b1da05867961c2e5e1c67b2",
+      "indy_unaligned_code_publics": [],
+      "non_comment_records_match": false,
+      "raw_object_match": false,
+      "segments": {
+        "_BSS": {
+          "built_attributes": 169,
+          "built_class": "BSS",
+          "built_fixups": 0,
+          "built_size": 2276,
+          "indy_attributes": 169,
+          "indy_class": "BSS",
+          "indy_fixups": 0,
+          "indy_size": 2276,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                2276
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                2276
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_DATA": {
+          "built_attributes": 169,
+          "built_class": "DATA",
+          "built_fixups": 5,
+          "built_size": 396,
+          "indy_attributes": 169,
+          "indy_class": "DATA",
+          "indy_fixups": 5,
+          "indy_size": 396,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                396
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 0,
+              "delta_fields": [],
+              "first_other_deltas": [],
+              "indy": [
+                0,
+                396
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 0,
+              "result": "identical span"
+            }
+          }
+        },
+        "_TEXT": {
+          "built_attributes": 169,
+          "built_class": "CODE",
+          "built_fixups": 44,
+          "built_size": 11782,
+          "indy_attributes": 169,
+          "indy_class": "CODE",
+          "indy_fixups": 42,
+          "indy_size": 12256,
+          "spans": {
+            "<section start>": {
+              "built": [
+                0,
+                567
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 724,
+              "delta_fields": [
+                [
+                  32,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  39,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2040
+                    ]
+                  ]
+                ],
+                [
+                  40,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2040
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  60,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1784
+                    ]
+                  ]
+                ],
+                [
+                  65,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1784
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  78,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  115,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1783
+                    ]
+                  ]
+                ],
+                [
+                  142,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2156
+                    ]
+                  ]
+                ],
+                [
+                  155,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1783
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  163,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1272
+                    ]
+                  ]
+                ],
+                [
+                  175,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  181,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ]
+                ],
+                [
+                  183,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2156
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  208,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1272
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  236,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2156
+                    ]
+                  ]
+                ],
+                [
+                  255,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1528
+                    ]
+                  ]
+                ],
+                [
+                  273,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ]
+                ],
+                [
+                  300,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  315,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2156
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  343,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ]
+                ],
+                [
+                  354,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1528
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  382,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ]
+                ],
+                [
+                  421,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ]
+                ],
+                [
+                  460,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ]
+                ],
+                [
+                  485,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  488,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  514,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1154
+                    ]
+                  ]
+                ],
+                [
+                  526,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  540,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1152
+                    ]
+                  ]
+                ],
+                [
+                  555,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      392
+                    ]
+                  ]
+                ],
+                [
+                  580,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  634,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  687,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  710,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1154
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  760,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      392
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                2,
+                12,
+                28,
+                29,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38
+              ],
+              "indy": [
+                0,
+                772
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 724,
+              "result": "different"
+            },
+            "@_tr_align": {
+              "built": [
+                7111,
+                8113
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 2,
+              "delta_fields": [],
+              "first_other_deltas": [
+                477,
+                981
+              ],
+              "indy": [
+                7512,
+                8516
+              ],
+              "indy_trailing_nops": 2,
+              "other_delta_bytes": 2,
+              "result": "different"
+            },
+            "@_tr_flush_block": {
+              "built": [
+                8113,
+                8940
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 641,
+              "delta_fields": [
+                [
+                  185,
+                  null,
+                  [
+                    "call",
+                    [
+                      "@_tr_stored_block"
+                    ]
+                  ]
+                ],
+                [
+                  186,
+                  [
+                    "call",
+                    [
+                      "@_tr_stored_block"
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  430,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1152
+                    ]
+                  ]
+                ],
+                [
+                  432,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1152
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  435,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  437,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      0
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                42,
+                59,
+                76,
+                84,
+                85,
+                165,
+                171,
+                172,
+                173,
+                175,
+                176,
+                177
+              ],
+              "indy": [
+                8516,
+                9348
+              ],
+              "indy_trailing_nops": 3,
+              "other_delta_bytes": 641,
+              "result": "different"
+            },
+            "@_tr_init": {
+              "built": [
+                567,
+                6816
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 5910,
+              "delta_fields": [
+                [
+                  5172,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      312
+                    ]
+                  ]
+                ],
+                [
+                  5351,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      330
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  5972,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      312
+                    ]
+                  ]
+                ],
+                [
+                  6115,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      312
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  6140,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      312
+                    ]
+                  ]
+                ]
+              ],
+              "first_other_deltas": [
+                5,
+                6,
+                153,
+                159,
+                160,
+                161,
+                162,
+                163,
+                164,
+                165,
+                166,
+                167
+              ],
+              "indy": [
+                772,
+                7216
+              ],
+              "indy_trailing_nops": 1,
+              "other_delta_bytes": 5910,
+              "result": "different"
+            },
+            "@_tr_stored_block": {
+              "built": [
+                6816,
+                7111
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 1,
+              "delta_fields": [],
+              "first_other_deltas": [
+                285
+              ],
+              "indy": [
+                7216,
+                7512
+              ],
+              "indy_trailing_nops": 1,
+              "other_delta_bytes": 1,
+              "result": "different"
+            },
+            "@_tr_tally": {
+              "built": [
+                8940,
+                11782
+              ],
+              "built_trailing_nops": 0,
+              "common_fixup_sites_delta_bytes": 0,
+              "delta_bytes_after_padding": 2546,
+              "delta_fields": [
+                [
+                  256,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  274,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ]
+                ],
+                [
+                  733,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1784
+                    ]
+                  ]
+                ],
+                [
+                  751,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1784
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1009,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ]
+                ],
+                [
+                  1027,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      0
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1035,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2040
+                    ]
+                  ]
+                ],
+                [
+                  1053,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2040
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1288,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1272
+                    ]
+                  ]
+                ],
+                [
+                  1303,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1528
+                    ]
+                  ]
+                ],
+                [
+                  1306,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1272
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1321,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      1528
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1572,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ]
+                ],
+                [
+                  1590,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_DATA",
+                      116
+                    ]
+                  ],
+                  null
+                ],
+                [
+                  1598,
+                  null,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2156
+                    ]
+                  ]
+                ],
+                [
+                  1616,
+                  [
+                    "fixup",
+                    true,
+                    [
+                      5
+                    ],
+                    [
+                      "section offset",
+                      "_BSS",
+                      2156
+                    ]
+                  ],
+                  null
+                ]
+              ],
+              "first_other_deltas": [
+                2,
+                191,
+                210,
+                252,
+                255,
+                256,
+                257,
+                258,
+                259,
+                260,
+                261,
+                262
+              ],
+              "indy": [
+                9348,
+                12256
+              ],
+              "indy_trailing_nops": 0,
+              "other_delta_bytes": 2546,
+              "result": "different"
+            }
+          }
+        }
+      }
+    }
+  },
+  "zlib_archive_sha256": "0f1f1d1f16bd076253998cb6b6bf98dae1d19171dd2c42c886bc8f6d6bf437bd"
+}
