@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлены проверенные тела удаления выделения и снятия отступа по Shift+Tab. [Доказательства](../decomp/experiments/synedit-shift-tab-and-delete-20261121/README.md).
+
 21 ноября 2026. Добавлены три проверенных Pascal-тела обновления переноса строк SynEdit. [Доказательства](../decomp/experiments/synedit-wordwrap-updates-20261121/README.md).
 
 21 ноября 2026. Добавлены четыре Pascal-тела чтения настроек и текста примера SynEdit с нативными строковыми литералами. [Доказательства](../decomp/experiments/synedit-native-registry-20261121/README.md).

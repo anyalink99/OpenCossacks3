@@ -374,6 +374,7 @@
     "decomp/experiments/synedit-published-accessors-20261119/proof.json": "decomp/experiments/synedit-published-accessors-20261119/verify.py",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json": "decomp/experiments/synedit-selection-deletion-20261120/verify.py",
     "decomp/experiments/synedit-selection-primitives-20261120/proof.json": "decomp/experiments/synedit-selection-primitives-20261120/verify.py",
+    "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json": "decomp/experiments/synedit-shift-tab-and-delete-20261121/verify.py",
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json": "decomp/experiments/synedit-virtual-drawers-and-events-20261120/verify.py",
@@ -1009,6 +1010,7 @@
     "decomp/experiments/synedit-published-accessors-20261119/proof.json",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json",
     "decomp/experiments/synedit-selection-primitives-20261120/proof.json",
+    "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json",
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
@@ -235498,6 +235500,25 @@
     {
       "indexed_ranges": [
         [
+          9132144,
+          9132353
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json",
+        "recovered/project.json:set623"
+      ],
+      "ranges": [
+        [
+          9132144,
+          9132365
+        ]
+      ],
+      "va": 9132144
+    },
+    {
+      "indexed_ranges": [
+        [
           9132368,
           9132486
         ]
@@ -236157,6 +236178,25 @@
         ]
       ],
       "va": 9149408
+    },
+    {
+      "indexed_ranges": [
+        [
+          9152044,
+          9152551
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json",
+        "recovered/project.json:set623"
+      ],
+      "ranges": [
+        [
+          9152044,
+          9152565
+        ]
+      ],
+      "va": 9152044
     },
     {
       "indexed_ranges": [
@@ -250146,11 +250186,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.790982958424,
-    "full_proved_bytes": 1367403,
-    "indexed_bytes": 1222611,
-    "outside_index_bytes": 144792,
-    "unique_bodies": 13534,
-    "unique_indexed_bodies": 11929
+    "byte_percentage": 40.81487145918036,
+    "full_proved_bytes": 1368145,
+    "indexed_bytes": 1223327,
+    "outside_index_bytes": 144818,
+    "unique_bodies": 13536,
+    "unique_indexed_bodies": 11931
   }
 }
