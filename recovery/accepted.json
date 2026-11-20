@@ -363,6 +363,7 @@
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json": "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/verify.py",
     "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json": "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/verify.py",
     "decomp/experiments/synedit-pascal-keyword-dispatch-20261120/proof.json": "decomp/experiments/synedit-pascal-keyword-dispatch-20261120/verify.py",
+    "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json": "decomp/experiments/synedit-pascal-token-dispatch-20261120/verify.py",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json": "decomp/experiments/synedit-published-accessors-20261119/verify.py",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json": "decomp/experiments/synedit-selection-deletion-20261120/verify.py",
@@ -981,6 +982,7 @@
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json",
     "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
     "decomp/experiments/synedit-pascal-keyword-dispatch-20261120/proof.json",
+    "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json",
@@ -236885,6 +236887,34 @@
       "va": 9172252
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9172352,
+          9172387
+        ]
+      ],
+      "va": 9172352
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9172388,
+          9172451
+        ]
+      ],
+      "va": 9172388
+    },
+    {
       "indexed_ranges": [
         [
           9172452,
@@ -236902,6 +236932,34 @@
         ]
       ],
       "va": 9172452
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9172608,
+          9172664
+        ]
+      ],
+      "va": 9172608
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9172664,
+          9172699
+        ]
+      ],
+      "va": 9172664
     },
     {
       "indexed_ranges": [
@@ -236942,6 +237000,20 @@
       "va": 9172736
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9172808,
+          9172866
+        ]
+      ],
+      "va": 9172808
+    },
+    {
       "indexed_ranges": [
         [
           9172868,
@@ -236959,6 +237031,20 @@
         ]
       ],
       "va": 9172868
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9172884,
+          9172924
+        ]
+      ],
+      "va": 9172884
     },
     {
       "indexed_ranges": [
@@ -236979,6 +237065,34 @@
       "va": 9172924
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9172932,
+          9173102
+        ]
+      ],
+      "va": 9172932
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173104,
+          9173146
+        ]
+      ],
+      "va": 9173104
+    },
+    {
       "indexed_ranges": [
         [
           9173148,
@@ -236996,6 +237110,104 @@
         ]
       ],
       "va": 9173148
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173288,
+          9173401
+        ]
+      ],
+      "va": 9173288
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173404,
+          9173433
+        ]
+      ],
+      "va": 9173404
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173436,
+          9173514
+        ]
+      ],
+      "va": 9173436
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173516,
+          9173568
+        ]
+      ],
+      "va": 9173516
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173568,
+          9173644
+        ]
+      ],
+      "va": 9173568
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173644,
+          9173658
+        ]
+      ],
+      "va": 9173644
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-pascal-token-dispatch-20261120/proof.json",
+        "recovered/project.json:set606"
+      ],
+      "ranges": [
+        [
+          9173660,
+          9173712
+        ]
+      ],
+      "va": 9173660
     },
     {
       "indexed_ranges": [],
@@ -248211,10 +248423,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.628834754966036,
-    "full_proved_bytes": 1358043,
+    "full_proved_bytes": 1358956,
     "indexed_bytes": 1217751,
-    "outside_index_bytes": 140292,
-    "unique_bodies": 13423,
+    "outside_index_bytes": 141205,
+    "unique_bodies": 13438,
     "unique_indexed_bodies": 11861
   }
 }
