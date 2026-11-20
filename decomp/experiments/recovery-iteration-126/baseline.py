@@ -61,6 +61,11 @@ def main():
     from pe_cache import compiler_for_build
     sys.path.insert(0, str(ROOT/'tools'))
     from recovery_pe_index import load_indexed_pe
+    input_reads_script = HERE.parent/'canonical-input-audit-20261120'/'input_reads.py'
+    sys.path.insert(0,str(input_reads_script.parent))
+    from input_reads import SourceReads, scoped_builder
+    original_source_reads = backend.inputs.source_inventory
+    original_build = fixed_image_cached.build_project
     original_functions = backend.functions
     store_type = backend.Store
     from _c3_validation54.store import ENC
@@ -162,6 +167,7 @@ def main():
     added_inputs[pe_cache_script.relative_to(ROOT).as_posix()] = SHA(pe_cache_script.read_bytes())
     index_script = ROOT/'tools/recovery_pe_index.py'
     added_inputs[index_script.relative_to(ROOT).as_posix()] = SHA(index_script.read_bytes())
+    added_inputs[input_reads_script.relative_to(ROOT).as_posix()] = SHA(input_reads_script.read_bytes())
 
     def functions(ctx=None):
         return build_function(
@@ -173,6 +179,8 @@ def main():
     origin = time.perf_counter()
     backend.Store = LeafStore
     backend.functions = functions
+    fixed_image_cached.build_project = scoped_builder(backend,original_build)
+    backend.inputs.source_inventory = SourceReads(backend.inputs)
     backend.inputs.implementation = implementation
     backend.inputs.compiler = lambda project, settings, tool_scan=None: compiler_inventory.compiler(
         backend.inputs, project, settings, tool_scan)
@@ -183,6 +191,8 @@ def main():
     finally:
         backend.Store = store_type
         backend.functions = original_functions
+        fixed_image_cached.build_project = original_build
+        backend.inputs.source_inventory = original_source_reads
         backend.inputs.implementation = prior
         backend.inputs.compiler = original_compiler
         subprocess.run = original_run

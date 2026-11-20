@@ -1,0 +1,1067 @@
+[
+  {
+    "carrier": "pascal-stock-rtl",
+    "observed": [
+      {
+        "symbol": "Classes.OwnedBy",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TCollection.GetCount",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TComponent.GetComponentCount",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TCustomMemoryStream.SetPointer",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TFiler.SetRoot",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TList.IndexOf",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TStringList.ExchangeItems",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TStringList.GetCount",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Classes.TStrings.SetNameValueSeparator",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@AfterConstruction",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@BeforeDestruction",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.CheckJmp",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@Copy",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@DynArrayLength",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.FillAfterGap",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@FillChar",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.GetDynaMethod",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@HandleFinally",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@InitImports",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@InitResStringImports",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.InternalUniqueString",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@IntfClear",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@IntfCopy",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@IsClass",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@_llmul",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrArrayClr",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrAsg",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrCat",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrClr",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrCmp",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrCopy",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrFromArray",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrFromPCharLen",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrFromPWCharLen",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrFromWStr",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrLAsg",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrLen",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrPos",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrSetLength",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@LStrToString",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.Move",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@ROUND",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@SetEq",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.ClassName",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.ClassParent",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.CleanupInstance",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.Free",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.GetInterfaceEntry",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.InitInstance",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.InstanceSize",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.MethodAddress",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.MethodName",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.TObject.SafeCallException",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@TryFinallyExit",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.UnicodeToUtf8",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.UpCase",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.Utf8ToUnicode",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@ValLong",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@WStrCmp",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "System.@WStrCopy",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "System.@WStrLen",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.CompareMem",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.CompareStr",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.CompareText",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.ConvertAddr",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.DivMod",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.InterlockedDecrement",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.InterlockedExchangeAdd",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.InterlockedIncrement",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.IsLeapYear",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.MapException",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.StrLCopy",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.StrLen",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.StrLIComp",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.StrPos",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "SysUtils.TThreadLocalCounter.Delete",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "TypInfo.GetPropInfos",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "TypInfo.GetTypeData",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.CurrCompare",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.DateCompare",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.EmptyCompare",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.Int64Compare",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.IntCompare",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.RealCompare",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.TCustomVariantType._AddRef",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.TCustomVariantType.LeftPromotion",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.TCustomVariantType.OlePromotion",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.TCustomVariantType.RightPromotion",
+        "same": true,
+        "references": [],
+        "open": 0
+      },
+      {
+        "symbol": "Variants.VarType",
+        "same": true,
+        "references": [],
+        "open": 0
+      }
+    ],
+    "unavailable": [],
+    "rtl_bounds": [
+      "System.@AfterConstruction",
+      "System.@BeforeDestruction",
+      "System.@Copy",
+      "System.@DynArrayLength",
+      "System.@FillChar",
+      "System.@HandleFinally",
+      "System.@InitImports",
+      "System.@InitResStringImports",
+      "System.@IntfClear",
+      "System.@IntfCopy",
+      "System.@IsClass",
+      "System.@_llmul",
+      "System.@LStrArrayClr",
+      "System.@LStrAsg",
+      "System.@LStrCat",
+      "System.@LStrClr",
+      "System.@LStrCmp",
+      "System.@LStrCopy",
+      "System.@LStrFromArray",
+      "System.@LStrFromPCharLen",
+      "System.@LStrFromPWCharLen",
+      "System.@LStrFromWStr",
+      "System.@LStrLAsg",
+      "System.@LStrLen",
+      "System.@LStrPos",
+      "System.@LStrSetLength",
+      "System.@LStrToString",
+      "System.@ROUND",
+      "System.@SetEq",
+      "System.@TryFinallyExit",
+      "System.@ValLong",
+      "System.@WStrCmp",
+      "System.@WStrCopy",
+      "System.@WStrLen"
+    ],
+    "controls": {
+      "callee": {
+        "consumer": "System.FillAfterGap",
+        "address": 4201480
+      }
+    }
+  },
+  {
+    "carrier": "pascal-camera-presets",
+    "observed": [
+      {
+        "symbol": "CameraPresets.TNativePresetManager.IndexOf",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.TNativePresetManager.DeleteIndex",
+        "same": true,
+        "references": [
+          "callee",
+          "readable_data",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.TNativeLiveCamera.Capture",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.InitPreset",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.GetCameraManager",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.PresetAdd",
+        "same": true,
+        "references": [
+          "callee",
+          "readable_data",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.PresetDeleteName",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.PresetByName",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.PresetByIndex",
+        "same": true,
+        "references": [
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.PresetAssign",
+        "same": true,
+        "references": [
+          "callee",
+          "readable_data",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.PresetApply",
+        "same": true,
+        "references": [
+          "callee",
+          "readable_data",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.AddCameraInfo",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.GetCameraInfoCount",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.GetCameraInfoNameByIndex",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoSaveFromCurrentView",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoNormalizeToElastic",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoNormalizeToFreeRotation",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoLoadWithProperties",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoSaveWithProperties",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoReadProperties",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoLoadToCurrentView",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoAssignFromCamera",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.DeleteCameraInfo",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.SetCameraInfoSmoothingTime",
+        "same": true,
+        "references": [
+          "readable_data",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.SetCameraInfoSmoothingChange",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.GetCameraInfoSmoothingTime",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.GetCameraInfoSmoothingChange",
+        "same": true,
+        "references": [
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoReadDepthOfView",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      },
+      {
+        "symbol": "CameraPresets.CameraInfoWriteDepthOfView",
+        "same": true,
+        "references": [
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee",
+          "callee"
+        ],
+        "open": 0
+      }
+    ],
+    "unavailable": [],
+    "rtl_bounds": [],
+    "controls": {
+      "callee": {
+        "consumer": "CameraPresets.TNativePresetManager.IndexOf",
+        "address": 4209712
+      },
+      "readable_data": {
+        "consumer": "CameraPresets.TNativePresetManager.DeleteIndex",
+        "address": 4209360
+      }
+    }
+  }
+]

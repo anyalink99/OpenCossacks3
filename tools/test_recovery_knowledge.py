@@ -44,6 +44,21 @@ class KnowledgeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'binary identity'):
             self.bank.add_report('foreign')
 
+    def test_bsim_archive_returns_only_scoped_and_hash_checked_hints(self):
+        report = 'bsim.json'
+        self.write(report, dict(schema='bsim-archive-v1', archive_images=['ref', 'query'],
+                                archive_maps=['ref-map', 'query-map'], pairs=[
+                                    dict(label='Unit.Run', query_dll_va='0x10', matches=[{'dll_va': '0x20'}])]))
+        self.write(k.BANK, dict(bsim_archives=[dict(path=report, sha256=k.digest((self.root/report).read_bytes()))]))
+        result = k.archived_similarities(self.root, 'unit.run', 1)
+        self.assertEqual(result['source_credit'], 0)
+        self.assertEqual(result['rows'][0]['query_sha256'], 'query')
+        self.assertEqual(result['rows'][0]['reference_map_sha256'], 'ref-map')
+        self.assertEqual(k.archived_similarities(self.root, 'other', 1)['total'], 0)
+        self.write(report, {})
+        with self.assertRaisesRegex(ValueError, 'Evidence hash mismatch'):
+            k.archived_similarities(self.root, 'Unit.Run', 1)
+
     def test_consumer_count_uses_native_target_and_distinct_va(self):
         r = dict(symbol='A.T.Run', error='unresolved_address_identity: 00405000 -> 00407000 (image_memory)')
         self.bank.add_refusal(r, 32, 'first', [dict(target=0x407000)])

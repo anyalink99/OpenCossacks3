@@ -20,7 +20,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def collect_image(raw,text):
+def collect_image(raw,text,normalize=None):
     pe = archive.load_pe(raw)
     entries = map_entries(text,pe)
     names = defaultdict(set)
@@ -53,15 +53,17 @@ def collect_image(raw,text):
         if len(code)!=size:
             continue
         calls, shape = set(), []
-        for ins in decoder.disasm(code,address):
+        instructions = list(decoder.disasm(code,address))
+        for ins in instructions:
             shape.append(ins.size)
             if ins.mnemonic=='call' and ins.operands and ins.operands[0].type==X86_OP_IMM:
                 calls.update(symbols[ins.operands[0].imm])
-        records[name] = dict(address=address,sha256=digest(code),calls=sorted(calls),shape=shape)
+        content = normalize(pe,address,code,instructions) if normalize else code
+        records[name] = dict(address=address,sha256=digest(content),calls=sorted(calls),shape=shape)
     return records
 
 
-def cohort(ref,query):
+def cohort(ref,query,minimum=5):
     positives = []
     units = Counter()
     for name in sorted(ref.keys() & query.keys()):
@@ -71,7 +73,7 @@ def cohort(ref,query):
             units[unit]+=1
         if len(positives)>=20:
             break
-    if len(positives)<5:
+    if len(positives)<minimum:
         raise ValueError('Insufficient non-identical archive correspondences')
     query_hashes = {query[name]['sha256'] for name in positives}
     # Use matching-unit distractors first, then fill from other known functions.
@@ -113,21 +115,25 @@ def score(ref,query,paths):
         accepted_sim = rows[key].get(answer)
         pessimistic = (sum(rows[key][r]>=accepted_sim for r in sim_order)
                        if accepted_sim is not None else None)
-        report.append(dict(label=body['label'],baseline_rank=rank(simple_order),bsim_rank=pessimistic,
-                           bsim_top5=sim_order[:5],bsim_similarity=accepted_sim,
+        matches = [dict(symbol=ref[r]['label'], dll_va=hex(ref[r]['address']), similarity=rows[key][r])
+                   for r in sim_order[:5]]
+        report.append(dict(label=body['label'],query_dll_va=hex(body['address']),
+                           baseline_rank=rank(simple_order),bsim_rank=pessimistic,
+                           bsim_top5=sim_order[:5],matches=matches,bsim_similarity=accepted_sim,
                            score_ties=(sum(rows[key][r]==accepted_sim for r in sim_order)
                                        if accepted_sim is not None else None)))
     return report,{k:sum(row[k] is not None and row[k]<=5 for row in report)
                    for k in ('baseline_rank','bsim_rank')}
 
 
-def main(out):
+def main(out, candidates=(362,400,48,265,300,302,412,460,25,27,174,4,5), *,
+         normalize=None, excluded=(), minimum=5):
     work = Path(mkdtemp(prefix='ghidra-vcl-pilot-',dir=out))
     inputs = ROOT/'.local/canonical-pe-cache-242d3222/artifacts'
     jobs = archive.read(inputs/'jobs.json')
     corpus = []
-    seen = set()
-    for number in (362,400,48,265,300,302,412,460,25,27,174,4,5):
+    seen = set(excluded)
+    for number in candidates:
         job = jobs[number]
         if job['image'] in seen:
             continue
@@ -136,10 +142,10 @@ def main(out):
         symbols = (inputs/(job['map']+'.map')).read_bytes()
         if digest(raw)!=job['image'] or digest(symbols)!=job['map']:
             raise ValueError('Unmatched archive image or map')
-        records = collect_image(raw,symbols.decode('utf8'))
+        records = collect_image(raw,symbols.decode('utf8'),normalize)
         for old_num,old_raw,old in corpus:
             try:
-                cohort(old,records)
+                cohort(old,records,minimum)
             except ValueError:
                 continue
             pair = (old_num,number)
@@ -151,7 +157,7 @@ def main(out):
         break
     else:
         raise ValueError('No two archived artifacts with sufficient blind correspondences')
-    r,q = cohort(ref,query)
+    r,q = cohort(ref,query,minimum)
     files = []
     for name,binary,rows in (('reference.dll',ref_binary,r),('query.dll',query_binary,q)):
         path = work/name
@@ -180,9 +186,12 @@ def main(out):
     pairs,top = score(r,q,work/'scores.tsv')
     refs = len((work/'reference.dll.vectors').read_text().splitlines())
     queries = len((work/'query.dll.vectors').read_text().splitlines())
-    archive.write(out/'bsim.json',dict(references=len(r),queries=len(q),reference_vectors=refs,query_vectors=queries,
+    archive.write(out/'bsim.json',dict(schema='bsim-archive-v1', references=len(r),queries=len(q),
+                                      reference_vectors=refs,query_vectors=queries,
                                       top5=top,pairs=pairs,setup_and_query_seconds=elapsed,
-                                      archive_images=[digest(ref_binary),digest(query_binary)], archive_jobs=pair))
+                                      archive_images=[digest(ref_binary),digest(query_binary)], archive_jobs=pair,
+                                      archive_maps=[jobs[n]['map'] for n in pair],
+                                      normalization='address operands' if normalize else 'exact bytes'))
     print('BSim',len(q),'queries',top,flush=True)
 
 

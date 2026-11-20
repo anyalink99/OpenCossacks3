@@ -22,6 +22,24 @@ def read(root, path, expected=None):
     return json.loads(raw)
 
 
+def archived_similarities(root, symbol, limit):
+    bank = read(root, BANK)
+    rows = []
+    for spec in bank.get('bsim_archives', []):
+        report = read(root, spec['path'], spec['sha256'])
+        if report['schema'] != 'bsim-archive-v1':
+            raise ValueError('Unsupported BSim archive report: ' + spec['path'])
+        ref_image, query_image = report['archive_images']
+        ref_map, query_map = report['archive_maps']
+        for i, pair in enumerate(report['pairs']):
+            if symbol.casefold() in pair['label'].casefold():
+                rows.append(dict(symbol=pair['label'], dll_va=pair['query_dll_va'],
+                                 query_sha256=query_image, query_map_sha256=query_map,
+                                 reference_sha256=ref_image, reference_map_sha256=ref_map,
+                                 matches=pair['matches'], evidence=f"{spec['path']}#/pairs/{i}"))
+    return dict(scope='archive DLLs', source_credit=0, total=len(rows), rows=rows[:limit])
+
+
 def lessons(bank, reason, difference=None):
     reason = reason.partition(':')[0]
     return [item for item in bank['lessons'] if item['reason'] == reason and
@@ -351,6 +369,7 @@ def main(argv=None, root=ROOT):
     mode.add_argument('--equivalents', action='store_true')
     mode.add_argument('--candidate', nargs='+', type=address, help='Catalog VAs in hex, with accepted analogs and draft inputs')
     mode.add_argument('--diagnose', metavar='REPORT', help='Explain a report and match the first difference to lessons')
+    mode.add_argument('--bsim-archive', metavar='SYMBOL', help='Find advisory matches for archived DLL symbols')
     mode.add_argument('--pack', metavar='REPORT', help='Export a pinned failed report and its declared sources')
     parser.add_argument('--va', type=address, help='Native VA in hex for --diagnose or --pack')
     parser.add_argument('--source-dir')
@@ -371,6 +390,9 @@ def main(argv=None, root=ROOT):
         parser.error('--pack requires --source-dir, --producer, --needed and --out together')
     if args.verify and not args.changed:
         parser.error('--verify requires --changed')
+    if args.bsim_archive is not None:
+        print(json.dumps(archived_similarities(root, args.bsim_archive, args.limit), indent=2))
+        return 0
     bank = Knowledge(root, args.report, drafts=args.draft)
     if args.pack:
         print(pack_draft(bank.root, args.pack, args.va, *pack_inputs, bank.target, args.fact))

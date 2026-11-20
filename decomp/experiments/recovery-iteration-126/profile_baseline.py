@@ -92,12 +92,15 @@ def builder_timers():
     import compiler_inventory
     sys.path.insert(0,str(HERE.parents[2]/'tools'))
     import recovery_pe_index
+    sys.path.insert(0,str(HERE.parent/'canonical-input-audit-20261120'))
+    import input_reads
     backend = fixed_image_cached.backend
     timers = OperationTimers()
     with ExitStack() as hooks:
         for obj,attr,label in [
             (Workspace,'prepare','workspace_prepare'), (backend,'context','builder_context'),
-            (backend,'project_inputs','project_inventory'), (backend.inputs,'files','file_inventory'),
+            (input_reads.ProjectAudit,'__call__','project_inventory'), (backend.inputs,'files','file_inventory'),
+            (input_reads.SourceReads,'__call__','source_inventory'),
             (compiler_inventory,'compiler','compiler_inventory'), (install,'compile_layer','layer_carrier'),
             (install,'validate_ranges','pascal_range_validation'),
             (install.FallbackIndex,'__init__','fallback_index_build'), (install.FallbackIndex,'totals','fallback_query'),

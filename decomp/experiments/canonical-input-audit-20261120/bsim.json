@@ -1,0 +1,867 @@
+{
+  "schema": "bsim-archive-v1",
+  "references": 60,
+  "queries": 20,
+  "reference_vectors": 60,
+  "query_vectors": 20,
+  "top5": {
+    "baseline_rank": 12,
+    "bsim_rank": 20
+  },
+  "pairs": [
+    {
+      "label": "ApplicationFileIO.CreateFileStream",
+      "query_dll_va": "0x423e38",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r0",
+        "r14",
+        "r21",
+        "r13",
+        "r59"
+      ],
+      "matches": [
+        {
+          "symbol": "ApplicationFileIO.CreateFileStream",
+          "dll_va": "0x4257e4",
+          "similarity": 0.4608414588982316
+        },
+        {
+          "symbol": "GLContext.TGLContext.Deactivate",
+          "dll_va": "0x468f48",
+          "similarity": 0.17590826712929664
+        },
+        {
+          "symbol": "Buttons.Finalization",
+          "dll_va": "0x438e6c",
+          "similarity": 0.16436592639108707
+        },
+        {
+          "symbol": "GLContext.TGLContext.Activate",
+          "dll_va": "0x468ea0",
+          "similarity": 0.1610049457674577
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetSpacing",
+          "dll_va": "0x4389cc",
+          "similarity": 0.13574095792235186
+        }
+      ],
+      "bsim_similarity": 0.4608414588982316,
+      "score_ties": 1
+    },
+    {
+      "label": "Buttons.DestroyLocals",
+      "query_dll_va": "0x43531c",
+      "baseline_rank": 6,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r1",
+        "r12",
+        "r22",
+        "r28",
+        "r0"
+      ],
+      "matches": [
+        {
+          "symbol": "Buttons.DestroyLocals",
+          "dll_va": "0x438dd4",
+          "similarity": 1.0000000000000002
+        },
+        {
+          "symbol": "GLContext.ClearGLError",
+          "dll_va": "0x4688d8",
+          "similarity": 0.17202436179738037
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.Create",
+          "dll_va": "0x4371e4",
+          "similarity": 0.1426643685397585
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.Invalidate",
+          "dll_va": "0x4372d4",
+          "similarity": 0.1287869727460964
+        },
+        {
+          "symbol": "ApplicationFileIO.CreateFileStream",
+          "dll_va": "0x4257e4",
+          "similarity": 0.0
+        }
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "Classes.ActivateClassGroup",
+      "query_dll_va": "0x417a3c",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r2",
+        "r24",
+        "r59",
+        "r54",
+        "r56"
+      ],
+      "matches": [
+        {
+          "symbol": "Classes.ActivateClassGroup",
+          "dll_va": "0x417e50",
+          "similarity": 1.0
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.Draw",
+          "dll_va": "0x437f30",
+          "similarity": 0.22314184130001452
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetSpacing",
+          "dll_va": "0x4389cc",
+          "similarity": 0.1495917937639834
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetFlat",
+          "dll_va": "0x438960",
+          "similarity": 0.148330508019852
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetLayout",
+          "dll_va": "0x438990",
+          "similarity": 0.148330508019852
+        }
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Classes.InvalidPoint",
+      "query_dll_va": "0x416d48",
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r3",
+        "r34",
+        "r59",
+        "r55",
+        "r57"
+      ],
+      "matches": [
+        {
+          "symbol": "Classes.InvalidPoint",
+          "dll_va": "0x41715c",
+          "similarity": 1.0
+        },
+        {
+          "symbol": "Buttons.TGlyphCache.ReturnList",
+          "dll_va": "0x4371b4",
+          "similarity": 0.20416439616906926
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetSpacing",
+          "dll_va": "0x4389cc",
+          "similarity": 0.2035316860773305
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetGlyph",
+          "dll_va": "0x438860",
+          "similarity": 0.1869549397718804
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetMargin",
+          "dll_va": "0x4389ac",
+          "similarity": 0.1819727411317491
+        }
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Classes.IsDefaultPropertyValue",
+      "query_dll_va": "0x41f408",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r4",
+        "r59",
+        "r40",
+        "r25",
+        "r13"
+      ],
+      "matches": [
+        {
+          "symbol": "Classes.IsDefaultPropertyValue",
+          "dll_va": "0x41f884",
+          "similarity": 1.0000000000000002
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetSpacing",
+          "dll_va": "0x4389cc",
+          "similarity": 0.13890250720103323
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.ActionChange",
+          "dll_va": "0x438d34",
+          "similarity": 0.12529569076694455
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.DrawButtonGlyph",
+          "dll_va": "0x4379c0",
+          "similarity": 0.1224732177550046
+        },
+        {
+          "symbol": "GLContext.TGLContext.Activate",
+          "dll_va": "0x468ea0",
+          "similarity": 0.12211867014234606
+        }
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "Classes.TFiler.SetRoot",
+      "query_dll_va": "0x41b3d8",
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r5",
+        "r15",
+        "r10",
+        "r46",
+        "r24"
+      ],
+      "matches": [
+        {
+          "symbol": "Classes.TFiler.SetRoot",
+          "dll_va": "0x41b854",
+          "similarity": 1.0
+        },
+        {
+          "symbol": "GLCrossPlatform.Finalization",
+          "dll_va": "0x467914",
+          "similarity": 0.5149073808539377
+        },
+        {
+          "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+          "dll_va": "0x465038",
+          "similarity": 0.17738225961042298
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMSysColorChange",
+          "dll_va": "0x438ba4",
+          "similarity": 0.1062301750697236
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.Draw",
+          "dll_va": "0x437f30",
+          "similarity": 0.09829011693283102
+        }
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Controls.InsertBefore",
+      "query_dll_va": "0x453a00",
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r6",
+        "r9",
+        "r27",
+        "r25",
+        "r34"
+      ],
+      "matches": [
+        {
+          "symbol": "Controls.InsertBefore",
+          "dll_va": "0x4469fc",
+          "similarity": 1.0
+        },
+        {
+          "symbol": "Forms.DoPosition",
+          "dll_va": "0x462078",
+          "similarity": 0.20174077167553733
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.GlyphChanged",
+          "dll_va": "0x437318",
+          "similarity": 0.1315337390063604
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.DrawButtonGlyph",
+          "dll_va": "0x4379c0",
+          "similarity": 0.12990100101250393
+        },
+        {
+          "symbol": "Buttons.TGlyphCache.ReturnList",
+          "dll_va": "0x4371b4",
+          "similarity": 0.12021844318657918
+        }
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Controls.SetCaptureControl",
+      "query_dll_va": "0x44e440",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r7",
+        "r40",
+        "r19",
+        "r34",
+        "r17"
+      ],
+      "matches": [
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "dll_va": "0x441380",
+          "similarity": 1.0000000000000002
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.ActionChange",
+          "dll_va": "0x438d34",
+          "similarity": 0.22688427957495338
+        },
+        {
+          "symbol": "GLMisc.TGLCoordinates.DefineProperties",
+          "dll_va": "0x47ade8",
+          "similarity": 0.2141741379657314
+        },
+        {
+          "symbol": "Buttons.TGlyphCache.ReturnList",
+          "dll_va": "0x4371b4",
+          "similarity": 0.21090172951457953
+        },
+        {
+          "symbol": "GLMisc.TGLCoordinates.Assign",
+          "dll_va": "0x47adb4",
+          "similarity": 0.1955701864317339
+        }
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "Dialogs.InitGlobals",
+      "query_dll_va": "0x4349d4",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r8",
+        "r46",
+        "r24",
+        "r4",
+        "r2"
+      ],
+      "matches": [
+        {
+          "symbol": "Dialogs.InitGlobals",
+          "dll_va": "0x4675e4",
+          "similarity": 1.0000000000000002
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMSysColorChange",
+          "dll_va": "0x438ba4",
+          "similarity": 0.11026411441439954
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.Draw",
+          "dll_va": "0x437f30",
+          "similarity": 0.10202254389746614
+        },
+        {
+          "symbol": "Classes.IsDefaultPropertyValue",
+          "dll_va": "0x41f884",
+          "similarity": 0.09909214746428496
+        },
+        {
+          "symbol": "Classes.ActivateClassGroup",
+          "dll_va": "0x417e50",
+          "similarity": 0.08674752925453055
+        }
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "Forms.DoPosition",
+      "query_dll_va": "0x4414d4",
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r9",
+        "r6",
+        "r53",
+        "r41",
+        "r40"
+      ],
+      "matches": [
+        {
+          "symbol": "Forms.DoPosition",
+          "dll_va": "0x462078",
+          "similarity": 1.0
+        },
+        {
+          "symbol": "Controls.InsertBefore",
+          "dll_va": "0x4469fc",
+          "similarity": 0.20174077167553733
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetDown",
+          "dll_va": "0x4388f0",
+          "similarity": 0.16033369598994218
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMButtonPressed",
+          "dll_va": "0x438a8c",
+          "similarity": 0.1443790581232283
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.ActionChange",
+          "dll_va": "0x438d34",
+          "similarity": 0.12446265834421895
+        }
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "query_dll_va": "0x444494",
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r10",
+        "r15",
+        "r5",
+        "r21",
+        "r48"
+      ],
+      "matches": [
+        {
+          "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+          "dll_va": "0x465038",
+          "similarity": 1.0000000000000002
+        },
+        {
+          "symbol": "GLCrossPlatform.Finalization",
+          "dll_va": "0x467914",
+          "similarity": 0.279038375975234
+        },
+        {
+          "symbol": "Classes.TFiler.SetRoot",
+          "dll_va": "0x41b854",
+          "similarity": 0.17738225961042298
+        },
+        {
+          "symbol": "Buttons.Finalization",
+          "dll_va": "0x438e6c",
+          "similarity": 0.10028349556024807
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.Destroy",
+          "dll_va": "0x438140",
+          "similarity": 0.08881959756644758
+        }
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "GLContext.CheckOpenGLError",
+      "query_dll_va": "0x45ca58",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r11",
+        "r14",
+        "r42",
+        "r13",
+        "r44"
+      ],
+      "matches": [
+        {
+          "symbol": "GLContext.CheckOpenGLError",
+          "dll_va": "0x468818",
+          "similarity": 0.5961904318903707
+        },
+        {
+          "symbol": "GLContext.TGLContext.Deactivate",
+          "dll_va": "0x468f48",
+          "similarity": 0.18615770933860074
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMDialogChar",
+          "dll_va": "0x438afc",
+          "similarity": 0.18225688477454371
+        },
+        {
+          "symbol": "GLContext.TGLContext.Activate",
+          "dll_va": "0x468ea0",
+          "similarity": 0.18116935618727603
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMMouseEnter",
+          "dll_va": "0x438bc8",
+          "similarity": 0.1690881500499907
+        }
+      ],
+      "bsim_similarity": 0.5961904318903707,
+      "score_ties": 1
+    },
+    {
+      "label": "GLContext.ClearGLError",
+      "query_dll_va": "0x45cb0c",
+      "baseline_rank": null,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r12",
+        "r1",
+        "r28",
+        "r44",
+        "r8"
+      ],
+      "matches": [
+        {
+          "symbol": "GLContext.ClearGLError",
+          "dll_va": "0x4688d8",
+          "similarity": 0.5897233820753894
+        },
+        {
+          "symbol": "Buttons.DestroyLocals",
+          "dll_va": "0x438dd4",
+          "similarity": 0.1848101904563158
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.Invalidate",
+          "dll_va": "0x4372d4",
+          "similarity": 0.12453185996604177
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMMouseEnter",
+          "dll_va": "0x438bc8",
+          "similarity": 0.11855686624696538
+        },
+        {
+          "symbol": "Dialogs.InitGlobals",
+          "dll_va": "0x4675e4",
+          "similarity": 0.05622186085784319
+        }
+      ],
+      "bsim_similarity": 0.5897233820753894,
+      "score_ties": 1
+    },
+    {
+      "label": "GLContext.TGLContext.Activate",
+      "query_dll_va": "0x45d0d0",
+      "baseline_rank": 2,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r13",
+        "r14",
+        "r42",
+        "r50",
+        "r49"
+      ],
+      "matches": [
+        {
+          "symbol": "GLContext.TGLContext.Activate",
+          "dll_va": "0x468ea0",
+          "similarity": 0.884647561247122
+        },
+        {
+          "symbol": "GLContext.TGLContext.Deactivate",
+          "dll_va": "0x468f48",
+          "similarity": 0.4805664505370264
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMDialogChar",
+          "dll_va": "0x438afc",
+          "similarity": 0.34491592218965655
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.MouseDown",
+          "dll_va": "0x438640",
+          "similarity": 0.3027900610512043
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.Loaded",
+          "dll_va": "0x438614",
+          "similarity": 0.26526789686538066
+        }
+      ],
+      "bsim_similarity": 0.884647561247122,
+      "score_ties": 1
+    },
+    {
+      "label": "GLContext.TGLContext.Deactivate",
+      "query_dll_va": "0x45d174",
+      "baseline_rank": 3,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r14",
+        "r13",
+        "r42",
+        "r50",
+        "r49"
+      ],
+      "matches": [
+        {
+          "symbol": "GLContext.TGLContext.Deactivate",
+          "dll_va": "0x468f48",
+          "similarity": 0.922176790655236
+        },
+        {
+          "symbol": "GLContext.TGLContext.Activate",
+          "dll_va": "0x468ea0",
+          "similarity": 0.4730713422014686
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMDialogChar",
+          "dll_va": "0x438afc",
+          "similarity": 0.33685309308959915
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.MouseDown",
+          "dll_va": "0x438640",
+          "similarity": 0.32722299123711585
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.Loaded",
+          "dll_va": "0x438614",
+          "similarity": 0.24792855392366836
+        }
+      ],
+      "bsim_similarity": 0.922176790655236,
+      "score_ties": 1
+    },
+    {
+      "label": "GLCrossPlatform.Finalization",
+      "query_dll_va": "0x46fea4",
+      "baseline_rank": null,
+      "bsim_rank": 2,
+      "bsim_top5": [
+        "r21",
+        "r15",
+        "r13",
+        "r59",
+        "r54"
+      ],
+      "matches": [
+        {
+          "symbol": "Buttons.Finalization",
+          "dll_va": "0x438e6c",
+          "similarity": 0.910283057937746
+        },
+        {
+          "symbol": "GLCrossPlatform.Finalization",
+          "dll_va": "0x467914",
+          "similarity": 0.3519523987063524
+        },
+        {
+          "symbol": "GLContext.TGLContext.Activate",
+          "dll_va": "0x468ea0",
+          "similarity": 0.18462637978746207
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetSpacing",
+          "dll_va": "0x4389cc",
+          "similarity": 0.1845495942535823
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetFlat",
+          "dll_va": "0x438960",
+          "similarity": 0.18299356122222146
+        }
+      ],
+      "bsim_similarity": 0.3519523987063524,
+      "score_ties": 1
+    },
+    {
+      "label": "GLGraphics.TGLBitmap32.RegisterAsOpenGLTexture",
+      "query_dll_va": "0x45dfcc",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r16",
+        "r40",
+        "r34",
+        "r13",
+        "r42"
+      ],
+      "matches": [
+        {
+          "symbol": "GLGraphics.TGLBitmap32.RegisterAsOpenGLTexture",
+          "dll_va": "0x4682e4",
+          "similarity": 0.4819994171090284
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.ActionChange",
+          "dll_va": "0x438d34",
+          "similarity": 0.12743463971950475
+        },
+        {
+          "symbol": "Buttons.TGlyphCache.ReturnList",
+          "dll_va": "0x4371b4",
+          "similarity": 0.12604867036959883
+        },
+        {
+          "symbol": "GLContext.TGLContext.Activate",
+          "dll_va": "0x468ea0",
+          "similarity": 0.11164594011791495
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.CMDialogChar",
+          "dll_va": "0x438afc",
+          "similarity": 0.10748251057951999
+        }
+      ],
+      "bsim_similarity": 0.4819994171090284,
+      "score_ties": 1
+    },
+    {
+      "label": "GLMisc.TGLCoordinates.Assign",
+      "query_dll_va": "0x4280a8",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r17",
+        "r7",
+        "r26",
+        "r40",
+        "r38"
+      ],
+      "matches": [
+        {
+          "symbol": "GLMisc.TGLCoordinates.Assign",
+          "dll_va": "0x47adb4",
+          "similarity": 1.0000000000000002
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "dll_va": "0x441380",
+          "similarity": 0.1955701864317339
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.DrawButtonText",
+          "dll_va": "0x437b24",
+          "similarity": 0.15299776803616758
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.ActionChange",
+          "dll_va": "0x438d34",
+          "similarity": 0.12831544303998224
+        },
+        {
+          "symbol": "Buttons.TGlyphList.Delete",
+          "dll_va": "0x4370b0",
+          "similarity": 0.1144422474064564
+        }
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "GLMisc.TGLCoordinates.CreateInitialized",
+      "query_dll_va": "0x427fe4",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r18",
+        "r31",
+        "r37",
+        "r47",
+        "r22"
+      ],
+      "matches": [
+        {
+          "symbol": "GLMisc.TGLCoordinates.CreateInitialized",
+          "dll_va": "0x47acf0",
+          "similarity": 1.0
+        },
+        {
+          "symbol": "Buttons.TGlyphCache.Create",
+          "dll_va": "0x4370e0",
+          "similarity": 0.6557602679529725
+        },
+        {
+          "symbol": "Buttons.TGlyphList.CreateSize",
+          "dll_va": "0x436fb4",
+          "similarity": 0.6557602679529725
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.Create",
+          "dll_va": "0x438080",
+          "similarity": 0.5214013541844673
+        },
+        {
+          "symbol": "Buttons.TButtonGlyph.Create",
+          "dll_va": "0x4371e4",
+          "similarity": 0.43886329636017124
+        }
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "GLMisc.TGLCoordinates.DefineProperties",
+      "query_dll_va": "0x4280dc",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r19",
+        "r55",
+        "r59",
+        "r57",
+        "r49"
+      ],
+      "matches": [
+        {
+          "symbol": "GLMisc.TGLCoordinates.DefineProperties",
+          "dll_va": "0x47ade8",
+          "similarity": 0.9999999999999999
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetGlyph",
+          "dll_va": "0x438860",
+          "similarity": 0.26882575770439054
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetSpacing",
+          "dll_va": "0x4389cc",
+          "similarity": 0.2525341196873795
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.SetMargin",
+          "dll_va": "0x4389ac",
+          "similarity": 0.22578462781144362
+        },
+        {
+          "symbol": "Buttons.TSpeedButton.Loaded",
+          "dll_va": "0x438614",
+          "similarity": 0.2249154031533774
+        }
+      ],
+      "bsim_similarity": 0.9999999999999999,
+      "score_ties": 1
+    }
+  ],
+  "setup_and_query_seconds": 17.47661650000373,
+  "archive_images": [
+    "03fb53a8df64b73d9c038fda04405c99b40cbc771638d28d8b086013a3a0bed9",
+    "f0b17f6df26bf809b466b1488e1540abf0261aab1aebd165959af2a17630179e"
+  ],
+  "archive_jobs": [
+    25,
+    27
+  ],
+  "archive_maps": [
+    "822849c71e0f5df54135e62d155fc542a1fc04064df5ffb909aad12d79185fa1",
+    "d8e388c651daddb70655eb5f36cdf9eaca0be7503f1e47e46e8e2f7245803b44"
+  ],
+  "normalization": "address operands"
+}

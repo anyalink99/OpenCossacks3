@@ -69,6 +69,14 @@ with peak working set rising from 137.06 to 138.83 MiB. All 12,537 archived bind
 decisions and compiled bodies matched across both variants. Its effect on a
 complete build and on checkpoint wall time remains unmeasured. [Installer comparisons and controls](../decomp/experiments/installer-indexes-20261120/README.md) · [Canonical PE cache](../decomp/experiments/canonical-pe-cache-20261120/README.md)
 
+Two passes over 503 compiler configurations took 21.69 s with single-pass source
+reads and manifest parse reuse, down from 37.05 s. Peak working set fell from
+825.11 to 618.94 MiB. All inventories and refusal decisions matched. The same
+archive run compared external references for 118 bodies and tested BSim on a
+second DLL pair. The exact matches and refusals belong to the saved artifacts.
+Full checkpoint time and throughput on new recovery remain unmeasured.
+[Read profiles, DLL/MAP controls and BSim results](../decomp/experiments/canonical-input-audit-20261120/README.md)
+
 For shared binding changes, the archived consumer report reruns the affected
 carrier, compares proof hashes and names each newly passing, retained or lost
 body. Eight single-binding substitutions rejected exactly their 23 expected
