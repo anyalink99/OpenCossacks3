@@ -352,6 +352,7 @@
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json": "decomp/experiments/synedit-font-and-highlighter-data-20261120/verify.py",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json": "decomp/experiments/synedit-keyboard-and-drag-events-20261120/verify.py",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json": "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/verify.py",
+    "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json": "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/verify.py",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json": "decomp/experiments/synedit-published-accessors-20261119/verify.py",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json": "decomp/experiments/synedit-selection-deletion-20261120/verify.py",
@@ -957,6 +958,7 @@
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json",
+    "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json",
@@ -225812,6 +225814,77 @@
       "va": 9046016
     },
     {
+      "indexed_ranges": [
+        [
+          9046304,
+          9046321
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9046304,
+          9046321
+        ]
+      ],
+      "va": 9046304
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9046324,
+          9046417
+        ]
+      ],
+      "va": 9046324
+    },
+    {
+      "indexed_ranges": [
+        [
+          9046420,
+          9046462
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9046420,
+          9046462
+        ]
+      ],
+      "va": 9046420
+    },
+    {
+      "indexed_ranges": [
+        [
+          9046612,
+          9046661
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9046612,
+          9046661
+        ]
+      ],
+      "va": 9046612
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
@@ -225824,6 +225897,20 @@
         ]
       ],
       "va": 9046724
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9047044,
+          9047088
+        ]
+      ],
+      "va": 9047044
     },
     {
       "indexed_ranges": [
@@ -225962,6 +226049,39 @@
         ]
       ],
       "va": 9047228
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9047260,
+          9047288
+        ]
+      ],
+      "va": 9047260
+    },
+    {
+      "indexed_ranges": [
+        [
+          9047288,
+          9047343
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9047288,
+          9047343
+        ]
+      ],
+      "va": 9047288
     },
     {
       "indexed_ranges": [],
@@ -226272,6 +226392,25 @@
         ]
       ],
       "va": 9048672
+    },
+    {
+      "indexed_ranges": [
+        [
+          9048828,
+          9048834
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9048828,
+          9048834
+        ]
+      ],
+      "va": 9048828
     },
     {
       "indexed_ranges": [
@@ -228199,6 +228338,58 @@
       "va": 9064216
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9064472,
+          9064516
+        ]
+      ],
+      "va": 9064472
+    },
+    {
+      "indexed_ranges": [
+        [
+          9064776,
+          9064836
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9064776,
+          9064836
+        ]
+      ],
+      "va": 9064776
+    },
+    {
+      "indexed_ranges": [
+        [
+          9064836,
+          9064942
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9064836,
+          9064942
+        ]
+      ],
+      "va": 9064836
+    },
+    {
       "indexed_ranges": [
         [
           9064944,
@@ -229701,6 +229892,29 @@
         ]
       ],
       "va": 9079328
+    },
+    {
+      "indexed_ranges": [
+        [
+          9079480,
+          9079606
+        ],
+        [
+          9079613,
+          9079622
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9079480,
+          9079622
+        ]
+      ],
+      "va": 9079480
     },
     {
       "indexed_ranges": [],
@@ -232748,6 +232962,20 @@
         ]
       ],
       "va": 9146588
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+        "recovered/project.json:set593"
+      ],
+      "ranges": [
+        [
+          9146632,
+          9146887
+        ]
+      ],
+      "va": 9146632
     },
     {
       "indexed_ranges": [
@@ -245393,11 +245621,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.464317719729166,
-    "full_proved_bytes": 1348504,
-    "indexed_bytes": 1212820,
-    "outside_index_bytes": 135684,
-    "unique_bodies": 13251,
-    "unique_indexed_bodies": 11786
+    "byte_percentage": 40.47999871882901,
+    "full_proved_bytes": 1349445,
+    "indexed_bytes": 1213290,
+    "outside_index_bytes": 136155,
+    "unique_bodies": 13264,
+    "unique_indexed_bodies": 11794
   }
 }
