@@ -466,6 +466,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json": "decomp/experiments/vcl-grid-mask-20261116/verify.py",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json": "decomp/experiments/vcl-grid-messages-20261118/verify.py",
     "decomp/experiments/vcl-grid-navigation-20261120/proof.json": "decomp/experiments/vcl-grid-navigation-20261120/verify.py",
+    "decomp/experiments/vcl-grid-storage-and-destruction-20261120/proof.json": "decomp/experiments/vcl-grid-storage-and-destruction-20261120/verify.py",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json": "decomp/experiments/vcl-grid-winapi-messages-20261118/verify.py",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json": "decomp/experiments/vcl-help-clipboard-20261120/verify.py",
     "decomp/experiments/vcl-help-manager-20261120/proof.json": "decomp/experiments/vcl-help-manager-20261120/verify.py",
@@ -1023,6 +1024,7 @@
     "decomp/experiments/vcl-grid-mask-20261116/proof.json",
     "decomp/experiments/vcl-grid-messages-20261118/proof.json",
     "decomp/experiments/vcl-grid-navigation-20261120/proof.json",
+    "decomp/experiments/vcl-grid-storage-and-destruction-20261120/proof.json",
     "decomp/experiments/vcl-grid-winapi-messages-20261118/proof.json",
     "decomp/experiments/vcl-help-clipboard-20261120/proof.json",
     "decomp/experiments/vcl-help-manager-20261120/proof.json",
@@ -101934,6 +101936,20 @@
       "va": 6225144
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-storage-and-destruction-20261120/proof.json",
+        "recovered/project.json:set545"
+      ],
+      "ranges": [
+        [
+          6225184,
+          6225243
+        ]
+      ],
+      "va": 6225184
+    },
+    {
       "indexed_ranges": [
         [
           6225244,
@@ -102355,6 +102371,20 @@
         ]
       ],
       "va": 6226900
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-grid-storage-and-destruction-20261120/proof.json",
+        "recovered/project.json:set545"
+      ],
+      "ranges": [
+        [
+          6226912,
+          6227057
+        ]
+      ],
+      "va": 6226912
     },
     {
       "indexed_ranges": [],
@@ -239275,10 +239305,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.86013216079497,
-    "full_proved_bytes": 1310232,
+    "full_proved_bytes": 1310436,
     "indexed_bytes": 1194711,
-    "outside_index_bytes": 115521,
-    "unique_bodies": 12880,
+    "outside_index_bytes": 115725,
+    "unique_bodies": 12882,
     "unique_indexed_bodies": 11629
   }
 }

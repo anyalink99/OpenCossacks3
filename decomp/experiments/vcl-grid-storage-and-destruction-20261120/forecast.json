@@ -1,0 +1,104 @@
+{
+  "bodies": [
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4973460,
+      "declaration": "destructor TStringGrid.Destroy;",
+      "native_bound": 6227057,
+      "native_chunks": [],
+      "native_sha256": "3c48196239b0243e7c1eb705092bacc8e193ec53f7b84141892e5231f1e21479",
+      "open_bindings": [
+        {
+          "compiled": 4973448,
+          "compiled_names": [
+            "Grids.FreeItem"
+          ],
+          "kind": "image_immediate",
+          "native": 6226900,
+          "native_names": [
+            "grids.freeitem"
+          ],
+          "offset": 21
+        },
+        {
+          "compiled": 4973448,
+          "compiled_names": [
+            "Grids.FreeItem"
+          ],
+          "kind": "image_immediate",
+          "native": 6226900,
+          "native_names": [
+            "grids.freeitem"
+          ],
+          "offset": 57
+        },
+        {
+          "compiled": 4973448,
+          "compiled_names": [
+            "Grids.FreeItem"
+          ],
+          "kind": "image_immediate",
+          "native": 6226900,
+          "native_names": [
+            "grids.freeitem"
+          ],
+          "offset": 93
+        }
+      ],
+      "size": 145,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TStringGrid.Destroy",
+      "va": 6226912
+    },
+    {
+      "carrier": "pascal-vcl-142",
+      "compiled_va": 4971732,
+      "declaration": "procedure TStringSparseList.WriteData(Writer: TWriter);",
+      "native_bound": 6225243,
+      "native_chunks": [],
+      "native_sha256": "420d306e6a4e79c5d3fa0a918d6d640bce9e64ce9573ccd0b78d02bd44e4c731",
+      "open_bindings": [
+        {
+          "compiled": 4971676,
+          "compiled_names": [
+            "Grids.CountItem"
+          ],
+          "kind": "image_immediate",
+          "native": 6225128,
+          "native_names": [
+            "grids.countitem"
+          ],
+          "offset": 18
+        },
+        {
+          "compiled": 4324432,
+          "compiled_names": [
+            "Classes.TWriter.WriteInteger"
+          ],
+          "kind": "relative_branch",
+          "native": 4375096,
+          "native_names": [
+            "classes.twriter.writeinteger"
+          ],
+          "offset": 37
+        },
+        {
+          "compiled": 4971692,
+          "compiled_names": [
+            "Grids.StoreItem"
+          ],
+          "kind": "image_immediate",
+          "native": 6225144,
+          "native_names": [
+            "grids.storeitem"
+          ],
+          "offset": 42
+        }
+      ],
+      "size": 59,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TStringSparseList.WriteData",
+      "va": 6225184
+    }
+  ]
+}
