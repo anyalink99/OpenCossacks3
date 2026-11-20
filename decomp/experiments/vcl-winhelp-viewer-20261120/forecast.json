@@ -1,0 +1,129 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4754496,
+      "declaration": "procedure TWinHelpViewer.DisplayHelpByContext(const ContextID: Integer;",
+      "native_bound": 4647933,
+      "native_chunks": [],
+      "native_sha256": "547868f56fd608883b5e071b9e98882b825c63ebbef743073c5724d3e180600c",
+      "size": 141,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.DisplayHelpByContext",
+      "va": 4647792
+    },
+    {
+      "compiled_va": 4755104,
+      "declaration": "function TWinHelpViewer.IsNewQuery(QueryType: TWHCommandType; Command: String; Context: Integer): Boolean;",
+      "native_bound": 4648536,
+      "native_chunks": [
+        {
+          "end": 4648518,
+          "start": 4648400
+        }
+      ],
+      "native_sha256": "7cdfc933db9aa43470fc729fe12fe8f4ba999a6fcb9a6e42da799ba15f8684d4",
+      "size": 136,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.IsNewQuery",
+      "va": 4648400
+    },
+    {
+      "compiled_va": 4754640,
+      "declaration": "function TWinHelpViewer.CallWinHelp(Handle: LongInt; const HelpFileName: String; ",
+      "native_bound": 4648189,
+      "native_chunks": [],
+      "native_sha256": "41111a28260f713e59b5360ee84b6a74f22db76a11744471335e1e6d84bd8883",
+      "size": 253,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.CallWinHelp",
+      "va": 4647936
+    },
+    {
+      "compiled_va": 4753592,
+      "declaration": "procedure TWinHelpViewer.ShowHelp(const HelpString: String);",
+      "native_bound": 4647149,
+      "native_chunks": [
+        {
+          "end": 4647136,
+          "start": 4646888
+        }
+      ],
+      "native_sha256": "90b30e6f0a20be0feccfd37850763d7d87d2d551384384c9af77fafe5103f274",
+      "size": 261,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.ShowHelp",
+      "va": 4646888
+    },
+    {
+      "compiled_va": 4753168,
+      "declaration": "function TWinHelpViewer.UnderstandsKeyword(const HelpString: String): Integer;",
+      "native_bound": 4646581,
+      "native_chunks": [],
+      "native_sha256": "3bb1e5817b62542ae6361e528f15fe6b9a12b80e1c59b446a64973748dd286b1",
+      "size": 117,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.UnderstandsKeyword",
+      "va": 4646464
+    },
+    {
+      "compiled_va": 4754380,
+      "declaration": "function TWinHelpViewer.UnderstandsContext(const ContextID: Integer;",
+      "native_bound": 4647790,
+      "native_chunks": [],
+      "native_sha256": "c319348dfa43250ff0081343b9d6507423c1e747fb797ebefe52f35da1588520",
+      "size": 114,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.UnderstandsContext",
+      "va": 4647676
+    },
+    {
+      "compiled_va": 4754000,
+      "declaration": "function TWinHelpViewer.UnderstandsTopic(const Topic: String): Boolean;",
+      "native_bound": 4647399,
+      "native_chunks": [],
+      "native_sha256": "fad69f0ad6b138467c6d18c6cf720c9f3d369652efe6357318a872d365e1a3ce",
+      "size": 103,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.UnderstandsTopic",
+      "va": 4647296
+    },
+    {
+      "compiled_va": 4753288,
+      "declaration": "function TWinHelpViewer.GetHelpStrings(const HelpString: String): TStringList;",
+      "native_bound": 4646736,
+      "native_chunks": [],
+      "native_sha256": "346eea149e46b82cdafb9ef75e5b64005482019f71ef65a3a3c233b35ec38d62",
+      "size": 152,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.GetHelpStrings",
+      "va": 4646584
+    },
+    {
+      "compiled_va": 4753952,
+      "declaration": "procedure TWinHelpViewer.ShutDown;",
+      "native_bound": 4647293,
+      "native_chunks": [],
+      "native_sha256": "92f5c5209af473a4476996016dfb71f1ed13d03698fe332805f53268e415ddfe",
+      "size": 45,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.ShutDown",
+      "va": 4647248
+    },
+    {
+      "compiled_va": 4753924,
+      "declaration": "procedure TWinHelpViewer.SoftShutDown;",
+      "native_bound": 4647241,
+      "native_chunks": [
+        {
+          "end": 4647241,
+          "start": 4647220
+        }
+      ],
+      "native_sha256": "0556bd46a20bac7245394e66caa1dc9d3962fab35c393f1716014b8e28e9fd27",
+      "size": 21,
+      "source_path": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "WinHelpViewer.TWinHelpViewer.SoftShutDown",
+      "va": 4647220
+    }
+  ]
+}
