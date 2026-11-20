@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлено Pascal-тело CreateBitmapFromInternalList с проверенным владельцем кэша. [Доказательства](../decomp/experiments/synedit-internal-bitmap-20261121/README.md).
+
 21 ноября 2026. Добавлено Pascal-тело сохранения атрибутов подсветки с проверенными нативными строками. [Доказательства](../decomp/experiments/synedit-attribute-registry-20261121/README.md).
 
 21 ноября 2026. Добавлено Pascal-тело ExecuteMouseDown с проверенным снятием флага повторного входа. [Доказательства](../decomp/experiments/synedit-mousedown-20261121/README.md).
