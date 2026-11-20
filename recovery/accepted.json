@@ -266,6 +266,7 @@
     "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json": "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/verify.py",
     "decomp/experiments/rtl-core-20261116/proof.json": "decomp/experiments/script-diagnostics-integration-20261116/verify.py",
     "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json": "decomp/experiments/rtl-file-and-list-overloads-20261120/verify.py",
+    "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json": "decomp/experiments/rtl-managed-file-and-collections-20261120/verify.py",
     "decomp/experiments/rtl-math-collections-20261119/proof.json": "decomp/experiments/rtl-math-collections-20261119/verify.py",
     "decomp/experiments/rtl-streaming-20261116/proof.json": "decomp/experiments/rtl-streaming-20261116/verify.py",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json": "decomp/experiments/rtl-thread-methods-20261120/verify.py",
@@ -905,6 +906,7 @@
     "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json",
     "decomp/experiments/rtl-core-20261116/proof.json",
     "decomp/experiments/rtl-file-and-list-overloads-20261120/proof.json",
+    "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
     "decomp/experiments/rtl-math-collections-20261119/proof.json",
     "decomp/experiments/rtl-streaming-20261116/proof.json",
     "decomp/experiments/rtl-thread-methods-20261120/proof.json",
@@ -3961,6 +3963,25 @@
         ]
       ],
       "va": 4263144
+    },
+    {
+      "indexed_ranges": [
+        [
+          4263348,
+          4263377
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
+        "recovered/project.json:set627"
+      ],
+      "ranges": [
+        [
+          4263348,
+          4263377
+        ]
+      ],
+      "va": 4263348
     },
     {
       "indexed_ranges": [
@@ -8925,6 +8946,29 @@
     {
       "indexed_ranges": [
         [
+          4349068,
+          4349194
+        ],
+        [
+          4349201,
+          4349217
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
+        "recovered/project.json:set627"
+      ],
+      "ranges": [
+        [
+          4349068,
+          4349217
+        ]
+      ],
+      "va": 4349068
+    },
+    {
+      "indexed_ranges": [
+        [
           4349224,
           4349238
         ]
@@ -9375,6 +9419,44 @@
         ]
       ],
       "va": 4351012
+    },
+    {
+      "indexed_ranges": [
+        [
+          4351184,
+          4351234
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
+        "recovered/project.json:set627"
+      ],
+      "ranges": [
+        [
+          4351184,
+          4351234
+        ]
+      ],
+      "va": 4351184
+    },
+    {
+      "indexed_ranges": [
+        [
+          4351240,
+          4351325
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
+        "recovered/project.json:set627"
+      ],
+      "ranges": [
+        [
+          4351240,
+          4351325
+        ]
+      ],
+      "va": 4351240
     },
     {
       "indexed_ranges": [
@@ -10752,6 +10834,25 @@
         ]
       ],
       "va": 4358524
+    },
+    {
+      "indexed_ranges": [
+        [
+          4358592,
+          4358889
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/rtl-managed-file-and-collections-20261120/proof.json",
+        "recovered/project.json:set627"
+      ],
+      "ranges": [
+        [
+          4358592,
+          4358930
+        ]
+      ],
+      "va": 4358592
     },
     {
       "indexed_ranges": [],
@@ -250410,11 +250511,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.84846883384747,
-    "full_proved_bytes": 1367248,
-    "indexed_bytes": 1224334,
-    "outside_index_bytes": 142914,
-    "unique_bodies": 13545,
-    "unique_indexed_bodies": 11951
+    "byte_percentage": 40.86858722205429,
+    "full_proved_bytes": 1367899,
+    "indexed_bytes": 1224937,
+    "outside_index_bytes": 142962,
+    "unique_bodies": 13550,
+    "unique_indexed_bodies": 11956
   }
 }
