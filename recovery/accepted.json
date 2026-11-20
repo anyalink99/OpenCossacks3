@@ -536,6 +536,7 @@
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json": "decomp/experiments/vcl-themed-button-paint-20261119/verify.py",
     "decomp/experiments/vcl-themed-tab-paint-20261119/proof.json": "decomp/experiments/vcl-themed-tab-paint-20261119/verify.py",
     "decomp/experiments/vcl-toolbar-window-20261120/proof.json": "decomp/experiments/vcl-toolbar-window-20261120/verify.py",
+    "decomp/experiments/vcl-unicor-controls-init-20261120/proof.json": "decomp/experiments/vcl-unicor-controls-init-20261120/verify.py",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json": "decomp/experiments/vcl-winapi-dispatch-20261118/verify.py",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json": "decomp/experiments/vcl-window-control-tables-20261119/verify.py",
     "decomp/experiments/vcl-window-creation-hints-20261119/proof.json": "decomp/experiments/vcl-window-creation-hints-20261119/verify.py",
@@ -1088,6 +1089,7 @@
     "decomp/experiments/vcl-themed-button-paint-20261119/proof.json",
     "decomp/experiments/vcl-themed-tab-paint-20261119/proof.json",
     "decomp/experiments/vcl-toolbar-window-20261120/proof.json",
+    "decomp/experiments/vcl-unicor-controls-init-20261120/proof.json",
     "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json",
     "decomp/experiments/vcl-window-control-tables-20261119/proof.json",
     "decomp/experiments/vcl-window-creation-hints-20261119/proof.json",
@@ -57731,6 +57733,25 @@
         ]
       ],
       "va": 4812984
+    },
+    {
+      "indexed_ranges": [
+        [
+          4813120,
+          4813496
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-unicor-controls-init-20261120/proof.json",
+        "recovered/project.json:set540"
+      ],
+      "ranges": [
+        [
+          4813120,
+          4813508
+        ]
+      ],
+      "va": 4813120
     },
     {
       "indexed_ranges": [
@@ -238945,11 +238966,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.84678662964616,
-    "full_proved_bytes": 1308810,
-    "indexed_bytes": 1194311,
-    "outside_index_bytes": 114499,
-    "unique_bodies": 12859,
-    "unique_indexed_bodies": 11624
+    "byte_percentage": 39.85933142892604,
+    "full_proved_bytes": 1309198,
+    "indexed_bytes": 1194687,
+    "outside_index_bytes": 114511,
+    "unique_bodies": 12860,
+    "unique_indexed_bodies": 11625
   }
 }
