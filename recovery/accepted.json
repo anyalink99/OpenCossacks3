@@ -196,6 +196,7 @@
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json": "decomp/experiments/imagelist-lifecycle-20261118/verify.py",
     "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json": "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json": "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/verify.py",
+    "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json": "decomp/experiments/jpeg-ownership-and-image-size-20261120/verify.py",
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
     "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
     "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
@@ -790,6 +791,7 @@
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json",
     "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json",
+    "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
     "decomp/experiments/lan-client-records-20261116/proof.json",
     "decomp/experiments/lan-game-session-20261116/proof.json",
     "decomp/experiments/lan-select-20261116/proof.json",
@@ -71967,6 +71969,34 @@
       "va": 5058584
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "recovered/project.json:set582"
+      ],
+      "ranges": [
+        [
+          5058736,
+          5058749
+        ]
+      ],
+      "va": 5058736
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "recovered/project.json:set582"
+      ],
+      "ranges": [
+        [
+          5058752,
+          5058797
+        ]
+      ],
+      "va": 5058752
+    },
+    {
       "indexed_ranges": [
         [
           5058800,
@@ -71983,6 +72013,62 @@
         ]
       ],
       "va": 5058800
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "recovered/project.json:set582"
+      ],
+      "ranges": [
+        [
+          5058920,
+          5058986
+        ]
+      ],
+      "va": 5058920
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "recovered/project.json:set582"
+      ],
+      "ranges": [
+        [
+          5058988,
+          5059115
+        ]
+      ],
+      "va": 5058988
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "recovered/project.json:set582"
+      ],
+      "ranges": [
+        [
+          5059116,
+          5059170
+        ]
+      ],
+      "va": 5059116
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "recovered/project.json:set582"
+      ],
+      "ranges": [
+        [
+          5059172,
+          5059409
+        ]
+      ],
+      "va": 5059172
     },
     {
       "indexed_ranges": [
@@ -72388,6 +72474,20 @@
         ]
       ],
       "va": 5063392
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
+        "recovered/project.json:set582"
+      ],
+      "ranges": [
+        [
+          5063480,
+          5063552
+        ]
+      ],
+      "va": 5063480
     },
     {
       "indexed_ranges": [],
@@ -244388,10 +244488,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.369831359195636,
-    "full_proved_bytes": 1340829,
+    "full_proved_bytes": 1341443,
     "indexed_bytes": 1209988,
-    "outside_index_bytes": 130841,
-    "unique_bodies": 13190,
+    "outside_index_bytes": 131455,
+    "unique_bodies": 13197,
     "unique_indexed_bodies": 11760
   }
 }
