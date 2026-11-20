@@ -50,6 +50,7 @@
     "decomp/experiments/camera-track-smooth-api-20261116/proof.json": "decomp/experiments/camera-track-smooth-api-20261116/verify.py",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json": "decomp/experiments/camera-track-smoothing-20261116/verify.py",
     "decomp/experiments/classes-geometry-20261118/proof.json": "decomp/experiments/classes-geometry-20261118/verify.py",
+    "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json": "decomp/experiments/classes-streams-readers-and-lifetime-20261120/verify.py",
     "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json": "decomp/experiments/comctrls-hook-lifecycle-20261119/verify.py",
     "decomp/experiments/comctrls-toolbar-menu-20261119/proof.json": "decomp/experiments/comctrls-toolbar-menu-20261119/verify.py",
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json": "decomp/experiments/comctrls-toolbar-message-hook-20261119/verify.py",
@@ -627,6 +628,7 @@
     "decomp/experiments/camera-track-smooth-api-20261116/proof.json",
     "decomp/experiments/camera-track-smoothing-20261116/proof.json",
     "decomp/experiments/classes-geometry-20261118/proof.json",
+    "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
     "decomp/experiments/comctrls-hook-lifecycle-20261119/proof.json",
     "decomp/experiments/comctrls-toolbar-menu-20261119/proof.json",
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json",
@@ -6867,6 +6869,20 @@
       "va": 4339892
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4340016,
+          4340077
+        ]
+      ],
+      "va": 4340016
+    },
+    {
       "indexed_ranges": [
         [
           4340080,
@@ -7017,6 +7033,20 @@
         ]
       ],
       "va": 4340708
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4340824,
+          4340915
+        ]
+      ],
+      "va": 4340824
     },
     {
       "indexed_ranges": [
@@ -7207,6 +7237,20 @@
         ]
       ],
       "va": 4341592
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4341972,
+          4342017
+        ]
+      ],
+      "va": 4341972
     },
     {
       "indexed_ranges": [
@@ -7757,6 +7801,20 @@
       "va": 4345168
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4345208,
+          4345257
+        ]
+      ],
+      "va": 4345208
+    },
+    {
       "indexed_ranges": [
         [
           4345292,
@@ -7947,6 +8005,20 @@
       "va": 4346608
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4346692,
+          4346815
+        ]
+      ],
+      "va": 4346692
+    },
+    {
       "indexed_ranges": [
         [
           4346816,
@@ -8021,6 +8093,20 @@
         ]
       ],
       "va": 4347052
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4347064,
+          4347110
+        ]
+      ],
+      "va": 4347064
     },
     {
       "indexed_ranges": [
@@ -9212,6 +9298,20 @@
       "va": 4354412
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4354780,
+          4354912
+        ]
+      ],
+      "va": 4354780
+    },
+    {
       "indexed_ranges": [
         [
           4354912,
@@ -9567,6 +9667,20 @@
       "va": 4357052
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4357076,
+          4357096
+        ]
+      ],
+      "va": 4357076
+    },
+    {
       "indexed_ranges": [
         [
           4357096,
@@ -9669,6 +9783,20 @@
         ]
       ],
       "va": 4357252
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4357272,
+          4357348
+        ]
+      ],
+      "va": 4357272
     },
     {
       "indexed_ranges": [
@@ -9880,6 +10008,48 @@
       "va": 4358328
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4358388,
+          4358404
+        ]
+      ],
+      "va": 4358388
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4358404,
+          4358420
+        ]
+      ],
+      "va": 4358404
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4358420,
+          4358461
+        ]
+      ],
+      "va": 4358420
+    },
+    {
       "indexed_ranges": [
         [
           4358464,
@@ -9918,6 +10088,20 @@
       "va": 4358484
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4358932,
+          4358981
+        ]
+      ],
+      "va": 4358932
+    },
+    {
       "indexed_ranges": [
         [
           4358992,
@@ -9935,6 +10119,20 @@
         ]
       ],
       "va": 4358992
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4359048,
+          4359083
+        ]
+      ],
+      "va": 4359048
     },
     {
       "indexed_ranges": [
@@ -10032,6 +10230,20 @@
       "va": 4359404
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4359444,
+          4359487
+        ]
+      ],
+      "va": 4359444
+    },
+    {
       "indexed_ranges": [
         [
           4359628,
@@ -10089,6 +10301,34 @@
       "va": 4359776
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4359840,
+          4359894
+        ]
+      ],
+      "va": 4359840
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4359896,
+          4359983
+        ]
+      ],
+      "va": 4359896
+    },
+    {
       "indexed_ranges": [
         [
           4359984,
@@ -10106,6 +10346,20 @@
         ]
       ],
       "va": 4359984
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4360020,
+          4360047
+        ]
+      ],
+      "va": 4360020
     },
     {
       "indexed_ranges": [
@@ -10163,6 +10417,20 @@
         ]
       ],
       "va": 4360248
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4360356,
+          4360410
+        ]
+      ],
+      "va": 4360356
     },
     {
       "indexed_ranges": [
@@ -10435,6 +10703,20 @@
       "va": 4362212
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4362236,
+          4362293
+        ]
+      ],
+      "va": 4362236
+    },
+    {
       "indexed_ranges": [
         [
           4362296,
@@ -10515,6 +10797,20 @@
       "va": 4362604
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4362624,
+          4362656
+        ]
+      ],
+      "va": 4362624
+    },
+    {
       "indexed_ranges": [
         [
           4362656,
@@ -10574,6 +10870,20 @@
         ]
       ],
       "va": 4362884
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4363172,
+          4363205
+        ]
+      ],
+      "va": 4363172
     },
     {
       "indexed_ranges": [
@@ -11279,6 +11589,34 @@
       "va": 4370876
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4371300,
+          4371322
+        ]
+      ],
+      "va": 4371300
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4371324,
+          4371364
+        ]
+      ],
+      "va": 4371324
+    },
+    {
       "indexed_ranges": [
         [
           4371364,
@@ -11315,6 +11653,62 @@
         ]
       ],
       "va": 4371480
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4372528,
+          4372572
+        ]
+      ],
+      "va": 4372528
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4372572,
+          4372581
+        ]
+      ],
+      "va": 4372572
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4372584,
+          4372621
+        ]
+      ],
+      "va": 4372584
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4372624,
+          4372666
+        ]
+      ],
+      "va": 4372624
     },
     {
       "indexed_ranges": [
@@ -12328,6 +12722,20 @@
       "va": 4382568
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4382672,
+          4382684
+        ]
+      ],
+      "va": 4382672
+    },
+    {
       "indexed_ranges": [
         [
           4382684,
@@ -12364,6 +12772,20 @@
         ]
       ],
       "va": 4382808
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4382832,
+          4382852
+        ]
+      ],
+      "va": 4382832
     },
     {
       "indexed_ranges": [
@@ -12478,6 +12900,34 @@
         ]
       ],
       "va": 4383888
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4383972,
+          4383992
+        ]
+      ],
+      "va": 4383972
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4383992,
+          4384012
+        ]
+      ],
+      "va": 4383992
     },
     {
       "indexed_ranges": [
@@ -13007,6 +13457,20 @@
       "va": 4385584
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4385604,
+          4385628
+        ]
+      ],
+      "va": 4385604
+    },
+    {
       "indexed_ranges": [
         [
           4385636,
@@ -13043,6 +13507,20 @@
         ]
       ],
       "va": 4385700
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4385732,
+          4385762
+        ]
+      ],
+      "va": 4385732
     },
     {
       "indexed_ranges": [],
@@ -13319,6 +13797,20 @@
       "va": 4386464
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4386580,
+          4386636
+        ]
+      ],
+      "va": 4386580
+    },
+    {
       "indexed_ranges": [
         [
           4387588,
@@ -13431,6 +13923,20 @@
         ]
       ],
       "va": 4387784
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
+        "recovered/project.json:set565"
+      ],
+      "ranges": [
+        [
+          4387892,
+          4387898
+        ]
+      ],
+      "va": 4387892
     },
     {
       "indexed_ranges": [
@@ -240942,10 +241448,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.137852664001564,
-    "full_proved_bytes": 1321393,
+    "full_proved_bytes": 1322962,
     "indexed_bytes": 1203035,
-    "outside_index_bytes": 118358,
-    "unique_bodies": 12973,
+    "outside_index_bytes": 119927,
+    "unique_bodies": 13009,
     "unique_indexed_bodies": 11694
   }
 }
