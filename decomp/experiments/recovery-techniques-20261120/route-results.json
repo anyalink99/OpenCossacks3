@@ -1,0 +1,1123 @@
+{
+  "selector": {
+    "total": 2,
+    "ordinary": 0
+  },
+  "catalog_seconds_once": 14.869535500009079,
+  "medians": {
+    "current": {
+      "strict_attempts": 17.0,
+      "strict_bytes": 2905.0,
+      "first_accepted_seconds": 2.823231249974924,
+      "seconds": 4.025948800001061,
+      "bytes_per_hour": 2598081.1618790766,
+      "witness_seconds": 0.7485626000416232
+    },
+    "indexed": {
+      "strict_attempts": 16.0,
+      "strict_bytes": 2905.0,
+      "first_accepted_seconds": 2.7043526499764994,
+      "seconds": 3.4957887999917148,
+      "bytes_per_hour": 2992685.389733731,
+      "witness_seconds": 0.7644838499836624
+    }
+  },
+  "samples": [
+    {
+      "run": 1,
+      "route": "current",
+      "receipt": "6a592cc635c488eef5397b2ce029d65aa3bdc6596034d6781eaec1ca80a99149",
+      "setup_seconds": 2.3385227999824565,
+      "strict_attempts": 17,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.714727199956542,
+      "seconds": 4.338527499960037,
+      "bytes_per_hour": 2410495.265985137,
+      "witness_seconds": 0.7623911000555381,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.16703770001186058,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.0875796000182163,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.14805990000604652,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.0797037000011187,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 2,
+          "witness_pairs": 2,
+          "seconds": 0.68635980002,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.555420899996534,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.714727199956542
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.7290833999577444
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.7530574999691453
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 2.7627271999663208
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 2.769609999959357
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 2.7813753999653272
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 2.8169410999689717
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 2.8689611999725457
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 2.994979999959469
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 3.0091737999755424
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 3.0170250999799464
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 3.077603299956536
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 3.0860966999607626
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 3.0967330999847036
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)",
+          "seconds": 3.2564605999796186
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 3.7830949999624863
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 4.3385218999756034
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "route": "indexed",
+      "receipt": "6a592cc635c488eef5397b2ce029d65aa3bdc6596034d6781eaec1ca80a99149",
+      "setup_seconds": 2.3385227999824565,
+      "strict_attempts": 16,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.718951399961952,
+      "seconds": 3.4291987999749836,
+      "bytes_per_hour": 3049691.9572222796,
+      "witness_seconds": 0.7128489000024274,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.18663319997722283,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.0821453999960795,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.10598720001871698,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.08654530000058003,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 1,
+          "witness_pairs": 2,
+          "seconds": 0.3392810999939684,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.019153200002619997,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.718951399961952
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.7305482999654487
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.7533203999628313
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 2.7632379999558907
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 2.776367499958724
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 2.796061799977906
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 2.8309458999719936
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 2.8782126999576576
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 2.963831399974879
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 2.976255899964599
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 2.9842031999723986
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 3.038539699977264
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 3.049811499979114
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 3.070751699968241
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 3.4100387999787927
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 3.4291950999759138
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "route": "indexed",
+      "receipt": "06280506bc1b3fd23d7c981bf653e8b97d3b0c8109d4064e2a89ac1ebf3dd80f",
+      "setup_seconds": 2.5420829000067897,
+      "strict_attempts": 16,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.88963240000885,
+      "seconds": 3.562378800008446,
+      "bytes_per_hour": 2935678.822245182,
+      "witness_seconds": 0.677418800041778,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.1506775000016205,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.08249790000263602,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.11140480000176467,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.05745700001716614,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 1,
+          "witness_pairs": 2,
+          "seconds": 0.3429277999966871,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.0194105000118725,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.88963240000885
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.9012535999936517
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.9241105999972206
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 2.9337467000004835
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 2.939495700004045
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 2.948659600020619
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 2.983724899997469
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 3.0311622000008356
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 3.1229323000006843
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 3.1351528000086546
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 3.142569200019352
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 3.1836326000047848
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 3.1907839000050444
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 3.2000302000087686
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 3.5429602000222076
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 3.5623743000032846
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "route": "current",
+      "receipt": "06280506bc1b3fd23d7c981bf653e8b97d3b0c8109d4064e2a89ac1ebf3dd80f",
+      "setup_seconds": 2.5420829000067897,
+      "strict_attempts": 17,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.9317352999933064,
+      "seconds": 4.077900400006911,
+      "bytes_per_hour": 2564555.0342480843,
+      "witness_seconds": 0.7291460999986157,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.19047040000441484,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.3858782000024803,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.10240290002548136,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.07400049999705516,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 2,
+          "witness_pairs": 2,
+          "seconds": 0.47623509998084046,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.03207090002251789,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.9317352999933064
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.946525000006659
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.974406099994667
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 2.988306699990062
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 2.9948929999955
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 3.0072873999888543
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 3.0601005000062287
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 3.3931713000056334
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 3.4763362999947276
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 3.4881397999997716
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 3.4955779000010807
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 3.547073599998839
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 3.555914800002938
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 3.569580799987307
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)",
+          "seconds": 3.6907692999811843
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 4.04582090000622
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 4.0778947999933735
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "route": "current",
+      "receipt": "9e88b0b3fab763cfeced169e7d0c4f76f1f89ec06e5d55eb7057899514619bd6",
+      "setup_seconds": 2.1551494000013918,
+      "strict_attempts": 17,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.942388299998129,
+      "seconds": 3.9739971999952104,
+      "bytes_per_hour": 2631607.2895100694,
+      "witness_seconds": 1.2565827000071295,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.6033595000044443,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.13251989998389035,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.1465279000112787,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.07949059997918084,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 2,
+          "witness_pairs": 2,
+          "seconds": 0.5486989000055473,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.020470799994654953,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.942388299998129
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.9623648000124376
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.9967389999947045
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 3.013206000003265
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 3.03343149999273
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 3.046262599993497
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 3.101207700005034
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 3.1787878000177443
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 3.3018369000055827
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 3.315212799992878
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 3.3253192999982275
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 3.381026999995811
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 3.3903655000030994
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 3.4048140000086278
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)",
+          "seconds": 3.5298799000156578
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 3.9535173999902327
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 3.9739920000138227
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "route": "indexed",
+      "receipt": "9e88b0b3fab763cfeced169e7d0c4f76f1f89ec06e5d55eb7057899514619bd6",
+      "setup_seconds": 2.1551494000013918,
+      "strict_attempts": 16,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.644186499994248,
+      "seconds": 3.3348920999851543,
+      "bytes_per_hour": 3135933.543411061,
+      "witness_seconds": 0.8161187999648973,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.18618369998876005,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.09541899999021553,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.10563609999371693,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.06398110001464374,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 1,
+          "witness_pairs": 2,
+          "seconds": 0.3306467999937013,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.018989100004546344,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.644186499994248
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.65884969997569
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.689454899984412
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 2.7026920999924187
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 2.7098777999926824
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 2.7201959999802057
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 2.7666400999878533
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 2.81561999997939
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 2.8995585999800824
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 2.9135012999759056
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 2.921260099974461
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 2.963482399994973
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 2.971810099988943
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 2.9852437999797985
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 3.3158953999809455
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 3.334888499986846
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "route": "indexed",
+      "receipt": "04f497c0fb2f441c154f1dc724b90947c3d629a90bc1fc7a432cba459357a86c",
+      "setup_seconds": 2.2912698999862187,
+      "strict_attempts": 16,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.6897538999910466,
+      "seconds": 3.7381963999941945,
+      "bytes_per_hour": 2797605.8186820364,
+      "witness_seconds": 1.055133800022304,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.1800881999952253,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.08810190000804141,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.4536671999958344,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.06712680001510307,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 1,
+          "witness_pairs": 2,
+          "seconds": 0.34614650000003166,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.025988200010033324,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.6897538999910466
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.7049368000007235
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.729542199987918
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 2.7406262999866158
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 2.747354799997993
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 2.757141399983084
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 2.79434819999733
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 2.8452487999747973
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 3.271995099988999
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 3.289573099988047
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 3.2989192999957595
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 3.3485388999979477
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 3.356331199989654
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 3.366049499978544
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 3.7121993999753613
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 3.7381915999867488
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "route": "current",
+      "receipt": "04f497c0fb2f441c154f1dc724b90947c3d629a90bc1fc7a432cba459357a86c",
+      "setup_seconds": 2.2912698999862187,
+      "strict_attempts": 17,
+      "strict_bytes": 2905,
+      "first_accepted_seconds": 2.694261800003005,
+      "seconds": 3.5303717000060715,
+      "bytes_per_hour": 2962294.310251245,
+      "witness_seconds": 0.7347341000277083,
+      "families": {
+        "Controls rank 12": {
+          "attempts": 6,
+          "witness_pairs": 0,
+          "seconds": 0.19094659999245778,
+          "strict_bytes": 811
+        },
+        "Controls rank 2": {
+          "attempts": 2,
+          "witness_pairs": 0,
+          "seconds": 0.10554540000157431,
+          "strict_bytes": 803
+        },
+        "Controls rank 1": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.10861940000904724,
+          "strict_bytes": 276
+        },
+        "Controls rank 18": {
+          "attempts": 3,
+          "witness_pairs": 0,
+          "seconds": 0.059441199991852045,
+          "strict_bytes": 336
+        },
+        "Forms.TScreen.Create": {
+          "attempts": 2,
+          "witness_pairs": 2,
+          "seconds": 0.4637386999966111,
+          "strict_bytes": 342
+        },
+        "Forms.TScreen.GetMetricSettings": {
+          "attempts": 1,
+          "witness_pairs": 0,
+          "seconds": 0.01976900000590831,
+          "strict_bytes": 337
+        }
+      },
+      "attempts": [
+        {
+          "symbol": "Controls.DoDragOver",
+          "bytes": 59,
+          "seconds": 2.694261800003005
+        },
+        {
+          "symbol": "Controls.GetDropCtl",
+          "bytes": 147,
+          "seconds": 2.711410899995826
+        },
+        {
+          "symbol": "Controls.DragInit",
+          "bytes": 368,
+          "seconds": 2.7418744000024162
+        },
+        {
+          "symbol": "Controls.CheckUndock",
+          "bytes": 114,
+          "seconds": 2.753717299987329
+        },
+        {
+          "symbol": "Controls.CancelDrag",
+          "bytes": 24,
+          "seconds": 2.7615000999940094
+        },
+        {
+          "symbol": "Controls.TControl.SendDockNotification",
+          "bytes": 99,
+          "seconds": 2.773235200002091
+        },
+        {
+          "symbol": "Controls.DragMessage",
+          "bytes": 85,
+          "seconds": 2.8261119999806397
+        },
+        {
+          "symbol": "Controls.DragTo",
+          "bytes": 718,
+          "seconds": 2.8787850000080653
+        },
+        {
+          "symbol": "Controls.SetCaptureControl",
+          "bytes": 66,
+          "seconds": 2.9670282999868505
+        },
+        {
+          "symbol": "Controls.TWinControl.IsControlMouseMsg",
+          "bytes": 147,
+          "seconds": 2.9795218000072055
+        },
+        {
+          "symbol": "Controls.TGraphicControl.Destroy",
+          "bytes": 63,
+          "seconds": 2.987408399989363
+        },
+        {
+          "symbol": "Controls.TWinControl.CreateHandle",
+          "bytes": 150,
+          "seconds": 3.0301776999840513
+        },
+        {
+          "symbol": "Controls.TWinControl.WMDestroy",
+          "bytes": 52,
+          "seconds": 3.0376602000033017
+        },
+        {
+          "symbol": "Controls.DoneControls",
+          "bytes": 134,
+          "seconds": 3.0468540999863762
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "refusal": "unresolved_address_identity: 004c5608 -> 008fbe74 (image_memory)",
+          "seconds": 3.1649463000067044
+        },
+        {
+          "symbol": "Forms.TScreen.Create",
+          "bytes": 342,
+          "seconds": 3.5105959000065923
+        },
+        {
+          "symbol": "Forms.TScreen.GetMetricSettings",
+          "bytes": 337,
+          "seconds": 3.5303685999824665
+        }
+      ]
+    }
+  ],
+  "indexed_faster_rounds": 3,
+  "strict_proof_sha256": {
+    "Controls.DoDragOver": "e58abc45d77496596c303438b8a1fe2386f2a8446aae7be3657016585756afdf",
+    "Controls.GetDropCtl": "427034d358815e1acd0bb5f89b80276b1ab656dc8cf702bff1339e5d35b0bb97",
+    "Controls.DragInit": "231d7d033ceca9bdad200f57fe7f48e3bb009fa25a00b7215d7260101b473f6d",
+    "Controls.CheckUndock": "5edfd1fc881fd33bcf085ab200b21a559888d1ab21617218fbf43be49dbc1cff",
+    "Controls.CancelDrag": "7f71703b8ba5b1ade9e80a79044394a7cd4175232b1e358bdddc796e20f3f151",
+    "Controls.TControl.SendDockNotification": "f183e8344ea3faa3b188038a977f7b21711cb2e0f44b77aaaa8f0948eb71f601",
+    "Controls.DragMessage": "e02e4b0cbe8713dc5953c59806a05ef2ee4a6664c16297b3673b8b06689d62ea",
+    "Controls.DragTo": "8c14923bbe5d62b085ae4996a44ba32df422726714b26326b8041b7e0ee9c21d",
+    "Controls.SetCaptureControl": "cf7d9e086ea336d3c0962d2413b8e3f9ff23b7b65fb0e63f2b3ea4025fba40cc",
+    "Controls.TWinControl.IsControlMouseMsg": "343ba8b9450241c4509c3c9bb9049a48583e13f19be8a042694770c7d852d8f8",
+    "Controls.TGraphicControl.Destroy": "115167323c1253593e9c03430952225d5f0fba7713bcb1a64744dac6d504bee3",
+    "Controls.TWinControl.CreateHandle": "484e0fb4585bf56f2d5bf44973e39d3ece0fb6c3556c35fb6d9180f0b7237436",
+    "Controls.TWinControl.WMDestroy": "c0d9fae91b582fba268754fd097f554aff9c14f378ea94e8b991f379c863a577",
+    "Controls.DoneControls": "dae05d6ecbd28404ff751a69f22d882fc24f976acc1ce78345b9df005c05720e",
+    "Forms.TScreen.Create": "511f16052384a3d4affe44c7aecd5288a8dca1320c67a37746e6184a96fb0f56",
+    "Forms.TScreen.GetMetricSettings": "a007b7b3f5bf54ff5c9c07b14ffd69bdac28c15cfd1274889865733f513290e5"
+  },
+  "new_ledger_bytes": 0
+}

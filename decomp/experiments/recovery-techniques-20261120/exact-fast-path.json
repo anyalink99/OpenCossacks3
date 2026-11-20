@@ -1,0 +1,162 @@
+{
+  "images": [
+    "fd186223fcd5346419019247e69d32777b4e5d99033a13be5b1e2e9e997cb355",
+    "6d2540dfb8481235c0efc940132061c7d00492ee5612cd66918344f7af1a4ff6"
+  ],
+  "maps": [
+    "09f13d424ba9755d1a41a7856ac7f5a869204209985bc45e0046815c7dd798a1",
+    "0ecad2c49517936f64c316de9bd21c99233a9772b5ff82541eefe8013f7746a5"
+  ],
+  "jobs_sha256": "e759e1c9cefee56aaffca8d9106a0c57c2151ca5ba7bb2f43a2defbcfadf71c8",
+  "result": {
+    "cases": [
+      {
+        "label": "ActiveX.Finalization",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.DoWrite",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.DoneThreadSynchronization",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.FreeIntConstList",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.InitThreadSynchronization",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.PointerInModule",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.RaiseException",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.ReadError",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.RemoveFixupReferences",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.RemoveFixups",
+        "rank": null,
+        "leaders": 0,
+        "unique_correct": false,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.SkipBinary",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.SkipCollection",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.SkipList",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.TFileStream.Destroy",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.THandleStream.Create",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.THandleStream.Seek",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.TList.Add",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.TList.Clear",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.TList.Delete",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      },
+      {
+        "label": "Classes.TList.Destroy",
+        "rank": 1,
+        "leaders": 1,
+        "unique_correct": true,
+        "unique_wrong": false
+      }
+    ],
+    "library": 79,
+    "median_index_probe_seconds": 1.500011421740055e-06,
+    "unique_correct": 15,
+    "unique_wrong": 0,
+    "no_result": 5,
+    "ambiguous": 0
+  },
+  "bsim_for_approximate_search": true
+}

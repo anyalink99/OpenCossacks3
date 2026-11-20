@@ -1,0 +1,47 @@
+{
+  "initial_refused": true,
+  "current_cleanup": [
+    0
+  ],
+  "expected_cleanup": [
+    12
+  ],
+  "baseline": {
+    "compilations": 3,
+    "compile_seconds": 0.07985569999436848,
+    "exact": true,
+    "attempts": [
+      {
+        "abi": "register",
+        "overflow_check": "+",
+        "seconds": 0.02657839999301359,
+        "exact": false
+      },
+      {
+        "abi": "stdcall",
+        "overflow_check": "-",
+        "seconds": 0.02584680001018569,
+        "exact": false
+      },
+      {
+        "abi": "stdcall",
+        "overflow_check": "+",
+        "seconds": 0.0274304999911692,
+        "exact": true
+      }
+    ]
+  },
+  "guided": {
+    "compilations": 1,
+    "compile_seconds": 0.026202399982139468,
+    "exact": true,
+    "attempts": [
+      {
+        "abi": "stdcall",
+        "overflow_check": "+",
+        "seconds": 0.026202399982139468,
+        "exact": true
+      }
+    ]
+  }
+}

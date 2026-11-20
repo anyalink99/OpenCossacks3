@@ -1,0 +1,30 @@
+{
+  "selection": {
+    "head": "f9188d403812cbaca1b38cd80eaf3b5473277f3c",
+    "remote_main": "e0a21b96812ae092b9b2b425e0df176e1f442ff8",
+    "coordination": "b0b49a3d08413045bb0a6d3f93a9d511b56de665",
+    "archive": "decomp/experiments/official-vcl-142/excluded.json"
+  },
+  "eligible": 2,
+  "ordinary_trial_families": 0,
+  "candidates": [
+    {
+      "va": 4693924,
+      "symbol": "Forms.TScreen.Create",
+      "size": 342,
+      "source_preflight": {
+        "route": "constructor_profile",
+        "path": "decomp/recovered/pascal-vcl-142/Forms.pas"
+      }
+    },
+    {
+      "va": 4753580,
+      "symbol": "Controls.InitWndProc",
+      "size": 183,
+      "source_preflight": {
+        "route": "inline_asm",
+        "path": "decomp/recovered/pascal-vcl-142/Controls.pas"
+      }
+    }
+  ]
+}

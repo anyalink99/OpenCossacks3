@@ -108,6 +108,9 @@ implementations, objdiff, decompify, awesome-rea and Byte Tactics at pinned revi
 The [local five-technique series](../decomp/experiments/recovery-techniques-20261120/README.md)
 identifies accepted operand witnesses, measures an exact signature index,
 adds stack diagnostics and portable type hints, and tests guided Delphi probes.
+On six VCL142 families, indexed witness preparation removed one strict attempt
+and reproduced all 16 proofs on four fresh carriers. The timing gain concerns
+the archived proof route and depends on two compatible bindings. [Paired comparison](../decomp/experiments/recovery-techniques-20261120/README.md#сравнение-двух-маршрутов-на-шести-семействах)
 It also assesses SA-MP-dashr's conflicting Delphi settings, resource forms and
 explicit native boundaries.
 The separate SA-MP 0.3.DL-R1 assessment adds consumer layout contracts, explicit
