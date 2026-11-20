@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлено проверенное Pascal-тело TCustomImageList.DoDraw с двумя ветвями рисования. [Доказательства](../decomp/experiments/vcl-imagelist-draw-20261121/README.md).
+
 21 ноября 2026. Добавлено Pascal-тело регистрации подсветки с подтверждённым нативным владельцем списка. [Доказательства](../decomp/experiments/synedit-highlighter-registration-20261121/README.md).
 
 21 ноября 2026. Добавлено Pascal-тело копирования блока стены с проверенным виртуальным вызовом коллекции. [Доказательства](../decomp/experiments/castle-wall-block-assign-20261121/README.md).

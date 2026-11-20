@@ -541,6 +541,7 @@
     "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json": "decomp/experiments/vcl-help-list-and-mask-20261120/verify.py",
     "decomp/experiments/vcl-help-manager-20261120/proof.json": "decomp/experiments/vcl-help-manager-20261120/verify.py",
     "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json": "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/verify.py",
+    "decomp/experiments/vcl-imagelist-draw-20261121/proof.json": "decomp/experiments/vcl-imagelist-draw-20261121/verify.py",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json": "decomp/experiments/vcl-ime-edit-20261119/verify.py",
     "decomp/experiments/vcl-item-objects-20261120/proof.json": "decomp/experiments/vcl-item-objects-20261120/verify.py",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json": "decomp/experiments/vcl-jpeg-image-methods-20261119/verify.py",
@@ -1180,6 +1181,7 @@
     "decomp/experiments/vcl-help-list-and-mask-20261120/proof.json",
     "decomp/experiments/vcl-help-manager-20261120/proof.json",
     "decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/proof.json",
+    "decomp/experiments/vcl-imagelist-draw-20261121/proof.json",
     "decomp/experiments/vcl-ime-edit-20261119/proof.json",
     "decomp/experiments/vcl-item-objects-20261120/proof.json",
     "decomp/experiments/vcl-jpeg-image-methods-20261119/proof.json",
@@ -48563,6 +48565,25 @@
         ]
       ],
       "va": 4713140
+    },
+    {
+      "indexed_ranges": [
+        [
+          4713180,
+          4713648
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-imagelist-draw-20261121/proof.json",
+        "recovered/project.json:set627"
+      ],
+      "ranges": [
+        [
+          4713180,
+          4713648
+        ]
+      ],
+      "va": 4713180
     },
     {
       "indexed_ranges": [
@@ -250239,11 +250260,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.816172648467365,
-    "full_proved_bytes": 1368361,
-    "indexed_bytes": 1223366,
+    "byte_percentage": 40.831786919911465,
+    "full_proved_bytes": 1368829,
+    "indexed_bytes": 1223834,
     "outside_index_bytes": 144995,
-    "unique_bodies": 13539,
-    "unique_indexed_bodies": 11932
+    "unique_bodies": 13540,
+    "unique_indexed_bodies": 11933
   }
 }
