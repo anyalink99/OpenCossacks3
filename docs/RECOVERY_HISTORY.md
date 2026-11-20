@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Интерфейс событий и выбор OLE-сервера VCL [Доказательства](../decomp/experiments/vcl-ole-interface-and-server-20261120/README.md).
+
 20 ноября 2026. Всплывающие меню и клавиши доступа VCL [Доказательства](../decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/README.md).
 
 20 ноября 2026. Сохранение разреженной таблицы и освобождение TStringGrid [Доказательства](../decomp/experiments/vcl-grid-storage-and-destruction-20261120/README.md).

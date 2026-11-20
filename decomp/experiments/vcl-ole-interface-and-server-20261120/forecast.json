@@ -1,0 +1,188 @@
+{
+  "bodies": [
+    {
+      "anchors": [
+        [
+          4989836,
+          9333984
+        ],
+        [
+          4989980,
+          9334128
+        ]
+      ],
+      "compiled_va": 4989880,
+      "declaration": "function TServerEventDispatch.QueryInterface(const IID: TGUID; out Obj): HResult;",
+      "native_bound": 9334112,
+      "native_chunks": [],
+      "native_names": [
+        "OleServer.sub_008E6D0C"
+      ],
+      "native_sha256": "64d122f8ea9f0bbcf1e1d64c629efa03e79daf7feba8809b6a8f8737314984de",
+      "open_bindings": [
+        {
+          "compiled": 4989964,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9334112,
+          "native_names": [],
+          "offset": 57
+        }
+      ],
+      "size": 84,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TServerEventDispatch.QueryInterface",
+      "va": 9334028
+    },
+    {
+      "anchors": [
+        [
+          4990688,
+          9334836
+        ],
+        [
+          4991072,
+          9335220
+        ]
+      ],
+      "compiled_va": 4990728,
+      "declaration": "function TOleServer.GetServer: IUnknown;",
+      "native_bound": 9335219,
+      "native_chunks": [],
+      "native_names": [
+        "OleServer.sub_008E705C"
+      ],
+      "native_sha256": "62d17016610ed15ecee60866b969a56e6360a133a96092d08dbe509c94d286cc",
+      "open_bindings": [
+        {
+          "compiled": 4985680,
+          "compiled_names": [
+            "comobj.createcomobject"
+          ],
+          "kind": "relative_branch",
+          "native": 6317904,
+          "native_names": [
+            "_Unit212.sub_00606750"
+          ],
+          "offset": 76
+        },
+        {
+          "compiled": 4284044,
+          "compiled_names": [
+            "activex.succeeded"
+          ],
+          "kind": "relative_branch",
+          "native": 4332496,
+          "native_names": [
+            "_Unit34.sub_00421BD0"
+          ],
+          "offset": 109
+        },
+        {
+          "compiled": 4985636,
+          "compiled_names": [
+            "comobj.classidtoprogid"
+          ],
+          "kind": "relative_branch",
+          "native": 6317860,
+          "native_names": [
+            "_Unit212.sub_00606724"
+          ],
+          "offset": 132
+        },
+        {
+          "compiled": 4985592,
+          "compiled_names": [
+            "comobj.guidtostring"
+          ],
+          "kind": "relative_branch",
+          "native": 6317724,
+          "native_names": [
+            "_Unit212.sub_0060669C"
+          ],
+          "offset": 153
+        },
+        {
+          "compiled": 5003560,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9423528,
+          "native_names": [],
+          "offset": 175
+        },
+        {
+          "compiled": 4218400,
+          "compiled_names": [
+            "system.loadresstring"
+          ],
+          "kind": "relative_branch",
+          "native": 4225760,
+          "native_names": [
+            "system.LoadStr"
+          ],
+          "offset": 180
+        },
+        {
+          "compiled": 4984824,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 6316956,
+          "native_names": [],
+          "offset": 207
+        },
+        {
+          "compiled": 4985180,
+          "compiled_names": [
+            "comobj.eolesyserror.create"
+          ],
+          "kind": "relative_branch",
+          "native": 6317312,
+          "native_names": [
+            "_Unit212.EOleSysError.Create"
+          ],
+          "offset": 212
+        },
+        {
+          "compiled": 4284044,
+          "compiled_names": [
+            "activex.succeeded"
+          ],
+          "kind": "relative_branch",
+          "native": 4332496,
+          "native_names": [
+            "_Unit34.sub_00421BD0"
+          ],
+          "offset": 243
+        },
+        {
+          "compiled": 4985680,
+          "compiled_names": [
+            "comobj.createcomobject"
+          ],
+          "kind": "relative_branch",
+          "native": 6317904,
+          "native_names": [
+            "_Unit212.sub_00606750"
+          ],
+          "offset": 257
+        },
+        {
+          "compiled": 4985736,
+          "compiled_names": [
+            "comobj.createremotecomobject"
+          ],
+          "kind": "relative_branch",
+          "native": 6317960,
+          "native_names": [
+            "_Unit212.sub_00606788"
+          ],
+          "offset": 283
+        }
+      ],
+      "size": 343,
+      "source_path": "pascal-vcl-142/OleServer.pas",
+      "symbol": "OleServer.TOleServer.GetServer",
+      "va": 9334876
+    }
+  ]
+}

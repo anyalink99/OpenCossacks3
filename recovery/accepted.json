@@ -511,6 +511,7 @@
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json": "decomp/experiments/vcl-nonclient-border-20261118/verify.py",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json": "decomp/experiments/vcl-notification-callers-20261119/verify.py",
     "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json": "decomp/experiments/vcl-ole-event-dispatch-20261120/verify.py",
+    "decomp/experiments/vcl-ole-interface-and-server-20261120/proof.json": "decomp/experiments/vcl-ole-interface-and-server-20261120/verify.py",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json": "decomp/experiments/vcl-palette-sparse-list-20261119/verify.py",
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json": "decomp/experiments/vcl-pen-handle-owner-20261119/verify.py",
     "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json": "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/verify.py",
@@ -1070,6 +1071,7 @@
     "decomp/experiments/vcl-nonclient-border-20261118/proof.json",
     "decomp/experiments/vcl-notification-callers-20261119/proof.json",
     "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
+    "decomp/experiments/vcl-ole-interface-and-server-20261120/proof.json",
     "decomp/experiments/vcl-palette-sparse-list-20261119/proof.json",
     "decomp/experiments/vcl-pen-handle-owner-20261119/proof.json",
     "decomp/experiments/vcl-popup-menu-and-hotkeys-20261120/proof.json",
@@ -238689,6 +238691,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/vcl-ole-interface-and-server-20261120/proof.json",
+        "recovered/project.json:set547"
+      ],
+      "ranges": [
+        [
+          9334028,
+          9334112
+        ]
+      ],
+      "va": 9334028
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-ole-event-dispatch-20261120/proof.json",
         "recovered/project.json:set529"
       ],
@@ -238854,6 +238870,20 @@
         ]
       ],
       "va": 9334872
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-ole-interface-and-server-20261120/proof.json",
+        "recovered/project.json:set547"
+      ],
+      "ranges": [
+        [
+          9334876,
+          9335219
+        ]
+      ],
+      "va": 9334876
     },
     {
       "indexed_ranges": [
@@ -239382,10 +239412,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.86980767087785,
-    "full_proved_bytes": 1311007,
+    "full_proved_bytes": 1311434,
     "indexed_bytes": 1195001,
-    "outside_index_bytes": 116006,
-    "unique_bodies": 12887,
+    "outside_index_bytes": 116433,
+    "unique_bodies": 12889,
     "unique_indexed_bodies": 11630
   }
 }
