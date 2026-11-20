@@ -1,0 +1,5403 @@
+{
+  "pascal-fast-rtl-123": {
+    "checked": 121,
+    "excluded": {
+      "claimed": 11,
+      "ledger": 583
+    },
+    "failures": [
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.appendformat"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4235788,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "sysutils.appendformat",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4256824
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.twriter.writevariant"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4327636,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.twriter.writevariant",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4379960
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.scandate"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4238620,
+            "detail": "regex62_unowned_bytes | graph_segment_or_seh_reference",
+            "name": "sysutils.scandate",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4259692
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.readpropvalue"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4315544,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "classes.treader.readpropvalue",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4367808
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.readcomponent"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4312672,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.treader.readcomponent",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4364936
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.readvariant"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4319744,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "classes.treader.readvariant",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4372008
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.writeobjectprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4326292,
+            "detail": "unresolved_address_identity: 0042026c -> 0042ced0 (relative_branch)",
+            "fields": [
+              [
+                138,
+                "relative_branch",
+                4325996,
+                4378320,
+                "Classes.GetComponentValue"
+              ],
+              [
+                255,
+                "image_immediate",
+                4326812,
+                4379136,
+                null
+              ]
+            ],
+            "name": "classes.writeobjectprop",
+            "native_top": 4379140,
+            "size": 511,
+            "why": "open_address"
+          }
+        ],
+        "va": 4378616
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.readproperty"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4314644,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.treader.readproperty",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4366908
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.createavobject"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4243336,
+            "detail": "458/465",
+            "name": "sysutils.createavobject",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4264496
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.exceptionerrormessage"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4241664,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.exceptionerrormessage",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4262736
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.skipvalue"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4318200,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "classes.treader.skipvalue",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4370464
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.globalfixupreferences"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4309160,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "classes.globalfixupreferences",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4361404
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.checksynchronize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4329484,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.checksynchronize",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4381776
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.isdefaultpropertyvalue"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4324696,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "classes.isdefaultpropertyvalue",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4377020
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.initsyslocale"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4246548,
+            "detail": "338/344",
+            "name": "sysutils.initsyslocale",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4267796
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.twriter.writeproperty"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4327304,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "classes.twriter.writeproperty",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4379628
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tthread.synchronize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4330204,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "classes.tthread.synchronize",
+            "why": "finally_boundary"
+          },
+          {
+            "compiled_va": 4330524,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "classes.tthread.synchronize",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4382976
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.ansiquotedstr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4224496,
+            "detail": "291/329",
+            "name": "sysutils.ansiquotedstr",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4244032
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.ansiextractquotedstr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4224788,
+            "detail": "253/274",
+            "name": "sysutils.ansiextractquotedstr",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4244364
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.createcomponent"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4312076,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.createcomponent",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4364340
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.wideformatbuf"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4230504,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.wideformatbuf",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4251512
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.formatbuf"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4229112,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.formatbuf",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4250088
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.floattotext"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4231748,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.floattotext",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4252764
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.widefmtstr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4231456,
+            "detail": "201/209",
+            "name": "sysutils.widefmtstr",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4252464
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.fmtstr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4230148,
+            "detail": "189/197",
+            "name": "sysutils.fmtstr",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4251148
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.readident"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4313848,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "classes.treader.readident",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4366112
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.ansistrpos"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4246048,
+            "detail": "159/189",
+            "name": "sysutils.ansistrpos",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4267224
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.texttofloat"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4233028,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.texttofloat",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4254044
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.tmultireadexclusivewritesynchronizer.beginwrite"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4249048,
+            "detail": "156/171",
+            "name": "sysutils.tmultireadexclusivewritesynchronizer.beginwrite",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4270404
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.readset"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4317228,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.treader.readset",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4369492
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.findexistingcomponent"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4312508,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.findexistingcomponent",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4364772
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.setcompname"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4312348,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.setcompname",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4364612
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstrings.assign"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4301020,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "classes.tstrings.assign",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4350652
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.tthreadlocalcounter.open"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4248592,
+            "detail": "119/146",
+            "name": "sysutils.tthreadlocalcounter.open",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4269900
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tmemorystream.clear"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4307240,
+            "detail": "24/132",
+            "name": "classes.tmemorystream.clear",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4362000
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getordprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280024,
+            "detail": "27/113",
+            "name": "typinfo.getordprop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4281312,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getordprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329500
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getpropinfo"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4279892,
+            "detail": "31/112",
+            "name": "typinfo.getpropinfo",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4279924,
+            "detail": "31/112",
+            "name": "typinfo.getpropinfo",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4281012,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getpropinfo",
+            "why": "source_excluded"
+          },
+          {
+            "compiled_va": 4281124,
+            "detail": "52/112",
+            "name": "typinfo.getpropinfo",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4329200
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.readdata"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4313244,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "classes.treader.readdata",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4365508
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.findmatchingfile"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4227032,
+            "detail": "99/105",
+            "name": "sysutils.findmatchingfile",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4247268
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstreamadapter.read"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4332732,
+            "detail": "regex62_unregistered_segment | graph_segment_or_seh_reference",
+            "name": "classes.tstreamadapter.read",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4386636
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.bytetocharindex"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4244876,
+            "detail": "88/91",
+            "name": "sysutils.bytetocharindex",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4266052
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.setordprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280052,
+            "detail": "33/91",
+            "name": "typinfo.setordprop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4281428,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.setordprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329616
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.safeloadlibrary"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4249700,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.safeloadlibrary",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4271160
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getpropinfos"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4281180,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getpropinfos",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329368
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.comparetext"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4223452,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.comparetext",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4242908
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strpos"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228780,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strpos",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249740
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.setshortstrprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4281588,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.setshortstrprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329776
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getenumnamevalue"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280836,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getenumnamevalue",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329024
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.treader.read"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4311232,
+            "detail": "Implementation includes ASM or external code",
+            "name": "classes.treader.read",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4363476
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.twriter.write"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4320512,
+            "detail": "Implementation includes ASM or external code",
+            "name": "classes.twriter.write",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4372776
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.ansistrscan"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4246248,
+            "detail": "64/72",
+            "name": "sysutils.ansistrscan",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4267488
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.datetimetotimestamp"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4233604,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.datetimetotimestamp",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4254620
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.supports"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4249512,
+            "detail": "34/82",
+            "name": "sysutils.supports",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4249548,
+            "detail": "134/82",
+            "name": "sysutils.supports",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4271076
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.putexponent"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4231680,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.putexponent",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4252696
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getshortstrprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4281520,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getshortstrprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329708
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strlicomp"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228692,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strlicomp",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249640
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getmethodprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280448,
+            "detail": "33/64",
+            "name": "typinfo.getmethodprop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4283572,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getmethodprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4331760
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getlongstrprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4281784,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getlongstrprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329972
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getvariantprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280376,
+            "detail": "33/62",
+            "name": "typinfo.getvariantprop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4283444,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getvariantprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4331632
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.stricomp"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228588,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.stricomp",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249536
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.setlongstrprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4281848,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.setlongstrprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4330036
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.setvariantprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280412,
+            "detail": "33/61",
+            "name": "typinfo.setvariantprop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4283508,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.setvariantprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4331696
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.ansipos"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4245724,
+            "detail": "53/59",
+            "name": "sysutils.ansipos",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4266896
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.setint64prop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280568,
+            "detail": "39/59",
+            "name": "typinfo.setint64prop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4283732,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.setint64prop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4331920
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.setmethodprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280484,
+            "detail": "33/53",
+            "name": "typinfo.setmethodprop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4283636,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.setmethodprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4331824
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.cvtint64"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4225576,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.cvtint64",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4245596
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strlcopy"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228432,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strlcopy",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249332
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.comparestr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4223372,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.comparestr",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4242828
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.floattodecimal"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4232472,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.floattodecimal",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4253488
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.isstoredprop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4279996,
+            "detail": "27/45",
+            "name": "typinfo.isstoredprop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4281264,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.isstoredprop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4329452
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.callterminateprocs"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4248296,
+            "detail": "26/44",
+            "name": "sysutils.callterminateprocs",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4269548
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strpcopy"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228484,
+            "detail": "34/42",
+            "name": "sysutils.strpcopy",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4249384
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strcopy"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228392,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strcopy",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249292
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strplcopy"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228520,
+            "detail": "31/39",
+            "name": "sysutils.strplcopy",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4249428
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strlcomp"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228652,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strlcomp",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249600
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getint64prop"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280520,
+            "detail": "46/39",
+            "name": "typinfo.getint64prop",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4283692,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getint64prop",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4331880
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.inttostr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4225316,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.inttostr",
+            "why": "source_excluded"
+          },
+          {
+            "compiled_va": 4225780,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.inttostr",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4245800
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.inttohex"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4225820,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.inttohex",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4245840
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.sametext"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4223536,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.sametext",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4242992
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strcomp"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228552,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strcomp",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249500
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.comparemem"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4223420,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.comparemem",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4242876
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.getpropinfo"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4279892,
+            "detail": "unresolved_address_identity: 00414e74 -> 00420d3c (relative_branch)",
+            "fields": [
+              [
+                23,
+                "relative_branch",
+                4279924,
+                4328764,
+                "TypInfo.GetPropInfo"
+              ]
+            ],
+            "name": "typinfo.getpropinfo",
+            "native_top": 4328764,
+            "size": 31,
+            "why": "open_address"
+          },
+          {
+            "compiled_va": 4279924,
+            "detail": "overload identities",
+            "name": "typinfo.getpropinfo",
+            "why": "ambiguous_symbol"
+          },
+          {
+            "compiled_va": 4281012,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.getpropinfo",
+            "why": "source_excluded"
+          },
+          {
+            "compiled_va": 4281124,
+            "detail": "52/31",
+            "name": "typinfo.getpropinfo",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4328732
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.inttostr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4225316,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.inttostr",
+            "why": "source_excluded"
+          },
+          {
+            "compiled_va": 4225780,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.inttostr",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4245336
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.divmod"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4223132,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.divmod",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4242432
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strlen"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228332,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strlen",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249232
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.cvtint"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4225144,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.cvtint",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4245164
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strend"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228356,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.strend",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4249256
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.strmove"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4228376,
+            "detail": "13/15",
+            "name": "sysutils.strmove",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4249276
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.raiseassertexception"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4243116,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.raiseassertexception",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4264276
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.interlockedincrement"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4248448,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.interlockedincrement",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4269728
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.interlockeddecrement"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4248460,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.interlockeddecrement",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4269740
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.getfieldclasstable"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4292576,
+            "detail": "Implementation includes ASM or external code",
+            "name": "classes.getfieldclasstable",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4342156
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.convertaddr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4241652,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.convertaddr",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4262724
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.gettypedata"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280608,
+            "detail": "Implementation includes ASM or external code",
+            "name": "typinfo.gettypedata",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4328796
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.interlockedexchangeadd"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4248480,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.interlockedexchangeadd",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4269760
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.returnaddr"
+        ],
+        "tries": [],
+        "va": 4344912
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstringlist.getcount"
+        ],
+        "tries": [],
+        "va": 4356312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tcomponent.hasparent"
+        ],
+        "tries": [],
+        "va": 4384704
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tcomponent.getparentcomponent"
+        ],
+        "tries": [],
+        "va": 4384752
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tlist.notify"
+        ],
+        "tries": [],
+        "va": 4345888
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tpersistent.defineproperties"
+        ],
+        "tries": [],
+        "va": 4347780
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tcollection.update"
+        ],
+        "tries": [],
+        "va": 4350168
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.cvtintw"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4225220,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.cvtintw",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4245240
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.cvtint64w"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4225348,
+            "detail": "Implementation includes ASM or external code",
+            "name": "sysutils.cvtint64w",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4245368
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.backfillgetdiskfreespaceex"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4227936,
+            "detail": "115/126",
+            "name": "sysutils.backfillgetdiskfreespaceex",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4248800
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.returnaddr"
+        ],
+        "tries": [],
+        "va": 4263344
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "sysutils.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4250552,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "sysutils.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4272012
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "typinfo.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4284108,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "typinfo.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4332224
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstreamadapter.write"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4332836,
+            "detail": "regex62_unregistered_segment | graph_segment_or_seh_reference",
+            "name": "classes.tstreamadapter.write",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4386740
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstreamadapter.seek"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4332940,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.tstreamadapter.seek",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4386844
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstreamadapter.setsize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4333072,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.tstreamadapter.setsize",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4386976
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstreamadapter.copyto"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4333172,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.tstreamadapter.copyto",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4387076
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.tstreamadapter.stat"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4333732,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "classes.tstreamadapter.stat",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4387636
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.stdwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4333996,
+            "detail": "Implementation includes ASM or external code",
+            "name": "classes.stdwndproc",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4387900
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "classes.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4334444,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "classes.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4388348
+      }
+    ],
+    "outcomes": [
+      {
+        "size": 127,
+        "status": "manifest_overlap",
+        "symbol": "SysUtils.MapException",
+        "va": 4264344
+      },
+      {
+        "size": 57,
+        "status": "manifest_overlap",
+        "symbol": "SysUtils.IsLeapYear",
+        "va": 4254956
+      },
+      {
+        "size": 31,
+        "status": "exact_ready",
+        "symbol": "TypInfo.GetPropInfo",
+        "va": 4328764
+      },
+      {
+        "size": 22,
+        "status": "manifest_overlap",
+        "symbol": "Classes.OwnedBy",
+        "va": 4378296
+      },
+      {
+        "size": 15,
+        "status": "manifest_overlap",
+        "symbol": "SysUtils.TThreadLocalCounter.Delete",
+        "va": 4270048
+      },
+      {
+        "size": 4,
+        "status": "manifest_overlap",
+        "symbol": "Classes.TFiler.SetRoot",
+        "va": 4360548
+      }
+    ]
+  },
+  "pascal-vcl-142": {
+    "checked": 209,
+    "excluded": {
+      "claimed": 22,
+      "ledger": 2539
+    },
+    "failures": [
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tapplication.wndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4805828,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.tapplication.wndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4700800
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.copybitmap"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4364644,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.copybitmap",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4417372
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "buttons.tbuttonglyph.createbuttonglyph"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4475964,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "buttons.tbuttonglyph.createbuttonglyph",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4486504
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tbitmap.readdib"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4369832,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tbitmap.readdib",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4423028
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.tcustomgrid.keydown"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4961384,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "grids.tcustomgrid.keydown",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 6214836
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.doposition"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4848292,
+            "detail": "regex62_frame_limit | graph_indirect_control_flow",
+            "name": "controls.doposition",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4776992
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.tcustomgrid.mousedown"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4962580,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "grids.tcustomgrid.mousedown",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 6216032
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "themes.tthemeservices.getelementdetails"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4692156,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692288,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692332,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692392,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692472,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692752,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692908,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4693180,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4592228
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.checkmenudropdown"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4656816,
+            "detail": "unresolved_address_identity: 004ac614 -> 004805e4 (image_memory)",
+            "fields": [
+              [
+                115,
+                "image_memory",
+                4900372,
+                4720100,
+                null
+              ],
+              [
+                421,
+                "image_memory",
+                5008140,
+                9437164,
+                null
+              ],
+              [
+                429,
+                "image_memory",
+                5008132,
+                9437156,
+                null
+              ],
+              [
+                696,
+                "image_memory",
+                5008156,
+                9437180,
+                null
+              ]
+            ],
+            "name": "comctrls.ttoolbar.checkmenudropdown",
+            "native_top": 4582416,
+            "size": 785,
+            "why": "open_address"
+          }
+        ],
+        "va": 4581628
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcontrolscrollbar.scrollmessage"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4773108,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "forms.tcontrolscrollbar.scrollmessage",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4668872
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tcustomcombo.combowndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4733008,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "stdctrls.tcustomcombo.combowndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4628476
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.dragdone"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4830656,
+            "detail": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)",
+            "fields": [
+              [
+                18,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                30,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                59,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                64,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                83,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                92,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                104,
+                "image_memory",
+                5008284,
+                9437336,
+                null
+              ],
+              [
+                109,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                120,
+                "image_memory",
+                5008304,
+                9437356,
+                null
+              ],
+              [
+                128,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                163,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                174,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                197,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                216,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                245,
+                "image_memory",
+                5008304,
+                9437356,
+                null
+              ],
+              [
+                260,
+                "image_memory",
+                5008304,
+                9437356,
+                null
+              ],
+              [
+                295,
+                "image_memory",
+                5008304,
+                9437356,
+                null
+              ],
+              [
+                345,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                358,
+                "image_memory",
+                5008272,
+                9437324,
+                null
+              ],
+              [
+                371,
+                "image_memory",
+                5008308,
+                9437360,
+                null
+              ],
+              [
+                379,
+                "image_memory",
+                5008308,
+                9437360,
+                null
+              ],
+              [
+                391,
+                "image_memory",
+                5008296,
+                9437348,
+                null
+              ],
+              [
+                404,
+                "image_memory",
+                5008272,
+                9437324,
+                null
+              ],
+              [
+                411,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                417,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                425,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                447,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                458,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                479,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                489,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                499,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                508,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                532,
+                "image_memory",
+                5008316,
+                9437368,
+                null
+              ],
+              [
+                544,
+                "image_memory",
+                5008316,
+                9437368,
+                null
+              ],
+              [
+                550,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                558,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                575,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                586,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                597,
+                "image_memory",
+                5008276,
+                9437328,
+                null
+              ],
+              [
+                625,
+                "image_memory",
+                5008272,
+                9437324,
+                null
+              ],
+              [
+                631,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                639,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                645,
+                "image_memory",
+                4815108,
+                4744180,
+                null
+              ],
+              [
+                659,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                665,
+                "image_memory",
+                4814644,
+                9380024,
+                null
+              ],
+              [
+                679,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                685,
+                "image_memory",
+                4815448,
+                4744520,
+                null
+              ],
+              [
+                699,
+                "image_memory",
+                5008320,
+                9437372,
+                null
+              ],
+              [
+                710,
+                "image_memory",
+                5008304,
+                9437356,
+                null
+              ]
+            ],
+            "name": "controls.dragdone",
+            "native_top": 4760428,
+            "size": 728,
+            "why": "open_address"
+          }
+        ],
+        "va": 4759700
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extdlgs.topenpicturedialog.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4486532,
+            "detail": "constructor_prologue",
+            "name": "extdlgs.topenpicturedialog.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4494164
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.transparentstretchblt"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4351248,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "graphics.transparentstretchblt",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4403696
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "mask.tcustommaskedit.setcursor"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4931088,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "mask.tcustommaskedit.setcursor",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 6185100
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.wrapbuttons"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4650620,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "comctrls.ttoolbar.wrapbuttons",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4575432
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.createparams"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4787236,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "forms.tcustomform.createparams",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4681956
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tapplication.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4803644,
+            "detail": "constructor_prologue",
+            "name": "forms.tapplication.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4698596
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extdlgs.topenpicturedialog.doselectionchange"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4487424,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "extdlgs.topenpicturedialog.doselectionchange",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4495056
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.twincontrol.canautosize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4867444,
+            "detail": "regex62_unregistered_segment | graph_segment_or_seh_reference",
+            "name": "controls.twincontrol.canautosize",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4796012
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.draginitcontrol"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4830088,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "controls.draginitcontrol",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4759132
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tscreen.getimes"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4800452,
+            "detail": "unresolved_address_identity: 00416cc8 -> 004229d8 (image_memory)",
+            "fields": [
+              [
+                51,
+                "image_memory",
+                4287688,
+                4336088,
+                null
+              ],
+              [
+                169,
+                "image_immediate",
+                4800896,
+                4695756,
+                null
+              ],
+              [
+                240,
+                "image_immediate",
+                4800952,
+                4695812,
+                null
+              ]
+            ],
+            "name": "forms.tscreen.getimes",
+            "native_top": 4695824,
+            "size": 441,
+            "why": "open_address"
+          }
+        ],
+        "va": 4695312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.modifypixelscrollbar"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4957272,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "grids.modifypixelscrollbar",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 6210724
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extctrls.tsplitter.updatecontrolsize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4454516,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "extctrls.tsplitter.updatecontrolsize",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4477960
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "appevnts.tmulticaster.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4981704,
+            "detail": "unresolved_address_identity: 0042ce98 -> 0043a4bc (image_memory)",
+            "fields": [
+              [
+                43,
+                "image_memory",
+                4378264,
+                4433084,
+                null
+              ],
+              [
+                48,
+                "relative_branch",
+                4378640,
+                4433460,
+                "Contnrs.TObjectList.Create"
+              ]
+            ],
+            "name": "appevnts.tmulticaster.create",
+            "native_top": 9243324,
+            "size": 373,
+            "why": "open_address"
+          }
+        ],
+        "va": 9242948
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.setmenu"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4646748,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "comctrls.ttoolbar.setmenu",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4571516
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.createnew"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4778776,
+            "detail": "unresolved_address_identity: 00423f40 -> 004309c0 (image_memory)",
+            "fields": [
+              [
+                33,
+                "image_memory",
+                4779148,
+                4673852,
+                null
+              ],
+              [
+                85,
+                "image_memory",
+                4341568,
+                4393408,
+                null
+              ],
+              [
+                165,
+                "image_memory",
+                4815604,
+                4744676,
+                null
+              ],
+              [
+                192,
+                "image_memory",
+                4779152,
+                4673856,
+                null
+              ]
+            ],
+            "name": "forms.tcustomform.createnew",
+            "native_top": 4673860,
+            "size": 369,
+            "why": "open_address"
+          }
+        ],
+        "va": 4673480
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.getcursorheightmargin"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4812148,
+            "detail": "Implementation includes ASM or external code",
+            "name": "forms.getcursorheightmargin",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4707856
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tlistboxstrings.exchange"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4742952,
+            "detail": "350/355",
+            "name": "stdctrls.tlistboxstrings.exchange",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4637720
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.buttonindex"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4647744,
+            "detail": "330/325",
+            "name": "comctrls.ttoolbar.buttonindex",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4572512
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4778324,
+            "detail": "constructor_prologue",
+            "name": "forms.tcustomform.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4673028
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.twincontrol.flipchildren"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4850500,
+            "detail": "regex62_cleanup_order | graph_segment_or_seh_reference",
+            "name": "controls.twincontrol.flipchildren",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4779200
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extctrls.tcustompanel.cmdockclient"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4444612,
+            "detail": "regex62_incomplete_finally | graph_segment_or_seh_reference",
+            "name": "extctrls.tcustompanel.cmdockclient",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4475912
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.calcscrollbar"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4956960,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "grids.calcscrollbar",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 6210412
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tpagecontrol.cmdockclient"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4564472,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "comctrls.tpagecontrol.cmdockclient",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4534324
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.wrapsizevert"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4650196,
+            "detail": "273/284",
+            "name": "comctrls.wrapsizevert",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4574988
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tcustomlistbox.createparams"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4746352,
+            "detail": "272/283",
+            "name": "stdctrls.tcustomlistbox.createparams",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4641124
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "themes.tthemeservices.getelementdetails"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4692156,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692288,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692332,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692392,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692472,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692752,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692908,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4693180,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4591520
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tapplication.idle"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4810724,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.tapplication.idle",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4706432
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "themes.tthemeservices.getelementdetails"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4692156,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692288,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692332,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692392,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692472,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692752,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4692908,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          },
+          {
+            "compiled_va": 4693180,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "themes.tthemeservices.getelementdetails",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4591956
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.refreshbutton"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4644380,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "comctrls.ttoolbar.refreshbutton",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4569148
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tpatternmanager.createbitmap"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4375264,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tpatternmanager.createbitmap",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4428824
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "dialogs.topendialog.wndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4405604,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "dialogs.topendialog.wndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4451916
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.twincontrol.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4847316,
+            "detail": "constructor_prologue",
+            "name": "controls.twincontrol.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4776016
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.readicon"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4353452,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "graphics.readicon",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4405900
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.tstringgridstrings.assign"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4972340,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "grids.tstringgridstrings.assign",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 6225792
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tbitmap.newimage"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4369536,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tbitmap.newimage",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4422732
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tfileformatslist.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4356300,
+            "detail": "constructor_prologue",
+            "name": "graphics.tfileformatslist.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4408748
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.tcustomgrid.changesize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4954768,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "grids.tcustomgrid.changesize",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 6208220
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcustomlistview.getnextitem"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4629652,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "comctrls.tcustomlistview.getnextitem",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4557736
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tbitmap.sethandle"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4371328,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tbitmap.sethandle",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4424528
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tbitmap.copyimage"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4367308,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tbitmap.copyimage",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4420044
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "buttons.tspeedbutton.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4479188,
+            "detail": "unresolved_address_identity: 004447ac -> 004470d8 (image_memory)",
+            "fields": [
+              [
+                28,
+                "image_memory",
+                4474796,
+                4485336,
+                null
+              ],
+              [
+                89,
+                "image_memory",
+                4479376,
+                4489916,
+                null
+              ],
+              [
+                153,
+                "image_memory",
+                5000128,
+                9386072,
+                null
+              ]
+            ],
+            "name": "buttons.tspeedbutton.create",
+            "native_top": 4489920,
+            "size": 187,
+            "why": "open_address"
+          }
+        ],
+        "va": 4489728
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.freedevicecontext"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4831652,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "controls.freedevicecontext",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4760696
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.initwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4824532,
+            "detail": "Implementation includes ASM or external code",
+            "name": "controls.initwndproc",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4753580
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.ticon.imageneeded"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4373916,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.ticon.imageneeded",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4427476
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.multilinewidth"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4812584,
+            "detail": "170/193",
+            "name": "forms.multilinewidth",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4708304
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tresourcemanager.freeresource"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4342268,
+            "detail": "regex62_unregistered_segment | graph_segment_or_seh_reference",
+            "name": "graphics.tresourcemanager.freeresource",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4394108
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tpicture.setgraphic"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4358404,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tpicture.setgraphic",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4411024
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttabsheet.cmshowingchanged"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4561604,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "comctrls.ttabsheet.cmshowingchanged",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4531456
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.disabletaskwindows"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4770772,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.disabletaskwindows",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4666504
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.wrapsizehorz"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4650472,
+            "detail": "148/160",
+            "name": "comctrls.wrapsizehorz",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4575272
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.closemodal"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4795404,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.tcustomform.closemodal",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4690132
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "buttons.tbuttonglyph.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4475448,
+            "detail": "unresolved_address_identity: 00423dfc -> 0043087c (image_memory)",
+            "fields": [
+              [
+                35,
+                "image_memory",
+                4341244,
+                4393084,
+                null
+              ],
+              [
+                91,
+                "image_memory",
+                5000124,
+                9386068,
+                null
+              ],
+              [
+                101,
+                "image_memory",
+                4474708,
+                4485248,
+                null
+              ],
+              [
+                111,
+                "image_memory",
+                5000124,
+                9386068,
+                null
+              ]
+            ],
+            "name": "buttons.tbuttonglyph.create",
+            "native_top": 4486136,
+            "size": 145,
+            "why": "open_address"
+          }
+        ],
+        "va": 4485988
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tapplication.unhookmainwindow"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4808984,
+            "detail": "124/138",
+            "name": "forms.tapplication.unhookmainwindow",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4704096
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.tsparsepointerarray.forall"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4970444,
+            "detail": "Implementation includes ASM or external code",
+            "name": "grids.tsparsepointerarray.forall",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 6223896
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcustomtabcontrol.tcmadjustrect"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4560656,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "comctrls.tcustomtabcontrol.tcmadjustrect",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4530508
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.deselectbitmap"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4363552,
+            "detail": "unresolved_address_identity: 004c4794 -> 008f34cc (image_memory)",
+            "fields": [
+              [
+                16,
+                "image_memory",
+                4999060,
+                9385164,
+                null
+              ],
+              [
+                102,
+                "image_memory",
+                4999060,
+                9385164,
+                null
+              ]
+            ],
+            "name": "graphics.deselectbitmap",
+            "native_top": 4416404,
+            "size": 124,
+            "why": "open_address"
+          }
+        ],
+        "va": 4416280
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.docreate"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4779488,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.tcustomform.docreate",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4674192
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4683404,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "comctrls.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4589812
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "winhelpviewer.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4755620,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "winhelpviewer.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4648916
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.xmonitorfromrect"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4376528,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon.xmonitorfromrect",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4430088
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tapplication.helpcontext"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4810312,
+            "detail": "103/134",
+            "name": "forms.tapplication.helpcontext",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4705972
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tscreen.destroycursors"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4800248,
+            "detail": "92/117",
+            "name": "forms.tscreen.destroycursors",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4694972
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.ticon.newimage"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4374280,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.ticon.newimage",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4427840
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extctrls.ttimer.wndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4442976,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "extctrls.ttimer.wndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4474276
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tclipboardformats.add"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4357888,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tclipboardformats.add",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4410412
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tlistitem.getstate"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4614208,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "comctrls.tlistitem.getstate",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4542588
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomdockform.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4797940,
+            "detail": "103/100",
+            "name": "forms.tcustomdockform.create",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4692668
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.dodestroy"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4779612,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.tcustomform.dodestroy",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4674316
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.byteswapcolors"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4352084,
+            "detail": "Implementation includes ASM or external code",
+            "name": "graphics.byteswapcolors",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4404532
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "oleserver.toleserver.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4990524,
+            "detail": "unresolved_address_identity: 004c2188 -> 008e6adc (image_memory)",
+            "fields": [
+              [
+                45,
+                "image_memory",
+                4989320,
+                9333468,
+                null
+              ]
+            ],
+            "name": "oleserver.toleserver.create",
+            "native_top": 9334756,
+            "size": 83,
+            "why": "open_address"
+          }
+        ],
+        "va": 9334672
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.hinttimerproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4802992,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.hinttimerproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4697944
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "uxtheme.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4394200,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "uxtheme.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4444312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "buttons.tglyphlist.createsize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4474888,
+            "detail": "constructor_prologue",
+            "name": "buttons.tglyphlist.createsize",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4485428
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.enabletaskwindows"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4770952,
+            "detail": "55/79",
+            "name": "forms.enabletaskwindows",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4666684
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "winhelpviewer.twinhelpviewer.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4755504,
+            "detail": "unresolved_address_identity: 004c6b50 -> 0090002c (image_immediate)",
+            "fields": [
+              [
+                28,
+                "image_immediate",
+                5008208,
+                9437228,
+                null
+              ]
+            ],
+            "name": "winhelpviewer.twinhelpviewer.create",
+            "native_top": 4648916,
+            "size": 72,
+            "why": "open_address"
+          }
+        ],
+        "va": 4648800
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tscreen.getcursors"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4801100,
+            "detail": "38/59",
+            "name": "forms.tscreen.getcursors",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4695960
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.stackalloc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4949512,
+            "detail": "Implementation includes ASM or external code",
+            "name": "grids.stackalloc",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 6202964
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "appevnts.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4984540,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "appevnts.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9245784
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "oleserver.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4991196,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "oleserver.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 9335344
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "uxtheme.usethemes"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4394160,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "uxtheme.usethemes",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4444272
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.stackfree"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4949560,
+            "detail": "Implementation includes ASM or external code",
+            "name": "grids.stackfree",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 6203012
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tcanvas.rectangle"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4348728,
+            "detail": "65/19",
+            "name": "graphics.tcanvas.rectangle",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4401316
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.gethashcode"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4341900,
+            "detail": "Implementation includes ASM or external code",
+            "name": "graphics.gethashcode",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4393740
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.findscanline"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4812132,
+            "detail": "Implementation includes ASM or external code",
+            "name": "forms.findscanline",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4707840
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.savefocusstate"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4770544,
+            "detail": "6/14",
+            "name": "forms.savefocusstate",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4666268
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.filldword"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4949500,
+            "detail": "Implementation includes ASM or external code",
+            "name": "grids.filldword",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 6202952
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.tsparselist.forall"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4970932,
+            "detail": "Implementation includes ASM or external code",
+            "name": "grids.tsparselist.forall",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 6224384
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tcontrol.getparentcomponent"
+        ],
+        "tries": [],
+        "va": 4763052
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "appevnts.tmulticaster.begindispatch"
+        ],
+        "tries": [],
+        "va": 9242944
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tbutton.userighttoleftalignment"
+        ],
+        "tries": [],
+        "va": 4635436
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.gethintcontrol"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4802960,
+            "detail": "31/2",
+            "name": "forms.gethintcontrol",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4697912
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.twincontrol.containscontrol"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4850820,
+            "detail": "19/2",
+            "name": "controls.twincontrol.containscontrol",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4779520
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tcanvas.createhandle"
+        ],
+        "tries": [],
+        "va": 4402384
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.winerror"
+        ],
+        "tries": [],
+        "va": 4407232
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tmetafileimage.freehandle"
+        ],
+        "tries": [],
+        "va": 4412776
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tmetafile.settransparent"
+        ],
+        "tries": [],
+        "va": 4414824
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.ticon.settransparent"
+        ],
+        "tries": [],
+        "va": 4428004
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.changescale"
+        ],
+        "tries": [],
+        "va": 4573312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.flipchildren"
+        ],
+        "tries": [],
+        "va": 4579676
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tcustomcombobox.wmnccalcsize"
+        ],
+        "tries": [],
+        "va": 4634604
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.beginautodrag"
+        ],
+        "tries": [],
+        "va": 4675696
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.twincontrol.adjustclientrect"
+        ],
+        "tries": [],
+        "va": 4776848
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.twincontrol.doremovedockclient"
+        ],
+        "tries": [],
+        "va": 4787260
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tfont.assign"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4345012,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "graphics.tfont.assign",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4396816
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tpen.assign"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4346292,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "graphics.tpen.assign",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4398096
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tbrush.assign"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4347036,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "graphics.tbrush.assign",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4398840
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tpicture.loadfromclipboardformat"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4358888,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tpicture.loadfromclipboardformat",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4411532
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tpicture.readdata"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4359368,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tpicture.readdata",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4412096
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tbitmap.draw"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4367664,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "graphics.tbitmap.draw",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4420400
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.tbitmap.setpalette"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4372048,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.tbitmap.setpalette",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4425248
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.ticon.loadfromstream"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4374096,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "graphics.ticon.loadfromstream",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4427656
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "graphics.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4375696,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "graphics.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4429256
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon._getsystemmetrics"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4376392,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon._getsystemmetrics",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4429952
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.xmonitorfromwindow"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4376672,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon.xmonitorfromwindow",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4430232
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.xmonitorfrompoint"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4376824,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon.xmonitorfrompoint",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4430384
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.xgetmonitorinfo"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4376976,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon.xgetmonitorinfo",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4430536
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.xgetmonitorinfoa"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4377188,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon.xgetmonitorinfoa",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4430748
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.xgetmonitorinfow"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4377400,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon.xgetmonitorinfow",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4430960
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.xenumdisplaymonitors"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4377612,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "multimon.xenumdisplaymonitors",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4431172
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "multimon.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4378024,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "multimon.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4431584
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "syncobjs.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4391764,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "syncobjs.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4441876
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "dialogs.tcommondialog.mainwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4404848,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "dialogs.tcommondialog.mainwndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4451160
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "dialogs.tcommondialog.taskmodaldialog"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4405000,
+            "detail": "Implementation includes ASM or external code",
+            "name": "dialogs.tcommondialog.taskmodaldialog",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4451312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "dialogs.treplacedialog.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4414040,
+            "detail": "unresolved_address_identity: 004319f4 -> 0043de14 (image_immediate)",
+            "fields": [
+              [
+                28,
+                "image_immediate",
+                4397556,
+                4447764,
+                "CommDlg.ReplaceText"
+              ]
+            ],
+            "name": "dialogs.treplacedialog.create",
+            "native_top": 4456016,
+            "size": 61,
+            "why": "open_address"
+          }
+        ],
+        "va": 4455952
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "dialogs.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4414608,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "dialogs.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4460628
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extctrls.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4469064,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "extctrls.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4480868
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "buttons.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4485448,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "buttons.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4493292
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extdlgs.tsilentpaintpanel.wmpaint"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4486396,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "extdlgs.tsilentpaintpanel.wmpaint",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4494028
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "extdlgs.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4489068,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "extdlgs.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4496632
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tlistitems.readdata"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4616552,
+            "detail": "504/509",
+            "name": "comctrls.tlistitems.readdata",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4544932
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tlistitems.writedata"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4617076,
+            "detail": "675/677",
+            "name": "comctrls.tlistitems.writedata",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4545464
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcustomlistview.headerwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4620520,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "comctrls.tcustomlistview.headerwndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4548912
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcustomlistview.editwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4620768,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "comctrls.tcustomlistview.editwndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4549160
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4640960,
+            "detail": "constructor_prologue",
+            "name": "comctrls.ttoolbar.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4565728
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.cnnotify"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4651648,
+            "detail": "regex62_unique_unlink | graph_indirect_control_flow",
+            "name": "comctrls.ttoolbar.cnnotify",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4576460
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.ttoolbar.wndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4654276,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "comctrls.ttoolbar.wndproc",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4579088
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcomboexitems.notify"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4677788,
+            "detail": "113/110",
+            "name": "comctrls.tcomboexitems.notify",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4584632
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcustomcomboboxex.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4678364,
+            "detail": "constructor_indirect_call_shape",
+            "name": "comctrls.tcustomcomboboxex.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4585204
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "comctrls.tcustomcomboboxex.createwnd"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4679652,
+            "detail": "unresolved_address_identity: 00476b04 -> 0045fed4 (image_immediate)",
+            "fields": [
+              [
+                635,
+                "image_immediate",
+                4680452,
+                4587220,
+                null
+              ],
+              [
+                644,
+                "image_memory",
+                5002524,
+                9419452,
+                null
+              ],
+              [
+                707,
+                "image_memory",
+                4678264,
+                4585104,
+                null
+              ]
+            ],
+            "name": "comctrls.tcustomcomboboxex.createwnd",
+            "native_top": 4587236,
+            "size": 800,
+            "why": "open_address"
+          }
+        ],
+        "va": 4586420
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "themes.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4694480,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "themes.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4593528
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tcustommemo.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4730152,
+            "detail": "unresolved_address_identity: 004810f4 -> 004677c0 (image_memory)",
+            "fields": [
+              [
+                82,
+                "image_memory",
+                4722932,
+                4618176,
+                null
+              ]
+            ],
+            "name": "stdctrls.tcustommemo.create",
+            "native_top": 4625540,
+            "size": 144,
+            "why": "open_address"
+          }
+        ],
+        "va": 4625396
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tcustomcomboboxstrings.get"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4731192,
+            "detail": "87/91",
+            "name": "stdctrls.tcustomcomboboxstrings.get",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4626436
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tcustomcombo.cncommand"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4734012,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "stdctrls.tcustomcombo.cncommand",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4629480
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.tlistboxstrings.move"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4743440,
+            "detail": "269/271",
+            "name": "stdctrls.tlistboxstrings.move",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4638212
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "stdctrls.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4752056,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "stdctrls.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4645352
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tscrollingwincontrol.wmsize"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4776460,
+            "detail": "regex62_frame_limit | graph_segment_or_seh_reference",
+            "name": "forms.tscrollingwincontrol.wmsize",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4672232
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.readstate"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4780036,
+            "detail": "610/628",
+            "name": "forms.tcustomform.readstate",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4674740
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.wndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4782268,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "forms.tcustomform.wndproc",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4676988
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.clientwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4783488,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "forms.tcustomform.clientwndproc",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4678208
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tcustomform.cmshowingchanged"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4793460,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "forms.tcustomform.cmshowingchanged",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4688188
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.tapplication.helpkeyword"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4810208,
+            "detail": "103/141",
+            "name": "forms.tapplication.helpkeyword",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4705828
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "forms.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4814176,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "forms.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4709920
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdragobject.wndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4826268,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "controls.tdragobject.wndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4755316
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdragobject.mainwndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4826564,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "controls.tdragobject.mainwndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4755612
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdragobject.afterconstruction"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4826656,
+            "detail": "overload identities",
+            "name": "controls.tdragobject.afterconstruction",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4755688
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdragobject.afterconstruction"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4826656,
+            "detail": "overload identities",
+            "name": "controls.tdragobject.afterconstruction",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4755704
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdragcontrolobjectex.beforedestruction"
+        ],
+        "tries": [],
+        "va": 4755996
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdragdockobjectex.beforedestruction"
+        ],
+        "tries": [],
+        "va": 4756496
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tcontrol.repaint"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4838824,
+            "detail": "regex62_unregistered_segment | graph_segment_or_seh_reference",
+            "name": "controls.tcontrol.repaint",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4767876
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.twincontrol.cmfloat"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4859860,
+            "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+            "name": "controls.twincontrol.cmfloat",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4788428
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdocktree.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4873960,
+            "detail": "constructor_prologue",
+            "name": "controls.tdocktree.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 4802528
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdocktree.paintsite"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4877744,
+            "detail": "unresolved_address_identity: 00497af4 -> 004865e4 (image_memory)",
+            "fields": [
+              [
+                16,
+                "image_memory",
+                4815604,
+                4744676,
+                null
+              ]
+            ],
+            "name": "controls.tdocktree.paintsite",
+            "native_top": 4806668,
+            "size": 356,
+            "why": "open_address"
+          }
+        ],
+        "va": 4806312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.tdocktree.savetostream"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4879900,
+            "detail": "unresolved_address_identity: 00416cc8 -> 004229d8 (image_memory)",
+            "fields": [
+              [
+                56,
+                "image_memory",
+                4287688,
+                4336088,
+                null
+              ],
+              [
+                268,
+                "relative_branch",
+                4879712,
+                4808280,
+                "Controls.DoSaveZone"
+              ],
+              [
+                274,
+                "image_immediate",
+                5002072,
+                9387892,
+                null
+              ]
+            ],
+            "name": "controls.tdocktree.savetostream",
+            "native_top": 4808796,
+            "size": 327,
+            "why": "open_address"
+          }
+        ],
+        "va": 4808468
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "controls.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4885132,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "controls.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4813608
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "mask.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4936868,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "mask.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 6190880
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "grids.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4979904,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "grids.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 6228340
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "appevnts.tcustomapplicationevents.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4981056,
+            "detail": "unresolved_address_identity: 004c5494 -> 008fb8a8 (image_memory)",
+            "fields": [
+              [
+                29,
+                "image_memory",
+                5002388,
+                9418920,
+                null
+              ],
+              [
+                39,
+                "image_memory",
+                5002388,
+                9418920,
+                null
+              ]
+            ],
+            "name": "appevnts.tcustomapplicationevents.create",
+            "native_top": 9242376,
+            "size": 74,
+            "why": "open_address"
+          }
+        ],
+        "va": 9242300
+      }
+    ],
+    "outcomes": [
+      {
+        "size": 978,
+        "status": "exact_ready",
+        "symbol": "Controls.TWinControl.CalcConstraints",
+        "va": 4794844
+      },
+      {
+        "size": 524,
+        "status": "exact_ready",
+        "symbol": "Graphics.CopyBitmapAsMask",
+        "va": 4419108
+      },
+      {
+        "size": 508,
+        "status": "exact_ready",
+        "symbol": "Graphics.WriteIcon",
+        "va": 4407248
+      },
+      {
+        "size": 402,
+        "status": "exact_ready",
+        "symbol": "ComCtrls.TCustomListView.DoAutoSize",
+        "va": 4558940
+      },
+      {
+        "size": 351,
+        "status": "exact_ready",
+        "symbol": "Graphics.DupBits",
+        "va": 4403292
+      },
+      {
+        "size": 328,
+        "status": "exact_ready",
+        "symbol": "Graphics.TGraphic.Equals",
+        "va": 4408000
+      },
+      {
+        "size": 305,
+        "status": "exact_ready",
+        "symbol": "ComCtrls.TToolBar.RepositionButton",
+        "va": 4567096
+      },
+      {
+        "size": 250,
+        "status": "exact_ready",
+        "symbol": "ComCtrls.TToolBar.UpdateButton",
+        "va": 4569412
+      },
+      {
+        "size": 444,
+        "status": "exact_ready",
+        "symbol": "Graphics.TwoBitsFromDIB",
+        "va": 4405300
+      },
+      {
+        "size": 209,
+        "status": "exact_ready",
+        "symbol": "Controls.TWinControl.FixupTabList",
+        "va": 4776516
+      },
+      {
+        "size": 166,
+        "status": "exact_ready",
+        "symbol": "Controls.TGraphicControl.WMPaint",
+        "va": 4797960
+      },
+      {
+        "size": 169,
+        "status": "exact_ready",
+        "symbol": "Controls.FreeDeviceContexts",
+        "va": 4760884
+      },
+      {
+        "size": 124,
+        "status": "exact_ready",
+        "symbol": "Graphics.DoWrite",
+        "va": 4412468
+      },
+      {
+        "size": 87,
+        "status": "exact_ready",
+        "symbol": "Graphics.DoWrite",
+        "va": 4407836
+      },
+      {
+        "size": 74,
+        "status": "exact_ready",
+        "symbol": "Forms.Default",
+        "va": 4678068
+      },
+      {
+        "size": 58,
+        "status": "exact_ready",
+        "symbol": "Forms.Default",
+        "va": 4700664
+      },
+      {
+        "size": 42,
+        "status": "exact_ready",
+        "symbol": "OleServer.TServerEventDispatch.Create",
+        "va": 9333984
+      },
+      {
+        "size": 70,
+        "status": "exact_ready",
+        "symbol": "Graphics.TMetafile.Create",
+        "va": 4412780
+      },
+      {
+        "size": 179,
+        "status": "exact_ready",
+        "symbol": "Graphics.TMetafile.SaveToFile",
+        "va": 4414364
+      },
+      {
+        "size": 103,
+        "status": "exact_ready",
+        "symbol": "ExtCtrls.TBevel.Create",
+        "va": 4473024
+      },
+      {
+        "size": 119,
+        "status": "exact_ready",
+        "symbol": "ExtCtrls.TSplitter.Create",
+        "va": 4476332
+      },
+      {
+        "size": 209,
+        "status": "exact_ready",
+        "symbol": "ComCtrls.TTrackBar.Create",
+        "va": 4535324
+      },
+      {
+        "size": 68,
+        "status": "exact_ready",
+        "symbol": "ComCtrls.TWorkArea.Create",
+        "va": 4540772
+      },
+      {
+        "size": 85,
+        "status": "exact_ready",
+        "symbol": "StdCtrls.TCustomGroupBox.Create",
+        "va": 4618968
+      },
+      {
+        "size": 106,
+        "status": "exact_ready",
+        "symbol": "StdCtrls.TCustomStaticText.Create",
+        "va": 4644328
+      },
+      {
+        "size": 32,
+        "status": "exact_ready",
+        "symbol": "Forms.KeyboardStateToShiftState",
+        "va": 4667416
+      },
+      {
+        "size": 92,
+        "status": "exact_ready",
+        "symbol": "Forms.TScrollBox.Create",
+        "va": 4672780
+      },
+      {
+        "size": 186,
+        "status": "exact_ready",
+        "symbol": "Forms.TCustomForm.PaintWindow",
+        "va": 4684920
+      },
+      {
+        "size": 169,
+        "status": "exact_ready",
+        "symbol": "Controls.TCustomControl.PaintWindow",
+        "va": 4800664
+      },
+      {
+        "size": 189,
+        "status": "exact_ready",
+        "symbol": "Grids.TStringGrid.SetEditText",
+        "va": 6227264
+      }
+    ]
+  }
+}

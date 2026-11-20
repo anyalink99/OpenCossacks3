@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Установлен пакет Delphi VCL и RTL для графики, окон, элементов управления и RTTI. Прирост 6 657 байт. [Доказательства](../decomp/experiments/delphi-local-batch-20261121/README.md).
+
 21 ноября 2026, локально. Восстановлены два конструктора Delphi Exception с форматированием. Прирост 275 байт. [Доказательства](../decomp/experiments/rtl-exception-formats-20261121/README.md).
 
 21 ноября 2026, локально. Восстановлен поиск строкового ресурса Delphi через LoadStr. Прирост 115 байт. [Доказательства](../decomp/experiments/rtl-resource-lookup-20261121/README.md).

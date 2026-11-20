@@ -1,0 +1,396 @@
+{
+  "base": "442b0793cc692755a81363ac14836c835ec50081",
+  "carriers": {
+    "pascal-fast-rtl-123": {
+      "candidates": [
+        {
+          "compiled_sha256": "84bf75ee2809131428f17655ea086f9bda6a7a724284d40a1a78bf9d4e85e3f2",
+          "current_claims": [],
+          "names": [
+            "typinfo.getpropinfo"
+          ],
+          "native_sha256": "ffe619566e1aabbefca3054b166611953198be143f299ccebc4eee18c504b50b",
+          "native_top": 4328796,
+          "size": 31,
+          "va": 4328764
+        }
+      ],
+      "producer": {
+        ".dll": "a4cc070e8392170d86ba44bfc37550716cc27684f8094dc12453e4de8c5447fd",
+        ".map": "9f5b4a3b563a9ef0fa9d90bacd86d9581af31e5bef026595fd12a089220d8ed8"
+      },
+      "seed": "fast-rtl-123",
+      "units": [
+        "classes",
+        "contnrs",
+        "math",
+        "sysutils",
+        "typinfo"
+      ]
+    },
+    "pascal-vcl-142": {
+      "candidates": [
+        {
+          "compiled_sha256": "f93bff944b3624b02244cd45ab7fe20d4112080e4a79f76fca870b65698c3559",
+          "current_claims": [],
+          "names": [
+            "controls.twincontrol.calcconstraints"
+          ],
+          "native_sha256": "30541657acccc16a182567cf82e7e41b93db16fa50c1623d7bee069d3a575348",
+          "native_top": 4795832,
+          "size": 978,
+          "va": 4794844
+        },
+        {
+          "compiled_sha256": "92445f950e05da2fbccc291624b3312713eca95eef824d39adeb4b1f6b17925e",
+          "current_claims": [],
+          "names": [
+            "graphics.copybitmapasmask"
+          ],
+          "native_sha256": "7aeaf544327521a999164819f516dc1ac681d609c81319e57cf2d29de180ff23",
+          "native_top": 4419632,
+          "size": 524,
+          "va": 4419108
+        },
+        {
+          "compiled_sha256": "ff5c3cba78061b2240af703f4d1979e9d38db0020b5dec0f63eec445eb72e495",
+          "current_claims": [],
+          "names": [
+            "graphics.writeicon"
+          ],
+          "native_sha256": "2829183903d440eba95bf7e22dc33fb3a2c2bdee9818b21ae0df3276c64733b9",
+          "native_top": 4407756,
+          "size": 508,
+          "va": 4407248
+        },
+        {
+          "compiled_sha256": "e29dd43e077299c07ffabcc7cb2f85934a10aef8f85d29460e285f313deb641a",
+          "current_claims": [],
+          "names": [
+            "comctrls.tcustomlistview.doautosize"
+          ],
+          "native_sha256": "dc90ab5b2beb1297dc11e284b3d0bd9ecab90f9dee0232cb61046beb8b448f33",
+          "native_top": 4559344,
+          "size": 402,
+          "va": 4558940
+        },
+        {
+          "compiled_sha256": "8223e4bf1c9300457d3fa948fb9e924ac1a7233b4521c34c0060789f38930c34",
+          "current_claims": [],
+          "names": [
+            "graphics.dupbits"
+          ],
+          "native_sha256": "d983b0e8dfb1067a691360ed0f27210ef44f76d13b47166b2bf40be1af0b74ea",
+          "native_top": 4403644,
+          "size": 351,
+          "va": 4403292
+        },
+        {
+          "compiled_sha256": "1982746bc01641206e7cfb4c47f34422e817a7e4e5895325e95c09e2c5a73a0d",
+          "current_claims": [],
+          "names": [
+            "graphics.tgraphic.equals"
+          ],
+          "native_sha256": "aaa89b1456b6ea7b4c3257447c6a8c91f4a0cd2c1d43ea21f131a625cf055aa0",
+          "native_top": 4408328,
+          "size": 328,
+          "va": 4408000
+        },
+        {
+          "compiled_sha256": "88387a1238c96eaf579ffc99c7cbe44361defd03df20d7d0b981dd3d8a4b2c1f",
+          "current_claims": [],
+          "names": [
+            "comctrls.ttoolbar.repositionbutton"
+          ],
+          "native_sha256": "68466b493a6c63b81efd57e97eb7a00a702fe725a35b22ce4988a178aad22f59",
+          "native_top": 4567404,
+          "size": 305,
+          "va": 4567096
+        },
+        {
+          "compiled_sha256": "f88ffc69f02ef35ad93e2238fbfd9d3bd151d303cc04358c18a6909bbe1cb1e3",
+          "current_claims": [],
+          "names": [
+            "comctrls.ttoolbar.updatebutton"
+          ],
+          "native_sha256": "66707883d2670f79c4e6b96fc07bebae8acddcb8ae60b9a17618948c8d0ff1ff",
+          "native_top": 4569664,
+          "size": 250,
+          "va": 4569412
+        },
+        {
+          "compiled_sha256": "f362afd2f5173642cd9b791f85fa6f0c200636ef5b7ce620a1b67bc5e7d85f39",
+          "current_claims": [],
+          "names": [
+            "graphics.twobitsfromdib"
+          ],
+          "native_sha256": "c9f23b138fac51e797f459c85858a3029c1a3a4314b954d54eddd9c41f2f5693",
+          "native_top": 4405744,
+          "size": 444,
+          "va": 4405300
+        },
+        {
+          "compiled_sha256": "2154be75b7b3638a2905dd20aa145f4e716846daf43c8055a41a39ebc96fd2f3",
+          "current_claims": [],
+          "names": [
+            "controls.twincontrol.fixuptablist"
+          ],
+          "native_sha256": "1f5e62b43ad4e0fc31b673c3fc8a6dc08962c1a2fcc7d403599c23e06e3c6ffa",
+          "native_top": 4776728,
+          "size": 209,
+          "va": 4776516
+        },
+        {
+          "compiled_sha256": "d34beb11f1e3b42d70de8c27f3f141739b7a20aa6d004942d95e50b52d337ae8",
+          "current_claims": [],
+          "names": [
+            "controls.tgraphiccontrol.wmpaint"
+          ],
+          "native_sha256": "4e5231ccec93ffe86874f8a4a87d3a1ec2a48f10492f2095bfb61902f012659e",
+          "native_top": 4798128,
+          "size": 166,
+          "va": 4797960
+        },
+        {
+          "compiled_sha256": "25f30903ec5c7541327c95a63c47b231ffb006222545a9a6b08f55b45c59640e",
+          "current_claims": [],
+          "names": [
+            "controls.freedevicecontexts"
+          ],
+          "native_sha256": "61be4996b9b53637b8c11e53a3573132551c7d2a7c5a268ea7fdd4964e53c1bc",
+          "native_top": 4761056,
+          "size": 169,
+          "va": 4760884
+        },
+        {
+          "compiled_sha256": "25afb802ada03ba4a9075cfb88c7b758c71651f3ed41d042e888e8a00a28b046",
+          "current_claims": [],
+          "names": [
+            "graphics.dowrite"
+          ],
+          "native_sha256": "f3e4e2d232e1412477f869018755f88e53fe16041dc3bb05956ff6f942f60631",
+          "native_top": 4412592,
+          "size": 124,
+          "va": 4412468
+        },
+        {
+          "compiled_sha256": "60144317857fdfa9bb0c938251f2c2e9e2c173fbf428b8722b4820122db9a1ee",
+          "current_claims": [],
+          "names": [
+            "graphics.dowrite"
+          ],
+          "native_sha256": "8a130f391f69a9a92582dc4136c0a1bd3b665870b6087d8f060d521034914fc4",
+          "native_top": 4407924,
+          "size": 87,
+          "va": 4407836
+        },
+        {
+          "compiled_sha256": "c938a58e4998b3a3e25554485d5e40f8c17e1ae7d51badabdf83374acd0208ab",
+          "current_claims": [],
+          "names": [
+            "forms.default"
+          ],
+          "native_sha256": "8e08f1cfc381a91f642f8e1ae12dc2735cafadba582bd4dfd9bdd2e19709c298",
+          "native_top": 4678144,
+          "size": 74,
+          "va": 4678068
+        },
+        {
+          "compiled_sha256": "70a350b913676150e70849f5b2dca9c6ea263ea46b597e10bd36953ee0773cb4",
+          "current_claims": [],
+          "names": [
+            "forms.default"
+          ],
+          "native_sha256": "e391f556ab568da19195ece2119335842f556262429d2be07310d16136f95f39",
+          "native_top": 4700724,
+          "size": 58,
+          "va": 4700664
+        },
+        {
+          "compiled_sha256": "bf2a58cfca0cd27db7708791d1f6598cc4449a1c752a34a151a8e6e8eb7e1446",
+          "current_claims": [],
+          "names": [
+            "oleserver.tservereventdispatch.create"
+          ],
+          "native_sha256": "85f862f59d297f756388320a35fed7eaac4aec9e36d42b9b283247bff9b5b384",
+          "native_top": 9334028,
+          "size": 42,
+          "va": 9333984
+        },
+        {
+          "compiled_sha256": "58e2a18d4251ff98804caf60fac0b399812d773bd4c875150369558ddb57bb42",
+          "current_claims": [],
+          "names": [
+            "graphics.tmetafile.create"
+          ],
+          "native_sha256": "02e48c75ed2df10904fef668160791a728ddfa20f9e61eab2357a115e70eefc3",
+          "native_top": 4412852,
+          "size": 70,
+          "va": 4412780
+        },
+        {
+          "compiled_sha256": "3b1301698453bb9a818bc145e123d24868861842ecdab3ab75567a40a50cfc89",
+          "current_claims": [],
+          "names": [
+            "graphics.tmetafile.savetofile"
+          ],
+          "native_sha256": "8b50e40b0eb3a6935f12438a46984d8191936632ab7a118bdee8ffad5a107c31",
+          "native_top": 4414560,
+          "size": 179,
+          "va": 4414364
+        },
+        {
+          "compiled_sha256": "392f31e16e53c45b265f99d69270b25244dd359c00a29b2c2da044c091a6b12e",
+          "current_claims": [],
+          "names": [
+            "extctrls.tbevel.create"
+          ],
+          "native_sha256": "fea168e5d89789b0ac657c1d7a5705bf8ad725128408884851ef67642d2da246",
+          "native_top": 4473132,
+          "size": 103,
+          "va": 4473024
+        },
+        {
+          "compiled_sha256": "b0c1dfc371462346f59b8b15c6ecda937920084be15ff314b70ff013b07f6c65",
+          "current_claims": [],
+          "names": [
+            "extctrls.tsplitter.create"
+          ],
+          "native_sha256": "2d22adb0ef04959f522ea2174a855b06cd6816521b8697f0717905b4de669c28",
+          "native_top": 4476452,
+          "size": 119,
+          "va": 4476332
+        },
+        {
+          "compiled_sha256": "1b4b5aae62203b3dd3baefaefd5eb2df19528d394abf184e18f06aed70385e5a",
+          "current_claims": [],
+          "names": [
+            "comctrls.ttrackbar.create"
+          ],
+          "native_sha256": "1e8d5d6b7aff968e4bb80ca6ddf69c1d3d204cb3f3343d025ede7075ec0ecd90",
+          "native_top": 4535540,
+          "size": 209,
+          "va": 4535324
+        },
+        {
+          "compiled_sha256": "e99545ea95f9b826bab681ba98878db0a0969714cdad149bdb1ffef6eba121f6",
+          "current_claims": [],
+          "names": [
+            "comctrls.tworkarea.create"
+          ],
+          "native_sha256": "4274ce4683126d741f6271ef3fa3990d72d56423ed104235bbed9cf920208e5a",
+          "native_top": 4540840,
+          "size": 68,
+          "va": 4540772
+        },
+        {
+          "compiled_sha256": "1468bdfdcf9c1080ebe612aac632a7eea3e6cb75696fc8356bbf047ca82a3a7c",
+          "current_claims": [],
+          "names": [
+            "stdctrls.tcustomgroupbox.create"
+          ],
+          "native_sha256": "27d34f54e8c264e93d3acc1c8ea0fee9c3e8067bb669cbfa259ff89c702ceeb9",
+          "native_top": 4619060,
+          "size": 85,
+          "va": 4618968
+        },
+        {
+          "compiled_sha256": "9c0d8e6a6f4e887b884d3f845cb73b452d4f4e9f16964b6f848f07cbb2a93f46",
+          "current_claims": [],
+          "names": [
+            "stdctrls.tcustomstatictext.create"
+          ],
+          "native_sha256": "4efdaed883aad9a3d809ea17ac548dff1e3554738f4a385a8b60682a2e85c3ec",
+          "native_top": 4644440,
+          "size": 106,
+          "va": 4644328
+        },
+        {
+          "compiled_sha256": "e9fe5b9f4bfafe9851f18c6f96c6035b90e7dfe3873a27e8dc97be43a98555df",
+          "current_claims": [],
+          "names": [
+            "forms.keyboardstatetoshiftstate"
+          ],
+          "native_sha256": "5d73a42e3ef00e77938cc7540f2b0879bae358cd6e3d205132ce24ab99258af2",
+          "native_top": 4667448,
+          "size": 32,
+          "va": 4667416
+        },
+        {
+          "compiled_sha256": "51d49263c1c6f4dd9e2a19a7da1bb0bd47fa296cbbcc1f56d3971bc3fbc2b3c3",
+          "current_claims": [],
+          "names": [
+            "forms.tscrollbox.create"
+          ],
+          "native_sha256": "3a8e88fbeb84902fe6a2898e252b688ad5b0b9536df46a6a98bc105e8ee90be5",
+          "native_top": 4672876,
+          "size": 92,
+          "va": 4672780
+        },
+        {
+          "compiled_sha256": "57d739bef68bf059f15a1aa2cc1c37e7ae7c966afdcd61a336e31c5853573a10",
+          "current_claims": [],
+          "names": [
+            "forms.tcustomform.paintwindow"
+          ],
+          "native_sha256": "49a915e8990bbaf8689680c4d14c5af7ec52ccf4dedc6305fc3306e99facfacf",
+          "native_top": 4685108,
+          "size": 186,
+          "va": 4684920
+        },
+        {
+          "compiled_sha256": "91fd83e651720ae7bd2ce3ebb77406e4d0ef3239197a30ee3c988809020e0291",
+          "current_claims": [],
+          "names": [
+            "controls.tcustomcontrol.paintwindow"
+          ],
+          "native_sha256": "cb0795bbf1475646dd7bbf81050abe93fa8c2aad78adb4d3a1b920f58dd5a567",
+          "native_top": 4800836,
+          "size": 169,
+          "va": 4800664
+        },
+        {
+          "compiled_sha256": "34dd1ed67088ba037c5b07731962b0eb66cbea05e9bdab9c796dc958990f0f75",
+          "current_claims": [],
+          "names": [
+            "grids.tstringgrid.setedittext"
+          ],
+          "native_sha256": "2d0f72ec7837d5c04d6e472df93dbaa7caff6eddce8ad190e4a443a99e4c7ee3",
+          "native_top": 6227456,
+          "size": 189,
+          "va": 6227264
+        }
+      ],
+      "producer": {
+        ".dll": "0d97a829379e819a229b273711c0deb8a074f3df1b76667bf3ff83c4823964d3",
+        ".map": "4a40e5be53f59c9872421fbaed03c9092aab7629077cab3e9ed4e29844dd41cb"
+      },
+      "seed": "official-vcl-142",
+      "units": [
+        "appevnts",
+        "buttons",
+        "comctrls",
+        "controls",
+        "dialogs",
+        "extctrls",
+        "extdlgs",
+        "forms",
+        "graphics",
+        "grids",
+        "mask",
+        "multimon",
+        "oleserver",
+        "stdctrls",
+        "syncobjs",
+        "themes",
+        "uxtheme",
+        "winhelpviewer"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "7b8ad83d758261d2f51e7d9dcfea00a2cd86f850352434d8294b7e88557c8244",
+  "manifest_sha256": "8d181629018424b0d7a8fad72de26806bb81d0393b9817a8b0dca82bbbd6ccfb",
+  "snapshot_mtime": "2026-11-21T00:51:19.453042+02:00",
+  "snapshot_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e"
+}
