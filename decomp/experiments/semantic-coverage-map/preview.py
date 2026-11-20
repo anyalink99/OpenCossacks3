@@ -93,7 +93,7 @@ def preview(report):
             inner_width = w - 2 * pad
             caption = short[:max(1, int(inner_width / (10 * .65)))]
             font = min(12, inner_width / (len(caption) * .65), (h - 2 * pad) * .85)
-            label(group, x + w / 2, y + h / 2 + font * .35, caption,
-                  round(font, 2), '#ffffff', **style, **{'text-anchor': 'middle'})
+            label(group, x + pad, y + h / 2 + font * .35, caption,
+                  round(font, 2), '#ffffff', **style)
     ET.indent(svg)
     return ET.tostring(svg, encoding='utf-8') + b'\n'

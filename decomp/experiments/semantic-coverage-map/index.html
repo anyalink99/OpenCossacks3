@@ -56,7 +56,7 @@ function tileLabel(group,row,x,y,width,height){
     const scale=Math.min(1,innerWidth/bounds.width,innerHeight/bounds.height);
     text.style.fontSize=size*scale+'px';
     bounds=text.getBBox();
-    text.setAttribute('x',x+(width-bounds.width)/2-bounds.x);
+    text.setAttribute('x',x+pad-bounds.x);
     text.setAttribute('y',y+(height-bounds.height)/2-bounds.y);
     return;
   }
