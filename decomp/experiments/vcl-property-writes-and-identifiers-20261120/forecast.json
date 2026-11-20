@@ -1,0 +1,81 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4852648,
+      "declaration": "procedure TWinControl.WriteDesignSize(Writer: TWriter);",
+      "native_bound": 4781432,
+      "native_chunks": [],
+      "native_sha256": "732b6e89b4f1c990353135c160b2b1ab5ff335ef63c4729f41c880bd14ab3177",
+      "size": 84,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.WriteDesignSize",
+      "va": 4781348
+    },
+    {
+      "compiled_va": 4971692,
+      "declaration": "function  StoreItem(TheIndex: Integer; TheItem: Pointer): Integer; far;",
+      "native_bound": 6225181,
+      "native_chunks": [],
+      "native_sha256": "5d2a89725d17f26e9845e15c43f3fd0117c78c4b941d6963ac9e4ba708b48a0a",
+      "size": 37,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.StoreItem",
+      "va": 6225144
+    },
+    {
+      "compiled_va": 4344128,
+      "declaration": "function ColorToIdent(Color: Longint; var Ident: string): Boolean;",
+      "native_bound": 4395945,
+      "native_chunks": [],
+      "native_sha256": "57ee43a63ffe3ce0249302e91f034208cfb108bf692aad4114d193f5370d11bb",
+      "size": 13,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.ColorToIdent",
+      "va": 4395932
+    },
+    {
+      "compiled_va": 4344648,
+      "declaration": "function CharsetToIdent(Charset: Longint; var Ident: string): Boolean;",
+      "native_bound": 4396465,
+      "native_chunks": [],
+      "native_sha256": "d65c0f9957e959c2a78a294575b25eb5a55ccc9a92dd4f5d71288522913fbb54",
+      "size": 13,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.CharsetToIdent",
+      "va": 4396452
+    },
+    {
+      "compiled_va": 4344664,
+      "declaration": "function IdentToCharset(const Ident: string; var Charset: Longint): Boolean;",
+      "native_bound": 4396481,
+      "native_chunks": [],
+      "native_sha256": "f69110945eb959d089f1a4a12aa15a8a0342cd505da0cf9ab4fd8f64329dd419",
+      "size": 13,
+      "source_path": "pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.IdentToCharset",
+      "va": 4396468
+    },
+    {
+      "compiled_va": 4825312,
+      "declaration": "function CursorToIdent(Cursor: Longint; var Ident: string): Boolean;",
+      "native_bound": 4754373,
+      "native_chunks": [],
+      "native_sha256": "d429cf10ee910f934ca15b496cc3cc136c32301c359ba15e3dbb9add582bb862",
+      "size": 13,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.CursorToIdent",
+      "va": 4754360
+    },
+    {
+      "compiled_va": 4825328,
+      "declaration": "function IdentToCursor(const Ident: string; var Cursor: Longint): Boolean;",
+      "native_bound": 4754389,
+      "native_chunks": [],
+      "native_sha256": "2bcb90a2eeed752519d16bb354bae9e8ac577cfb628c11da9ac61c01b73e2028",
+      "size": 13,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.IdentToCursor",
+      "va": 4754376
+    }
+  ]
+}
