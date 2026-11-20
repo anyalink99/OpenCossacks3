@@ -150,7 +150,7 @@ def classify_unit(unit, prior):
     return 'script_tools' if key == 'script_api' else key
 
 
-def semantic_owners(owners, api, registrars, prior, terrain_body):
+def semantic_owners(owners, api, registrars, prior, supplemental):
     idr = {}
     for line in (ROOT / 'derived/cossacks_idr.map').read_text(encoding='utf-8', errors='replace').splitlines():
         m = re.match(r'\s+0001:([0-9A-Fa-f]+)\s+(\S+)', line)
@@ -203,11 +203,11 @@ def semantic_owners(owners, api, registrars, prior, terrain_body):
                 basis = 'IDR: ' + unit + '.' + parts[1]
         for p in r['ranges']:
             records.append((p['start'], p['end'], key, basis, va, name))
-    lo, hi = terrain_body['va_range']
-    if lo not in bounded:
-        bounded.add(lo)
-        records.append((lo, hi, 'world_navigation', 'VMT + CFG: ' + terrain_body['symbol'],
-                        lo, terrain_body['symbol']))
+    for record in supplemental:
+        lo = record[0]
+        if lo not in bounded:
+            bounded.add(lo)
+            records.append(record)
     records.sort()
     if any(a[1] > b[0] for a, b in zip(records, records[1:])):
         raise ValueError('Overlapping catalog ownership')
@@ -243,7 +243,29 @@ def terrain_borders_body(blob, summary):
     return report
 
 
-def produce(physical, output, snapshot=None):
+def batch_records(blob, summary):
+    report = read(HERE / 'unknown-batch-native.json')
+    if report['input_sha256']['decomp/game/cossacks.exe'] != summary['binary_sha256']:
+        raise ValueError('Unknown batch evidence is for a different EXE')
+    code = next(s for s in summary['sections'] if s['name'] == 'CODE')
+    start, end = code['raw_offset'], code['raw_offset'] + code['raw_size']
+    bodies = []
+    for lo, hi, offset, digest, category, name in report['code']:
+        finish = offset + hi - lo
+        if (not start <= offset < finish <= end
+                or lo != code['va'] + offset - start or category not in SCHEMA or category == 'unknown'
+                or hashlib.sha256(blob[offset:finish]).hexdigest() != digest):
+            raise ValueError(f'Invalid native batch body at {lo:#x}')
+        bodies.append((lo, hi, category, 'VMT + CFG: ' + name, lo, name))
+    data = []
+    for lo, hi, name in report['data']:
+        if not start <= lo < hi <= end:
+            raise ValueError(f'Invalid RTTI evidence at file offset {lo:#x}')
+        data.append((lo, hi, name, 'Delphi 7 RTTI', 'delphi_rtti_record'))
+    return bodies, data
+
+
+def produce(physical, output, snapshot=None, *, include_batch=True):
     summary, owners = (read(physical / n) for n in ('summary.json', 'owners.json'))
     for path, digest in summary['input_sha256'].items():
         if hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != digest:
@@ -255,10 +277,21 @@ def produce(physical, output, snapshot=None):
     blob = (ROOT/'decomp/game/cossacks.exe').read_bytes()
     api, evidence, registrars, sites, literals = api_bindings(sections, blob)
     literal_starts = [a for a,_ in literals]
-    gl_names = opengl_names(blob, summary['binary_sha256'])
-    gl_starts = [a for a, _, _ in gl_names]
-    terrain_body = terrain_borders_body(blob, summary)
-    records, bounded = semantic_owners(owners, api, registrars, prior, terrain_body)
+    observed_data = [(lo, hi, name, 'opengl32.dll!wglGetProcAddress', 'opengl_symbol_name')
+                     for lo, hi, name in opengl_names(blob, summary['binary_sha256'])]
+    terrain = terrain_borders_body(blob, summary)
+    lo, hi = terrain['va_range']
+    name = terrain['symbol']
+    supplemental = [(lo, hi, 'world_navigation', 'VMT + CFG: ' + name, lo, name)]
+    if include_batch:
+        more_bodies, more_data = batch_records(blob, summary)
+        supplemental.extend(more_bodies)
+        observed_data.extend(more_data)
+    observed_data.sort()
+    if any(a[1] > b[0] for a, b in zip(observed_data, observed_data[1:])):
+        raise ValueError('Overlapping semantic data evidence')
+    data_starts = [record[0] for record in observed_data]
+    records, bounded = semantic_owners(owners, api, registrars, prior, supplemental)
     starts = [r[0] for r in records]
     totals = defaultdict(Counter)
     api_bytes = Counter()
@@ -290,7 +323,7 @@ def produce(physical, output, snapshot=None):
                         end = min(end,cursor+starts[i+1]-va)
                 kind, status = r['physical_kind'], r['source_availability']
                 segment_kind = kind
-                if owner == terrain_body['va_range'][0] and kind == 'executable_unresolved':
+                if basis.startswith('VMT + CFG: ') and kind == 'executable_unresolved':
                     segment_kind = 'vmt_cfg_body'
                 signature = False
                 if va is not None:
@@ -317,14 +350,13 @@ def produce(physical, output, snapshot=None):
                     else:
                         basis = 'нет установленного назначения'
                     if owner is None and kind == 'executable_unresolved':
-                        i = bisect.bisect_right(gl_starts, cursor) - 1
-                        if i >= 0 and cursor < gl_names[i][1]:
-                            _, stop, name = gl_names[i]
+                        i = bisect.bisect_right(data_starts, cursor) - 1
+                        if i >= 0 and cursor < observed_data[i][1]:
+                            _, stop, name, basis, segment_kind = observed_data[i]
                             end = min(end, stop)
-                            key, basis = 'data', 'opengl32.dll!wglGetProcAddress'
-                            segment_kind = 'opengl_symbol_name'
-                        elif i + 1 < len(gl_starts):
-                            end = min(end, gl_starts[i + 1])
+                            key = 'data'
+                        elif i + 1 < len(data_starts):
+                            end = min(end, data_starts[i + 1])
                 length = end-cursor
                 credit = length if status in {'installed_pascal','source_owned_data'} else 0
                 totals[key]['bytes'] += length
@@ -403,11 +435,12 @@ if __name__ == '__main__':
     parser.add_argument('--physical',type=Path,help='Existing current physical inventory')
     parser.add_argument('--snapshot',type=Path,help='Also write a standalone HTML map with aggregate data only')
     parser.add_argument('--accepted-base', help='Accepted Git revision for daily coverage reuse')
+    parser.add_argument('--omit-native-batch', action='store_true', help='Recreate the input map for the native batch audit')
     args = parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         physical = args.physical or Path(tmp)
         if not args.physical:
             subprocess.run([sys.executable,str(EXP/'native-index-audit-20261116/physical/inventory.py'),'--output',tmp],check=True)
-        produce(physical,args.output,args.snapshot)
+        produce(physical,args.output,args.snapshot,include_batch=not args.omit_native_batch)
     build_history(args.output.resolve(), args.accepted_base)
