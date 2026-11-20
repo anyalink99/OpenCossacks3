@@ -24,7 +24,7 @@ from address_link import address_fields, LinkFailure, closed_cfg, resource_strin
 def read(p):return json.loads(p.read_bytes())
 native,index,manifest,pins=v.s.base.p.inputs()
 stable=read(home/'cases.json')
-maps=[*sorted(exp.glob('*/native-idr-evidence.map')),*sorted(exp.glob('*/native-identities.map'))]
+maps=[root/path for path in stable['native_maps']]
 idr=defaultdict(set)
 for path in maps:
     for name,at in shared.IDR_LINE.findall(path.read_text(encoding='latin1')):
@@ -255,7 +255,7 @@ def verify(work,install,producer_root=None):
                 sources={q['path']:q['sha256'] for layer in layers for q in layer['sources']},
                 pins={key:value for key,value in pins.items() if key!='manifest_sha256'},
                 source_edit_completed=False,runtime_tested=False)
-    files.update((Path(__file__),home/'cases.json',exp/'delphi-file-dialog-20261120/verify.py',
+    files.update((Path(__file__),home/'cases.json',home/'screening.json',exp/'delphi-file-dialog-20261120/verify.py',
                   exp/'rtl-probe123-batch-20261120/verify.py',exp/'synedit-module-20261120/finally_bounds.py',
                   exp/'official-vcl-142/proof.json',exp/'terra-vcl-20261116-c/proof.json',
                   exp/'fast-rtl-123/proof.json',v.D/'reference/library_matches.json',*maps))
