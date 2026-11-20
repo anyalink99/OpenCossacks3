@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены обработчики исключений и динамические процедуры Delphi SysUtils. [Доказательства](../decomp/experiments/sysutils-exception-and-runtime-slots-20261120/README.md).
+
 20 ноября 2026. Подключены Delphi-процедуры инициализации локали SysUtils и обработки календарных эр. [Доказательства](../decomp/experiments/sysutils-locale-settings-20261120/README.md).
 
 20 ноября 2026. Подключены SysUtils-пути синхронизации, исключений, открытия файлов и форматирования даты. [Доказательства](../decomp/experiments/sysutils-sync-file-and-format-20261120/README.md).

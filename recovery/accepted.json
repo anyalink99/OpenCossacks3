@@ -335,6 +335,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json": "decomp/experiments/synedit-wordwrap-more-20261117/verify.py",
+    "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json": "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/verify.py",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json": "decomp/experiments/sysutils-locale-settings-20261120/verify.py",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json": "decomp/experiments/sysutils-sync-file-and-format-20261120/verify.py",
     "decomp/experiments/terra-classes-20261116/proof.json": "decomp/experiments/terra-classes-20261116/verify.py",
@@ -909,6 +910,7 @@
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/synedit-wordwrap-more-20261117/proof.json",
+    "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
     "decomp/experiments/terra-classes-20261116/proof.json",
@@ -2710,6 +2712,25 @@
     {
       "indexed_ranges": [
         [
+          4250040,
+          4250073
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
+        "recovered/project.json:set562"
+      ],
+      "ranges": [
+        [
+          4250040,
+          4250073
+        ]
+      ],
+      "va": 4250040
+    },
+    {
+      "indexed_ranges": [
+        [
           4250076,
           4250088
         ]
@@ -2763,6 +2784,25 @@
         ]
       ],
       "va": 4251348
+    },
+    {
+      "indexed_ranges": [
+        [
+          4251476,
+          4251509
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
+        "recovered/project.json:set562"
+      ],
+      "ranges": [
+        [
+          4251476,
+          4251509
+        ]
+      ],
+      "va": 4251476
     },
     {
       "indexed_ranges": [
@@ -3754,6 +3794,39 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
+        "recovered/project.json:set562"
+      ],
+      "ranges": [
+        [
+          4264320,
+          4264344
+        ]
+      ],
+      "va": 4264320
+    },
+    {
+      "indexed_ranges": [
+        [
+          4264472,
+          4264496
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
+        "recovered/project.json:set562"
+      ],
+      "ranges": [
+        [
+          4264472,
+          4264496
+        ]
+      ],
+      "va": 4264472
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
         "recovered/project.json:set560"
       ],
@@ -3764,6 +3837,44 @@
         ]
       ],
       "va": 4265168
+    },
+    {
+      "indexed_ranges": [
+        [
+          4265184,
+          4265314
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
+        "recovered/project.json:set562"
+      ],
+      "ranges": [
+        [
+          4265184,
+          4265314
+        ]
+      ],
+      "va": 4265184
+    },
+    {
+      "indexed_ranges": [
+        [
+          4265316,
+          4265441
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
+        "recovered/project.json:set562"
+      ],
+      "ranges": [
+        [
+          4265316,
+          4265441
+        ]
+      ],
+      "va": 4265316
     },
     {
       "indexed_ranges": [
@@ -4239,6 +4350,25 @@
         ]
       ],
       "va": 4269532
+    },
+    {
+      "indexed_ranges": [
+        [
+          4269636,
+          4269690
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
+        "recovered/project.json:set562"
+      ],
+      "ranges": [
+        [
+          4269636,
+          4269690
+        ]
+      ],
+      "va": 4269636
     },
     {
       "indexed_ranges": [
@@ -240698,11 +240828,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.10482247440827,
-    "full_proved_bytes": 1320178,
-    "indexed_bytes": 1202045,
-    "outside_index_bytes": 118133,
-    "unique_bodies": 12960,
-    "unique_indexed_bodies": 11683
+    "byte_percentage": 40.118134641729206,
+    "full_proved_bytes": 1320601,
+    "indexed_bytes": 1202444,
+    "outside_index_bytes": 118157,
+    "unique_bodies": 12967,
+    "unique_indexed_bodies": 11689
   }
 }
