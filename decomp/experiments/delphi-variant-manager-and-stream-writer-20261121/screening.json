@@ -1,0 +1,85 @@
+{
+  "pascal-fast-rtl-123": {
+    "checked": 2,
+    "failures": [],
+    "passed": []
+  },
+  "pascal-fast-vcl-120": {
+    "checked": 1,
+    "failures": [],
+    "passed": [
+      {
+        "compiled_sha256": "3c0680eee5e52d86e05b8a73f5d21c0a0839e58f237dfdc4221796c23b9f1439",
+        "names": [
+          "scktcomp.tserverclientthread.create"
+        ],
+        "native_sha256": "f69cfcf332cd5bbf94bb45e5874dd511e9a3afba53fe7b51c9c3ad8750e5809b",
+        "native_top": 5950684,
+        "profile": "ordinary",
+        "size": 117,
+        "va": 5950564
+      }
+    ]
+  },
+  "pascal-variant-source-probe-20261121": {
+    "checked": 5,
+    "failures": [],
+    "passed": [
+      {
+        "compiled_sha256": "573c70d8a77e0aac4be68dc9e06865f0e9aec5d96ed748b5ae67f157cd7f536b",
+        "names": [
+          "c3stockvariants.vartowstrcustom"
+        ],
+        "native_sha256": "21c2c82aa504ffd6082dbcf3b423b82878ce6d57a16fd3ef41551221d12968ce",
+        "native_top": 4315276,
+        "profile": "ordinary",
+        "size": 199,
+        "va": 4315076
+      },
+      {
+        "compiled_sha256": "39caef4f03be926a45e4ba039b639a5d15c3f040947fce82d60c1d46cdf756d8",
+        "names": [
+          "c3stockvariants.vartolstrcustom"
+        ],
+        "native_sha256": "666089a94941b24195d4d14d28794b41278947a16529c24547d5b613df0b2bc4",
+        "native_top": 4313452,
+        "profile": "ordinary",
+        "size": 132,
+        "va": 4313320
+      },
+      {
+        "compiled_sha256": "42d350eea534cf8a08617d7102ccd0f0dc6b3d2320ef211c5f03a9064b7a503b",
+        "names": [
+          "c3stockvariants.varisclear"
+        ],
+        "native_sha256": "47c879715670b9cbc2b987e96ef1cdf1cf32da25638c283ce07f0f13d9a278a2",
+        "native_top": 4326380,
+        "profile": "ordinary",
+        "size": 113,
+        "va": 4326264
+      },
+      {
+        "compiled_sha256": "5ee2463ed729f36841b822eb7ce999ed6d8114db028c5a7d0baf2704eb3563d9",
+        "names": [
+          "c3stockvariants.tcustomvarianttype.casttoole"
+        ],
+        "native_sha256": "5ee2463ed729f36841b822eb7ce999ed6d8114db028c5a7d0baf2704eb3563d9",
+        "native_top": 4327064,
+        "profile": "ordinary",
+        "size": 57,
+        "va": 4327004
+      },
+      {
+        "compiled_sha256": "fc16d0b9cca1b0125de4283ab9f54d2b6e4acc1801fff89eeab88f54d4f52a3f",
+        "names": [
+          "c3stockvariants.tcustomvarianttype.destroy"
+        ],
+        "native_sha256": "f9fa1d3a2c4d882a9eee277836e0353861d5b8fc56883a98d96c1d4337b5bfdf",
+        "native_top": 4327204,
+        "profile": "ordinary",
+        "size": 138,
+        "va": 4327064
+      }
+    ]
+  }
+}

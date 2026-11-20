@@ -1,0 +1,198 @@
+{
+  "base": "0dbe3241688799999a9123dfddad0f25a8725eb0",
+  "carriers": {
+    "pascal-fast-vcl-120": {
+      "address_witnesses": [
+        {
+          "compiled": 4364632,
+          "native": 4441216,
+          "witness": {
+            "compiled_cell": 4364632,
+            "compiled_class": {
+              "header_sha256": "485d3f5014cc8f8bfa802b43e017bfe778528c6982785b97214681ff6b78b4cb",
+              "instance_size": 12,
+              "name": "TSimpleEvent",
+              "vmt": 4364708
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4441216,
+            "native_class": {
+              "header_sha256": "9b09baa73e660a07a3a47118852009dc7a8d57af2089936c8cc5da22b5927209",
+              "instance_size": 12,
+              "name": "TSimpleEvent",
+              "vmt": 4441292
+            },
+            "native_unit": null,
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/fast-vcl-120/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "3c0680eee5e52d86e05b8a73f5d21c0a0839e58f237dfdc4221796c23b9f1439",
+          "names": [
+            "scktcomp.tserverclientthread.create"
+          ],
+          "native_sha256": "f69cfcf332cd5bbf94bb45e5874dd511e9a3afba53fe7b51c9c3ad8750e5809b",
+          "native_top": 5950684,
+          "profile": "ordinary",
+          "size": 117,
+          "va": 5950564
+        }
+      ],
+      "folder": "p-vcl120",
+      "producer": {
+        ".dll": "6783487b0a770f07d0cef06e49713f92aebadb0b44e7b3dd49160b1b7f6b45c0",
+        ".map": "0a0f999dd4c11ed8ea1764f13db759d9bfb492986dba6ba8dd206613cc1ccef4"
+      },
+      "seed": "fast-vcl-120",
+      "serial": 2,
+      "units": [
+        "scktcomp",
+        "winsock"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "0c004ad1473860d1f38930aab6da1a77d5791ac601fcc3429157ca9ba8f10ea8",
+  "manifest_sha256": "a9b9963440e202a66e23f390cdf385e9f2615c81497305c050948f7bce885d25",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ],
+  "variant_aliases": {
+    "c3stockvariants._varaddref": [
+      4325476
+    ],
+    "c3stockvariants._varclr": [
+      4299520
+    ],
+    "c3stockvariants._varcopy": [
+      4300588
+    ],
+    "c3stockvariants._vartobyte": [
+      4304140
+    ],
+    "c3stockvariants._vartointf": [
+      4316760
+    ],
+    "c3stockvariants._vartolongword": [
+      4304772
+    ],
+    "c3stockvariants._vartolstr": [
+      4313452
+    ],
+    "c3stockvariants._vartoshortint": [
+      4303964
+    ],
+    "c3stockvariants._vartosingle": [
+      4309368
+    ],
+    "c3stockvariants._vartosmallint": [
+      4304308
+    ],
+    "c3stockvariants._vartoword": [
+      4304556
+    ],
+    "c3stockvariants._vartowstr": [
+      4315276
+    ],
+    "c3stockvariants.finalization": [
+      4327940
+    ],
+    "c3stockvariants.findcustomvarianttype": [
+      4327364,
+      4327548
+    ],
+    "c3stockvariants.findvardata": [
+      4326236
+    ],
+    "c3stockvariants.handleconversionexception": [
+      4298620
+    ],
+    "c3stockvariants.inbounds": [
+      4298856,
+      4299788
+    ],
+    "c3stockvariants.tcustomvarianttype._release": [
+      4327312
+    ],
+    "c3stockvariants.tcustomvarianttype.casttoole": [
+      4327004
+    ],
+    "c3stockvariants.tcustomvarianttype.destroy": [
+      4327064
+    ],
+    "c3stockvariants.tcustomvarianttype.queryinterface": [
+      4327324
+    ],
+    "c3stockvariants.vararraycopyforeach": [
+      4299928
+    ],
+    "c3stockvariants.varcopycopyproc": [
+      4300408
+    ],
+    "c3stockvariants.varisclear": [
+      4326264
+    ],
+    "c3stockvariants.varsamevalue": [
+      4326380
+    ],
+    "c3stockvariants.vartolstrcustom": [
+      4313320
+    ],
+    "c3stockvariants.vartowstrcustom": [
+      4315076
+    ]
+  }
+}

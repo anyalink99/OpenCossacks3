@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Delphi ScktComp server thread constructor. Прирост 117 байт. [Доказательства](../decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/README.md).
+
 21 ноября 2026, локально. Установлены case-графы окна, диалога и прокрутки Grids. Прирост 1 091 байт. [Доказательства](../decomp/experiments/delphi-window-dispatch-cases-20261121/README.md).
 
 21 ноября 2026, локально. Установлены Menus, Variants и виртуальные методы VCL по независимым слотам. Прирост 2 189 байт. [Доказательства](../decomp/experiments/delphi-menus-variants-and-visuals-20261121/README.md).
