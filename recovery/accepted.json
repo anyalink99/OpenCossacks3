@@ -58,6 +58,7 @@
     "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json": "decomp/experiments/comobj-hresult-and-progid-20261120/verify.py",
     "decomp/experiments/comobj-loader-and-exceptions-20261120/proof.json": "decomp/experiments/comobj-loader-and-exceptions-20261120/verify.py",
     "decomp/experiments/comobj-remote-activation-20261120/proof.json": "decomp/experiments/comobj-remote-activation-20261120/verify.py",
+    "decomp/experiments/comobj-thread-initialization-20261120/proof.json": "decomp/experiments/comobj-thread-initialization-20261120/verify.py",
     "decomp/experiments/contact-geometry-75/edit-demo.json": "decomp/experiments/contact-geometry-75/edit_demo.py",
     "decomp/experiments/contact-geometry-75/proof.json": "decomp/experiments/contact-geometry-75/verify.py",
     "decomp/experiments/contained-action-parenting-20261118/proof.json": "decomp/experiments/contained-action-parenting-20261118/verify.py",
@@ -624,6 +625,7 @@
     "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json",
     "decomp/experiments/comobj-loader-and-exceptions-20261120/proof.json",
     "decomp/experiments/comobj-remote-activation-20261120/proof.json",
+    "decomp/experiments/comobj-thread-initialization-20261120/proof.json",
     "decomp/experiments/contact-geometry-75/edit-demo.json",
     "decomp/experiments/contact-geometry-75/proof.json",
     "decomp/experiments/contained-action-parenting-20261118/proof.json",
@@ -107901,6 +107903,20 @@
         ]
       ],
       "va": 6318388
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/comobj-thread-initialization-20261120/proof.json",
+        "recovered/project.json:set554"
+      ],
+      "ranges": [
+        [
+          6320884,
+          6321002
+        ]
+      ],
+      "va": 6320884
     },
     {
       "indexed_ranges": [
@@ -239750,10 +239766,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.907241885750246,
-    "full_proved_bytes": 1313028,
+    "full_proved_bytes": 1313146,
     "indexed_bytes": 1196123,
-    "outside_index_bytes": 116905,
-    "unique_bodies": 12908,
+    "outside_index_bytes": 117023,
+    "unique_bodies": 12909,
     "unique_indexed_bodies": 11642
   }
 }
