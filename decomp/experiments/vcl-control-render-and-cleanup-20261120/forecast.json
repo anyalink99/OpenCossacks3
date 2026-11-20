@@ -1,0 +1,323 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4441888,
+      "declaration": "procedure BevelRect(const R: TRect);",
+      "native_bound": 4473427,
+      "native_chunks": [],
+      "native_sha256": "fc4fd4836667ae20f0082fb4fad651fb2125d681e5396019433e7b1405b01427",
+      "size": 239,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.BevelRect",
+      "va": 4473188
+    },
+    {
+      "compiled_va": 4948432,
+      "declaration": "procedure TCustomGrid.ReadColWidths(Reader: TReader);",
+      "native_bound": 6201947,
+      "native_chunks": [],
+      "native_sha256": "6fa276de519c71c71c77a738ffdb9aef0e47ca96a12acdaab617e94a3b535795",
+      "size": 63,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TCustomGrid.ReadColWidths",
+      "va": 6201884
+    },
+    {
+      "compiled_va": 4442920,
+      "declaration": "destructor TTimer.Destroy;",
+      "native_bound": 4474276,
+      "native_chunks": [],
+      "native_sha256": "932193ebca1c39f0fbc2fc8ba0edf466479d75bbe4ca6092417473093d73f19f",
+      "size": 56,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TTimer.Destroy",
+      "va": 4474220
+    },
+    {
+      "compiled_va": 4852592,
+      "declaration": "procedure TWinControl.ReadDesignSize(Reader: TReader);",
+      "native_bound": 4781348,
+      "native_chunks": [],
+      "native_sha256": "a74d46cbad518833b43a148beca3c1ae3ca6772047682d5ac58ed7ad576de42c",
+      "size": 56,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TWinControl.ReadDesignSize",
+      "va": 4781292
+    },
+    {
+      "compiled_va": 4825960,
+      "declaration": "procedure TSiteList.Clear;",
+      "native_bound": 4755058,
+      "native_chunks": [],
+      "native_sha256": "57859403501fb777cc2de01291bbf0ceeb5ec46d896925c05ff83f2f49c177d4",
+      "size": 50,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TSiteList.Clear",
+      "va": 4755008
+    },
+    {
+      "compiled_va": 4691428,
+      "declaration": "destructor TThemeServices.Destroy;",
+      "native_bound": 4590649,
+      "native_chunks": [],
+      "native_sha256": "ac9dbf1e556966f36b52de89915f39f0775f9e90f8b18d9cf54a21bdfbad1048",
+      "size": 49,
+      "source_path": "pascal-vcl-142/Themes.pas",
+      "symbol": "Themes.TThemeServices.Destroy",
+      "va": 4590600
+    },
+    {
+      "compiled_va": 4440384,
+      "declaration": "destructor TImage.Destroy;",
+      "native_bound": 4471732,
+      "native_chunks": [],
+      "native_sha256": "611ffd140c5e03656e6abe541107b1544169bb6e1d6ae1db526dcb82d2953412",
+      "size": 48,
+      "source_path": "pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TImage.Destroy",
+      "va": 4471684
+    },
+    {
+      "compiled_va": 4474972,
+      "declaration": "destructor TGlyphList.Destroy;",
+      "native_bound": 4485560,
+      "native_chunks": [],
+      "native_sha256": "3adc6619ac2df81336d88e15d623692a936828154daeded78946bd0bbb42bfdf",
+      "size": 48,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TGlyphList.Destroy",
+      "va": 4485512
+    },
+    {
+      "compiled_va": 4391676,
+      "declaration": "destructor TCriticalSection.Destroy;",
+      "native_bound": 4441834,
+      "native_chunks": [],
+      "native_sha256": "5ae4510b9933fd710dc5b78e47c71da55e6cc4508a2793f0676c557a2831e0e4",
+      "size": 46,
+      "source_path": "pascal-vcl-142/SyncObjs.pas",
+      "symbol": "SyncObjs.TCriticalSection.Destroy",
+      "va": 4441788
+    },
+    {
+      "compiled_va": 4475256,
+      "declaration": "destructor TGlyphCache.Destroy;",
+      "native_bound": 4485841,
+      "native_chunks": [],
+      "native_sha256": "65978199fdac847cee79c06a22186ed8f5c9382f469837c4810e0c5ec11b454e",
+      "size": 45,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TGlyphCache.Destroy",
+      "va": 4485796
+    },
+    {
+      "compiled_va": 4613116,
+      "declaration": "destructor TSubItems.Destroy;",
+      "native_bound": 4541541,
+      "native_chunks": [],
+      "native_sha256": "2319a3b7cd9e272c3b8332ae362ddd8d82d00f2425583ef00c8a642e178aa6e4",
+      "size": 45,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TSubItems.Destroy",
+      "va": 4541496
+    },
+    {
+      "compiled_va": 4972820,
+      "declaration": "function BlankStr(TheIndex: Integer; TheItem: Pointer): Integer; far;",
+      "native_bound": 6226315,
+      "native_chunks": [],
+      "native_sha256": "77d84d9de4d22404422e434287952bc9173c61f5c30a90956104b7e7ca289203",
+      "size": 43,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.BlankStr",
+      "va": 6226272
+    },
+    {
+      "compiled_va": 4970724,
+      "declaration": "destructor TSparseList.Destroy;",
+      "native_bound": 6224215,
+      "native_chunks": [],
+      "native_sha256": "08101606434cad9d2027fa09ac6ba2dba0894d57010d00ebfd34e4a2795d5a66",
+      "size": 39,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TSparseList.Destroy",
+      "va": 6224176
+    },
+    {
+      "compiled_va": 4970584,
+      "declaration": "function  Detector(TheIndex: Integer; TheItem: Pointer): Integer; far;",
+      "native_bound": 6224073,
+      "native_chunks": [],
+      "native_sha256": "352c4b75c19cf2e485b57e27ca487923a6c63cb87b830dd786474d2b0bf3516e",
+      "size": 37,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.Detector",
+      "va": 6224036
+    },
+    {
+      "compiled_va": 4973608,
+      "declaration": "function MoveColData(Index: Integer; ARow: TStringSparseList): Integer; far;",
+      "native_bound": 6227092,
+      "native_chunks": [],
+      "native_sha256": "b6da416d3f73f2bd06b15eb59316bbca9f239336c26523406f45370d691dc163",
+      "size": 32,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.MoveColData",
+      "va": 6227060
+    },
+    {
+      "compiled_va": 4558388,
+      "declaration": "procedure TCustomTabControl.ImageListChange(Sender: TObject);",
+      "native_bound": 4528307,
+      "native_chunks": [],
+      "native_sha256": "c477e062c6ab08273d91cd3f0cb59caab139c331342775b194e0fe5e113f4ab1",
+      "size": 31,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TCustomTabControl.ImageListChange",
+      "va": 4528276
+    },
+    {
+      "compiled_va": 4691568,
+      "declaration": "procedure TThemeServices.DoOnThemeChange;",
+      "native_bound": 4590760,
+      "native_chunks": [],
+      "native_sha256": "a03339eab0660ef2336409be9cb78fc830c1a2685eb2040fa00505ef40f8b523",
+      "size": 20,
+      "source_path": "pascal-vcl-142/Themes.pas",
+      "symbol": "Themes.TThemeServices.DoOnThemeChange",
+      "va": 4590740
+    },
+    {
+      "compiled_va": 4613528,
+      "declaration": "function TSubItems.GetImageIndex(Index: Integer): TImageIndex;",
+      "native_bound": 4541927,
+      "native_chunks": [],
+      "native_sha256": "ffabf89527c2e0c62e80828d1d7e66a47bcba9c96976a557a30d51ff5c2506ff",
+      "size": 19,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TSubItems.GetImageIndex",
+      "va": 4541908
+    },
+    {
+      "compiled_va": 4842824,
+      "declaration": "procedure TControl.ReadIsControl(Reader: TReader);",
+      "native_bound": 4771819,
+      "native_chunks": [],
+      "native_sha256": "96430991547eb80b847d84b047247983b53c8d7af91015cb19f66c802b2d2bcf",
+      "size": 19,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.ReadIsControl",
+      "va": 4771800
+    },
+    {
+      "compiled_va": 4488896,
+      "declaration": "procedure TOpenPictureDialog.PreviewKeyPress(Sender: TObject; var Key: Char);",
+      "native_bound": 4496541,
+      "native_chunks": [],
+      "native_sha256": "4ad1ce45a7c0754614ac9dc1959fb2a9dfc9922210d378e6125c0501c82bd46f",
+      "size": 13,
+      "source_path": "pascal-vcl-142/ExtDlgs.pas",
+      "symbol": "ExtDlgs.TOpenPictureDialog.PreviewKeyPress",
+      "va": 4496528
+    },
+    {
+      "compiled_va": 4971676,
+      "declaration": "function  CountItem(TheIndex: Integer; TheItem: Pointer): Integer; far;",
+      "native_bound": 6225141,
+      "native_chunks": [],
+      "native_sha256": "a56db7359519643c8784d9424d6ebaa83d169838e8d1b06ee71a694d18627708",
+      "size": 13,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.CountItem",
+      "va": 6225128
+    },
+    {
+      "compiled_va": 4841504,
+      "declaration": "procedure TControl.DoConstraintsChange(Sender: TObject);",
+      "native_bound": 4770492,
+      "native_chunks": [],
+      "native_sha256": "7b8dab47c88d6ef6a949f4acfb2795a3f0a75bd514a2950d6f537ed9d21c8d4e",
+      "size": 12,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.DoConstraintsChange",
+      "va": 4770480
+    },
+    {
+      "compiled_va": 4842844,
+      "declaration": "procedure TControl.WriteIsControl(Writer: TWriter);",
+      "native_bound": 4771830,
+      "native_chunks": [],
+      "native_sha256": "76c1d53f2c226eca8d54ce26821b6a69675c5d3947cd3083fb8bf2ea2a2573f6",
+      "size": 10,
+      "source_path": "pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.TControl.WriteIsControl",
+      "va": 4771820
+    },
+    {
+      "compiled_va": 4972220,
+      "declaration": "function  ClearItem(TheIndex: Integer; TheItem: Pointer): Integer; far;",
+      "native_bound": 6225682,
+      "native_chunks": [],
+      "native_sha256": "b545d33c1bf0dcc884d184d4e053e7020ac8ac38275df30998025c8d5ee1d2c5",
+      "size": 10,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.ClearItem",
+      "va": 6225672
+    },
+    {
+      "compiled_va": 4973448,
+      "declaration": "function FreeItem(TheIndex: Integer; TheItem: Pointer): Integer; far;",
+      "native_bound": 6226910,
+      "native_chunks": [],
+      "native_sha256": "1c30aa0a51e0f4568c7d73eb7cb28e89e47b8224f1daf1e6c4e74f8a4eb8ea18",
+      "size": 10,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.FreeItem",
+      "va": 6226900
+    },
+    {
+      "compiled_va": 4613548,
+      "declaration": "procedure TSubItems.SetImageIndex(Index: Integer; const Value: TImageIndex);",
+      "native_bound": 4541937,
+      "native_chunks": [],
+      "native_sha256": "32e8a06d797fc5517df820c2617d94965c7a9a82ce4a1e4ef34a088a4adf8cb4",
+      "size": 9,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TSubItems.SetImageIndex",
+      "va": 4541928
+    },
+    {
+      "compiled_va": 4974160,
+      "declaration": "procedure TStringGrid.DisableEditUpdate;",
+      "native_bound": 6227619,
+      "native_chunks": [],
+      "native_sha256": "8badfcc6278454c9fbd09c9f3ce575a544e8caf24af8fa2384a5418d01f860e1",
+      "size": 7,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TStringGrid.DisableEditUpdate",
+      "va": 6227612
+    },
+    {
+      "compiled_va": 4974168,
+      "declaration": "procedure TStringGrid.EnableEditUpdate;",
+      "native_bound": 6227627,
+      "native_chunks": [],
+      "native_sha256": "0a5b9414bc233a6c4705e6acd9698f56c147b51c91ca900f8c3921de77651d41",
+      "size": 7,
+      "source_path": "pascal-vcl-142/Grids.pas",
+      "symbol": "Grids.TStringGrid.EnableEditUpdate",
+      "va": 6227620
+    },
+    {
+      "compiled_va": 4481284,
+      "declaration": "procedure TSpeedButton.GlyphChanged(Sender: TObject);",
+      "native_bound": 4491830,
+      "native_chunks": [],
+      "native_sha256": "3b9b59778806ed07434863a8cbea941b8aa7f293699040b55de1af1d30a22122",
+      "size": 6,
+      "source_path": "pascal-vcl-142/Buttons.pas",
+      "symbol": "Buttons.TSpeedButton.GlyphChanged",
+      "va": 4491824
+    }
+  ]
+}
