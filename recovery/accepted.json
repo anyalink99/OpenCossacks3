@@ -79,6 +79,7 @@
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json": "decomp/experiments/delphi-stock-rtl-properties-20261120/verify.py",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
+    "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -690,6 +691,7 @@
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
+    "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -52425,6 +52427,25 @@
         ]
       ],
       "va": 4757616
+    },
+    {
+      "indexed_ranges": [
+        [
+          4757712,
+          4757756
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
+        "recovered/project.json:set599"
+      ],
+      "ranges": [
+        [
+          4757712,
+          4757756
+        ]
+      ],
+      "va": 4757712
     },
     {
       "indexed_ranges": [
@@ -247017,11 +247038,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.61191929423493,
-    "full_proved_bytes": 1354588,
-    "indexed_bytes": 1217244,
+    "byte_percentage": 40.6133873026613,
+    "full_proved_bytes": 1354632,
+    "indexed_bytes": 1217288,
     "outside_index_bytes": 137344,
-    "unique_bodies": 13342,
-    "unique_indexed_bodies": 11852
+    "unique_bodies": 13343,
+    "unique_indexed_bodies": 11853
   }
 }
