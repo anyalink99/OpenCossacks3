@@ -1,0 +1,723 @@
+{
+  "snapshots": [
+    {
+      "label": "vcl121-124",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        }
+      }
+    },
+    {
+      "label": "vcl124-127",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        }
+      }
+    },
+    {
+      "label": "vcl127-130",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        }
+      }
+    },
+    {
+      "label": "vcl130-133",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        }
+      }
+    },
+    {
+      "label": "vcl133-136",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 110,
+            "5": 110,
+            "10": 110
+          },
+          "clock": {}
+        },
+        "ready": {
+          "top": {
+            "3": 110,
+            "5": 110,
+            "10": 110
+          },
+          "clock": {}
+        },
+        "rate": {
+          "top": {
+            "3": 110,
+            "5": 110,
+            "10": 110
+          },
+          "clock": {}
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 110,
+            "5": 110,
+            "10": 110
+          },
+          "clock": {}
+        }
+      }
+    },
+    {
+      "label": "vcl136-139",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {}
+        }
+      }
+    },
+    {
+      "label": "vcl139-142",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 71,
+            "5": 71,
+            "10": 71
+          },
+          "clock": {}
+        },
+        "ready": {
+          "top": {
+            "3": 71,
+            "5": 71,
+            "10": 71
+          },
+          "clock": {}
+        },
+        "rate": {
+          "top": {
+            "3": 71,
+            "5": 71,
+            "10": 71
+          },
+          "clock": {}
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 71,
+            "5": 71,
+            "10": 71
+          },
+          "clock": {}
+        }
+      }
+    },
+    {
+      "label": "click",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 2338,
+              "attempts": 10,
+              "bytes_hour": 1683360.0,
+              "first_seconds": 4.101780800003326
+            },
+            "7": {
+              "bytes": 4943,
+              "attempts": 43,
+              "bytes_hour": 2542114.285714286,
+              "first_seconds": 4.101780800003326
+            },
+            "10": {
+              "bytes": 6074,
+              "attempts": 71,
+              "bytes_hour": 2186640.0,
+              "first_seconds": 4.101780800003326
+            }
+          }
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 1278,
+              "attempts": 20,
+              "bytes_hour": 920160.0,
+              "first_seconds": 3.9961784000042826
+            },
+            "7": {
+              "bytes": 4876,
+              "attempts": 49,
+              "bytes_hour": 2507657.1428571427,
+              "first_seconds": 3.9961784000042826
+            },
+            "10": {
+              "bytes": 6062,
+              "attempts": 71,
+              "bytes_hour": 2182320.0,
+              "first_seconds": 3.9961784000042826
+            }
+          }
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 925,
+              "attempts": 14,
+              "bytes_hour": 666000.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 3201,
+              "attempts": 36,
+              "bytes_hour": 1646228.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6081,
+              "attempts": 71,
+              "bytes_hour": 2189160.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 925,
+              "attempts": 14,
+              "bytes_hour": 666000.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 3201,
+              "attempts": 36,
+              "bytes_hour": 1646228.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6081,
+              "attempts": 71,
+              "bytes_hour": 2189160.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "setdown",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 2338,
+              "attempts": 10,
+              "bytes_hour": 1683360.0,
+              "first_seconds": 4.101780800003326
+            },
+            "7": {
+              "bytes": 4943,
+              "attempts": 43,
+              "bytes_hour": 2542114.285714286,
+              "first_seconds": 4.101780800003326
+            },
+            "10": {
+              "bytes": 6074,
+              "attempts": 71,
+              "bytes_hour": 2186640.0,
+              "first_seconds": 4.101780800003326
+            }
+          }
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 1278,
+              "attempts": 20,
+              "bytes_hour": 920160.0,
+              "first_seconds": 3.9961784000042826
+            },
+            "7": {
+              "bytes": 4876,
+              "attempts": 49,
+              "bytes_hour": 2507657.1428571427,
+              "first_seconds": 3.9961784000042826
+            },
+            "10": {
+              "bytes": 6062,
+              "attempts": 71,
+              "bytes_hour": 2182320.0,
+              "first_seconds": 3.9961784000042826
+            }
+          }
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 94
+          },
+          "clock": {
+            "5": {
+              "bytes": 925,
+              "attempts": 14,
+              "bytes_hour": 666000.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 3201,
+              "attempts": 36,
+              "bytes_hour": 1646228.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6081,
+              "attempts": 71,
+              "bytes_hour": 2189160.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 94
+          },
+          "clock": {
+            "5": {
+              "bytes": 925,
+              "attempts": 14,
+              "bytes_hour": 666000.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 3201,
+              "attempts": 36,
+              "bytes_hour": 1646228.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6081,
+              "attempts": 71,
+              "bytes_hour": 2189160.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "forms",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 2776,
+              "attempts": 13,
+              "bytes_hour": 1998720.0,
+              "first_seconds": 4.101780800003326
+            },
+            "7": {
+              "bytes": 4943,
+              "attempts": 44,
+              "bytes_hour": 2542114.285714286,
+              "first_seconds": 4.101780800003326
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 72,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 4.101780800003326
+            }
+          }
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 272
+          },
+          "clock": {
+            "5": {
+              "bytes": 1278,
+              "attempts": 20,
+              "bytes_hour": 920160.0,
+              "first_seconds": 3.9961784000042826
+            },
+            "7": {
+              "bytes": 4876,
+              "attempts": 49,
+              "bytes_hour": 2507657.1428571427,
+              "first_seconds": 3.9961784000042826
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 72,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 3.9961784000042826
+            }
+          }
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 925,
+              "attempts": 14,
+              "bytes_hour": 666000.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 4202,
+              "attempts": 44,
+              "bytes_hour": 2161028.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 72,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 925,
+              "attempts": 14,
+              "bytes_hour": 666000.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 4202,
+              "attempts": 44,
+              "bytes_hour": 2161028.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 72,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "graphics",
+      "policies": {
+        "size": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 0
+          },
+          "clock": {
+            "5": {
+              "bytes": 2338,
+              "attempts": 10,
+              "bytes_hour": 1683360.0,
+              "first_seconds": 4.101780800003326
+            },
+            "7": {
+              "bytes": 4943,
+              "attempts": 40,
+              "bytes_hour": 2542114.285714286,
+              "first_seconds": 4.101780800003326
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 69,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 4.101780800003326
+            }
+          }
+        },
+        "ready": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 232
+          },
+          "clock": {
+            "5": {
+              "bytes": 1278,
+              "attempts": 17,
+              "bytes_hour": 920160.0,
+              "first_seconds": 3.9961784000042826
+            },
+            "7": {
+              "bytes": 4876,
+              "attempts": 46,
+              "bytes_hour": 2507657.1428571427,
+              "first_seconds": 3.9961784000042826
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 69,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 3.9961784000042826
+            }
+          }
+        },
+        "rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 232
+          },
+          "clock": {
+            "5": {
+              "bytes": 1142,
+              "attempts": 15,
+              "bytes_hour": 822240.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 4202,
+              "attempts": 41,
+              "bytes_hour": 2161028.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 69,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        },
+        "ready_then_rate": {
+          "top": {
+            "3": 0,
+            "5": 0,
+            "10": 232
+          },
+          "clock": {
+            "5": {
+              "bytes": 1142,
+              "attempts": 15,
+              "bytes_hour": 822240.0,
+              "first_seconds": 4.061060100008035
+            },
+            "7": {
+              "bytes": 4202,
+              "attempts": 41,
+              "bytes_hour": 2161028.5714285714,
+              "first_seconds": 4.061060100008035
+            },
+            "10": {
+              "bytes": 6017,
+              "attempts": 69,
+              "bytes_hour": 2166120.0,
+              "first_seconds": 4.061060100008035
+            }
+          }
+        }
+      }
+    }
+  ],
+  "top10": {
+    "size": 181,
+    "ready": 685,
+    "rate": 507,
+    "ready_then_rate": 507
+  },
+  "observation_scope": "frozen receipts and already recorded clocks",
+  "formula": "positive ready bytes first; descending estimated rate within each group"
+}

@@ -1,0 +1,301 @@
+{
+  "references": 60,
+  "queries": 20,
+  "reference_vectors": 60,
+  "query_vectors": 20,
+  "top5": {
+    "baseline_rank": 15,
+    "bsim_rank": 20
+  },
+  "pairs": [
+    {
+      "label": "ActiveX.Finalization",
+      "baseline_rank": null,
+      "bsim_rank": 5,
+      "bsim_top5": [
+        "r0",
+        "r10",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 5
+    },
+    {
+      "label": "Classes.DoWrite",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r1",
+        "r51",
+        "r39",
+        "r33",
+        "r58"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Classes.DoneThreadSynchronization",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r2",
+        "r17",
+        "r12",
+        "r13",
+        "r24"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Classes.Finalization",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r3",
+        "r39",
+        "r0",
+        "r10",
+        "r5"
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "Classes.FreeIntConstList",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r4",
+        "r41",
+        "r42",
+        "r37",
+        "r23"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "Messages.Finalization",
+      "baseline_rank": null,
+      "bsim_rank": 5,
+      "bsim_top5": [
+        "r0",
+        "r10",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 5
+    },
+    {
+      "label": "RTLConsts.Finalization",
+      "baseline_rank": null,
+      "bsim_rank": 5,
+      "bsim_top5": [
+        "r0",
+        "r10",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 5
+    },
+    {
+      "label": "SysConst.Finalization",
+      "baseline_rank": null,
+      "bsim_rank": 5,
+      "bsim_top5": [
+        "r0",
+        "r10",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 5
+    },
+    {
+      "label": "SysInit.ExitProcessTLS",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r8",
+        "r34",
+        "r45",
+        "r55",
+        "r22"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "SysInit.ExitThreadTLS",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r9",
+        "r36",
+        "r55",
+        "r57",
+        "r34"
+      ],
+      "bsim_similarity": 0.9999999999999999,
+      "score_ties": 1
+    },
+    {
+      "label": "SysInit.Finalization",
+      "baseline_rank": null,
+      "bsim_rank": 5,
+      "bsim_top5": [
+        "r0",
+        "r10",
+        "r5",
+        "r6",
+        "r7"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 5
+    },
+    {
+      "label": "SysInit.InitProcessTLS",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r11",
+        "r34",
+        "r55",
+        "r20",
+        "r46"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "SysUtils.AbstractErrorHandler",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r12",
+        "r2",
+        "r17",
+        "r13",
+        "r0"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "SysUtils.AllocMem",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r13",
+        "r2",
+        "r12",
+        "r38",
+        "r25"
+      ],
+      "bsim_similarity": 1.0000000000000002,
+      "score_ties": 1
+    },
+    {
+      "label": "SysUtils.AnsiCompareStr",
+      "baseline_rank": 1,
+      "bsim_rank": 2,
+      "bsim_top5": [
+        "r14",
+        "r15",
+        "r53",
+        "r26",
+        "r35"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 2
+    },
+    {
+      "label": "SysUtils.AnsiCompareText",
+      "baseline_rank": 2,
+      "bsim_rank": 2,
+      "bsim_top5": [
+        "r14",
+        "r15",
+        "r53",
+        "r26",
+        "r35"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 2
+    },
+    {
+      "label": "System.AnsiToUtf8",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r16",
+        "r30",
+        "r0",
+        "r10",
+        "r5"
+      ],
+      "bsim_similarity": 0.9999999999999999,
+      "score_ties": 1
+    },
+    {
+      "label": "System.CharFromWChar",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r17",
+        "r2",
+        "r27",
+        "r12",
+        "r0"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "System.Commit",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r18",
+        "r19",
+        "r36",
+        "r55",
+        "r24"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    },
+    {
+      "label": "System.Decommit",
+      "baseline_rank": 1,
+      "bsim_rank": 1,
+      "bsim_top5": [
+        "r19",
+        "r18",
+        "r57",
+        "r36",
+        "r55"
+      ],
+      "bsim_similarity": 1.0,
+      "score_ties": 1
+    }
+  ],
+  "setup_and_query_seconds": 15.9331772000005,
+  "archive_images": [
+    "fd186223fcd5346419019247e69d32777b4e5d99033a13be5b1e2e9e997cb355",
+    "6d2540dfb8481235c0efc940132061c7d00492ee5612cd66918344f7af1a4ff6"
+  ],
+  "archive_jobs": [
+    362,
+    48
+  ]
+}

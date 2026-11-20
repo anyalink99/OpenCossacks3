@@ -1,0 +1,41 @@
+         25520732 function calls (25520704 primitive calls) in 10.651 seconds
+
+   Ordered by: cumulative time
+   List reduced from 212 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.065    0.065   10.651   10.651 verify_archive.py:101(sample)
+      461    0.093    0.000    6.602    0.014 map_binding.py:19(load)
+      294    0.797    0.003    6.322    0.022 map_binding.py:33(__init__)
+      294    1.435    0.005    5.055    0.017 library_batch.py:16(map_entries)
+      492    0.006    0.000    3.585    0.007 pe_cache.py:10(__call__)
+      372    0.001    0.000    3.580    0.010 verify_archive.py:103(parse)
+      372    0.024    0.000    3.579    0.010 recovery_pe_index.py:40(load_indexed_pe)
+      372    0.005    0.000    2.502    0.007 pefile.py:3688(parse_data_directories)
+      372    0.067    0.000    2.365    0.006 pefile.py:5872(parse_import_directory)
+     3693    0.273    0.000    2.187    0.001 pefile.py:5978(parse_imports)
+   436182    2.088    0.000    2.088    0.000 library_batch.py:36(<setcomp>)
+     7386    0.202    0.000    0.989    0.000 pefile.py:6136(get_import_table)
+  1095120    0.247    0.000    0.857    0.000 re.py:187(match)
+      372    0.718    0.002    0.727    0.002 recovery_pe_index.py:9(highlow_index)
+    83162    0.074    0.000    0.516    0.000 pefile.py:2969(__unpack_data__)
+   816734    0.217    0.000    0.395    0.000 rtl_catalog.py:21(canonical)
+    85693    0.165    0.000    0.366    0.000 pefile.py:1005(__unpack__)
+  1095120    0.227    0.000    0.318    0.000 re.py:288(_compile)
+      372    0.002    0.000    0.314    0.001 pefile.py:2893(__init__)
+      372    0.019    0.000    0.312    0.001 pefile.py:3013(__parse__)
+   157255    0.082    0.000    0.310    0.000 pefile.py:6363(get_data)
+    76184    0.112    0.000    0.304    0.000 pefile.py:6448(get_string_at_rva)
+  1095122    0.293    0.000    0.293    0.000 {method 'match' of 're.Pattern' objects}
+    67669    0.032    0.000    0.247    0.000 pefile.py:6397(get_rva_from_offset)
+   158229    0.067    0.000    0.226    0.000 pefile.py:6428(get_offset_from_rva)
+   234029    0.168    0.000    0.220    0.000 pefile.py:1180(get_data)
+      372    0.019    0.000    0.219    0.001 pefile.py:3547(parse_sections)
+    93746    0.094    0.000    0.202    0.000 pefile.py:950(__init__)
+    13491    0.195    0.000    0.195    0.000 {built-in method _hashlib.openssl_sha256}
+   393002    0.111    0.000    0.191    0.000 pefile.py:6528(get_section_by_rva)
+    67669    0.088    0.000    0.181    0.000 pefile.py:6519(get_section_by_offset)
+  2127591    0.178    0.000    0.178    0.000 {function AddressSet.add at 0x000001C5BAC7D120}
+      954    0.003    0.000    0.167    0.000 pathlib.py:1122(read_bytes)
+   377233    0.061    0.000    0.141    0.000 {built-in method builtins.setattr}
+      295    0.037    0.000    0.131    0.000 pefile.py:5397(parse_export_directory)

@@ -1,0 +1,106 @@
+{
+  "samples": [
+    {
+      "mode": "stock",
+      "pair": 1,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 16.07898690008733,
+      "wall_seconds": 20.92480809999688,
+      "peak_mib": 139.40625,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "indexed",
+      "pair": 1,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 1.8240856999036623,
+      "wall_seconds": 6.231947299995227,
+      "peak_mib": 102.046875,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "indexed",
+      "pair": 2,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 1.8134380001138197,
+      "wall_seconds": 6.15518709999742,
+      "peak_mib": 102.79296875,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "stock",
+      "pair": 2,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 15.56502230008482,
+      "wall_seconds": 20.378219599995646,
+      "peak_mib": 138.99609375,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "stock",
+      "pair": 3,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 15.749298000067938,
+      "wall_seconds": 20.759602799997083,
+      "peak_mib": 139.2734375,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    },
+    {
+      "mode": "indexed",
+      "pair": 3,
+      "cached": true,
+      "parses": 372,
+      "hits": 120,
+      "pe_seconds": 1.6862943999294657,
+      "wall_seconds": 5.710406199999852,
+      "peak_mib": 103.1015625,
+      "bindings": 12537,
+      "map_bindings": 11479,
+      "pinned_compiled_bodies": 11902,
+      "decisions": "54637d14a432cd5f108a568683ef99d2b1ad972802ec83081334d902e6aa8fda"
+    }
+  ],
+  "medians": {
+    "stock": {
+      "pe_seconds": 15.749298000067938,
+      "wall_seconds": 20.759602799997083,
+      "peak_mib": 139.2734375
+    },
+    "indexed": {
+      "pe_seconds": 1.8134380001138197,
+      "wall_seconds": 6.15518709999742,
+      "peak_mib": 102.79296875
+    }
+  },
+  "controls": {
+    "images": 294,
+    "indexed": 294,
+    "fallback": 0,
+    "controls": 4
+  }
+}

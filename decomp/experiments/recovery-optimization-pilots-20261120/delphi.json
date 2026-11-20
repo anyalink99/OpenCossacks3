@@ -1,0 +1,236 @@
+{
+  "flags": [
+    "-B",
+    "-Q",
+    "-GD",
+    "-U../lib",
+    "EvalPair.dpr"
+  ],
+  "pins": {
+    "bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+    "bin/RLINK32.DLL": "833364ab71da405335820b3c1eb731c1791c863a79a8b05f15ccef04a3ad7267",
+    "lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+    "lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f"
+  },
+  "original_edits": [
+    "comment",
+    "named-result",
+    "parentheses",
+    "unused-local",
+    "elaborate-sum",
+    "argument-compensation"
+  ],
+  "minimal_edits": [
+    "named-result",
+    "argument-compensation"
+  ],
+  "compiler_invocations": 11,
+  "seconds": 0.7534959000040544,
+  "baseline_window": [
+    "mov edx, ebx"
+  ],
+  "preserved_window": [
+    "mov ebx, eax",
+    "lea edx, [esi + 1]",
+    "mov eax, ebx"
+  ],
+  "source": "program EvalPair;\n{$O+}{$R-}{$Q-}\nvar Counter: Integer;\nfunction NextValue: Integer;\nbegin\n  Inc(Counter);\n  Result := Counter;\nend;\nfunction Combine(A, B: Integer): Integer;\nbegin\n  Result := A * 10 + B;\nend;\nfunction Probe(Limit: Integer): Integer;\nvar Value: Integer;\nbegin\n  Value := NextValue;\n  Result := Combine(Value, Limit + 1) - 1;\nend;\nprocedure Finish;\nbegin\n  if (Probe(7) <> 17) or (Counter <> 1) then Halt(1);\nend;\nbegin\n  Finish;\nend.\n",
+  "attempts": [
+    {
+      "edits": [],
+      "instructions": [
+        "push ebx",
+        "mov ebx, eax",
+        "call",
+        "mov edx, ebx",
+        "call",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation",
+        "comment",
+        "elaborate-sum",
+        "named-result",
+        "parentheses",
+        "unused-local"
+      ],
+      "instructions": [
+        "push ebx",
+        "push esi",
+        "mov esi, eax",
+        "call",
+        "mov ebx, eax",
+        "lea edx, [esi + 1]",
+        "mov eax, ebx",
+        "call",
+        "dec eax",
+        "pop esi",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation",
+        "elaborate-sum",
+        "unused-local"
+      ],
+      "instructions": [
+        "push ebx",
+        "mov ebx, eax",
+        "call",
+        "lea edx, [ebx + 1]",
+        "call",
+        "dec eax",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "comment",
+        "named-result",
+        "parentheses"
+      ],
+      "instructions": [
+        "push ebx",
+        "mov ebx, eax",
+        "call",
+        "mov edx, ebx",
+        "call",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation",
+        "elaborate-sum",
+        "named-result",
+        "parentheses",
+        "unused-local"
+      ],
+      "instructions": [
+        "push ebx",
+        "push esi",
+        "mov esi, eax",
+        "call",
+        "mov ebx, eax",
+        "lea edx, [esi + 1]",
+        "mov eax, ebx",
+        "call",
+        "dec eax",
+        "pop esi",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation",
+        "elaborate-sum",
+        "parentheses",
+        "unused-local"
+      ],
+      "instructions": [
+        "push ebx",
+        "mov ebx, eax",
+        "call",
+        "lea edx, [ebx + 1]",
+        "call",
+        "dec eax",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation",
+        "elaborate-sum",
+        "named-result"
+      ],
+      "instructions": [
+        "push ebx",
+        "push esi",
+        "mov esi, eax",
+        "call",
+        "mov ebx, eax",
+        "lea edx, [esi + 1]",
+        "mov eax, ebx",
+        "call",
+        "dec eax",
+        "pop esi",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation",
+        "elaborate-sum"
+      ],
+      "instructions": [
+        "push ebx",
+        "mov ebx, eax",
+        "call",
+        "lea edx, [ebx + 1]",
+        "call",
+        "dec eax",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "named-result"
+      ],
+      "instructions": [
+        "push ebx",
+        "mov ebx, eax",
+        "call",
+        "mov edx, ebx",
+        "call",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation",
+        "named-result"
+      ],
+      "instructions": [
+        "push ebx",
+        "push esi",
+        "mov esi, eax",
+        "call",
+        "mov ebx, eax",
+        "lea edx, [esi + 1]",
+        "mov eax, ebx",
+        "call",
+        "dec eax",
+        "pop esi",
+        "pop ebx",
+        "ret"
+      ]
+    },
+    {
+      "edits": [
+        "argument-compensation"
+      ],
+      "instructions": [
+        "push ebx",
+        "mov ebx, eax",
+        "call",
+        "lea edx, [ebx + 1]",
+        "call",
+        "dec eax",
+        "pop ebx",
+        "ret"
+      ]
+    }
+  ]
+}
