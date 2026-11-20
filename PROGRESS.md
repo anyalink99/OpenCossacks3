@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+20 ноября 2026. Delphi clipboard ANSI text write Установлено **1 350 220 / 5 768 048 байт всего EXE (23,408612411%)**. В ledger 13 346 тел и 1 355 042 доказанных байтов Pascal, из них 137 344 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-clipboard-text-20261120/README.md).
+
 20 ноября 2026. Delphi menu item merge Установлено **1 350 182 / 5 768 048 байт всего EXE (23,407953609%)**. В ledger 13 345 тел и 1 355 004 доказанных байтов Pascal, из них 137 344 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-menu-merge-20261120/README.md).
 
 20 ноября 2026. Delphi class registration Установлено **1 349 921 / 5 768 048 байт всего EXE (23,403428682%)**. В ledger 13 344 тел и 1 354 743 доказанных байтов Pascal, из них 137 344 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-class-registration-20261120/README.md).

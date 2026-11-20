@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Delphi clipboard text setter [Доказательства](../decomp/experiments/delphi-stock-clipboard-text-20261120/README.md).
+
 20 ноября 2026. Delphi menu merge Pascal parent [Доказательства](../decomp/experiments/delphi-stock-menu-merge-20261120/README.md).
 
 20 ноября 2026. Delphi class registry and ancestor traversal [Доказательства](../decomp/experiments/delphi-stock-class-registration-20261120/README.md).

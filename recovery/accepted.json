@@ -77,6 +77,7 @@
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
+    "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json": "decomp/experiments/delphi-stock-clipboard-text-20261120/verify.py",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json": "decomp/experiments/delphi-stock-menu-merge-20261120/verify.py",
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json": "decomp/experiments/delphi-stock-rtl-properties-20261120/verify.py",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
@@ -691,6 +692,7 @@
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
+    "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json",
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
@@ -24297,6 +24299,25 @@
         ]
       ],
       "va": 4481768
+    },
+    {
+      "indexed_ranges": [
+        [
+          4481896,
+          4481934
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
+        "recovered/project.json:set602"
+      ],
+      "ranges": [
+        [
+          4481896,
+          4481934
+        ]
+      ],
+      "va": 4481896
     },
     {
       "indexed_ranges": [],
@@ -247080,11 +247101,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.62579864662968,
-    "full_proved_bytes": 1355004,
-    "indexed_bytes": 1217660,
+    "byte_percentage": 40.62706647208882,
+    "full_proved_bytes": 1355042,
+    "indexed_bytes": 1217698,
     "outside_index_bytes": 137344,
-    "unique_bodies": 13345,
-    "unique_indexed_bodies": 11855
+    "unique_bodies": 13346,
+    "unique_indexed_bodies": 11856
   }
 }

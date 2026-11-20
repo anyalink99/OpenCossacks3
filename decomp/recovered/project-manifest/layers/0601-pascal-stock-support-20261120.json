@@ -1,0 +1,144 @@
+{
+  "claim": "Delphi native ANSI clipboard text setter.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "StockSupportProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "0fd84c04624f9f7449a5015cfc1465af6e156eed15cc3e17607bcb2c361cad73",
+      "file_offset": 284520,
+      "indexed_bytes": 38,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "78cc837538559990d7a6b1385371bda76679822ad652e33a313f310304adce6b",
+        "compiled_va": 4357132,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          2,
+          5,
+          2,
+          4,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "0fd84c04624f9f7449a5015cfc1465af6e156eed15cc3e17607bcb2c361cad73",
+        "native_va": 4481896,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4211056,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4bf3fbff",
+            "native_target": 4216512,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4211568,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "42f5fbff",
+            "native_target": 4217024,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4356776,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "79feffff",
+            "native_target": 4481540,
+            "offset": 31,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "Clipbrd.TClipboard.SetAsText",
+      "name": "TClipboard.SetAsText",
+      "size": 38,
+      "unit": "Clipbrd",
+      "va": 4481896
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-stock-clipboard-text-20261120",
+  "origin": "recovered_pascal",
+  "output_image": "StockSupportProbe.dll",
+  "source_directory": "pascal-stock-support-20261120",
+  "sources": [
+    {
+      "path": "pascal-stock-support-20261120/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-stock-support-20261120/Clipbrd.pas",
+      "sha256": "68a94b27af5f369b1a2e91774d8abd6f32e94430a3e9e30cc86242e8f49839ef"
+    },
+    {
+      "path": "pascal-stock-support-20261120/Contnrs.pas",
+      "sha256": "6a9b1f7dce2c21eb1ed827c022586553534e208a2a8110f132338db5faf868ac"
+    },
+    {
+      "path": "pascal-stock-support-20261120/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-stock-support-20261120/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-stock-support-20261120/Registry.pas",
+      "sha256": "2dbfddc77aa7084e194c35b4f885c4b2dda87a5bce58ffc8e3b3225208c0cc18"
+    },
+    {
+      "path": "pascal-stock-support-20261120/StockSupportProbe.dpr",
+      "sha256": "ea34a945651d498e541f84c14990c99462d364592c3c8955a353021bfaeb925d"
+    },
+    {
+      "path": "pascal-stock-support-20261120/SyncObjs.pas",
+      "sha256": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153"
+    },
+    {
+      "path": "pascal-stock-support-20261120/ToolWin.pas",
+      "sha256": "3ac159b6a91495668f2ddb1f07f54028c54d35bcf0bae7ded9bb2e43a0b46cdc"
+    },
+    {
+      "path": "pascal-stock-support-20261120/upstream.json",
+      "sha256": "d0c7c1c6932acce276d7ab6cf51c71409578869252eb256af4a2680e065faa9b"
+    }
+  ]
+}
