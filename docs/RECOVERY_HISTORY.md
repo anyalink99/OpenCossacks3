@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены Unicode-диспетчеризация и подписи присоединённых окон TTntPageControl. [Доказательства](../decomp/experiments/tnt-page-control-docking-20261120/README.md).
+
 20 ноября 2026. Подключены настройка диалогов выбора файла, поиск, callback и освобождение диалогов VCL. [Доказательства](../decomp/experiments/vcl-file-find-dialogs-20261120/README.md).
 
 20 ноября 2026. Подключены диспетчеризация вызова COM, методы интерфейсов и освобождение TOleServer. [Доказательства](../decomp/experiments/vcl-ole-event-dispatch-20261120/README.md).

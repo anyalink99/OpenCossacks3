@@ -357,6 +357,7 @@
     "decomp/experiments/tnt-list-box-access-20261119/proof.json": "decomp/experiments/tnt-list-box-access-20261119/verify.py",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json": "decomp/experiments/tnt-list-control-dispatch-20261118/verify.py",
     "decomp/experiments/tnt-menu-draw-measure-20261119/proof.json": "decomp/experiments/tnt-menu-draw-measure-20261119/verify.py",
+    "decomp/experiments/tnt-page-control-docking-20261120/proof.json": "decomp/experiments/tnt-page-control-docking-20261120/verify.py",
     "decomp/experiments/tnt-popup-dispatch-20261119/proof.json": "decomp/experiments/tnt-popup-dispatch-20261119/verify.py",
     "decomp/experiments/tnt-stored-hint-20261119/proof.json": "decomp/experiments/tnt-stored-hint-20261119/verify.py",
     "decomp/experiments/tnt-stream-resource-20261119/proof.json": "decomp/experiments/tnt-stream-resource-20261119/verify.py",
@@ -900,6 +901,7 @@
     "decomp/experiments/tnt-list-box-access-20261119/proof.json",
     "decomp/experiments/tnt-list-control-dispatch-20261118/proof.json",
     "decomp/experiments/tnt-menu-draw-measure-20261119/proof.json",
+    "decomp/experiments/tnt-page-control-docking-20261120/proof.json",
     "decomp/experiments/tnt-popup-dispatch-20261119/proof.json",
     "decomp/experiments/tnt-stored-hint-20261119/proof.json",
     "decomp/experiments/tnt-stream-resource-20261119/proof.json",
@@ -237699,6 +237701,20 @@
       "va": 9336904
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-page-control-docking-20261120/proof.json",
+        "recovered/project.json:set531"
+      ],
+      "ranges": [
+        [
+          9336912,
+          9337255
+        ]
+      ],
+      "va": 9336912
+    },
+    {
       "indexed_ranges": [
         [
           9337256,
@@ -237730,6 +237746,20 @@
         ]
       ],
       "va": 9337916
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/tnt-page-control-docking-20261120/proof.json",
+        "recovered/project.json:set531"
+      ],
+      "ranges": [
+        [
+          9337944,
+          9338203
+        ]
+      ],
+      "va": 9337944
     },
     {
       "indexed_ranges": [
@@ -237792,10 +237822,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 39.81642554628264,
-    "full_proved_bytes": 1303992,
+    "full_proved_bytes": 1304594,
     "indexed_bytes": 1193401,
-    "outside_index_bytes": 110591,
-    "unique_bodies": 12780,
+    "outside_index_bytes": 111193,
+    "unique_bodies": 12782,
     "unique_indexed_bodies": 11618
   }
 }
