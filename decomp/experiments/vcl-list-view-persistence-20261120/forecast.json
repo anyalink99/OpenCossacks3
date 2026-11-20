@@ -1,0 +1,136 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4614740,
+      "declaration": "procedure TListItem.SetIndent(Value: Integer);",
+      "native_bound": 4543226,
+      "native_chunks": [],
+      "native_sha256": "64b684d3d8e80aef57ebd96ff6f450606157a9e98c6d0996b3869e9384d9480a",
+      "size": 106,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItem.SetIndent",
+      "va": 4543120
+    },
+    {
+      "compiled_va": 4615148,
+      "declaration": "procedure TListItem.SetSubItemImage(Index: Integer; const Value: Integer);",
+      "native_bound": 4543633,
+      "native_chunks": [],
+      "native_sha256": "6a1432f5f98215b2b6f248fc6141d7a649d5a5bddf8776fe6f8f3755b5b1249a",
+      "size": 105,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItem.SetSubItemImage",
+      "va": 4543528
+    },
+    {
+      "compiled_va": 4610764,
+      "declaration": "destructor TListColumn.Destroy;",
+      "native_bound": 4539240,
+      "native_chunks": [],
+      "native_sha256": "ad1c7c3dc0ec78c60dae277ac5b5fb39b9c2bdebbf26a7733ae475073c98ce87",
+      "size": 96,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListColumn.Destroy",
+      "va": 4539144
+    },
+    {
+      "compiled_va": 4613640,
+      "declaration": "destructor TListItem.Destroy;",
+      "native_bound": 4542128,
+      "native_chunks": [],
+      "native_sha256": "18bee39e3dea77b71d84a873043d0f608592efb4d9e57e63a0e470af37386c78",
+      "size": 108,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItem.Destroy",
+      "va": 4542020
+    },
+    {
+      "compiled_va": 4610932,
+      "declaration": "procedure TListColumn.ReadData(Reader: TReader);",
+      "native_bound": 4539351,
+      "native_chunks": [],
+      "native_sha256": "8a2fd70926f10e65b69dcb451fdf2d697b13232618d423719c1f9c0df99072e4",
+      "size": 39,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListColumn.ReadData",
+      "va": 4539312
+    },
+    {
+      "compiled_va": 4615000,
+      "declaration": "function TListItem.IsEqual(Item: TListItem): Boolean;",
+      "native_bound": 4543417,
+      "native_chunks": [],
+      "native_sha256": "987f56ed08b219926a41f7f9edcd564af25f9c17a74577f210300dd15e9c7198",
+      "size": 37,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItem.IsEqual",
+      "va": 4543380
+    },
+    {
+      "compiled_va": 4615316,
+      "declaration": "destructor TListItems.Destroy;",
+      "native_bound": 4543740,
+      "native_chunks": [],
+      "native_sha256": "141cfc20844a2925b24f3544f858b0ad969e6215c6e90abc03cce17c793198d1",
+      "size": 44,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItems.Destroy",
+      "va": 4543696
+    },
+    {
+      "compiled_va": 4616464,
+      "declaration": "procedure TListItems.DefineProperties(Filer: TFiler);",
+      "native_bound": 4544913,
+      "native_chunks": [],
+      "native_sha256": "1b5f10a56a8508f5a0033c817a7d906f40c4c39cfb7b2803c8066541ee418ff6",
+      "size": 69,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItems.DefineProperties",
+      "va": 4544844
+    },
+    {
+      "compiled_va": 4615040,
+      "declaration": "procedure TListItem.SetSubItems(Value: TStrings);",
+      "native_bound": 4543437,
+      "native_chunks": [],
+      "native_sha256": "656927fe6ec895a9e986dca18d465b5ad7387feb1e1c84685bcfe855302d2abd",
+      "size": 17,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItem.SetSubItems",
+      "va": 4543420
+    },
+    {
+      "compiled_va": 4610972,
+      "declaration": "procedure TListColumn.WriteData(Writer: TWriter);",
+      "native_bound": 4539385,
+      "native_chunks": [],
+      "native_sha256": "fb4c51453e243b4912e084b423f3379ae8f2d883a967e6be69884590461ce13a",
+      "size": 33,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListColumn.WriteData",
+      "va": 4539352
+    },
+    {
+      "compiled_va": 4610860,
+      "declaration": "procedure TListColumn.DefineProperties(Filer: TFiler);",
+      "native_bound": 4539289,
+      "native_chunks": [],
+      "native_sha256": "1339b45bf0e44d5851f07ede489849b46685cece4d5580d14e9642366fe08cad",
+      "size": 49,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListColumn.DefineProperties",
+      "va": 4539240
+    },
+    {
+      "compiled_va": 4615136,
+      "declaration": "function TListItem.GetSubItemImage(Index: Integer): Integer;",
+      "native_bound": 4543525,
+      "native_chunks": [],
+      "native_sha256": "d196743d1d5de67f5843d70187a8de55e44b35a85611ca301517a2f484042634",
+      "size": 9,
+      "source_path": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TListItem.GetSubItemImage",
+      "va": 4543516
+    }
+  ]
+}
