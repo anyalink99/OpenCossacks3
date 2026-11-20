@@ -337,6 +337,7 @@
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json": "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/verify.py",
+    "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json": "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json": "decomp/experiments/synedit-keyboard-and-drag-events-20261120/verify.py",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
@@ -923,6 +924,7 @@
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
     "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
+    "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
@@ -229635,6 +229637,25 @@
     {
       "indexed_ranges": [
         [
+          9118732,
+          9118760
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9118732,
+          9118760
+        ]
+      ],
+      "va": 9118732
+    },
+    {
+      "indexed_ranges": [
+        [
           9118760,
           9118777
         ]
@@ -229650,6 +229671,20 @@
         ]
       ],
       "va": 9118760
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9118780,
+          9118817
+        ]
+      ],
+      "va": 9118780
     },
     {
       "indexed_ranges": [
@@ -229737,6 +229772,20 @@
       "va": 9119824
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9119920,
+          9119957
+        ]
+      ],
+      "va": 9119920
+    },
+    {
       "indexed_ranges": [
         [
           9119960,
@@ -229786,6 +229835,25 @@
         ]
       ],
       "va": 9120176
+    },
+    {
+      "indexed_ranges": [
+        [
+          9120240,
+          9120246
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9120240,
+          9120246
+        ]
+      ],
+      "va": 9120240
     },
     {
       "indexed_ranges": [
@@ -229843,6 +229911,20 @@
         ]
       ],
       "va": 9122232
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9123284,
+          9123407
+        ]
+      ],
+      "va": 9123284
     },
     {
       "indexed_ranges": [
@@ -230931,6 +231013,34 @@
       "va": 9154688
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9155720,
+          9155926
+        ]
+      ],
+      "va": 9155720
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9155928,
+          9156184
+        ]
+      ],
+      "va": 9155928
+    },
+    {
       "indexed_ranges": [
         [
           9156184,
@@ -231485,6 +231595,20 @@
         ]
       ],
       "va": 9160660
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
+        "recovered/project.json:set574"
+      ],
+      "ranges": [
+        [
+          9160828,
+          9160934
+        ]
+      ],
+      "va": 9160828
     },
     {
       "indexed_ranges": [
@@ -243004,11 +243128,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.22987010127256,
-    "full_proved_bytes": 1331974,
-    "indexed_bytes": 1205793,
-    "outside_index_bytes": 126181,
-    "unique_bodies": 13108,
-    "unique_indexed_bodies": 11725
+    "byte_percentage": 40.23100447142021,
+    "full_proved_bytes": 1332773,
+    "indexed_bytes": 1205827,
+    "outside_index_bytes": 126946,
+    "unique_bodies": 13116,
+    "unique_indexed_bodies": 11727
   }
 }

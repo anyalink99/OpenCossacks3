@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены SynEdit команды редактирования и регистрация свойств клавиш. [Доказательства](../decomp/experiments/synedit-edit-actions-and-key-filer-20261120/README.md).
+
 20 ноября 2026. Подключены SynEdit обработчики ввода, движения курсора и имени клавиши. [Доказательства](../decomp/experiments/synedit-keyboard-and-drag-events-20261120/README.md).
 
 20 ноября 2026. Подключены SynEdit методы управления строками, подсветкой и оконным состоянием. [Доказательства](../decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/README.md).
