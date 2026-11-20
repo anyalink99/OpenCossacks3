@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Stock Delphi Classes and Math [Доказательства](../decomp/experiments/delphi-stock-rtl-properties-20261120/README.md).
+
 20 ноября 2026. Скомпилированы и подключены исходные модули Delphi для контейнеров, панелей, реестра, буфера обмена и синхронизации [Доказательства](../decomp/experiments/delphi-stock-support-units-20261120/README.md).
 
 20 ноября 2026. Восстановлены методы WinHelp и Memo с проверенными ABI нативных помощников, очистка растров и ярлыки методов VCL [Доказательства](../decomp/experiments/vcl-help-memo-and-resource-cleanup-20261120/README.md).

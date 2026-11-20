@@ -1,0 +1,146 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4265800,
+      "declaration": "procedure TStrings.SetValue(const Name, Value: string);",
+      "map_ambiguous": false,
+      "native_bound": 4354778,
+      "native_chunks": [],
+      "native_sha256": "02b4344c6e8232a1125fec9d021a38fbd4eb15e3e39ddd9da4c0b3c541c30425",
+      "original_symbol": "classes.tstrings.setvalue",
+      "size": 170,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TStrings.SetValue",
+      "va": 4354608
+    },
+    {
+      "compiled_va": 4262384,
+      "declaration": "procedure TInterfacedPersistent.AfterConstruction;",
+      "map_ambiguous": false,
+      "native_bound": 4348026,
+      "native_chunks": [
+        {
+          "end": 4348026,
+          "start": 4347964
+        }
+      ],
+      "native_sha256": "9007d1f0ee3875324f9bb3cc1e123b8bfac486b19ecbc60a5c9276bfd2609bff",
+      "original_symbol": "classes.tinterfacedpersistent.afterconstruction",
+      "size": 62,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TInterfacedPersistent.AfterConstruction",
+      "va": 4347964
+    },
+    {
+      "compiled_va": 4262464,
+      "declaration": "function TInterfacedPersistent._AddRef: Integer;",
+      "map_ambiguous": false,
+      "native_bound": 4348074,
+      "native_chunks": [],
+      "native_sha256": "c4b5f5542bd320badd3c3bd509546f928ccb489b57b70848b9901f48de927f25",
+      "original_symbol": "classes.tinterfacedpersistent._addref",
+      "size": 30,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TInterfacedPersistent._AddRef",
+      "va": 4348044
+    },
+    {
+      "compiled_va": 4262496,
+      "declaration": "function TInterfacedPersistent._Release: Integer;",
+      "map_ambiguous": false,
+      "native_bound": 4348106,
+      "native_chunks": [],
+      "native_sha256": "ba39af68e1069eff14d4f32e6b19114b92cea1f328a8fcc11ba846207193bb42",
+      "original_symbol": "classes.tinterfacedpersistent._release",
+      "size": 30,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TInterfacedPersistent._Release",
+      "va": 4348076
+    },
+    {
+      "compiled_va": 4271932,
+      "declaration": "procedure TThread.SetPriority(Value: TThreadPriority);",
+      "map_ambiguous": false,
+      "native_bound": 4382975,
+      "native_chunks": [
+        {
+          "end": 4382975,
+          "start": 4382932
+        }
+      ],
+      "native_sha256": "9fef84e3aca74c5abd02bfe91b31dd3c7c0a1df66f53f4a35ef41b2f9349d8b6",
+      "original_symbol": "classes.tthread.setpriority",
+      "size": 43,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TThread.SetPriority",
+      "va": 4382932
+    },
+    {
+      "compiled_va": 4271436,
+      "declaration": "procedure TWriter.WriteSignature;",
+      "map_ambiguous": false,
+      "native_bound": 4381080,
+      "native_chunks": [
+        {
+          "end": 4381080,
+          "start": 4381064
+        }
+      ],
+      "native_sha256": "ff68893aaca2144f27611732d772dc5c68e770a16bee91f174c74095dc2551e9",
+      "original_symbol": "classes.twriter.writesignature",
+      "size": 16,
+      "source_path": "pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.TWriter.WriteSignature",
+      "va": 4381064
+    },
+    {
+      "compiled_va": 4272476,
+      "declaration": "function Min(const A, B: Integer): Integer;",
+      "map_ambiguous": false,
+      "native_bound": 4432195,
+      "native_chunks": [
+        {
+          "end": 4432195,
+          "start": 4432188
+        }
+      ],
+      "native_sha256": "d75f22c5bb9ad811fa22258b3a1bcafabeb842425f732ea9b8a28ff184ce73ab",
+      "original_symbol": "math.min",
+      "size": 7,
+      "source_path": "pascal-fast-rtl-108/Math.pas",
+      "symbol": "Math.Min",
+      "va": 4432188
+    },
+    {
+      "compiled_va": 4272484,
+      "declaration": "function Max(const A, B: Integer): Integer;",
+      "map_ambiguous": false,
+      "native_bound": 4432379,
+      "native_chunks": [
+        {
+          "end": 4432379,
+          "start": 4432372
+        }
+      ],
+      "native_sha256": "d87e372c313ffb0b543ca052f6352aca512ad822b4ffde677fbd66c53ae97227",
+      "original_symbol": "math.max",
+      "size": 7,
+      "source_path": "pascal-fast-rtl-108/Math.pas",
+      "symbol": "Math.Max",
+      "va": 4432372
+    },
+    {
+      "compiled_va": 4272492,
+      "declaration": "function RandomRange(const AFrom, ATo: Integer): Integer;",
+      "map_ambiguous": false,
+      "native_bound": 4432826,
+      "native_chunks": [],
+      "native_sha256": "09bc58e186ee818fe0d85188a128fe12c46e2019af624c66bd9e318f80e0eb75",
+      "original_symbol": "math.randomrange",
+      "size": 38,
+      "source_path": "pascal-fast-rtl-108/Math.pas",
+      "symbol": "Math.RandomRange",
+      "va": 4432788
+    }
+  ]
+}

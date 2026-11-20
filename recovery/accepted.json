@@ -76,6 +76,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json": "decomp/experiments/delphi-stock-rtl-properties-20261120/verify.py",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
@@ -684,6 +685,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
@@ -8430,6 +8432,53 @@
       "va": 4347784
     },
     {
+      "indexed_ranges": [
+        [
+          4347964,
+          4348026
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4347964,
+          4348026
+        ]
+      ],
+      "va": 4347964
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4348044,
+          4348074
+        ]
+      ],
+      "va": 4348044
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4348076,
+          4348106
+        ]
+      ],
+      "va": 4348076
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/rtl-classes-slot-ownership-off-index-20261119/proof.json",
@@ -9536,6 +9585,20 @@
         ]
       ],
       "va": 4354412
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4354608,
+          4354778
+        ]
+      ],
+      "va": 4354608
     },
     {
       "indexed_ranges": [],
@@ -13157,6 +13220,25 @@
     {
       "indexed_ranges": [
         [
+          4381064,
+          4381080
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4381064,
+          4381080
+        ]
+      ],
+      "va": 4381064
+    },
+    {
+      "indexed_ranges": [
+        [
           4381080,
           4381150
         ]
@@ -13466,6 +13548,25 @@
         ]
       ],
       "va": 4382852
+    },
+    {
+      "indexed_ranges": [
+        [
+          4382932,
+          4382975
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4382932,
+          4382975
+        ]
+      ],
+      "va": 4382932
     },
     {
       "indexed_ranges": [
@@ -19674,6 +19775,44 @@
     {
       "indexed_ranges": [
         [
+          4432188,
+          4432195
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4432188,
+          4432195
+        ]
+      ],
+      "va": 4432188
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432372,
+          4432379
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4432372,
+          4432379
+        ]
+      ],
+      "va": 4432372
+    },
+    {
+      "indexed_ranges": [
+        [
           4432628,
           4432770
         ]
@@ -19689,6 +19828,20 @@
         ]
       ],
       "va": 4432628
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
+        "recovered/project.json:set596"
+      ],
+      "ranges": [
+        [
+          4432788,
+          4432826
+        ]
+      ],
+      "va": 4432788
     },
     {
       "indexed_ranges": [
@@ -246547,11 +246700,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.56174009711543,
-    "full_proved_bytes": 1352580,
-    "indexed_bytes": 1215740,
-    "outside_index_bytes": 136840,
-    "unique_bodies": 13316,
-    "unique_indexed_bodies": 11832
+    "byte_percentage": 40.56624421387815,
+    "full_proved_bytes": 1352983,
+    "indexed_bytes": 1215875,
+    "outside_index_bytes": 137108,
+    "unique_bodies": 13325,
+    "unique_indexed_bodies": 11837
   }
 }

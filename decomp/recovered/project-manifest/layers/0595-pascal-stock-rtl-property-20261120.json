@@ -1,0 +1,898 @@
+{
+  "claim": "Delphi ScktComp activation, lifetime, and event dispatch.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "StockRtlPropertyProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "02b4344c6e8232a1125fec9d021a38fbd4eb15e3e39ddd9da4c0b3c541c30425",
+      "file_offset": 157232,
+      "indexed_bytes": 0,
+      "instructions": 71,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4207500
+        ],
+        "compiled_sha256": "52bd0cf5ba006837a8ac0f60ad8e049b9c611ae48a74503923b56f4e691dc81c",
+        "compiled_va": 4265800,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          4,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          1,
+          2,
+          5,
+          2,
+          3,
+          5,
+          3,
+          3,
+          3,
+          5,
+          5,
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          5,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "02b4344c6e8232a1125fec9d021a38fbd4eb15e3e39ddd9da4c0b3c541c30425",
+        "native_va": 4354608,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4265956,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "cc724200",
+            "native_target": 4354764,
+            "offset": 23,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265916,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "42",
+            "native_target": 4354724,
+            "offset": 49,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265865,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 4354673,
+            "offset": 53,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4266116,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bb020000",
+            "native_target": 4355380,
+            "offset": 69,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209620,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "65e3fdff",
+            "native_target": 4216296,
+            "offset": 79,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4210028,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "eae4fdff",
+            "native_target": 4216704,
+            "offset": 98,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265929,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0d",
+            "native_target": 4354737,
+            "offset": 115,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265929,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 4354737,
+            "offset": 119,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265963,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "d3724200",
+            "native_target": 4354771,
+            "offset": 138,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209168,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "59e1fdff",
+            "native_target": 4215844,
+            "offset": 151,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207500,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4bdafdff",
+            "native_target": 4214044,
+            "offset": 157,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4265942,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "eb",
+            "native_target": 4354750,
+            "offset": 162,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 170
+      },
+      "map_symbol": "Classes.TStrings.SetValue",
+      "name": "TStrings.SetValue",
+      "size": 170,
+      "unit": "Classes",
+      "va": 4354608
+    },
+    {
+      "baseline_sha256": "9007d1f0ee3875324f9bb3cc1e123b8bfac486b19ecbc60a5c9276bfd2609bff",
+      "file_offset": 150588,
+      "indexed_bytes": 62,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "84dd6c5e257769e6b13c7b86cdb69431926f7e14e5f87d13973dd2a3038e72f9",
+        "compiled_va": 4262384,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          2,
+          4,
+          5,
+          2,
+          2,
+          2,
+          4,
+          5,
+          1,
+          3,
+          5,
+          2,
+          5,
+          1,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "9007d1f0ee3875324f9bb3cc1e123b8bfac486b19ecbc60a5c9276bfd2609bff",
+        "native_va": 4347964,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4206792,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "95effdff",
+            "native_target": 4212700,
+            "offset": 7,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206736,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2aeffdff",
+            "native_target": 4212604,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4262443,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "21",
+            "native_target": 4348023,
+            "offset": 25,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206736,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1beffdff",
+            "native_target": 4212604,
+            "offset": 33,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4214432,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b21dfeff",
+            "native_target": 4224540,
+            "offset": 42,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4262448,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "7c584200",
+            "native_target": 4348028,
+            "offset": 49,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206436,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "b1edfdff",
+            "native_target": 4212264,
+            "offset": 55,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 62
+      },
+      "map_symbol": "Classes.TInterfacedPersistent.AfterConstruction",
+      "name": "TInterfacedPersistent.AfterConstruction",
+      "size": 62,
+      "unit": "Classes",
+      "va": 4347964
+    },
+    {
+      "baseline_sha256": "c4b5f5542bd320badd3c3bd509546f928ccb489b57b70848b9901f48de927f25",
+      "file_offset": 150668,
+      "indexed_bytes": 0,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "c4b5f5542bd320badd3c3bd509546f928ccb489b57b70848b9901f48de927f25",
+        "compiled_va": 4262464,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "c4b5f5542bd320badd3c3bd509546f928ccb489b57b70848b9901f48de927f25",
+        "native_va": 4348044,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4262487,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 4348067,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4262490,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 4348070,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "Classes.TInterfacedPersistent._AddRef",
+      "name": "TInterfacedPersistent._AddRef",
+      "size": 30,
+      "unit": "Classes",
+      "va": 4348044
+    },
+    {
+      "baseline_sha256": "ba39af68e1069eff14d4f32e6b19114b92cea1f328a8fcc11ba846207193bb42",
+      "file_offset": 150700,
+      "indexed_bytes": 0,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ba39af68e1069eff14d4f32e6b19114b92cea1f328a8fcc11ba846207193bb42",
+        "compiled_va": 4262496,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          1,
+          2,
+          3,
+          2,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "ba39af68e1069eff14d4f32e6b19114b92cea1f328a8fcc11ba846207193bb42",
+        "native_va": 4348076,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4262519,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b",
+            "native_target": 4348099,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4262522,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 4348102,
+            "offset": 22,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "Classes.TInterfacedPersistent._Release",
+      "name": "TInterfacedPersistent._Release",
+      "size": 30,
+      "unit": "Classes",
+      "va": 4348076
+    },
+    {
+      "baseline_sha256": "9fef84e3aca74c5abd02bfe91b31dd3c7c0a1df66f53f4a35ef41b2f9349d8b6",
+      "file_offset": 185556,
+      "indexed_bytes": 43,
+      "instructions": 19,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d140e2721e3cc83444cdd3cacb904fb021aec8d1947e2c00af6a25cce0852766",
+        "compiled_va": 4271932,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          7,
+          1,
+          3,
+          1,
+          5,
+          3,
+          2,
+          1,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "9fef84e3aca74c5abd02bfe91b31dd3c7c0a1df66f53f4a35ef41b2f9349d8b6",
+        "native_va": 4382932,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4277168,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "c8318f00",
+            "native_target": 9384392,
+            "offset": 13,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4216856,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2da3fdff",
+            "native_target": 4228124,
+            "offset": 23,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4271908,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5cffffff",
+            "native_target": 4382808,
+            "offset": 36,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "Classes.TThread.SetPriority",
+      "name": "TThread.SetPriority",
+      "size": 43,
+      "unit": "Classes",
+      "va": 4382932
+    },
+    {
+      "baseline_sha256": "ff68893aaca2144f27611732d772dc5c68e770a16bee91f174c74095dc2551e9",
+      "file_offset": 183688,
+      "indexed_bytes": 16,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f4b0f123ddcb22c80a8566f54c76ebcbd49d2a31612969dd30d2d3489ae9557e",
+        "compiled_va": 4271436,
+        "instruction_sizes": [
+          5,
+          5,
+          5,
+          1
+        ],
+        "native_sha256": "ff68893aaca2144f27611732d772dc5c68e770a16bee91f174c74095dc2551e9",
+        "native_va": 4381064,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4277160,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "b8318f00",
+            "native_target": 9384376,
+            "offset": 1,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4270852,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "91dfffff",
+            "native_target": 4372776,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 16
+      },
+      "map_symbol": "Classes.TWriter.WriteSignature",
+      "name": "TWriter.WriteSignature",
+      "size": 16,
+      "unit": "Classes",
+      "va": 4381064
+    },
+    {
+      "baseline_sha256": "d75f22c5bb9ad811fa22258b3a1bcafabeb842425f732ea9b8a28ff184ce73ab",
+      "file_offset": 234812,
+      "indexed_bytes": 7,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d75f22c5bb9ad811fa22258b3a1bcafabeb842425f732ea9b8a28ff184ce73ab",
+        "compiled_va": 4272476,
+        "instruction_sizes": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "native_sha256": "d75f22c5bb9ad811fa22258b3a1bcafabeb842425f732ea9b8a28ff184ce73ab",
+        "native_va": 4432188,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4272482,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4432194,
+            "offset": 3,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 7
+      },
+      "map_symbol": "Math.Min",
+      "name": "Min",
+      "size": 7,
+      "unit": "Math",
+      "va": 4432188
+    },
+    {
+      "baseline_sha256": "d87e372c313ffb0b543ca052f6352aca512ad822b4ffde677fbd66c53ae97227",
+      "file_offset": 234996,
+      "indexed_bytes": 7,
+      "instructions": 4,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d87e372c313ffb0b543ca052f6352aca512ad822b4ffde677fbd66c53ae97227",
+        "compiled_va": 4272484,
+        "instruction_sizes": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "native_sha256": "d87e372c313ffb0b543ca052f6352aca512ad822b4ffde677fbd66c53ae97227",
+        "native_va": 4432372,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4272490,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 4432378,
+            "offset": 3,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 7
+      },
+      "map_symbol": "Math.Max",
+      "name": "Max",
+      "size": 7,
+      "unit": "Math",
+      "va": 4432372
+    },
+    {
+      "baseline_sha256": "09bc58e186ee818fe0d85188a128fe12c46e2019af624c66bd9e318f80e0eb75",
+      "file_offset": 235412,
+      "indexed_bytes": 0,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "351f0de576d605b3b27545a3a884be69fef33b95b1d16c357f5920b95e09f525",
+        "compiled_va": 4272492,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "09bc58e186ee818fe0d85188a128fe12c46e2019af624c66bd9e318f80e0eb75",
+        "native_va": 4432788,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4272516,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 4432812,
+            "offset": 9,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204800,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6596fcff",
+            "native_target": 4209164,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204800,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5796fcff",
+            "native_target": 4209164,
+            "offset": 29,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "Math.RandomRange",
+      "name": "RandomRange",
+      "size": 38,
+      "unit": "Math",
+      "va": 4432788
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-stock-rtl-properties-20261120",
+  "origin": "recovered_pascal",
+  "output_image": "StockRtlPropertyProbe.dll",
+  "source_directory": "pascal-stock-rtl-property-20261120",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-108/Math.pas",
+      "sha256": "11da494bbfb6c89e3906c7b31f66290c5fc0045eb4a1627f13b29fc2e219ebb7"
+    },
+    {
+      "path": "pascal-fast-rtl-108/RTLProbe108.dpr",
+      "sha256": "939b7017beca86b9f34802f568e4718710ab1ae395625e552516f692e2eadf0b"
+    },
+    {
+      "path": "pascal-fast-rtl-108/StrUtils.pas",
+      "sha256": "4856d56f382ffcab34b2bee6be2aa5a7d53a903865d83cb2e8f00cec67bb0a4b"
+    },
+    {
+      "path": "pascal-fast-rtl-108/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/RTLProbe123.dpr",
+      "sha256": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243"
+    },
+    {
+      "path": "pascal-fast-rtl-123/SysUtils.pas",
+      "sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-stock-rtl-property-20261120/StockRtlPropertyProbe.dpr",
+      "sha256": "e758eb8986581be18ea72dd2db72a72a60025459cc1f49c61e8ba97666a26ba2"
+    },
+    {
+      "path": "pascal-stock-rtl-property-20261120/upstream.json",
+      "sha256": "3cc7dd69d9a0b5a2f9eebd220909d43688a98338d628607707ca2e3acca2a742"
+    }
+  ],
+  "unit_directories": [
+    "pascal-fast-rtl-123",
+    "pascal-fast-rtl-108"
+  ]
+}
