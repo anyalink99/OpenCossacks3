@@ -350,6 +350,7 @@
     "decomp/experiments/tnt-application-title-20261119/proof.json": "decomp/experiments/tnt-application-title-20261119/verify.py",
     "decomp/experiments/tnt-atom-init-20261119/proof.json": "decomp/experiments/tnt-atom-init-20261119/verify.py",
     "decomp/experiments/tnt-combo-keyboard-20261119/proof.json": "decomp/experiments/tnt-combo-keyboard-20261119/verify.py",
+    "decomp/experiments/tnt-edit-window-20261120/proof.json": "decomp/experiments/tnt-edit-window-20261120/verify.py",
     "decomp/experiments/tnt-file-helpers-20261119/proof.json": "decomp/experiments/tnt-file-helpers-20261119/verify.py",
     "decomp/experiments/tnt-file-primitives-20261119/proof.json": "decomp/experiments/tnt-file-primitives-20261119/verify.py",
     "decomp/experiments/tnt-glyph-layout-20261119/proof.json": "decomp/experiments/tnt-glyph-layout-20261119/verify.py",
@@ -866,6 +867,7 @@
     "decomp/experiments/tnt-application-title-20261119/proof.json",
     "decomp/experiments/tnt-atom-init-20261119/proof.json",
     "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
+    "decomp/experiments/tnt-edit-window-20261120/proof.json",
     "decomp/experiments/tnt-file-helpers-20261119/proof.json",
     "decomp/experiments/tnt-file-primitives-20261119/proof.json",
     "decomp/experiments/tnt-glyph-layout-20261119/proof.json",
@@ -228937,6 +228939,25 @@
     {
       "indexed_ranges": [
         [
+          9292172,
+          9292306
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-edit-window-20261120/proof.json",
+        "recovered/project.json:set504"
+      ],
+      "ranges": [
+        [
+          9292172,
+          9292306
+        ]
+      ],
+      "va": 9292172
+    },
+    {
+      "indexed_ranges": [
+        [
           9292324,
           9292374
         ]
@@ -229107,6 +229128,25 @@
         ]
       ],
       "va": 9293184
+    },
+    {
+      "indexed_ranges": [
+        [
+          9293400,
+          9293406
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/tnt-edit-window-20261120/proof.json",
+        "recovered/project.json:set504"
+      ],
+      "ranges": [
+        [
+          9293400,
+          9293406
+        ]
+      ],
+      "va": 9293400
     },
     {
       "indexed_ranges": [
@@ -234954,11 +234994,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.60166258627052,
-    "full_proved_bytes": 1277286,
-    "indexed_bytes": 1186964,
+    "byte_percentage": 39.6063335221726,
+    "full_proved_bytes": 1277426,
+    "indexed_bytes": 1187104,
     "outside_index_bytes": 90322,
-    "unique_bodies": 12593,
-    "unique_indexed_bodies": 11585
+    "unique_bodies": 12595,
+    "unique_indexed_bodies": 11587
   }
 }

@@ -1,0 +1,96 @@
+{
+  "bodies": [
+    {
+      "compiled_va": 4695164,
+      "declaration": "procedure TntCustomEdit_CreateWindowHandle(Edit: TCustomEdit; const Params: TCreateParams);",
+      "native_bound": 9292306,
+      "native_chunks": [
+        {
+          "end": 9292306,
+          "start": 9292172
+        }
+      ],
+      "native_names": [
+        "TntStdCtrls.sub_008DC98C"
+      ],
+      "native_sha256": "a8f9ebad322403af15457ad66486185a8518739aa8be566d2a40a1b463ed3026",
+      "open_bindings": [
+        {
+          "compiled": 4752852,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9424352,
+          "native_names": [],
+          "offset": 12
+        },
+        {
+          "compiled": 4751844,
+          "compiled_names": [],
+          "kind": "image_memory",
+          "native": 9419956,
+          "native_names": [],
+          "offset": 23
+        },
+        {
+          "compiled": 4695304,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9292312,
+          "native_names": [],
+          "offset": 64
+        },
+        {
+          "compiled": 4726084,
+          "compiled_names": [
+            "tntcontrols.createunicodehandle"
+          ],
+          "kind": "relative_branch",
+          "native": 9321096,
+          "native_names": [
+            "TntControls.sub_008E3A88"
+          ],
+          "offset": 71
+        },
+        {
+          "compiled": 4695304,
+          "compiled_names": [],
+          "kind": "image_immediate",
+          "native": 9292312,
+          "native_names": [],
+          "offset": 113
+        },
+        {
+          "compiled": 4726084,
+          "compiled_names": [
+            "tntcontrols.createunicodehandle"
+          ],
+          "kind": "relative_branch",
+          "native": 9321096,
+          "native_names": [
+            "TntControls.sub_008E3A88"
+          ],
+          "offset": 120
+        }
+      ],
+      "size": 134,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TntCustomEdit_CreateWindowHandle",
+      "va": 9292172
+    },
+    {
+      "declaration": "procedure TTntCustomEdit.CreateWindowHandle(const Params: TCreateParams);",
+      "native_bound": 9293406,
+      "native_chunks": [
+        {
+          "end": 9293406,
+          "start": 9293400
+        }
+      ],
+      "native_sha256": "6ea4f7482f6dec40b60e7231659666ad01ad53dba1f068dc0aada614aca69d0f",
+      "size": 6,
+      "source_path": "pascal-fast-tnt-112/TntStdCtrls.pas",
+      "symbol": "TntStdCtrls.TTntCustomEdit.CreateWindowHandle",
+      "va": 9293400
+    }
+  ]
+}
