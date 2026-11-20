@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+20 ноября 2026. SynEdit font selection and registry dispatch Установлено **1 348 714 / 5 768 048 байт всего EXE (23,382503058%)**. В ledger 13 331 тел и 1 353 536 доказанных байтов Pascal, из них 137 344 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/README.md).
+
 20 ноября 2026. Direct Delphi RTL properties Установлено **1 348 161 / 5 768 048 байт всего EXE (23,372915759%)**. В ledger 13 325 тел и 1 352 983 доказанных байтов Pascal, из них 137 108 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-rtl-properties-20261120/README.md).
 
 20 ноября 2026. Приняты методы Delphi из Contnrs, ToolWin, Registry, Clipbrd и SyncObjs Установлено **1 347 758 / 5 768 048 байт всего EXE (23,365928994%)**. В ledger 13 316 тел и 1 352 580 доказанных байтов Pascal, из них 136 840 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-support-units-20261120/README.md).

@@ -352,6 +352,7 @@
     "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json": "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/verify.py",
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json": "decomp/experiments/synedit-font-and-highlighter-data-20261120/verify.py",
+    "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json": "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/verify.py",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json": "decomp/experiments/synedit-keyboard-and-drag-events-20261120/verify.py",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json": "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/verify.py",
     "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json": "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/verify.py",
@@ -961,6 +962,7 @@
     "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
     "decomp/experiments/synedit-editing-20261115/proof.json",
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+    "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
     "decomp/experiments/synedit-keyboard-and-drag-events-20261120/proof.json",
     "decomp/experiments/synedit-keystroke-streams-and-undo-20261120/proof.json",
     "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
@@ -226947,6 +226949,44 @@
     {
       "indexed_ranges": [
         [
+          9046464,
+          9046534
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+        "recovered/project.json:set597"
+      ],
+      "ranges": [
+        [
+          9046464,
+          9046534
+        ]
+      ],
+      "va": 9046464
+    },
+    {
+      "indexed_ranges": [
+        [
+          9046536,
+          9046610
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+        "recovered/project.json:set597"
+      ],
+      "ranges": [
+        [
+          9046536,
+          9046610
+        ]
+      ],
+      "va": 9046536
+    },
+    {
+      "indexed_ranges": [
+        [
           9046612,
           9046661
         ]
@@ -226962,6 +227002,25 @@
         ]
       ],
       "va": 9046612
+    },
+    {
+      "indexed_ranges": [
+        [
+          9046664,
+          9046722
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+        "recovered/project.json:set597"
+      ],
+      "ranges": [
+        [
+          9046664,
+          9046722
+        ]
+      ],
+      "va": 9046664
     },
     {
       "indexed_ranges": [],
@@ -227163,6 +227222,25 @@
       "va": 9047288
     },
     {
+      "indexed_ranges": [
+        [
+          9047344,
+          9047459
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+        "recovered/project.json:set597"
+      ],
+      "ranges": [
+        [
+          9047344,
+          9047459
+        ]
+      ],
+      "va": 9047344
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
@@ -227297,6 +227375,20 @@
         ]
       ],
       "va": 9048060
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+        "recovered/project.json:set597"
+      ],
+      "ranges": [
+        [
+          9048064,
+          9048167
+        ]
+      ],
+      "va": 9048064
     },
     {
       "indexed_ranges": [],
@@ -227693,6 +227785,20 @@
         ]
       ],
       "va": 9051116
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+        "recovered/project.json:set597"
+      ],
+      "ranges": [
+        [
+          9052580,
+          9052713
+        ]
+      ],
+      "va": 9052580
     },
     {
       "indexed_ranges": [
@@ -246700,11 +246806,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.56624421387815,
-    "full_proved_bytes": 1352983,
-    "indexed_bytes": 1215875,
-    "outside_index_bytes": 137108,
-    "unique_bodies": 13325,
-    "unique_indexed_bodies": 11837
+    "byte_percentage": 40.57682054731358,
+    "full_proved_bytes": 1353536,
+    "indexed_bytes": 1216192,
+    "outside_index_bytes": 137344,
+    "unique_bodies": 13331,
+    "unique_indexed_bodies": 11841
   }
 }
