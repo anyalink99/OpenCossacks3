@@ -1,0 +1,814 @@
+{
+  "pascal-fast-vcl-120": {
+    "checked": 13,
+    "failures": [
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.tcustomwinsocket.listen"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4610532,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "scktcomp.tcustomwinsocket.listen",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 5945444
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.tcustomwinsocket.open"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4610796,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "scktcomp.tcustomwinsocket.open",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 5945708
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.checksocketresult"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4608040,
+            "detail": "relocation-masked bytes differ",
+            "name": "scktcomp.checksocketresult",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 5942672
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.tserverclientthread.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4615300,
+            "detail": "unresolved_address_identity: 00429958 -> 0043c480 (image_memory)",
+            "fields": [
+              [
+                32,
+                "image_memory",
+                4364632,
+                4441216,
+                null
+              ]
+            ],
+            "name": "scktcomp.tserverclientthread.create",
+            "native_top": 5950684,
+            "size": 117,
+            "why": "open_address"
+          }
+        ],
+        "va": 5950564
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.tserveracceptthread.create"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4615204,
+            "detail": "constructor_prologue",
+            "name": "scktcomp.tserveracceptthread.create",
+            "why": "finally_boundary"
+          }
+        ],
+        "va": 5950468
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "winsock.fd_set"
+        ],
+        "tries": [],
+        "va": 5910320
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "winsock.fd_zero"
+        ],
+        "tries": [],
+        "va": 5910336
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "winsock.finalization"
+        ],
+        "tries": [],
+        "va": 5910568
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.tcustomwinsocket.wndproc"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4612320,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "scktcomp.tcustomwinsocket.wndproc",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 5947556
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.tserverclientthread.execute"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4615864,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "scktcomp.tserverclientthread.execute",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 5951128
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.tcustomsocket.event"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4616824,
+            "detail": "regex62_indirect_jump_or_call | graph_indirect_control_flow",
+            "name": "scktcomp.tcustomsocket.event",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 5952104
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "scktcomp.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4618908,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "scktcomp.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 5953436
+      }
+    ],
+    "passed": [
+      {
+        "size": 279,
+        "symbol": "ScktComp.TServerWinSocket.Disconnect",
+        "va": 5949332
+      }
+    ]
+  },
+  "pascal-fast-vcl-129": {
+    "checked": 6,
+    "failures": [],
+    "passed": [
+      {
+        "size": 156,
+        "symbol": "Menus.TMenu.Create",
+        "va": 4736664
+      },
+      {
+        "size": 121,
+        "symbol": "Menus.TMenuItem.Create",
+        "va": 4723476
+      },
+      {
+        "size": 132,
+        "symbol": "HelpIntfs.RegisterViewer",
+        "va": 4436876
+      },
+      {
+        "size": 116,
+        "symbol": "Menus.TPopupMenu.Create",
+        "va": 4741960
+      },
+      {
+        "size": 39,
+        "symbol": "Menus.UpdateItem",
+        "va": 4734320
+      },
+      {
+        "size": 39,
+        "symbol": "Menus.UpdateItem",
+        "va": 4736936
+      }
+    ]
+  },
+  "pascal-imagelist-construction": {
+    "checked": 1,
+    "failures": [],
+    "passed": [
+      {
+        "size": 468,
+        "symbol": "ImgList.TCustomImageList.DoDraw",
+        "va": 4713180
+      }
+    ]
+  },
+  "pascal-variant-source-probe-20261121": {
+    "checked": 27,
+    "failures": [
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartowstr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4285960,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "c3stockvariants._vartowstr",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4315276
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartolstr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4284128,
+            "detail": "regex62_indirect_jump_or_call | graph_segment_or_seh_reference",
+            "name": "c3stockvariants._vartolstr",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4313452
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.vararraycopyforeach"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4270656,
+            "detail": "458/479",
+            "name": "c3stockvariants.vararraycopyforeach",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4299928
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartosingle"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4280044,
+            "detail": "regex62_finally_thunk | graph_indirect_control_flow",
+            "name": "c3stockvariants._vartosingle",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4309368
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartointf"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4287456,
+            "detail": "unresolved_address_identity: 0041953c -> 008f2fc4 (image_memory)",
+            "fields": [
+              [
+                63,
+                "image_memory",
+                4298044,
+                9383876,
+                null
+              ],
+              [
+                79,
+                "relative_branch",
+                4268468,
+                4297396,
+                "C3StockVariants.VarCastError"
+              ],
+              [
+                123,
+                "relative_branch",
+                4287336,
+                4316640,
+                "C3StockVariants.AnyToIntf"
+              ],
+              [
+                135,
+                "relative_branch",
+                4293412,
+                4327364,
+                "C3StockVariants.FindCustomVariantType"
+              ],
+              [
+                153,
+                "image_immediate",
+                4287644,
+                4316948,
+                null
+              ],
+              [
+                177,
+                "relative_branch",
+                4268468,
+                4297396,
+                "C3StockVariants.VarCastError"
+              ]
+            ],
+            "name": "c3stockvariants._vartointf",
+            "native_top": 4316964,
+            "size": 185,
+            "why": "open_address"
+          }
+        ],
+        "va": 4316760
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.findcustomvarianttype"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4293412,
+            "detail": "184/231",
+            "name": "c3stockvariants.findcustomvarianttype",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4327548
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.vartowstrcustom"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4285760,
+            "detail": "unresolved_address_identity: 00418324 -> 004207c4 (relative_branch)",
+            "fields": [
+              [
+                49,
+                "relative_branch",
+                4293412,
+                4327364,
+                "C3StockVariants.FindCustomVariantType"
+              ],
+              [
+                150,
+                "relative_branch",
+                4270488,
+                4299500,
+                "C3StockVariants._VarClear"
+              ]
+            ],
+            "name": "c3stockvariants.vartowstrcustom",
+            "native_top": 4315276,
+            "size": 199,
+            "why": "open_address"
+          }
+        ],
+        "va": 4315076
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartosmallint"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4275024,
+            "detail": "regex62_finally_thunk | graph_indirect_control_flow",
+            "name": "c3stockvariants._vartosmallint",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4304308
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartolongword"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4275488,
+            "detail": "regex62_finally_thunk | graph_indirect_control_flow",
+            "name": "c3stockvariants._vartolongword",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4304772
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartoshortint"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4274680,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "c3stockvariants._vartoshortint",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4303964
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartobyte"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4274856,
+            "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+            "name": "c3stockvariants._vartobyte",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4304140
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.vartolstrcustom"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4283996,
+            "detail": "unresolved_address_identity: 00418324 -> 004207c4 (relative_branch)",
+            "fields": [
+              [
+                30,
+                "relative_branch",
+                4293412,
+                4327364,
+                "C3StockVariants.FindCustomVariantType"
+              ],
+              [
+                112,
+                "relative_branch",
+                4270488,
+                4299500,
+                "C3StockVariants._VarClear"
+              ]
+            ],
+            "name": "c3stockvariants.vartolstrcustom",
+            "native_top": 4313452,
+            "size": 132,
+            "why": "open_address"
+          }
+        ],
+        "va": 4313320
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.varisclear"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4289252,
+            "detail": "unresolved_address_identity: 00418324 -> 004207c4 (relative_branch)",
+            "fields": [
+              [
+                82,
+                "relative_branch",
+                4293412,
+                4327364,
+                "C3StockVariants.FindCustomVariantType"
+              ]
+            ],
+            "name": "c3stockvariants.varisclear",
+            "native_top": 4326380,
+            "size": 113,
+            "why": "open_address"
+          }
+        ],
+        "va": 4326264
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._vartoword"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4275272,
+            "detail": "regex62_finally_thunk | graph_indirect_control_flow",
+            "name": "c3stockvariants._vartoword",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4304556
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._varcopy"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4271296,
+            "detail": "unresolved_address_identity: 0041291c -> 00419a70 (relative_branch)",
+            "fields": [
+              [
+                27,
+                "relative_branch",
+                4270364,
+                4299376,
+                "C3StockVariants.VarClearDeep"
+              ],
+              [
+                60,
+                "relative_branch",
+                4271124,
+                4300416,
+                "C3StockVariants.VarCopyDeep"
+              ]
+            ],
+            "name": "c3stockvariants._varcopy",
+            "native_top": 4300656,
+            "size": 67,
+            "why": "open_address"
+          }
+        ],
+        "va": 4300588
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._varaddref"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4288464,
+            "detail": "Implementation includes ASM or external code",
+            "name": "c3stockvariants._varaddref",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4325476
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.findvardata"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4289224,
+            "detail": "13/27",
+            "name": "c3stockvariants.findvardata",
+            "why": "code_mismatch"
+          }
+        ],
+        "va": 4326236
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants._varclr"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4270508,
+            "detail": "Implementation includes ASM or external code",
+            "name": "c3stockvariants._varclr",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4299520
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.handleconversionexception"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4269608,
+            "detail": "unresolved_address_identity: 004058a0 -> 0040b26c (image_memory)",
+            "fields": [
+              [
+                13,
+                "image_memory",
+                4216992,
+                4239980,
+                null
+              ],
+              [
+                36,
+                "relative_branch",
+                4269556,
+                4298568,
+                "C3StockVariants.VarResultCheck"
+              ],
+              [
+                50,
+                "image_memory",
+                4217436,
+                4240424,
+                null
+              ],
+              [
+                73,
+                "relative_branch",
+                4269556,
+                4298568,
+                "C3StockVariants.VarResultCheck"
+              ],
+              [
+                86,
+                "image_memory",
+                4217796,
+                4240784,
+                null
+              ],
+              [
+                109,
+                "relative_branch",
+                4269556,
+                4298568,
+                "C3StockVariants.VarResultCheck"
+              ]
+            ],
+            "name": "c3stockvariants.handleconversionexception",
+            "native_top": 4298752,
+            "size": 132,
+            "why": "open_address"
+          }
+        ],
+        "va": 4298620
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.tcustomvarianttype.casttoole"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4291488,
+            "detail": "unresolved_address_identity: 00417c88 -> 00420744 (relative_branch)",
+            "fields": [
+              [
+                47,
+                "relative_branch",
+                4291720,
+                4327236,
+                "C3StockVariants.TCustomVariantType.RaiseCastError"
+              ]
+            ],
+            "name": "c3stockvariants.tcustomvarianttype.casttoole",
+            "native_top": 4327064,
+            "size": 57,
+            "why": "open_address"
+          }
+        ],
+        "va": 4327004
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.tcustomvarianttype.destroy"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4291548,
+            "detail": "unresolved_address_identity: 0041a860 -> 008ffce4 (image_immediate)",
+            "fields": [
+              [
+                18,
+                "image_immediate",
+                4302944,
+                9436388,
+                null
+              ],
+              [
+                58,
+                "image_memory",
+                4302940,
+                9436384,
+                null
+              ],
+              [
+                64,
+                "image_memory",
+                4298056,
+                9383916,
+                null
+              ],
+              [
+                89,
+                "image_immediate",
+                4302944,
+                9436388,
+                null
+              ]
+            ],
+            "name": "c3stockvariants.tcustomvarianttype.destroy",
+            "native_top": 4327204,
+            "size": 138,
+            "why": "open_address"
+          }
+        ],
+        "va": 4327064
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.tcustomvarianttype._release"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4291832,
+            "detail": "Empty or constant scaffold",
+            "name": "c3stockvariants.tcustomvarianttype._release",
+            "why": "source_excluded"
+          }
+        ],
+        "va": 4327312
+      },
+      {
+        "ambiguous": false,
+        "names": [
+          "c3stockvariants.finalization"
+        ],
+        "tries": [
+          {
+            "compiled_va": 4293596,
+            "detail": "MAP does not identify one full declaration and lexical parent",
+            "name": "c3stockvariants.finalization",
+            "why": "ambiguous_symbol"
+          }
+        ],
+        "va": 4327940
+      }
+    ],
+    "passed": [
+      {
+        "size": 119,
+        "symbol": "C3StockVariants.VarSameValue",
+        "va": 4326380
+      },
+      {
+        "size": 47,
+        "symbol": "C3StockVariants.InBounds",
+        "va": 4299788
+      },
+      {
+        "size": 6,
+        "symbol": "C3StockVariants.VarCopyCopyProc",
+        "va": 4300408
+      },
+      {
+        "size": 38,
+        "symbol": "C3StockVariants.TCustomVariantType.QueryInterface",
+        "va": 4327324
+      }
+    ]
+  },
+  "pascal-vcl-142": {
+    "checked": 1,
+    "failures": [],
+    "passed": [
+      {
+        "size": 629,
+        "symbol": "ExtDlgs.TOpenPictureDialog.PreviewClick",
+        "va": 4495844
+      }
+    ]
+  }
+}
