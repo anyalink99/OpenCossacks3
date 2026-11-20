@@ -55,6 +55,7 @@
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json": "decomp/experiments/comctrls-toolbar-message-hook-20261119/verify.py",
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json": "decomp/experiments/commctrl-listview-methods-20261118/verify.py",
     "decomp/experiments/comobj-activation-and-id-20261120/proof.json": "decomp/experiments/comobj-activation-and-id-20261120/verify.py",
+    "decomp/experiments/comobj-automation-dispatch-20261120/proof.json": "decomp/experiments/comobj-automation-dispatch-20261120/verify.py",
     "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json": "decomp/experiments/comobj-hresult-and-progid-20261120/verify.py",
     "decomp/experiments/comobj-loader-and-exceptions-20261120/proof.json": "decomp/experiments/comobj-loader-and-exceptions-20261120/verify.py",
     "decomp/experiments/comobj-remote-activation-20261120/proof.json": "decomp/experiments/comobj-remote-activation-20261120/verify.py",
@@ -622,6 +623,7 @@
     "decomp/experiments/comctrls-toolbar-message-hook-20261119/proof.json",
     "decomp/experiments/commctrl-listview-methods-20261118/proof.json",
     "decomp/experiments/comobj-activation-and-id-20261120/proof.json",
+    "decomp/experiments/comobj-automation-dispatch-20261120/proof.json",
     "decomp/experiments/comobj-hresult-and-progid-20261120/proof.json",
     "decomp/experiments/comobj-loader-and-exceptions-20261120/proof.json",
     "decomp/experiments/comobj-remote-activation-20261120/proof.json",
@@ -107903,6 +107905,120 @@
         ]
       ],
       "va": 6318388
+    },
+    {
+      "indexed_ranges": [
+        [
+          6318904,
+          6319688
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-automation-dispatch-20261120/proof.json",
+        "recovered/project.json:set555"
+      ],
+      "ranges": [
+        [
+          6318904,
+          6319739
+        ]
+      ],
+      "va": 6318904
+    },
+    {
+      "indexed_ranges": [
+        [
+          6319740,
+          6319792
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-automation-dispatch-20261120/proof.json",
+        "recovered/project.json:set555"
+      ],
+      "ranges": [
+        [
+          6319740,
+          6319792
+        ]
+      ],
+      "va": 6319740
+    },
+    {
+      "indexed_ranges": [
+        [
+          6320016,
+          6320040
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-automation-dispatch-20261120/proof.json",
+        "recovered/project.json:set555"
+      ],
+      "ranges": [
+        [
+          6320016,
+          6320040
+        ]
+      ],
+      "va": 6320016
+    },
+    {
+      "indexed_ranges": [
+        [
+          6320040,
+          6320196
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-automation-dispatch-20261120/proof.json",
+        "recovered/project.json:set555"
+      ],
+      "ranges": [
+        [
+          6320040,
+          6320196
+        ]
+      ],
+      "va": 6320040
+    },
+    {
+      "indexed_ranges": [
+        [
+          6320408,
+          6320418
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-automation-dispatch-20261120/proof.json",
+        "recovered/project.json:set555"
+      ],
+      "ranges": [
+        [
+          6320408,
+          6320418
+        ]
+      ],
+      "va": 6320408
+    },
+    {
+      "indexed_ranges": [
+        [
+          6320420,
+          6320433
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/comobj-automation-dispatch-20261120/proof.json",
+        "recovered/project.json:set555"
+      ],
+      "ranges": [
+        [
+          6320420,
+          6320433
+        ]
+      ],
+      "va": 6320420
     },
     {
       "indexed_ranges": [],
@@ -239765,11 +239881,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.907241885750246,
-    "full_proved_bytes": 1313146,
-    "indexed_bytes": 1196123,
-    "outside_index_bytes": 117023,
-    "unique_bodies": 12909,
-    "unique_indexed_bodies": 11642
+    "byte_percentage": 39.94190690290926,
+    "full_proved_bytes": 1314236,
+    "indexed_bytes": 1197162,
+    "outside_index_bytes": 117074,
+    "unique_bodies": 12915,
+    "unique_indexed_bodies": 11648
   }
 }
