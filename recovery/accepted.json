@@ -254,6 +254,7 @@
     "decomp/experiments/official-vcl-142/proof.json": "decomp/experiments/official-vcl-142/verify.py",
     "decomp/experiments/opengl-loader-57/edit-demo.json": "decomp/experiments/opengl-loader-57/edit_demo.py",
     "decomp/experiments/opengl-loader-57/proof.json": "decomp/experiments/opengl-loader-57/verify.py",
+    "decomp/experiments/opengl-shader-attribute-20261121/proof.json": "decomp/experiments/opengl-shader-attribute-20261121/verify.py",
     "decomp/experiments/opengl-texcoord-modes-20261121/proof.json": "decomp/experiments/opengl-texcoord-modes-20261121/verify.py",
     "decomp/experiments/project-options-66/edit-demo.json": "decomp/experiments/project-options-66/edit_demo.py",
     "decomp/experiments/project-options-66/proof.json": "decomp/experiments/project-options-66/verify.py",
@@ -900,6 +901,7 @@
     "decomp/experiments/official-vcl-142/proof.json",
     "decomp/experiments/opengl-loader-57/edit-demo.json",
     "decomp/experiments/opengl-loader-57/proof.json",
+    "decomp/experiments/opengl-shader-attribute-20261121/proof.json",
     "decomp/experiments/opengl-texcoord-modes-20261121/proof.json",
     "decomp/experiments/project-options-66/edit-demo.json",
     "decomp/experiments/project-options-66/proof.json",
@@ -69732,6 +69734,25 @@
         ]
       ],
       "va": 4984552
+    },
+    {
+      "indexed_ranges": [
+        [
+          4984604,
+          4984634
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/opengl-shader-attribute-20261121/proof.json",
+        "recovered/project.json:set634"
+      ],
+      "ranges": [
+        [
+          4984604,
+          4984634
+        ]
+      ],
+      "va": 4984604
     },
     {
       "indexed_ranges": [
@@ -250418,11 +250439,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.86408310529157,
-    "full_proved_bytes": 1370095,
-    "indexed_bytes": 1224802,
+    "byte_percentage": 40.86508402012773,
+    "full_proved_bytes": 1370125,
+    "indexed_bytes": 1224832,
     "outside_index_bytes": 145293,
-    "unique_bodies": 13548,
-    "unique_indexed_bodies": 11939
+    "unique_bodies": 13549,
+    "unique_indexed_bodies": 11940
   }
 }

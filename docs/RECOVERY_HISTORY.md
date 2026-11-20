@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлено Pascal-тело GetAttribLocation со сверкой опубликованного ABI драйвера. [Доказательства](../decomp/experiments/opengl-shader-attribute-20261121/README.md).
+
 21 ноября 2026. Добавлены три Pascal-тела привязки текстурных координат и проверки слотов OpenGL. [Доказательства](../decomp/experiments/opengl-texcoord-modes-20261121/README.md).
 
 21 ноября 2026. Добавлено Pascal-тело CreateBitmapFromInternalList с проверенным владельцем кэша. [Доказательства](../decomp/experiments/synedit-internal-bitmap-20261121/README.md).
