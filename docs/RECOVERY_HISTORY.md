@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. SynEdit Pascal highlighter keyword dispatch and immutable strings [Доказательства](../decomp/experiments/synedit-pascal-keyword-dispatch-20261120/README.md).
+
 20 ноября 2026. TNT caption and hint dispatch [Доказательства](../decomp/experiments/tnt-action-property-setters-20261120/README.md).
 
 20 ноября 2026. Stock RTL resource reader, writer context and cached locale [Доказательства](../decomp/experiments/delphi-stock-rtl-resources-20261120/README.md).

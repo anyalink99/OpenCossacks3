@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+20 ноября 2026. SynEdit Pascal keyword recognition Установлено **1 353 221 / 5 768 048 байт всего EXE (23,460640411%)**. В ledger 13 423 тел и 1 358 043 доказанных байтов Pascal, из них 140 292 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/synedit-pascal-keyword-dispatch-20261120/README.md).
+
 20 ноября 2026. TNT WideString action property writes Установлено **1 350 367 / 5 768 048 байт всего EXE (23,411160933%)**. В ledger 13 353 тел и 1 355 189 доказанных байтов Pascal, из них 137 438 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/tnt-action-property-setters-20261120/README.md).
 
 20 ноября 2026. RTL resource callbacks and time formatting Установлено **1 350 349 / 5 768 048 байт всего EXE (23,410848869%)**. В ledger 13 350 тел и 1 355 171 доказанных байтов Pascal, из них 137 438 вне индекса. Полный checkpoint и проверка поведения ожидаются. [Доказательства](decomp/experiments/delphi-stock-rtl-resources-20261120/README.md).
