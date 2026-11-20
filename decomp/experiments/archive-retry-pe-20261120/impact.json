@@ -1,0 +1,349 @@
+[
+  {
+    "family": 0,
+    "receipt": "853241ed969c3040c5854b113708e3845cd7fd8947a9445a19860055cf9d5458",
+    "previous_attempts": 13,
+    "prepared_attempts": 6,
+    "before": {
+      "Controls.DoDragOver": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+      },
+      "Controls.GetDropCtl": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+      },
+      "Controls.DragInit": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+      },
+      "Controls.CheckUndock": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+      },
+      "Controls.CancelDrag": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+      },
+      "Controls.TControl.SendDockNotification": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b94 -> 00900090 (image_memory)"
+      }
+    },
+    "after": {
+      "Controls.DoDragOver": {
+        "passed": true,
+        "sha256": "92244e671d7985aab3d13d76a9b945567fd30a88cb0bc7b1f6eab29923fc6b6b"
+      },
+      "Controls.GetDropCtl": {
+        "passed": true,
+        "sha256": "5f30cd6b2a5d5f45db8b47e86e229a7e59a47bef5dc787b5ea7d9b71616f6020"
+      },
+      "Controls.DragInit": {
+        "passed": true,
+        "sha256": "99c6dd8d4838dda630052705a6c44e5d5a1fc785c31c816c023b29db5a4f3595"
+      },
+      "Controls.CheckUndock": {
+        "passed": true,
+        "sha256": "58cd48beb7c4de22994fd0f7eb0d0f8997d58cfe0dbd8a9becef4fe1b670dfec"
+      },
+      "Controls.CancelDrag": {
+        "passed": true,
+        "sha256": "f1277a71d5bfaa9a649e14f8a3c0d06b3d75e2b827abe1e2fd000725765ae9bf"
+      },
+      "Controls.TControl.SendDockNotification": {
+        "passed": true,
+        "sha256": "be8a469f6e697973012243c09f8bb749313d0a7d06d93144653eecf900d290b6"
+      }
+    },
+    "delta": {
+      "newly_passing": [
+        "Controls.DoDragOver",
+        "Controls.GetDropCtl",
+        "Controls.DragInit",
+        "Controls.CheckUndock",
+        "Controls.CancelDrag",
+        "Controls.TControl.SendDockNotification"
+      ]
+    },
+    "shared_substitutions": [
+      {
+        "binding": 5008276,
+        "candidate": 9437328,
+        "delta": {
+          "lost": [
+            "Controls.DoDragOver",
+            "Controls.GetDropCtl",
+            "Controls.DragInit",
+            "Controls.CheckUndock",
+            "Controls.CancelDrag",
+            "Controls.TControl.SendDockNotification"
+          ]
+        }
+      },
+      {
+        "binding": 5008304,
+        "candidate": 9437356,
+        "delta": {
+          "retained": [
+            "Controls.DoDragOver",
+            "Controls.GetDropCtl",
+            "Controls.CancelDrag",
+            "Controls.TControl.SendDockNotification"
+          ],
+          "lost": [
+            "Controls.DragInit",
+            "Controls.CheckUndock"
+          ]
+        }
+      },
+      {
+        "binding": 5008272,
+        "candidate": 9437324,
+        "delta": {
+          "retained": [
+            "Controls.DoDragOver",
+            "Controls.GetDropCtl",
+            "Controls.DragInit",
+            "Controls.TControl.SendDockNotification"
+          ],
+          "lost": [
+            "Controls.CheckUndock",
+            "Controls.CancelDrag"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "family": 1,
+    "receipt": "d363ca9ba02e0036849336c774b129c086e7bf8d1ec874fbee3aaa624f4bd61e",
+    "previous_attempts": 5,
+    "prepared_attempts": 2,
+    "before": {
+      "Controls.DragMessage": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6bb0 -> 009000ac (image_memory)"
+      },
+      "Controls.DragTo": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6bb0 -> 009000ac (image_memory)"
+      }
+    },
+    "after": {
+      "Controls.DragMessage": {
+        "passed": true,
+        "sha256": "3b81d5531155019bcf2cd2ff3ce4400b8fccf28d797972bcca1d9ef33330b652"
+      },
+      "Controls.DragTo": {
+        "passed": true,
+        "sha256": "c41b241267af3ffab8d41adfc7019d07567d6bfa8778a2096b30a6e777c25c58"
+      }
+    },
+    "delta": {
+      "newly_passing": [
+        "Controls.DragMessage",
+        "Controls.DragTo"
+      ]
+    },
+    "shared_substitutions": [
+      {
+        "binding": 5008304,
+        "candidate": 9437356,
+        "delta": {
+          "lost": [
+            "Controls.DragMessage",
+            "Controls.DragTo"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "family": 2,
+    "receipt": "5b306e11dadfd7b0a36962eca6e2909501635bad29c66c832a52861b2f4020f5",
+    "previous_attempts": 8,
+    "prepared_attempts": 3,
+    "before": {
+      "Controls.SetCaptureControl": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c52f8 -> 008f3f14 (image_memory)"
+      },
+      "Controls.TWinControl.IsControlMouseMsg": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c52f8 -> 008f3f14 (image_memory)"
+      },
+      "Controls.TGraphicControl.Destroy": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004035ec -> 00404954 (relative_branch)"
+      }
+    },
+    "after": {
+      "Controls.SetCaptureControl": {
+        "passed": true,
+        "sha256": "c8855e4fe193ccfe0aa5e861a81863f17d8a8100200780c7558ad49cd8efa8eb"
+      },
+      "Controls.TWinControl.IsControlMouseMsg": {
+        "passed": true,
+        "sha256": "dd30c4558226ba28ef390fb50950ad3007d57977080de184c21be2675cede4cf"
+      },
+      "Controls.TGraphicControl.Destroy": {
+        "passed": true,
+        "sha256": "56e3331c9440f7a2973714875f5c10ebc93a2c9c673fb282cce96193755eeae8"
+      }
+    },
+    "delta": {
+      "newly_passing": [
+        "Controls.SetCaptureControl",
+        "Controls.TWinControl.IsControlMouseMsg",
+        "Controls.TGraphicControl.Destroy"
+      ]
+    },
+    "shared_substitutions": [
+      {
+        "binding": 5001976,
+        "candidate": 9387796,
+        "delta": {
+          "lost": [
+            "Controls.SetCaptureControl",
+            "Controls.TWinControl.IsControlMouseMsg",
+            "Controls.TGraphicControl.Destroy"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "family": 3,
+    "receipt": "35e770886027f22b2b39077c8ccdaa7f61343c10526718ecd8cd7aa16274f1aa",
+    "previous_attempts": 8,
+    "prepared_attempts": 3,
+    "before": {
+      "Controls.TWinControl.CreateHandle": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b82 -> 0090007e (image_memory)"
+      },
+      "Controls.TWinControl.WMDestroy": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b82 -> 0090007e (image_memory)"
+      },
+      "Controls.DoneControls": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c5828 -> 008fc6ac (image_memory)"
+      }
+    },
+    "after": {
+      "Controls.TWinControl.CreateHandle": {
+        "passed": true,
+        "sha256": "7e67a10146e7d3233139a820c6a781ca2757ff760757f61c1b39fb549c3e2be3"
+      },
+      "Controls.TWinControl.WMDestroy": {
+        "passed": true,
+        "sha256": "89c01da68e4a1b5f462d46c93afbdfb91c3bde876de5dd5d5f44e6fa1d3c4d15"
+      },
+      "Controls.DoneControls": {
+        "passed": true,
+        "sha256": "b2d1034a6d69cb9b8104769f04a01ccf192e41f44d67899fcfb40022aff32ca6"
+      }
+    },
+    "delta": {
+      "newly_passing": [
+        "Controls.TWinControl.CreateHandle",
+        "Controls.TWinControl.WMDestroy",
+        "Controls.DoneControls"
+      ]
+    },
+    "shared_substitutions": [
+      {
+        "binding": 5008256,
+        "candidate": 9437308,
+        "delta": {
+          "lost": [
+            "Controls.TWinControl.CreateHandle",
+            "Controls.TWinControl.WMDestroy",
+            "Controls.DoneControls"
+          ]
+        }
+      },
+      {
+        "binding": 5008258,
+        "candidate": 9437310,
+        "delta": {
+          "lost": [
+            "Controls.TWinControl.CreateHandle",
+            "Controls.TWinControl.WMDestroy",
+            "Controls.DoneControls"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "family": 4,
+    "receipt": "648ad1a018d6c32009e770cc83eeaaf34370abc7e93870addfbac077dcaad924",
+    "previous_attempts": 4,
+    "prepared_attempts": 2,
+    "before": {
+      "ComCtrls.InitToolMenuKeyHooks": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b20 -> 00900000 (image_memory)"
+      },
+      "ComCtrls.ReleaseToolMenuKeyHooks": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c6b20 -> 00900000 (image_memory)"
+      }
+    },
+    "after": {
+      "ComCtrls.InitToolMenuKeyHooks": {
+        "passed": true,
+        "sha256": "af2e5d6171ac0c4eb4ed6920c06865f8a31ce17fecf4572aff0ba1934a780a9a"
+      },
+      "ComCtrls.ReleaseToolMenuKeyHooks": {
+        "passed": true,
+        "sha256": "b42388c2da846e18f6d647c8f646f0ef450cd3ce966570f4d0a35b1403cd9963"
+      }
+    },
+    "delta": {
+      "newly_passing": [
+        "ComCtrls.InitToolMenuKeyHooks",
+        "ComCtrls.ReleaseToolMenuKeyHooks"
+      ]
+    },
+    "shared_substitutions": [
+      {
+        "binding": 5008160,
+        "candidate": 9437184,
+        "delta": {
+          "lost": [
+            "ComCtrls.InitToolMenuKeyHooks",
+            "ComCtrls.ReleaseToolMenuKeyHooks"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "family": 5,
+    "receipt": "d81fe5b9caa57e3bc6810d6587b47d74262d5aa1963478626406fab5dc02604d",
+    "previous_attempts": 2,
+    "prepared_attempts": 1,
+    "before": {
+      "Forms.TCustomForm.SetWindowState": {
+        "passed": false,
+        "reason": "unresolved_address_identity: 004c5170 -> 008f3c80 (image_memory)"
+      }
+    },
+    "after": {
+      "Forms.TCustomForm.SetWindowState": {
+        "passed": true,
+        "sha256": "3dc1d80a53c9bd9280712c30cbecb97478c3226a21eefaeba26db9e4b031bd57"
+      }
+    },
+    "delta": {
+      "newly_passing": [
+        "Forms.TCustomForm.SetWindowState"
+      ]
+    },
+    "shared_substitutions": []
+  }
+]

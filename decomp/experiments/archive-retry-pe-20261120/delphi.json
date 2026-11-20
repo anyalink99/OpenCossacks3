@@ -1,0 +1,104 @@
+{
+  "base": "7eb82010d3e7226c116f75f1b3d5e1a51e97e13b",
+  "pinned_inputs": {
+    "bin/DCC32.EXE": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+    "bin/RLINK32.DLL": "833364ab71da405335820b3c1eb731c1791c863a79a8b05f15ccef04a3ad7267",
+    "lib/SYSTEM.DCU": "8109fa332fe3367406fe109b4ce440491f30da40e40c7453f5c9daec0857802a",
+    "lib/SYSINIT.DCU": "16bae9d413b059e4c624f8f0c3741befe2d490cc275482bbc469e1c5bcb8791f"
+  },
+  "flags": [
+    "-B",
+    "-Q",
+    "-GD",
+    "-U../lib",
+    "EvalPair.dpr"
+  ],
+  "forms": {
+    "direct": {
+      "compile_seconds": 0.0296366999973543,
+      "sha256": "de9a0857193379c89e0cff0665d62751e47fb9196e5ae506dac9ae77f2504688",
+      "runtime_exit": 0,
+      "instructions": [
+        {
+          "offset": 0,
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "offset": 1,
+          "bytes": "8bd8",
+          "text": "mov ebx, eax"
+        },
+        {
+          "offset": 3,
+          "bytes": "e8e0ffffff",
+          "text": "call 0x403344"
+        },
+        {
+          "offset": 8,
+          "bytes": "8bd3",
+          "text": "mov edx, ebx"
+        },
+        {
+          "offset": 10,
+          "bytes": "e8e5ffffff",
+          "text": "call 0x403350"
+        },
+        {
+          "offset": 15,
+          "bytes": "5b",
+          "text": "pop ebx"
+        },
+        {
+          "offset": 16,
+          "bytes": "c3",
+          "text": "ret"
+        }
+      ]
+    },
+    "temporary": {
+      "compile_seconds": 0.02395529999921564,
+      "sha256": "e4c0470900ae870c12967c9a86f7fd0ea70d6cdec0fc38279e23249f72b92829",
+      "runtime_exit": 0,
+      "instructions": [
+        {
+          "offset": 0,
+          "bytes": "53",
+          "text": "push ebx"
+        },
+        {
+          "offset": 1,
+          "bytes": "8bd8",
+          "text": "mov ebx, eax"
+        },
+        {
+          "offset": 3,
+          "bytes": "e8e0ffffff",
+          "text": "call 0x403344"
+        },
+        {
+          "offset": 8,
+          "bytes": "8bd3",
+          "text": "mov edx, ebx"
+        },
+        {
+          "offset": 10,
+          "bytes": "e8e5ffffff",
+          "text": "call 0x403350"
+        },
+        {
+          "offset": 15,
+          "bytes": "5b",
+          "text": "pop ebx"
+        },
+        {
+          "offset": 16,
+          "bytes": "c3",
+          "text": "ret"
+        }
+      ]
+    }
+  },
+  "first_differing_instruction": null,
+  "same_instructions": true
+}
