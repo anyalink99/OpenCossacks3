@@ -512,6 +512,7 @@
     "decomp/experiments/vcl-property-constants-20261119/proof.json": "decomp/experiments/vcl-property-constants-20261119/verify.py",
     "decomp/experiments/vcl-published-accessors-20261119/proof.json": "decomp/experiments/vcl-published-accessors-20261119/verify.py",
     "decomp/experiments/vcl-registry-data-contract-20261119/proof.json": "decomp/experiments/vcl-registry-data-contract-20261119/verify.py",
+    "decomp/experiments/vcl-registry-key-enumeration-20261120/proof.json": "decomp/experiments/vcl-registry-key-enumeration-20261120/verify.py",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json": "decomp/experiments/vcl-resource-palette-controls-20261119/verify.py",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json": "decomp/experiments/vcl-retained-window-storage-20261119/verify.py",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json": "decomp/experiments/vcl-screen-alignment-core-20261118/verify.py",
@@ -1060,6 +1061,7 @@
     "decomp/experiments/vcl-property-constants-20261119/proof.json",
     "decomp/experiments/vcl-published-accessors-20261119/proof.json",
     "decomp/experiments/vcl-registry-data-contract-20261119/proof.json",
+    "decomp/experiments/vcl-registry-key-enumeration-20261120/proof.json",
     "decomp/experiments/vcl-resource-palette-controls-20261119/proof.json",
     "decomp/experiments/vcl-retained-window-storage-20261119/proof.json",
     "decomp/experiments/vcl-screen-alignment-core-20261118/proof.json",
@@ -21833,6 +21835,20 @@
       "va": 4497104
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-registry-key-enumeration-20261120/proof.json",
+        "recovered/project.json:set536"
+      ],
+      "ranges": [
+        [
+          4497272,
+          4497316
+        ]
+      ],
+      "va": 4497272
+    },
+    {
       "indexed_ranges": [
         [
           4497444,
@@ -21869,6 +21885,25 @@
         ]
       ],
       "va": 4498196
+    },
+    {
+      "indexed_ranges": [
+        [
+          4498300,
+          4498484
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/vcl-registry-key-enumeration-20261120/proof.json",
+        "recovered/project.json:set536"
+      ],
+      "ranges": [
+        [
+          4498300,
+          4498498
+        ]
+      ],
+      "va": 4498300
     },
     {
       "indexed_ranges": [
@@ -238311,11 +238346,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 39.82786933924273,
-    "full_proved_bytes": 1306652,
-    "indexed_bytes": 1193744,
-    "outside_index_bytes": 112908,
-    "unique_bodies": 12815,
-    "unique_indexed_bodies": 11622
+    "byte_percentage": 39.83400828357119,
+    "full_proved_bytes": 1306894,
+    "indexed_bytes": 1193928,
+    "outside_index_bytes": 112966,
+    "unique_bodies": 12817,
+    "unique_indexed_bodies": 11623
   }
 }

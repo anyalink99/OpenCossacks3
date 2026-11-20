@@ -1,5 +1,7 @@
 # История восстановления
 
+20 ноября 2026. Подключены перечисление вложенных ключей и освобождение TRegistry. [Доказательства](../decomp/experiments/vcl-registry-key-enumeration-20261120/README.md).
+
 20 ноября 2026. Подключены перетаскивание, порядок окон, курсоры и освобождение объектов VCL. [Доказательства](../decomp/experiments/vcl-drag-object-lifetime-20261120/README.md).
 
 20 ноября 2026. Подключены оконные стили, прозрачность, маршрутизация и удаление строки TMemo. [Доказательства](../decomp/experiments/vcl-standard-control-styles-20261120/README.md).
