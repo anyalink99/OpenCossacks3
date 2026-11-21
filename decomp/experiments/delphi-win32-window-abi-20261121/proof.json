@@ -1,0 +1,445 @@
+{
+  "accepted_count": 2,
+  "full_native_bytes": 172,
+  "functions": [
+    {
+      "bindings": {
+        "4203820": {
+          "contract": {
+            "code": "66a30c404000dbe2d92d0c404000c3",
+            "native": "66a324208f00dbe2d92d24208f00c3",
+            "native_sha256": "53fcefa4c94936c60d09ae403ed9d52906fc97db118afb902502e513fe2e292c",
+            "patches": [
+              {
+                "access_width": 2,
+                "compiled_target": 4210700,
+                "dependency": null,
+                "evidence": "typed_symbol_span_2",
+                "kind": "image_memory",
+                "literal_read": false,
+                "native_field_hex": "24208f00",
+                "native_target": 9379876,
+                "offset": 2,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 2,
+                "compiled_target": 4210700,
+                "dependency": null,
+                "evidence": "typed_symbol_span_2",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "24208f00",
+                "native_target": 9379876,
+                "offset": 10,
+                "relative": false,
+                "width": 4
+              }
+            ],
+            "size": 15
+          },
+          "kind": "pinned_Delphi_x87_control_word_ABI",
+          "symbol": "System.Set8087CW"
+        },
+        "4203836": {
+          "contract": {
+            "code": "6a00d93c2458c3",
+            "native": "6a00d93c2458c3",
+            "native_sha256": "6949fbf53a4f6dbea9b0445423465e2726cd8dbd38dbe9b4774071f526b91ced",
+            "patches": [],
+            "size": 7
+          },
+          "kind": "pinned_Delphi_x87_control_word_ABI",
+          "symbol": "System.Get8087CW"
+        },
+        "4207888": {
+          "kind": "same_import_thunk",
+          "library": "user32.dll",
+          "symbol": "CreateWindowExW"
+        }
+      },
+      "code": "558bec51535657894dfc8bfa8bf0e861efffff8bd88b4508508b450c508b4510508b4514508b4518508b451c508b4520508b4524508b4528508b45fc505756e804ffffff8bf08bc3e817efffff8bc65f5e5b595dc22400",
+      "compiled_sha256": "402d85a548586636fe6bcb8455678dcdef3e4d919f0557999846d6fad399f44d",
+      "compiled_va": 4208072,
+      "graph": {
+        "end": 4208159,
+        "entry": 4208072,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203836,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 64,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 73,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203820,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4208160
+      },
+      "indexed_bytes": 87,
+      "native": "558bec51535657894dfc8bfa8bf0e875a3ffff8bd88b4508508b450c508b4510508b4514508b4518508b451c508b4520508b4524508b4528508b45fc505756e85cffffff8bf08bc3e82ba3ffff8bc65f5e5b595dc22400",
+      "native_chunks": [
+        {
+          "end": 4231371,
+          "start": 4231284
+        }
+      ],
+      "native_graph": {
+        "end": 4231371,
+        "entry": 4231284,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207612,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 64,
+            "read_width": 0,
+            "relative": true,
+            "target": 4231188,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 73,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207596,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4231372
+      },
+      "native_sha256": "c97b70e044c3381309e3bbb3309367753260e8358ecf9acc46c49cc9c9145ee8",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "kind": "exact_retained_TntWinControl_unicode_window_call",
+        "native_sha256": "dd2a86abb64c3ce5b520049771f4d4c799c56124e2ac5b9ddf475133d85939be",
+        "operand": 324,
+        "parent": 9321096,
+        "proof": "decomp/experiments/tnt-unicode-window-20261119/proof.json"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4203836,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "75a3ffff",
+          "native_target": 4207612,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5cffffff",
+          "native_target": 4231188,
+          "offset": 64,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4203820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2ba3ffff",
+          "native_target": 4207596,
+          "offset": 73,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 87,
+      "source": {
+        "declaration": "function CreateWindowExW(dwExStyle: DWORD; lpClassName: PWideChar; lpWindowName: PWideChar; dwStyle: DWORD; X, Y, nWidth, nHeight: Integer; hWndParent: HWND; hMenu: HMENU; hInstance: HINST; lpParam: Pointer): HWND;",
+        "end_line": 30939,
+        "file": "Windows.pas",
+        "first_line": 30927,
+        "map_lines": [
+          30932,
+          30933,
+          30934,
+          30936,
+          30937
+        ],
+        "parent": null,
+        "path": "pascal-win32-value-helpers/Windows.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Windows.CreateWindowExW",
+      "va": 4231284
+    },
+    {
+      "bindings": {
+        "4203820": {
+          "contract": {
+            "code": "66a30c404000dbe2d92d0c404000c3",
+            "native": "66a324208f00dbe2d92d24208f00c3",
+            "native_sha256": "53fcefa4c94936c60d09ae403ed9d52906fc97db118afb902502e513fe2e292c",
+            "patches": [
+              {
+                "access_width": 2,
+                "compiled_target": 4210700,
+                "dependency": null,
+                "evidence": "typed_symbol_span_2",
+                "kind": "image_memory",
+                "literal_read": false,
+                "native_field_hex": "24208f00",
+                "native_target": 9379876,
+                "offset": 2,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 2,
+                "compiled_target": 4210700,
+                "dependency": null,
+                "evidence": "typed_symbol_span_2",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "24208f00",
+                "native_target": 9379876,
+                "offset": 10,
+                "relative": false,
+                "width": 4
+              }
+            ],
+            "size": 15
+          },
+          "kind": "pinned_Delphi_x87_control_word_ABI",
+          "symbol": "System.Set8087CW"
+        },
+        "4203836": {
+          "contract": {
+            "code": "6a00d93c2458c3",
+            "native": "6a00d93c2458c3",
+            "native_sha256": "6949fbf53a4f6dbea9b0445423465e2726cd8dbd38dbe9b4774071f526b91ced",
+            "patches": [],
+            "size": 7
+          },
+          "kind": "pinned_Delphi_x87_control_word_ABI",
+          "symbol": "System.Get8087CW"
+        },
+        "4207872": {
+          "kind": "same_import_thunk",
+          "library": "user32.dll",
+          "symbol": "CreateWindowExA"
+        }
+      },
+      "code": "558bec51535657894dfc8bfa8bf0e809efffff8bd88b4508508b450c508b4510508b4514508b4518508b451c508b4520508b4524508b45fc5057566a00e89efeffff8bf08bc3e8c1eeffff8bc65f5e5b595dc22000",
+      "compiled_sha256": "3879120577555413de6680beab3e012d7aebabbb594d6a9ca78aac48ef89dc8e",
+      "compiled_va": 4208160,
+      "graph": {
+        "end": 4208245,
+        "entry": 4208160,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203836,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 62,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207872,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 71,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203820,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4208248
+      },
+      "indexed_bytes": 85,
+      "native": "558bec51535657894dfc8bfa8bf0e81da3ffff8bd88b4508508b450c508b4510508b4514508b4518508b451c508b4520508b4524508b45fc5057566a00e8fefeffff8bf08bc3e8d5a2ffff8bc65f5e5b595dc22000",
+      "native_chunks": [
+        {
+          "end": 4231457,
+          "start": 4231372
+        }
+      ],
+      "native_graph": {
+        "end": 4231457,
+        "entry": 4231372,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207612,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 62,
+            "read_width": 0,
+            "relative": true,
+            "target": 4231180,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 71,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207596,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4231460
+      },
+      "native_sha256": "93c855a7ddb4eb9acdc5eba72cb4854b03c95606d5128e2e89ec9d0b5c2be234",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "indexed_extent": 85,
+        "kind": "fixed_narrow_wrapper_and_native_application_call",
+        "native_parent": 4699392,
+        "operand": 240,
+        "window_class": "TApplication"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4203836,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1da3ffff",
+          "native_target": 4207612,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207872,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fefeffff",
+          "native_target": 4231180,
+          "offset": 62,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4203820,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d5a2ffff",
+          "native_target": 4207596,
+          "offset": 71,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 85,
+      "source": {
+        "declaration": "function CreateWindow(lpClassName: PChar; lpWindowName: PChar; dwStyle: DWORD; X, Y, nWidth, nHeight: Integer; hWndParent: HWND; hMenu: HMENU; hInstance: HINST; lpParam: Pointer): HWND;",
+        "end_line": 30950,
+        "file": "Windows.pas",
+        "first_line": 30939,
+        "map_lines": [
+          30944,
+          30945,
+          30946,
+          30948,
+          30949
+        ],
+        "parent": null,
+        "path": "pascal-win32-value-helpers/Windows.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Windows.CreateWindow",
+      "va": 4231372
+    }
+  ],
+  "indexed_bytes": 172,
+  "module": "delphi-win32-window-abi-20261121",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-win32-new-abi/.gitattributes": "091f81654a994f2f08a1d02e0830d6c35e7915d333930e4b8d8139cdcd50500d",
+    "pascal-win32-new-abi/Win32AbiProbe.dpr": "36acf963a9d2163e2c1d206f835e378d456f52d8b7cfbb65874ffe13a25bfa29",
+    "pascal-win32-value-helpers/.gitattributes": "68c907f7a6f9dc27426a96490f861b81b5a0860a59beaafdb792d30b2904803a",
+    "pascal-win32-value-helpers/Types.pas": "2577846db37792b3dfd8828e749915a2a89ead4147662dfc806f8c78f48db0f7",
+    "pascal-win32-value-helpers/Windows.pas": "3c6326eff42b8e131347769f9b36f9300241e9fef3fbb7b55eb9e3bfdb6c7e6e"
+  },
+  "stock_runtime_abi": {}
+}

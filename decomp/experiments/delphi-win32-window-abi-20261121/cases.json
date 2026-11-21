@@ -1,0 +1,122 @@
+{
+  "base": "0002ba520daafd2c962c275f93256699e53f3a51",
+  "carriers": {
+    "pascal-win32-new-abi": {
+      "allowed_parents": [],
+      "candidates": [
+        {
+          "label": "windows.createwindowexw",
+          "profile": "ordinary",
+          "size": 87,
+          "va": 4231284
+        },
+        {
+          "label": "windows.createwindow",
+          "profile": "ordinary",
+          "size": 85,
+          "va": 4231372
+        }
+      ],
+      "folder": "wv",
+      "seed": "win32-value-helpers",
+      "serial": 2,
+      "settings": {
+        "entry_point": "Win32AbiProbe.dpr",
+        "output_image": "Win32AbiProbe.dll",
+        "source_directory": "pascal-win32-new-abi",
+        "sources": [
+          {
+            "path": "pascal-win32-value-helpers/Types.pas",
+            "sha256": "2577846db37792b3dfd8828e749915a2a89ead4147662dfc806f8c78f48db0f7"
+          },
+          {
+            "path": "pascal-win32-value-helpers/Windows.pas",
+            "sha256": "3c6326eff42b8e131347769f9b36f9300241e9fef3fbb7b55eb9e3bfdb6c7e6e"
+          },
+          {
+            "path": "pascal-win32-value-helpers/.gitattributes",
+            "sha256": "68c907f7a6f9dc27426a96490f861b81b5a0860a59beaafdb792d30b2904803a"
+          },
+          {
+            "path": "pascal-win32-new-abi/Win32AbiProbe.dpr",
+            "sha256": "36acf963a9d2163e2c1d206f835e378d456f52d8b7cfbb65874ffe13a25bfa29"
+          },
+          {
+            "path": "pascal-win32-new-abi/.gitattributes",
+            "sha256": "091f81654a994f2f08a1d02e0830d6c35e7915d333930e4b8d8139cdcd50500d"
+          }
+        ],
+        "unit_directories": [
+          "pascal-win32-new-abi",
+          "pascal-win32-value-helpers"
+        ]
+      }
+    }
+  },
+  "checked_sync_intervals": [
+    [
+      4231284,
+      4231371
+    ],
+    [
+      4231372,
+      4231457
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "0cf7c51208b94fd087821f400febeb44d93ebbfca22d5879abdd69a59c65cc78",
+  "manifest_sha256": "e1588ebd5319e3e7a841892f99e936ead13ed81dab18aff3cb5eba6bb1236e13",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}

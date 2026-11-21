@@ -1,5 +1,9 @@
 # История восстановления
 
+21 ноября 2026, локально. Восстановить DragDone и сохранение ImageList. Прирост 991 байт. [Доказательства](../decomp/experiments/delphi-vcl-private-runtime-slots-20261121/README.md).
+
+21 ноября 2026, локально. Восстановить узкую и широкую оконные обёртки Win32. Прирост 172 байт. [Доказательства](../decomp/experiments/delphi-win32-window-abi-20261121/README.md).
+
 21 ноября 2026, локально. Восстановить пакет Delphi MultiMon и общий загрузчик Win32 API. Прирост 1 490 байт. [Доказательства](../decomp/experiments/delphi-monitor-dispatch-20261121/README.md).
 
 21 ноября 2026, локально. Восстановить пакет VCL по нескольким графам исполнения. Прирост 2 358 байт. [Доказательства](../decomp/experiments/delphi-multi-unit-body-batch-20261121/README.md).

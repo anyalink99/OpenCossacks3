@@ -1,0 +1,261 @@
+{
+  "claim": "Delphi Win32 window creation with exact CFG and replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "Win32AbiProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "c97b70e044c3381309e3bbb3309367753260e8358ecf9acc46c49cc9c9145ee8",
+      "file_offset": 33908,
+      "indexed_bytes": 87,
+      "instructions": 44,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "402d85a548586636fe6bcb8455678dcdef3e4d919f0557999846d6fad399f44d",
+        "compiled_va": 4208072,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          5,
+          2,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          1,
+          1,
+          5,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "c97b70e044c3381309e3bbb3309367753260e8358ecf9acc46c49cc9c9145ee8",
+        "native_va": 4231284,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4203836,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "75a3ffff",
+            "native_target": 4207612,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207888,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5cffffff",
+            "native_target": 4231188,
+            "offset": 64,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4203820,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2ba3ffff",
+            "native_target": 4207596,
+            "offset": 73,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 87
+      },
+      "map_symbol": "Windows.CreateWindowExW",
+      "name": "CreateWindowExW",
+      "size": 87,
+      "unit": "Windows",
+      "va": 4231284
+    },
+    {
+      "baseline_sha256": "93c855a7ddb4eb9acdc5eba72cb4854b03c95606d5128e2e89ec9d0b5c2be234",
+      "file_offset": 33996,
+      "indexed_bytes": 85,
+      "instructions": 43,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3879120577555413de6680beab3e012d7aebabbb594d6a9ca78aac48ef89dc8e",
+        "compiled_va": 4208160,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          3,
+          2,
+          2,
+          5,
+          2,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          1,
+          1,
+          2,
+          5,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "93c855a7ddb4eb9acdc5eba72cb4854b03c95606d5128e2e89ec9d0b5c2be234",
+        "native_va": 4231372,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4203836,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1da3ffff",
+            "native_target": 4207612,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207872,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fefeffff",
+            "native_target": 4231180,
+            "offset": 62,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4203820,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d5a2ffff",
+            "native_target": 4207596,
+            "offset": 71,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 85
+      },
+      "map_symbol": "Windows.CreateWindow",
+      "name": "CreateWindow",
+      "size": 85,
+      "unit": "Windows",
+      "va": 4231372
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-win32-window-abi-20261121-02",
+  "origin": "recovered_pascal",
+  "output_image": "Win32AbiProbe.dll",
+  "source_directory": "pascal-win32-new-abi",
+  "sources": [
+    {
+      "path": "pascal-win32-value-helpers/Types.pas",
+      "sha256": "2577846db37792b3dfd8828e749915a2a89ead4147662dfc806f8c78f48db0f7"
+    },
+    {
+      "path": "pascal-win32-value-helpers/Windows.pas",
+      "sha256": "3c6326eff42b8e131347769f9b36f9300241e9fef3fbb7b55eb9e3bfdb6c7e6e"
+    },
+    {
+      "path": "pascal-win32-value-helpers/.gitattributes",
+      "sha256": "68c907f7a6f9dc27426a96490f861b81b5a0860a59beaafdb792d30b2904803a"
+    },
+    {
+      "path": "pascal-win32-new-abi/Win32AbiProbe.dpr",
+      "sha256": "36acf963a9d2163e2c1d206f835e378d456f52d8b7cfbb65874ffe13a25bfa29"
+    },
+    {
+      "path": "pascal-win32-new-abi/.gitattributes",
+      "sha256": "091f81654a994f2f08a1d02e0830d6c35e7915d333930e4b8d8139cdcd50500d"
+    }
+  ],
+  "unit_directories": [
+    "pascal-win32-new-abi",
+    "pascal-win32-value-helpers"
+  ]
+}

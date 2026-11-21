@@ -125,9 +125,11 @@
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
     "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/proof.json": "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/verify.py",
+    "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json": "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/verify.py",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json": "decomp/experiments/delphi-vcl-switch-dispatch-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
+    "decomp/experiments/delphi-win32-window-abi-20261121/proof.json": "decomp/experiments/delphi-win32-window-abi-20261121/verify.py",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
@@ -818,9 +820,11 @@
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
     "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/proof.json",
+    "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+    "decomp/experiments/delphi-win32-window-abi-20261121/proof.json",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
@@ -1861,6 +1865,44 @@
         ]
       ],
       "va": 4231196
+    },
+    {
+      "indexed_ranges": [
+        [
+          4231284,
+          4231371
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-win32-window-abi-20261121/proof.json",
+        "recovered/project.json:set728"
+      ],
+      "ranges": [
+        [
+          4231284,
+          4231371
+        ]
+      ],
+      "va": 4231284
+    },
+    {
+      "indexed_ranges": [
+        [
+          4231372,
+          4231457
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-win32-window-abi-20261121/proof.json",
+        "recovered/project.json:set728"
+      ],
+      "ranges": [
+        [
+          4231372,
+          4231457
+        ]
+      ],
+      "va": 4231372
     },
     {
       "indexed_ranges": [
@@ -53066,6 +53108,20 @@
       "va": 4716516
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json",
+        "recovered/project.json:set729"
+      ],
+      "ranges": [
+        [
+          4716656,
+          4716919
+        ]
+      ],
+      "va": 4716656
+    },
+    {
       "indexed_ranges": [
         [
           4716980,
@@ -57289,6 +57345,29 @@
         ]
       ],
       "va": 4759584
+    },
+    {
+      "indexed_ranges": [
+        [
+          4759700,
+          4760302
+        ],
+        [
+          4760423,
+          4760428
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json",
+        "recovered/project.json:set730"
+      ],
+      "ranges": [
+        [
+          4759700,
+          4760428
+        ]
+      ],
+      "va": 4759700
     },
     {
       "indexed_ranges": [
@@ -256853,11 +256932,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.93450880771692,
-    "full_proved_bytes": 1479950,
-    "indexed_bytes": 1286858,
-    "outside_index_bytes": 193092,
-    "unique_bodies": 13890,
-    "unique_indexed_bodies": 12160
+    "byte_percentage": 42.960499229629214,
+    "full_proved_bytes": 1481113,
+    "indexed_bytes": 1287637,
+    "outside_index_bytes": 193476,
+    "unique_bodies": 13894,
+    "unique_indexed_bodies": 12163
   }
 }
