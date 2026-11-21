@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Вызовы из диспетчера SynEdit. Прирост 229 байт. [Доказательства](../decomp/experiments/delphi-editor-dispatcher-callees-20261121/README.md).
+
 21 ноября 2026, локально. Таблицы переходов и обработчики SynEdit. Прирост 14 414 байт. [Доказательства](../decomp/experiments/delphi-synedit-switch-tables-20261121/README.md).
 
 21 ноября 2026, локально. Фокус окон, сочетания клавиш и позиционирование курсора VCL. Прирост 2 890 байт. [Доказательства](../decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/README.md).

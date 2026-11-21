@@ -1,0 +1,359 @@
+{
+  "claim": "Complete locally bounded Delphi 7 bodies with strict linker replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "SynLocaleProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "1cfaf8fb5cc139a51f6b6eddd6897f396d4cc04989d5dd20c3713ba5e692eb1a",
+      "file_offset": 4930992,
+      "indexed_bytes": 171,
+      "instructions": 48,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0a33652cf883cb4720928a6baf07a1aeae5833935517f7408f1d2136886d6f03",
+        "compiled_va": 4633160,
+        "instruction_sizes": [
+          1,
+          1,
+          3,
+          2,
+          2,
+          2,
+          3,
+          6,
+          8,
+          6,
+          6,
+          2,
+          3,
+          7,
+          3,
+          2,
+          7,
+          3,
+          3,
+          3,
+          4,
+          2,
+          2,
+          2,
+          2,
+          6,
+          2,
+          2,
+          5,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "1cfaf8fb5cc139a51f6b6eddd6897f396d4cc04989d5dd20c3713ba5e692eb1a",
+        "native_va": 9128368,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4633326,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "92000000",
+            "native_target": 9128534,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4633326,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "84000000",
+            "native_target": 9128534,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4633326,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "6d",
+            "native_target": 9128534,
+            "offset": 56,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4636180,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "680b0000",
+            "native_target": 9131388,
+            "offset": 96,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4598544,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f577ffff",
+            "native_target": 9093648,
+            "offset": 103,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4633278,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 9128486,
+            "offset": 110,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4601604,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "de83ffff",
+            "native_target": 9096708,
+            "offset": 114,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 171
+      },
+      "map_symbol": "SynEdit.TCustomSynEdit.GotoBookMark",
+      "name": "TCustomSynEdit.GotoBookMark",
+      "size": 171,
+      "unit": "SynEdit",
+      "va": 9128368
+    },
+    {
+      "baseline_sha256": "38ec836dad71faf3daa6ca419690b6b47bd363afe61af33f74e0b8977e3a4321",
+      "file_offset": 4944668,
+      "indexed_bytes": 58,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "41bae4fc215ec3daf993855e4098a0e3f1150f79ff105356018d2e0e5eac7377",
+        "compiled_va": 4646836,
+        "instruction_sizes": [
+          1,
+          2,
+          6,
+          2,
+          3,
+          6,
+          2,
+          3,
+          6,
+          5,
+          6,
+          5,
+          2,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "38ec836dad71faf3daa6ca419690b6b47bd363afe61af33f74e0b8977e3a4321",
+        "native_va": 9142044,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4576280,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d8ebfeff",
+            "native_target": 9071384,
+            "offset": 32,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4576280,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "cdebfeff",
+            "native_target": 9071384,
+            "offset": 43,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4659352,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04370000",
+            "native_target": 9156184,
+            "offset": 52,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 58
+      },
+      "map_symbol": "SynEdit.TCustomSynEdit.ClearAll",
+      "name": "TCustomSynEdit.ClearAll",
+      "size": 58,
+      "unit": "SynEdit",
+      "va": 9142044
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-editor-dispatcher-callees-20261121-01",
+  "origin": "recovered_pascal",
+  "output_image": "SynLocaleProbe.dll",
+  "source_directory": "pascal-synedit79",
+  "sources": [
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-synedit79/SynLocaleProbe.dpr",
+      "sha256": "db92b8e432a2bfd3e3f441274c551f0c41ba34b0348d0379e1f219fa0843d628"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEdit.inc",
+      "sha256": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEdit.pas",
+      "sha256": "71086a5a674af8b1d2319845255f055449249c793e41efdbbb912684d75aca9f"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEdit.res",
+      "sha256": "e8ebfef79fceccb19ffa0941e83bc9d983991242d152b148b4195c743683044e"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditHighlighter.pas",
+      "sha256": "598d9fbdb2b9a7223fa22380cc54b335c7d88c03eed0b666785a8c75e9f45fbf"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditKbdHandler.pas",
+      "sha256": "d24a5e89bafe7919e504e087bbd85208c0442d06c4dc65eda673fb7c8465aa40"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditKeyCmds.pas",
+      "sha256": "ac76c6f5e9f875c9bda43b2245e2978713d6b16cb1248a1cbb3f0dfd52dd0590"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditKeyConst.pas",
+      "sha256": "c6c98c68b35b94360dfb98c569594fa8602a62fd499822560a0fbaf92b57f72e"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditMiscClasses.pas",
+      "sha256": "cb3ae6aaaf38428e6626690a6ea1670c720e60f87495e791ffea2e847822a6ac"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditMiscProcs.pas",
+      "sha256": "e4a9b464c7133b716c8eec68932bb5a5d9ddc3220bec3e6feec66514fe2dfc83"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditSearch.pas",
+      "sha256": "17eb5d24d1d84e00327d009c38be6c2a44d152f633c20f856f2b2efb7f48cb05"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditStrConst.pas",
+      "sha256": "b24588497541b1f17ffff48466e7736c6af19bc34c4c65f0353aeb52cf652df8"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditTextBuffer.pas",
+      "sha256": "260c9f3895cd8c8058b2bfd5658771b5c7d4d3dacdb0452f8fc0dcc4bfba7919"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditTypes.pas",
+      "sha256": "f4f5bcff0de2a62f300a0f6c85bbf0d821df4af6e9583427ff46751bd75633a3"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynEditWordWrap.pas",
+      "sha256": "0dfb92e9a02c59174a011c810485fc740acd5bf70c7b09d9eaaa2451442e38f5"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynHighlighterMulti.pas",
+      "sha256": "0ad0bc205c077b318c78e4ff86a9ee1370dc60e71f99671cdfac07a12e2ddfe3"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynHighlighterPas.pas",
+      "sha256": "0297374bbdbbce3c1819788e0795e8def4417c8bd97cbff446e44b160144285d"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynRegExpr.pas",
+      "sha256": "65df43b1288041a9d69b5547bc684ff942716465c630cbc3cbbadb42a4946ee8"
+    },
+    {
+      "path": "pascal-synedit79/upstream/SynTextDrawer.pas",
+      "sha256": "d32592eb80461ed989fffe3eaef1a993733b113f34459afe88115d9786978ba4"
+    }
+  ],
+  "unit_directories": [
+    "pascal-synedit79/upstream",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene"
+  ]
+}
