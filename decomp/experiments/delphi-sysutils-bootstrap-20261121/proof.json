@@ -1,0 +1,2038 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 113,
+  "functions": [
+    {
+      "bindings": {
+        "4208424": {
+          "kind": "exact_delphi_exception_runtime",
+          "role": "finally"
+        },
+        "4209460": {
+          "kind": "unique_paired_code_labels",
+          "symbols": [
+            "System.@InitResStringImports"
+          ]
+        },
+        "4209500": {
+          "kind": "unique_paired_code_labels",
+          "symbols": [
+            "System.@InitImports"
+          ]
+        },
+        "4210140": {
+          "kind": "exact_installed_direct_call",
+          "operand": 12,
+          "parent": 4385188,
+          "parent_native_sha256": "5072d3209e221a046cffc61f33a3dc9540dcb4766087612015a6c6e495e000cd",
+          "symbol": "Classes.TComponent.ChangeName"
+        },
+        "4244016": {
+          "kind": "exact_installed_map_owned_body",
+          "native_sha256": "f1d6bb149f73287308956bf78f6d8c1daa823760efecfc5df20f4a888611d63b",
+          "parent": 4265184,
+          "symbol": "SysUtils.InitExceptions"
+        },
+        "4244276": {
+          "kind": "exact_installed_map_owned_body",
+          "native_sha256": "e2e58511ec0e5ab106229caf205997ea53447c4536e77b551b3a57da1d7c81e4",
+          "parent": 4265444,
+          "symbol": "SysUtils.InitPlatformId"
+        },
+        "4246920": {
+          "kind": "exact_installed_map_owned_body",
+          "native_sha256": "7918f9dd029cb17f6d3f8c1f35fab8db0413f7f14e9ee402a037858c2428373e",
+          "parent": 4268172,
+          "symbol": "SysUtils.GetFormatSettings"
+        },
+        "4248356": {
+          "kind": "exact_installed_map_owned_body",
+          "native_sha256": "60d03c4dc614747642c70fc9d860daf655ce43292263563f31e5c4bd35a0384f",
+          "parent": 4269636,
+          "symbol": "SysUtils.InitDriveSpacePtr"
+        },
+        "4249832": {
+          "compiled_entries": [
+            {
+              "destination": 4338448,
+              "indirection": 4339244,
+              "resource": 4219668,
+              "strings": {
+                "0": "Exception in safecall method"
+              }
+            },
+            {
+              "destination": 4338440,
+              "indirection": 4339100,
+              "resource": 4219660,
+              "strings": {
+                "0": "Interface not supported"
+              }
+            },
+            {
+              "destination": 4338432,
+              "indirection": 4338900,
+              "resource": 4219644,
+              "strings": {
+                "0": "External exception %x"
+              }
+            },
+            {
+              "destination": 4338424,
+              "indirection": 4339292,
+              "resource": 4219652,
+              "strings": {
+                "0": "Assertion failed"
+              }
+            },
+            {
+              "destination": 4338416,
+              "indirection": 4339316,
+              "resource": 4219540,
+              "strings": {
+                "0": "Variant or safe array index out of bounds"
+              }
+            },
+            {
+              "destination": 4338408,
+              "indirection": 4338992,
+              "resource": 4219612,
+              "strings": {
+                "0": "Invalid argument"
+              }
+            },
+            {
+              "destination": 4338400,
+              "indirection": 4339080,
+              "resource": 4219532,
+              "strings": {
+                "0": "Error creating variant or safe array"
+              }
+            },
+            {
+              "destination": 4338392,
+              "indirection": 4338864,
+              "resource": 4219508,
+              "strings": {
+                "0": "Variant method calls not supported"
+              }
+            },
+            {
+              "destination": 4338384,
+              "indirection": 4339128,
+              "resource": 4219564,
+              "strings": {
+                "0": "Invalid variant operation"
+              }
+            },
+            {
+              "destination": 4338376,
+              "indirection": 4339168,
+              "resource": 4219556,
+              "strings": {
+                "0": "Invalid variant type conversion"
+              }
+            },
+            {
+              "destination": 4338368,
+              "indirection": 4339048,
+              "resource": 4219444,
+              "strings": {
+                "0": "Stack overflow"
+              }
+            },
+            {
+              "destination": 4338360,
+              "indirection": 4339056,
+              "resource": 4219452,
+              "strings": {
+                "0": "Control-C hit"
+              }
+            },
+            {
+              "destination": 4338352,
+              "indirection": 4339380,
+              "resource": 4219460,
+              "strings": {
+                "0": "Privileged instruction"
+              }
+            },
+            {
+              "destination": 4338344,
+              "indirection": 4339052,
+              "resource": 4219436,
+              "strings": {
+                "0": "Access violation"
+              }
+            },
+            {
+              "destination": 4338336,
+              "indirection": 4339448,
+              "resource": 4219420,
+              "strings": {
+                "0": "Invalid class typecast"
+              }
+            },
+            {
+              "destination": 4338328,
+              "indirection": 4339224,
+              "resource": 4219404,
+              "strings": {
+                "0": "Floating point underflow"
+              }
+            },
+            {
+              "destination": 4338320,
+              "indirection": 4339196,
+              "resource": 4219396,
+              "strings": {
+                "0": "Floating point overflow"
+              }
+            },
+            {
+              "destination": 4338312,
+              "indirection": 4339456,
+              "resource": 4219388,
+              "strings": {
+                "0": "Floating point division by zero"
+              }
+            },
+            {
+              "destination": 4338304,
+              "indirection": 4339424,
+              "resource": 4219380,
+              "strings": {
+                "0": "Invalid floating point operation"
+              }
+            },
+            {
+              "destination": 4338296,
+              "indirection": 4339068,
+              "resource": 4219372,
+              "strings": {
+                "0": "Integer overflow"
+              }
+            },
+            {
+              "destination": 4338288,
+              "indirection": 4339388,
+              "resource": 4219364,
+              "strings": {
+                "0": "Range check error"
+              }
+            },
+            {
+              "destination": 4338280,
+              "indirection": 4339396,
+              "resource": 4219356,
+              "strings": {
+                "0": "Division by zero"
+              }
+            },
+            {
+              "destination": 4338272,
+              "indirection": 4338976,
+              "resource": 4219348,
+              "strings": {
+                "0": "Invalid numeric input"
+              }
+            },
+            {
+              "destination": 4338264,
+              "indirection": 4338936,
+              "resource": 4219340,
+              "strings": {
+                "0": "Disk full"
+              }
+            },
+            {
+              "destination": 4338256,
+              "indirection": 4339192,
+              "resource": 4219332,
+              "strings": {
+                "0": "Read beyond end of file"
+              }
+            },
+            {
+              "destination": 4338248,
+              "indirection": 4339288,
+              "resource": 4219324,
+              "strings": {
+                "0": "File access denied"
+              }
+            },
+            {
+              "destination": 4338240,
+              "indirection": 4338876,
+              "resource": 4219316,
+              "strings": {
+                "0": "Too many open files"
+              }
+            },
+            {
+              "destination": 4338232,
+              "indirection": 4339376,
+              "resource": 4219308,
+              "strings": {
+                "0": "Invalid filename"
+              }
+            },
+            {
+              "destination": 4338224,
+              "indirection": 4339064,
+              "resource": 4219300,
+              "strings": {
+                "0": "File not found"
+              }
+            }
+          ],
+          "compiled_loader": 4209460,
+          "count": 29,
+          "kind": "paired_SysUtils_startup_import_table",
+          "loader": "resstringimports",
+          "native_entries": [
+            {
+              "destination": 9382448,
+              "indirection": 9422452,
+              "resource": 4238668,
+              "strings": {
+                "0": "Exception in safecall method"
+              }
+            },
+            {
+              "destination": 9382440,
+              "indirection": 9421284,
+              "resource": 4238660,
+              "strings": {
+                "0": "Interface not supported"
+              }
+            },
+            {
+              "destination": 9382432,
+              "indirection": 9419508,
+              "resource": 4238644,
+              "strings": {
+                "0": "External exception %x"
+              }
+            },
+            {
+              "destination": 9382424,
+              "indirection": 9422776,
+              "resource": 4238652,
+              "strings": {
+                "0": "Assertion failed"
+              }
+            },
+            {
+              "destination": 9382416,
+              "indirection": 9423048,
+              "resource": 4238540,
+              "strings": {
+                "0": "Variant or safe array index out of bounds"
+              }
+            },
+            {
+              "destination": 9382408,
+              "indirection": 9420476,
+              "resource": 4238612,
+              "strings": {
+                "0": "Invalid argument"
+              }
+            },
+            {
+              "destination": 9382400,
+              "indirection": 9421184,
+              "resource": 4238532,
+              "strings": {
+                "0": "Error creating variant or safe array"
+              }
+            },
+            {
+              "destination": 9382392,
+              "indirection": 9419260,
+              "resource": 4238508,
+              "strings": {
+                "0": "Variant method calls not supported"
+              }
+            },
+            {
+              "destination": 9382384,
+              "indirection": 9421552,
+              "resource": 4238564,
+              "strings": {
+                "0": "Invalid variant operation"
+              }
+            },
+            {
+              "destination": 9382376,
+              "indirection": 9421944,
+              "resource": 4238556,
+              "strings": {
+                "0": "Invalid variant type conversion"
+              }
+            },
+            {
+              "destination": 9382368,
+              "indirection": 9420988,
+              "resource": 4238444,
+              "strings": {
+                "0": "Stack overflow"
+              }
+            },
+            {
+              "destination": 9382360,
+              "indirection": 9421024,
+              "resource": 4238452,
+              "strings": {
+                "0": "Control-C hit"
+              }
+            },
+            {
+              "destination": 9382352,
+              "indirection": 9423648,
+              "resource": 4238460,
+              "strings": {
+                "0": "Privileged instruction"
+              }
+            },
+            {
+              "destination": 9382344,
+              "indirection": 9421004,
+              "resource": 4238436,
+              "strings": {
+                "0": "Access violation"
+              }
+            },
+            {
+              "destination": 9382336,
+              "indirection": 9424200,
+              "resource": 4238420,
+              "strings": {
+                "0": "Invalid class typecast"
+              }
+            },
+            {
+              "destination": 9382328,
+              "indirection": 9422280,
+              "resource": 4238404,
+              "strings": {
+                "0": "Floating point underflow"
+              }
+            },
+            {
+              "destination": 9382320,
+              "indirection": 9422120,
+              "resource": 4238396,
+              "strings": {
+                "0": "Floating point overflow"
+              }
+            },
+            {
+              "destination": 9382312,
+              "indirection": 9424256,
+              "resource": 4238388,
+              "strings": {
+                "0": "Floating point division by zero"
+              }
+            },
+            {
+              "destination": 9382304,
+              "indirection": 9423876,
+              "resource": 4238380,
+              "strings": {
+                "0": "Invalid floating point operation"
+              }
+            },
+            {
+              "destination": 9382296,
+              "indirection": 9421080,
+              "resource": 4238372,
+              "strings": {
+                "0": "Integer overflow"
+              }
+            },
+            {
+              "destination": 9382288,
+              "indirection": 9423668,
+              "resource": 4238364,
+              "strings": {
+                "0": "Range check error"
+              }
+            },
+            {
+              "destination": 9382280,
+              "indirection": 9423728,
+              "resource": 4238356,
+              "strings": {
+                "0": "Division by zero"
+              }
+            },
+            {
+              "destination": 9382272,
+              "indirection": 9420412,
+              "resource": 4238348,
+              "strings": {
+                "0": "Invalid numeric input"
+              }
+            },
+            {
+              "destination": 9382264,
+              "indirection": 9420044,
+              "resource": 4238340,
+              "strings": {
+                "0": "Disk full"
+              }
+            },
+            {
+              "destination": 9382256,
+              "indirection": 9422068,
+              "resource": 4238332,
+              "strings": {
+                "0": "Read beyond end of file"
+              }
+            },
+            {
+              "destination": 9382248,
+              "indirection": 9422748,
+              "resource": 4238324,
+              "strings": {
+                "0": "File access denied"
+              }
+            },
+            {
+              "destination": 9382240,
+              "indirection": 9419296,
+              "resource": 4238316,
+              "strings": {
+                "0": "Too many open files"
+              }
+            },
+            {
+              "destination": 9382232,
+              "indirection": 9423644,
+              "resource": 4238308,
+              "strings": {
+                "0": "Invalid filename"
+              }
+            },
+            {
+              "destination": 9382224,
+              "indirection": 9421068,
+              "resource": 4238300,
+              "strings": {
+                "0": "File not found"
+              }
+            }
+          ],
+          "native_loader": 4215012,
+          "operand": 27,
+          "record_stride": 8
+        },
+        "4250068": {
+          "compiled_entries": [
+            {
+              "destination": 4338216,
+              "indirection": 4339360,
+              "resource": 4220012,
+              "strings": {
+                "0": "Saturday"
+              }
+            },
+            {
+              "destination": 4338212,
+              "indirection": 4338908,
+              "resource": 4220004,
+              "strings": {
+                "0": "Friday"
+              }
+            },
+            {
+              "destination": 4338208,
+              "indirection": 4339276,
+              "resource": 4219996,
+              "strings": {
+                "0": "Thursday"
+              }
+            },
+            {
+              "destination": 4338204,
+              "indirection": 4338888,
+              "resource": 4219988,
+              "strings": {
+                "0": "Wednesday"
+              }
+            },
+            {
+              "destination": 4338200,
+              "indirection": 4338952,
+              "resource": 4219980,
+              "strings": {
+                "0": "Tuesday"
+              }
+            },
+            {
+              "destination": 4338196,
+              "indirection": 4338944,
+              "resource": 4219972,
+              "strings": {
+                "0": "Monday"
+              }
+            },
+            {
+              "destination": 4338192,
+              "indirection": 4338916,
+              "resource": 4219964,
+              "strings": {
+                "0": "Sunday"
+              }
+            },
+            {
+              "destination": 4338188,
+              "indirection": 4339060,
+              "resource": 4219956,
+              "strings": {
+                "0": "Sat"
+              }
+            },
+            {
+              "destination": 4338184,
+              "indirection": 4339220,
+              "resource": 4219948,
+              "strings": {
+                "0": "Fri"
+              }
+            },
+            {
+              "destination": 4338180,
+              "indirection": 4338948,
+              "resource": 4219940,
+              "strings": {
+                "0": "Thu"
+              }
+            },
+            {
+              "destination": 4338176,
+              "indirection": 4339184,
+              "resource": 4219932,
+              "strings": {
+                "0": "Wed"
+              }
+            },
+            {
+              "destination": 4338172,
+              "indirection": 4339312,
+              "resource": 4219924,
+              "strings": {
+                "0": "Tue"
+              }
+            },
+            {
+              "destination": 4338168,
+              "indirection": 4339304,
+              "resource": 4219916,
+              "strings": {
+                "0": "Mon"
+              }
+            },
+            {
+              "destination": 4338164,
+              "indirection": 4339236,
+              "resource": 4219908,
+              "strings": {
+                "0": "Sun"
+              }
+            },
+            {
+              "destination": 4338160,
+              "indirection": 4339044,
+              "resource": 4219900,
+              "strings": {
+                "0": "December"
+              }
+            },
+            {
+              "destination": 4338156,
+              "indirection": 4339012,
+              "resource": 4219892,
+              "strings": {
+                "0": "November"
+              }
+            },
+            {
+              "destination": 4338152,
+              "indirection": 4338884,
+              "resource": 4219884,
+              "strings": {
+                "0": "October"
+              }
+            },
+            {
+              "destination": 4338148,
+              "indirection": 4339300,
+              "resource": 4219876,
+              "strings": {
+                "0": "September"
+              }
+            },
+            {
+              "destination": 4338144,
+              "indirection": 4339152,
+              "resource": 4219868,
+              "strings": {
+                "0": "August"
+              }
+            },
+            {
+              "destination": 4338140,
+              "indirection": 4339004,
+              "resource": 4219860,
+              "strings": {
+                "0": "July"
+              }
+            },
+            {
+              "destination": 4338136,
+              "indirection": 4339124,
+              "resource": 4219852,
+              "strings": {
+                "0": "June"
+              }
+            },
+            {
+              "destination": 4338132,
+              "indirection": 4339208,
+              "resource": 4219844,
+              "strings": {
+                "0": "May"
+              }
+            },
+            {
+              "destination": 4338128,
+              "indirection": 4339140,
+              "resource": 4219836,
+              "strings": {
+                "0": "April"
+              }
+            },
+            {
+              "destination": 4338124,
+              "indirection": 4339024,
+              "resource": 4219828,
+              "strings": {
+                "0": "March"
+              }
+            },
+            {
+              "destination": 4338120,
+              "indirection": 4338880,
+              "resource": 4219820,
+              "strings": {
+                "0": "February"
+              }
+            },
+            {
+              "destination": 4338116,
+              "indirection": 4339088,
+              "resource": 4219812,
+              "strings": {
+                "0": "January"
+              }
+            },
+            {
+              "destination": 4338112,
+              "indirection": 4339400,
+              "resource": 4219804,
+              "strings": {
+                "0": "Dec"
+              }
+            },
+            {
+              "destination": 4338108,
+              "indirection": 4339348,
+              "resource": 4219796,
+              "strings": {
+                "0": "Nov"
+              }
+            },
+            {
+              "destination": 4338104,
+              "indirection": 4339180,
+              "resource": 4219788,
+              "strings": {
+                "0": "Oct"
+              }
+            },
+            {
+              "destination": 4338100,
+              "indirection": 4338972,
+              "resource": 4219780,
+              "strings": {
+                "0": "Sep"
+              }
+            },
+            {
+              "destination": 4338096,
+              "indirection": 4338892,
+              "resource": 4219772,
+              "strings": {
+                "0": "Aug"
+              }
+            },
+            {
+              "destination": 4338092,
+              "indirection": 4339340,
+              "resource": 4219764,
+              "strings": {
+                "0": "Jul"
+              }
+            },
+            {
+              "destination": 4338088,
+              "indirection": 4339472,
+              "resource": 4219756,
+              "strings": {
+                "0": "Jun"
+              }
+            },
+            {
+              "destination": 4338084,
+              "indirection": 4338920,
+              "resource": 4219748,
+              "strings": {
+                "0": "May"
+              }
+            },
+            {
+              "destination": 4338080,
+              "indirection": 4338860,
+              "resource": 4219740,
+              "strings": {
+                "0": "Apr"
+              }
+            },
+            {
+              "destination": 4338076,
+              "indirection": 4339368,
+              "resource": 4219732,
+              "strings": {
+                "0": "Mar"
+              }
+            },
+            {
+              "destination": 4338072,
+              "indirection": 4339176,
+              "resource": 4219724,
+              "strings": {
+                "0": "Feb"
+              }
+            },
+            {
+              "destination": 4338068,
+              "indirection": 4339432,
+              "resource": 4219716,
+              "strings": {
+                "0": "Jan"
+              }
+            },
+            {
+              "destination": 4338032,
+              "indirection": 4339072,
+              "resource": 4219500,
+              "strings": {
+                "0": "No argument for format '%s'"
+              }
+            },
+            {
+              "destination": 4338028,
+              "indirection": 4338980,
+              "resource": 4219492,
+              "strings": {
+                "0": "Format '%s' invalid or incompatible with argument"
+              }
+            }
+          ],
+          "compiled_loader": 4209500,
+          "count": 40,
+          "kind": "paired_SysUtils_startup_import_table",
+          "loader": "imports",
+          "native_entries": [
+            {
+              "destination": 9382216,
+              "indirection": 9423544,
+              "resource": 4239012,
+              "strings": {
+                "0": "Saturday"
+              }
+            },
+            {
+              "destination": 9382212,
+              "indirection": 9419524,
+              "resource": 4239004,
+              "strings": {
+                "0": "Friday"
+              }
+            },
+            {
+              "destination": 9382208,
+              "indirection": 9422684,
+              "resource": 4238996,
+              "strings": {
+                "0": "Thursday"
+              }
+            },
+            {
+              "destination": 9382204,
+              "indirection": 9419312,
+              "resource": 4238988,
+              "strings": {
+                "0": "Wednesday"
+              }
+            },
+            {
+              "destination": 9382200,
+              "indirection": 9420236,
+              "resource": 4238980,
+              "strings": {
+                "0": "Tuesday"
+              }
+            },
+            {
+              "destination": 9382196,
+              "indirection": 9420204,
+              "resource": 4238972,
+              "strings": {
+                "0": "Monday"
+              }
+            },
+            {
+              "destination": 9382192,
+              "indirection": 9419652,
+              "resource": 4238964,
+              "strings": {
+                "0": "Sunday"
+              }
+            },
+            {
+              "destination": 9382188,
+              "indirection": 9421064,
+              "resource": 4238956,
+              "strings": {
+                "0": "Sat"
+              }
+            },
+            {
+              "destination": 9382184,
+              "indirection": 9422276,
+              "resource": 4238948,
+              "strings": {
+                "0": "Fri"
+              }
+            },
+            {
+              "destination": 9382180,
+              "indirection": 9420220,
+              "resource": 4238940,
+              "strings": {
+                "0": "Thu"
+              }
+            },
+            {
+              "destination": 9382176,
+              "indirection": 9422028,
+              "resource": 4238932,
+              "strings": {
+                "0": "Wed"
+              }
+            },
+            {
+              "destination": 9382172,
+              "indirection": 9423012,
+              "resource": 4238924,
+              "strings": {
+                "0": "Tue"
+              }
+            },
+            {
+              "destination": 9382168,
+              "indirection": 9422960,
+              "resource": 4238916,
+              "strings": {
+                "0": "Mon"
+              }
+            },
+            {
+              "destination": 9382164,
+              "indirection": 9422380,
+              "resource": 4238908,
+              "strings": {
+                "0": "Sun"
+              }
+            },
+            {
+              "destination": 9382160,
+              "indirection": 9420984,
+              "resource": 4238900,
+              "strings": {
+                "0": "December"
+              }
+            },
+            {
+              "destination": 9382156,
+              "indirection": 9420680,
+              "resource": 4238892,
+              "strings": {
+                "0": "November"
+              }
+            },
+            {
+              "destination": 9382152,
+              "indirection": 9419308,
+              "resource": 4238884,
+              "strings": {
+                "0": "October"
+              }
+            },
+            {
+              "destination": 9382148,
+              "indirection": 9422916,
+              "resource": 4238876,
+              "strings": {
+                "0": "September"
+              }
+            },
+            {
+              "destination": 9382144,
+              "indirection": 9421740,
+              "resource": 4238868,
+              "strings": {
+                "0": "August"
+              }
+            },
+            {
+              "destination": 9382140,
+              "indirection": 9420600,
+              "resource": 4238860,
+              "strings": {
+                "0": "July"
+              }
+            },
+            {
+              "destination": 9382136,
+              "indirection": 9421548,
+              "resource": 4238852,
+              "strings": {
+                "0": "June"
+              }
+            },
+            {
+              "destination": 9382132,
+              "indirection": 9422168,
+              "resource": 4238844,
+              "strings": {
+                "0": "May"
+              }
+            },
+            {
+              "destination": 9382128,
+              "indirection": 9421620,
+              "resource": 4238836,
+              "strings": {
+                "0": "April"
+              }
+            },
+            {
+              "destination": 9382124,
+              "indirection": 9420832,
+              "resource": 4238828,
+              "strings": {
+                "0": "March"
+              }
+            },
+            {
+              "destination": 9382120,
+              "indirection": 9419304,
+              "resource": 4238820,
+              "strings": {
+                "0": "February"
+              }
+            },
+            {
+              "destination": 9382116,
+              "indirection": 9421212,
+              "resource": 4238812,
+              "strings": {
+                "0": "January"
+              }
+            },
+            {
+              "destination": 9382112,
+              "indirection": 9423744,
+              "resource": 4238804,
+              "strings": {
+                "0": "Dec"
+              }
+            },
+            {
+              "destination": 9382108,
+              "indirection": 9423440,
+              "resource": 4238796,
+              "strings": {
+                "0": "Nov"
+              }
+            },
+            {
+              "destination": 9382104,
+              "indirection": 9422024,
+              "resource": 4238788,
+              "strings": {
+                "0": "Oct"
+              }
+            },
+            {
+              "destination": 9382100,
+              "indirection": 9420408,
+              "resource": 4238780,
+              "strings": {
+                "0": "Sep"
+              }
+            },
+            {
+              "destination": 9382096,
+              "indirection": 9419356,
+              "resource": 4238772,
+              "strings": {
+                "0": "Aug"
+              }
+            },
+            {
+              "destination": 9382092,
+              "indirection": 9423356,
+              "resource": 4238764,
+              "strings": {
+                "0": "Jul"
+              }
+            },
+            {
+              "destination": 9382088,
+              "indirection": 9424368,
+              "resource": 4238756,
+              "strings": {
+                "0": "Jun"
+              }
+            },
+            {
+              "destination": 9382084,
+              "indirection": 9419744,
+              "resource": 4238748,
+              "strings": {
+                "0": "May"
+              }
+            },
+            {
+              "destination": 9382080,
+              "indirection": 9419256,
+              "resource": 4238740,
+              "strings": {
+                "0": "Apr"
+              }
+            },
+            {
+              "destination": 9382076,
+              "indirection": 9423584,
+              "resource": 4238732,
+              "strings": {
+                "0": "Mar"
+              }
+            },
+            {
+              "destination": 9382072,
+              "indirection": 9422020,
+              "resource": 4238724,
+              "strings": {
+                "0": "Feb"
+              }
+            },
+            {
+              "destination": 9382068,
+              "indirection": 9424040,
+              "resource": 4238716,
+              "strings": {
+                "0": "Jan"
+              }
+            },
+            {
+              "destination": 9382032,
+              "indirection": 9421136,
+              "resource": 4238500,
+              "strings": {
+                "0": "No argument for format '%s'"
+              }
+            },
+            {
+              "destination": 9382028,
+              "indirection": 9420436,
+              "resource": 4238492,
+              "strings": {
+                "0": "Format '%s' invalid or incompatible with argument"
+              }
+            }
+          ],
+          "native_loader": 4215052,
+          "operand": 37,
+          "record_stride": 12
+        },
+        "4337980": {
+          "cpp_value": "0x",
+          "init_value": "$",
+          "kind": "paired_SysUtils_initialized_HexDisplayPrefix",
+          "operand": 56,
+          "width": 4
+        },
+        "4343389": {
+          "kind": "paired_SysInit_Boolean_from_resource_module_storage",
+          "module_addresses": [
+            4343392,
+            9426536
+          ],
+          "module_relative_offset": -3,
+          "operand": 48,
+          "width": 1
+        },
+        "4343696": {
+          "compiled_index": 6,
+          "finalization_operand": 19,
+          "initialization_operand": 19,
+          "kind": "paired_delphi_unit_counter",
+          "native_index": 7,
+          "unit": "sysutils",
+          "width": 4
+        }
+      },
+      "code": "558bec33c05568a0dd400064ff30648920832d90474200017340b8e8d84000e8d85dffffb8d4d94000e8f65dffff803d5d46420000740fb83c314200bab4dd4000e85e60ffffe8ade4ffffe8ace5ffffe897f5ffffe8f6efffff33c05a595964891068a7dd4000c3e98359ffffebf85dc3",
+      "compiled_lifecycle": [
+        4250936,
+        4250552
+      ],
+      "compiled_sha256": "bd7d35d2e22313ebc22eff9020cce9bd1e7f360d2d8a145a00b2a23159187d6f",
+      "compiled_startup": 4337284,
+      "compiled_unit_index": 6,
+      "compiled_va": 4250936,
+      "graph": {
+        "edges": [
+          [
+            0,
+            "fallthrough",
+            1
+          ],
+          [
+            1,
+            "fallthrough",
+            3
+          ],
+          [
+            3,
+            "fallthrough",
+            5
+          ],
+          [
+            5,
+            "fallthrough",
+            6
+          ],
+          [
+            6,
+            "fallthrough",
+            11
+          ],
+          [
+            11,
+            "fallthrough",
+            14
+          ],
+          [
+            14,
+            "fallthrough",
+            17
+          ],
+          [
+            17,
+            "fallthrough",
+            24
+          ],
+          [
+            24,
+            "internal_branch",
+            90
+          ],
+          [
+            24,
+            "fallthrough",
+            26
+          ],
+          [
+            26,
+            "fallthrough",
+            31
+          ],
+          [
+            31,
+            "external_call",
+            4209460
+          ],
+          [
+            31,
+            "fallthrough",
+            36
+          ],
+          [
+            36,
+            "fallthrough",
+            41
+          ],
+          [
+            41,
+            "external_call",
+            4209500
+          ],
+          [
+            41,
+            "fallthrough",
+            46
+          ],
+          [
+            46,
+            "fallthrough",
+            53
+          ],
+          [
+            53,
+            "internal_branch",
+            70
+          ],
+          [
+            53,
+            "fallthrough",
+            55
+          ],
+          [
+            55,
+            "fallthrough",
+            60
+          ],
+          [
+            60,
+            "fallthrough",
+            65
+          ],
+          [
+            65,
+            "external_call",
+            4210140
+          ],
+          [
+            65,
+            "fallthrough",
+            70
+          ],
+          [
+            70,
+            "external_call",
+            4244016
+          ],
+          [
+            70,
+            "fallthrough",
+            75
+          ],
+          [
+            75,
+            "external_call",
+            4244276
+          ],
+          [
+            75,
+            "fallthrough",
+            80
+          ],
+          [
+            80,
+            "external_call",
+            4248356
+          ],
+          [
+            80,
+            "fallthrough",
+            85
+          ],
+          [
+            85,
+            "external_call",
+            4246920
+          ],
+          [
+            85,
+            "fallthrough",
+            90
+          ],
+          [
+            90,
+            "fallthrough",
+            92
+          ],
+          [
+            92,
+            "fallthrough",
+            93
+          ],
+          [
+            93,
+            "fallthrough",
+            94
+          ],
+          [
+            94,
+            "fallthrough",
+            95
+          ],
+          [
+            95,
+            "fallthrough",
+            98
+          ],
+          [
+            98,
+            "fallthrough",
+            103
+          ],
+          [
+            103,
+            "return",
+            ""
+          ],
+          [
+            104,
+            "external_branch",
+            4208424
+          ],
+          [
+            104,
+            "finally_dispatch_resume",
+            109
+          ],
+          [
+            109,
+            "internal_branch",
+            103
+          ],
+          [
+            111,
+            "fallthrough",
+            112
+          ],
+          [
+            112,
+            "return",
+            ""
+          ]
+        ],
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          7,
+          2,
+          5,
+          5,
+          5,
+          5,
+          7,
+          2,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1
+        ],
+        "registered_entries": [
+          104,
+          111
+        ]
+      },
+      "indexed_bytes": 0,
+      "native": "558bec33c055687431410064ff30648920832db4f98f00017340b8bc2c4100e8b41fffffb8a82d4100e8d21fffff803d65d68f0000740fb858288f00ba88314100e80223ffffe889e3ffffe888e4ffffe8e3f4ffffe826efffff33c05a5959648910687b314100c3e9a31bffffebf85dc3",
+      "native_chunks": [],
+      "native_graph": {
+        "edges": [
+          [
+            0,
+            "fallthrough",
+            1
+          ],
+          [
+            1,
+            "fallthrough",
+            3
+          ],
+          [
+            3,
+            "fallthrough",
+            5
+          ],
+          [
+            5,
+            "fallthrough",
+            6
+          ],
+          [
+            6,
+            "fallthrough",
+            11
+          ],
+          [
+            11,
+            "fallthrough",
+            14
+          ],
+          [
+            14,
+            "fallthrough",
+            17
+          ],
+          [
+            17,
+            "fallthrough",
+            24
+          ],
+          [
+            24,
+            "internal_branch",
+            90
+          ],
+          [
+            24,
+            "fallthrough",
+            26
+          ],
+          [
+            26,
+            "fallthrough",
+            31
+          ],
+          [
+            31,
+            "external_call",
+            4215012
+          ],
+          [
+            31,
+            "fallthrough",
+            36
+          ],
+          [
+            36,
+            "fallthrough",
+            41
+          ],
+          [
+            41,
+            "external_call",
+            4215052
+          ],
+          [
+            41,
+            "fallthrough",
+            46
+          ],
+          [
+            46,
+            "fallthrough",
+            53
+          ],
+          [
+            53,
+            "internal_branch",
+            70
+          ],
+          [
+            53,
+            "fallthrough",
+            55
+          ],
+          [
+            55,
+            "fallthrough",
+            60
+          ],
+          [
+            60,
+            "fallthrough",
+            65
+          ],
+          [
+            65,
+            "external_call",
+            4215892
+          ],
+          [
+            65,
+            "fallthrough",
+            70
+          ],
+          [
+            70,
+            "external_call",
+            4265184
+          ],
+          [
+            70,
+            "fallthrough",
+            75
+          ],
+          [
+            75,
+            "external_call",
+            4265444
+          ],
+          [
+            75,
+            "fallthrough",
+            80
+          ],
+          [
+            80,
+            "external_call",
+            4269636
+          ],
+          [
+            80,
+            "fallthrough",
+            85
+          ],
+          [
+            85,
+            "external_call",
+            4268172
+          ],
+          [
+            85,
+            "fallthrough",
+            90
+          ],
+          [
+            90,
+            "fallthrough",
+            92
+          ],
+          [
+            92,
+            "fallthrough",
+            93
+          ],
+          [
+            93,
+            "fallthrough",
+            94
+          ],
+          [
+            94,
+            "fallthrough",
+            95
+          ],
+          [
+            95,
+            "fallthrough",
+            98
+          ],
+          [
+            98,
+            "fallthrough",
+            103
+          ],
+          [
+            103,
+            "return",
+            ""
+          ],
+          [
+            104,
+            "external_branch",
+            4214044
+          ],
+          [
+            104,
+            "finally_dispatch_resume",
+            109
+          ],
+          [
+            109,
+            "internal_branch",
+            103
+          ],
+          [
+            111,
+            "fallthrough",
+            112
+          ],
+          [
+            112,
+            "return",
+            ""
+          ]
+        ],
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          7,
+          2,
+          5,
+          5,
+          5,
+          5,
+          7,
+          2,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1
+        ],
+        "registered_entries": [
+          104,
+          111
+        ]
+      },
+      "native_lifecycle": [
+        4272396,
+        4272012
+      ],
+      "native_sha256": "dcb4a87ff26b5f09d024b2149ae301edc0422d043bf5ac48e1f9fe5f9b7ea7bd",
+      "native_startup": 9374536,
+      "native_unit_index": 7,
+      "outside_index_bytes": 113,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4251040,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "74314100",
+          "native_target": 4272500,
+          "offset": 7,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4343696,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "b4f98f00",
+          "native_target": 9435572,
+          "offset": 19,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4251026,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "40",
+          "native_target": 4272486,
+          "offset": 25,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4249832,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "bc2c4100",
+          "native_target": 4271292,
+          "offset": 27,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209460,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b41fffff",
+          "native_target": 4215012,
+          "offset": 32,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4250068,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "a82d4100",
+          "native_target": 4271528,
+          "offset": 37,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209500,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d21fffff",
+          "native_target": 4215052,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 1,
+          "compiled_target": 4343389,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "65d68f00",
+          "native_target": 9426533,
+          "offset": 48,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4251006,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4272466,
+          "offset": 54,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4337980,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "58288f00",
+          "native_target": 9381976,
+          "offset": 56,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4251060,
+          "dependency": {
+            "sha256": "3c2779ec91cb039ddfb27bcfd9d9083d301fcc9c9f398b1d46f28aa6920628eb",
+            "size": 11,
+            "va": 4251052
+          },
+          "evidence": "immortal_ansi_string_3c2779ec91cb039ddfb27bcfd9d9083d301fcc9c9f398b1d46f28aa6920628eb",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "88314100",
+          "native_target": 4272520,
+          "offset": 61,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210140,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0223ffff",
+          "native_target": 4215892,
+          "offset": 66,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4244016,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "89e3ffff",
+          "native_target": 4265184,
+          "offset": 71,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4244276,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "88e4ffff",
+          "native_target": 4265444,
+          "offset": 76,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4248356,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e3f4ffff",
+          "native_target": 4269636,
+          "offset": 81,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4246920,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "26efffff",
+          "native_target": 4268172,
+          "offset": 86,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4251047,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "7b314100",
+          "native_target": 4272507,
+          "offset": 99,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a31bffff",
+          "native_target": 4214044,
+          "offset": 105,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4251039,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f8",
+          "native_target": 4272499,
+          "offset": 110,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 113,
+      "source": {
+        "end_line": 16593,
+        "first_line": 16575,
+        "keyword": "initialization",
+        "map_lines": [
+          16575,
+          16576,
+          16577,
+          16587,
+          16588,
+          16590,
+          16592
+        ],
+        "path": "pascal-fast-rtl-123/SysUtils.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SysUtils.Initialization",
+      "va": 4272396
+    }
+  ],
+  "indexed_bytes": 0,
+  "module": "delphi-sysutils-bootstrap-20261121",
+  "outside_index_bytes": 113,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false
+}

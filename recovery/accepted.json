@@ -117,6 +117,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
+    "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "decomp/experiments/delphi-sysutils-bootstrap-20261121/verify.py",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
@@ -815,6 +816,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
+    "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
@@ -5368,6 +5370,20 @@
         ]
       ],
       "va": 4270924
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
+        "recovered/project.json:set737"
+      ],
+      "ranges": [
+        [
+          4272396,
+          4272509
+        ]
+      ],
+      "va": 4272396
     },
     {
       "indexed_ranges": [
@@ -257113,10 +257129,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 42.97467885647482,
-    "full_proved_bytes": 1482684,
+    "full_proved_bytes": 1482797,
     "indexed_bytes": 1288062,
-    "outside_index_bytes": 194622,
-    "unique_bodies": 13905,
+    "outside_index_bytes": 194735,
+    "unique_bodies": 13906,
     "unique_indexed_bodies": 12167
   }
 }
