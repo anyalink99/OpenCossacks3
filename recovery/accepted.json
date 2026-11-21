@@ -117,6 +117,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
     "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json": "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/verify.py",
+    "decomp/experiments/delphi-synedit-construction-and-indy-send-20261121/proof.json": "decomp/experiments/delphi-synedit-construction-and-indy-send-20261121/verify.py",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json": "decomp/experiments/delphi-synedit-construction-and-input-20261121/verify.py",
     "decomp/experiments/delphi-synedit-drag-and-undo-20261121/proof.json": "decomp/experiments/delphi-synedit-drag-and-undo-20261121/verify.py",
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json": "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py",
@@ -832,6 +833,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
     "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+    "decomp/experiments/delphi-synedit-construction-and-indy-send-20261121/proof.json",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json",
     "decomp/experiments/delphi-synedit-drag-and-undo-20261121/proof.json",
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
@@ -106051,6 +106053,25 @@
         ]
       ],
       "va": 5970292
+    },
+    {
+      "indexed_ranges": [
+        [
+          5970356,
+          5970547
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-construction-and-indy-send-20261121/proof.json",
+        "recovered/project.json:set769"
+      ],
+      "ranges": [
+        [
+          5970356,
+          5970561
+        ]
+      ],
+      "va": 5970356
     },
     {
       "indexed_ranges": [],
@@ -236239,6 +236260,25 @@
       "va": 9053392
     },
     {
+      "indexed_ranges": [
+        [
+          9053532,
+          9053670
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-construction-and-indy-send-20261121/proof.json",
+        "recovered/project.json:set770"
+      ],
+      "ranges": [
+        [
+          9053532,
+          9053670
+        ]
+      ],
+      "va": 9053532
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-source-methods-20261118/proof.json",
@@ -237990,6 +238030,25 @@
         ]
       ],
       "va": 9064124
+    },
+    {
+      "indexed_ranges": [
+        [
+          9064140,
+          9064200
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-construction-and-indy-send-20261121/proof.json",
+        "recovered/project.json:set770"
+      ],
+      "ranges": [
+        [
+          9064140,
+          9064200
+        ]
+      ],
+      "va": 9064140
     },
     {
       "indexed_ranges": [
@@ -258339,11 +258398,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.27415257545397,
-    "full_proved_bytes": 1500020,
-    "indexed_bytes": 1297038,
-    "outside_index_bytes": 202982,
-    "unique_bodies": 13971,
-    "unique_indexed_bodies": 12212
+    "byte_percentage": 43.287131104496176,
+    "full_proved_bytes": 1500423,
+    "indexed_bytes": 1297427,
+    "outside_index_bytes": 202996,
+    "unique_bodies": 13974,
+    "unique_indexed_bodies": 12215
   }
 }
