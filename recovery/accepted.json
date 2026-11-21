@@ -280,6 +280,7 @@
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json": "decomp/experiments/library-glscene-texture-matrix-20261121/verify.py",
+    "decomp/experiments/library-glscene-texture-notification-20261121/proof.json": "decomp/experiments/library-glscene-texture-notification-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-paths-20261121/proof.json": "decomp/experiments/library-glscene-texture-paths-20261121/verify.py",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json": "decomp/experiments/library-glsound-library-access-20261121/verify.py",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
@@ -1058,6 +1059,7 @@
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json",
+    "decomp/experiments/library-glscene-texture-notification-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-paths-20261121/proof.json",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
@@ -80473,6 +80475,25 @@
     {
       "indexed_ranges": [
         [
+          5176532,
+          5176599
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-texture-notification-20261121/proof.json",
+        "recovered/project.json:set766"
+      ],
+      "ranges": [
+        [
+          5176532,
+          5176599
+        ]
+      ],
+      "va": 5176532
+    },
+    {
+      "indexed_ranges": [
+        [
           5178652,
           5178661
         ]
@@ -80530,6 +80551,29 @@
         ]
       ],
       "va": 5178700
+    },
+    {
+      "indexed_ranges": [
+        [
+          5178912,
+          5179176
+        ],
+        [
+          5179183,
+          5179189
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-texture-notification-20261121/proof.json",
+        "recovered/project.json:set766"
+      ],
+      "ranges": [
+        [
+          5178912,
+          5179189
+        ]
+      ],
+      "va": 5178912
     },
     {
       "indexed_ranges": [
@@ -255260,11 +255304,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.92281745515401,
-    "full_proved_bytes": 1422922,
-    "indexed_bytes": 1256535,
-    "outside_index_bytes": 166387,
-    "unique_bodies": 13805,
-    "unique_indexed_bodies": 12099
+    "byte_percentage": 41.93406106514688,
+    "full_proved_bytes": 1423266,
+    "indexed_bytes": 1256872,
+    "outside_index_bytes": 166394,
+    "unique_bodies": 13807,
+    "unique_indexed_bodies": 12101
   }
 }
