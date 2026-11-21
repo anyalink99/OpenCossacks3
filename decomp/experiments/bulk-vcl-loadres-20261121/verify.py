@@ -944,7 +944,7 @@ def run(module,args):
     else:
         assert selection==spec
         assert read(directory/'inputs-sha256.json')==inputs(source_plan)
-        assert doc==read(directory/'proof.json')
+        assert encoded(doc)==(directory/'proof.json').read_bytes()
         assert [s for s in manifest['pascal_layers'] if s.get('module')==module]==[layer]
 
 
