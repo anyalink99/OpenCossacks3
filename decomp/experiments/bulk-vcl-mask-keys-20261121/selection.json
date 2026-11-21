@@ -1,0 +1,48 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          414,
+          468,
+          "procedure TCustomMaskEdit.SetCursor(Pos: Integer);"
+        ]
+      ],
+      "native_name": "Mask.TCustomMaskEdit.SetCursor",
+      "native_upper": 6185724,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 621
+      },
+      "size": 621,
+      "source": "pascal-vcl-142/Mask.pas",
+      "symbol": "mask.tcustommaskedit.setcursor",
+      "va": 6185100
+    }
+  ],
+  "carrier": "vcl-screen-constructor-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/controls-begin-drag-20261119/proof.json",
+    "experiments/controls-dock-sites-20261119/proof.json",
+    "experiments/controls-paired-20261119/proof.json",
+    "experiments/vcl-common-dispatch-off-index-20261119/proof.json",
+    "experiments/vcl-direct-call-closure-20261119/proof.json",
+    "experiments/vcl-docking-capture-messages-20261119/proof.json",
+    "experiments/vcl-drag-colors-20261119/proof.json",
+    "experiments/vcl-drag-object-lifetime-20261120/proof.json",
+    "experiments/vcl-geometry-callers-20261119/proof.json",
+    "experiments/vcl-grid-mask-20261116/proof.json",
+    "experiments/vcl-standard-dispatch-off-index-20261119/proof.json",
+    "experiments/vcl-window-control-tables-20261119/proof.json",
+    "experiments/vcl-winhelp-viewer-20261120/proof.json"
+  ],
+  "module": "bulk-vcl-mask-keys-20261121",
+  "receipt": "decomp/experiments/bulk-vcl-mask-keys-20261121/proof.json",
+  "vcl_assets": true,
+  "vcl_literals": true,
+  "vcl_storage": true
+}
