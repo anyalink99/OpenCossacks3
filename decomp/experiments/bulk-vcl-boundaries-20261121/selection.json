@@ -1,0 +1,143 @@
+{
+  "candidates": [
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          2981,
+          3134,
+          "procedure ReadIcon(Stream: TStream;"
+        ]
+      ],
+      "native_name": "Graphics.ReadIcon",
+      "native_upper": 4406676,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b8be55dc20c00",
+        "frames": 4,
+        "size": 775
+      },
+      "size": 775,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.readicon",
+      "va": 4405900
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          296,
+          320,
+          "constructor TMultiCaster.Create(AOwner: TComponent);"
+        ]
+      ],
+      "native_name": "AppEvnts.TMultiCaster.Create",
+      "ordinal": 0,
+      "size": 373,
+      "source": "pascal-vcl-142/AppEvnts.pas",
+      "symbol": "appevnts.tmulticaster.create",
+      "va": 9242948
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          2583,
+          2615,
+          "constructor TCustomForm.CreateNew(AOwner: TComponent;"
+        ]
+      ],
+      "native_name": "Forms.TCustomForm.CreateNew",
+      "native_upper": 4675828,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "8bc35e5b595dc20400",
+        "frames": 0,
+        "size": 369
+      },
+      "size": 369,
+      "source": "pascal-vcl-142/Forms.pas",
+      "symbol": "forms.tcustomform.createnew",
+      "va": 4673480
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          5365,
+          5390,
+          "constructor TWinControl.Create(AOwner: TComponent);"
+        ]
+      ],
+      "native_name": "Controls.TWinControl.Create",
+      "native_upper": 4776308,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "8bc35e5b59595dc3",
+        "frames": 1,
+        "size": 286
+      },
+      "size": 286,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.twincontrol.create",
+      "va": 4776016
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          910,
+          925,
+          "constructor TSpeedButton.Create(AOwner: TComponent);"
+        ]
+      ],
+      "native_name": "Buttons.TSpeedButton.Create",
+      "ordinal": 0,
+      "size": 187,
+      "source": "pascal-vcl-142/Buttons.pas",
+      "symbol": "buttons.tspeedbutton.create",
+      "va": 4489728
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          462,
+          475,
+          "constructor TButtonGlyph.Create;"
+        ]
+      ],
+      "native_name": "Buttons.TButtonGlyph.Create",
+      "ordinal": 0,
+      "size": 145,
+      "source": "pascal-vcl-142/Buttons.pas",
+      "symbol": "buttons.tbuttonglyph.create",
+      "va": 4485988
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          648,
+          653,
+          "constructor TWinHelpViewer.Create;"
+        ]
+      ],
+      "native_name": "WinHelpViewer.TWinHelpViewer.Create",
+      "ordinal": 0,
+      "size": 72,
+      "source": "pascal-vcl-142/WinHelpViewer.pas",
+      "symbol": "winhelpviewer.twinhelpviewer.create",
+      "va": 4648800
+    }
+  ],
+  "carrier": "vcl-screen-constructor-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-vcl-boundaries-20261121",
+  "receipt": "decomp/experiments/bulk-vcl-boundaries-20261121/proof.json",
+  "vcl_assets": true,
+  "vcl_storage": true
+}
