@@ -262,6 +262,7 @@
     "decomp/experiments/library-frame-images-20261121/proof.json": "decomp/experiments/library-frame-images-20261121/verify.py",
     "decomp/experiments/library-frame-vcl-fn-20261121/proof.json": "decomp/experiments/library-frame-vcl-fn-20261121/verify.py",
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json": "decomp/experiments/library-gl-material-unique-name-20261121/verify.py",
+    "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json": "decomp/experiments/library-glsound-library-access-20261121/verify.py",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
@@ -1017,6 +1018,7 @@
     "decomp/experiments/library-frame-images-20261121/proof.json",
     "decomp/experiments/library-frame-vcl-fn-20261121/proof.json",
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json",
+    "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
@@ -94607,6 +94609,25 @@
         ]
       ],
       "va": 5623300
+    },
+    {
+      "indexed_ranges": [
+        [
+          5627488,
+          5627586
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
+        "recovered/project.json:set743"
+      ],
+      "ranges": [
+        [
+          5627488,
+          5627586
+        ]
+      ],
+      "va": 5627488
     },
     {
       "indexed_ranges": [
@@ -225743,6 +225764,20 @@
       "va": 8940468
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
+        "recovered/project.json:set743"
+      ],
+      "ranges": [
+        [
+          8949320,
+          8949365
+        ]
+      ],
+      "va": 8949320
+    },
+    {
       "indexed_ranges": [
         [
           8949504,
@@ -254314,11 +254349,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.799638202650556,
-    "full_proved_bytes": 1417303,
-    "indexed_bytes": 1252843,
-    "outside_index_bytes": 164460,
-    "unique_bodies": 13753,
-    "unique_indexed_bodies": 12067
+    "byte_percentage": 41.80290785778201,
+    "full_proved_bytes": 1417446,
+    "indexed_bytes": 1252941,
+    "outside_index_bytes": 164505,
+    "unique_bodies": 13755,
+    "unique_indexed_bodies": 12068
   }
 }

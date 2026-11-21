@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 412 624 / 5 768 048 байт всего EXE (24,490503546%)**. В ledger 13 755 тел и 1 417 446 доказанных байтов Pascal, из них 164 505 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-persistent-lifetime-20261121](decomp/experiments/library-glscene-persistent-lifetime-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 412 481 / 5 768 048 байт всего EXE (24,488024372%)**. В ledger 13 753 тел и 1 417 303 доказанных байтов Pascal, из них 164 460 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-sysutils-exit-callback-20261121](decomp/experiments/library-sysutils-exit-callback-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 412 428 / 5 768 048 байт всего EXE (24,487105516%)**. В ledger 13 752 тел и 1 417 250 доказанных байтов Pascal, из них 164 407 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-sysutils-exit-chain-20261121](decomp/experiments/library-sysutils-exit-chain-20261121/README.md).

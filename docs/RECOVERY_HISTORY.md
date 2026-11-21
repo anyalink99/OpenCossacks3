@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 143 уникальных байтов. [library-glscene-persistent-lifetime-20261121](../decomp/experiments/library-glscene-persistent-lifetime-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 53 уникальных байтов. [library-sysutils-exit-callback-20261121](../decomp/experiments/library-sysutils-exit-callback-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 70 уникальных байтов. [library-sysutils-exit-chain-20261121](../decomp/experiments/library-sysutils-exit-chain-20261121/README.md).
