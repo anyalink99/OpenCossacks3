@@ -275,6 +275,7 @@
     "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json": "decomp/experiments/library-glscene-picture-image-methods-20261121/verify.py",
     "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json": "decomp/experiments/library-glscene-quaternion-list-20261121/verify.py",
     "decomp/experiments/library-glscene-renderpoint-arrays-20261121/proof.json": "decomp/experiments/library-glscene-renderpoint-arrays-20261121/verify.py",
+    "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json": "decomp/experiments/library-glscene-renderpoint-events-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
@@ -1052,6 +1053,7 @@
     "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json",
     "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json",
     "decomp/experiments/library-glscene-renderpoint-arrays-20261121/proof.json",
+    "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
@@ -75872,6 +75874,20 @@
       "va": 5041796
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json",
+        "recovered/project.json:set765"
+      ],
+      "ranges": [
+        [
+          5041868,
+          5041912
+        ]
+      ],
+      "va": 5041868
+    },
+    {
       "indexed_ranges": [
         [
           5041972,
@@ -98094,6 +98110,39 @@
         ]
       ],
       "va": 5775796
+    },
+    {
+      "indexed_ranges": [
+        [
+          5775836,
+          5775899
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json",
+        "recovered/project.json:set765"
+      ],
+      "ranges": [
+        [
+          5775836,
+          5775899
+        ]
+      ],
+      "va": 5775836
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json",
+        "recovered/project.json:set765"
+      ],
+      "ranges": [
+        [
+          5775936,
+          5775945
+        ]
+      ],
+      "va": 5775936
     },
     {
       "indexed_ranges": [
@@ -255211,11 +255260,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.92071553399808,
-    "full_proved_bytes": 1422806,
-    "indexed_bytes": 1256472,
-    "outside_index_bytes": 166334,
-    "unique_bodies": 13802,
-    "unique_indexed_bodies": 12098
+    "byte_percentage": 41.92281745515401,
+    "full_proved_bytes": 1422922,
+    "indexed_bytes": 1256535,
+    "outside_index_bytes": 166387,
+    "unique_bodies": 13805,
+    "unique_indexed_bodies": 12099
   }
 }
