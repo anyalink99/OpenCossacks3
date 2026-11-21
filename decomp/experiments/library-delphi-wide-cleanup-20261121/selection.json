@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TWideStrings",
+        "native_sha256": "fd7bba2ba9c861b276c51be8e471d58ae559f6bbfb3eef6c39ec533cb176b2b0",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5496692,
+        "width": 8,
+        "wsdl_wide_destroy": true
+      },
+      "native_name": "WSDLIntf.TWideStrings.Destroy",
+      "native_upper": 5498028,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5d5f5e5bc3",
+        "frames": 0,
+        "size": 92
+      },
+      "size": 92,
+      "source": "pascal-library-delphi-wide-cleanup-20261121/WSDLIntf.pas",
+      "symbol": "wsdlintf.twidestrings.destroy",
+      "va": 5497936
+    },
+    {
+      "native_name": "WSDLIntf.TWideStrings.Clear",
+      "native_upper": 5498260,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "085f5e5bc3",
+        "frames": 0,
+        "size": 60
+      },
+      "size": 60,
+      "source": "pascal-library-delphi-wide-cleanup-20261121/WSDLIntf.pas",
+      "symbol": "wsdlintf.twidestrings.clear",
+      "va": 5498200
+    },
+    {
+      "native_name": "WinSock.FD_ZERO",
+      "native_upper": 5910344,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "33d28910c3",
+        "frames": 0,
+        "size": 5
+      },
+      "size": 5,
+      "source": "pascal-library-delphi-web-actions-20261121/WinSock.pas",
+      "symbol": "winsock.fd_zero",
+      "va": 5910336
+    }
+  ],
+  "carrier": "library-delphi-web-actions-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-delphi-wide-cleanup-20261121",
+  "receipt": "decomp/experiments/library-delphi-wide-cleanup-20261121/proof.json",
+  "reference_source_copies": [
+    {
+      "original": "reference/delphi7/Source/Internet/WSDLIntf.pas",
+      "original_sha256": "ea4f1ec8df54bb5972b1d4b92d78d35a09adb42de9674dadbef8fcc37d41ffa2",
+      "path": "pascal-library-delphi-wide-cleanup-20261121/WSDLIntf.pas",
+      "sha256": "c29aeb801e400ade18910faa15222f7d6550d3946b9cc9d4c4bcf4afcf0c02b6",
+      "supersedes": "pascal-library-delphi-web-actions-20261121/WSDLIntf.pas",
+      "wsdl_record_layout": true
+    }
+  ],
+  "separate_probe": {
+    "path": "pascal-library-delphi-wide-cleanup-20261121/WideCleanupProbe.dpr",
+    "sha256": "46baf8dcc617fe7683d47013ce63efb59bb3273969f9d6551bf607ab6bfea0a9"
+  },
+  "standalone_sources": [
+    {
+      "path": "pascal-library-delphi-wide-cleanup-20261121/WSDLIntf.pas",
+      "sha256": "c29aeb801e400ade18910faa15222f7d6550d3946b9cc9d4c4bcf4afcf0c02b6"
+    }
+  ],
+  "wsdl_managed_record": true
+}

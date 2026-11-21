@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 3 тел и 157 уникальных байтов. [library-delphi-wide-cleanup-20261121](../decomp/experiments/library-delphi-wide-cleanup-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 5 тел и 270 уникальных байтов. [library-delphi-web-actions-20261121](../decomp/experiments/library-delphi-web-actions-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 2 тел и 629 уникальных байтов. [library-tnt-wide-assign-20261121](../decomp/experiments/library-tnt-wide-assign-20261121/README.md).

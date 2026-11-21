@@ -242,6 +242,7 @@
     "decomp/experiments/library-case-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-case-fast-vcl-120-20261121/verify.py",
     "decomp/experiments/library-combo-guid-20261121/proof.json": "decomp/experiments/library-combo-guid-20261121/verify.py",
     "decomp/experiments/library-delphi-web-actions-20261121/proof.json": "decomp/experiments/library-delphi-web-actions-20261121/verify.py",
+    "decomp/experiments/library-delphi-wide-cleanup-20261121/proof.json": "decomp/experiments/library-delphi-wide-cleanup-20261121/verify.py",
     "decomp/experiments/library-dialog-tables-20261121/proof.json": "decomp/experiments/library-dialog-tables-20261121/verify.py",
     "decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/proof.json": "decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/verify.py",
     "decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/verify.py",
@@ -994,6 +995,7 @@
     "decomp/experiments/library-case-fast-vcl-120-20261121/proof.json",
     "decomp/experiments/library-combo-guid-20261121/proof.json",
     "decomp/experiments/library-delphi-web-actions-20261121/proof.json",
+    "decomp/experiments/library-delphi-wide-cleanup-20261121/proof.json",
     "decomp/experiments/library-dialog-tables-20261121/proof.json",
     "decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/proof.json",
     "decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/proof.json",
@@ -88987,6 +88989,25 @@
     {
       "indexed_ranges": [
         [
+          5497936,
+          5498028
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-wide-cleanup-20261121/proof.json",
+        "recovered/project.json:set740"
+      ],
+      "ranges": [
+        [
+          5497936,
+          5498028
+        ]
+      ],
+      "va": 5497936
+    },
+    {
+      "indexed_ranges": [
+        [
           5498028,
           5498085
         ]
@@ -89039,6 +89060,25 @@
         ]
       ],
       "va": 5498192
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498200,
+          5498260
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-wide-cleanup-20261121/proof.json",
+        "recovered/project.json:set740"
+      ],
+      "ranges": [
+        [
+          5498200,
+          5498260
+        ]
+      ],
+      "va": 5498200
     },
     {
       "indexed_ranges": [
@@ -99499,6 +99539,25 @@
         ]
       ],
       "va": 5910320
+    },
+    {
+      "indexed_ranges": [
+        [
+          5910336,
+          5910341
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-wide-cleanup-20261121/proof.json",
+        "recovered/project.json:set740"
+      ],
+      "ranges": [
+        [
+          5910336,
+          5910341
+        ]
+      ],
+      "va": 5910336
     },
     {
       "indexed_ranges": [
@@ -254218,11 +254277,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.79206461372361,
-    "full_proved_bytes": 1417023,
-    "indexed_bytes": 1252616,
+    "byte_percentage": 41.797302734699514,
+    "full_proved_bytes": 1417180,
+    "indexed_bytes": 1252773,
     "outside_index_bytes": 164407,
-    "unique_bodies": 13748,
-    "unique_indexed_bodies": 12063
+    "unique_bodies": 13751,
+    "unique_indexed_bodies": 12066
   }
 }
