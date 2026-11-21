@@ -103,6 +103,7 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
+    "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json": "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/verify.py",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json": "decomp/experiments/delphi-synedit-construction-and-input-20261121/verify.py",
     "decomp/experiments/delphi-synedit-drag-and-undo-20261121/proof.json": "decomp/experiments/delphi-synedit-drag-and-undo-20261121/verify.py",
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json": "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py",
@@ -786,6 +787,7 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
+    "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json",
     "decomp/experiments/delphi-synedit-drag-and-undo-20261121/proof.json",
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
@@ -15665,6 +15667,48 @@
       "va": 4386580
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "recovered/project.json:set701"
+      ],
+      "ranges": [
+        [
+          4386740,
+          4386843
+        ]
+      ],
+      "va": 4386740
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "recovered/project.json:set701"
+      ],
+      "ranges": [
+        [
+          4386844,
+          4386976
+        ]
+      ],
+      "va": 4386844
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "recovered/project.json:set701"
+      ],
+      "ranges": [
+        [
+          4386976,
+          4387073
+        ]
+      ],
+      "va": 4386976
+    },
+    {
       "indexed_ranges": [
         [
           4387588,
@@ -15739,6 +15783,20 @@
         ]
       ],
       "va": 4387624
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "recovered/project.json:set701"
+      ],
+      "ranges": [
+        [
+          4387636,
+          4387759
+        ]
+      ],
+      "va": 4387636
     },
     {
       "indexed_ranges": [
@@ -20577,6 +20635,29 @@
         ]
       ],
       "va": 4422636
+    },
+    {
+      "indexed_ranges": [
+        [
+          4422732,
+          4422867
+        ],
+        [
+          4422890,
+          4422963
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "recovered/project.json:set703"
+      ],
+      "ranges": [
+        [
+          4422732,
+          4422986
+        ]
+      ],
+      "va": 4422732
     },
     {
       "indexed_ranges": [],
@@ -78407,6 +78488,29 @@
         ]
       ],
       "va": 5061308
+    },
+    {
+      "indexed_ranges": [
+        [
+          5061444,
+          5062398
+        ],
+        [
+          5062469,
+          5062479
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "recovered/project.json:set702"
+      ],
+      "ranges": [
+        [
+          5061444,
+          5062479
+        ]
+      ],
+      "va": 5061444
     },
     {
       "indexed_ranges": [
@@ -255655,11 +255759,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.66449534874876,
-    "full_proved_bytes": 1459707,
-    "indexed_bytes": 1278765,
-    "outside_index_bytes": 180942,
-    "unique_bodies": 13821,
-    "unique_indexed_bodies": 12136
+    "byte_percentage": 42.70359775501475,
+    "full_proved_bytes": 1461451,
+    "indexed_bytes": 1279937,
+    "outside_index_bytes": 181514,
+    "unique_bodies": 13827,
+    "unique_indexed_bodies": 12138
   }
 }
