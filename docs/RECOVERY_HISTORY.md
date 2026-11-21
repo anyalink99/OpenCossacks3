@@ -1,5 +1,9 @@
 # История восстановления
 
+21 ноября 2026, локально. Delphi thread entry and cleanup. Прирост 165 байт. [Доказательства](../decomp/experiments/delphi-thread-entry-20261121/README.md).
+
+21 ноября 2026, локально. Delphi toolbar button positioning. Прирост 325 байт. [Доказательства](../decomp/experiments/delphi-toolbar-button-index-20261121/README.md).
+
 21 ноября 2026, локально. Delphi startup and teardown slots. Прирост 389 байт. [Доказательства](../decomp/experiments/delphi-wide-unit-lifecycle-20261121/README.md).
 
 21 ноября 2026, локально. ComboBoxEx collection notification. Прирост 110 байт. [Доказательства](../decomp/experiments/delphi-vcl-collection-notify-20261121/README.md).

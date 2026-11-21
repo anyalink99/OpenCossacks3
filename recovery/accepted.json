@@ -142,6 +142,8 @@
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json": "decomp/experiments/delphi-sysutils-shutdown-20261121/verify.py",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
+    "decomp/experiments/delphi-thread-entry-20261121/proof.json": "decomp/experiments/delphi-thread-entry-20261121/verify.py",
+    "decomp/experiments/delphi-toolbar-button-index-20261121/proof.json": "decomp/experiments/delphi-toolbar-button-index-20261121/verify.py",
     "decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/proof.json": "decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/verify.py",
     "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/proof.json": "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
@@ -892,6 +894,8 @@
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
+    "decomp/experiments/delphi-thread-entry-20261121/proof.json",
+    "decomp/experiments/delphi-toolbar-button-index-20261121/proof.json",
     "decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/proof.json",
     "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
@@ -15543,6 +15547,29 @@
         ]
       ],
       "va": 4381764
+    },
+    {
+      "indexed_ranges": [
+        [
+          4382192,
+          4382257
+        ],
+        [
+          4382278,
+          4382342
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-thread-entry-20261121/proof.json",
+        "recovered/project.json:set823"
+      ],
+      "ranges": [
+        [
+          4382192,
+          4382357
+        ]
+      ],
+      "va": 4382192
     },
     {
       "indexed_ranges": [
@@ -38636,6 +38663,25 @@
         ]
       ],
       "va": 4572496
+    },
+    {
+      "indexed_ranges": [
+        [
+          4572512,
+          4572837
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-toolbar-button-index-20261121/proof.json",
+        "recovered/project.json:set822"
+      ],
+      "ranges": [
+        [
+          4572512,
+          4572837
+        ]
+      ],
+      "va": 4572512
     },
     {
       "indexed_ranges": [
@@ -261807,11 +261853,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.71332064173321,
-    "full_proved_bytes": 1521041,
-    "indexed_bytes": 1310201,
-    "outside_index_bytes": 210840,
-    "unique_bodies": 14169,
-    "unique_indexed_bodies": 12330
+    "byte_percentage": 43.7284678195871,
+    "full_proved_bytes": 1521531,
+    "indexed_bytes": 1310655,
+    "outside_index_bytes": 210876,
+    "unique_bodies": 14171,
+    "unique_indexed_bodies": 12332
   }
 }
