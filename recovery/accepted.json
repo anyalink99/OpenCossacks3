@@ -113,6 +113,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
+    "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
@@ -800,6 +801,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
+    "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
@@ -39327,6 +39329,29 @@
     {
       "indexed_ranges": [
         [
+          4591520,
+          4591549
+        ],
+        [
+          4591637,
+          4591797
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
+        "recovered/project.json:set712"
+      ],
+      "ranges": [
+        [
+          4591520,
+          4591797
+        ]
+      ],
+      "va": 4591520
+    },
+    {
+      "indexed_ranges": [
+        [
           4591800,
           4591953
         ]
@@ -39342,6 +39367,52 @@
         ]
       ],
       "va": 4591800
+    },
+    {
+      "indexed_ranges": [
+        [
+          4591956,
+          4591985
+        ],
+        [
+          4592065,
+          4592225
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
+        "recovered/project.json:set712"
+      ],
+      "ranges": [
+        [
+          4591956,
+          4592225
+        ]
+      ],
+      "va": 4591956
+    },
+    {
+      "indexed_ranges": [
+        [
+          4592228,
+          4592257
+        ],
+        [
+          4592514,
+          4593133
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
+        "recovered/project.json:set712"
+      ],
+      "ranges": [
+        [
+          4592228,
+          4593133
+        ]
+      ],
+      "va": 4592228
     },
     {
       "indexed_ranges": [
@@ -239888,6 +239959,20 @@
       "va": 9119324
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
+        "recovered/project.json:set711"
+      ],
+      "ranges": [
+        [
+          9119420,
+          9119823
+        ]
+      ],
+      "va": 9119420
+    },
+    {
       "indexed_ranges": [
         [
           9119824,
@@ -240012,6 +240097,20 @@
         ]
       ],
       "va": 9120240
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
+        "recovered/project.json:set711"
+      ],
+      "ranges": [
+        [
+          9120248,
+          9121408
+        ]
+      ],
+      "va": 9120248
     },
     {
       "indexed_ranges": [
@@ -256020,11 +256119,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.832248675289215,
-    "full_proved_bytes": 1471326,
-    "indexed_bytes": 1283793,
-    "outside_index_bytes": 187533,
-    "unique_bodies": 13839,
-    "unique_indexed_bodies": 12145
+    "byte_percentage": 42.866479962685894,
+    "full_proved_bytes": 1474340,
+    "indexed_bytes": 1284819,
+    "outside_index_bytes": 189521,
+    "unique_bodies": 13844,
+    "unique_indexed_bodies": 12148
   }
 }

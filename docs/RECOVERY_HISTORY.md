@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Перегрузки Themes и обработчики прокрутки SynEdit. Прирост 3 014 байт. [Доказательства](../decomp/experiments/delphi-theme-overloads-and-scroll-20261121/README.md).
+
 21 ноября 2026, локально. Хвосты обработчиков Delphi в JPEG, TNT и VCL. Прирост 3 084 байт. [Доказательства](../decomp/experiments/delphi-compiler-exception-tails-20261121/README.md).
 
 21 ноября 2026, локально. Delphi CopyBitmap и смежные методы с ранним выходом через finally. Прирост 2 566 байт. [Доказательства](../decomp/experiments/delphi-early-finally-unwind-20261121/README.md).
