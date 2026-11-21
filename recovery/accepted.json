@@ -256,6 +256,7 @@
     "decomp/experiments/library-stock-rtl-20261121/proof.json": "decomp/experiments/library-stock-rtl-20261121/verify.py",
     "decomp/experiments/library-stock-vcl-20261121/proof.json": "decomp/experiments/library-stock-vcl-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
+    "decomp/experiments/library-vcl-style-owners-20261121/proof.json": "decomp/experiments/library-vcl-style-owners-20261121/verify.py",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json": "decomp/experiments/library-vmt-fast-behaviours-156-20261121/verify.py",
     "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-vmt-fast-script-98ac-20261121/verify.py",
     "decomp/experiments/library-vmt-fast-script-98ae-20261121/proof.json": "decomp/experiments/library-vmt-fast-script-98ae-20261121/verify.py",
@@ -960,6 +961,7 @@
     "decomp/experiments/library-stock-rtl-20261121/proof.json",
     "decomp/experiments/library-stock-vcl-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
+    "decomp/experiments/library-vcl-style-owners-20261121/proof.json",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json",
     "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json",
     "decomp/experiments/library-vmt-fast-script-98ae-20261121/proof.json",
@@ -45754,6 +45756,29 @@
         ]
       ],
       "va": 4681104
+    },
+    {
+      "indexed_ranges": [
+        [
+          4681956,
+          4682131
+        ],
+        [
+          4682306,
+          4682484
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-vcl-style-owners-20261121/proof.json",
+        "recovered/project.json:set692"
+      ],
+      "ranges": [
+        [
+          4681956,
+          4682484
+        ]
+      ],
+      "va": 4681956
     },
     {
       "indexed_ranges": [],
@@ -252874,11 +252899,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.56512385653821,
-    "full_proved_bytes": 1398922,
-    "indexed_bytes": 1245814,
-    "outside_index_bytes": 153108,
-    "unique_bodies": 13675,
-    "unique_indexed_bodies": 12029
+    "byte_percentage": 41.57690128777703,
+    "full_proved_bytes": 1399450,
+    "indexed_bytes": 1246167,
+    "outside_index_bytes": 153283,
+    "unique_bodies": 13676,
+    "unique_indexed_bodies": 12030
   }
 }

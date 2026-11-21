@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "carrier": "fast-vcl-109",
+      "cfg": "d7-guarded-dense-case-v1",
+      "declarations": [
+        [
+          3594,
+          3677,
+          "procedure TCustomForm.CreateParams(var Params: TCreateParams);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Forms.TCustomForm.CreateParams",
+      "native_upper": 4682496,
+      "next": 4682496,
+      "ordinal": 0,
+      "size": 528,
+      "source": "pascal-fast-vcl-109/Forms.pas",
+      "symbol": "forms.tcustomform.createparams",
+      "va": 4681956
+    }
+  ],
+  "carrier": "fast-vcl-109",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": true,
+  "forms_object_instance": true,
+  "gl_aliases": true,
+  "module": "library-vcl-style-owners-20261121",
+  "newstyle_controls": true,
+  "receipt": "decomp/experiments/library-vcl-style-owners-20261121/proof.json",
+  "vcl_assets": true
+}
