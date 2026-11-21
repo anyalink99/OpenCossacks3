@@ -23,10 +23,13 @@ def arguments(parser):
     parser.add_argument('--live-queue',type=Path,help='Atomically updated ready queue for a concurrent reader')
     parser.add_argument('--unit',action='append',default=[])
     parser.add_argument('--min-size',type=int,help='Override the size floor for all candidates. Defaults: unique named bodies 1 byte, others 64.')
-    parser.add_argument('--workers',type=int,choices=range(1,5),default=2)
+    parser.add_argument('--workers',type=int,choices=range(1,5),help='Process count (defaults to two, or a measured frontier recommendation)')
     parser.add_argument('--named-only',action='store_true')
     parser.add_argument('--no-import-bindings',action='store_true',help='Control run without named PE import witnesses')
     parser.add_argument('--cache',type=Path,default=ROOT/'.local/recovery-scan/refusals')
+    parser.add_argument('--classic',action='store_true',help='Use the reference pipeline for A/B measurement')
+    parser.add_argument('--scaling',type=Path,help='Measured process count for exactly this input snapshot')
+    parser.add_argument('--frontier',type=Path,help='Priorities and observed evidence hashes from recovery_frontier.py')
     parser.add_argument('--retry',action='store_true',help='Ignore saved refusals and retry all selected work')
     parser.add_argument('--replay-selection',metavar='REV',help='Benchmark only: select against this historical local manifest and ledger')
 
@@ -124,17 +127,18 @@ def discover_for_scan(item,names,blocked,search,minimum,named_only):
     return original+short,{**notes,**other_notes}
 
 
-def run_trials(item,candidates,minimum):
+def run_trials(item,candidates,minimum,runner=None):
     import recovery_scan_engine as engine
+    if runner is None: runner=engine.run_carrier
     if minimum is not None:
-        rows=engine.run_carrier(item,candidates,minimum)
+        rows=runner(item,candidates,minimum)
     else:
         # MAP extents can include padding. Apply the floor again to the real CFG.
         named=[row for row in candidates if row[4]]
         other=[row for row in candidates if not row[4]]
-        rows=engine.run_carrier(item,named,1) if named else []
+        rows=runner(item,named,1) if named else []
         if other:
-            rows.extend(engine.run_carrier(item,other,64))
+            rows.extend(runner(item,other,64))
     for row in rows:
         if row['status']!='ready' or row['size']>=64:
             continue
@@ -150,6 +154,13 @@ def run_trials(item,candidates,minimum):
                 row.pop(key,None)
     return rows
 
+
+STANDARD_TRIALS=run_trials
+
+def evidence_keys(row):
+    keys={'va:%08x'%row['va'],'symbol:'+row['symbol'],'unit:'+row['symbol'].split('.')[0]}
+    keys.update('va:%08x'%missing[1] for missing in row.get('missing',[]))
+    return keys
 
 def scan(args):
     import recovery_scan_engine as engine
@@ -168,10 +179,35 @@ def scan(args):
     if not carriers:
         raise ValueError('No producer with matching source inputs. Check --carrier-root and --unit.')
     search=engine.SignatureSearch(native)
-    context=cache_signature(engine)
+    import recovery_scan_catalog as catalog
+    import recovery_scan_work as work_cache
+    optimized=not getattr(args,'classic',False) and run_trials is STANDARD_TRIALS
+    frontier=read(args.frontier) if getattr(args,'frontier',None) else {}
+    if frontier and frontier.get('baseline')!=BASELINE: raise ValueError('Frontier belongs to another EXE')
+    automatic_workers=args.workers is None
+    if automatic_workers: args.workers=2
+    hints=frontier.get('evidence_hashes',{})
+    anchor_sets=frontier.get('anchored',{}) if optimized and not args.named_only and args.min_size is None else {}
+    cost=frontier.get('carrier_costs',{})
+    priority={r['va']:r['score'] for r in frontier.get('worklist',[])}
+    specialty_files=['save-replay-18/metadata_contract.py','glscene-lifecycle-20261025/constructor_bounds.py',
+                     'save-replay-19/framed_constructor.py']
+    context=fingerprint((cache_signature(engine),optimized,
+        [digest((ROOT/'decomp/experiments'/f).read_bytes()) for f in specialty_files]))
+    common.update(checker_context=context,work_cache=str(args.cache/'work'/context))
+    discovery_seconds=0.0
+    worker_seconds=0.0
+    idle_seconds=0.0
+    work_counts=Counter()
     selection_hash=fingerprint(list(zip(blocked.starts,blocked.ends)))
     snapshot=fingerprint((context,selection_hash,[(item['key'],sorted(item['units'])) for item in carriers],
-                          args.min_size,args.named_only,args.no_import_bindings))
+                          args.min_size,args.named_only,args.no_import_bindings,hints,anchor_sets))
+    if automatic_workers and getattr(args,'scaling',None):
+        observed=read(args.scaling)
+        if observed['inputs']!=snapshot: raise ValueError('Different benchmark inputs')
+        count=observed['recommended_workers']
+        if type(count)!=int or count not in (1,2,3,4): raise ValueError('Invalid measured worker count')
+        args.workers=min(count,os.cpu_count() or 1)
     pending={}
     records=[]
     timings=[]
@@ -193,15 +229,20 @@ def scan(args):
         events.append(item)
         print(json.dumps(item,separators=(',',':')),flush=True)
     notify('inventory',carriers=len(carriers),worker_limit=args.workers,free_disk_bytes=shutil.disk_usage(args.out.parent.resolve().anchor).free)
-    def finish(job,result,cached=False):
-        nonlocal first_ready
+    def relevant(rows):
+        return {k:hints[k] for r in rows for k in evidence_keys(r) if k in hints}
+    def finish(job,result,cached=False,stats=None):
+        nonlocal first_ready,worker_seconds
         item,key,path,prior,discovery,begin,local_ranges=job
+        stats=stats or {}
+        worker_seconds+=stats.get('worker_s',0)
+        work_counts.update({k:v for k,v in stats.items() if k!='worker_s'})
         rows=prior+result
         records.extend(rows)
         if not cached:
             negatives=[r for r in rows if r['status']!='ready']
             value=dict(rows=negatives,all_failed=len(negatives)==len(rows),discovery=discovery,
-                       occupied=selection_hash,local_ranges=local_ranges,ready_bytes=rank(rows)['ready_unique_bytes'])
+                       evidence=relevant(negatives),worker_s=stats.get('worker_s',0),occupied=selection_hash,local_ranges=local_ranges,ready_bytes=rank(rows)['ready_unique_bytes'])
             atomic_json(path,dict(key=key,results=value,digest=fingerprint(value)))
         elapsed=monotonic()-start
         if first_ready is None and any(r['status']=='ready' for r in rows):
@@ -214,16 +255,20 @@ def scan(args):
                ready_this_carrier=sum(r['status']=='ready' for r in rows))
     jobs=[]
     for item in carriers:
-        key=fingerprint((context,item['key'],sorted(item['units']),args.min_size,args.named_only,args.no_import_bindings))
+        key=fingerprint((context,item['key'],sorted(item['units']),args.min_size,args.named_only,args.no_import_bindings,anchor_sets.get(item['key'],[])))
         path=args.cache/(key+'.json')
         saved={} if args.retry else read_cache(path,key)
         jobs.append((item,key,path,saved))
     # Revisit the carriers with previously ready bytes first. Their positive proofs are always fresh.
-    jobs.sort(key=lambda task:-task[3].get('ready_bytes',0))
+    votes=Counter()
+    for options in frontier.get('profiles_by_unit',{}).values():
+        for carrier,entry in options: votes[carrier]+=entry['byte_matched_neighbors']
+    jobs.sort(key=lambda task:(-task[3].get('ready_bytes',0),-votes[task[0]['key']],
+                               -task[3].get('worker_s',cost.get(task[0]['key'],0))))
     todo=iter(jobs)
     with ExitStack() as stack:
         producer=stack.enter_context(ThreadPoolExecutor(max_workers=1))
-        workers=stack.enter_context(ProcessPoolExecutor(max_workers=args.workers,initializer=engine.init_worker,initargs=(common,)))
+        workers=stack.enter_context(ProcessPoolExecutor(max_workers=args.workers,initializer=work_cache.init if optimized else engine.init_worker,initargs=(common,)))
         exhausted=False
         discovery_task=None
         last_update=monotonic()
@@ -235,20 +280,39 @@ def scan(args):
                 else:
                     item,key,path,saved=task
                     job=(item,key,path,saved,monotonic())
-                    if saved.get('all_failed') and saved['occupied']==selection_hash:
+                    if saved.get('all_failed') and saved['occupied']==selection_hash and saved.get('evidence',{})==relevant(saved['rows']):
                         finish((item,key,path,saved['rows'],saved['discovery'],job[-1],saved['local_ranges']),[],True)
                         continue
-                    discovery_task=producer.submit(discover_for_scan,item,names,blocked,search,args.min_size,args.named_only)
+                    params=(item,names,blocked,search,args.min_size,args.named_only)
+                    discovery_task=(producer.submit(catalog.discover,*params,context,args.cache) if optimized
+                                    else producer.submit(discover_for_scan,*params))
             active=set(pending)
             if discovery_task is not None:
                 active.add(discovery_task)
             if not active:
                 continue
+            waiting=monotonic()
+            slots=max(0,args.workers-len(pending))
             finished,_=wait(active,timeout=5,return_when=FIRST_COMPLETED)
+            idle_seconds+=slots*(monotonic()-waiting)
             for future in sorted(finished,key=lambda f:f is discovery_task):
                 if future is discovery_task:
                     candidates,notes=future.result()
+                    anchor_rows=anchor_sets.get(item['key'],[])
+                    if anchor_rows:
+                        # External plans schedule hypotheses only; never confer named identity.
+                        present={(r[0],r[1],r[3]) for r in candidates}
+                        for a in anchor_rows:
+                            k=(a['symbol'],a['ca'],a['va'])
+                            if k not in present and a['symbol'].partition('.')[0] in item['units'] and not blocked.overlaps(a['va'],a['va']+1):
+                                candidates.append((a['symbol'],a['ca'],a['upper'],a['va'],False))
+                                present.add(k)
                     item,key,path,saved,begin=job
+                    discovery=notes if optimized else dict(unit_diagnostics=notes)
+                    discovery=dict(discovery,candidates=len(candidates))
+                    discovery_seconds+=discovery.get('discovery_s',0)
+                    previous=saved.get('evidence',{})
+                    changed={k for k in previous.keys()|hints.keys() if previous.get(k)!=hints.get(k)}
                     old={(r['va'],r['compiled'],r['symbol']):r for r in saved.get('rows',[])}
                     prior,fresh,ranges=[],[],{}
                     for name,ca,top,va,named in candidates:
@@ -257,18 +321,27 @@ def scan(args):
                         if interval_key not in ranges:
                             ranges[interval_key]=[list(r) for r in blocked.intersections(va,end)]
                         row=old.get((va,ca,name))
-                        if row and ranges[interval_key]==saved['local_ranges'].get(interval_key):
+                        if row and not (changed & evidence_keys(row)) and ranges[interval_key]==saved['local_ranges'].get(interval_key):
                             prior.append(row)
                         else:
                             fresh.append((name,ca,top,va,named))
-                    work=(item,key,path,prior,dict(candidates=len(candidates),unit_diagnostics=notes),begin,ranges)
+                    work=(item,key,path,prior,discovery,begin,ranges)
                     if fresh:
-                        pending[workers.submit(run_trials,item,fresh,args.min_size)]=work
+                        if priority: fresh.sort(key=lambda row:-priority.get(row[3],0))
+                        if optimized:
+                            future_job=workers.submit(work_cache.run,item,fresh,args.min_size,anchor_rows)
+                        else:
+                            future_job=workers.submit(run_trials,item,fresh,args.min_size)
+                        pending[future_job]=work
                     else:
                         finish(work,[])
                     discovery_task=None
                 else:
-                    finish(pending.pop(future),future.result())
+                    payload=future.result()
+                    if optimized:
+                        rows,stats=payload
+                        finish(pending.pop(future),rows,stats=stats)
+                    else: finish(pending.pop(future),payload)
             if monotonic()-last_update>=300:
                 partial=rank(records)
                 elapsed=monotonic()-start-setup
@@ -282,6 +355,8 @@ def scan(args):
                  first_ready_s=round(first_ready,3) if first_ready is not None else None,
                  signature_requests=search.requests,unique_signature_searches=len(search.hits),workers=args.workers,
                  fresh_results=sum(t['fresh_results'] for t in timings),cached_refusals=sum(t['cached_rows'] for t in timings))
+    metrics.update(discovery_s=round(discovery_seconds,4),worker_s=round(worker_seconds,4),
+        idle_slot_seconds=round(idle_seconds,4),work_cache=dict(work_counts),optimized=optimized)
     write_live(True)
     atomic_json(args.out,dict(schema=1,inputs=snapshot,evidence=context,baseline=BASELINE,replay_selection=args.replay_selection,core_integrations=core,
                               carriers=timings,unmatched_carriers=skipped,metrics=metrics,results=records,queue=result,events=events))

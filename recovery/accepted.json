@@ -362,6 +362,7 @@
     "decomp/experiments/opengl-loader-57/proof.json": "decomp/experiments/opengl-loader-57/verify.py",
     "decomp/experiments/project-options-66/edit-demo.json": "decomp/experiments/project-options-66/edit_demo.py",
     "decomp/experiments/project-options-66/proof.json": "decomp/experiments/project-options-66/verify.py",
+    "decomp/experiments/recovery-optimization-suite-20261121/proof.json": "decomp/experiments/recovery-optimization-suite-20261121/verify_vmt.py",
     "decomp/experiments/recovery-productivity-89/proof.json": "decomp/experiments/recovery-productivity-89/verify.py",
     "decomp/experiments/regex-62/edit-demo.json": "decomp/experiments/regex-62/edit_demo.py",
     "decomp/experiments/regex-62/proof.json": "decomp/experiments/regex-62/verify.py",
@@ -1119,6 +1120,7 @@
     "decomp/experiments/opengl-loader-57/proof.json",
     "decomp/experiments/project-options-66/edit-demo.json",
     "decomp/experiments/project-options-66/proof.json",
+    "decomp/experiments/recovery-optimization-suite-20261121/proof.json",
     "decomp/experiments/recovery-productivity-89/proof.json",
     "decomp/experiments/regex-62/edit-demo.json",
     "decomp/experiments/regex-62/proof.json",
@@ -10662,6 +10664,25 @@
     {
       "indexed_ranges": [
         [
+          4349220,
+          4349224
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/recovery-optimization-suite-20261121/proof.json",
+        "recovered/project.json:set830"
+      ],
+      "ranges": [
+        [
+          4349220,
+          4349224
+        ]
+      ],
+      "va": 4349220
+    },
+    {
+      "indexed_ranges": [
+        [
           4349224,
           4349238
         ]
@@ -11935,6 +11956,25 @@
         ]
       ],
       "va": 4356256
+    },
+    {
+      "indexed_ranges": [
+        [
+          4356308,
+          4356312
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/recovery-optimization-suite-20261121/proof.json",
+        "recovered/project.json:set830"
+      ],
+      "ranges": [
+        [
+          4356308,
+          4356312
+        ]
+      ],
+      "va": 4356308
     },
     {
       "indexed_ranges": [],
@@ -19885,6 +19925,25 @@
         ]
       ],
       "va": 4408000
+    },
+    {
+      "indexed_ranges": [
+        [
+          4408332,
+          4408336
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/recovery-optimization-suite-20261121/proof.json",
+        "recovered/project.json:set829"
+      ],
+      "ranges": [
+        [
+          4408332,
+          4408336
+        ]
+      ],
+      "va": 4408332
     },
     {
       "indexed_ranges": [],
@@ -261958,11 +262017,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.73961133809635,
-    "full_proved_bytes": 1521880,
-    "indexed_bytes": 1310989,
+    "byte_percentage": 43.74001170403082,
+    "full_proved_bytes": 1521892,
+    "indexed_bytes": 1311001,
     "outside_index_bytes": 210891,
-    "unique_bodies": 14176,
-    "unique_indexed_bodies": 12337
+    "unique_bodies": 14179,
+    "unique_indexed_bodies": 12340
   }
 }

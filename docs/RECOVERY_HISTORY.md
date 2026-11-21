@@ -4169,3 +4169,7 @@ targets; seven path tests cover canonical siblings, identity and cleanup.
 Final guarded receipt and full wall-time journal/report remain in ignored .local
 according to the measurement workflow; narrative documents do not assert that
 a merely scheduled checkpoint passed.
+
+### 21 ноября 2026, проверка коротких виртуальных методов
+
+В отдельном клоне три адреса с именами IDR вида `sub_…` получили привязку через виртуальные таблицы Delphi, свежий MAP и полный replay. Приняты 12 байт в Classes и Graphics. [Сравнение сканеров и доказательства](../decomp/experiments/recovery-optimization-suite-20261121/README.md).

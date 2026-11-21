@@ -1,0 +1,331 @@
+{
+  "baseline": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "local_compilations": 2,
+  "proved": [
+    {
+      "abi": {
+        "field": "FUpdateCount",
+        "instructions": [
+          [
+            "inc",
+            "dword ptr [eax + 0xc]"
+          ],
+          [
+            "ret",
+            ""
+          ]
+        ],
+        "offset": 12,
+        "width": 4
+      },
+      "compiled": "ff400cc3",
+      "declaration": {
+        "declaration": "procedure TCollection.BeginUpdate;",
+        "end_line": 3764,
+        "file": "Classes.pas",
+        "first_line": 3759,
+        "map_lines": [
+          3761,
+          3762
+        ],
+        "parent": null
+      },
+      "graph": {
+        "entry": 4305552,
+        "fields": [],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "inc",
+            "size": 3
+          },
+          {
+            "offset": 3,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 4,
+        "upper_bound": 4305556
+      },
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "4dfdca3dd7ab948ad9b97fae998993ae5809f6db66f1e0d268702bbdf9904504",
+        "compiled_va": 4305552,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "4dfdca3dd7ab948ad9b97fae998993ae5809f6db66f1e0d268702bbdf9904504",
+        "native_va": 4349220,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "native": "ff400cc3",
+      "native_graph": {
+        "entry": 4349220,
+        "fields": [],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "inc",
+            "size": 3
+          },
+          {
+            "offset": 3,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 4,
+        "upper_bound": 4349224
+      },
+      "seed": "delphi-toolbar-wrap-and-locale-era-20261121-02",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+      "slot": {
+        "chain": [
+          [
+            "TCollection",
+            24
+          ],
+          [
+            "TPersistent",
+            4
+          ],
+          [
+            "TObject",
+            4
+          ]
+        ],
+        "compiled": 4292324,
+        "native": 4335404,
+        "offset": 32
+      },
+      "source": "pascal-fast-rtl-123/Classes.pas",
+      "statement": "Inc(FUpdateCount);",
+      "symbol": "classes.tcollection.beginupdate",
+      "va": 4349220
+    },
+    {
+      "abi": {
+        "field": "FCapacity",
+        "instructions": [
+          [
+            "mov",
+            "eax, dword ptr [eax + 0x18]"
+          ],
+          [
+            "ret",
+            ""
+          ]
+        ],
+        "offset": 24,
+        "width": 4
+      },
+      "compiled": "8b4018c3",
+      "declaration": {
+        "declaration": "function TStringList.GetCapacity: Integer;",
+        "end_line": 4687,
+        "file": "Classes.pas",
+        "first_line": 4682,
+        "map_lines": [
+          4684,
+          4685
+        ],
+        "parent": null
+      },
+      "graph": {
+        "entry": 4310708,
+        "fields": [],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 3,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 4,
+        "upper_bound": 4310712
+      },
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+        "compiled_va": 4310708,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+        "native_va": 4356308,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "native": "8b4018c3",
+      "native_graph": {
+        "entry": 4356308,
+        "fields": [],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 3,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 4,
+        "upper_bound": 4356312
+      },
+      "seed": "delphi-toolbar-wrap-and-locale-era-20261121-02",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+      "slot": {
+        "chain": [
+          [
+            "TStringList",
+            48
+          ],
+          [
+            "TStrings",
+            16
+          ],
+          [
+            "TPersistent",
+            4
+          ],
+          [
+            "TObject",
+            4
+          ]
+        ],
+        "compiled": 4292896,
+        "native": 4336164,
+        "offset": 16
+      },
+      "source": "pascal-fast-rtl-123/Classes.pas",
+      "statement": "Result := FCapacity;",
+      "symbol": "classes.tstringlist.getcapacity",
+      "va": 4356308
+    },
+    {
+      "abi": {
+        "field": "FTransparent",
+        "instructions": [
+          [
+            "mov",
+            "al, byte ptr [eax + 0x21]"
+          ],
+          [
+            "ret",
+            ""
+          ]
+        ],
+        "offset": 33,
+        "width": 1
+      },
+      "compiled": "8a4021c3",
+      "declaration": {
+        "declaration": "function TGraphic.GetTransparent: Boolean;",
+        "end_line": 3393,
+        "file": "Graphics.pas",
+        "first_line": 3388,
+        "map_lines": [
+          3390,
+          3391
+        ],
+        "parent": null
+      },
+      "graph": {
+        "entry": 4357144,
+        "fields": [],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 3,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 4,
+        "upper_bound": 4357148
+      },
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3e47c27d76adc71b5237f16a61353daeeb8f3bede4935c6a81ee388c115aad0f",
+        "compiled_va": 4357144,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "3e47c27d76adc71b5237f16a61353daeeb8f3bede4935c6a81ee388c115aad0f",
+        "native_va": 4408332,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "native": "8a4021c3",
+      "native_graph": {
+        "entry": 4408332,
+        "fields": [],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 3,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 4,
+        "upper_bound": 4408336
+      },
+      "seed": "delphi-toolbar-rtl-and-control-abi-20261121-04",
+      "sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+      "slot": {
+        "chain": [
+          [
+            "TGraphic",
+            40
+          ],
+          [
+            "TInterfacedPersistent",
+            12
+          ],
+          [
+            "TPersistent",
+            4
+          ],
+          [
+            "TObject",
+            4
+          ]
+        ],
+        "compiled": 4340772,
+        "native": 4392136,
+        "offset": 40
+      },
+      "source": "pascal-vcl-142/Graphics.pas",
+      "statement": "Result := FTransparent;",
+      "symbol": "graphics.tgraphic.gettransparent",
+      "va": 4408332
+    }
+  ],
+  "refusals": [],
+  "unique_bytes": 12
+}

@@ -1,0 +1,106 @@
+{
+  "claim": "Short Delphi field methods from paired virtual slots and fresh stock Pascal.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLProbe123.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "4dfdca3dd7ab948ad9b97fae998993ae5809f6db66f1e0d268702bbdf9904504",
+      "file_offset": 151844,
+      "indexed_bytes": 4,
+      "instructions": 2,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "4dfdca3dd7ab948ad9b97fae998993ae5809f6db66f1e0d268702bbdf9904504",
+        "compiled_va": 4305552,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "4dfdca3dd7ab948ad9b97fae998993ae5809f6db66f1e0d268702bbdf9904504",
+        "native_va": 4349220,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "map_symbol": "Classes.TCollection.BeginUpdate",
+      "name": "TCollection.BeginUpdate",
+      "size": 4,
+      "unit": "Classes",
+      "va": 4349220
+    },
+    {
+      "baseline_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+      "file_offset": 158932,
+      "indexed_bytes": 4,
+      "instructions": 2,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+        "compiled_va": 4310708,
+        "instruction_sizes": [
+          3,
+          1
+        ],
+        "native_sha256": "efb482a04b0cbb00f7af68a92c91125eaee3ee997e317a89888535156cee0fe4",
+        "native_va": 4356308,
+        "patches": [],
+        "schema": 1,
+        "size": 4
+      },
+      "map_symbol": "Classes.TStringList.GetCapacity",
+      "name": "TStringList.GetCapacity",
+      "size": 4,
+      "unit": "Classes",
+      "va": 4356308
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "recovery-optimization-suite-20261121-vmt-1",
+  "origin": "recovered_pascal",
+  "output_image": "RTLProbe123.dll",
+  "source_directory": "pascal-rtldate",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-rtldate/RTLProbe123.dpr",
+      "sha256": "1b71d63bacaab1915af06fddade09d92eeecab05b7ee4492ae40e87094a4388c"
+    },
+    {
+      "path": "pascal-rtl-locale/SysUtils.pas",
+      "sha256": "98087cdaf626d5f35d91cfdf66376f1310d63f1c0f6e10de9fc4d46b981654ea"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    }
+  ],
+  "unit_directories": [
+    "pascal-rtl-locale",
+    "pascal-fast-rtl-123"
+  ]
+}
