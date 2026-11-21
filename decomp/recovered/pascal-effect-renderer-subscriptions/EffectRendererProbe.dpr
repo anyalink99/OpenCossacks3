@@ -1,0 +1,29 @@
+library EffectRendererProbe;
+uses EffectRenderers in 'EffectRenderers.pas';
+exports
+  RegisterOSWAnimatedSpriteFXManager,
+  UnregisterOSWAnimatedSpriteFXManager,
+  SetOSWAnimatedSpriteFXManagerRenderer,
+  RegisterOSWSpriteFXManager,
+  UnregisterOSWSpriteFXManager,
+  SetOSWSpriteFXManagerRenderer,
+  RegisterOSWAtmosphereFXManager,
+  UnregisterOSWAtmosphereFXManager,
+  SetOSWAtmosphereFXManagerRenderer,
+  RegisterOSWTrailFXManager,
+  UnregisterOSWTrailFXManager,
+  SetOSWTrailFXManagerRenderer,
+  RegisterOSWFountainFXManager,
+  UnregisterOSWFountainFXManager,
+  SetOSWFountainFXManagerRenderer,
+  RegisterOSWThorFXManager,
+  UnregisterOSWThorFXManager,
+  SetOSWThorFXManagerRenderer,
+  RegisterOSWFireFXManager,
+  UnregisterOSWFireFXManager,
+  SetOSWFireFXManagerRenderer,
+  RegisterOSWParticleFXManager,
+  UnregisterOSWParticleFXManager,
+  SetOSWParticleFXManagerRenderer;
+begin
+end.

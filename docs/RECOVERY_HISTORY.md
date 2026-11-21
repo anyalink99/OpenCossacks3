@@ -4175,3 +4175,5 @@ a merely scheduled checkpoint passed.
 В отдельном клоне три адреса с именами IDR вида `sub_…` получили привязку через виртуальные таблицы Delphi, свежий MAP и полный replay. Приняты 12 байт в Classes и Graphics. [Сравнение сканеров и доказательства](../decomp/experiments/recovery-optimization-suite-20261121/README.md).
 
 21 ноября, cadencer subscriptions. Добавлено 9 тел и 387 байт. [Доказательства](../decomp/experiments/cadencer-subscriber-properties-20261121/README.md).
+
+21 ноября, effect renderer subscriptions. Добавлено 24 тел и 718 байт. [Доказательства](../decomp/experiments/effect-renderer-subscriptions-20261121/README.md).

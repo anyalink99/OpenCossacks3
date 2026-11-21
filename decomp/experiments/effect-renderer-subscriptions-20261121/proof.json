@@ -1,0 +1,6319 @@
+{
+  "accepted_count": 24,
+  "full_native_bytes": 718,
+  "functions": [
+    {
+      "code": "53568bf28bd88bd68b83a0000000e805f7ffff40750d8bd68b83a0000000e829f6ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "25f9302f37547f3b80c3013d01445e5655b0e6c09745cbfaed400ed15b2aa0bb",
+      "compiled_va": 4275932,
+      "graph": {
+        "entry": 4275932,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x4135f4",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x413eff",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x413528",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 4275972
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88bd68b83a0000000e8f9590a0040750d8bd68b83a0000000e841580a005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8357202,
+          "start": 8357164
+        }
+      ],
+      "native_graph": {
+        "entry": 8357164,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x89df38",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x7f854f",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x89dd90",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 8357202
+      },
+      "native_sha256": "11c25d843f52d6401d323dffc542f2472c2eb091f3a8def328f41c3265f532b6",
+      "native_va": 8357164,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8322240,
+        "property_offset": 56,
+        "receiver": "TOSWAnimatedSpriteFXManager",
+        "register": 8357164,
+        "renderer": "TOSWAnimatedSpriteFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8309206,
+        "unregister": 8357204
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f9590a00",
+          "native_target": 9035576,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4275967,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 8357199,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "41580a00",
+          "native_target": 9035152,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 38,
+      "source": {
+        "declaration": "procedure RegisterOSWAnimatedSpriteFXManager(Self: POSWAnimatedSpriteFXRendererView; Manager: TObject);",
+        "end_line": 130,
+        "file": "EffectRenderers.pas",
+        "first_line": 124,
+        "map_lines": [
+          125,
+          126,
+          127,
+          128
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWAnimatedSpriteFXManager",
+      "va": 8357164
+    },
+    {
+      "code": "8b80a0000000e82df7ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d849f32be3d4e1c9cd6b6e08a9868f15c923b4091294d9a9f829faac81f94447",
+      "compiled_va": 4275972,
+      "graph": {
+        "entry": 4275972,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x41363c",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4275984
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e8d95a0a00c3",
+      "native_chunks": [
+        {
+          "end": 8357216,
+          "start": 8357204
+        }
+      ],
+      "native_graph": {
+        "entry": 8357204,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x89e038",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8357216
+      },
+      "native_sha256": "ef391e8701cfdef57db49a0d521afcfe90bcd4cd6709d4bbf3bc0f2090511fbe",
+      "native_va": 8357204,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8322240,
+        "property_offset": 56,
+        "receiver": "TOSWAnimatedSpriteFXManager",
+        "register": 8357164,
+        "renderer": "TOSWAnimatedSpriteFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8309206,
+        "unregister": 8357204
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273724,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d95a0a00",
+          "native_target": 9035832,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWAnimatedSpriteFXManager(Self: POSWAnimatedSpriteFXRendererView; Manager: TObject);",
+        "end_line": 135,
+        "file": "EffectRenderers.pas",
+        "first_line": 130,
+        "map_lines": [
+          132,
+          133
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWAnimatedSpriteFXManager",
+      "va": 8357204
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8dcffffff8bc689433885c074078bd3e8a4ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8e30fca3c933337411232ab6d98af78decac21b4bbe60c4a493b5531ff9494be",
+      "compiled_va": 4275984,
+      "graph": {
+        "entry": 4275984,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x413f38",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x413f28",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x413f04",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x413f38",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x413edc",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276028
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e87c8800008bc689433885c074078bd3e8448800005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8322283,
+          "start": 8322240
+        }
+      ],
+      "native_graph": {
+        "entry": 8322240,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x7efce8",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x7efcd8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x7f8554",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x7efce8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x7f852c",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8322283
+      },
+      "native_sha256": "024cfafc43ec1df2894ee6f7019d8a19e328dce9c9bfc34183440c11636d85fe",
+      "native_va": 8322240,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8322240,
+        "property_offset": 56,
+        "receiver": "TOSWAnimatedSpriteFXManager",
+        "register": 8357164,
+        "renderer": "TOSWAnimatedSpriteFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8309206,
+        "unregister": 8357204
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276024,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8322280,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276008,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8322264,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4275972,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7c880000",
+          "native_target": 8357204,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276024,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8322280,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4275932,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "44880000",
+          "native_target": 8357164,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWAnimatedSpriteFXManagerRenderer(Self: POSWAnimatedSpriteFXManagerView; const Value: POSWAnimatedSpriteFXRendererView);",
+        "end_line": 147,
+        "file": "EffectRenderers.pas",
+        "first_line": 135,
+        "map_lines": [
+          136,
+          137,
+          139,
+          140,
+          141,
+          142,
+          143,
+          145
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWAnimatedSpriteFXManagerRenderer",
+      "va": 8322240
+    },
+    {
+      "code": "53568bf28bd88bd68b83a0000000e8a5f6ffff40750d8bd68b83a0000000e8c9f5ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9fe8560fe963d2abedd03a63cdc21196f902837c4e1a3a5155349c263fdbe8cd",
+      "compiled_va": 4276028,
+      "graph": {
+        "entry": 4276028,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x4135f4",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x413f5f",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x413528",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 4276068
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88bd68b83a0000000e88dff090040750d8bd68b83a0000000e8d5fd09005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8380350,
+          "start": 8380312
+        }
+      ],
+      "native_graph": {
+        "entry": 8380312,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x89df38",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x7fdfbb",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x89dd90",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 8380350
+      },
+      "native_sha256": "ad43923d236c055c9034357a68b5f5cda5b2b8ef8ee1322cbe49ba63f519f087",
+      "native_va": 8380312,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8359292,
+        "property_offset": 56,
+        "receiver": "TOSWSpriteFXManager",
+        "register": 8380312,
+        "renderer": "TOSWSpriteFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8358228,
+        "unregister": 8380352
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8dff0900",
+          "native_target": 9035576,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276063,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 8380347,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d5fd0900",
+          "native_target": 9035152,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 38,
+      "source": {
+        "declaration": "procedure RegisterOSWSpriteFXManager(Self: POSWSpriteFXRendererView; Manager: TObject);",
+        "end_line": 153,
+        "file": "EffectRenderers.pas",
+        "first_line": 147,
+        "map_lines": [
+          148,
+          149,
+          150,
+          151
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWSpriteFXManager",
+      "va": 8380312
+    },
+    {
+      "code": "8b80a0000000e8cdf6ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f6b924b4e6c1388e5077a25587060f47bc7ecad5d648f70708d31533353ca5c6",
+      "compiled_va": 4276068,
+      "graph": {
+        "entry": 4276068,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x41363c",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276080
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e86d000a00c3",
+      "native_chunks": [
+        {
+          "end": 8380364,
+          "start": 8380352
+        }
+      ],
+      "native_graph": {
+        "entry": 8380352,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x89e038",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8380364
+      },
+      "native_sha256": "153f02622f75f50e9b5c543ce4dea8287bccdb65fd44e7a58d31e7076dae5318",
+      "native_va": 8380352,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8359292,
+        "property_offset": 56,
+        "receiver": "TOSWSpriteFXManager",
+        "register": 8380312,
+        "renderer": "TOSWSpriteFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8358228,
+        "unregister": 8380352
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273724,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6d000a00",
+          "native_target": 9035832,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWSpriteFXManager(Self: POSWSpriteFXRendererView; Manager: TObject);",
+        "end_line": 158,
+        "file": "EffectRenderers.pas",
+        "first_line": 153,
+        "map_lines": [
+          155,
+          156
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWSpriteFXManager",
+      "va": 8380352
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8dcffffff8bc689433885c074078bd3e8a4ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8e30fca3c933337411232ab6d98af78decac21b4bbe60c4a493b5531ff9494be",
+      "compiled_va": 4276080,
+      "graph": {
+        "entry": 4276080,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x413f98",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x413f88",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x413f64",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x413f98",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x413f3c",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276124
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e82c5200008bc689433885c074078bd3e8f45100005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8359335,
+          "start": 8359292
+        }
+      ],
+      "native_graph": {
+        "entry": 8359292,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x7f8da4",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x7f8d94",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x7fdfc0",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x7f8da4",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x7fdf98",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8359335
+      },
+      "native_sha256": "c4a84d88e46b31bf89eee7894415b1f2ceba999e45b958ae7af8be626ff0d232",
+      "native_va": 8359292,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8359292,
+        "property_offset": 56,
+        "receiver": "TOSWSpriteFXManager",
+        "register": 8380312,
+        "renderer": "TOSWSpriteFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8358228,
+        "unregister": 8380352
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276120,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8359332,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276104,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8359316,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276068,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2c520000",
+          "native_target": 8380352,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276120,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8359332,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276028,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f4510000",
+          "native_target": 8380312,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWSpriteFXManagerRenderer(Self: POSWSpriteFXManagerView; const Value: POSWSpriteFXRendererView);",
+        "end_line": 170,
+        "file": "EffectRenderers.pas",
+        "first_line": 158,
+        "map_lines": [
+          159,
+          160,
+          162,
+          163,
+          164,
+          165,
+          166,
+          168
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWSpriteFXManagerRenderer",
+      "va": 8359292
+    },
+    {
+      "code": "53568bf28bd88bd68b83a0000000e845f6ffff40750d8bd68b83a0000000e869f5ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "a5c355ed536a34c5961fa56e3031318e24ca0452d14217ebefbb5097c0a2e3fe",
+      "compiled_va": 4276124,
+      "graph": {
+        "entry": 4276124,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x4135f4",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x413fbf",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x413528",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 4276164
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88bd68b83a0000000e895c9090040750d8bd68b83a0000000e8ddc709005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8394166,
+          "start": 8394128
+        }
+      ],
+      "native_graph": {
+        "entry": 8394128,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x89df38",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x8015b3",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x89dd90",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 8394166
+      },
+      "native_sha256": "7638a73fa6e745d1656f275a0929981a307333f114dbf331ee33c55c074c3a17",
+      "native_va": 8394128,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8387780,
+        "property_offset": 56,
+        "receiver": "TOSWAtmosphereFXManager",
+        "register": 8394128,
+        "renderer": "TOSWAtmosphereFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8383314,
+        "unregister": 8394168
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "95c90900",
+          "native_target": 9035576,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276159,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 8394163,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ddc70900",
+          "native_target": 9035152,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 38,
+      "source": {
+        "declaration": "procedure RegisterOSWAtmosphereFXManager(Self: POSWAtmosphereFXRendererView; Manager: TObject);",
+        "end_line": 176,
+        "file": "EffectRenderers.pas",
+        "first_line": 170,
+        "map_lines": [
+          171,
+          172,
+          173,
+          174
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWAtmosphereFXManager",
+      "va": 8394128
+    },
+    {
+      "code": "8b80a0000000e86df6ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "2a09c5e230a7a3f3bfad281b583b837263371612bdc1f48a12e0d0ea58307fcb",
+      "compiled_va": 4276164,
+      "graph": {
+        "entry": 4276164,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x41363c",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276176
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e875ca0900c3",
+      "native_chunks": [
+        {
+          "end": 8394180,
+          "start": 8394168
+        }
+      ],
+      "native_graph": {
+        "entry": 8394168,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x89e038",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8394180
+      },
+      "native_sha256": "e5bddb1dafe7996ff9ecf85dfbf23ca3a7b8e3b6b07c906317b3262da2bf4bfe",
+      "native_va": 8394168,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8387780,
+        "property_offset": 56,
+        "receiver": "TOSWAtmosphereFXManager",
+        "register": 8394128,
+        "renderer": "TOSWAtmosphereFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8383314,
+        "unregister": 8394168
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273724,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "75ca0900",
+          "native_target": 9035832,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWAtmosphereFXManager(Self: POSWAtmosphereFXRendererView; Manager: TObject);",
+        "end_line": 181,
+        "file": "EffectRenderers.pas",
+        "first_line": 176,
+        "map_lines": [
+          178,
+          179
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWAtmosphereFXManager",
+      "va": 8394168
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8dcffffff8bc689433885c074078bd3e8a4ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8e30fca3c933337411232ab6d98af78decac21b4bbe60c4a493b5531ff9494be",
+      "compiled_va": 4276176,
+      "graph": {
+        "entry": 4276176,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x413ff8",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x413fe8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x413fc4",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x413ff8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x413f9c",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276220
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e8dc1800008bc689433885c074078bd3e8a41800005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8387823,
+          "start": 8387780
+        }
+      ],
+      "native_graph": {
+        "entry": 8387780,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x7ffcec",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x7ffcdc",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x8015b8",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x7ffcec",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x801590",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8387823
+      },
+      "native_sha256": "cdaefa2ee4987a34e65098f585eff10df85e527224875bbccd58fb5074815fb3",
+      "native_va": 8387780,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8387780,
+        "property_offset": 56,
+        "receiver": "TOSWAtmosphereFXManager",
+        "register": 8394128,
+        "renderer": "TOSWAtmosphereFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8383314,
+        "unregister": 8394168
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276216,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8387820,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276200,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8387804,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276164,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dc180000",
+          "native_target": 8394168,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276216,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8387820,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276124,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a4180000",
+          "native_target": 8394128,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWAtmosphereFXManagerRenderer(Self: POSWAtmosphereFXManagerView; const Value: POSWAtmosphereFXRendererView);",
+        "end_line": 193,
+        "file": "EffectRenderers.pas",
+        "first_line": 181,
+        "map_lines": [
+          182,
+          183,
+          185,
+          186,
+          187,
+          188,
+          189,
+          191
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWAtmosphereFXManagerRenderer",
+      "va": 8387780
+    },
+    {
+      "code": "53568bf28bd88bd68b83a0000000e8e5f5ffff40750d8bd68b83a0000000e809f5ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9335030e974790541bbe7f5307292fc014a5357adfb363015f1049687ea33c56",
+      "compiled_va": 4276220,
+      "graph": {
+        "entry": 4276220,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x4135f4",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x41401f",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x413528",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 4276260
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88bd68b83a0000000e8158d090040750d8bd68b83a0000000e85d8b09005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8409654,
+          "start": 8409616
+        }
+      ],
+      "native_graph": {
+        "entry": 8409616,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x89df38",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x805233",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x89dd90",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 8409654
+      },
+      "native_sha256": "8e9e21ccd26f025284e03677f1b9b51e2b849944ddac43b70bc3344e59adb720",
+      "native_va": 8409616,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8401232,
+        "property_offset": 56,
+        "receiver": "TOSWTrailFXManager",
+        "register": 8409616,
+        "renderer": "TOSWTrailFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8396468,
+        "unregister": 8409656
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "158d0900",
+          "native_target": 9035576,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276255,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 8409651,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5d8b0900",
+          "native_target": 9035152,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 38,
+      "source": {
+        "declaration": "procedure RegisterOSWTrailFXManager(Self: POSWTrailFXRendererView; Manager: TObject);",
+        "end_line": 199,
+        "file": "EffectRenderers.pas",
+        "first_line": 193,
+        "map_lines": [
+          194,
+          195,
+          196,
+          197
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWTrailFXManager",
+      "va": 8409616
+    },
+    {
+      "code": "8b80a0000000e80df6ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "91f8eebb42ab73e831a12de486fb971da76f421182d5947819c817c41d01940b",
+      "compiled_va": 4276260,
+      "graph": {
+        "entry": 4276260,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x41363c",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276272
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e8f58d0900c3",
+      "native_chunks": [
+        {
+          "end": 8409668,
+          "start": 8409656
+        }
+      ],
+      "native_graph": {
+        "entry": 8409656,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x89e038",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8409668
+      },
+      "native_sha256": "1edf348d1951c5d3a6606c59b4fbbba3a615deca39a75e41987236f59383b21a",
+      "native_va": 8409656,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8401232,
+        "property_offset": 56,
+        "receiver": "TOSWTrailFXManager",
+        "register": 8409616,
+        "renderer": "TOSWTrailFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8396468,
+        "unregister": 8409656
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273724,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f58d0900",
+          "native_target": 9035832,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWTrailFXManager(Self: POSWTrailFXRendererView; Manager: TObject);",
+        "end_line": 204,
+        "file": "EffectRenderers.pas",
+        "first_line": 199,
+        "map_lines": [
+          201,
+          202
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWTrailFXManager",
+      "va": 8409656
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8dcffffff8bc689433885c074078bd3e8a4ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8e30fca3c933337411232ab6d98af78decac21b4bbe60c4a493b5531ff9494be",
+      "compiled_va": 4276272,
+      "graph": {
+        "entry": 4276272,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x414058",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x414048",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x414024",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x414058",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x413ffc",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276316
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e8d02000008bc689433885c074078bd3e8982000005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8401275,
+          "start": 8401232
+        }
+      ],
+      "native_graph": {
+        "entry": 8401232,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x803178",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x803168",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x805238",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x803178",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x805210",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8401275
+      },
+      "native_sha256": "ca0421adf989db21334a9bb0205edfac93709267e6700a37673872fae3f71d4a",
+      "native_va": 8401232,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8401232,
+        "property_offset": 56,
+        "receiver": "TOSWTrailFXManager",
+        "register": 8409616,
+        "renderer": "TOSWTrailFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8396468,
+        "unregister": 8409656
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276312,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8401272,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276296,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8401256,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276260,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d0200000",
+          "native_target": 8409656,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276312,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8401272,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276220,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "98200000",
+          "native_target": 8409616,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWTrailFXManagerRenderer(Self: POSWTrailFXManagerView; const Value: POSWTrailFXRendererView);",
+        "end_line": 216,
+        "file": "EffectRenderers.pas",
+        "first_line": 204,
+        "map_lines": [
+          205,
+          206,
+          208,
+          209,
+          210,
+          211,
+          212,
+          214
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWTrailFXManagerRenderer",
+      "va": 8401232
+    },
+    {
+      "code": "53568bf28bd88bd68b83a0000000e885f5ffff40750d8bd68b83a0000000e8a9f4ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "180797b529121cdfb316329d558f733fe6a463433edf29240cccade81bd90116",
+      "compiled_va": 4276316,
+      "graph": {
+        "entry": 4276316,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x4135f4",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x41407f",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x413528",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 4276356
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88bd68b83a0000000e8b903020040750d8bd68b83a0000000e8010202005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8903570,
+          "start": 8903532
+        }
+      ],
+      "native_graph": {
+        "entry": 8903532,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x89df38",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x87db8f",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x89dd90",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 8903570
+      },
+      "native_sha256": "48c49d7d08a2805dd7d9f922299f5f31afd85a088f5115386264ba982ca2fcef",
+      "native_va": 8903532,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8887336,
+        "property_offset": 56,
+        "receiver": "TOSWFountainFXManager",
+        "register": 8903532,
+        "renderer": "TOSWFountainFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8885632,
+        "unregister": 8903572
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b9030200",
+          "native_target": 9035576,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276351,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 8903567,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "01020200",
+          "native_target": 9035152,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 38,
+      "source": {
+        "declaration": "procedure RegisterOSWFountainFXManager(Self: POSWFountainFXRendererView; Manager: TObject);",
+        "end_line": 222,
+        "file": "EffectRenderers.pas",
+        "first_line": 216,
+        "map_lines": [
+          217,
+          218,
+          219,
+          220
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWFountainFXManager",
+      "va": 8903532
+    },
+    {
+      "code": "8b80a0000000e8adf5ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "63efc625e35aa39512516600ab79e43ac9d4254f8037d3cff768ba4fd4c21b89",
+      "compiled_va": 4276356,
+      "graph": {
+        "entry": 4276356,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x41363c",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276368
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e899040200c3",
+      "native_chunks": [
+        {
+          "end": 8903584,
+          "start": 8903572
+        }
+      ],
+      "native_graph": {
+        "entry": 8903572,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x89e038",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8903584
+      },
+      "native_sha256": "91d004d4b1ecfffbd22fb3e72bcedb6368026cce2e9e55a3da6cc35a7993ba10",
+      "native_va": 8903572,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8887336,
+        "property_offset": 56,
+        "receiver": "TOSWFountainFXManager",
+        "register": 8903532,
+        "renderer": "TOSWFountainFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8885632,
+        "unregister": 8903572
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273724,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "99040200",
+          "native_target": 9035832,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWFountainFXManager(Self: POSWFountainFXRendererView; Manager: TObject);",
+        "end_line": 227,
+        "file": "EffectRenderers.pas",
+        "first_line": 222,
+        "map_lines": [
+          224,
+          225
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWFountainFXManager",
+      "va": 8903572
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8dcffffff8bc689433885c074078bd3e8a4ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "8e30fca3c933337411232ab6d98af78decac21b4bbe60c4a493b5531ff9494be",
+      "compiled_va": 4276368,
+      "graph": {
+        "entry": 4276368,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x4140b8",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x4140a8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x414084",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x4140b8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x41405c",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276412
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e8543f00008bc689433885c074078bd3e81c3f00005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8887379,
+          "start": 8887336
+        }
+      ],
+      "native_graph": {
+        "entry": 8887336,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x879c50",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x879c40",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x87db94",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x879c50",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x87db6c",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8887379
+      },
+      "native_sha256": "0ded1c8a06fce04ee3246793b91ad246c7bff413de247735e028db601ae27f61",
+      "native_va": 8887336,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8887336,
+        "property_offset": 56,
+        "receiver": "TOSWFountainFXManager",
+        "register": 8903532,
+        "renderer": "TOSWFountainFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8885632,
+        "unregister": 8903572
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276408,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8887376,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276392,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8887360,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276356,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "543f0000",
+          "native_target": 8903572,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276408,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8887376,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276316,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1c3f0000",
+          "native_target": 8903532,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWFountainFXManagerRenderer(Self: POSWFountainFXManagerView; const Value: POSWFountainFXRendererView);",
+        "end_line": 239,
+        "file": "EffectRenderers.pas",
+        "first_line": 227,
+        "map_lines": [
+          228,
+          229,
+          231,
+          232,
+          233,
+          234,
+          235,
+          237
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWFountainFXManagerRenderer",
+      "va": 8887336
+    },
+    {
+      "code": "53568bf28bd88bd68b83a0000000e825f5ffff40750d8bd68b83a0000000e849f4ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9418cde20c2d403b4f4fb28b7531f2427d2186ac52c80d0131514e6f0380f2d0",
+      "compiled_va": 4276412,
+      "graph": {
+        "entry": 4276412,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x4135f4",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x4140df",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x413528",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 4276452
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88bd68b83a0000000e8b5cd010040750d8bd68b83a0000000e8fdcb01005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8917398,
+          "start": 8917360
+        }
+      ],
+      "native_graph": {
+        "entry": 8917360,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x89df38",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x881193",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x89dd90",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 8917398
+      },
+      "native_sha256": "5f1a1f146b9f893ccc8a661798363c57f7f6b2c9acd69e8743c7d22fec6d8ed6",
+      "native_va": 8917360,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8905824,
+        "property_offset": 68,
+        "receiver": "TOSWThorFXManager",
+        "register": 8917360,
+        "renderer": "TOSWThorFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8904432,
+        "unregister": 8917400
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b5cd0100",
+          "native_target": 9035576,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276447,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 8917395,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fdcb0100",
+          "native_target": 9035152,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 38,
+      "source": {
+        "declaration": "procedure RegisterOSWThorFXManager(Self: POSWThorFXRendererView; Manager: TObject);",
+        "end_line": 245,
+        "file": "EffectRenderers.pas",
+        "first_line": 239,
+        "map_lines": [
+          240,
+          241,
+          242,
+          243
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWThorFXManager",
+      "va": 8917360
+    },
+    {
+      "code": "8b80a0000000e84df5ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "2042b3ddbe42caa3fa1da9866c0264e9cc3efacf1e545c3654f89903b8a75fb6",
+      "compiled_va": 4276452,
+      "graph": {
+        "entry": 4276452,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x41363c",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276464
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e895ce0100c3",
+      "native_chunks": [
+        {
+          "end": 8917412,
+          "start": 8917400
+        }
+      ],
+      "native_graph": {
+        "entry": 8917400,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x89e038",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8917412
+      },
+      "native_sha256": "2a1bc4980584fd79cd4c5cc5b55f129eb5e149fd3a8e6259f000f1f7b272aa83",
+      "native_va": 8917400,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8905824,
+        "property_offset": 68,
+        "receiver": "TOSWThorFXManager",
+        "register": 8917360,
+        "renderer": "TOSWThorFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8904432,
+        "unregister": 8917400
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273724,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "95ce0100",
+          "native_target": 9035832,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWThorFXManager(Self: POSWThorFXRendererView; Manager: TObject);",
+        "end_line": 250,
+        "file": "EffectRenderers.pas",
+        "first_line": 245,
+        "map_lines": [
+          247,
+          248
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWThorFXManager",
+      "va": 8917400
+    },
+    {
+      "code": "53568bf28bd88b43443bf0741b85c074078bd3e8dcffffff8bc689434485c074078bd3e8a4ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1d0f96cc60334c21f4de5a9a5516623186ef3e926aeb6d479588c0799672e672",
+      "compiled_va": 4276464,
+      "graph": {
+        "entry": 4276464,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x44]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x414118",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x414108",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x4140e4",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x44], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x414118",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x4140bc",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276508
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43443bf0741b85c074078bd3e8202d00008bc689434485c074078bd3e8e82c00005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8905867,
+          "start": 8905824
+        }
+      ],
+      "native_graph": {
+        "entry": 8905824,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x44]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x87e488",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x87e478",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x881198",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x44], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x87e488",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x881170",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8905867
+      },
+      "native_sha256": "c3a8532b8a4ebaa834afe6357409c8cd12e3484bdc56a109b81bc6c6964673ac",
+      "native_va": 8905824,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8905824,
+        "property_offset": 68,
+        "receiver": "TOSWThorFXManager",
+        "register": 8917360,
+        "renderer": "TOSWThorFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8904432,
+        "unregister": 8917400
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276504,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8905864,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276488,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8905848,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276452,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "202d0000",
+          "native_target": 8917400,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276504,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8905864,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276412,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e82c0000",
+          "native_target": 8917360,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWThorFXManagerRenderer(Self: POSWThorFXManagerView; const Value: POSWThorFXRendererView);",
+        "end_line": 262,
+        "file": "EffectRenderers.pas",
+        "first_line": 250,
+        "map_lines": [
+          251,
+          252,
+          254,
+          255,
+          256,
+          257,
+          258,
+          260
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWThorFXManagerRenderer",
+      "va": 8905824
+    },
+    {
+      "code": "53568bf28bd88bd68b83a0000000e8c5f4ffff40750d8bd68b83a0000000e8e9f3ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9d34b5c361596a7095069544a1cee435f8fee8b5ed46acd9007166d08bf2ce91",
+      "compiled_va": 4276508,
+      "graph": {
+        "entry": 4276508,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x4135f4",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x41413f",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x413528",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 4276548
+      },
+      "indexed_bytes": 38,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        6,
+        5,
+        1,
+        2,
+        2,
+        6,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88bd68b83a0000000e8d56d010040750d8bd68b83a0000000e81d6c01005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8941942,
+          "start": 8941904
+        }
+      ],
+      "native_graph": {
+        "entry": 8941904,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 8,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 14,
+            "operands": "0x89df38",
+            "size": 5
+          },
+          {
+            "mnemonic": "inc",
+            "offset": 19,
+            "operands": "eax",
+            "size": 1
+          },
+          {
+            "mnemonic": "jne",
+            "offset": 20,
+            "operands": "0x887173",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 22,
+            "operands": "edx, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, dword ptr [ebx + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 30,
+            "operands": "0x89dd90",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 35,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 36,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 37,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 38,
+        "upper_bound": 8941942
+      },
+      "native_sha256": "1077098f4b162e2796d3b24734b742ba3bdc3ddbb0a84db9931503228fbcdd8d",
+      "native_va": 8941904,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8934668,
+        "property_offset": 124,
+        "receiver": "TOSWFireFXManager",
+        "register": 8941904,
+        "renderer": "TOSWFireFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8933563,
+        "unregister": 8941944
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d56d0100",
+          "native_target": 9035576,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276543,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0d",
+          "native_target": 8941939,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4273448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1d6c0100",
+          "native_target": 9035152,
+          "offset": 31,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 38,
+      "source": {
+        "declaration": "procedure RegisterOSWFireFXManager(Self: POSWFireFXRendererView; Manager: TObject);",
+        "end_line": 268,
+        "file": "EffectRenderers.pas",
+        "first_line": 262,
+        "map_lines": [
+          263,
+          264,
+          265,
+          266
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWFireFXManager",
+      "va": 8941904
+    },
+    {
+      "code": "8b80a0000000e8edf4ffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "342d996bfa11bed16be3dcd1b7dc8afb11d6db704c11dc06b30e2a922ca7c874",
+      "compiled_va": 4276548,
+      "graph": {
+        "entry": 4276548,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x41363c",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276560
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e8b56e0100c3",
+      "native_chunks": [
+        {
+          "end": 8941956,
+          "start": 8941944
+        }
+      ],
+      "native_graph": {
+        "entry": 8941944,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x89e038",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8941956
+      },
+      "native_sha256": "7c91a7ad7a2b52a8a33000fcc49d06a0088981ab080df881698e1f5fdddfff3f",
+      "native_va": 8941944,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8934668,
+        "property_offset": 124,
+        "receiver": "TOSWFireFXManager",
+        "register": 8941904,
+        "renderer": "TOSWFireFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8933563,
+        "unregister": 8941944
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4273724,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b56e0100",
+          "native_target": 9035832,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWFireFXManager(Self: POSWFireFXRendererView; Manager: TObject);",
+        "end_line": 273,
+        "file": "EffectRenderers.pas",
+        "first_line": 268,
+        "map_lines": [
+          270,
+          271
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWFireFXManager",
+      "va": 8941944
+    },
+    {
+      "code": "53568bf28bd88b437c3bf0741b85c074078bd3e8dcffffff8bc689437c85c074078bd3e8a4ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ad236fd9935864ff290f32800e3c9cbe6ef1e30710d82ae908bd26a966566772",
+      "compiled_va": 4276560,
+      "graph": {
+        "entry": 4276560,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x7c]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x414178",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x414168",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x414144",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x7c], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x414178",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x41411c",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276604
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b437c3bf0741b85c074078bd3e8541c00008bc689437c85c074078bd3e81c1c00005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8934711,
+          "start": 8934668
+        }
+      ],
+      "native_graph": {
+        "entry": 8934668,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x7c]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x885534",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x885524",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x887178",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x7c], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x885534",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x887150",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8934711
+      },
+      "native_sha256": "7b082e0c00fdf15f5f9615a5e8e54accbfbbd3b5e980c6b025e15a4ee7fd7827",
+      "native_va": 8934668,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TPersistentObjectList",
+        "native_setter": 8934668,
+        "property_offset": 124,
+        "receiver": "TOSWFireFXManager",
+        "register": 8941904,
+        "renderer": "TOSWFireFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8933563,
+        "unregister": 8941944
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276600,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8934708,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276584,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8934692,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276548,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "541c0000",
+          "native_target": 8941944,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276600,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8934708,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276508,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1c1c0000",
+          "native_target": 8941904,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWFireFXManagerRenderer(Self: POSWFireFXManagerView; const Value: POSWFireFXRendererView);",
+        "end_line": 285,
+        "file": "EffectRenderers.pas",
+        "first_line": 273,
+        "map_lines": [
+          274,
+          275,
+          277,
+          278,
+          279,
+          280,
+          281,
+          283
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWFireFXManagerRenderer",
+      "va": 8934668
+    },
+    {
+      "code": "8b80a0000000e86dbbffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "26dcd9edb4cb9f9151f03899ec8f80403b6daeb439bc408e72ba5810166929e4",
+      "compiled_va": 4276604,
+      "graph": {
+        "entry": 4276604,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x40fcf4",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276616
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e819b7b9ffc3",
+      "native_chunks": [
+        {
+          "end": 8950924,
+          "start": 8950912
+        }
+      ],
+      "native_graph": {
+        "entry": 8950912,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x424ba4",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8950924
+      },
+      "native_sha256": "5648bd6a8bba6e04cd75416e4623c57aaeab51ce0117de35d7a5e96b6776a819",
+      "native_va": 8950912,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TList",
+        "native_setter": 8949932,
+        "property_offset": 56,
+        "receiver": "TOSWParticleFXManager",
+        "register": 8950912,
+        "renderer": "TOSWParticleFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8943261,
+        "unregister": 8950924
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4259060,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "19b7b9ff",
+          "native_target": 4344740,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure RegisterOSWParticleFXManager(Self: POSWParticleFXRendererView; Manager: TObject);",
+        "end_line": 290,
+        "file": "EffectRenderers.pas",
+        "first_line": 285,
+        "map_lines": [
+          287,
+          288
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.RegisterOSWParticleFXManager",
+      "va": 8950912
+    },
+    {
+      "code": "8b80a0000000e819bdffffc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9cc5ca1db6ac9e0e693624a040af7a1a0a4902cda362d467a973f17909f370dc",
+      "compiled_va": 4276616,
+      "graph": {
+        "entry": 4276616,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x40feac",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 4276628
+      },
+      "indexed_bytes": 12,
+      "instruction_sizes": [
+        6,
+        5,
+        1
+      ],
+      "native": "8b80a0000000e855bab9ffc3",
+      "native_chunks": [
+        {
+          "end": 8950936,
+          "start": 8950924
+        }
+      ],
+      "native_graph": {
+        "entry": 8950924,
+        "instructions": [
+          {
+            "mnemonic": "mov",
+            "offset": 0,
+            "operands": "eax, dword ptr [eax + 0xa0]",
+            "size": 6
+          },
+          {
+            "mnemonic": "call",
+            "offset": 6,
+            "operands": "0x424eec",
+            "size": 5
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 11,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 12,
+        "upper_bound": 8950936
+      },
+      "native_sha256": "bf7c02f3fd8c19c0628665bea208a8204c98f9cd6c9fe9ecf37227ed30e1ad26",
+      "native_va": 8950924,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TList",
+        "native_setter": 8949932,
+        "property_offset": 56,
+        "receiver": "TOSWParticleFXManager",
+        "register": 8950912,
+        "renderer": "TOSWParticleFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8943261,
+        "unregister": 8950924
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4259500,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "55bab9ff",
+          "native_target": 4345580,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 12,
+      "source": {
+        "declaration": "procedure UnregisterOSWParticleFXManager(Self: POSWParticleFXRendererView; Manager: TObject);",
+        "end_line": 295,
+        "file": "EffectRenderers.pas",
+        "first_line": 290,
+        "map_lines": [
+          292,
+          293
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.UnregisterOSWParticleFXManager",
+      "va": 8950924
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8dcffffff8bc689433885c074078bd3e8c0ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "0dada2998c343c2d0454b982996371d0e898ca9b14a41c9a60c1492b0435b41e",
+      "compiled_va": 4276628,
+      "graph": {
+        "entry": 4276628,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x4141bc",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x4141ac",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x414188",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x4141bc",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x41417c",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4276672
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e8c80300008bc689433885c074078bd3e8ac0300005e5bc3",
+      "native_chunks": [
+        {
+          "end": 8949975,
+          "start": 8949932
+        }
+      ],
+      "native_graph": {
+        "entry": 8949932,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x8890d4",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x8890c4",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x88948c",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x8890d4",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x889480",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8949975
+      },
+      "native_sha256": "ac97e8aafd3ab66b2bc30605d364e9c70d4424a9c177170eebb2fea3f6b8e460",
+      "native_va": 8949932,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "list_type": "TList",
+        "native_setter": 8949932,
+        "property_offset": 56,
+        "receiver": "TOSWParticleFXManager",
+        "register": 8950912,
+        "renderer": "TOSWParticleFXRenderer",
+        "renderer_list_offset": 160,
+        "rtti": 8943261,
+        "unregister": 8950924
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4276668,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8949972,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276652,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8949956,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276616,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c8030000",
+          "native_target": 8950924,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276668,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8949972,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4276604,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ac030000",
+          "native_target": 8950912,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWParticleFXManagerRenderer(Self: POSWParticleFXManagerView; const Value: POSWParticleFXRendererView);",
+        "end_line": 308,
+        "file": "EffectRenderers.pas",
+        "first_line": 295,
+        "map_lines": [
+          296,
+          297,
+          299,
+          300,
+          301,
+          302,
+          303,
+          305
+        ],
+        "parent": null,
+        "path": "pascal-effect-renderer-subscriptions/EffectRenderers.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "EffectRenderers.SetOSWParticleFXManagerRenderer",
+      "va": 8949932
+    }
+  ],
+  "indexed_bytes": 718,
+  "module": "effect-renderer-subscriptions-20261121",
+  "outside_index_bytes": 0,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false
+}
