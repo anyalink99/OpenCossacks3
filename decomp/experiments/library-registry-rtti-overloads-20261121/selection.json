@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "native_name": "Registry.TRegistry.Create",
+      "ordinal": 0,
+      "overload_pool": [
+        4497144,
+        4497212
+      ],
+      "size": 67,
+      "source": "pascal-library-registry-rtti-overloads-20261121/Registry.pas",
+      "symbol": "registry.tregistry.create",
+      "va": 4497144
+    },
+    {
+      "native_name": "Registry.TRegistry.Create",
+      "ordinal": 1,
+      "overload_pool": [
+        4497144,
+        4497212
+      ],
+      "size": 60,
+      "source": "pascal-library-registry-rtti-overloads-20261121/Registry.pas",
+      "symbol": "registry.tregistry.create",
+      "va": 4497212
+    }
+  ],
+  "carrier": "fast-rtl-123",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/ui-synedit-20261116c/proof.json",
+    "experiments/ui-unicode-20261116c/proof.json"
+  ],
+  "module": "library-registry-rtti-overloads-20261121",
+  "property_overloads": true,
+  "receipt": "decomp/experiments/library-registry-rtti-overloads-20261121/proof.json",
+  "registry_create": true,
+  "retarget_donors": [
+    "experiments/delphi-stock-support-units-20261120/proof.json",
+    "experiments/vcl-registry-data-contract-20261119/proof.json",
+    "experiments/delphi-stock-rtl-properties-20261120/proof.json"
+  ],
+  "separate_probe": {
+    "path": "pascal-library-registry-rtti-overloads-20261121/RegistryRttiProbe.dpr",
+    "sha256": "08914d540290340842cb39ac0306779ec2cb72dd7028c2d7c93069fc693c5011"
+  },
+  "standalone_sources": [
+    {
+      "path": "pascal-library-registry-rtti-overloads-20261121/Registry.pas",
+      "sha256": "18df26a3a71445bb8b4b6233d530a461780cdd7861ed824f33f078018bb5cd61"
+    }
+  ]
+}

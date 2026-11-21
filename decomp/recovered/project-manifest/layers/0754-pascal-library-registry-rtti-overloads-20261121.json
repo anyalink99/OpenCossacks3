@@ -1,0 +1,284 @@
+{
+  "claim": "Full exact independent Delphi Pascal body proofs.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RegistryRttiProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "4e83e289992cedab7eb0d7371e6a67caef4491a657becfe4e52a31dd1e5ba9d8",
+      "file_offset": 299768,
+      "indexed_bytes": 67,
+      "instructions": 23,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "973b7178beedab71dc77c164ddff829e818163e791e9a6db6655fda104ed7346",
+        "compiled_va": 4268292,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          5,
+          2,
+          5,
+          7,
+          4,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "4e83e289992cedab7eb0d7371e6a67caef4491a657becfe4e52a31dd1e5ba9d8",
+        "native_va": 4497144,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268306,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4497158,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206740,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e6a9fbff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268512,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "be000000",
+            "native_target": 4497364,
+            "offset": 26,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268354,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4497206,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "18aafbff",
+            "native_target": 4213060,
+            "offset": 48,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 67
+      },
+      "name": "TRegistry.Create",
+      "size": 67,
+      "unit": "Registry",
+      "va": 4497144
+    },
+    {
+      "baseline_sha256": "d0dec24ca83fecfe868532a724afdd9dbb865178e1cddfc6911a568f69588b03",
+      "file_offset": 299836,
+      "indexed_bytes": 60,
+      "instructions": 25,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f3b9a21ff96d56861a04b539085d76985cc36e44bc85cd14466150677f7c105e",
+        "compiled_va": 4268360,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          3,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "d0dec24ca83fecfe868532a724afdd9dbb865178e1cddfc6911a568f69588b03",
+        "native_va": 4497212,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4268375,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4497227,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206740,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a1a9fbff",
+            "native_target": 4212972,
+            "offset": 11,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268292,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9effffff",
+            "native_target": 4497144,
+            "offset": 26,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4268414,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4497266,
+            "offset": 38,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206828,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dca9fbff",
+            "native_target": 4213060,
+            "offset": 40,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 60
+      },
+      "name": "TRegistry.Create",
+      "size": 60,
+      "unit": "Registry",
+      "va": 4497212
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "library-registry-rtti-overloads-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "RegistryRttiProbe.dll",
+  "source_directory": "pascal-library-registry-rtti-overloads-20261121",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/SysUtils.pas",
+      "sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-library-registry-rtti-overloads-20261121/Registry.pas",
+      "sha256": "18df26a3a71445bb8b4b6233d530a461780cdd7861ed824f33f078018bb5cd61"
+    },
+    {
+      "path": "pascal-library-registry-rtti-overloads-20261121/RegistryRttiProbe.dpr",
+      "sha256": "08914d540290340842cb39ac0306779ec2cb72dd7028c2d7c93069fc693c5011"
+    }
+  ],
+  "unit_directories": [
+    "pascal-fast-rtl-123",
+    "pascal-library-registry-rtti-overloads-20261121"
+  ]
+}
