@@ -1,0 +1,56 @@
+{
+  "candidates": [
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          77,
+          139,
+          "constructor TOpenPictureDialog.Create(AOwner: TComponent);"
+        ]
+      ],
+      "native_name": "ExtDlgs.TOpenPictureDialog.Create",
+      "native_upper": 4495032,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c65f5e5b59595dc3",
+        "frames": 1,
+        "size": 732
+      },
+      "size": 732,
+      "source": "pascal-vcl-142/ExtDlgs.pas",
+      "symbol": "extdlgs.topenpicturedialog.create",
+      "va": 4494164
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          3477,
+          3485,
+          "constructor TFileFormatsList.Create;"
+        ]
+      ],
+      "native_name": "Graphics.TFileFormatsList.Create",
+      "native_upper": 4409056,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c65e5b8be55dc3",
+        "frames": 1,
+        "size": 257
+      },
+      "size": 257,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.tfileformatslist.create",
+      "va": 4408748
+    }
+  ],
+  "carrier": "vcl-screen-constructor-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-vcl-loadres-20261121",
+  "receipt": "decomp/experiments/bulk-vcl-loadres-20261121/proof.json",
+  "vcl_assets": true,
+  "vcl_storage": true
+}
