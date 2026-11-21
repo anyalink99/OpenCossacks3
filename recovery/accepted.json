@@ -92,6 +92,7 @@
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json": "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/verify.py",
     "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json": "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/verify.py",
+    "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json": "decomp/experiments/delphi-indirect-api-and-fetch-20261121/verify.py",
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json": "decomp/experiments/delphi-indy-service-lookups-20261121/verify.py",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
@@ -788,6 +789,7 @@
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json",
     "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
+    "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json",
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
@@ -23703,6 +23705,25 @@
     {
       "indexed_ranges": [
         [
+          4440124,
+          4440176
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json",
+        "recovered/project.json:set734"
+      ],
+      "ranges": [
+        [
+          4440124,
+          4440176
+        ]
+      ],
+      "va": 4440124
+    },
+    {
+      "indexed_ranges": [
+        [
           4440216,
           4440569
         ]
@@ -38546,6 +38567,20 @@
         ]
       ],
       "va": 4584744
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json",
+        "recovered/project.json:set735"
+      ],
+      "ranges": [
+        [
+          4585204,
+          4585465
+        ]
+      ],
+      "va": 4585204
     },
     {
       "indexed_ranges": [],
@@ -104837,6 +104872,25 @@
         ]
       ],
       "va": 5966640
+    },
+    {
+      "indexed_ranges": [
+        [
+          5966872,
+          5967035
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json",
+        "recovered/project.json:set733"
+      ],
+      "ranges": [
+        [
+          5966872,
+          5967035
+        ]
+      ],
+      "va": 5966872
     },
     {
       "indexed_ranges": [
@@ -256990,11 +257044,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.960499229629214,
-    "full_proved_bytes": 1481751,
-    "indexed_bytes": 1287637,
-    "outside_index_bytes": 194114,
-    "unique_bodies": 13898,
-    "unique_indexed_bodies": 12163
+    "byte_percentage": 42.9676724526217,
+    "full_proved_bytes": 1482227,
+    "indexed_bytes": 1287852,
+    "outside_index_bytes": 194375,
+    "unique_bodies": 13901,
+    "unique_indexed_bodies": 12165
   }
 }
