@@ -21,7 +21,7 @@ growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = PERFORMANCE / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = HERE.parent / 'checkpoint-proof-archive-20261121' / 'reviewed-inputs.json'
 
 
 def compare_checkpoint_inputs(previous, current):
