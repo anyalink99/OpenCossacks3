@@ -36,6 +36,7 @@
     "decomp/experiments/batch-storage-selection-20261119/proof.json": "decomp/experiments/batch-storage-selection-20261119/verify.py",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/bulk-vcl142-20261121/proof.json": "decomp/experiments/bulk-vcl142-20261121/verify.py",
     "decomp/experiments/camera-controls-20261116/proof.json": "decomp/experiments/camera-controls-20261116/verify.py",
     "decomp/experiments/camera-depth-dof-20261116/proof.json": "decomp/experiments/camera-depth-dof-20261116/verify.py",
     "decomp/experiments/camera-directions-20261116/proof.json": "decomp/experiments/camera-directions-20261116/verify.py",
@@ -690,6 +691,7 @@
     "decomp/experiments/batch-storage-selection-20261119/proof.json",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
+    "decomp/experiments/bulk-vcl142-20261121/proof.json",
     "decomp/experiments/camera-controls-20261116/proof.json",
     "decomp/experiments/camera-depth-dof-20261116/proof.json",
     "decomp/experiments/camera-directions-20261116/proof.json",
@@ -249905,6 +249907,25 @@
       "va": 9332980
     },
     {
+      "indexed_ranges": [
+        [
+          9333984,
+          9334026
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-vcl142-20261121/proof.json",
+        "recovered/project.json:set642"
+      ],
+      "ranges": [
+        [
+          9333984,
+          9334026
+        ]
+      ],
+      "va": 9333984
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-ole-interface-and-server-20261120/proof.json",
@@ -250035,6 +250056,25 @@
         ]
       ],
       "va": 9334656
+    },
+    {
+      "indexed_ranges": [
+        [
+          9334672,
+          9334755
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-vcl142-20261121/proof.json",
+        "recovered/project.json:set642"
+      ],
+      "ranges": [
+        [
+          9334672,
+          9334755
+        ]
+      ],
+      "va": 9334672
     },
     {
       "indexed_ranges": [],
@@ -250627,11 +250667,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.87422570896466,
-    "full_proved_bytes": 1370847,
-    "indexed_bytes": 1225106,
+    "byte_percentage": 40.87839618744866,
+    "full_proved_bytes": 1370972,
+    "indexed_bytes": 1225231,
     "outside_index_bytes": 145741,
-    "unique_bodies": 13560,
-    "unique_indexed_bodies": 11944
+    "unique_bodies": 13562,
+    "unique_indexed_bodies": 11946
   }
 }
