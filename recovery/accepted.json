@@ -84,6 +84,7 @@
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json": "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
+    "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json": "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/verify.py",
     "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json": "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/verify.py",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
@@ -755,6 +756,7 @@
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
+    "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json",
     "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
@@ -18057,6 +18059,29 @@
     {
       "indexed_ranges": [
         [
+          4403696,
+          4403907
+        ],
+        [
+          4403914,
+          4404336
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json",
+        "recovered/project.json:set681"
+      ],
+      "ranges": [
+        [
+          4403696,
+          4404355
+        ]
+      ],
+      "va": 4403696
+    },
+    {
+      "indexed_ranges": [
+        [
           4404356,
           4404410
         ]
@@ -26792,6 +26817,33 @@
         ]
       ],
       "va": 4486464
+    },
+    {
+      "indexed_ranges": [
+        [
+          4486504,
+          4487899
+        ],
+        [
+          4487937,
+          4487959
+        ],
+        [
+          4487989,
+          4487998
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json",
+        "recovered/project.json:set681"
+      ],
+      "ranges": [
+        [
+          4486504,
+          4487998
+        ]
+      ],
+      "va": 4486504
     },
     {
       "indexed_ranges": [
@@ -253988,11 +254040,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.86873469017348,
-    "full_proved_bytes": 1413184,
-    "indexed_bytes": 1254914,
-    "outside_index_bytes": 158270,
-    "unique_bodies": 13739,
-    "unique_indexed_bodies": 12081
+    "byte_percentage": 41.93743081176195,
+    "full_proved_bytes": 1415337,
+    "indexed_bytes": 1256973,
+    "outside_index_bytes": 158364,
+    "unique_bodies": 13741,
+    "unique_indexed_bodies": 12083
   }
 }
