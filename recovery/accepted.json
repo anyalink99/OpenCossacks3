@@ -470,6 +470,7 @@
     "decomp/experiments/validation-history-85/proof.json": "decomp/experiments/validation-history-85/verify.py",
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
     "decomp/experiments/variants-any-numeric-and-copy-20261120/proof.json": "decomp/experiments/variants-any-numeric-and-copy-20261120/verify.py",
+    "decomp/experiments/variants-custom-type-20261121/proof.json": "decomp/experiments/variants-custom-type-20261121/verify.py",
     "decomp/experiments/variants-error-paths-20261121/proof.json": "decomp/experiments/variants-error-paths-20261121/verify.py",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json": "decomp/experiments/variants-stock-string-conversions-20261120/verify.py",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json": "decomp/experiments/variants-typed-conversion-paths-20261120/verify.py",
@@ -1119,6 +1120,7 @@
     "decomp/experiments/validation-history-85/proof.json",
     "decomp/experiments/validation-policy-80/proof.json",
     "decomp/experiments/variants-any-numeric-and-copy-20261120/proof.json",
+    "decomp/experiments/variants-custom-type-20261121/proof.json",
     "decomp/experiments/variants-error-paths-20261121/proof.json",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json",
@@ -6519,6 +6521,34 @@
         ]
       ],
       "va": 4326948
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/variants-custom-type-20261121/proof.json",
+        "recovered/project.json:set637"
+      ],
+      "ranges": [
+        [
+          4327004,
+          4327061
+        ]
+      ],
+      "va": 4327004
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/variants-custom-type-20261121/proof.json",
+        "recovered/project.json:set637"
+      ],
+      "ranges": [
+        [
+          4327064,
+          4327202
+        ]
+      ],
+      "va": 4327064
     },
     {
       "indexed_ranges": [
@@ -250505,10 +250535,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.86788658166898,
-    "full_proved_bytes": 1370436,
+    "full_proved_bytes": 1370631,
     "indexed_bytes": 1224916,
-    "outside_index_bytes": 145520,
-    "unique_bodies": 13553,
+    "outside_index_bytes": 145715,
+    "unique_bodies": 13555,
     "unique_indexed_bodies": 11941
   }
 }
