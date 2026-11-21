@@ -101,6 +101,7 @@
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json": "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/verify.py",
     "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json": "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/verify.py",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json": "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/verify.py",
+    "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json": "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/verify.py",
     "decomp/experiments/delphi-listbox-hint-clipboard-20261121/proof.json": "decomp/experiments/delphi-listbox-hint-clipboard-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
@@ -822,6 +823,7 @@
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
     "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+    "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json",
     "decomp/experiments/delphi-listbox-hint-clipboard-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
@@ -34151,6 +34153,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json",
+        "recovered/project.json:set783"
+      ],
+      "ranges": [
+        [
+          4544932,
+          4545441
+        ]
+      ],
+      "va": 4544932
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-list-view-window-20261120/proof.json",
         "recovered/project.json:set528"
       ],
@@ -52294,6 +52310,25 @@
         ]
       ],
       "va": 4704004
+    },
+    {
+      "indexed_ranges": [
+        [
+          4704096,
+          4704234
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json",
+        "recovered/project.json:set783"
+      ],
+      "ranges": [
+        [
+          4704096,
+          4704234
+        ]
+      ],
+      "va": 4704096
     },
     {
       "indexed_ranges": [
@@ -103897,6 +103932,25 @@
         ]
       ],
       "va": 5950424
+    },
+    {
+      "indexed_ranges": [
+        [
+          5950468,
+          5950533
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json",
+        "recovered/project.json:set782"
+      ],
+      "ranges": [
+        [
+          5950468,
+          5950533
+        ]
+      ],
+      "va": 5950468
     },
     {
       "indexed_ranges": [],
@@ -258678,11 +258732,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.40610651468776,
-    "full_proved_bytes": 1504281,
-    "indexed_bytes": 1300993,
-    "outside_index_bytes": 203288,
-    "unique_bodies": 13988,
-    "unique_indexed_bodies": 12229
+    "byte_percentage": 43.412879371745774,
+    "full_proved_bytes": 1504993,
+    "indexed_bytes": 1301196,
+    "outside_index_bytes": 203797,
+    "unique_bodies": 13991,
+    "unique_indexed_bodies": 12231
   }
 }

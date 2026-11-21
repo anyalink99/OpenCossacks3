@@ -1,0 +1,167 @@
+{
+  "claim": "Complete Delphi 7 bodies with full CFG and fixed-slot replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLProbe120.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "95cb1d999c5c7fe134fa6e1e9fd1399137bfb3196b977930f2e9d0d9f1425874",
+      "file_offset": 1753092,
+      "indexed_bytes": 65,
+      "instructions": 26,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5682f052a4fdf76e0046eb68c6ba7d05d8c4e2cf4848d92f20dff84aaa4b7dfa",
+        "compiled_va": 4615840,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          3,
+          3,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "95cb1d999c5c7fe134fa6e1e9fd1399137bfb3196b977930f2e9d0d9f1425874",
+        "native_va": 5950468,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4615857,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 5950485,
+            "offset": 8,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207744,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d77ce5ff",
+            "native_target": 4212972,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4313940,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7012e8ff",
+            "native_target": 4382360,
+            "offset": 32,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4615897,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 5950525,
+            "offset": 41,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207832,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "117de5ff",
+            "native_target": 4213060,
+            "offset": 43,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 65
+      },
+      "map_symbol": "ScktComp.TServerAcceptThread.Create",
+      "name": "TServerAcceptThread.Create",
+      "size": 65,
+      "unit": "ScktComp",
+      "va": 5950468
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-list-stream-and-window-hooks-20261121-02",
+  "origin": "recovered_pascal",
+  "output_image": "RTLProbe120.dll",
+  "source_directory": "pascal-network-sckt-20261115",
+  "sources": [
+    {
+      "path": "pascal-network-sckt-20261115/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-network-sckt-20261115/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-network-sckt-20261115/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-network-sckt-20261115/Grids.pas",
+      "sha256": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d"
+    },
+    {
+      "path": "pascal-network-sckt-20261115/Mask.pas",
+      "sha256": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d"
+    },
+    {
+      "path": "pascal-network-sckt-20261115/RTLProbe120.dpr",
+      "sha256": "f4918cde25573c687fd1b3daa48b7da5fcde95efecde6d3cede046cde855b482"
+    },
+    {
+      "path": "pascal-network-sckt-20261115/ScktComp.pas",
+      "sha256": "b288ed99ef460165be12f9dce292da79fb2938f49b1d8164c29ce82e54387149"
+    }
+  ]
+}
