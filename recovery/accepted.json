@@ -135,6 +135,7 @@
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
     "decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/proof.json": "decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/verify.py",
+    "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/proof.json": "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-unit-import-tables-20261121/proof.json": "decomp/experiments/delphi-unit-import-tables-20261121/verify.py",
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json": "decomp/experiments/delphi-unit-lifecycle-20261121/verify.py",
@@ -855,6 +856,7 @@
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
     "decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/proof.json",
+    "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
@@ -3914,6 +3916,25 @@
         ]
       ],
       "va": 4256132
+    },
+    {
+      "indexed_ranges": [
+        [
+          4256196,
+          4256533
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/proof.json",
+        "recovered/project.json:set780"
+      ],
+      "ranges": [
+        [
+          4256196,
+          4256546
+        ]
+      ],
+      "va": 4256196
     },
     {
       "indexed_ranges": [
@@ -37853,6 +37874,25 @@
         ]
       ],
       "va": 4573916
+    },
+    {
+      "indexed_ranges": [
+        [
+          4574436,
+          4574988
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/proof.json",
+        "recovered/project.json:set781"
+      ],
+      "ranges": [
+        [
+          4574436,
+          4574988
+        ]
+      ],
+      "va": 4574436
     },
     {
       "indexed_ranges": [
@@ -258638,11 +258678,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.376446071709545,
-    "full_proved_bytes": 1503379,
-    "indexed_bytes": 1300104,
-    "outside_index_bytes": 203275,
-    "unique_bodies": 13986,
-    "unique_indexed_bodies": 12227
+    "byte_percentage": 43.40610651468776,
+    "full_proved_bytes": 1504281,
+    "indexed_bytes": 1300993,
+    "outside_index_bytes": 203288,
+    "unique_bodies": 13988,
+    "unique_indexed_bodies": 12229
   }
 }
