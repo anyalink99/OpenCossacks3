@@ -4185,3 +4185,5 @@ a merely scheduled checkpoint passed.
 21 ноября, сборка 40 строк GLSL из редактируемых шейдеров, 68 492 физических байта. [Проверка](../decomp/experiments/hdr-glsl-storage-20261121/README.md).
 
 21 ноября, исходные декларации 20 регистраторов. 4 837 строк, 388 260 новых физических байт. [Отчёт](../decomp/experiments/script-declaration-storage-20261121/README.md).
+
+21 ноября, 1 288 строк из одиннадцати Pascal-модулей, 31 053 физических байта. [Отчёт](../decomp/experiments/pascal-constant-storage-20261121/README.md).
