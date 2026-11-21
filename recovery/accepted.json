@@ -263,6 +263,11 @@
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
     "decomp/experiments/library-multimon-init-20261121/proof.json": "decomp/experiments/library-multimon-init-20261121/verify.py",
     "decomp/experiments/library-palette-stretch-20261121/proof.json": "decomp/experiments/library-palette-stretch-20261121/verify.py",
+    "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json": "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/verify.py",
+    "decomp/experiments/library-prefix-owner-fast-script-98ae-20261121/proof.json": "decomp/experiments/library-prefix-owner-fast-script-98ae-20261121/verify.py",
+    "decomp/experiments/library-prefix-owner-glscene-datafile-lifetime-20261120-20261121/proof.json": "decomp/experiments/library-prefix-owner-glscene-datafile-lifetime-20261120-20261121/verify.py",
+    "decomp/experiments/library-prefix-owner-library-frame-vcl-fn-20261121-20261121/proof.json": "decomp/experiments/library-prefix-owner-library-frame-vcl-fn-20261121-20261121/verify.py",
+    "decomp/experiments/library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121/proof.json": "decomp/experiments/library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121/verify.py",
     "decomp/experiments/library-preview-math-20261121/proof.json": "decomp/experiments/library-preview-math-20261121/verify.py",
     "decomp/experiments/library-record-copy-fast-vcl-109-20261121/proof.json": "decomp/experiments/library-record-copy-fast-vcl-109-20261121/verify.py",
     "decomp/experiments/library-record-copy-official-vcl-107-20261121/proof.json": "decomp/experiments/library-record-copy-official-vcl-107-20261121/verify.py",
@@ -992,6 +997,11 @@
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
     "decomp/experiments/library-multimon-init-20261121/proof.json",
     "decomp/experiments/library-palette-stretch-20261121/proof.json",
+    "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json",
+    "decomp/experiments/library-prefix-owner-fast-script-98ae-20261121/proof.json",
+    "decomp/experiments/library-prefix-owner-glscene-datafile-lifetime-20261120-20261121/proof.json",
+    "decomp/experiments/library-prefix-owner-library-frame-vcl-fn-20261121-20261121/proof.json",
+    "decomp/experiments/library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121/proof.json",
     "decomp/experiments/library-preview-math-20261121/proof.json",
     "decomp/experiments/library-record-copy-fast-vcl-109-20261121/proof.json",
     "decomp/experiments/library-record-copy-official-vcl-107-20261121/proof.json",
@@ -20520,6 +20530,20 @@
         ]
       ],
       "va": 4429720
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-library-frame-vcl-fn-20261121-20261121/proof.json",
+        "recovered/project.json:set718"
+      ],
+      "ranges": [
+        [
+          4429952,
+          4430060
+        ]
+      ],
+      "va": 4429952
     },
     {
       "indexed_ranges": [
@@ -73831,6 +73855,20 @@
       "va": 5004272
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json",
+        "recovered/project.json:set717"
+      ],
+      "ranges": [
+        [
+          5004372,
+          5004433
+        ]
+      ],
+      "va": 5004372
+    },
+    {
       "indexed_ranges": [
         [
           5004436,
@@ -77601,6 +77639,34 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json",
+        "recovered/project.json:set717"
+      ],
+      "ranges": [
+        [
+          5155184,
+          5155221
+        ]
+      ],
+      "va": 5155184
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json",
+        "recovered/project.json:set717"
+      ],
+      "ranges": [
+        [
+          5155724,
+          5155761
+        ]
+      ],
+      "va": 5155724
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/library-vmt-fast-script-98ae-20261121/proof.json",
         "recovered/project.json:set679"
       ],
@@ -78933,6 +78999,20 @@
         ]
       ],
       "va": 5167472
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-fast-script-98ae-20261121/proof.json",
+        "recovered/project.json:set720"
+      ],
+      "ranges": [
+        [
+          5170140,
+          5170201
+        ]
+      ],
+      "va": 5170140
     },
     {
       "indexed_ranges": [
@@ -83584,6 +83664,25 @@
         ]
       ],
       "va": 5328436
+    },
+    {
+      "indexed_ranges": [
+        [
+          5328604,
+          5328641
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-glscene-datafile-lifetime-20261120-20261121/proof.json",
+        "recovered/project.json:set721"
+      ],
+      "ranges": [
+        [
+          5328604,
+          5328641
+        ]
+      ],
+      "va": 5328604
     },
     {
       "indexed_ranges": [
@@ -94130,6 +94229,34 @@
         ]
       ],
       "va": 5629116
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121/proof.json",
+        "recovered/project.json:set719"
+      ],
+      "ranges": [
+        [
+          5629176,
+          5629213
+        ]
+      ],
+      "va": 5629176
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121/proof.json",
+        "recovered/project.json:set719"
+      ],
+      "ranges": [
+        [
+          5629216,
+          5629265
+        ]
+      ],
+      "va": 5629216
     },
     {
       "indexed_ranges": [],
@@ -224820,6 +224947,20 @@
       "va": 8876992
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json",
+        "recovered/project.json:set717"
+      ],
+      "ranges": [
+        [
+          8878232,
+          8878277
+        ]
+      ],
+      "va": 8878232
+    },
+    {
       "indexed_ranges": [
         [
           8878328,
@@ -253597,11 +253738,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.750760194818064,
-    "full_proved_bytes": 1412629,
-    "indexed_bytes": 1251378,
-    "outside_index_bytes": 161251,
-    "unique_bodies": 13713,
-    "unique_indexed_bodies": 12046
+    "byte_percentage": 41.75199465644933,
+    "full_proved_bytes": 1413101,
+    "indexed_bytes": 1251415,
+    "outside_index_bytes": 161686,
+    "unique_bodies": 13722,
+    "unique_indexed_bodies": 12047
   }
 }
