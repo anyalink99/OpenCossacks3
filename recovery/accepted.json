@@ -161,6 +161,7 @@
     "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json": "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/verify.py",
     "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/proof.json": "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
+    "decomp/experiments/delphi-wide-bindings-20261121/proof.json": "decomp/experiments/delphi-wide-bindings-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json": "decomp/experiments/delphi-win32-window-abi-20261121/verify.py",
     "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json": "decomp/experiments/delphi-window-component-constructors-batch-20261121/verify.py",
@@ -908,6 +909,7 @@
     "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
     "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
+    "decomp/experiments/delphi-wide-bindings-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json",
     "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
@@ -243053,6 +243055,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-wide-bindings-20261121/proof.json",
+        "recovered/project.json:set817"
+      ],
+      "ranges": [
+        [
+          9080120,
+          9080297
+        ]
+      ],
+      "va": 9080120
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
         "recovered/project.json:set581"
       ],
@@ -261704,10 +261720,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 43.71332064173321,
-    "full_proved_bytes": 1520365,
+    "full_proved_bytes": 1520542,
     "indexed_bytes": 1310201,
-    "outside_index_bytes": 210164,
-    "unique_bodies": 14162,
+    "outside_index_bytes": 210341,
+    "unique_bodies": 14163,
     "unique_indexed_bodies": 12330
   }
 }

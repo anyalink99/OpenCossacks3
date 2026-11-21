@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026, локальный `main`. SynEdit word-wrap display coordinates. Установлено 1 тел на 177 байт. Покрытие **1 515 720 / 5 768 048 байт всего EXE (26,277867313%)**. В ledger 14 163 тел и 1 520 542 доказанных байтов Pascal, из них 210 341 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/delphi-wide-bindings-20261121/README.md).
+
 21 ноября 2026, локальный `main`. GLScene render state and resource lifecycle. Установлено 3 тел на 156 байт. Покрытие **1 515 543 / 5 768 048 байт всего EXE (26,274798684%)**. В ledger 14 162 тел и 1 520 365 доказанных байтов Pascal, из них 210 164 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-render-context-20261121/README.md).
 
 21 ноября 2026, локальный `main`. GLScene native persistent collection and vector list serialization. Установлено 7 тел на 962 байт. Покрытие **1 515 387 / 5 768 048 байт всего EXE (26,272094130%)**. В ledger 14 159 тел и 1 520 209 доказанных байтов Pascal, из них 210 103 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-native-collections-20261121/README.md).

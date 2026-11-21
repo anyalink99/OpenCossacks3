@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. SynEdit word-wrap display coordinates. Прирост 177 байт. [Доказательства](../decomp/experiments/delphi-wide-bindings-20261121/README.md).
+
 21 ноября 2026, локально. GLScene render state and resource lifecycle. Прирост 156 байт. [Доказательства](../decomp/experiments/glscene-osw-render-context-20261121/README.md).
 
 21 ноября 2026, локально. GLScene native persistent collection and vector list serialization. Прирост 962 байт. [Доказательства](../decomp/experiments/glscene-osw-native-collections-20261121/README.md).

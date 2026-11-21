@@ -1,0 +1,91 @@
+{
+  "active_intervals": [],
+  "base": "cbf061a6f38bfeacd021ac4c2e4899fb7766a735",
+  "carriers": {
+    "pascal-synedit78": {
+      "address_witnesses": [],
+      "archives": [
+        "decomp/experiments/synedit-78/proof.json"
+      ],
+      "candidates": [
+        {
+          "declaration": "function TSynWordWrapPlugin.BufferToDisplayPos( const aPos: TBufferCoord): TDisplayCoord;",
+          "names": [
+            "syneditwordwrap.tsynwordwrapplugin.buffertodisplaypos"
+          ],
+          "parent": null,
+          "size": 177,
+          "va": 9080120
+        }
+      ],
+      "folder": "2",
+      "seed": "synedit-78",
+      "serial": 2,
+      "units": [
+        "syneditwordwrap"
+      ]
+    }
+  },
+  "checked_intervals": [
+    [
+      9080120,
+      9080297
+    ]
+  ],
+  "claim_intervals_checked": 7826,
+  "claims_git_ref": "b0960d2f",
+  "claims_sha256": "815fd0ca98ee286a7ebc0f05d0610ea10f3641da58003c5da61db6d7e485dbba",
+  "ledger_sha256": "0a6a2b6b28217a40579624fd7c4caaddc3cd6e5f8d644ae081eb10db13d58f8b",
+  "manifest_sha256": "c9f2cd73dbed7c1c6ec89d94c3fe25cd8c991faa7bfe327e57c12d6eb70515d5",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}
