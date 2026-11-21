@@ -399,7 +399,11 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
                     key, basis = 'data', 'Engine API: строка декларации из вызова регистрации'
                     segment_kind = 'api_declaration'
                 elif status == 'source_owned_data' or kind in physical_data:
-                    key, basis = 'data', kind if status != 'source_owned_data' else 'source-data.json'
+                    key, basis = 'data', kind
+                    if status == 'source_owned_data':
+                        item = owners[int(r['owner_id'])]
+                        basis = item.get('source', 'source-data.json')
+                        name = item.get('symbol', name)
                 elif kind == 'delphi_string_candidates':
                     key, basis = 'strings', 'заголовок, длина, содержимое и терминатор AnsiString'
                 elif kind in {'pe_headers','imports_exports','resources','relocations'}:
