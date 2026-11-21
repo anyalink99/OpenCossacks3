@@ -37,6 +37,7 @@
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/verify.py",
+    "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json": "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/verify.py",
     "decomp/experiments/bulk-fenced-synedit78-20261121/proof.json": "decomp/experiments/bulk-fenced-synedit78-20261121/verify.py",
     "decomp/experiments/bulk-fenced-vcl142-20261121/proof.json": "decomp/experiments/bulk-fenced-vcl142-20261121/verify.py",
     "decomp/experiments/bulk-glscene-mesh-20261121/proof.json": "decomp/experiments/bulk-glscene-mesh-20261121/verify.py",
@@ -698,6 +699,7 @@
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
     "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json",
+    "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json",
     "decomp/experiments/bulk-fenced-synedit78-20261121/proof.json",
     "decomp/experiments/bulk-fenced-vcl142-20261121/proof.json",
     "decomp/experiments/bulk-glscene-mesh-20261121/proof.json",
@@ -99412,6 +99414,25 @@
     {
       "indexed_ranges": [
         [
+          5953876,
+          5953945
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json",
+        "recovered/project.json:set649"
+      ],
+      "ranges": [
+        [
+          5953876,
+          5953945
+        ]
+      ],
+      "va": 5953876
+    },
+    {
+      "indexed_ranges": [
+        [
           5959616,
           5959628
         ]
@@ -101238,6 +101259,25 @@
         ]
       ],
       "va": 5975412
+    },
+    {
+      "indexed_ranges": [
+        [
+          5975424,
+          5975520
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json",
+        "recovered/project.json:set649"
+      ],
+      "ranges": [
+        [
+          5975424,
+          5975520
+        ]
+      ],
+      "va": 5975424
     },
     {
       "indexed_ranges": [],
@@ -251083,11 +251123,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.02129346222447,
-    "full_proved_bytes": 1376253,
-    "indexed_bytes": 1229514,
+    "byte_percentage": 41.02679849382336,
+    "full_proved_bytes": 1376418,
+    "indexed_bytes": 1229679,
     "outside_index_bytes": 146739,
-    "unique_bodies": 13582,
-    "unique_indexed_bodies": 11966
+    "unique_bodies": 13584,
+    "unique_indexed_bodies": 11968
   }
 }
