@@ -84,6 +84,7 @@
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json": "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
+    "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
     "decomp/experiments/delphi-menus-variants-and-visuals-20261121/proof.json": "decomp/experiments/delphi-menus-variants-and-visuals-20261121/verify.py",
@@ -751,6 +752,7 @@
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
+    "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
     "decomp/experiments/delphi-menus-variants-and-visuals-20261121/proof.json",
@@ -101652,6 +101654,29 @@
         ]
       ],
       "va": 5959948
+    },
+    {
+      "indexed_ranges": [
+        [
+          5960068,
+          5960132
+        ],
+        [
+          5960384,
+          5961086
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
+        "recovered/project.json:set672"
+      ],
+      "ranges": [
+        [
+          5960068,
+          5961099
+        ]
+      ],
+      "va": 5960068
     },
     {
       "indexed_ranges": [
@@ -253553,11 +253578,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.691572764173124,
-    "full_proved_bytes": 1405001,
-    "indexed_bytes": 1249604,
-    "outside_index_bytes": 155397,
-    "unique_bodies": 13717,
-    "unique_indexed_bodies": 12066
+    "byte_percentage": 41.71712945632308,
+    "full_proved_bytes": 1406032,
+    "indexed_bytes": 1250370,
+    "outside_index_bytes": 155662,
+    "unique_bodies": 13718,
+    "unique_indexed_bodies": 12067
   }
 }
