@@ -1,0 +1,269 @@
+{
+  "base": "a3b1e751e430c8f6d4aba2d95047dfbb61a4a240",
+  "carriers": [
+    {
+      "candidates": [
+        {
+          "declaration": "procedure TGLBaseSceneObject.GetChildren(AProc: TGetChildProc; Root: TComponent);",
+          "label": "glscene.tglbasesceneobject.getchildren",
+          "native_label": "oswscene.toswbasesceneobject.sub_0042e7c4",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 62,
+          "va": 5020976
+        },
+        {
+          "declaration": "function TGLBehaviours.CanAdd(aClass : TXCollectionItemClass) : Boolean;",
+          "label": "glscene.tglbehaviours.canadd",
+          "native_label": "oswscene.sub_004cc8d0",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 46,
+          "va": 5032144
+        },
+        {
+          "declaration": "function TGLObjectEffects.CanAdd(aClass : TXCollectionItemClass) : Boolean;",
+          "label": "glscene.tglobjecteffects.canadd",
+          "native_label": "oswscene.sub_004cccd0",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 46,
+          "va": 5033168
+        },
+        {
+          "declaration": "procedure TGLScene.SetChildOrder(AChild: TComponent; Order: Integer);",
+          "label": "glscene.tglscene.setchildorder",
+          "native_label": "oswscene.toswscene.sub_0042e7ec",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 29,
+          "va": 5045940
+        },
+        {
+          "declaration": "procedure TGLTextureImage.LoadFromFile(const fileName : String);",
+          "label": "gltexture.tgltextureimage.loadfromfile",
+          "native_label": "oswtexture.sub_004ea144",
+          "parent": null,
+          "profile": "finally",
+          "size": 87,
+          "va": 5153092
+        },
+        {
+          "declaration": "function TGLBlankImage.GetBitmap32(target : TGLUInt) : TGLBitmap32;",
+          "label": "gltexture.tglblankimage.getbitmap32",
+          "native_label": "oswtexture.sub_004ea420",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 54,
+          "va": 5153824
+        },
+        {
+          "declaration": "procedure TGLBlankImage.ReleaseBitmap32;",
+          "label": "gltexture.tglblankimage.releasebitmap32",
+          "native_label": "oswtexture.sub_004ea458",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 22,
+          "va": 5153880
+        },
+        {
+          "declaration": "procedure TGLPictureImage.ReleaseBitmap32;",
+          "label": "gltexture.tglpictureimage.releasebitmap32",
+          "native_label": "oswtexture.sub_004ea8d4",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 22,
+          "va": 5155028
+        },
+        {
+          "declaration": "procedure TGLPersistentImage.SaveToFile(const fileName : String);",
+          "label": "gltexture.tglpersistentimage.savetofile",
+          "native_label": "oswtexture.sub_004ea998",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 23,
+          "va": 5155224
+        },
+        {
+          "declaration": "procedure TGLPicFileImage.Invalidate;",
+          "label": "gltexture.tglpicfileimage.invalidate",
+          "native_label": "oswtexture.sub_004eac28",
+          "parent": null,
+          "profile": "finally",
+          "size": 113,
+          "va": 5155880
+        },
+        {
+          "declaration": "function TGLCubeMapImage.GetBitmap32(target : TGLUInt) : TGLBitmap32;",
+          "label": "gltexture.tglcubemapimage.getbitmap32",
+          "native_label": "oswtexture.sub_004eb2dc",
+          "parent": null,
+          "profile": "guarded_switch",
+          "size": 237,
+          "va": 5157596
+        },
+        {
+          "declaration": "procedure TGLCubeMapImage.ReleaseBitmap32;",
+          "label": "gltexture.tglcubemapimage.releasebitmap32",
+          "native_label": "oswtexture.sub_004eb3cc",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 22,
+          "va": 5157836
+        },
+        {
+          "declaration": "function TGLFloatDataImage.GetBitmap32(target : TGLUInt) : TGLBitmap32;",
+          "label": "gltexture.tglfloatdataimage.getbitmap32",
+          "native_label": "oswtexture.sub_004f2234",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 54,
+          "va": 5186100
+        },
+        {
+          "declaration": "procedure TGLFloatDataImage.ReleaseBitmap32;",
+          "label": "gltexture.tglfloatdataimage.releasebitmap32",
+          "native_label": "oswtexture.sub_004f226c",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 22,
+          "va": 5186156
+        }
+      ],
+      "seed": "fast-script-98ae",
+      "serial": 1
+    },
+    {
+      "candidates": [
+        {
+          "declaration": "function TGLNode.GetDisplayName : String;",
+          "label": "glmisc.tglnode.getdisplayname",
+          "native_label": "oswmisc.toswnode.getdisplayname",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 98,
+          "va": 8981984
+        }
+      ],
+      "seed": "glscene-silhouette-and-byte-list-20261120",
+      "serial": 2
+    }
+  ],
+  "checked_intervals": [
+    [
+      5020976,
+      5021038
+    ],
+    [
+      5032144,
+      5032190
+    ],
+    [
+      5033168,
+      5033214
+    ],
+    [
+      5045940,
+      5045969
+    ],
+    [
+      5153092,
+      5153179
+    ],
+    [
+      5153824,
+      5153878
+    ],
+    [
+      5153880,
+      5153902
+    ],
+    [
+      5155028,
+      5155050
+    ],
+    [
+      5155224,
+      5155247
+    ],
+    [
+      5155880,
+      5155993
+    ],
+    [
+      5157596,
+      5157833
+    ],
+    [
+      5157836,
+      5157858
+    ],
+    [
+      5186100,
+      5186154
+    ],
+    [
+      5186156,
+      5186178
+    ],
+    [
+      8981984,
+      8982082
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "5c6cbab459abb3c17ff4c5104cb578901440c64cbabd794d6204e8b4312a5354",
+  "manifest_sha256": "411a15ae328f726a1e7eedc6de7b017fd3e0281166a20ea325e72c114865ae25",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}
