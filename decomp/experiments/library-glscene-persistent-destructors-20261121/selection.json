@@ -1,0 +1,151 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TOSWFaceProperties",
+        "compiled_class": "TGLFaceProperties",
+        "native_sha256": "359f514b99e6c6da8245b01d900089e2cf6005d3a8392003f43a69dde1c2eef9",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5146268,
+        "width": 44
+      },
+      "native_name": "OSWTexture.TOSWFaceProperties.Destroy",
+      "native_upper": 5152124,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 69
+      },
+      "size": 69,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglfaceproperties.destroy",
+      "va": 5152052
+    },
+    {
+      "dispatch": {
+        "class": "TOSWCoordinates",
+        "compiled_class": "TGLCoordinates",
+        "native_sha256": "5c2ebea7d17b29a94e0513492cf80f6d8569af9914b2a769b3fcf6e4a2fa5eb6",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 8979296,
+        "width": 48
+      },
+      "native_name": "OSWMisc.TOSWCoordinates.Destroy",
+      "native_upper": 8980752,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 54
+      },
+      "size": 54,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas",
+      "symbol": "glmisc.tglcoordinates.destroy",
+      "va": 8980696
+    },
+    {
+      "dispatch": {
+        "class": "TOSWFlareGradient",
+        "compiled_class": "TGLFlareGradient",
+        "native_sha256": "0b1ded63ec9ea5f45522778fa3a919d59026fc5daf84919c9b387943253d90c5",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5763456,
+        "width": 32
+      },
+      "native_name": "OSWLensFlare.TOSWFlareGradient.Destroy",
+      "native_upper": 5767668,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 53
+      },
+      "size": 53,
+      "source": "pascal-fast-lens-137/GLLensFlare.pas",
+      "symbol": "gllensflare.tglflaregradient.destroy",
+      "va": 5767612
+    },
+    {
+      "dispatch": {
+        "class": "TOSWColor",
+        "compiled_class": "TGLColor",
+        "native_sha256": "35e02d30b6b1cc14516589fceb2c601ee9ab58d56cae0035cef810aa8f0e76f3",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5139696,
+        "width": 44
+      },
+      "native_name": "OSWTexture.TOSWColor.Destroy",
+      "native_upper": 5151320,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 50
+      },
+      "size": 50,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglcolor.destroy",
+      "va": 5151268
+    },
+    {
+      "dispatch": {
+        "class": "TOSWFogEnvironment",
+        "compiled_class": "TGLFogEnvironment",
+        "native_sha256": "21043969074c464536a10caacf39380cbbeb5c09369a41a195f559cd29a2f9c0",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5015820,
+        "width": 44
+      },
+      "native_name": "OSWScene.TOSWFogEnvironment.Destroy",
+      "native_upper": 5049264,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 45
+      },
+      "size": 45,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+      "symbol": "glscene.tglfogenvironment.destroy",
+      "va": 5049216
+    },
+    {
+      "native_name": "OSWTexture.TOSWTextureImage.Destroy",
+      "native_upper": 5153016,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 37
+      },
+      "size": 37,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tgltextureimage.destroy",
+      "va": 5152976
+    }
+  ],
+  "carrier": "fast-lens-137",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "gl_persistent_destructors": true,
+  "module": "library-glscene-persistent-destructors-20261121",
+  "receipt": "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json"
+}

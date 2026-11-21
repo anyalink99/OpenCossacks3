@@ -270,6 +270,7 @@
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
     "decomp/experiments/library-glscene-lens-construction-20261121/proof.json": "decomp/experiments/library-glscene-lens-construction-20261121/verify.py",
+    "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json": "decomp/experiments/library-glscene-persistent-destructors-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json": "decomp/experiments/library-glscene-picture-callbacks-20261121/verify.py",
     "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json": "decomp/experiments/library-glscene-picture-image-methods-20261121/verify.py",
@@ -1057,6 +1058,7 @@
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
     "decomp/experiments/library-glscene-lens-construction-20261121/proof.json",
+    "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json",
     "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json",
@@ -76335,6 +76337,20 @@
       "va": 5049092
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          5049216,
+          5049261
+        ]
+      ],
+      "va": 5049216
+    },
+    {
       "indexed_ranges": [
         [
           5049288,
@@ -77773,6 +77789,20 @@
       "va": 5151180
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          5151268,
+          5151318
+        ]
+      ],
+      "va": 5151268
+    },
+    {
       "indexed_ranges": [
         [
           5151320,
@@ -77914,6 +77944,20 @@
       "va": 5151728
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          5152052,
+          5152121
+        ]
+      ],
+      "va": 5152052
+    },
+    {
       "indexed_ranges": [
         [
           5152776,
@@ -78045,6 +78089,25 @@
         ]
       ],
       "va": 5152888
+    },
+    {
+      "indexed_ranges": [
+        [
+          5152976,
+          5153013
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          5152976,
+          5153013
+        ]
+      ],
+      "va": 5152976
     },
     {
       "indexed_ranges": [
@@ -97994,6 +98057,20 @@
         ]
       ],
       "va": 5767524
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          5767612,
+          5767665
+        ]
+      ],
+      "va": 5767612
     },
     {
       "indexed_ranges": [
@@ -227787,6 +227864,20 @@
       "va": 8980616
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          8980696,
+          8980750
+        ]
+      ],
+      "va": 8980696
+    },
+    {
       "indexed_ranges": [
         [
           8980752,
@@ -255625,11 +255716,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.06931802334,
-    "full_proved_bytes": 1429860,
-    "indexed_bytes": 1260926,
-    "outside_index_bytes": 168934,
-    "unique_bodies": 13823,
-    "unique_indexed_bodies": 12114
+    "byte_percentage": 42.070552484971266,
+    "full_proved_bytes": 1430168,
+    "indexed_bytes": 1260963,
+    "outside_index_bytes": 169205,
+    "unique_bodies": 13829,
+    "unique_indexed_bodies": 12115
   }
 }
