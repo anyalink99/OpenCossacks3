@@ -1,0 +1,133 @@
+{
+  "active_intervals": [],
+  "base": "37b78f3b29abf494e91a8ada174d4a51a9337bb5",
+  "carriers": {
+    "pascal-synedit79": {
+      "address_witnesses": [],
+      "archives": [
+        "decomp/experiments/synedit-78/proof.json",
+        "decomp/experiments/ui-synedit-20261116c/proof.json",
+        "decomp/experiments/synedit79-restored-20261120/proof.json"
+      ],
+      "candidates": [
+        {
+          "names": [
+            "synedit.tcustomsynedit.dotabkey"
+          ],
+          "va": 9150504
+        },
+        {
+          "names": [
+            "synedit.tcustomsynedit.doblockindent"
+          ],
+          "va": 9153860
+        },
+        {
+          "names": [
+            "synedit.tcustomsynedit.insertblock"
+          ],
+          "va": 9123552
+        },
+        {
+          "names": [
+            "synedit.tcustomsynedit.redo"
+          ],
+          "va": 9123792
+        },
+        {
+          "names": [
+            "synedit.removegroupbreak"
+          ],
+          "va": 9123616
+        }
+      ],
+      "folder": "p-synedit79",
+      "producer": {
+        ".dll": "b2ccfae87af4973e26d3bf5e729e50561328d5f1992a9aa4539b0e71c16ef036",
+        ".map": "f9395f4999b8d63ed8ea7585c0f80b312a235897cce44fe6b9430641e8d5c6ae"
+      },
+      "seed": "synedit79-restored-20261120",
+      "serial": 1,
+      "units": [
+        "synedit"
+      ]
+    }
+  },
+  "claim_intervals_checked": 7807,
+  "claim_scan_scope": [
+    [
+      9150504,
+      9152044
+    ],
+    [
+      9153860,
+      9154608
+    ],
+    [
+      9123552,
+      9123616
+    ],
+    [
+      9123792,
+      9124288
+    ],
+    [
+      9123616,
+      9123792
+    ]
+  ],
+  "claims_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "e8a238e1038c56bf080121bcee45b76907bbd65576f4be2525b53277018087bc",
+  "manifest_sha256": "b0367507a680da65a2d2aa014fbbb04c3f97aee8c144747d78a65587d569abf0",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}

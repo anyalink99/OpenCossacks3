@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Табуляция, отступ и повтор команд SynEdit. Прирост 2 976 байт. [Доказательства](../decomp/experiments/delphi-synedit-tab-indent-redo-20261121/README.md).
+
 21 ноября 2026, локально. Таблица перевода кодов ошибок сокетов Indy. Прирост 1 031 байт. [Доказательства](../decomp/experiments/delphi-indy-socket-error-cases-20261121/README.md).
 
 21 ноября 2026, локально. Вставка текста и строк с обновлением меток SynEdit. Прирост 1 876 байт. [Доказательства](../decomp/experiments/delphi-synedit-insertion-closure-20261121/README.md).
