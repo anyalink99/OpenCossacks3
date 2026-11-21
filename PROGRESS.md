@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 380 972 / 5 768 048 байт всего EXE (23,941756379%)**. В ledger 13 622 тел и 1 385 794 доказанных байтов Pascal, из них 147 322 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-stock-vcl-20261121](decomp/experiments/library-stock-vcl-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 380 179 / 5 768 048 байт всего EXE (23,928008227%)**. В ledger 13 621 тел и 1 385 001 доказанных байтов Pascal, из них 147 263 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-stock-rtl-20261121](decomp/experiments/library-stock-rtl-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 379 717 / 5 768 048 байт всего EXE (23,919998585%)**. В ledger 13 612 тел и 1 384 539 доказанных байтов Pascal, из них 147 263 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-dispatch-fast-script-98ac-20261121](decomp/experiments/library-dispatch-fast-script-98ac-20261121/README.md), [library-dispatch-regex-62-20261121](decomp/experiments/library-dispatch-regex-62-20261121/README.md).
