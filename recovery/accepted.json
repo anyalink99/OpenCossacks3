@@ -36,6 +36,7 @@
     "decomp/experiments/batch-storage-selection-20261119/proof.json": "decomp/experiments/batch-storage-selection-20261119/verify.py",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/verify.py",
     "decomp/experiments/bulk-fenced-vcl142-20261121/proof.json": "decomp/experiments/bulk-fenced-vcl142-20261121/verify.py",
     "decomp/experiments/bulk-glscene-mesh-20261121/proof.json": "decomp/experiments/bulk-glscene-mesh-20261121/verify.py",
     "decomp/experiments/bulk-vcl-boundaries-20261121/proof.json": "decomp/experiments/bulk-vcl-boundaries-20261121/verify.py",
@@ -695,6 +696,7 @@
     "decomp/experiments/batch-storage-selection-20261119/proof.json",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
+    "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json",
     "decomp/experiments/bulk-fenced-vcl142-20261121/proof.json",
     "decomp/experiments/bulk-glscene-mesh-20261121/proof.json",
     "decomp/experiments/bulk-vcl-boundaries-20261121/proof.json",
@@ -49834,6 +49836,25 @@
         ]
       ],
       "va": 4723432
+    },
+    {
+      "indexed_ranges": [
+        [
+          4723476,
+          4723597
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json",
+        "recovered/project.json:set647"
+      ],
+      "ranges": [
+        [
+          4723476,
+          4723597
+        ]
+      ],
+      "va": 4723476
     },
     {
       "indexed_ranges": [],
@@ -251041,11 +251062,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.0123185925269,
-    "full_proved_bytes": 1375984,
-    "indexed_bytes": 1229245,
+    "byte_percentage": 41.01635561569942,
+    "full_proved_bytes": 1376105,
+    "indexed_bytes": 1229366,
     "outside_index_bytes": 146739,
-    "unique_bodies": 13580,
-    "unique_indexed_bodies": 11964
+    "unique_bodies": 13581,
+    "unique_indexed_bodies": 11965
   }
 }
