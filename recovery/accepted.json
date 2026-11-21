@@ -254,6 +254,8 @@
     "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/verify.py",
     "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json": "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/verify.py",
     "decomp/experiments/library-form-taskbar-20261121/proof.json": "decomp/experiments/library-form-taskbar-20261121/verify.py",
+    "decomp/experiments/library-frame-help-20261121/proof.json": "decomp/experiments/library-frame-help-20261121/verify.py",
+    "decomp/experiments/library-frame-images-20261121/proof.json": "decomp/experiments/library-frame-images-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
     "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
@@ -975,6 +977,8 @@
     "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json",
     "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json",
     "decomp/experiments/library-form-taskbar-20261121/proof.json",
+    "decomp/experiments/library-frame-help-20261121/proof.json",
+    "decomp/experiments/library-frame-images-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
     "decomp/experiments/library-indy-strings-20261121/proof.json",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
@@ -22046,6 +22050,25 @@
         ]
       ],
       "va": 4435732
+    },
+    {
+      "indexed_ranges": [
+        [
+          4436876,
+          4436994
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-frame-help-20261121/proof.json",
+        "recovered/project.json:set710"
+      ],
+      "ranges": [
+        [
+          4436876,
+          4437008
+        ]
+      ],
+      "va": 4436876
     },
     {
       "indexed_ranges": [
@@ -50076,6 +50099,29 @@
         ]
       ],
       "va": 4712344
+    },
+    {
+      "indexed_ranges": [
+        [
+          4712380,
+          4712775
+        ],
+        [
+          4712843,
+          4712915
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-frame-images-20261121/proof.json",
+        "recovered/project.json:set709"
+      ],
+      "ranges": [
+        [
+          4712380,
+          4712930
+        ]
+      ],
+      "va": 4712380
     },
     {
       "indexed_ranges": [
@@ -253380,11 +253426,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.69794525529667,
-    "full_proved_bytes": 1410114,
-    "indexed_bytes": 1249795,
-    "outside_index_bytes": 160319,
-    "unique_bodies": 13702,
-    "unique_indexed_bodies": 12039
+    "byte_percentage": 41.7174630946018,
+    "full_proved_bytes": 1410796,
+    "indexed_bytes": 1250380,
+    "outside_index_bytes": 160416,
+    "unique_bodies": 13704,
+    "unique_indexed_bodies": 12041
   }
 }

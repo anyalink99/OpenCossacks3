@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "carrier": "fast-vcl-129",
+      "native_name": "HelpIntfs.RegisterViewer",
+      "native_upper": 4437008,
+      "next": 4437008,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c35b59595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 132
+      },
+      "size": 132,
+      "source": "pascal-library-frame-help-20261121/HelpIntfs.pas",
+      "symbol": "helpintfs.registerviewer",
+      "va": 4436876
+    }
+  ],
+  "carrier": "fast-vcl-129",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": true,
+  "help_manager": true,
+  "module": "library-frame-help-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-frame-help-20261121/proof.json",
+  "resource_only": true,
+  "separate_probe": {
+    "path": "pascal-library-frame-help-20261121/RTLProbe129.dpr",
+    "sha256": "6e0b2ad58c652395cb8ce8670dda55773ec76cf43600046096bd334e7086d8ec"
+  },
+  "variant_sources": [
+    {
+      "directive": "$W+",
+      "original": {
+        "path": "pascal-fast-vcl-129/HelpIntfs.pas",
+        "sha256": "5222f9ee3b45667cef21e120cf991d4831ec6c0fd13d0968802eed2625223439"
+      },
+      "path": "pascal-library-frame-help-20261121/HelpIntfs.pas",
+      "sha256": "2afc7fab5e412b0218378250a7fc0a09d7a190f8721d980fbe63a1ef3c64fb13"
+    }
+  ],
+  "vcl_assets": true
+}

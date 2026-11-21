@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "carrier": "fast-vcl-117",
+      "native_name": "ImgList.TCustomImageList.ReplaceMasked",
+      "native_upper": 4712932,
+      "next": 4712932,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20400",
+        "expanded_finally": true,
+        "frames": 4,
+        "size": 550
+      },
+      "size": 550,
+      "source": "pascal-library-frame-images-20261121/ImgList.pas",
+      "symbol": "imglist.tcustomimagelist.replacemasked",
+      "va": 4712380
+    }
+  ],
+  "carrier": "fast-vcl-117",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": true,
+  "module": "library-frame-images-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-frame-images-20261121/proof.json",
+  "resource_only": true,
+  "separate_probe": {
+    "path": "pascal-library-frame-images-20261121/RTLProbe117.dpr",
+    "sha256": "450980d6c4b23aba09a360accb9e96774a295bd3b5bc359769f6eb9e4ce588a1"
+  },
+  "variant_sources": [
+    {
+      "directive": "$W+",
+      "original": {
+        "path": "pascal-fast-vcl-117/ImgList.pas",
+        "sha256": "2e578571d5592453143076198982fa700d62f6ff1da056622828b64115036007"
+      },
+      "path": "pascal-library-frame-images-20261121/ImgList.pas",
+      "sha256": "84f5142af29762518feecf60bff53ca961d12a4ac745d7cd93db6700e7750089"
+    }
+  ],
+  "vcl_assets": true,
+  "vcl_exception": true
+}
