@@ -313,6 +313,7 @@
     "decomp/experiments/library-tnt-wide-assign-20261121/proof.json": "decomp/experiments/library-tnt-wide-assign-20261121/verify.py",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json": "decomp/experiments/library-toolbar-handle-20261121/verify.py",
     "decomp/experiments/library-typinfo-property-overloads-20261121/proof.json": "decomp/experiments/library-typinfo-property-overloads-20261121/verify.py",
+    "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json": "decomp/experiments/library-vcl-drag-and-undock-20261121/verify.py",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json": "decomp/experiments/library-vcl-frame-profile-20261121/verify.py",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json": "decomp/experiments/library-vcl-style-owners-20261121/verify.py",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json": "decomp/experiments/library-vmt-fast-behaviours-156-20261121/verify.py",
@@ -1086,6 +1087,7 @@
     "decomp/experiments/library-tnt-wide-assign-20261121/proof.json",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json",
     "decomp/experiments/library-typinfo-property-overloads-20261121/proof.json",
+    "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json",
@@ -55011,6 +55013,29 @@
         ]
       ],
       "va": 4759584
+    },
+    {
+      "indexed_ranges": [
+        [
+          4759700,
+          4760302
+        ],
+        [
+          4760423,
+          4760428
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json",
+        "recovered/project.json:set761"
+      ],
+      "ranges": [
+        [
+          4759700,
+          4760428
+        ]
+      ],
+      "va": 4759700
     },
     {
       "indexed_ranges": [
@@ -255033,11 +255058,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.859626365164424,
-    "full_proved_bytes": 1420757,
-    "indexed_bytes": 1254641,
-    "outside_index_bytes": 166116,
-    "unique_bodies": 13793,
-    "unique_indexed_bodies": 12090
+    "byte_percentage": 41.87987820868273,
+    "full_proved_bytes": 1421485,
+    "indexed_bytes": 1255248,
+    "outside_index_bytes": 166237,
+    "unique_bodies": 13794,
+    "unique_indexed_bodies": 12091
   }
 }

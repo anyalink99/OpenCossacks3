@@ -1,0 +1,43 @@
+{
+  "candidates": [
+    {
+      "compiled_sha256": "5e2350fb602cf9c61e7ca59f83c77c92bbfc93e5bfb03ced869f33378a8b71b3",
+      "compiled_va": 4830656,
+      "drag_root": true,
+      "incoming": {
+        "offset": 12,
+        "parent": 4760428,
+        "proof": "decomp/experiments/controls-paired-20261119/proof.json"
+      },
+      "native_name": "Controls.DragDone",
+      "native_sha256": "9df2b69a72ede496a4ee9c15af8fe6cc6d11138444f9468a15bb4bd852c1e4ee",
+      "native_upper": 4760428,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "9b5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 728
+      },
+      "size": 728,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.dragdone",
+      "va": 4759700
+    }
+  ],
+  "carrier": "official-vcl-142",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "drag_controls": true,
+  "module": "library-vcl-drag-and-undock-20261121",
+  "receipt": "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/controls-paired-20261119/proof.json",
+    "experiments/official-vcl-142/proof.json",
+    "experiments/vcl-drag-object-hooks-20261121/proof.json"
+  ],
+  "separate_probe": {
+    "path": "pascal-library-vcl-drag-and-undock-20261121/DragProbe.dpr",
+    "sha256": "fc46ebf0b332b0ed9a6b399b895f39f79e10e9ce7c42fc3d142fbff05ea2c723"
+  }
+}
