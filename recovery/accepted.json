@@ -311,6 +311,7 @@
     "decomp/experiments/library-stock-rtl-20261121/proof.json": "decomp/experiments/library-stock-rtl-20261121/verify.py",
     "decomp/experiments/library-stock-vcl-20261121/proof.json": "decomp/experiments/library-stock-vcl-20261121/verify.py",
     "decomp/experiments/library-synedit-caret-coordinate-20261121/proof.json": "decomp/experiments/library-synedit-caret-coordinate-20261121/verify.py",
+    "decomp/experiments/library-synedit-gutter-paint-20261121/proof.json": "decomp/experiments/library-synedit-gutter-paint-20261121/verify.py",
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json": "decomp/experiments/library-synedit-highlighter-ctor-20261121/verify.py",
     "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json": "decomp/experiments/library-synedit-mark-gutter-20261121/verify.py",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
@@ -1093,6 +1094,7 @@
     "decomp/experiments/library-stock-rtl-20261121/proof.json",
     "decomp/experiments/library-stock-vcl-20261121/proof.json",
     "decomp/experiments/library-synedit-caret-coordinate-20261121/proof.json",
+    "decomp/experiments/library-synedit-gutter-paint-20261121/proof.json",
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json",
     "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
@@ -235042,6 +235044,25 @@
     {
       "indexed_ranges": [
         [
+          9057272,
+          9057793
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-gutter-paint-20261121/proof.json",
+        "recovered/project.json:set770"
+      ],
+      "ranges": [
+        [
+          9057272,
+          9057793
+        ]
+      ],
+      "va": 9057272
+    },
+    {
+      "indexed_ranges": [
+        [
           9060496,
           9060563
         ]
@@ -238849,6 +238870,20 @@
         ]
       ],
       "va": 9099896
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-gutter-paint-20261121/proof.json",
+        "recovered/project.json:set770"
+      ],
+      "ranges": [
+        [
+          9100312,
+          9102379
+        ]
+      ],
+      "va": 9100312
     },
     {
       "indexed_ranges": [
@@ -255424,11 +255459,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.954112725697954,
-    "full_proved_bytes": 1423867,
-    "indexed_bytes": 1257473,
-    "outside_index_bytes": 166394,
-    "unique_bodies": 13813,
-    "unique_indexed_bodies": 12107
+    "byte_percentage": 41.97149528001927,
+    "full_proved_bytes": 1426455,
+    "indexed_bytes": 1257994,
+    "outside_index_bytes": 168461,
+    "unique_bodies": 13815,
+    "unique_indexed_bodies": 12108
   }
 }

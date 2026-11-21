@@ -1,0 +1,69 @@
+{
+  "candidates": [
+    {
+      "mark_gutter": true,
+      "native_name": "_Unit418.sub_008A33F8",
+      "native_upper": 9057796,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20c00",
+        "frames": 0,
+        "size": 521
+      },
+      "size": 521,
+      "source": "pascal-synedit78/upstream/SynEditMiscProcs.pas",
+      "symbol": "syneditmiscprocs.syndrawgradient",
+      "va": 9057272
+    },
+    {
+      "mark_gutter": true,
+      "native_name": "SynEdit.sub_008ADC18",
+      "native_upper": 9102408,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b8be55dc20400",
+        "expanded_finally": true,
+        "frames": 3,
+        "implicit_es_movsd": [
+          378,
+          379,
+          380,
+          381
+        ],
+        "size": 2067
+      },
+      "size": 2067,
+      "source": "pascal-library-synedit-mark-gutter-20261121/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.paintgutter",
+      "va": 9100312
+    }
+  ],
+  "carrier": "library-synedit-mark-gutter-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/library-synedit-mark-gutter-20261121/proof.json"
+  ],
+  "gutter_terminal_map": true,
+  "mark_gutter": {
+    "donor": {
+      "path": "pascal-synedit79/upstream/SynEdit.pas",
+      "sha256": "71086a5a674af8b1d2319845255f055449249c793e41efdbbb912684d75aca9f"
+    },
+    "editor_vmt": 9085860,
+    "source": {
+      "path": "pascal-synedit78/upstream/SynEdit.pas",
+      "sha256": "3947ac96dbbd3e45efc952ddf3ae6ad0e6f8d0d4af807a475f96bafe2b348dd2"
+    }
+  },
+  "module": "library-synedit-gutter-paint-20261121",
+  "receipt": "decomp/experiments/library-synedit-gutter-paint-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/fast-synedit-126/proof.json",
+    "experiments/synedit-78/proof.json",
+    "experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+    "experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+    "experiments/official-vcl-142/proof.json"
+  ]
+}
