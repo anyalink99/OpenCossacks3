@@ -326,6 +326,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json": "decomp/experiments/library-synedit-highlighter-ctor-20261121/verify.py",
     "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json": "decomp/experiments/library-synedit-mark-gutter-20261121/verify.py",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
+    "decomp/experiments/library-synedit-paint-text-20261121/proof.json": "decomp/experiments/library-synedit-paint-text-20261121/verify.py",
     "decomp/experiments/library-synedit-redo-20261121/proof.json": "decomp/experiments/library-synedit-redo-20261121/verify.py",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
     "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json": "decomp/experiments/library-sysutils-exit-callback-20261121/verify.py",
@@ -1125,6 +1126,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json",
     "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
+    "decomp/experiments/library-synedit-paint-text-20261121/proof.json",
     "decomp/experiments/library-synedit-redo-20261121/proof.json",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
     "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json",
@@ -239582,6 +239584,20 @@
       "va": 9104992
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-paint-text-20261121/proof.json",
+        "recovered/project.json:set787"
+      ],
+      "ranges": [
+        [
+          9107716,
+          9108451
+        ]
+      ],
+      "va": 9107716
+    },
+    {
       "indexed_ranges": [
         [
           9108464,
@@ -256129,10 +256145,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 42.11095608052427,
-    "full_proved_bytes": 1433528,
+    "full_proved_bytes": 1434263,
     "indexed_bytes": 1262174,
-    "outside_index_bytes": 171354,
-    "unique_bodies": 13853,
+    "outside_index_bytes": 172089,
+    "unique_bodies": 13854,
     "unique_indexed_bodies": 12125
   }
 }
