@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 629 уникальных байтов. [library-tnt-wide-assign-20261121](../decomp/experiments/library-tnt-wide-assign-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 125 уникальных байтов. [library-gl-material-unique-name-20261121](../decomp/experiments/library-gl-material-unique-name-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 166 уникальных байтов. [library-frame-glscene-20261121](../decomp/experiments/library-frame-glscene-20261121/README.md).

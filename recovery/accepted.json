@@ -289,6 +289,7 @@
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
+    "decomp/experiments/library-tnt-wide-assign-20261121/proof.json": "decomp/experiments/library-tnt-wide-assign-20261121/verify.py",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json": "decomp/experiments/library-toolbar-handle-20261121/verify.py",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json": "decomp/experiments/library-vcl-frame-profile-20261121/verify.py",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json": "decomp/experiments/library-vcl-style-owners-20261121/verify.py",
@@ -1039,6 +1040,7 @@
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
+    "decomp/experiments/library-tnt-wide-assign-20261121/proof.json",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json",
@@ -245956,6 +245958,34 @@
       "va": 9268684
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-tnt-wide-assign-20261121/proof.json",
+        "recovered/project.json:set738"
+      ],
+      "ranges": [
+        [
+          9268868,
+          9269173
+        ]
+      ],
+      "va": 9268868
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-tnt-wide-assign-20261121/proof.json",
+        "recovered/project.json:set738"
+      ],
+      "ranges": [
+        [
+          9269176,
+          9269500
+        ]
+      ],
+      "va": 9269176
+    },
+    {
       "indexed_ranges": [
         [
           9269500,
@@ -254092,10 +254122,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.78305638019817,
-    "full_proved_bytes": 1416124,
+    "full_proved_bytes": 1416753,
     "indexed_bytes": 1252346,
-    "outside_index_bytes": 163778,
-    "unique_bodies": 13741,
+    "outside_index_bytes": 164407,
+    "unique_bodies": 13743,
     "unique_indexed_bodies": 12058
   }
 }
