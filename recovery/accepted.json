@@ -117,9 +117,11 @@
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json": "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json": "decomp/experiments/delphi-synedit-insertion-closure-20261121/verify.py",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
+    "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json": "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/verify.py",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "decomp/experiments/delphi-sysutils-bootstrap-20261121/verify.py",
+    "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json": "decomp/experiments/delphi-sysutils-shutdown-20261121/verify.py",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
@@ -820,9 +822,11 @@
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+    "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
+    "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
@@ -5378,6 +5382,20 @@
         ]
       ],
       "va": 4270924
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json",
+        "recovered/project.json:set749"
+      ],
+      "ranges": [
+        [
+          4272012,
+          4272394
+        ]
+      ],
+      "va": 4272012
     },
     {
       "indexed_ranges": [],
@@ -235364,6 +235382,25 @@
       "va": 9050068
     },
     {
+      "indexed_ranges": [
+        [
+          9050088,
+          9050236
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
+        "recovered/project.json:set748"
+      ],
+      "ranges": [
+        [
+          9050088,
+          9050236
+        ]
+      ],
+      "va": 9050088
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-published-accessors-20261119/proof.json",
@@ -235442,6 +235479,29 @@
         ]
       ],
       "va": 9050296
+    },
+    {
+      "indexed_ranges": [
+        [
+          9050388,
+          9050939
+        ],
+        [
+          9050946,
+          9050968
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
+        "recovered/project.json:set747"
+      ],
+      "ranges": [
+        [
+          9050388,
+          9051052
+        ]
+      ],
+      "va": 9050388
     },
     {
       "indexed_ranges": [
@@ -237071,6 +237131,25 @@
       "va": 9062444
     },
     {
+      "indexed_ranges": [
+        [
+          9062472,
+          9062633
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
+        "recovered/project.json:set748"
+      ],
+      "ranges": [
+        [
+          9062472,
+          9062633
+        ]
+      ],
+      "va": 9062472
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
@@ -237217,6 +237296,25 @@
       "va": 9063188
     },
     {
+      "indexed_ranges": [
+        [
+          9063364,
+          9063432
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
+        "recovered/project.json:set748"
+      ],
+      "ranges": [
+        [
+          9063364,
+          9063432
+        ]
+      ],
+      "va": 9063364
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-buffer-and-highlighter-lifecycle-20261120/proof.json",
@@ -237344,6 +237442,25 @@
       "va": 9064216
     },
     {
+      "indexed_ranges": [
+        [
+          9064344,
+          9064470
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
+        "recovered/project.json:set748"
+      ],
+      "ranges": [
+        [
+          9064344,
+          9064470
+        ]
+      ],
+      "va": 9064344
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
@@ -237356,6 +237473,25 @@
         ]
       ],
       "va": 9064472
+    },
+    {
+      "indexed_ranges": [
+        [
+          9064516,
+          9064760
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
+        "recovered/project.json:set748"
+      ],
+      "ranges": [
+        [
+          9064516,
+          9064776
+        ]
+      ],
+      "va": 9064516
     },
     {
       "indexed_ranges": [
@@ -238707,6 +238843,29 @@
         ]
       ],
       "va": 9075740
+    },
+    {
+      "indexed_ranges": [
+        [
+          9075752,
+          9075826
+        ],
+        [
+          9075849,
+          9075857
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
+        "recovered/project.json:set747"
+      ],
+      "ranges": [
+        [
+          9075752,
+          9075857
+        ]
+      ],
+      "va": 9075752
     },
     {
       "indexed_ranges": [],
@@ -257508,11 +257667,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.03376619563615,
-    "full_proved_bytes": 1485882,
-    "indexed_bytes": 1289833,
-    "outside_index_bytes": 196049,
-    "unique_bodies": 13927,
-    "unique_indexed_bodies": 12181
+    "byte_percentage": 43.0805422823127,
+    "full_proved_bytes": 1487796,
+    "indexed_bytes": 1291235,
+    "outside_index_bytes": 196561,
+    "unique_bodies": 13935,
+    "unique_indexed_bodies": 12188
   }
 }

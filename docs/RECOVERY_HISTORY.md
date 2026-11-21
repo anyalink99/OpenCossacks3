@@ -1,5 +1,9 @@
 # История восстановления
 
+21 ноября 2026, локально. Финализатор SysUtils и типизированная очистка RTL. Прирост 382 байт. [Доказательства](../decomp/experiments/delphi-sysutils-shutdown-20261121/README.md).
+
+21 ноября 2026, локально. Конструкторы, изображения и клавиши SynEdit. Прирост 1 532 байт. [Доказательства](../decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/README.md).
+
 21 ноября 2026, локально. Инициализация стека и глобальных данных Indy. Прирост 713 байт. [Доказательства](../decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/README.md).
 
 21 ноября 2026, локально. Конструкторы VCL и Indy. Прирост 1 505 байт. [Доказательства](../decomp/experiments/delphi-window-component-constructors-batch-20261121/README.md).
