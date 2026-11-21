@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлены два Pascal-тела обработки ошибок Variants с проверенными классами исключений. [Доказательства](../decomp/experiments/variants-error-paths-20261121/README.md).
+
 21 ноября 2026. Добавлены два виртуальных Pascal-тела формата звуковой выборки GLScene. [Доказательства](../decomp/experiments/glscene-sound-sampling-20261121/README.md).
 
 21 ноября 2026. Добавлено Pascal-тело GetAttribLocation со сверкой опубликованного ABI драйвера. [Доказательства](../decomp/experiments/opengl-shader-attribute-20261121/README.md).
