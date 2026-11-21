@@ -1,6 +1,12 @@
 # История восстановления
 
+21 ноября 2026, экспериментальный клон. Цель прямого вызова из именованной VarIsArray установила владельца 67 байт приватной GetVarDataArrayInfo. [Доказательства](../decomp/experiments/variants-array-info-owner-20261121/README.md).
+
 21 ноября 2026, локально. Delphi socket status and error callback. Прирост 183 байт. [Доказательства](../decomp/experiments/delphi-socket-error-callback-20261121/README.md).
+
+21 ноября 2026, экспериментальный клон. На 39 сборках проверены три порога размера. Установлено 4 байта метода TControl.GetParentComponent. [Результаты](../decomp/experiments/named-size-sensitivity-20261121/README.md).
+
+21 ноября 2026, экспериментальный клон. Проверка родительского кадра установила 91 байт Variants.Increment, поиск коротких тел в свободных промежутках установил 4 байта AppEvnts.TMultiCaster.BeginDispatch. [Результаты по семи способам](../decomp/experiments/remainder-seven-20261121/README.md).
 
 21 ноября 2026, локально. Delphi thread entry and cleanup. Прирост 165 байт. [Доказательства](../decomp/experiments/delphi-thread-entry-20261121/README.md).
 
@@ -4163,3 +4169,7 @@ targets; seven path tests cover canonical siblings, identity and cleanup.
 Final guarded receipt and full wall-time journal/report remain in ignored .local
 according to the measurement workflow; narrative documents do not assert that
 a merely scheduled checkpoint passed.
+
+### 21 ноября 2026, проверка коротких виртуальных методов
+
+В отдельном клоне три адреса с именами IDR вида `sub_…` получили привязку через виртуальные таблицы Delphi, свежий MAP и полный replay. Приняты 12 байт в Classes и Graphics. [Сравнение сканеров и доказательства](../decomp/experiments/recovery-optimization-suite-20261121/README.md).

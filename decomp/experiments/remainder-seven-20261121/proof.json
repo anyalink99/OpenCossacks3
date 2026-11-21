@@ -1,0 +1,649 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 91,
+  "functions": [
+    {
+      "code": "558bec5356b2018b4d08ff848100ffffff8b4d088b8cc104fdffff8bd98b7508039cc600fdffff8b75083b9c8600ffffff7f2285c0750433d2eb1a8b55088b5508898c8200ffffff8b55085248e8aeffffff598bd08bc25e5b5dc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "27e28dfb9e9dd5cd490472f1032d0d27fb0de3077944e51296bec0b1269c6dbd",
+      "compiled_va": 4253412,
+      "graph": {
+        "entry": 4253412,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4253497,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4253471,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 4253497,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 78,
+            "read_width": 0,
+            "relative": true,
+            "target": 4253412,
+            "width": 4
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 1,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 3,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 4,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 5,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 7,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 10,
+            "op": "inc",
+            "size": 7
+          },
+          {
+            "offset": 17,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 20,
+            "op": "mov",
+            "size": 7
+          },
+          {
+            "offset": 27,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 29,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 32,
+            "op": "add",
+            "size": 7
+          },
+          {
+            "offset": 39,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 42,
+            "op": "cmp",
+            "size": 7
+          },
+          {
+            "offset": 49,
+            "op": "jg",
+            "size": 2
+          },
+          {
+            "offset": 51,
+            "op": "test",
+            "size": 2
+          },
+          {
+            "offset": 53,
+            "op": "jne",
+            "size": 2
+          },
+          {
+            "offset": 55,
+            "op": "xor",
+            "size": 2
+          },
+          {
+            "offset": 57,
+            "op": "jmp",
+            "size": 2
+          },
+          {
+            "offset": 59,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 62,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 65,
+            "op": "mov",
+            "size": 7
+          },
+          {
+            "offset": 72,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 75,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 76,
+            "op": "dec",
+            "size": 1
+          },
+          {
+            "offset": 77,
+            "op": "call",
+            "size": 5
+          },
+          {
+            "offset": 82,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 83,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 85,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 87,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 88,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 89,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 90,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 91,
+        "upper_bound": 4253504
+      },
+      "indexed_bytes": 91,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        3,
+        7,
+        3,
+        7,
+        2,
+        3,
+        7,
+        3,
+        7,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3,
+        3,
+        7,
+        3,
+        1,
+        1,
+        5,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native": "558bec5356b2018b4d08ff848100ffffff8b4d088b8cc104fdffff8bd98b7508039cc600fdffff8b75083b9c8600ffffff7f2285c0750433d2eb1a8b55088b5508898c8200ffffff8b55085248e8aeffffff598bd08bc25e5b5dc3",
+      "native_chunks": [
+        {
+          "end": 4299927,
+          "start": 4299836
+        }
+      ],
+      "native_graph": {
+        "entry": 4299836,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4299921,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4299895,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 4299921,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 78,
+            "read_width": 0,
+            "relative": true,
+            "target": 4299836,
+            "width": 4
+          }
+        ],
+        "instructions": [
+          {
+            "offset": 0,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 1,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 3,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 4,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 5,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 7,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 10,
+            "op": "inc",
+            "size": 7
+          },
+          {
+            "offset": 17,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 20,
+            "op": "mov",
+            "size": 7
+          },
+          {
+            "offset": 27,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 29,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 32,
+            "op": "add",
+            "size": 7
+          },
+          {
+            "offset": 39,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 42,
+            "op": "cmp",
+            "size": 7
+          },
+          {
+            "offset": 49,
+            "op": "jg",
+            "size": 2
+          },
+          {
+            "offset": 51,
+            "op": "test",
+            "size": 2
+          },
+          {
+            "offset": 53,
+            "op": "jne",
+            "size": 2
+          },
+          {
+            "offset": 55,
+            "op": "xor",
+            "size": 2
+          },
+          {
+            "offset": 57,
+            "op": "jmp",
+            "size": 2
+          },
+          {
+            "offset": 59,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 62,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 65,
+            "op": "mov",
+            "size": 7
+          },
+          {
+            "offset": 72,
+            "op": "mov",
+            "size": 3
+          },
+          {
+            "offset": 75,
+            "op": "push",
+            "size": 1
+          },
+          {
+            "offset": 76,
+            "op": "dec",
+            "size": 1
+          },
+          {
+            "offset": 77,
+            "op": "call",
+            "size": 5
+          },
+          {
+            "offset": 82,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 83,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 85,
+            "op": "mov",
+            "size": 2
+          },
+          {
+            "offset": 87,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 88,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 89,
+            "op": "pop",
+            "size": 1
+          },
+          {
+            "offset": 90,
+            "op": "ret",
+            "size": 1
+          }
+        ],
+        "size": 91,
+        "upper_bound": 4299927
+      },
+      "native_sha256": "27e28dfb9e9dd5cd490472f1032d0d27fb0de3077944e51296bec0b1269c6dbd",
+      "native_va": 4299836,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "caller": "procedure VarArrayCopyForEach(var Dest: TVarData; const Src: TVarData; AProc: TVarArrayForEach);",
+        "compiled": {
+          "bounds_displacement": -768,
+          "bounds_stride": 8,
+          "call": 4253925,
+          "frame_sites": [
+            4253516,
+            4253622,
+            4253636,
+            4253707,
+            4253801,
+            4253826,
+            4253916
+          ],
+          "low_displacement": -764,
+          "parent": 4253504,
+          "point_displacement": -256,
+          "point_stride": 4,
+          "target": 4253412
+        },
+        "native": {
+          "bounds_displacement": -768,
+          "bounds_stride": 8,
+          "call": 4300370,
+          "frame_sites": [
+            4299940,
+            4300046,
+            4300060,
+            4300131,
+            4300240,
+            4300265,
+            4300361
+          ],
+          "low_displacement": -764,
+          "parent": 4299928,
+          "point_displacement": -256,
+          "point_stride": 4,
+          "target": 4299836
+        },
+        "rejected_sibling": {
+          "entry": 4252740,
+          "parent": "procedure VarArrayClear(var V: TVarData);"
+        },
+        "retention_counts_control_then_probe": {
+          "getvardataarrayinfo": [
+            0,
+            1
+          ],
+          "increment": [
+            2,
+            2
+          ],
+          "vararraycopyforeach": [
+            1,
+            1
+          ],
+          "vararraydimcount": [
+            0,
+            1
+          ],
+          "varcopynoind": [
+            0,
+            1
+          ],
+          "varisarray": [
+            0,
+            2
+          ]
+        },
+        "source_line": 889,
+        "static_link_accesses": [
+          "inc dword ptr [ecx + eax*4 - 0x100]",
+          "mov ecx, dword ptr [ecx + eax*8 - 0x2fc]",
+          "add ebx, dword ptr [esi + eax*8 - 0x300]",
+          "cmp ebx, dword ptr [esi + eax*4 - 0x100]",
+          "mov dword ptr [edx + eax*4 - 0x100], ecx"
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4253497,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "22",
+          "native_target": 4299921,
+          "offset": 50,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4253471,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 4299895,
+          "offset": 54,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4253497,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1a",
+          "native_target": 4299921,
+          "offset": 58,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4253412,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "aeffffff",
+          "native_target": 4299836,
+          "offset": 78,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 91,
+      "source": {
+        "declaration": "function Increment(At: Integer): Boolean;",
+        "end_line": 897,
+        "file": "C3StockVariants.pas",
+        "first_line": 827,
+        "map_lines": [
+          828,
+          829,
+          830,
+          831,
+          832,
+          833,
+          836,
+          837,
+          839
+        ],
+        "parent": "procedure VarArrayCopyForEach(var Dest: TVarData; const Src: TVarData; AProc: TVarArrayForEach);",
+        "path": "pascal-variant-source-probe-20261121/C3StockVariants.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "C3StockVariants.Increment",
+      "va": 4299836
+    }
+  ],
+  "indexed_bytes": 91,
+  "module": "remainder-seven-20261121",
+  "outside_index_bytes": 0,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-variant-source-probe-20261121/C3StockVariants.pas": "a60651e879515e28e3d5f814e02f9138296c6bac020201b77b6c4854ed4d865c",
+    "pascal-variant-source-probe-20261121/FrameProbe.dpr": "9da78dc782eb1964e2e556197d442a023dea1a3ad81a53f9cc0120c27ed1672a"
+  }
+}

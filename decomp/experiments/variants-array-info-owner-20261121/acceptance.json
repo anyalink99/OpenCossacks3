@@ -1,0 +1,46 @@
+{
+  "base": "ee1864827b4e919efa8ddffe0ffc0d92bf7419da",
+  "preflight": {
+    "base": "ee1864827b4e919efa8ddffe0ffc0d92bf7419da",
+    "new_layers": 1,
+    "new_installed_bodies": 1,
+    "old_ledger_bodies_preserved": 14172,
+    "passed": true
+  },
+  "delta": {
+    "indexed_ranges": [
+      [
+        4326536,
+        4326603
+      ]
+    ],
+    "proof_sources": [
+      "decomp/experiments/variants-array-info-owner-20261121/proof.json",
+      "recovered/project.json:set825"
+    ],
+    "ranges": [
+      [
+        4326536,
+        4326603
+      ]
+    ],
+    "va": 4326536
+  },
+  "prior": {
+    "byte_percentage": 43.7340729426696,
+    "full_proved_bytes": 1521714,
+    "indexed_bytes": 1310823,
+    "outside_index_bytes": 210891,
+    "unique_bodies": 14172,
+    "unique_indexed_bodies": 12333
+  },
+  "current": {
+    "byte_percentage": 43.736308319137024,
+    "full_proved_bytes": 1521781,
+    "indexed_bytes": 1310890,
+    "outside_index_bytes": 210891,
+    "unique_bodies": 14173,
+    "unique_indexed_bodies": 12334
+  },
+  "fresh_replay": true
+}

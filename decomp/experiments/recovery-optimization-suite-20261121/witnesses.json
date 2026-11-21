@@ -1,0 +1,498 @@
+{
+  "cache_negative": "altered PE/MAP receipt refused",
+  "compile_group": {
+    "compilations": 1,
+    "fresh_replays": [
+      {
+        "module": "delphi-toolbar-rtl-and-control-abi-20261121-04",
+        "name": "WrapSizeHorz",
+        "recipe": "2da8b4531918a94f2e35eaff37ae85146ad115e183c2ee72a0ed916303dd3c8b",
+        "size": 160,
+        "va": 4575272
+      },
+      {
+        "module": "named-size-sensitivity-20261121",
+        "name": "TControl.GetParentComponent",
+        "recipe": "2da8b4531918a94f2e35eaff37ae85146ad115e183c2ee72a0ed916303dd3c8b",
+        "size": 4,
+        "va": 4763052
+      }
+    ],
+    "layers": 2
+  },
+  "constructors": {
+    "both_graphs": 134,
+    "positive": 4692668,
+    "rejected": [
+      "different allocation runtime",
+      "missing FS restore"
+    ],
+    "routed": 149,
+    "unique": 11
+  },
+  "destructor_negatives": {
+    "addresses": [
+      5172148,
+      5433092,
+      5510684,
+      5532244,
+      5790016,
+      6119328,
+      6150684,
+      6155484,
+      6157688,
+      6166484,
+      6169992,
+      6386564,
+      7583864,
+      7721136,
+      8014128,
+      8285628,
+      8752724,
+      8759252,
+      8857192,
+      9031064
+    ],
+    "compiled": {
+      "chain": [
+        [
+          "TSynEditMarkList",
+          16
+        ],
+        [
+          "TObject",
+          4
+        ]
+      ],
+      "destroy": 4570460,
+      "root": 4565452
+    },
+    "native": {
+      "chain": [
+        [
+          "TSynEditMarkList",
+          32
+        ],
+        [
+          "TList",
+          16
+        ],
+        [
+          "TObject",
+          4
+        ]
+      ],
+      "destroy": 4344708,
+      "root": 9085544
+    },
+    "rows": 20
+  },
+  "field": {
+    "chain": [
+      [
+        "TMultiCaster",
+        64
+      ],
+      [
+        "TComponent",
+        48
+      ],
+      [
+        "TPersistent",
+        4
+      ],
+      [
+        "TObject",
+        4
+      ]
+    ],
+    "cls": "TMultiCaster",
+    "methods": [
+      {
+        "accesses": [
+          [
+            "inc",
+            3
+          ]
+        ],
+        "compiled": 4987512,
+        "native": 9242944
+      },
+      {
+        "accesses": [
+          [
+            "cmp",
+            1
+          ],
+          [
+            "dec",
+            3
+          ],
+          [
+            "cmp",
+            1
+          ]
+        ],
+        "compiled": 4990012,
+        "native": 9245444
+      }
+    ],
+    "offset": 60,
+    "width": 4
+  },
+  "frame": {
+    "accesses": [
+      [
+        "inc",
+        -256,
+        4,
+        4,
+        3
+      ],
+      [
+        "mov",
+        -764,
+        8,
+        4,
+        1
+      ],
+      [
+        "add",
+        -768,
+        8,
+        4,
+        1
+      ],
+      [
+        "cmp",
+        -256,
+        4,
+        4,
+        1
+      ],
+      [
+        "mov",
+        -256,
+        4,
+        4,
+        2
+      ]
+    ],
+    "retention": {
+      "getvardataarrayinfo": [
+        0,
+        1
+      ],
+      "increment": [
+        2,
+        2
+      ],
+      "vararraycopyforeach": [
+        1,
+        1
+      ],
+      "vararraydimcount": [
+        0,
+        1
+      ],
+      "varcopynoind": [
+        0,
+        1
+      ],
+      "varisarray": [
+        0,
+        2
+      ]
+    },
+    "sibling": {
+      "entry": 4252740,
+      "parent": "procedure VarArrayClear(var V: TVarData);"
+    },
+    "va": 4299836
+  },
+  "frontier": {
+    "anchors": {
+      "paired_direct_call": 110,
+      "paired_vmt": 2545
+    },
+    "counts": {
+      "archived": 6,
+      "eligible": 8280,
+      "from_proved_parent": 2560,
+      "seconds": 10.328
+    },
+    "dependencies": [
+      {
+        "address": 4327364,
+        "bytes": 298,
+        "consumers": [
+          4316760,
+          4326264
+        ],
+        "role": "relative_branch"
+      },
+      {
+        "address": 4297396,
+        "bytes": 185,
+        "consumers": [
+          4316760
+        ],
+        "role": "relative_branch"
+      },
+      {
+        "address": 4316640,
+        "bytes": 185,
+        "consumers": [
+          4316760
+        ],
+        "role": "relative_branch"
+      },
+      {
+        "address": 4316948,
+        "bytes": 185,
+        "consumers": [
+          4316760
+        ],
+        "role": "image_immediate"
+      },
+      {
+        "address": 9383876,
+        "bytes": 185,
+        "consumers": [
+          4316760
+        ],
+        "role": "image_memory"
+      },
+      {
+        "address": 4326236,
+        "bytes": 113,
+        "consumers": [
+          4326264
+        ],
+        "role": "relative_branch"
+      },
+      {
+        "address": 4225760,
+        "bytes": 84,
+        "consumers": [
+          4297636
+        ],
+        "role": "relative_branch"
+      },
+      {
+        "address": 4297208,
+        "bytes": 84,
+        "consumers": [
+          4297636
+        ],
+        "role": "image_memory"
+      },
+      {
+        "address": 9421988,
+        "bytes": 84,
+        "consumers": [
+          4297636
+        ],
+        "role": "image_memory"
+      },
+      {
+        "address": 4299376,
+        "bytes": 67,
+        "consumers": [
+          4300588
+        ],
+        "role": "relative_branch"
+      },
+      {
+        "address": 4300416,
+        "bytes": 67,
+        "consumers": [
+          4300588
+        ],
+        "role": "relative_branch"
+      },
+      {
+        "address": 4393408,
+        "bytes": 21,
+        "consumers": [
+          4411000
+        ],
+        "role": "image_memory"
+      }
+    ],
+    "field_pairs": 2431,
+    "frequencies": 35,
+    "neighbors": {
+      "changes": 3,
+      "gaps": 6,
+      "targets": 2
+    },
+    "profiles": 109,
+    "queues": {
+      "1-7": 988,
+      "16-47": 2186,
+      "48+": 4560,
+      "8-15": 546
+    },
+    "reverse": 4142,
+    "states": {
+      "abi_observed": 25911,
+      "installed_pascal_bodies": 14190,
+      "known_entries": 23562,
+      "named_entries": 25909,
+      "proved_bodies": 14176
+    }
+  },
+  "lifecycle": {
+    "after": "unresolved_address_identity: 00417a64 -> 00420520 (relative_branch)",
+    "before": "unresolved_address_identity: 0041a858 -> 008ffcdc (image_memory)",
+    "pair": {
+      "compiled": {
+        "cell": 4302936,
+        "final": 4293596,
+        "fini_site": 4293613,
+        "index": 8,
+        "init": 4293716,
+        "init_site": 4293733,
+        "table": 4294236,
+        "width": 4
+      },
+      "native": {
+        "cell": 9436380,
+        "final": 4327940,
+        "fini_site": 4327957,
+        "index": 32,
+        "init": 4328060,
+        "init_site": 4328077,
+        "table": 9374536,
+        "width": 4
+      },
+      "status": "paired_unit_counter"
+    },
+    "sites": [
+      [
+        4327957
+      ],
+      [
+        4328077
+      ]
+    ]
+  },
+  "post_install": {
+    "installed": [
+      4349220,
+      4356308,
+      4408332
+    ],
+    "neighbors": {
+      "changes": [
+        [
+          4349220,
+          4349224
+        ],
+        [
+          4356308,
+          4356312
+        ],
+        [
+          4408332,
+          4408336
+        ]
+      ],
+      "gaps": [
+        [
+          4349217,
+          4349220
+        ],
+        [
+          4349238,
+          4349240
+        ],
+        [
+          4356306,
+          4356308
+        ],
+        [
+          4356312,
+          4356316
+        ],
+        [
+          4408328,
+          4408332
+        ],
+        [
+          4408419,
+          4408420
+        ]
+      ],
+      "targets": [
+        4408328
+      ]
+    },
+    "queued_addresses": 8276,
+    "ready_bytes": 0,
+    "reselected": [],
+    "results": 1395,
+    "reused_plan": true,
+    "unchanged_repeat": {
+      "initial": {
+        "cached_refusals": 1095,
+        "discovery_s": 0.0,
+        "elapsed_s": 3.765,
+        "first_ready_s": null,
+        "fresh_results": 0,
+        "idle_slot_seconds": 0.0,
+        "optimized": true,
+        "setup_s": 3.718,
+        "signature_requests": 0,
+        "unique_signature_searches": 0,
+        "work_cache": {},
+        "worker_s": 0.0,
+        "workers": 2
+      },
+      "scan": {
+        "cached_refusals": 1395,
+        "discovery_s": 0.0,
+        "elapsed_s": 3.672,
+        "first_ready_s": null,
+        "fresh_results": 0,
+        "idle_slot_seconds": 0.0,
+        "optimized": true,
+        "setup_s": 3.625,
+        "signature_requests": 0,
+        "unique_signature_searches": 0,
+        "work_cache": {},
+        "worker_s": 0.0,
+        "workers": 2
+      }
+    }
+  },
+  "selection": {
+    "additional_addresses": 45,
+    "additional_rows": 324,
+    "changed_historical_statuses": 0,
+    "discovery_reasons": {
+      "all_targets_occupied": 42860,
+      "below_floor": 10582,
+      "no_free_signature_hit": 2494,
+      "no_searchable_prefix": 166,
+      "selected_methods": 1038,
+      "signature_absent": 5550
+    },
+    "failures_with_instruction": 386,
+    "first_different_block": 147,
+    "methods": 62690,
+    "new_trials": 1419,
+    "old_trials": 1095,
+    "reasons": {
+      "Empty or constant scaffold": 298,
+      "Independent native entry and complete owned interval required": 24,
+      "MAP does not identify one full declaration and lexical parent": 2
+    }
+  },
+  "switches": {
+    "both": 27,
+    "example": 4300756,
+    "routed": 31
+  }
+}

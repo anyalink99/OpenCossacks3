@@ -1,0 +1,71 @@
+{
+  "base": "3de036d0",
+  "preflight": {
+    "base": "3de036d0",
+    "new_layers": 2,
+    "new_installed_bodies": 3,
+    "old_ledger_bodies_preserved": 14176,
+    "passed": true
+  },
+  "delta_bytes": 12,
+  "rows": [
+    {
+      "indexed_ranges": [
+        [
+          4349220,
+          4349224
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/recovery-optimization-suite-20261121/proof.json",
+        "recovered/project.json:set830"
+      ],
+      "ranges": [
+        [
+          4349220,
+          4349224
+        ]
+      ],
+      "va": 4349220
+    },
+    {
+      "indexed_ranges": [
+        [
+          4356308,
+          4356312
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/recovery-optimization-suite-20261121/proof.json",
+        "recovered/project.json:set830"
+      ],
+      "ranges": [
+        [
+          4356308,
+          4356312
+        ]
+      ],
+      "va": 4356308
+    },
+    {
+      "indexed_ranges": [
+        [
+          4408332,
+          4408336
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/recovery-optimization-suite-20261121/proof.json",
+        "recovered/project.json:set829"
+      ],
+      "ranges": [
+        [
+          4408332,
+          4408336
+        ]
+      ],
+      "va": 4408332
+    }
+  ],
+  "fresh_replay": true
+}
