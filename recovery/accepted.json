@@ -276,6 +276,7 @@
     "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json": "decomp/experiments/library-glscene-quaternion-list-20261121/verify.py",
     "decomp/experiments/library-glscene-renderpoint-arrays-20261121/proof.json": "decomp/experiments/library-glscene-renderpoint-arrays-20261121/verify.py",
     "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json": "decomp/experiments/library-glscene-renderpoint-events-20261121/verify.py",
+    "decomp/experiments/library-glscene-shader-fire-surface-20261121/proof.json": "decomp/experiments/library-glscene-shader-fire-surface-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
@@ -1055,6 +1056,7 @@
     "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json",
     "decomp/experiments/library-glscene-renderpoint-arrays-20261121/proof.json",
     "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json",
+    "decomp/experiments/library-glscene-shader-fire-surface-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
@@ -226612,6 +226614,44 @@
     {
       "indexed_ranges": [
         [
+          8935560,
+          8935587
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-shader-fire-surface-20261121/proof.json",
+        "recovered/project.json:set767"
+      ],
+      "ranges": [
+        [
+          8935560,
+          8935587
+        ]
+      ],
+      "va": 8935560
+    },
+    {
+      "indexed_ranges": [
+        [
+          8935588,
+          8935615
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-shader-fire-surface-20261121/proof.json",
+        "recovered/project.json:set767"
+      ],
+      "ranges": [
+        [
+          8935588,
+          8935615
+        ]
+      ],
+      "va": 8935588
+    },
+    {
+      "indexed_ranges": [
+        [
           8935616,
           8935663
         ]
@@ -255304,11 +255344,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.93406106514688,
-    "full_proved_bytes": 1423266,
-    "indexed_bytes": 1256872,
+    "byte_percentage": 41.93586271185197,
+    "full_proved_bytes": 1423320,
+    "indexed_bytes": 1256926,
     "outside_index_bytes": 166394,
-    "unique_bodies": 13807,
-    "unique_indexed_bodies": 12101
+    "unique_bodies": 13809,
+    "unique_indexed_bodies": 12103
   }
 }

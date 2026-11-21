@@ -1,0 +1,43 @@
+{
+  "candidates": [
+    {
+      "native_name": "OSWFireFX.TOSWFireFXManager.SetInnerColor",
+      "native_upper": 8935588,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5bc3",
+        "frames": 0,
+        "size": 27
+      },
+      "size": 27,
+      "source": "pascal-glscene-effects-153/GLFireFX.pas",
+      "symbol": "glfirefx.tglfirefxmanager.setinnercolor",
+      "va": 8935560
+    },
+    {
+      "native_name": "OSWFireFX.TOSWFireFXManager.SetOuterColor",
+      "native_upper": 8935616,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5bc3",
+        "frames": 0,
+        "size": 27
+      },
+      "size": 27,
+      "source": "pascal-glscene-effects-153/GLFireFX.pas",
+      "symbol": "glfirefx.tglfirefxmanager.setoutercolor",
+      "va": 8935588
+    }
+  ],
+  "carrier": "bulk-glscene-effects-layout-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-glscene-shader-fire-surface-20261121",
+  "receipt": "decomp/experiments/library-glscene-shader-fire-surface-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/library-glscene-fire-restart-20261121/proof.json"
+  ],
+  "shader_fire_surface": true
+}
