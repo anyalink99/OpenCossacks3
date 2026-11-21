@@ -1,0 +1,133 @@
+{
+  "call_tree": [
+    {
+      "bodies": [
+        {
+          "compiled_sha256": "ede86e7380a59d07e476a938c017fc278e5cf4e4538ce8dbdb77c6d8441ad7b9",
+          "native_names": [
+            "IdStackWindows.sub_005AF8A8",
+            "TIdStackWindows.vmt[12]",
+            "TIdStackWindows.vmt[3]"
+          ],
+          "native_sha256": "74a4005da5424fbbec6fd94da7d65dcbcefc30bef8545132673c19497fb1fa52",
+          "native_upper": 5962092,
+          "profile": {
+            "constructor": true,
+            "epilogue": "5e5b8be55dc3",
+            "frames": 1,
+            "size": 194
+          },
+          "size": 194,
+          "source": "pascal-fast-script-98ab/IdStackWindows.pas",
+          "symbol": "idstackwindows.tidstackwindows.create",
+          "va": 5961896
+        },
+        {
+          "compiled_sha256": "bdc1c7fbd034ea5fe6fbf46e7f103d04071582e68e12153fae732a141b68a2d0",
+          "native_names": [
+            "_Unit191.sub_005AEBB0"
+          ],
+          "native_sha256": "c4693d876f976b63462deb4ac93960e2c381966cfa2c76f4cc6bd83b96042f15",
+          "native_upper": 5958844,
+          "profile": {
+            "constructor": false,
+            "epilogue": "c35b8be55dc20800",
+            "expanded_finally": true,
+            "frames": 1,
+            "size": 221
+          },
+          "size": 221,
+          "source": "pascal-fast-script-98ab/IdWinsock2.pas",
+          "symbol": "idwinsock2.wsastartup",
+          "va": 5958576
+        },
+        {
+          "compiled_sha256": "3ef963ef621070c9836a602dfcc3ea875bf72f19a21d89a0ed79eb6898e2d484",
+          "native_names": [
+            "_Unit191.EIdWS2StubError.Create"
+          ],
+          "native_sha256": "2e0b1dd50ac51762ba3eb805d210ce7dbc63466f4363ba665de69739129a7dc5",
+          "native_upper": 5954860,
+          "profile": {
+            "constructor": true,
+            "epilogue": "5e5b8be55dc20400",
+            "expanded_finally": true,
+            "frames": 1,
+            "size": 201
+          },
+          "size": 201,
+          "source": "pascal-fast-script-98ab/IdWinsock2.pas",
+          "symbol": "idwinsock2.eidws2stuberror.build",
+          "va": 5954644
+        }
+      ],
+      "edges": [
+        {
+          "child": 5958576,
+          "offset": 80,
+          "parent": 5961896
+        },
+        {
+          "child": 5954644,
+          "offset": 127,
+          "parent": 5958576
+        }
+      ],
+      "root": {
+        "declarations": [
+          [
+            90,
+            103,
+            "constructor TIdStackWindows.Create;"
+          ]
+        ],
+        "dispatch": {
+          "class": "TIdStackWindows",
+          "compiled_class": "TIdStackWindows",
+          "native_sha256": "74a4005da5424fbbec6fd94da7d65dcbcefc30bef8545132673c19497fb1fa52",
+          "slot": 12,
+          "style": "vmt",
+          "vmt": 5961748,
+          "width": 16
+        },
+        "free_operand_observations": 6,
+        "native_name": "IdStackWindows.sub_005AF8A8",
+        "native_upper": 5962092,
+        "scoped_cleanup": {
+          "constructor": true,
+          "epilogue": "5e5b8be55dc3",
+          "frames": 1,
+          "size": 194
+        },
+        "size": 194,
+        "source": "pascal-fast-script-98ab/IdStackWindows.pas",
+        "symbol": "idstackwindows.tidstackwindows.create",
+        "va": 5961896
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "native_name": "_Unit191.EIdWS2StubError.Create",
+      "native_upper": 5954860,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "5e5b8be55dc20400",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 201
+      },
+      "size": 201,
+      "source": "pascal-fast-script-98ab/IdWinsock2.pas",
+      "symbol": "idwinsock2.eidws2stuberror.build",
+      "tree_owner": true,
+      "va": 5954644
+    }
+  ],
+  "carrier": "fast-script-98ab",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-indy-winsock-exception-20261121",
+  "native_winsock_exception": true,
+  "receipt": "decomp/experiments/library-indy-winsock-exception-20261121/proof.json"
+}

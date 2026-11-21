@@ -276,6 +276,7 @@
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
     "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
+    "decomp/experiments/library-indy-winsock-exception-20261121/proof.json": "decomp/experiments/library-indy-winsock-exception-20261121/verify.py",
     "decomp/experiments/library-mdi-client-window-20261121/proof.json": "decomp/experiments/library-mdi-client-window-20261121/verify.py",
     "decomp/experiments/library-mdi-lexical-helpers-20261121/proof.json": "decomp/experiments/library-mdi-lexical-helpers-20261121/verify.py",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
@@ -1041,6 +1042,7 @@
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
     "decomp/experiments/library-indy-strings-20261121/proof.json",
+    "decomp/experiments/library-indy-winsock-exception-20261121/proof.json",
     "decomp/experiments/library-mdi-client-window-20261121/proof.json",
     "decomp/experiments/library-mdi-lexical-helpers-20261121/proof.json",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
@@ -102267,6 +102269,25 @@
         ]
       ],
       "va": 5953876
+    },
+    {
+      "indexed_ranges": [
+        [
+          5954644,
+          5954804
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-indy-winsock-exception-20261121/proof.json",
+        "recovered/project.json:set753"
+      ],
+      "ranges": [
+        [
+          5954644,
+          5954845
+        ]
+      ],
+      "va": 5954644
     },
     {
       "indexed_ranges": [
@@ -254726,11 +254747,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.83600477503104,
-    "full_proved_bytes": 1418797,
-    "indexed_bytes": 1253933,
-    "outside_index_bytes": 164864,
-    "unique_bodies": 13775,
-    "unique_indexed_bodies": 12083
+    "byte_percentage": 41.84134298749056,
+    "full_proved_bytes": 1418998,
+    "indexed_bytes": 1254093,
+    "outside_index_bytes": 164905,
+    "unique_bodies": 13776,
+    "unique_indexed_bodies": 12084
   }
 }
