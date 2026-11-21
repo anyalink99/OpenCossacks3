@@ -11,10 +11,10 @@ ROOT=HERE.parents[2]
 REC=ROOT/'decomp/recovered'
 def read(path):return json.loads(path.read_bytes())
 def sha(raw):return hashlib.sha256(raw).hexdigest()
-def check():
+def check(extra_experiments=()):
     m=read(REC/'project.json');native=(ROOT/'decomp/game/cossacks.exe').read_bytes()
     assert sha(native)==m['original_sha256']
-    exps=['hdr-glsl-storage-20261121','script-declaration-storage-20261121','pascal-constant-storage-20261121',HERE.name]
+    exps=['hdr-glsl-storage-20261121','script-declaration-storage-20261121','pascal-constant-storage-20261121',HERE.name,*extra_experiments]
     selected=set();ranges=[]
     for name in exps:
         p=read(HERE.parent/name/'proof.json')

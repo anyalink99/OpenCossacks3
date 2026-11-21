@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "reference_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "physical_bytes": 17024,
+  "intervals": [
+    {
+      "name": "TAIXEDITOR",
+      "va": 9806028,
+      "file_offset": 5550796,
+      "size": 10989,
+      "sha256": "e56bcf3d7af38e47a5169018079c2652a08cada3f9cdd06a448ad4b76797a190",
+      "chunk": "asm/form_part_taixeditor_1.asm",
+      "chunk_sha256": "ac2972de768d4ae014e17faebf9c61a6f2af1aef9ee9532ad85c31fc51123f2d",
+      "file": "TAIXEDITOR.dfm",
+      "source_sha256": "2b88845cfb52c79ad98560490074f512a652c9b112433688b4c730c42b723d4f"
+    },
+    {
+      "name": "TAIXEDITOR",
+      "va": 9834084,
+      "file_offset": 5578852,
+      "size": 860,
+      "sha256": "458e2a05ddfba41a20f1c54acc97cd75f0025a4e65e91f61b5d132e59d597282",
+      "chunk": "asm/form_part_taixeditor_2.asm",
+      "chunk_sha256": "3bd10a0b48c5adc5d4c7a96231c90811543440ef3ce87a8cc821a4cfb1b8011a",
+      "file": "TAIXEDITOR.dfm",
+      "source_sha256": "2b88845cfb52c79ad98560490074f512a652c9b112433688b4c730c42b723d4f"
+    },
+    {
+      "name": "TFORMDWSDEBUGGER",
+      "va": 9847420,
+      "file_offset": 5592188,
+      "size": 5172,
+      "sha256": "1bbc0a3af33fded27d15a36dd54428d3c721ce1d75995e77751fa235acbcf8e8",
+      "chunk": "asm/form_part_tformdwsdebugger_1.asm",
+      "chunk_sha256": "774a348f71e14ab0ff1f88fe749c5945859be6731757223e81a14a08b333d301",
+      "file": "TFORMDWSDEBUGGER.dfm",
+      "source_sha256": "0fec9508281fc7c79f8f4becfa15741591cc9ca16ddab69c44c5a0dc1843ca96"
+    },
+    {
+      "name": "TFORMDWSDEBUGGER",
+      "va": 9865435,
+      "file_offset": 5610203,
+      "size": 3,
+      "sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "chunk": "asm/form_part_tformdwsdebugger_2.asm",
+      "chunk_sha256": "7877350846d060a4fe4e9d2ed97f4347d13d225a13fb1f81c26ee91c71f6e9bc",
+      "file": "TFORMDWSDEBUGGER.dfm",
+      "source_sha256": "0fec9508281fc7c79f8f4becfa15741591cc9ca16ddab69c44c5a0dc1843ca96"
+    }
+  ],
+  "retained_bitmap_intervals": [
+    {
+      "name": "TAIXEDITOR",
+      "file_offset": 5561785,
+      "size": 17067
+    },
+    {
+      "name": "TFORMDWSDEBUGGER",
+      "file_offset": 5597360,
+      "size": 12843
+    }
+  ],
+  "code_credit": 0,
+  "full_exe_tested": false,
+  "runtime_tested": false
+}
