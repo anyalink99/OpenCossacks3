@@ -1,0 +1,440 @@
+{
+  "base": "18e1442e43ffe1f268987254c373939d7d7d7532",
+  "carriers": {
+    "pascal-fast-tnt-112": {
+      "allowed_parents": [
+        4341196,
+        4398840,
+        4530640,
+        4531020,
+        4533920,
+        4534660,
+        4534872,
+        4676988,
+        9269176,
+        9322544,
+        9336484,
+        9337944
+      ],
+      "candidates": [
+        {
+          "label": "tntcontrols.datapointstohintinfofortnt",
+          "size": 86,
+          "va": 9321548
+        },
+        {
+          "label": "tntcomctrls.ttntpagecontrol.cmdockclient",
+          "size": 334,
+          "va": 9337580
+        }
+      ],
+      "folder": "except-fast-tnt-112",
+      "producer": {
+        ".dll": "3cbfe41bc33f16a5c66bdb1edf3681d3aa46f3febd1c0d762c23af8c401be605",
+        ".map": "38335a86a843371c1a912ee9c26875b4117dce5b78833affcefb2c1b3d79a154"
+      },
+      "seed": "fast-tnt-112",
+      "serial": 1
+    },
+    "pascal-fast-vcl-129": {
+      "allowed_parents": [
+        4704644
+      ],
+      "candidates": [
+        {
+          "label": "menus.tpopuplist.mainwndproc",
+          "size": 73,
+          "va": 4740468
+        }
+      ],
+      "folder": "except-fast-vcl-129",
+      "producer": {
+        ".dll": "449ffb98d362260be95b327997eaf62281b8d336478ea3cb5d14609d2ff8629d",
+        ".map": "b330916fa91c629df4666a3fe47fd85224e4c19f184cfc12c9459a46c8ea910f"
+      },
+      "seed": "fast-vcl-129",
+      "serial": 2
+    },
+    "pascal-network-indy-20261115": {
+      "allowed_parents": [
+        4363268,
+        4383336,
+        5966640,
+        5972952
+      ],
+      "candidates": [
+        {
+          "label": "idthread.tidthread.execute",
+          "size": 362,
+          "va": 5972180
+        }
+      ],
+      "folder": "except-network-indy-20261115",
+      "producer": {
+        ".dll": "d5f0921a03896a78ff4a4ecb923e7c49ce69d0e84ff99ca1af77b1426d212d31",
+        ".map": "0014454e236c935ea1e4ebfc59f0b2ff25322d28db7dc1dca7184ef21746f578"
+      },
+      "seed": "network-indy-20261115",
+      "serial": 3
+    },
+    "pascal-synedit79": {
+      "allowed_parents": [
+        4263440,
+        4343400,
+        4373692,
+        4437672,
+        4676988,
+        4734956,
+        4740544,
+        9054644,
+        9071684,
+        9113232,
+        9114372,
+        9129568
+      ],
+      "candidates": [
+        {
+          "label": "syneditmiscclasses.tsynmethodchain.dohandleexception",
+          "size": 157,
+          "va": 9063480
+        },
+        {
+          "label": "syneditmiscclasses.tsynmethodchain.fire",
+          "size": 174,
+          "va": 9063728
+        },
+        {
+          "label": "synedittextbuffer.tsyneditundolist.addchange",
+          "size": 212,
+          "va": 9071160
+        },
+        {
+          "label": "synedit.tcustomsynedit.wmsettext",
+          "size": 150,
+          "va": 9120024
+        },
+        {
+          "label": "synedit.tsyneditmark.getedit",
+          "size": 99,
+          "va": 9162560
+        }
+      ],
+      "folder": "except-synedit79",
+      "producer": {
+        ".dll": "567e1bec18aeb68415badd9572eee8cc23933f2cd8bae946113f775b0ab5b027",
+        ".map": "f36139d6f324bce32280184ce5ce78b50d50c2fc0b14223fd64d39ca3b9d52a8"
+      },
+      "seed": "synedit79-restored-20261120",
+      "serial": 4
+    },
+    "pascal-vcl-window-graphics": {
+      "allowed_parents": [
+        4402152,
+        4416904,
+        4427064,
+        4427112,
+        4427356,
+        4433996,
+        4445552,
+        4459444,
+        4471532,
+        4474392,
+        4477540,
+        4486504,
+        4495844,
+        4530640,
+        4531020,
+        4533920,
+        4534660,
+        4558940,
+        4562592,
+        4569412,
+        4570088,
+        4570628,
+        4575432,
+        4578596,
+        4579088,
+        4580232,
+        4628176,
+        4676988,
+        4692996,
+        4704644,
+        4707676,
+        4715400,
+        4716516,
+        4725220,
+        4734956,
+        4740544,
+        4742312,
+        4788428,
+        6185100,
+        6201060,
+        6203668,
+        6204492,
+        6207796,
+        6215972,
+        6219436,
+        6219852,
+        6220908,
+        6221072,
+        6221412,
+        6221592
+      ],
+      "candidates": [
+        {
+          "label": "graphics.tclipboardformats.add",
+          "size": 104,
+          "va": 4410412
+        },
+        {
+          "label": "graphics.tpicture.setgraphic",
+          "size": 173,
+          "va": 4411024
+        },
+        {
+          "label": "graphics.ticon.loadfromstream",
+          "size": 181,
+          "va": 4427656
+        },
+        {
+          "label": "graphics.ticon.newimage",
+          "size": 115,
+          "va": 4427840
+        },
+        {
+          "label": "graphics.tpatternmanager.createbitmap",
+          "size": 256,
+          "va": 4428824
+        },
+        {
+          "label": "dialogs.tcommondialog.mainwndproc",
+          "size": 73,
+          "va": 4451160
+        },
+        {
+          "label": "extctrls.ttimer.wndproc",
+          "size": 115,
+          "va": 4474276
+        },
+        {
+          "label": "comctrls.tpagecontrol.cmdockclient",
+          "size": 334,
+          "va": 4534324
+        },
+        {
+          "label": "comctrls.ttoolbar.setmenu",
+          "size": 372,
+          "va": 4571516
+        },
+        {
+          "label": "forms.tcustomform.docreate",
+          "size": 124,
+          "va": 4674192
+        },
+        {
+          "label": "forms.tcustomform.dodestroy",
+          "size": 94,
+          "va": 4674316
+        },
+        {
+          "label": "forms.tcustomform.closemodal",
+          "size": 149,
+          "va": 4690132
+        },
+        {
+          "label": "forms.hinttimerproc",
+          "size": 82,
+          "va": 4697944
+        },
+        {
+          "label": "forms.tapplication.createform",
+          "size": 125,
+          "va": 4704260
+        },
+        {
+          "label": "controls.tdragobject.mainwndproc",
+          "size": 73,
+          "va": 4755612
+        },
+        {
+          "label": "grids.tcustomgrid.changesize",
+          "size": 215,
+          "va": 6208220
+        },
+        {
+          "label": "grids.tcustomgrid.mousedown",
+          "size": 972,
+          "va": 6216032
+        }
+      ],
+      "folder": "except-vcl-window-graphics",
+      "producer": {
+        ".dll": "8e1b22354e75ee24706a8ab0f1bf9a5d6fffa72a73605399ff9a3f24abf1fa89",
+        ".map": "519e6a18d3e583f11deadde0ff6a7f58451ac8f669ee54be55ef07b3b954848f"
+      },
+      "seed": "delphi-dialog-and-canvas-20261121-01",
+      "serial": 5
+    }
+  },
+  "checked_sync_intervals": [
+    [
+      9321548,
+      9321634
+    ],
+    [
+      9337580,
+      9337914
+    ],
+    [
+      4740468,
+      4740541
+    ],
+    [
+      5972180,
+      5972542
+    ],
+    [
+      9063480,
+      9063637
+    ],
+    [
+      9063728,
+      9063902
+    ],
+    [
+      9071160,
+      9071372
+    ],
+    [
+      9120024,
+      9120174
+    ],
+    [
+      9162560,
+      9162659
+    ],
+    [
+      4410412,
+      4410516
+    ],
+    [
+      4411024,
+      4411197
+    ],
+    [
+      4427656,
+      4427837
+    ],
+    [
+      4427840,
+      4427955
+    ],
+    [
+      4428824,
+      4429080
+    ],
+    [
+      4451160,
+      4451233
+    ],
+    [
+      4474276,
+      4474391
+    ],
+    [
+      4534324,
+      4534658
+    ],
+    [
+      4571516,
+      4571888
+    ],
+    [
+      4674192,
+      4674316
+    ],
+    [
+      4674316,
+      4674410
+    ],
+    [
+      4690132,
+      4690281
+    ],
+    [
+      4697944,
+      4698026
+    ],
+    [
+      4704260,
+      4704385
+    ],
+    [
+      4755612,
+      4755685
+    ],
+    [
+      6208220,
+      6208435
+    ],
+    [
+      6216032,
+      6217004
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "92789e6dd9a5fea3bd094be7526b7e5f4ba74b719f97fffb67d75060847bb3c1",
+  "manifest_sha256": "e0c2f94975a38c1b87a31d103ea2a4749f957f297cb05085abe2964d9dd20640",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}

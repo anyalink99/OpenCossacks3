@@ -83,6 +83,7 @@
     "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json": "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/verify.py",
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json": "decomp/experiments/delphi-editor-dispatcher-callees-20261121/verify.py",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json": "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/verify.py",
+    "decomp/experiments/delphi-except-multiframe-20261121/proof.json": "decomp/experiments/delphi-except-multiframe-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json": "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/verify.py",
@@ -762,6 +763,7 @@
     "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json",
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json",
+    "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json",
@@ -18810,6 +18812,29 @@
     {
       "indexed_ranges": [
         [
+          4410412,
+          4410480
+        ],
+        [
+          4410509,
+          4410516
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4410412,
+          4410516
+        ]
+      ],
+      "va": 4410412
+    },
+    {
+      "indexed_ranges": [
+        [
           4410516,
           4410574
         ]
@@ -18967,6 +18992,29 @@
         ]
       ],
       "va": 4410976
+    },
+    {
+      "indexed_ranges": [
+        [
+          4411024,
+          4411168
+        ],
+        [
+          4411191,
+          4411197
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4411024,
+          4411197
+        ]
+      ],
+      "va": 4411024
     },
     {
       "indexed_ranges": [
@@ -20814,6 +20862,43 @@
       "va": 4427356
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4427656,
+          4427837
+        ]
+      ],
+      "va": 4427656
+    },
+    {
+      "indexed_ranges": [
+        [
+          4427840,
+          4427904
+        ],
+        [
+          4427927,
+          4427955
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4427840,
+          4427955
+        ]
+      ],
+      "va": 4427840
+    },
+    {
       "indexed_ranges": [
         [
           4427956,
@@ -21077,6 +21162,29 @@
         ]
       ],
       "va": 4428644
+    },
+    {
+      "indexed_ranges": [
+        [
+          4428824,
+          4429047
+        ],
+        [
+          4429070,
+          4429080
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4428824,
+          4429080
+        ]
+      ],
+      "va": 4428824
     },
     {
       "indexed_ranges": [
@@ -23735,6 +23843,20 @@
       "va": 4451104
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4451160,
+          4451233
+        ]
+      ],
+      "va": 4451160
+    },
+    {
       "indexed_ranges": [
         [
           4451236,
@@ -25235,6 +25357,29 @@
         ]
       ],
       "va": 4474220
+    },
+    {
+      "indexed_ranges": [
+        [
+          4474276,
+          4474334
+        ],
+        [
+          4474361,
+          4474391
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4474276,
+          4474391
+        ]
+      ],
+      "va": 4474276
     },
     {
       "indexed_ranges": [
@@ -30642,6 +30787,29 @@
       "va": 4534216
     },
     {
+      "indexed_ranges": [
+        [
+          4534324,
+          4534506
+        ],
+        [
+          4534535,
+          4534615
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4534324,
+          4534658
+        ]
+      ],
+      "va": 4534324
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-list-and-docking-dispatch-20261118/proof.json",
@@ -36032,6 +36200,29 @@
         ]
       ],
       "va": 4571496
+    },
+    {
+      "indexed_ranges": [
+        [
+          4571516,
+          4571791
+        ],
+        [
+          4571814,
+          4571888
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4571516,
+          4571888
+        ]
+      ],
+      "va": 4571516
     },
     {
       "indexed_ranges": [
@@ -46190,6 +46381,52 @@
     {
       "indexed_ranges": [
         [
+          4674192,
+          4674257
+        ],
+        [
+          4674288,
+          4674316
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4674192,
+          4674316
+        ]
+      ],
+      "va": 4674192
+    },
+    {
+      "indexed_ranges": [
+        [
+          4674316,
+          4674381
+        ],
+        [
+          4674404,
+          4674410
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4674316,
+          4674410
+        ]
+      ],
+      "va": 4674316
+    },
+    {
+      "indexed_ranges": [
+        [
           4674412,
           4674472
         ]
@@ -48206,6 +48443,29 @@
     {
       "indexed_ranges": [
         [
+          4690132,
+          4690240
+        ],
+        [
+          4690274,
+          4690281
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4690132,
+          4690281
+        ]
+      ],
+      "va": 4690132
+    },
+    {
+      "indexed_ranges": [
+        [
           4690284,
           4690292
         ]
@@ -49583,6 +49843,29 @@
       "va": 4697856
     },
     {
+      "indexed_ranges": [
+        [
+          4697944,
+          4697993
+        ],
+        [
+          4698019,
+          4698026
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4697944,
+          4698026
+        ]
+      ],
+      "va": 4697944
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-form-window-callbacks-20261120/proof.json",
@@ -50293,6 +50576,29 @@
         ]
       ],
       "va": 4704004
+    },
+    {
+      "indexed_ranges": [
+        [
+          4704260,
+          4704322
+        ],
+        [
+          4704344,
+          4704385
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4704260,
+          4704385
+        ]
+      ],
+      "va": 4704260
     },
     {
       "indexed_ranges": [
@@ -54461,6 +54767,29 @@
     {
       "indexed_ranges": [
         [
+          4740468,
+          4740510
+        ],
+        [
+          4740535,
+          4740541
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set692"
+      ],
+      "ranges": [
+        [
+          4740468,
+          4740541
+        ]
+      ],
+      "va": 4740468
+    },
+    {
+      "indexed_ranges": [
+        [
           4740544,
           4741385
         ],
@@ -55152,6 +55481,20 @@
         ]
       ],
       "va": 4755600
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          4755612,
+          4755685
+        ]
+      ],
+      "va": 4755612
     },
     {
       "indexed_ranges": [
@@ -103388,6 +103731,20 @@
       "va": 5972176
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set693"
+      ],
+      "ranges": [
+        [
+          5972180,
+          5972542
+        ]
+      ],
+      "va": 5972180
+    },
+    {
       "indexed_ranges": [
         [
           5972696,
@@ -108792,6 +109149,29 @@
     {
       "indexed_ranges": [
         [
+          6208220,
+          6208374
+        ],
+        [
+          6208428,
+          6208435
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          6208220,
+          6208435
+        ]
+      ],
+      "va": 6208220
+    },
+    {
+      "indexed_ranges": [
+        [
           6208436,
           6208636
         ]
@@ -109630,6 +110010,29 @@
         ]
       ],
       "va": 6215972
+    },
+    {
+      "indexed_ranges": [
+        [
+          6216032,
+          6216971
+        ],
+        [
+          6216995,
+          6217004
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set695"
+      ],
+      "ranges": [
+        [
+          6216032,
+          6217004
+        ]
+      ],
+      "va": 6216032
     },
     {
       "indexed_ranges": [
@@ -234667,6 +235070,43 @@
       "va": 9063432
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set694"
+      ],
+      "ranges": [
+        [
+          9063480,
+          9063637
+        ]
+      ],
+      "va": 9063480
+    },
+    {
+      "indexed_ranges": [
+        [
+          9063728,
+          9063835
+        ],
+        [
+          9063880,
+          9063902
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set694"
+      ],
+      "ranges": [
+        [
+          9063728,
+          9063902
+        ]
+      ],
+      "va": 9063728
+    },
+    {
       "indexed_ranges": [
         [
           9063904,
@@ -235521,6 +235961,29 @@
         ]
       ],
       "va": 9070996
+    },
+    {
+      "indexed_ranges": [
+        [
+          9071160,
+          9071340
+        ],
+        [
+          9071363,
+          9071372
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set694"
+      ],
+      "ranges": [
+        [
+          9071160,
+          9071372
+        ]
+      ],
+      "va": 9071160
     },
     {
       "indexed_ranges": [
@@ -238650,6 +239113,29 @@
     {
       "indexed_ranges": [
         [
+          9120024,
+          9120115
+        ],
+        [
+          9120138,
+          9120160
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set694"
+      ],
+      "ranges": [
+        [
+          9120024,
+          9120174
+        ]
+      ],
+      "va": 9120024
+    },
+    {
+      "indexed_ranges": [
+        [
           9120176,
           9120197
         ]
@@ -241500,6 +241986,29 @@
         ]
       ],
       "va": 9162548
+    },
+    {
+      "indexed_ranges": [
+        [
+          9162560,
+          9162629
+        ],
+        [
+          9162647,
+          9162659
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set694"
+      ],
+      "ranges": [
+        [
+          9162560,
+          9162659
+        ]
+      ],
+      "va": 9162560
     },
     {
       "indexed_ranges": [
@@ -252696,6 +253205,29 @@
     {
       "indexed_ranges": [
         [
+          9321548,
+          9321615
+        ],
+        [
+          9321627,
+          9321634
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set691"
+      ],
+      "ranges": [
+        [
+          9321548,
+          9321634
+        ]
+      ],
+      "va": 9321548
+    },
+    {
+      "indexed_ranges": [
+        [
           9321636,
           9322005
         ]
@@ -254506,6 +255038,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "recovered/project.json:set691"
+      ],
+      "ranges": [
+        [
+          9337580,
+          9337914
+        ]
+      ],
+      "va": 9337580
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/tnt-wide-controls-and-classes-20261118/proof.json",
         "recovered/project.json:set348"
       ],
@@ -254591,11 +255137,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.28127842181087,
-    "full_proved_bytes": 1442145,
-    "indexed_bytes": 1267279,
-    "outside_index_bytes": 174866,
-    "unique_bodies": 13769,
-    "unique_indexed_bodies": 12100
+    "byte_percentage": 42.395716351411856,
+    "full_proved_bytes": 1447349,
+    "indexed_bytes": 1270709,
+    "outside_index_bytes": 176640,
+    "unique_bodies": 13795,
+    "unique_indexed_bodies": 12120
   }
 }

@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Стандартные обработчики Delphi с try/except. Прирост 5 204 байт. [Доказательства](../decomp/experiments/delphi-except-multiframe-20261121/README.md).
+
 21 ноября 2026, локально. Вызовы из диспетчера SynEdit. Прирост 229 байт. [Доказательства](../decomp/experiments/delphi-editor-dispatcher-callees-20261121/README.md).
 
 21 ноября 2026, локально. Таблицы переходов и обработчики SynEdit. Прирост 14 414 байт. [Доказательства](../decomp/experiments/delphi-synedit-switch-tables-20261121/README.md).
