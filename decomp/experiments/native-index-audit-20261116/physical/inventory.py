@@ -173,6 +173,22 @@ def main():
     owner_ids[lo:hi] = array('I', [len(owners)-1]) * 4
     origin[lo:hi], available[lo:hi] = bytes([5])*4, bytes([3])*4
 
+    shader_bytes = 0
+    if any(row['source'].endswith('_hdr_glsl.asm') for row in manifest['chunks']):
+        script = 'decomp/experiments/hdr-glsl-storage-20261121/physical.py'
+        read(script)
+        spec = importlib.util.spec_from_file_location('_hdr_shader_data', ROOT / script)
+        shader_data = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(shader_data)
+        for item in shader_data.owners(read, manifest, blob):
+            lo, hi = offsets(item['va'], item['va'] + item['size'])
+            require(lo == item['file_offset'] and not any(owner_ids[lo:hi])
+                    and not any(origin[lo:hi]), 'Overlapping shader source storage')
+            owners.append(item)
+            owner_ids[lo:hi] = array('I', [len(owners)-1]) * (hi-lo)
+            origin[lo:hi], available[lo:hi] = bytes([5])*(hi-lo), bytes([3])*(hi-lo)
+            shader_bytes += hi-lo
+
     origins, availability = Counter(origin), Counter(available)
     require(sum(origins.values()) == sum(availability.values()) == size, 'Whole-image accounting mismatch')
     proved = availability[1] + availability[2]
@@ -209,12 +225,12 @@ def main():
                   input_sha256=inputs, physical_ranges=count, sections=sections,
                   memory_only_bytes=base['memory_only_bytes'],
                   source_data_route=dict(command='tools/recovery_data.py', historical_proof_reused=True,
-                                         fresh_build_executed=False, bytes=4),
+                                         fresh_build_executed=False, bytes=4+shader_bytes, shader_storage_bytes=shader_bytes),
                   primary_metric=dict(name='file_bytes_generated_from_installed_pascal_and_source_data',
                                       numerator=availability[1]+availability[3], denominator=size,
                                       percentage=(availability[1]+availability[3])/size*100,
                                       meaning='File ownership coverage, not gameplay/subsystem readiness'),
-                  legacy_mixed_source_bytes=availability[1],
+                  legacy_mixed_source_bytes=availability[1]+shader_bytes,
                   source_availability={AVAILABILITY[k]:v for k,v in sorted(availability.items())},
                   build_origin={ORIGINS[k]:v for k,v in sorted(origins.items())},
                   physical_classes={prior.KINDS[k]:v for k,v in sorted(Counter(kind).items())},
