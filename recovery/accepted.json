@@ -83,6 +83,7 @@
     "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json": "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/verify.py",
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json": "decomp/experiments/delphi-editor-dispatcher-callees-20261121/verify.py",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json": "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/verify.py",
+    "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json": "decomp/experiments/delphi-except-frame-stacks-20261121/verify.py",
     "decomp/experiments/delphi-except-multiframe-20261121/proof.json": "decomp/experiments/delphi-except-multiframe-20261121/verify.py",
     "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json": "decomp/experiments/delphi-exception-data-bindings-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
@@ -765,6 +766,7 @@
     "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json",
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json",
+    "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
     "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
     "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
@@ -20074,6 +20076,29 @@
     {
       "indexed_ranges": [
         [
+          4420044,
+          4420187
+        ],
+        [
+          4420225,
+          4420234
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4420044,
+          4420234
+        ]
+      ],
+      "va": 4420044
+    },
+    {
+      "indexed_ranges": [
+        [
           4420236,
           4420269
         ]
@@ -20660,6 +20685,20 @@
         ]
       ],
       "va": 4425120
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4425248,
+          4425459
+        ]
+      ],
+      "va": 4425248
     },
     {
       "indexed_ranges": [
@@ -30141,6 +30180,29 @@
     {
       "indexed_ranges": [
         [
+          4530508,
+          4530600
+        ],
+        [
+          4530631,
+          4530638
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4530508,
+          4530638
+        ]
+      ],
+      "va": 4530508
+    },
+    {
+      "indexed_ranges": [
+        [
           4530640,
           4530737
         ]
@@ -30392,6 +30454,33 @@
         ]
       ],
       "va": 4531432
+    },
+    {
+      "indexed_ranges": [
+        [
+          4531456,
+          4531523
+        ],
+        [
+          4531550,
+          4531590
+        ],
+        [
+          4531615,
+          4531621
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4531456,
+          4531621
+        ]
+      ],
+      "va": 4531456
     },
     {
       "indexed_ranges": [
@@ -33465,6 +33554,34 @@
         ]
       ],
       "va": 4548480
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4548912,
+          4549160
+        ]
+      ],
+      "va": 4548912
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4549160,
+          4549416
+        ]
+      ],
+      "va": 4549160
     },
     {
       "indexed_ranges": [
@@ -41170,6 +41287,29 @@
         ]
       ],
       "va": 4628456
+    },
+    {
+      "indexed_ranges": [
+        [
+          4628476,
+          4629171
+        ],
+        [
+          4629196,
+          4629205
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4628476,
+          4629205
+        ]
+      ],
+      "va": 4628476
     },
     {
       "indexed_ranges": [
@@ -56385,6 +56525,29 @@
         ]
       ],
       "va": 4758764
+    },
+    {
+      "indexed_ranges": [
+        [
+          4759132,
+          4759553
+        ],
+        [
+          4759575,
+          4759582
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "recovered/project.json:set700"
+      ],
+      "ranges": [
+        [
+          4759132,
+          4759582
+        ]
+      ],
+      "va": 4759132
     },
     {
       "indexed_ranges": [
@@ -255492,11 +255655,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.61458306225223,
-    "full_proved_bytes": 1457328,
-    "indexed_bytes": 1277269,
-    "outside_index_bytes": 180059,
-    "unique_bodies": 13813,
-    "unique_indexed_bodies": 12131
+    "byte_percentage": 42.66449534874876,
+    "full_proved_bytes": 1459707,
+    "indexed_bytes": 1278765,
+    "outside_index_bytes": 180942,
+    "unique_bodies": 13821,
+    "unique_indexed_bodies": 12136
   }
 }
