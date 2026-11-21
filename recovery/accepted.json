@@ -272,6 +272,7 @@
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json": "decomp/experiments/library-glscene-picture-callbacks-20261121/verify.py",
     "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json": "decomp/experiments/library-glscene-picture-image-methods-20261121/verify.py",
+    "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json": "decomp/experiments/library-glscene-quaternion-list-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
@@ -1046,6 +1047,7 @@
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json",
     "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json",
+    "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
@@ -69442,6 +69444,39 @@
         ]
       ],
       "va": 4893184
+    },
+    {
+      "indexed_ranges": [
+        [
+          4893360,
+          4893422
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          4893360,
+          4893422
+        ]
+      ],
+      "va": 4893360
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          4893424,
+          4893521
+        ]
+      ],
+      "va": 4893424
     },
     {
       "indexed_ranges": [
@@ -255058,11 +255093,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.87987820868273,
-    "full_proved_bytes": 1421485,
-    "indexed_bytes": 1255248,
-    "outside_index_bytes": 166237,
-    "unique_bodies": 13794,
-    "unique_indexed_bodies": 12091
+    "byte_percentage": 41.8819467660108,
+    "full_proved_bytes": 1421644,
+    "indexed_bytes": 1255310,
+    "outside_index_bytes": 166334,
+    "unique_bodies": 13796,
+    "unique_indexed_bodies": 12092
   }
 }

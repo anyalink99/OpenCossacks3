@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 159 уникальных байтов. [library-glscene-quaternion-list-20261121](../decomp/experiments/library-glscene-quaternion-list-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 728 уникальных байтов. [library-vcl-drag-and-undock-20261121](../decomp/experiments/library-vcl-drag-and-undock-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 2 тел и 291 уникальных байтов. [library-glscene-picture-image-methods-20261121](../decomp/experiments/library-glscene-picture-image-methods-20261121/README.md).
