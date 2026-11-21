@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 1 тел и 66 уникальных байтов. [library-bounded-fast-script-98ae-20261121](../decomp/experiments/library-bounded-fast-script-98ae-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 1409 уникальных байтов. [library-dialog-tables-20261121](../decomp/experiments/library-dialog-tables-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 793 уникальных байтов. [library-stock-vcl-20261121](../decomp/experiments/library-stock-vcl-20261121/README.md).
