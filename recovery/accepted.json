@@ -380,6 +380,7 @@
     "decomp/experiments/synedit-pascal-version-property-20261120/proof.json": "decomp/experiments/synedit-pascal-version-property-20261120/verify.py",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json": "decomp/experiments/synedit-property-helper-closure-20261119/verify.py",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json": "decomp/experiments/synedit-published-accessors-20261119/verify.py",
+    "decomp/experiments/synedit-scroll-hint-20261121/proof.json": "decomp/experiments/synedit-scroll-hint-20261121/verify.py",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json": "decomp/experiments/synedit-selection-deletion-20261120/verify.py",
     "decomp/experiments/synedit-selection-primitives-20261120/proof.json": "decomp/experiments/synedit-selection-primitives-20261120/verify.py",
     "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json": "decomp/experiments/synedit-shift-tab-and-delete-20261121/verify.py",
@@ -1031,6 +1032,7 @@
     "decomp/experiments/synedit-pascal-version-property-20261120/proof.json",
     "decomp/experiments/synedit-property-helper-closure-20261119/proof.json",
     "decomp/experiments/synedit-published-accessors-20261119/proof.json",
+    "decomp/experiments/synedit-scroll-hint-20261121/proof.json",
     "decomp/experiments/synedit-selection-deletion-20261120/proof.json",
     "decomp/experiments/synedit-selection-primitives-20261120/proof.json",
     "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json",
@@ -235235,6 +235237,25 @@
     {
       "indexed_ranges": [
         [
+          9120200,
+          9120240
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-scroll-hint-20261121/proof.json",
+        "recovered/project.json:set639"
+      ],
+      "ranges": [
+        [
+          9120200,
+          9120240
+        ]
+      ],
+      "va": 9120200
+    },
+    {
+      "indexed_ranges": [
+        [
           9120240,
           9120246
         ]
@@ -250555,11 +250576,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.870789234693845,
-    "full_proved_bytes": 1370718,
-    "indexed_bytes": 1225003,
+    "byte_percentage": 40.872123787808725,
+    "full_proved_bytes": 1370758,
+    "indexed_bytes": 1225043,
     "outside_index_bytes": 145715,
-    "unique_bodies": 13556,
-    "unique_indexed_bodies": 11942
+    "unique_bodies": 13557,
+    "unique_indexed_bodies": 11943
   }
 }
