@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. GLScene material library archive readers writers and collection helpers. Прирост 2 537 байт. [Доказательства](../decomp/experiments/glscene-osw-material-filers-20261121/README.md).
+
 21 ноября 2026, локально. GLScene native coordinate layout, filer methods and inertia progress. Прирост 686 байт. [Доказательства](../decomp/experiments/glscene-osw-coordinate-layout-20261121/README.md).
 
 21 ноября 2026, локально. GLScene behaviour and particle serialization and nested damping. Прирост 451 байт. [Доказательства](../decomp/experiments/glscene-osw-filers-20261121/README.md).

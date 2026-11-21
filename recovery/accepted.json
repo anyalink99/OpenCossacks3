@@ -276,6 +276,7 @@
     "decomp/experiments/glscene-osw-filers-20261121/proof.json": "decomp/experiments/glscene-osw-filers-20261121/verify.py",
     "decomp/experiments/glscene-osw-graphics-20261121/proof.json": "decomp/experiments/glscene-osw-graphics-20261121/verify.py",
     "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-material-entrypoints-20261121/verify.py",
+    "decomp/experiments/glscene-osw-material-filers-20261121/proof.json": "decomp/experiments/glscene-osw-material-filers-20261121/verify.py",
     "decomp/experiments/glscene-osw-material-helpers-20261121/proof.json": "decomp/experiments/glscene-osw-material-helpers-20261121/verify.py",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json": "decomp/experiments/glscene-osw-method-layouts-20261121/verify.py",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-named-entrypoints-20261121/verify.py",
@@ -1017,6 +1018,7 @@
     "decomp/experiments/glscene-osw-filers-20261121/proof.json",
     "decomp/experiments/glscene-osw-graphics-20261121/proof.json",
     "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
+    "decomp/experiments/glscene-osw-material-filers-20261121/proof.json",
     "decomp/experiments/glscene-osw-material-helpers-20261121/proof.json",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
@@ -83812,6 +83814,25 @@
     {
       "indexed_ranges": [
         [
+          5171148,
+          5171160
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-filers-20261121/proof.json",
+        "recovered/project.json:set809"
+      ],
+      "ranges": [
+        [
+          5171148,
+          5171160
+        ]
+      ],
+      "va": 5171148
+    },
+    {
+      "indexed_ranges": [
+        [
           5171204,
           5171208
         ]
@@ -83826,6 +83847,25 @@
         ]
       ],
       "va": 5171204
+    },
+    {
+      "indexed_ranges": [
+        [
+          5171208,
+          5171226
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-filers-20261121/proof.json",
+        "recovered/project.json:set809"
+      ],
+      "ranges": [
+        [
+          5171208,
+          5171226
+        ]
+      ],
+      "va": 5171208
     },
     {
       "indexed_ranges": [
@@ -84787,6 +84827,93 @@
         ]
       ],
       "va": 5181356
+    },
+    {
+      "indexed_ranges": [
+        [
+          5181508,
+          5181811
+        ],
+        [
+          5181861,
+          5182537
+        ],
+        [
+          5182587,
+          5182694
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-filers-20261121/proof.json",
+        "recovered/project.json:set809"
+      ],
+      "ranges": [
+        [
+          5181508,
+          5182694
+        ]
+      ],
+      "va": 5181508
+    },
+    {
+      "indexed_ranges": [
+        [
+          5182696,
+          5183019
+        ],
+        [
+          5183055,
+          5183694
+        ],
+        [
+          5183701,
+          5183842
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-filers-20261121/proof.json",
+        "recovered/project.json:set809"
+      ],
+      "ranges": [
+        [
+          5182696,
+          5183855
+        ]
+      ],
+      "va": 5182696
+    },
+    {
+      "indexed_ranges": [
+        [
+          5183856,
+          5183937
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-filers-20261121/proof.json",
+        "recovered/project.json:set809"
+      ],
+      "ranges": [
+        [
+          5183856,
+          5183937
+        ]
+      ],
+      "va": 5183856
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-filers-20261121/proof.json",
+        "recovered/project.json:set809"
+      ],
+      "ranges": [
+        [
+          5183940,
+          5184021
+        ]
+      ],
+      "va": 5183940
     },
     {
       "indexed_ranges": [
@@ -260736,11 +260863,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.56915554149826,
-    "full_proved_bytes": 1513790,
-    "indexed_bytes": 1305880,
-    "outside_index_bytes": 207910,
-    "unique_bodies": 14106,
-    "unique_indexed_bodies": 12299
+    "byte_percentage": 43.64589234560388,
+    "full_proved_bytes": 1516327,
+    "indexed_bytes": 1308180,
+    "outside_index_bytes": 208147,
+    "unique_bodies": 14112,
+    "unique_indexed_bodies": 12304
   }
 }

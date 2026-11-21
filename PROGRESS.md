@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026, локальный `main`. GLScene material library archive readers writers and collection helpers. Установлено 6 тел на 2 537 байт. Покрытие **1 511 505 / 5 768 048 байт всего EXE (26,204792332%)**. В ledger 14 112 тел и 1 516 327 доказанных байтов Pascal, из них 208 147 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-material-filers-20261121/README.md).
+
 21 ноября 2026, локальный `main`. GLScene native coordinate layout, filer methods and inertia progress. Установлено 5 тел на 686 байт. Покрытие **1 508 968 / 5 768 048 байт всего EXE (26,160808648%)**. В ledger 14 106 тел и 1 513 790 доказанных байтов Pascal, из них 207 910 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-coordinate-layout-20261121/README.md).
 
 21 ноября 2026, локальный `main`. GLScene behaviour and particle serialization and nested damping. Установлено 4 тел на 451 байт. Покрытие **1 508 282 / 5 768 048 байт всего EXE (26,148915543%)**. В ledger 14 101 тел и 1 513 104 доказанных байтов Pascal, из них 207 365 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-filers-20261121/README.md).
