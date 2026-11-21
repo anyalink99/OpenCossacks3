@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "native_name": "OSWTexture.sub_004EE638",
+      "native_sha256": "5546b0a1b4030ff5a56d22e2ff3008eea111267232af807ca185a455a89aae8c",
+      "native_upper": 5170836,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "83c4405f5e5bc3",
+        "frames": 0,
+        "implicit_es_rep_movsd": {
+          "83": 16
+        },
+        "size": 92
+      },
+      "size": 92,
+      "source": "pascal-library-glscene-texture-matrix-20261121/GLTexture.pas",
+      "symbol": "gltexture.tgltextureexitem.calculatetexturematrix",
+      "texture_matrix_owned": true,
+      "va": 5170744
+    },
+    {
+      "native_name": "OSWTexture.sub_004EE694",
+      "native_sha256": "2896dd4149e6b443a114ada529f8b821af94a478007d5019e26ab4e2137a396a",
+      "native_upper": 5170844,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c3",
+        "frames": 0,
+        "size": 6
+      },
+      "size": 6,
+      "source": "pascal-library-glscene-texture-matrix-20261121/GLTexture.pas",
+      "symbol": "gltexture.tgltextureexitem.onnotifychange",
+      "texture_matrix_owned": true,
+      "va": 5170836
+    }
+  ],
+  "carrier": "fast-script-98ae",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-glscene-texture-matrix-20261121",
+  "receipt": "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json",
+  "separate_probe": {
+    "path": "pascal-library-glscene-texture-matrix-20261121/TextureMatrixProbe.dpr",
+    "sha256": "b6afb2bfd8f1a97b56646792b2ed7cb3031202ce0f5d7d2f077e2d231421d4d6"
+  },
+  "texture_matrix": {
+    "candidates": [
+      {
+        "path": "pascal-library-glscene-texture-matrix-20261121/GLMisc.pas",
+        "sha256": "14bae39fcf4c7c6ec70d8f82d8eaff995ebe91d19888752127b488b2984c62bb"
+      },
+      {
+        "path": "pascal-library-glscene-texture-matrix-20261121/GLTexture.pas",
+        "sha256": "c9c29b04041514551a488e9dfb3013bb660ea95ad27c79ff91fce1213417c8a1"
+      }
+    ],
+    "original": "pascal-glscene-scene/1000714-GLScene",
+    "witness": "pascal-glscene-scene/091-GLScene/GLMisc.pas"
+  }
+}

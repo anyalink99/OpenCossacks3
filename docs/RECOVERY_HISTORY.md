@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 98 уникальных байтов. [library-glscene-texture-matrix-20261121](../decomp/experiments/library-glscene-texture-matrix-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 178 уникальных байтов. [library-glscene-texture-exitem-20261121](../decomp/experiments/library-glscene-texture-exitem-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 5 тел и 241 уникальных байтов. [library-glscene-cadencer-subscription-20261121](../decomp/experiments/library-glscene-cadencer-subscription-20261121/README.md).
