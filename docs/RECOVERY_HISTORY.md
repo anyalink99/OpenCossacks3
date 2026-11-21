@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Разметка панели инструментов, конструктор исключения, Indy и CommCtrl. Прирост 387 байт. [Доказательства](../decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/README.md).
+
 21 ноября 2026, локально. Закладки SynEdit и инициализация общих элементов Windows. Прирост 386 байт. [Доказательства](../decomp/experiments/delphi-bookmarks-and-rtl-20261121/README.md).
 
 21 ноября 2026, локально. Модальная форма VCL и четыре вложенных finally. Прирост 728 байт. [Доказательства](../decomp/experiments/delphi-forms-modal-frame-20261121/README.md).
