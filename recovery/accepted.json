@@ -117,6 +117,7 @@
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
+    "decomp/experiments/delphi-unit-import-tables-20261121/proof.json": "decomp/experiments/delphi-unit-import-tables-20261121/verify.py",
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json": "decomp/experiments/delphi-unit-lifecycle-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
@@ -807,6 +808,7 @@
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
+    "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
@@ -25366,6 +25368,20 @@
       "va": 4460628
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
+        "recovered/project.json:set720"
+      ],
+      "ranges": [
+        [
+          4460720,
+          4460781
+        ]
+      ],
+      "va": 4460720
+    },
+    {
       "indexed_ranges": [
         [
           4471240,
@@ -26895,6 +26911,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
+        "recovered/project.json:set720"
+      ],
+      "ranges": [
+        [
+          4480940,
+          4480986
+        ]
+      ],
+      "va": 4480940
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-menu-toolwin-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set419"
       ],
@@ -28329,6 +28359,20 @@
         ]
       ],
       "va": 4493292
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
+        "recovered/project.json:set720"
+      ],
+      "ranges": [
+        [
+          4493348,
+          4493385
+        ]
+      ],
+      "va": 4493348
     },
     {
       "indexed_ranges": [],
@@ -52041,6 +52085,20 @@
       "va": 4709920
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
+        "recovered/project.json:set720"
+      ],
+      "ranges": [
+        [
+          4710012,
+          4710062
+        ]
+      ],
+      "va": 4710012
+    },
+    {
       "indexed_ranges": [
         [
           4710556,
@@ -55934,6 +55992,20 @@
         ]
       ],
       "va": 4743036
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
+        "recovered/project.json:set718"
+      ],
+      "ranges": [
+        [
+          4743400,
+          4743533
+        ]
+      ],
+      "va": 4743400
     },
     {
       "indexed_ranges": [
@@ -104359,6 +104431,20 @@
         ]
       ],
       "va": 5968704
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
+        "recovered/project.json:set719"
+      ],
+      "ranges": [
+        [
+          5968900,
+          5968937
+        ]
+      ],
+      "va": 5968900
     },
     {
       "indexed_ranges": [
@@ -256433,10 +256519,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 42.880125768285545,
-    "full_proved_bytes": 1475738,
+    "full_proved_bytes": 1476102,
     "indexed_bytes": 1285228,
-    "outside_index_bytes": 190510,
-    "unique_bodies": 13864,
+    "outside_index_bytes": 190874,
+    "unique_bodies": 13870,
     "unique_indexed_bodies": 12153
   }
 }
