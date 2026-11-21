@@ -4,9 +4,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'decomp/toolchain/c3'))
-from source_data import main
+import source_data
 
 if __name__ == '__main__':
     from project_manifest import ensure
     ensure(Path(__file__).resolve().parents[1] / 'decomp/recovered')
-    main()
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'decomp/experiments/fixed-map-bindings-127'))
+    import install as binder
+    from d7_switch_install import source_data_backend
+
+    source_data.backend = source_data_backend(source_data.backend, binder)
+    source_data.main()

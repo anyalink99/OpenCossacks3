@@ -104,6 +104,7 @@
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json": "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json": "decomp/experiments/delphi-synedit-insertion-closure-20261121/verify.py",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
+    "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
@@ -781,6 +782,7 @@
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+    "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
@@ -238948,6 +238950,33 @@
     {
       "indexed_ranges": [
         [
+          9124288,
+          9124470
+        ],
+        [
+          9124534,
+          9125757
+        ],
+        [
+          9125764,
+          9125799
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
+        "recovered/project.json:set689"
+      ],
+      "ranges": [
+        [
+          9124288,
+          9125813
+        ]
+      ],
+      "va": 9124288
+    },
+    {
+      "indexed_ranges": [
+        [
           9125816,
           9125966
         ],
@@ -238990,6 +239019,33 @@
         ]
       ],
       "va": 9125976
+    },
+    {
+      "indexed_ranges": [
+        [
+          9126472,
+          9126639
+        ],
+        [
+          9126699,
+          9128230
+        ],
+        [
+          9128237,
+          9128272
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
+        "recovered/project.json:set689"
+      ],
+      "ranges": [
+        [
+          9126472,
+          9128284
+        ]
+      ],
+      "va": 9126472
     },
     {
       "indexed_ranges": [],
@@ -239441,6 +239497,20 @@
         ]
       ],
       "va": 9132368
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
+        "recovered/project.json:set689"
+      ],
+      "ranges": [
+        [
+          9132488,
+          9141884
+        ]
+      ],
+      "va": 9132488
     },
     {
       "indexed_ranges": [],
@@ -240174,6 +240244,33 @@
         ]
       ],
       "va": 9149408
+    },
+    {
+      "indexed_ranges": [
+        [
+          9149604,
+          9150008
+        ],
+        [
+          9150040,
+          9150358
+        ],
+        [
+          9150365,
+          9150443
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
+        "recovered/project.json:set689"
+      ],
+      "ranges": [
+        [
+          9149604,
+          9150504
+        ]
+      ],
+      "va": 9149604
     },
     {
       "indexed_ranges": [
@@ -242636,6 +242733,33 @@
         ]
       ],
       "va": 9170632
+    },
+    {
+      "indexed_ranges": [
+        [
+          9170680,
+          9170717
+        ],
+        [
+          9170873,
+          9171231
+        ],
+        [
+          9171288,
+          9171461
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
+        "recovered/project.json:set688"
+      ],
+      "ranges": [
+        [
+          9170680,
+          9171461
+        ]
+      ],
+      "va": 9170680
     },
     {
       "indexed_ranges": [],
@@ -254427,11 +254551,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.122132962861386,
-    "full_proved_bytes": 1427502,
-    "indexed_bytes": 1262509,
-    "outside_index_bytes": 164993,
-    "unique_bodies": 13762,
-    "unique_indexed_bodies": 12094
+    "byte_percentage": 42.27363810522818,
+    "full_proved_bytes": 1441916,
+    "indexed_bytes": 1267050,
+    "outside_index_bytes": 174866,
+    "unique_bodies": 13767,
+    "unique_indexed_bodies": 12098
   }
 }

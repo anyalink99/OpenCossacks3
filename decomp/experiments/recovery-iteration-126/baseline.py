@@ -206,6 +206,12 @@ def main():
     added_inputs[native_inputs_script.relative_to(ROOT).as_posix()] = SHA(native_inputs_script.read_bytes())
     added_inputs[extension_file.relative_to(ROOT).as_posix()] = SHA(extension_bytes)
 
+    from d7_switch_install import extend_builder
+
+    for name in ('d7_switch_install.py', 'd7_switch_link.py'):
+        path = ROOT/'decomp/toolchain/c3'/name
+        added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
+
     def functions(ctx=None):
         compiler = compiler_for_build(backend, load_indexed_pe, cached_compile)
         # Manifest121 installs its JPEG cleanup adapter before calling baseline95.
@@ -223,7 +229,8 @@ def main():
                 return compile_synedit(project, settings, compile_cached, compile_fresh)
             return compile_cached(project, settings)
 
-        return build_function(compile_layer, lambda n, s, t: backend.assemble(n, s, t, ctx)), None
+        builder = build_function(compile_layer, lambda n, s, t: backend.assemble(n, s, t, ctx))
+        return extend_builder(builder, compile_layer), None
 
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--nonce', default='')
