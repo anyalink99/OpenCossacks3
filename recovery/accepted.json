@@ -290,6 +290,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json": "decomp/experiments/library-synedit-highlighter-ctor-20261121/verify.py",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
+    "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json": "decomp/experiments/library-sysutils-exit-chain-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
     "decomp/experiments/library-tnt-wide-assign-20261121/proof.json": "decomp/experiments/library-tnt-wide-assign-20261121/verify.py",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json": "decomp/experiments/library-toolbar-handle-20261121/verify.py",
@@ -1043,6 +1044,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
+    "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
     "decomp/experiments/library-tnt-wide-assign-20261121/proof.json",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json",
@@ -4208,6 +4210,25 @@
         ]
       ],
       "va": 4263568
+    },
+    {
+      "indexed_ranges": [
+        [
+          4263776,
+          4263846
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json",
+        "recovered/project.json:set741"
+      ],
+      "ranges": [
+        [
+          4263776,
+          4263846
+        ]
+      ],
+      "va": 4263776
     },
     {
       "indexed_ranges": [],
@@ -254277,11 +254298,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.797302734699514,
-    "full_proved_bytes": 1417180,
-    "indexed_bytes": 1252773,
+    "byte_percentage": 41.799638202650556,
+    "full_proved_bytes": 1417250,
+    "indexed_bytes": 1252843,
     "outside_index_bytes": 164407,
-    "unique_bodies": 13751,
-    "unique_indexed_bodies": 12066
+    "unique_bodies": 13752,
+    "unique_indexed_bodies": 12067
   }
 }

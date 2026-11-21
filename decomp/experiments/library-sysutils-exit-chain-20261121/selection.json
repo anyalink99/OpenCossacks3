@@ -1,0 +1,35 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          13283,
+          13288,
+          "constructor Exception.CreateHelp(const Msg: string;"
+        ]
+      ],
+      "native_name": "sysutils.Exception.CreateHelp",
+      "native_upper": 4263848,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c75f5e5b5dc20400",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 70
+      },
+      "size": 70,
+      "source": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "sysutils.exception.createhelp",
+      "va": 4263776
+    }
+  ],
+  "carrier": "fast-rtl-123",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-sysutils-exit-chain-20261121",
+  "receipt": "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json",
+  "separate_probe": {
+    "path": "pascal-library-sysutils-exit-chain-20261121/ExitChainProbe.dpr",
+    "sha256": "48013200c5a68bfa603eaf6d006584f93ba80c6a4f3d9328f42a51684a033a38"
+  }
+}

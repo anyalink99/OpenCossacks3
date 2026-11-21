@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 1 тел и 70 уникальных байтов. [library-sysutils-exit-chain-20261121](../decomp/experiments/library-sysutils-exit-chain-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 3 тел и 157 уникальных байтов. [library-delphi-wide-cleanup-20261121](../decomp/experiments/library-delphi-wide-cleanup-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 5 тел и 270 уникальных байтов. [library-delphi-web-actions-20261121](../decomp/experiments/library-delphi-web-actions-20261121/README.md).
