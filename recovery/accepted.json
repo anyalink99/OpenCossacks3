@@ -264,6 +264,7 @@
     "decomp/experiments/library-multimon-init-20261121/proof.json": "decomp/experiments/library-multimon-init-20261121/verify.py",
     "decomp/experiments/library-palette-stretch-20261121/proof.json": "decomp/experiments/library-palette-stretch-20261121/verify.py",
     "decomp/experiments/library-preview-math-20261121/proof.json": "decomp/experiments/library-preview-math-20261121/verify.py",
+    "decomp/experiments/library-record-copy-fast-vcl-109-20261121/proof.json": "decomp/experiments/library-record-copy-fast-vcl-109-20261121/verify.py",
     "decomp/experiments/library-record-copy-official-vcl-107-20261121/proof.json": "decomp/experiments/library-record-copy-official-vcl-107-20261121/verify.py",
     "decomp/experiments/library-registry-dependencies-20261121/proof.json": "decomp/experiments/library-registry-dependencies-20261121/verify.py",
     "decomp/experiments/library-retained-vcl-20261121/proof.json": "decomp/experiments/library-retained-vcl-20261121/verify.py",
@@ -992,6 +993,7 @@
     "decomp/experiments/library-multimon-init-20261121/proof.json",
     "decomp/experiments/library-palette-stretch-20261121/proof.json",
     "decomp/experiments/library-preview-math-20261121/proof.json",
+    "decomp/experiments/library-record-copy-fast-vcl-109-20261121/proof.json",
     "decomp/experiments/library-record-copy-official-vcl-107-20261121/proof.json",
     "decomp/experiments/library-registry-dependencies-20261121/proof.json",
     "decomp/experiments/library-retained-vcl-20261121/proof.json",
@@ -45101,6 +45103,29 @@
         ]
       ],
       "va": 4672984
+    },
+    {
+      "indexed_ranges": [
+        [
+          4673028,
+          4673296
+        ],
+        [
+          4673326,
+          4673352
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-record-copy-fast-vcl-109-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          4673028,
+          4673423
+        ]
+      ],
+      "va": 4673028
     },
     {
       "indexed_ranges": [
@@ -253572,11 +253597,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.74095122942369,
-    "full_proved_bytes": 1412234,
-    "indexed_bytes": 1251084,
-    "outside_index_bytes": 161150,
-    "unique_bodies": 13712,
-    "unique_indexed_bodies": 12045
+    "byte_percentage": 41.750760194818064,
+    "full_proved_bytes": 1412629,
+    "indexed_bytes": 1251378,
+    "outside_index_bytes": 161251,
+    "unique_bodies": 13713,
+    "unique_indexed_bodies": 12046
   }
 }
