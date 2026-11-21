@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Восстановить guarded lifecycle Controls и WinHelpViewer. Прирост 457 байт. [Доказательства](../decomp/experiments/delphi-vcl-bootstrap-frames-20261121/README.md).
+
 21 ноября 2026, локально. Восстановить VCL и Indy с типизированными косвенными вызовами. Прирост 476 байт. [Доказательства](../decomp/experiments/delphi-indirect-api-and-fetch-20261121/README.md).
 
 21 ноября 2026, локально. Восстановить жизненный цикл Graphics, Menus и Themes по Delphi RTTI. Прирост 638 байт. [Доказательства](../decomp/experiments/delphi-unit-managed-storage-20261121/README.md).
