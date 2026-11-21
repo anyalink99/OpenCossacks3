@@ -4189,3 +4189,5 @@ a merely scheduled checkpoint passed.
 21 ноября, 1 288 строк из одиннадцати Pascal-модулей, 31 053 физических байта. [Отчёт](../decomp/experiments/pascal-constant-storage-20261121/README.md).
 
 21 ноября, формы редактора и таблицы строк Windows. Добавлено 42 497 физических байт. [Проверка](../decomp/experiments/editor-resource-sources-20261121/README.md).
+
+21 ноября, разметка редактора AIX и отладчика скриптов без битовых карт. Добавлено 17 024 физических байт. [Проверка](../decomp/experiments/editor-form-layout-20261121/README.md).
