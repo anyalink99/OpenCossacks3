@@ -274,6 +274,7 @@
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json": "decomp/experiments/library-glscene-texture-matrix-20261121/verify.py",
+    "decomp/experiments/library-glscene-texture-paths-20261121/proof.json": "decomp/experiments/library-glscene-texture-paths-20261121/verify.py",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json": "decomp/experiments/library-glsound-library-access-20261121/verify.py",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
@@ -1044,6 +1045,7 @@
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json",
+    "decomp/experiments/library-glscene-texture-paths-20261121/proof.json",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
@@ -80636,6 +80638,34 @@
         ]
       ],
       "va": 5181140
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-texture-paths-20261121/proof.json",
+        "recovered/project.json:set758"
+      ],
+      "ranges": [
+        [
+          5181176,
+          5181341
+        ]
+      ],
+      "va": 5181176
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-texture-paths-20261121/proof.json",
+        "recovered/project.json:set758"
+      ],
+      "ranges": [
+        [
+          5181356,
+          5181508
+        ]
+      ],
+      "va": 5181356
     },
     {
       "indexed_ranges": [
@@ -254907,10 +254937,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.85392115059831,
-    "full_proved_bytes": 1420091,
+    "full_proved_bytes": 1420408,
     "indexed_bytes": 1254470,
-    "outside_index_bytes": 165621,
-    "unique_bodies": 13785,
+    "outside_index_bytes": 165938,
+    "unique_bodies": 13787,
     "unique_indexed_bodies": 12089
   }
 }
