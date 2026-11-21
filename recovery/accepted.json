@@ -96,6 +96,7 @@
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json": "decomp/experiments/delphi-indy-service-lookups-20261121/verify.py",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json": "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/verify.py",
+    "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json": "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/verify.py",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json": "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
@@ -803,6 +804,7 @@
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+    "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
@@ -18877,6 +18879,25 @@
       "va": 4408580
     },
     {
+      "indexed_ranges": [
+        [
+          4408748,
+          4408969
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
+        "recovered/project.json:set756"
+      ],
+      "ranges": [
+        [
+          4408748,
+          4409005
+        ]
+      ],
+      "va": 4408748
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-graphics-formats-and-stock-20261120/proof.json",
@@ -28724,6 +28745,25 @@
     {
       "indexed_ranges": [
         [
+          4494164,
+          4494857
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
+        "recovered/project.json:set756"
+      ],
+      "ranges": [
+        [
+          4494164,
+          4494896
+        ]
+      ],
+      "va": 4494164
+    },
+    {
+      "indexed_ranges": [
+        [
           4495032,
           4495056
         ]
@@ -36506,6 +36546,20 @@
         ]
       ],
       "va": 4565636
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
+        "recovered/project.json:set756"
+      ],
+      "ranges": [
+        [
+          4565728,
+          4566160
+        ]
+      ],
+      "va": 4565728
     },
     {
       "indexed_ranges": [],
@@ -61673,6 +61727,25 @@
     {
       "indexed_ranges": [
         [
+          4776016,
+          4776264
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
+        "recovered/project.json:set756"
+      ],
+      "ranges": [
+        [
+          4776016,
+          4776302
+        ]
+      ],
+      "va": 4776016
+    },
+    {
+      "indexed_ranges": [
+        [
           4776308,
           4776513
         ]
@@ -61944,6 +62017,29 @@
         ]
       ],
       "va": 4778988
+    },
+    {
+      "indexed_ranges": [
+        [
+          4779200,
+          4779431
+        ],
+        [
+          4779512,
+          4779519
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
+        "recovered/project.json:set756"
+      ],
+      "ranges": [
+        [
+          4779200,
+          4779519
+        ]
+      ],
+      "va": 4779200
     },
     {
       "indexed_ranges": [
@@ -257854,11 +257950,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.109135082799014,
-    "full_proved_bytes": 1488998,
-    "indexed_bytes": 1292092,
-    "outside_index_bytes": 196906,
-    "unique_bodies": 13945,
-    "unique_indexed_bodies": 12195
+    "byte_percentage": 43.15584444181982,
+    "full_proved_bytes": 1491024,
+    "indexed_bytes": 1293492,
+    "outside_index_bytes": 197532,
+    "unique_bodies": 13950,
+    "unique_indexed_bodies": 12199
   }
 }
