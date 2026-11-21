@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TOSWTextureExItem",
+        "compiled_class": "TGLTextureExItem",
+        "native_sha256": "f85a11fe2387226047fdc1a008c2a2261b2ebaae7f0d50c3d1833f53b3db9eb8",
+        "slot": 28,
+        "style": "vmt",
+        "vmt": 5145460,
+        "width": 100
+      },
+      "native_name": "OSWTexture.TOSWTextureExItem.Create",
+      "native_upper": 5170140,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "5f5e5b595dc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "implicit_es_rep_movsd": {
+          "145": 16
+        },
+        "size": 178
+      },
+      "size": 178,
+      "source": "pascal-glscene-scene/1000714-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tgltextureexitem.create",
+      "va": 5169960
+    }
+  ],
+  "carrier": "fast-script-98ae",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [],
+  "gl_aliases": true,
+  "module": "library-glscene-texture-exitem-20261121",
+  "receipt": "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
+  "retarget_donors": [],
+  "texture_exitem": true
+}

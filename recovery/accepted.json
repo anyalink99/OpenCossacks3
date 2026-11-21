@@ -270,6 +270,7 @@
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
+    "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json": "decomp/experiments/library-glsound-library-access-20261121/verify.py",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
@@ -1033,6 +1034,7 @@
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
+    "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
@@ -79288,6 +79290,20 @@
         ]
       ],
       "va": 5167472
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
+        "recovered/project.json:set751"
+      ],
+      "ranges": [
+        [
+          5169960,
+          5170138
+        ]
+      ],
+      "va": 5169960
     },
     {
       "indexed_ranges": [],
@@ -254676,10 +254692,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.83293530286682,
-    "full_proved_bytes": 1418521,
+    "full_proved_bytes": 1418699,
     "indexed_bytes": 1253841,
-    "outside_index_bytes": 164680,
-    "unique_bodies": 13772,
+    "outside_index_bytes": 164858,
+    "unique_bodies": 13773,
     "unique_indexed_bodies": 12082
   }
 }
