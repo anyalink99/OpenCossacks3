@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Редактируемый System Delphi, преобразования и выделение памяти. Прирост 587 байт. [Доказательства](../decomp/experiments/delphi-system-editable-runtime-20261121/README.md).
+
 21 ноября 2026, локально. Чтение векторного списка и проверка нулевого вектора. Прирост 87 байт. [Доказательства](../decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/README.md).
 
 21 ноября 2026, локально. Векторные списки GLScene и проверки Win32 Common Controls. Прирост 516 байт. [Доказательства](../decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/README.md).

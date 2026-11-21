@@ -132,6 +132,7 @@
     "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json": "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/verify.py",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
+    "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json": "decomp/experiments/delphi-system-editable-runtime-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "decomp/experiments/delphi-sysutils-bootstrap-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json": "decomp/experiments/delphi-sysutils-shutdown-20261121/verify.py",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
@@ -857,6 +858,7 @@
     "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
+    "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
@@ -1459,6 +1461,82 @@
     {
       "indexed_ranges": [
         [
+          4199520,
+          4199554
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          4199520,
+          4199554
+        ]
+      ],
+      "va": 4199520
+    },
+    {
+      "indexed_ranges": [
+        [
+          4203336,
+          4203379
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          4203336,
+          4203379
+        ]
+      ],
+      "va": 4203336
+    },
+    {
+      "indexed_ranges": [
+        [
+          4203380,
+          4203429
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          4203380,
+          4203429
+        ]
+      ],
+      "va": 4203380
+    },
+    {
+      "indexed_ranges": [
+        [
+          4211632,
+          4211679
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          4211632,
+          4211679
+        ]
+      ],
+      "va": 4211632
+    },
+    {
+      "indexed_ranges": [
+        [
           4212264,
           4212406
         ]
@@ -1474,6 +1552,39 @@
         ]
       ],
       "va": 4212264
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          4214296,
+          4214456
+        ]
+      ],
+      "va": 4214296
+    },
+    {
+      "indexed_ranges": [
+        [
+          4217776,
+          4217914
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          4217776,
+          4217914
+        ]
+      ],
+      "va": 4217776
     },
     {
       "indexed_ranges": [
@@ -1531,6 +1642,25 @@
         ]
       ],
       "va": 4225680
+    },
+    {
+      "indexed_ranges": [
+        [
+          4225848,
+          4225950
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          4225848,
+          4225964
+        ]
+      ],
+      "va": 4225848
     },
     {
       "indexed_ranges": [
@@ -258897,11 +259027,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.419618864975924,
-    "full_proved_bytes": 1505745,
-    "indexed_bytes": 1301398,
-    "outside_index_bytes": 204347,
-    "unique_bodies": 14001,
-    "unique_indexed_bodies": 12234
+    "byte_percentage": 43.43339812588706,
+    "full_proved_bytes": 1506332,
+    "indexed_bytes": 1301811,
+    "outside_index_bytes": 204521,
+    "unique_bodies": 14008,
+    "unique_indexed_bodies": 12240
   }
 }
