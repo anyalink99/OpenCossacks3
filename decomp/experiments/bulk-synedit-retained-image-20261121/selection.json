@@ -1,0 +1,61 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          846,
+          864,
+          "constructor TSynGlyph.Create(aModule: THandle;"
+        ]
+      ],
+      "native_name": "SynEditMiscClasses.TSynGlyph.Create",
+      "native_upper": 9062636,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "5e5b59595dc20800",
+        "frames": 0,
+        "size": 161
+      },
+      "size": 161,
+      "source": "pascal-synedit78/upstream/SynEditMiscClasses.pas",
+      "symbol": "syneditmiscclasses.tsynglyph.create",
+      "va": 9062472
+    },
+    {
+      "declarations": [
+        [
+          1117,
+          1125,
+          "constructor TSynInternalImage.Create(aModule: THandle;"
+        ]
+      ],
+      "native_name": "SynEditMiscClasses.TSynInternalImage.Create",
+      "native_upper": 9064472,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "5e5b59595dc20800",
+        "frames": 0,
+        "size": 126
+      },
+      "size": 126,
+      "source": "pascal-synedit78/upstream/SynEditMiscClasses.pas",
+      "symbol": "syneditmiscclasses.tsyninternalimage.create",
+      "va": 9064344
+    }
+  ],
+  "carrier": "synedit-scroll-hint-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/bulk-fenced-synedit78-20261121/proof.json",
+    "experiments/fast-synedit-126/proof.json",
+    "experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+    "experiments/synedit-buffer-io-20261121/proof.json",
+    "experiments/synedit-highlighter-construction-20261121/proof.json",
+    "experiments/synedit-internal-bitmap-20261121/proof.json",
+    "experiments/ui-synedit-20261116c/proof.json"
+  ],
+  "module": "bulk-synedit-retained-image-20261121",
+  "receipt": "decomp/experiments/bulk-synedit-retained-image-20261121/proof.json"
+}
