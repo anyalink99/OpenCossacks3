@@ -74,7 +74,11 @@ def verify(work, install):
     proof_path=HERE/'proof.json'
     proof_ref=proof_path.relative_to(ROOT).as_posix()
     pin_path=HERE/'inputs-sha256.json'
-    layer_names={f"{HERE.name}-{row['serial']:02}" for row in config['carriers'].values()}
+    def layer_name(selection, kind):
+        root=f"{HERE.name}-{selection['serial']:02}"
+        return root if kind in ('ordinary','finally') else root+'-'+kind
+
+    layer_names={layer_name(row,c['profile']) for row in config['carriers'].values() for c in row['candidates']}
     present=[row for row in layers if row.get('module') in layer_names]
     if install:
         require(not present and not proof_path.exists() and not pin_path.exists(),'Batch already installed')
@@ -148,7 +152,7 @@ def verify(work, install):
         runtime_evidence[slug]=abi
         sources={Path(row['path']).stem.lower():directory/row['path'] for row in settings['sources']}
         additional,additional_owners=drag.facts(v,helper,compiled,native,mapped,candidates,sources)
-        records=[]
+        records=defaultdict(list)
         for r in candidates:
             label=r['symbol']
             va,ca,size=r['va'],r['compiled_va'],r['size']
@@ -168,7 +172,8 @@ def verify(work, install):
             require(all(va<=q['start']<q['end']<=va+size for q in chunks),'Incomplete historical body ownership')
             covered=sum(q['end']-q['start'] for q in chunks)
             unit,name=label.split('.',1)
-            records.append(dict(va=va,size=size,unit=unit,name=name,map_symbol=label,indexed_bytes=covered,
+            group=r['profile'] if r['profile'] in ('frame_stack','guarded_switch') else 'ordinary'
+            records[group].append(dict(va=va,size=size,unit=unit,name=name,map_symbol=label,indexed_bytes=covered,
                                 file_offset=native.get_offset_from_rva(va-manifest['image_base']),
                                 instructions=len(r['ins']),baseline_sha256=receipt['native_sha256'],link_proof=receipt))
             rows.append(dict(va=va,size=size,compiled_va=ca,symbol=label,code=r['code'].hex(),native=r['raw'].hex(),
@@ -176,9 +181,9 @@ def verify(work, install):
                              source=r['source'],indexed_bytes=covered,outside_index_bytes=size-covered,native_chunks=chunks,
                              profile=kind,patches=receipt['patches'],graph=r['graph'],native_graph=r['native_graph'],
                              ownership=owner,bindings=proofs,status='full_pascal_exact'))
-        settings.update(module=f"{HERE.name}-{selection['serial']:02}",
-                        claim='Complete Delphi 7 bodies with full CFG and fixed-slot replay.', functions=records)
-        additions.append(settings)
+        for kind,functions in records.items():
+            additions.append(dict(settings,module=layer_name(selection,kind),
+                                  claim='Complete Delphi 7 bodies with full CFG and fixed-slot replay.',functions=functions))
         inputs.update(v.D/'recovered'/r['path'] for r in settings['sources'])
     full=sum(q['size'] for q in rows)
     indexed_size=sum(q['indexed_bytes'] for q in rows)
