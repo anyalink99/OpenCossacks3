@@ -1,0 +1,179 @@
+{
+  "base": "03e8ab9290776eba2a3ad85e313d6d0fce665d70",
+  "carriers": {
+    "pascal-delphi-wide-and-math": {
+      "allowed_parents": [],
+      "candidates": [
+        {
+          "declaration": "function Min(const A, B: Int64): Int64;",
+          "label": "math.min",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 64,
+          "va": 4877520
+        }
+      ],
+      "folder": "p3",
+      "seed": "delphi-wide-strings-and-math-20261121-01",
+      "serial": 3
+    },
+    "pascal-fast-vcl-109": {
+      "allowed_parents": [
+        4691648,
+        4691904,
+        4806312,
+        4810628
+      ],
+      "candidates": [
+        {
+          "declaration": "function TraverseClients(Container: TWinControl): Boolean;",
+          "label": "forms.traverseclients",
+          "parent": "procedure TCustomForm.CMActionExecute(var Message: TMessage);",
+          "profile": "ordinary",
+          "size": 123,
+          "va": 4691524
+        },
+        {
+          "declaration": "function TraverseClients(Container: TWinControl): Boolean;",
+          "label": "forms.traverseclients",
+          "parent": "procedure TCustomForm.CMActionUpdate(var Message: TMessage);",
+          "profile": "ordinary",
+          "size": 123,
+          "va": 4691780
+        }
+      ],
+      "folder": "p1",
+      "seed": "fast-vcl-109",
+      "serial": 1
+    },
+    "pascal-syn79o": {
+      "allowed_parents": [
+        9046536,
+        9056464,
+        9056556,
+        9079480,
+        9079736,
+        9091588,
+        9112332,
+        9120024,
+        9122512,
+        9150504,
+        9162560,
+        9163016,
+        9177440,
+        9177784
+      ],
+      "candidates": [
+        {
+          "declaration": "function TheFontsInfoManager.CreateFontsInfo(ABaseFont: TFont; const LF: TLogFont): PheSharedFontsInfo;",
+          "label": "syntextdrawer.thefontsinfomanager.createfontsinfo",
+          "parent": null,
+          "profile": "frame_stack",
+          "size": 216,
+          "va": 9046088
+        },
+        {
+          "declaration": "function ConvertTabs1Ex(const Line: AnsiString; TabWidth: integer; var HasTabs: boolean): AnsiString;",
+          "label": "syneditmiscprocs.converttabs1ex",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 79,
+          "va": 9055932
+        },
+        {
+          "declaration": "procedure TSynEditKbdHandler.ExecuteMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);",
+          "label": "syneditkbdhandler.tsyneditkbdhandler.executemousedown",
+          "parent": null,
+          "profile": "finally",
+          "size": 150,
+          "va": 9079176
+        }
+      ],
+      "folder": "p2",
+      "seed": "delphi-synedit-stable-constructors-and-helpers-20261121-01-frame_stack",
+      "serial": 2
+    }
+  },
+  "checked_sync_intervals": [
+    [
+      4691524,
+      4691647
+    ],
+    [
+      4691780,
+      4691903
+    ],
+    [
+      9046088,
+      9046304
+    ],
+    [
+      9055932,
+      9056011
+    ],
+    [
+      9079176,
+      9079326
+    ],
+    [
+      4877520,
+      4877584
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "6c3f88ecf73ac0bae5babd32f965f16f8e50cbe8fcde6039bb20656b85779e18",
+  "manifest_sha256": "6e6d218143eddd25f9d42dc3a95107ad87918bd4de57895e47ace1e56958414c",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}

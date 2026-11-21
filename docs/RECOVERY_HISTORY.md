@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Вложенные процедуры Forms, колбэки SynEdit и минимум Int64. Прирост 755 байт. [Доказательства](../decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/README.md).
+
 21 ноября 2026, локально. Управляемый жизненный цикл ComCtrls и TNT. Прирост 447 байт. [Доказательства](../decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/README.md).
 
 21 ноября 2026, локально. Финализатор SysUtils и типизированная очистка RTL. Прирост 382 байт. [Доказательства](../decomp/experiments/delphi-sysutils-shutdown-20261121/README.md).

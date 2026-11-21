@@ -96,6 +96,7 @@
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json": "decomp/experiments/delphi-indy-service-lookups-20261121/verify.py",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json": "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/verify.py",
+    "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json": "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
     "decomp/experiments/delphi-menu-shortcut-nested-20261121/proof.json": "decomp/experiments/delphi-menu-shortcut-nested-20261121/verify.py",
@@ -802,6 +803,7 @@
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+    "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
     "decomp/experiments/delphi-menu-shortcut-nested-20261121/proof.json",
@@ -49873,6 +49875,25 @@
     {
       "indexed_ranges": [
         [
+          4691524,
+          4691647
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+        "recovered/project.json:set753"
+      ],
+      "ranges": [
+        [
+          4691524,
+          4691647
+        ]
+      ],
+      "va": 4691524
+    },
+    {
+      "indexed_ranges": [
+        [
           4691648,
           4691730
         ]
@@ -49907,6 +49928,25 @@
         ]
       ],
       "va": 4691732
+    },
+    {
+      "indexed_ranges": [
+        [
+          4691780,
+          4691903
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+        "recovered/project.json:set753"
+      ],
+      "ranges": [
+        [
+          4691780,
+          4691903
+        ]
+      ],
+      "va": 4691780
     },
     {
       "indexed_ranges": [
@@ -70315,6 +70355,25 @@
         ]
       ],
       "va": 4877404
+    },
+    {
+      "indexed_ranges": [
+        [
+          4877520,
+          4877584
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+        "recovered/project.json:set752"
+      ],
+      "ranges": [
+        [
+          4877520,
+          4877584
+        ]
+      ],
+      "va": 4877520
     },
     {
       "indexed_ranges": [
@@ -234574,6 +234633,29 @@
     {
       "indexed_ranges": [
         [
+          9046088,
+          9046256
+        ],
+        [
+          9046295,
+          9046304
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+        "recovered/project.json:set754"
+      ],
+      "ranges": [
+        [
+          9046088,
+          9046304
+        ]
+      ],
+      "va": 9046088
+    },
+    {
+      "indexed_ranges": [
+        [
           9046304,
           9046321
         ]
@@ -236321,6 +236403,20 @@
         ]
       ],
       "va": 9055896
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+        "recovered/project.json:set755"
+      ],
+      "ranges": [
+        [
+          9055932,
+          9056011
+        ]
+      ],
+      "va": 9055932
     },
     {
       "indexed_ranges": [
@@ -239116,6 +239212,29 @@
         ]
       ],
       "va": 9079016
+    },
+    {
+      "indexed_ranges": [
+        [
+          9079176,
+          9079310
+        ],
+        [
+          9079317,
+          9079326
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+        "recovered/project.json:set755"
+      ],
+      "ranges": [
+        [
+          9079176,
+          9079326
+        ]
+      ],
+      "va": 9079176
     },
     {
       "indexed_ranges": [
@@ -257735,11 +257854,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.088115871239644,
-    "full_proved_bytes": 1488243,
-    "indexed_bytes": 1291462,
-    "outside_index_bytes": 196781,
-    "unique_bodies": 13939,
-    "unique_indexed_bodies": 12190
+    "byte_percentage": 43.109135082799014,
+    "full_proved_bytes": 1488998,
+    "indexed_bytes": 1292092,
+    "outside_index_bytes": 196906,
+    "unique_bodies": 13945,
+    "unique_indexed_bodies": 12195
   }
 }
