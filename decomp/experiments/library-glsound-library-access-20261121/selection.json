@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "native_name": "OSWSound.TOSWSoundLibrary.Create",
+      "native_upper": 5328368,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 82
+      },
+      "size": 82,
+      "source": "pascal-glscene-sound-159/GLSound.pas",
+      "symbol": "glsound.tglsoundlibrary.create",
+      "va": 5328284
+    },
+    {
+      "compiled_sha256": "faf547d832bbfa797e3931e07f5dabcdb93c114438dc1c8939ae365998d06182",
+      "compiled_va": 4669440,
+      "native_name": "OSWSound.sub_00514928",
+      "native_sha256": "6a81ea5d5f93325c608d0e18e3d2ce161d3049a2102ae7c68576629567a6bd97",
+      "native_upper": 5327228,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c55d5f5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 84
+      },
+      "size": 84,
+      "sound_lookup_owner": "decomp/experiments/xsound-controls-20261120/proof.json",
+      "source": "pascal-glscene-sound-159/GLSound.pas",
+      "symbol": "glsound.getsoundlibrarybyname",
+      "va": 5327144
+    }
+  ],
+  "carrier": "fast-sound-159",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/glscene-datafile-lifetime-20261120/proof.json"
+  ],
+  "gl_aliases": true,
+  "module": "library-glsound-library-access-20261121",
+  "receipt": "decomp/experiments/library-glsound-library-access-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/glscene-datafile-lifetime-20261120/proof.json"
+  ],
+  "wide_layout": "sound"
+}
