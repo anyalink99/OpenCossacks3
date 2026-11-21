@@ -264,6 +264,7 @@
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json": "decomp/experiments/library-gl-material-unique-name-20261121/verify.py",
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-ctors-20261121/verify.py",
     "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-lifetime-20261121/verify.py",
+    "decomp/experiments/library-glscene-binary-reader-20261121/proof.json": "decomp/experiments/library-glscene-binary-reader-20261121/verify.py",
     "decomp/experiments/library-glscene-cadencer-subscription-20261121/proof.json": "decomp/experiments/library-glscene-cadencer-subscription-20261121/verify.py",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
@@ -1030,6 +1031,7 @@
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json",
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json",
     "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json",
+    "decomp/experiments/library-glscene-binary-reader-20261121/proof.json",
     "decomp/experiments/library-glscene-cadencer-subscription-20261121/proof.json",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
@@ -232170,6 +232172,39 @@
       "va": 9037544
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-binary-reader-20261121/proof.json",
+        "recovered/project.json:set754"
+      ],
+      "ranges": [
+        [
+          9037584,
+          9037792
+        ]
+      ],
+      "va": 9037584
+    },
+    {
+      "indexed_ranges": [
+        [
+          9037792,
+          9037980
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-binary-reader-20261121/proof.json",
+        "recovered/project.json:set754"
+      ],
+      "ranges": [
+        [
+          9037792,
+          9037994
+        ]
+      ],
+      "va": 9037792
+    },
+    {
       "indexed_ranges": [
         [
           9037996,
@@ -254747,11 +254782,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.84134298749056,
-    "full_proved_bytes": 1418998,
-    "indexed_bytes": 1254093,
-    "outside_index_bytes": 164905,
-    "unique_bodies": 13776,
-    "unique_indexed_bodies": 12084
+    "byte_percentage": 41.8476153871305,
+    "full_proved_bytes": 1419408,
+    "indexed_bytes": 1254281,
+    "outside_index_bytes": 165127,
+    "unique_bodies": 13778,
+    "unique_indexed_bodies": 12085
   }
 }

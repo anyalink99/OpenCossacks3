@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 414 586 / 5 768 048 байт всего EXE (24,524518520%)**. В ledger 13 778 тел и 1 419 408 доказанных байтов Pascal, из них 165 127 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-binary-reader-20261121](decomp/experiments/library-glscene-binary-reader-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 414 176 / 5 768 048 байт всего EXE (24,517410396%)**. В ledger 13 776 тел и 1 418 998 доказанных байтов Pascal, из них 164 905 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-indy-winsock-exception-20261121](decomp/experiments/library-indy-winsock-exception-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 413 975 / 5 768 048 байт всего EXE (24,513925682%)**. В ledger 13 775 тел и 1 418 797 доказанных байтов Pascal, из них 164 864 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-texture-matrix-20261121](decomp/experiments/library-glscene-texture-matrix-20261121/README.md).

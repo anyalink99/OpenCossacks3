@@ -1,0 +1,132 @@
+{
+  "call_tree": [
+    {
+      "bodies": [
+        {
+          "compiled_sha256": "5a268312e18acbfd3d8f7486300d841da5ec50ba69ee56617715de0c5477e608",
+          "native_names": [
+            "OSWPersistentClasses.sub_0089E710",
+            "TBinaryReader.vmt[20]",
+            "TBinaryReader.vmt[5]"
+          ],
+          "native_sha256": "d7fb9f2e657df6421bd46f8182bf16cff6f0bb0e8d98eba2581d0c7c2bd5bd87",
+          "native_upper": 9037792,
+          "profile": {
+            "constructor": false,
+            "epilogue": "5e5b8be55dc3",
+            "expanded_finally": true,
+            "frames": 1,
+            "size": 208
+          },
+          "size": 208,
+          "source": "pascal-glscene-scene/1000714-GLScene/PersistentClasses.pas",
+          "symbol": "persistentclasses.tbinaryreader.readstring",
+          "va": 9037584
+        },
+        {
+          "compiled_sha256": "f1fa1bfbecb6dac699c4615a4dcbacbe989f4eaeab288fb2573f7e3e02f4ce1e",
+          "native_names": [
+            "OSWPersistentClasses.sub_0089E7E0"
+          ],
+          "native_sha256": "905c9ec1230129eae66fcf153314a544dde4b7cc8012b593804a2c065798a904",
+          "native_upper": 9037996,
+          "profile": {
+            "constructor": false,
+            "epilogue": "5e5b8be55dc3",
+            "expanded_finally": true,
+            "frames": 1,
+            "size": 202
+          },
+          "size": 202,
+          "source": "pascal-glscene-scene/1000714-GLScene/PersistentClasses.pas",
+          "symbol": "persistentclasses.tbinaryreader.readwidestring",
+          "va": 9037792
+        }
+      ],
+      "edges": [
+        {
+          "child": 9037792,
+          "offset": 78,
+          "parent": 9037584
+        }
+      ],
+      "root": {
+        "declarations": [
+          [
+            1452,
+            1476,
+            "function TBinaryReader.ReadString : String;"
+          ]
+        ],
+        "dispatch": {
+          "class": "TBinaryReader",
+          "native_sha256": "d7fb9f2e657df6421bd46f8182bf16cff6f0bb0e8d98eba2581d0c7c2bd5bd87",
+          "slot": 20,
+          "style": "vmt",
+          "vmt": 9032472,
+          "width": 8
+        },
+        "native_name": "OSWPersistentClasses.sub_0089E710",
+        "size": 208,
+        "source": "pascal-glscene-scene/1000714-GLScene/PersistentClasses.pas",
+        "symbol": "persistentclasses.tbinaryreader.readstring",
+        "va": 9037584
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "native_name": "OSWPersistentClasses.sub_0089E7E0",
+      "native_upper": 9037996,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 202
+      },
+      "size": 202,
+      "source": "pascal-glscene-scene/1000714-GLScene/PersistentClasses.pas",
+      "symbol": "persistentclasses.tbinaryreader.readwidestring",
+      "tree_owner": true,
+      "va": 9037792
+    },
+    {
+      "declarations": [
+        [
+          1452,
+          1476,
+          "function TBinaryReader.ReadString : String;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TBinaryReader",
+        "native_sha256": "d7fb9f2e657df6421bd46f8182bf16cff6f0bb0e8d98eba2581d0c7c2bd5bd87",
+        "slot": 20,
+        "style": "vmt",
+        "vmt": 9032472,
+        "width": 8
+      },
+      "native_name": "OSWPersistentClasses.sub_0089E710",
+      "native_upper": 9037792,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 208
+      },
+      "size": 208,
+      "source": "pascal-glscene-scene/1000714-GLScene/PersistentClasses.pas",
+      "symbol": "persistentclasses.tbinaryreader.readstring",
+      "va": 9037584
+    }
+  ],
+  "carrier": "fast-script-98ae",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-glscene-binary-reader-20261121",
+  "persistent_reader": true,
+  "receipt": "decomp/experiments/library-glscene-binary-reader-20261121/proof.json"
+}
