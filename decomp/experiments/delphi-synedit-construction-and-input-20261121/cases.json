@@ -1,0 +1,817 @@
+{
+  "base": "e8092175dafe5215cd3ea7fcfc61e2ec3df484c1",
+  "carriers": {
+    "pascal-synedit79": {
+      "address_witnesses": [
+        {
+          "compiled": 4581172,
+          "native": 9076276,
+          "witness": {
+            "archive": "decomp/experiments/fast-synedit-126/proof.json",
+            "kind": "fresh_exact_accepted_alias",
+            "native_sha256": "3c736eb39885a617989f84dc5bb24c1af01e9e69e4e4a98bb74a9b3129e8ce64",
+            "source_bytes": 100,
+            "symbol": "SynEditKeyCmds.TSynEditKeyStrokes.FindShortcut2",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4218080,
+          "native": 4225760,
+          "witness": {
+            "kind": "keyboard_resource_loader_abi",
+            "normalization": "0ef64e0265d9a82843b3d0eb43a75d4f1e8fa1a66ba7e370ad1d8d5e76f09962",
+            "symbol": "System.LoadResString",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4576932,
+          "native": 9072036,
+          "witness": {
+            "kind": "typed_keyboard_exception_vmt",
+            "symbol": "ESynKeyError",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4580164,
+          "native": 9075268,
+          "witness": {
+            "archive": "decomp/experiments/synedit-78/proof.json",
+            "kind": "fresh_exact_accepted_alias",
+            "native_sha256": "c9f52be036f75ed9f65f8de8133d04bd97bd6d97258f7b08197902c7413d36de",
+            "source_bytes": 11,
+            "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetKey",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4580176,
+          "native": 9075280,
+          "witness": {
+            "archive": "decomp/experiments/synedit-78/proof.json",
+            "kind": "fresh_exact_accepted_alias",
+            "native_sha256": "a4d82f1d0a910e312afa5950dc5bec3103de80be54246d96e7c7ce6f394ea40d",
+            "source_bytes": 24,
+            "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetShift",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4580392,
+          "native": 9075496,
+          "witness": {
+            "archive": "decomp/experiments/synedit-78/proof.json",
+            "kind": "fresh_exact_accepted_alias",
+            "native_sha256": "4e3b7b4acf8e47a1c90a4467bad120a424c46d4c5f8ecbcdfc5b1fd7efd6df4f",
+            "source_bytes": 11,
+            "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetKey2",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4580404,
+          "native": 9075508,
+          "witness": {
+            "archive": "decomp/experiments/synedit-78/proof.json",
+            "kind": "fresh_exact_accepted_alias",
+            "native_sha256": "b1ec590e4e320db1e91428bf0f51fa2649b0c4ac4f383ea75aa7012b6cb93e0a",
+            "source_bytes": 24,
+            "symbol": "SynEditKeyCmds.TSynEditKeyStroke.SetShift2",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4570164,
+          "native": 9065268,
+          "witness": {
+            "compiled_cell": 4570164,
+            "compiled_class": {
+              "header_sha256": "26b992c5dfe3602f14bdcc47e298f3e755db3374a8913bc5ec2e95baccdc3b5a",
+              "instance_size": 96,
+              "name": "TSynEditStringList",
+              "vmt": 4570240
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9065268,
+            "native_class": {
+              "header_sha256": "a4fbbc14937c5674145061de322cca95c3f8b18b019973d8774f9226adc8463c",
+              "instance_size": 96,
+              "name": "TSynEditStringList",
+              "vmt": 9065344
+            },
+            "native_unit": "SynEditTextBuffer",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4602240,
+          "native": 9097344,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 84,
+                "property_name": "OnChanging"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.lineschanging",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4626480,
+          "native": 9121648,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 94,
+                "property_name": "OnCleared"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.listcleared",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4626608,
+          "native": 9121776,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 104,
+                "property_name": "OnDeleted"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.listdeleted",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4626716,
+          "native": 9121884,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 114,
+                "property_name": "OnInserted"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.listinserted",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4626884,
+          "native": 9122052,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 124,
+                "property_name": "OnPutted"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.listputted",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4335448,
+          "native": 4390624,
+          "witness": {
+            "compiled_cell": 4335448,
+            "compiled_class": {
+              "header_sha256": "464d925a446bba873270511381b74a227c7cb3207575e2031f3e49f98f92f1b9",
+              "instance_size": 36,
+              "name": "TFont",
+              "vmt": 4335524
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4390624,
+            "native_class": {
+              "header_sha256": "0b534d2263acc71ef977982a0b3b8d3d993909b70c0eb73367454d3d4b1f8ecb",
+              "instance_size": 36,
+              "name": "TFont",
+              "vmt": 4390700
+            },
+            "native_unit": "Graphics",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4570716,
+          "native": 9065820,
+          "witness": {
+            "compiled_cell": 4570716,
+            "compiled_class": {
+              "header_sha256": "0b598d86683bfccd8c1eb97709ede5f360c2b653f87c953f83bf93113c2249f5",
+              "instance_size": 48,
+              "name": "TSynEditUndoList",
+              "vmt": 4570792
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9065820,
+            "native_class": {
+              "header_sha256": "2212fc833c19c0b8e9f7a58d80b702f76659d4f2c7b27a25ae8c0372734b02a4",
+              "instance_size": 48,
+              "name": "TSynEditUndoList",
+              "vmt": 9065896
+            },
+            "native_unit": "SynEditTextBuffer",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4661660,
+          "native": 9158492,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 172,
+                "property_name": "fUndoList.OnAddedUndo"
+              },
+              {
+                "offset": 208,
+                "property_name": "fRedoList.OnAddedUndo"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.undoredoadded",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4562748,
+          "native": 9057852,
+          "witness": {
+            "compiled_cell": 4562748,
+            "compiled_class": {
+              "header_sha256": "ce592a24554d19e01c9eee14b9c74ae20f2da114a4af6e16727610b64ce5c369",
+              "instance_size": 24,
+              "name": "TSynSelectedColor",
+              "vmt": 4562824
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9057852,
+            "native_class": {
+              "header_sha256": "c1277f24fa5ed72c96a3783da82eabcccef5b5240424da72149cd05827a23539",
+              "instance_size": 24,
+              "name": "TSynSelectedColor",
+              "vmt": 9057928
+            },
+            "native_unit": "SynEditMiscClasses",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4649464,
+          "native": 9144796,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 261,
+                "property_name": "fSelectedColor.OnChange"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.selectedcolorschanged",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4564036,
+          "native": 9059140,
+          "witness": {
+            "compiled_cell": 4564036,
+            "compiled_class": {
+              "header_sha256": "34b1dd75ef6fcc4046ccc64ce31cee7a51400435df657cc28308f67317083864",
+              "instance_size": 32,
+              "name": "TSynBookMarkOpt",
+              "vmt": 4564112
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9059140,
+            "native_class": {
+              "header_sha256": "a465511fe686ece702558c072c0be42decb67ce75b2301365d9565c868d34d2f",
+              "instance_size": 32,
+              "name": "TSynBookMarkOpt",
+              "vmt": 9059216
+            },
+            "native_unit": "SynEditMiscClasses",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4650056,
+          "native": 9146888,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 293,
+                "property_name": "fBookMarkOpt.OnChange"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.bookmarkoptionschanged",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4563108,
+          "native": 9058212,
+          "witness": {
+            "compiled_cell": 4563108,
+            "compiled_class": {
+              "header_sha256": "6288585e8767d1965e5df55799fb5abd1f8d2db3738fd256e85a17b77ec5b559",
+              "instance_size": 84,
+              "name": "TSynGutter",
+              "vmt": 4563184
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9058212,
+            "native_class": {
+              "header_sha256": "ea671a72e8003bc907d8ee2d2e67c852b89ad9da4e94e9d9c26d459f92160dc9",
+              "instance_size": 84,
+              "name": "TSynGutter",
+              "vmt": 9058288
+            },
+            "native_unit": "SynEditMiscClasses",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4648900,
+          "native": 9144232,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 333,
+                "property_name": "fGutter.OnChange"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.gutterchanged",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4597528,
+          "native": 9092632,
+          "witness": {
+            "data": "53796e456469745772617070656400",
+            "kind": "editor_local_constant",
+            "offset": 347,
+            "symbol": "TSynGlyph.Create(HINSTANCE, 'SynEditWrapped', clLime)",
+            "width": 15
+          }
+        },
+        {
+          "compiled": 4691552,
+          "native": 9426536,
+          "witness": {
+            "kind": "editor_resource_module",
+            "symbol": "SysInit.HInstance",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4564464,
+          "native": 9059568,
+          "witness": {
+            "compiled_cell": 4564464,
+            "compiled_class": {
+              "header_sha256": "1db9995136d0861b6743f75a1f5d9f97e5451991244de102c7ec312edd849aea",
+              "instance_size": 32,
+              "name": "TSynGlyph",
+              "vmt": 4564540
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9059568,
+            "native_class": {
+              "header_sha256": "1d8f7d73ff976c07fbb0cb07e5e685b40f00d2f65ed0fe77543477249fe7df58",
+              "instance_size": 32,
+              "name": "TSynGlyph",
+              "vmt": 9059644
+            },
+            "native_unit": "SynEditMiscClasses",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4665008,
+          "native": 9162548,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 388,
+                "property_name": "fWordWrapGlyph.OnChange"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.wordwrapglyphchange",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4597544,
+          "native": 9092648,
+          "witness": {
+            "data": "60000200",
+            "kind": "editor_local_constant",
+            "offset": 412,
+            "symbol": "ControlStyle + [csOpaque, csSetCaption, csNeedsBorderPaint]",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4597556,
+          "native": 9092660,
+          "witness": {
+            "data": "ffffffff0b000000436f7572696572204e657700",
+            "kind": "editor_local_constant",
+            "offset": 473,
+            "symbol": "fFontDummy.Name := 'Courier New'",
+            "width": 12
+          }
+        },
+        {
+          "compiled": 4597568,
+          "native": 9092672,
+          "witness": {
+            "data": "01",
+            "kind": "editor_local_constant",
+            "offset": 520,
+            "symbol": "TheTextDrawer.Create([fsBold], fFontDummy)",
+            "width": 1
+          }
+        },
+        {
+          "compiled": 4550724,
+          "native": 9045824,
+          "witness": {
+            "compiled_cell": 4550724,
+            "compiled_class": {
+              "header_sha256": "ff5af9b67dc27c19e9c3d6ee9458cedbe6240d08699aa60a7912ea5c300590f3",
+              "instance_size": 56,
+              "name": "TheTextDrawer",
+              "vmt": 4550800
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9045824,
+            "native_class": {
+              "header_sha256": "eae79b67b884c8dd5de5f030ec927051e76118b32370cc2d09eb284b2898d49b",
+              "instance_size": 56,
+              "name": "TheTextDrawer",
+              "vmt": 9045900
+            },
+            "native_unit": null,
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4552620,
+          "native": 9047720,
+          "witness": {
+            "kind": "identified_editor_class_constructor",
+            "native_alias": "_unit410.thetextdrawer.create",
+            "symbol": "SynTextDrawer.TheTextDrawer.Create",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4598472,
+          "native": 9093576,
+          "witness": {
+            "kind": "exact_editor_font_getter",
+            "symbol": "SynEdit.TCustomSynEdit.GetFont",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4598448,
+          "native": 9093552,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 573,
+                "property_name": "Font.OnChange"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.synfontchanged",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4285132,
+          "native": 4334420,
+          "witness": {
+            "compiled_cell": 4285132,
+            "compiled_class": {
+              "header_sha256": "21af446d35ab0ce27e67109b2fc070e86850ff73ad3efe558ff2f873dfa8019e",
+              "instance_size": 16,
+              "name": "TList",
+              "vmt": 4285208
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4334420,
+            "native_class": {
+              "header_sha256": "17eed8fd48a11659f081361ae9eee5a6f6afb91152dfade3aff2fe151eb5f662",
+              "instance_size": 16,
+              "name": "TList",
+              "vmt": 4334496
+            },
+            "native_unit": null,
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4583248,
+          "native": 9078352,
+          "witness": {
+            "compiled_cell": 4583248,
+            "compiled_class": {
+              "header_sha256": "3ef201368917b9e13f46436b7b801f1a21c5690c5a67ef5142ccc9ab49befcd6",
+              "instance_size": 36,
+              "name": "TSynEditKbdHandler",
+              "vmt": 4583324
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9078352,
+            "native_class": {
+              "header_sha256": "e6b0eb92c0392e63a488d40bba036754409468a8e93dcaeb1d9061faa5ec448f",
+              "instance_size": 36,
+              "name": "TSynEditKbdHandler",
+              "vmt": 9078428
+            },
+            "native_unit": null,
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4583344,
+          "native": 9078448,
+          "witness": {
+            "kind": "identified_editor_class_constructor",
+            "native_alias": "_unit421.tsyneditkbdhandler.create",
+            "symbol": "SynEditKbdHandler.TSynEditKbdHandler.Create",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4577340,
+          "native": 9072444,
+          "witness": {
+            "compiled_cell": 4577340,
+            "compiled_class": {
+              "header_sha256": "047a6dc69d9966c4c650790df492e287cb38ab2df963a7b7f02641ad664ee5fb",
+              "instance_size": 28,
+              "name": "TSynEditKeyStrokes",
+              "vmt": 4577416
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9072444,
+            "native_class": {
+              "header_sha256": "167d33608fdba4f23f201cfec8827cece02b87b22935aba3a8cfe72ba7b60161",
+              "instance_size": 28,
+              "name": "TSynEditKeyStrokes",
+              "vmt": 9072520
+            },
+            "native_unit": "SynEditKeyCmds",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4590364,
+          "native": 9085468,
+          "witness": {
+            "compiled_cell": 4590364,
+            "compiled_class": {
+              "header_sha256": "188a71a7864f88c855281815abf6ec692d151ca7e5f8124af27ece4b986750c1",
+              "instance_size": 32,
+              "name": "TSynEditMarkList",
+              "vmt": 4590440
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 9085468,
+            "native_class": {
+              "header_sha256": "90477ffa5fa98a546bcbc58f82989092a2403ce6b814626083117890a445cd49",
+              "instance_size": 32,
+              "name": "TSynEditMarkList",
+              "vmt": 9085544
+            },
+            "native_unit": null,
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4648176,
+          "native": 9143384,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 747,
+                "property_name": "fMarkList.OnChange"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.marklistchange",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4597572,
+          "native": 9092676,
+          "witness": {
+            "data": "92016c02",
+            "kind": "editor_local_constant",
+            "offset": 905,
+            "symbol": "fOptions := SYNEDIT_DEFAULT_OPTIONS",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4382036,
+          "native": 4462904,
+          "witness": {
+            "compiled_cell": 4382036,
+            "compiled_class": {
+              "header_sha256": "358a52d74c1846d1ff4ff9c07d33617b52629a920bf6978a3cd07c7a89d49d53",
+              "instance_size": 68,
+              "name": "TTimer",
+              "vmt": 4382112
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4462904,
+            "native_class": {
+              "header_sha256": "f947a670b6dbedd50190ecb057259661631b179a556799091e13c7b88ff8c3d3",
+              "instance_size": 68,
+              "name": "TTimer",
+              "vmt": 4462980
+            },
+            "native_unit": "ExtCtrls",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4603440,
+          "native": 9098544,
+          "witness": {
+            "assignments": [
+              {
+                "offset": 964,
+                "property_name": "fScrollTimer.OnTimer"
+              }
+            ],
+            "kind": "paired_editor_event_storage",
+            "symbol": "synedit.tcustomsynedit.scrolltimerhandler",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4687208,
+          "native": 9423932,
+          "witness": {
+            "kind": "typed_mouse_reference_cell",
+            "symbol": "Controls.Mouse",
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/synedit-78/proof.json",
+        "decomp/experiments/ui-synedit-20261116c/proof.json",
+        "decomp/experiments/synedit79-restored-20261120/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "d40e8dedcf31a9c25c4c430834349932e5fb60d69d99295354fdeb5b3222854d",
+          "names": [
+            "syneditkeycmds.tsyneditkeystroke.setshortcut"
+          ],
+          "native_sha256": "50b87652b1632b3be1f65751609cdb1f459e35496ea40a629a109b254451cdb7",
+          "native_top": 9075496,
+          "size": 190,
+          "va": 9075304
+        },
+        {
+          "compiled_sha256": "4aa5ac98f48de75b83dc8d0e369b049b81256a90f2828f8e8421adfc19de05ba",
+          "names": [
+            "syneditkeycmds.tsyneditkeystroke.setshortcut2"
+          ],
+          "native_sha256": "b255ae1f5f544c3004f08549df94ad263fbcd281ce8dca9129c42141edc83f1b",
+          "native_top": 9075724,
+          "size": 190,
+          "va": 9075532
+        },
+        {
+          "compiled_sha256": "0b9c9192e72b6e54337b0f9e428cafb937df46cf97787d47a70411554f994a3f",
+          "names": [
+            "synedit.tcustomsynedit.create"
+          ],
+          "native_sha256": "f0f673b2248735081b218a3f796709859619bec4c90c56b6f07fdc0f0638b5bd",
+          "native_top": 9092680,
+          "size": 1035,
+          "va": 9091588
+        },
+        {
+          "compiled_sha256": "be085f49f3d679c44c12a39f0e46fe56e315ec2a88dfd9f96863a6f7cbcfd1a7",
+          "names": [
+            "synedit.tcustomsynedit.wmmousewheel"
+          ],
+          "native_sha256": "60cc9a01dadc2f494bd2eb4e38d8fa3a05b5a8209718ad546cbdad1e6745daae",
+          "native_top": 9144652,
+          "size": 191,
+          "va": 9144460
+        }
+      ],
+      "folder": "q-synedit79",
+      "producer": {
+        ".dll": "c08fde03c14a0efb4019624a6495329045302cb9baecefe6f1745ef64372beef",
+        ".map": "848f8543b254544992f518469cf77c076ef4fffa571a767dabee230584c2db42"
+      },
+      "seed": "synedit79-restored-20261120",
+      "serial": 1,
+      "units": [
+        "synedit",
+        "synedithighlighter",
+        "syneditkeycmds",
+        "syneditmiscclasses",
+        "syneditsearch",
+        "synedittextbuffer",
+        "synhighlighterpas"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "8ffe9fc353f8e03769b3a73300ed5cd80b2f0d830aa83c69e1f1fd512b8ad6f6",
+  "manifest_sha256": "45f518aefdc037749b89f3c4d54468a51844902120037efa836e6afda833cbcf",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}

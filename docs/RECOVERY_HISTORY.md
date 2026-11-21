@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Восстановлены конструктор редактора SynEdit, прокрутка и клавиатурные привязки. Прирост 1 606 байт. [Доказательства](../decomp/experiments/delphi-synedit-construction-and-input-20261121/README.md).
+
 21 ноября 2026, локально. Восстановлены перегрузки Math, конструкторы реестра и операции TWideStrings. Прирост 788 байт. [Доказательства](../decomp/experiments/delphi-wide-strings-and-math-20261121/README.md).
 
 21 ноября 2026, локально. Восстановлены инициализация окна ComboBoxEx и конструкторы WinHelp и AppEvnts. Прирост 946 байт. [Доказательства](../decomp/experiments/delphi-combo-and-event-lifetimes-20261121/README.md).
