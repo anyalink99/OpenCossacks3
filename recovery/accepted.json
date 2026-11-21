@@ -77,6 +77,7 @@
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
     "decomp/experiments/delphi-bitmap-read-dib-compression-20261121/proof.json": "decomp/experiments/delphi-bitmap-read-dib-compression-20261121/verify.py",
+    "decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json": "decomp/experiments/delphi-bookmarks-and-rtl-20261121/verify.py",
     "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json": "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/verify.py",
     "decomp/experiments/delphi-compiler-exception-tails-20261121/proof.json": "decomp/experiments/delphi-compiler-exception-tails-20261121/verify.py",
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json": "decomp/experiments/delphi-construction-caret-and-float-20261121/verify.py",
@@ -795,6 +796,7 @@
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
     "decomp/experiments/delphi-bitmap-read-dib-compression-20261121/proof.json",
+    "decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json",
     "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json",
     "decomp/experiments/delphi-compiler-exception-tails-20261121/proof.json",
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json",
@@ -22774,6 +22776,25 @@
         ]
       ],
       "va": 4434300
+    },
+    {
+      "indexed_ranges": [
+        [
+          4434376,
+          4434431
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json",
+        "recovered/project.json:set774"
+      ],
+      "ranges": [
+        [
+          4434376,
+          4434431
+        ]
+      ],
+      "va": 4434376
     },
     {
       "indexed_ranges": [
@@ -242579,6 +242600,25 @@
     {
       "indexed_ranges": [
         [
+          9128284,
+          9128366
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          9128284,
+          9128366
+        ]
+      ],
+      "va": 9128284
+    },
+    {
+      "indexed_ranges": [
+        [
           9128368,
           9128539
         ]
@@ -242594,6 +242634,25 @@
         ]
       ],
       "va": 9128368
+    },
+    {
+      "indexed_ranges": [
+        [
+          9128540,
+          9128765
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          9128540,
+          9128765
+        ]
+      ],
+      "va": 9128540
     },
     {
       "indexed_ranges": [],
@@ -245218,6 +245277,25 @@
     {
       "indexed_ranges": [
         [
+          9162908,
+          9162914
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          9162908,
+          9162914
+        ]
+      ],
+      "va": 9162908
+    },
+    {
+      "indexed_ranges": [
+        [
           9162916,
           9162976
         ]
@@ -245233,6 +245311,25 @@
         ]
       ],
       "va": 9162916
+    },
+    {
+      "indexed_ranges": [
+        [
+          9162976,
+          9162994
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json",
+        "recovered/project.json:set775"
+      ],
+      "ranges": [
+        [
+          9162976,
+          9162994
+        ]
+      ],
+      "va": 9162976
     },
     {
       "indexed_ranges": [
@@ -258463,11 +258560,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.351089562526816,
-    "full_proved_bytes": 1502606,
-    "indexed_bytes": 1299344,
+    "byte_percentage": 43.363968000085414,
+    "full_proved_bytes": 1502992,
+    "indexed_bytes": 1299730,
     "outside_index_bytes": 203262,
-    "unique_bodies": 13977,
-    "unique_indexed_bodies": 12218
+    "unique_bodies": 13982,
+    "unique_indexed_bodies": 12223
   }
 }
