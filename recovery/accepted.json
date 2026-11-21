@@ -121,6 +121,7 @@
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-unit-import-tables-20261121/proof.json": "decomp/experiments/delphi-unit-import-tables-20261121/verify.py",
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json": "decomp/experiments/delphi-unit-lifecycle-20261121/verify.py",
+    "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json": "decomp/experiments/delphi-unit-managed-storage-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
@@ -816,6 +817,7 @@
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+    "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
@@ -21578,6 +21580,34 @@
       "va": 4429200
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json",
+        "recovered/project.json:set732"
+      ],
+      "ranges": [
+        [
+          4429256,
+          4429466
+        ]
+      ],
+      "va": 4429256
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json",
+        "recovered/project.json:set732"
+      ],
+      "ranges": [
+        [
+          4429468,
+          4429719
+        ]
+      ],
+      "va": 4429468
+    },
+    {
       "indexed_ranges": [
         [
           4429720,
@@ -39828,6 +39858,20 @@
       "va": 4593500
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json",
+        "recovered/project.json:set732"
+      ],
+      "ranges": [
+        [
+          4593528,
+          4593596
+        ]
+      ],
+      "va": 4593528
+    },
+    {
       "indexed_ranges": [
         [
           4618152,
@@ -56267,6 +56311,20 @@
         ]
       ],
       "va": 4743036
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json",
+        "recovered/project.json:set731"
+      ],
+      "ranges": [
+        [
+          4743288,
+          4743397
+        ]
+      ],
+      "va": 4743288
     },
     {
       "indexed_ranges": [],
@@ -256933,10 +256991,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 42.960499229629214,
-    "full_proved_bytes": 1481113,
+    "full_proved_bytes": 1481751,
     "indexed_bytes": 1287637,
-    "outside_index_bytes": 193476,
-    "unique_bodies": 13894,
+    "outside_index_bytes": 194114,
+    "unique_bodies": 13898,
     "unique_indexed_bodies": 12163
   }
 }
