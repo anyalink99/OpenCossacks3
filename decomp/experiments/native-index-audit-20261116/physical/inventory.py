@@ -178,6 +178,7 @@ def main():
                                ('_script_decls.asm', 'script-declaration-storage-20261121'),
                                ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
                                ('asm/owned_opaque_audit_', 'opaque-source-audit-20261122'),
+                               ('asm/resource_fields_', 'resource-section-20261122'),
                                ('asm/rsrc_', 'editor-resource-sources-20261121'),
                                ('asm/form_part_', 'editor-form-layout-20261121')):
         if not any((row['source'].startswith(suffix) if suffix.startswith('asm/') else row['source'].endswith(suffix))

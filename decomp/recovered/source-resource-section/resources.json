@@ -1,0 +1,919 @@
+{
+  "timestamp": 1295157071,
+  "rva": 5554176,
+  "file_alignment": 512,
+  "extent": 128000,
+  "leaves": [
+    {
+      "type": 1,
+      "name": 1,
+      "language": 0,
+      "size": 308,
+      "codepage": 0,
+      "hotspot": [
+        7,
+        1
+      ],
+      "dib": {
+        "image": "cursor-1.png",
+        "bits": 1,
+        "declared_colors": 0,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "explicit",
+        "declared_image_bytes": 512,
+        "mask": "cursor-1-mask.png"
+      }
+    },
+    {
+      "type": 1,
+      "name": 2,
+      "language": 0,
+      "size": 308,
+      "codepage": 0,
+      "hotspot": [
+        0,
+        0
+      ],
+      "dib": {
+        "image": "cursor-2.png",
+        "bits": 1,
+        "declared_colors": 2,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color",
+        "mask": "cursor-2-mask.png"
+      }
+    },
+    {
+      "type": 1,
+      "name": 3,
+      "language": 0,
+      "size": 308,
+      "codepage": 0,
+      "hotspot": [
+        0,
+        0
+      ],
+      "dib": {
+        "image": "cursor-3.png",
+        "bits": 1,
+        "declared_colors": 2,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color",
+        "mask": "cursor-3-mask.png"
+      }
+    },
+    {
+      "type": 1,
+      "name": 4,
+      "language": 0,
+      "size": 308,
+      "codepage": 0,
+      "hotspot": [
+        14,
+        12
+      ],
+      "dib": {
+        "image": "cursor-4.png",
+        "bits": 1,
+        "declared_colors": 2,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color",
+        "mask": "cursor-4-mask.png"
+      }
+    },
+    {
+      "type": 1,
+      "name": 5,
+      "language": 0,
+      "size": 308,
+      "codepage": 0,
+      "hotspot": [
+        16,
+        14
+      ],
+      "dib": {
+        "image": "cursor-5.png",
+        "bits": 1,
+        "declared_colors": 0,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color",
+        "mask": "cursor-5-mask.png"
+      }
+    },
+    {
+      "type": 1,
+      "name": 6,
+      "language": 0,
+      "size": 308,
+      "codepage": 0,
+      "hotspot": [
+        0,
+        0
+      ],
+      "dib": {
+        "image": "cursor-6.png",
+        "bits": 1,
+        "declared_colors": 0,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color",
+        "mask": "cursor-6-mask.png"
+      }
+    },
+    {
+      "type": 1,
+      "name": 7,
+      "language": 0,
+      "size": 308,
+      "codepage": 0,
+      "hotspot": [
+        2,
+        2
+      ],
+      "dib": {
+        "image": "cursor-7.png",
+        "bits": 1,
+        "declared_colors": 0,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color",
+        "mask": "cursor-7-mask.png"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBABORT",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBABORT.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBALL",
+      "language": 0,
+      "size": 484,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBALL.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBCANCEL",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBCANCEL.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBCLOSE",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBCLOSE.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBHELP",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBHELP.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBIGNORE",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBIGNORE.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBNO",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBNO.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBOK",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBOK.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBRETRY",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBRETRY.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "BBYES",
+      "language": 0,
+      "size": 464,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-BBYES.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "PREVIEWGLYPH",
+      "language": 0,
+      "size": 232,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-PREVIEWGLYPH.png",
+        "bits": 4,
+        "declared_colors": 0,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "SPINDOWN",
+      "language": 0,
+      "size": 152,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-SPINDOWN.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 16,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "SPINUP",
+      "language": 0,
+      "size": 152,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-SPINUP.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 16,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "SYNEDITINTERNALIMAGES",
+      "language": 0,
+      "size": 888,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-SYNEDITINTERNALIMAGES.png",
+        "bits": 4,
+        "declared_colors": 0,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          0,
+          0
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 2,
+      "name": "SYNEDITWRAPPED",
+      "language": 0,
+      "size": 216,
+      "codepage": 0,
+      "dib": {
+        "image": "bitmap-SYNEDITWRAPPED.png",
+        "bits": 4,
+        "declared_colors": 16,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          2834,
+          2834
+        ],
+        "image_size": "color"
+      }
+    },
+    {
+      "type": 3,
+      "name": 1,
+      "language": 1058,
+      "size": 16936,
+      "codepage": 0,
+      "dib": {
+        "image": "icon-1.png",
+        "bits": 32,
+        "declared_colors": 0,
+        "important_colors": 0,
+        "pixels_per_meter": [
+          2835,
+          2835
+        ],
+        "image_size": "color",
+        "mask": "icon-1-mask.png"
+      }
+    },
+    {
+      "type": 5,
+      "name": "DLGTEMPLATE",
+      "language": 0,
+      "size": 82,
+      "codepage": 0,
+      "description": "DLGTEMPLATE.json"
+    },
+    {
+      "type": 6,
+      "name": 4070,
+      "language": 0,
+      "size": 576,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4071,
+      "language": 0,
+      "size": 384,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4072,
+      "language": 0,
+      "size": 960,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4073,
+      "language": 0,
+      "size": 1016,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4074,
+      "language": 0,
+      "size": 784,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4075,
+      "language": 0,
+      "size": 776,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4076,
+      "language": 0,
+      "size": 1684,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4077,
+      "language": 0,
+      "size": 1088,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4078,
+      "language": 0,
+      "size": 572,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4079,
+      "language": 0,
+      "size": 468,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4080,
+      "language": 0,
+      "size": 236,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4081,
+      "language": 0,
+      "size": 844,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4082,
+      "language": 0,
+      "size": 556,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4083,
+      "language": 0,
+      "size": 220,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4084,
+      "language": 0,
+      "size": 396,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4085,
+      "language": 0,
+      "size": 588,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4086,
+      "language": 0,
+      "size": 1016,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4087,
+      "language": 0,
+      "size": 1004,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4088,
+      "language": 0,
+      "size": 868,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4089,
+      "language": 0,
+      "size": 936,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4090,
+      "language": 0,
+      "size": 1144,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4091,
+      "language": 0,
+      "size": 240,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4092,
+      "language": 0,
+      "size": 216,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4093,
+      "language": 0,
+      "size": 628,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4094,
+      "language": 0,
+      "size": 992,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4095,
+      "language": 0,
+      "size": 904,
+      "codepage": 0
+    },
+    {
+      "type": 6,
+      "name": 4096,
+      "language": 0,
+      "size": 708,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "DVCLAL",
+      "language": 0,
+      "size": 16,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "PACKAGEINFO",
+      "language": 0,
+      "size": 6628,
+      "codepage": 0,
+      "description": "PACKAGEINFO.json"
+    },
+    {
+      "type": 10,
+      "name": "TAIXARGSEDITOR",
+      "language": 0,
+      "size": 981,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TAIXEDITOR",
+      "language": 0,
+      "size": 28916,
+      "codepage": 0,
+      "image_list": {
+        "version": 257,
+        "count": 11,
+        "capacity": 14,
+        "growth": 4,
+        "width": 16,
+        "height": 16,
+        "background": 4294967295,
+        "flags": 4351,
+        "overlays": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "colors": {
+          "image": "TAIXEDITOR-colors.png",
+          "bits": 32,
+          "declared_colors": 0,
+          "important_colors": 0,
+          "pixels_per_meter": [
+            0,
+            0
+          ],
+          "image_size": "color",
+          "reserved_alpha": 0
+        },
+        "mask": {
+          "image": "TAIXEDITOR-mask.png",
+          "bits": 1,
+          "declared_colors": 0,
+          "important_colors": 0,
+          "pixels_per_meter": [
+            0,
+            0
+          ],
+          "image_size": "color"
+        }
+      }
+    },
+    {
+      "type": 10,
+      "name": "TAIXVARSEDITOR",
+      "language": 0,
+      "size": 1204,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TFORMCONFIG",
+      "language": 0,
+      "size": 4372,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TFORMDBGCTRL",
+      "language": 0,
+      "size": 6897,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TFORMDWSDEBUGGER",
+      "language": 0,
+      "size": 18018,
+      "codepage": 0,
+      "image_list": {
+        "version": 257,
+        "count": 6,
+        "capacity": 9,
+        "growth": 4,
+        "width": 16,
+        "height": 16,
+        "background": 4294967295,
+        "flags": 4351,
+        "overlays": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "colors": {
+          "image": "TFORMDWSDEBUGGER-colors.png",
+          "bits": 32,
+          "declared_colors": 0,
+          "important_colors": 0,
+          "pixels_per_meter": [
+            0,
+            0
+          ],
+          "image_size": "color",
+          "reserved_alpha": 0
+        },
+        "mask": {
+          "image": "TFORMDWSDEBUGGER-mask.png",
+          "bits": 1,
+          "declared_colors": 0,
+          "important_colors": 0,
+          "pixels_per_meter": [
+            0,
+            0
+          ],
+          "image_size": "color"
+        }
+      }
+    },
+    {
+      "type": 10,
+      "name": "TFORMHELLOSCREEN",
+      "language": 0,
+      "size": 421,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TFORMSCRIPTEVALUATE",
+      "language": 0,
+      "size": 2567,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TFORMSTATEMACHINES",
+      "language": 0,
+      "size": 1975,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TFRMDEBUG",
+      "language": 0,
+      "size": 2200,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TFRMSCRIPTFIELDS",
+      "language": 0,
+      "size": 894,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TMAINFORM",
+      "language": 0,
+      "size": 485,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TMEMOEDITOR",
+      "language": 0,
+      "size": 1183,
+      "codepage": 0
+    },
+    {
+      "type": 10,
+      "name": "TPROGRESSFORM",
+      "language": 0,
+      "size": 380,
+      "codepage": 0
+    },
+    {
+      "type": 12,
+      "name": 32761,
+      "language": 0,
+      "size": 20,
+      "codepage": 0,
+      "image": 1
+    },
+    {
+      "type": 12,
+      "name": 32762,
+      "language": 0,
+      "size": 20,
+      "codepage": 0,
+      "image": 2
+    },
+    {
+      "type": 12,
+      "name": 32763,
+      "language": 0,
+      "size": 20,
+      "codepage": 0,
+      "image": 3
+    },
+    {
+      "type": 12,
+      "name": 32764,
+      "language": 0,
+      "size": 20,
+      "codepage": 0,
+      "image": 4
+    },
+    {
+      "type": 12,
+      "name": 32765,
+      "language": 0,
+      "size": 20,
+      "codepage": 0,
+      "image": 5
+    },
+    {
+      "type": 12,
+      "name": 32766,
+      "language": 0,
+      "size": 20,
+      "codepage": 0,
+      "image": 6
+    },
+    {
+      "type": 12,
+      "name": 32767,
+      "language": 0,
+      "size": 20,
+      "codepage": 0,
+      "image": 7
+    },
+    {
+      "type": 14,
+      "name": "MAINICON",
+      "language": 1058,
+      "size": 20,
+      "codepage": 0,
+      "image": 1
+    },
+    {
+      "type": 16,
+      "name": 1,
+      "language": 1049,
+      "size": 684,
+      "codepage": 0,
+      "description": "version.json"
+    }
+  ]
+}
