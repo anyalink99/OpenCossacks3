@@ -129,6 +129,7 @@
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json": "decomp/experiments/delphi-unit-lifecycle-20261121/verify.py",
     "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json": "decomp/experiments/delphi-unit-managed-storage-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
+    "decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/proof.json": "decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/verify.py",
     "decomp/experiments/delphi-vcl-bootstrap-frames-20261121/proof.json": "decomp/experiments/delphi-vcl-bootstrap-frames-20261121/verify.py",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
@@ -834,6 +835,7 @@
     "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
     "decomp/experiments/delphi-unit-managed-storage-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
+    "decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/proof.json",
     "decomp/experiments/delphi-vcl-bootstrap-frames-20261121/proof.json",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
@@ -39530,6 +39532,25 @@
         ]
       ],
       "va": 4589768
+    },
+    {
+      "indexed_ranges": [
+        [
+          4589812,
+          4589932
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/proof.json",
+        "recovered/project.json:set751"
+      ],
+      "ranges": [
+        [
+          4589812,
+          4589932
+        ]
+      ],
+      "va": 4589812
     },
     {
       "indexed_ranges": [
@@ -255974,6 +255995,39 @@
       "va": 9323468
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/proof.json",
+        "recovered/project.json:set750"
+      ],
+      "ranges": [
+        [
+          9323536,
+          9323655
+        ]
+      ],
+      "va": 9323536
+    },
+    {
+      "indexed_ranges": [
+        [
+          9323656,
+          9323763
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/proof.json",
+        "recovered/project.json:set750"
+      ],
+      "ranges": [
+        [
+          9323656,
+          9323763
+        ]
+      ],
+      "va": 9323656
+    },
+    {
       "indexed_ranges": [
         [
           9323792,
@@ -257646,6 +257700,20 @@
       "va": 9338240
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/proof.json",
+        "recovered/project.json:set750"
+      ],
+      "ranges": [
+        [
+          9338264,
+          9338365
+        ]
+      ],
+      "va": 9338264
+    },
+    {
       "indexed_ranges": [
         [
           9351656,
@@ -257667,11 +257735,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.0805422823127,
-    "full_proved_bytes": 1487796,
-    "indexed_bytes": 1291235,
-    "outside_index_bytes": 196561,
-    "unique_bodies": 13935,
-    "unique_indexed_bodies": 12188
+    "byte_percentage": 43.088115871239644,
+    "full_proved_bytes": 1488243,
+    "indexed_bytes": 1291462,
+    "outside_index_bytes": 196781,
+    "unique_bodies": 13939,
+    "unique_indexed_bodies": 12190
   }
 }

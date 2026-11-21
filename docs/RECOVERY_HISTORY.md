@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Управляемый жизненный цикл ComCtrls и TNT. Прирост 447 байт. [Доказательства](../decomp/experiments/delphi-vcl-and-tnt-managed-lifecycle-20261121/README.md).
+
 21 ноября 2026, локально. Финализатор SysUtils и типизированная очистка RTL. Прирост 382 байт. [Доказательства](../decomp/experiments/delphi-sysutils-shutdown-20261121/README.md).
 
 21 ноября 2026, локально. Конструкторы, изображения и клавиши SynEdit. Прирост 1 532 байт. [Доказательства](../decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/README.md).
