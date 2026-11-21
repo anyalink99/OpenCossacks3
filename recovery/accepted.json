@@ -283,6 +283,7 @@
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json": "decomp/experiments/library-glscene-texture-matrix-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-notification-20261121/proof.json": "decomp/experiments/library-glscene-texture-notification-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-paths-20261121/proof.json": "decomp/experiments/library-glscene-texture-paths-20261121/verify.py",
+    "decomp/experiments/library-glscene-vertex-lock-20261121/proof.json": "decomp/experiments/library-glscene-vertex-lock-20261121/verify.py",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json": "decomp/experiments/library-glsound-library-access-20261121/verify.py",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
@@ -1063,6 +1064,7 @@
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-notification-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-paths-20261121/proof.json",
+    "decomp/experiments/library-glscene-vertex-lock-20261121/proof.json",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
@@ -81150,6 +81152,44 @@
         ]
       ],
       "va": 5188648
+    },
+    {
+      "indexed_ranges": [
+        [
+          5188652,
+          5188660
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-vertex-lock-20261121/proof.json",
+        "recovered/project.json:set768"
+      ],
+      "ranges": [
+        [
+          5188652,
+          5188660
+        ]
+      ],
+      "va": 5188652
+    },
+    {
+      "indexed_ranges": [
+        [
+          5188660,
+          5188799
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-vertex-lock-20261121/proof.json",
+        "recovered/project.json:set768"
+      ],
+      "ranges": [
+        [
+          5188660,
+          5188799
+        ]
+      ],
+      "va": 5188660
     },
     {
       "indexed_ranges": [
@@ -255344,11 +255384,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.93586271185197,
-    "full_proved_bytes": 1423320,
-    "indexed_bytes": 1256926,
+    "byte_percentage": 41.94076719454915,
+    "full_proved_bytes": 1423467,
+    "indexed_bytes": 1257073,
     "outside_index_bytes": 166394,
-    "unique_bodies": 13809,
-    "unique_indexed_bodies": 12103
+    "unique_bodies": 13811,
+    "unique_indexed_bodies": 12105
   }
 }
