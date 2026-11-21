@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Полное чтение DIB с условием по формату сжатия. Прирост 1 387 байт. [Доказательства](../decomp/experiments/delphi-bitmap-read-dib-compression-20261121/README.md).
+
 21 ноября 2026, локально. Коллекция TWideStrings и восьмибайтная запись Delphi WSDL. Прирост 340 байт. [Доказательства](../decomp/experiments/delphi-wsdl-wide-string-record-20261121/README.md).
 
 21 ноября 2026, локально. Вложенный обработчик настроек реестра SynEdit. Прирост 171 байт. [Доказательства](../decomp/experiments/delphi-synedit-registry-handler-20261121/README.md).

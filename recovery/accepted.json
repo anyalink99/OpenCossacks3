@@ -76,6 +76,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-bitmap-read-dib-compression-20261121/proof.json": "decomp/experiments/delphi-bitmap-read-dib-compression-20261121/verify.py",
     "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json": "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/verify.py",
     "decomp/experiments/delphi-compiler-exception-tails-20261121/proof.json": "decomp/experiments/delphi-compiler-exception-tails-20261121/verify.py",
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json": "decomp/experiments/delphi-construction-caret-and-float-20261121/verify.py",
@@ -788,6 +789,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-bitmap-read-dib-compression-20261121/proof.json",
     "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json",
     "decomp/experiments/delphi-compiler-exception-tails-20261121/proof.json",
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json",
@@ -20872,6 +20874,33 @@
         ]
       ],
       "va": 4422988
+    },
+    {
+      "indexed_ranges": [
+        [
+          4423028,
+          4423966
+        ],
+        [
+          4424017,
+          4424113
+        ],
+        [
+          4424137,
+          4424162
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-bitmap-read-dib-compression-20261121/proof.json",
+        "recovered/project.json:set763"
+      ],
+      "ranges": [
+        [
+          4423028,
+          4424415
+        ]
+      ],
+      "va": 4423028
     },
     {
       "indexed_ranges": [
@@ -258180,11 +258209,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.17853184477279,
-    "full_proved_bytes": 1492769,
-    "indexed_bytes": 1294172,
-    "outside_index_bytes": 198597,
-    "unique_bodies": 13963,
-    "unique_indexed_bodies": 12207
+    "byte_percentage": 43.21386413848924,
+    "full_proved_bytes": 1494156,
+    "indexed_bytes": 1295231,
+    "outside_index_bytes": 198925,
+    "unique_bodies": 13964,
+    "unique_indexed_bodies": 12208
   }
 }
