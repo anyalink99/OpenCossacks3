@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          2630,
+          2670,
+          "function DupBits(Src: HBITMAP;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Graphics.DupBits",
+      "native_upper": 4403644,
+      "next": 4403644,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "implicit_es_movsd": [
+          14,
+          15
+        ],
+        "size": 351
+      },
+      "size": 351,
+      "source": "pascal-vcl-107/Graphics.pas",
+      "symbol": "graphics.dupbits",
+      "va": 4403292
+    }
+  ],
+  "carrier": "official-vcl-107",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-record-copy-official-vcl-107-20261121",
+  "receipt": "decomp/experiments/library-record-copy-official-vcl-107-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/official-vcl-107/proof.json",
+    "experiments/terra-graphics-probe/proof.json"
+  ]
+}
