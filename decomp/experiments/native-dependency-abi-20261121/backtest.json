@@ -1,0 +1,1414 @@
+{
+  "summary": {
+    "cases": 49,
+    "baseline_refusals": 49,
+    "unresolved_pairs": 80,
+    "pairs_with_independent_graph_neighbours": 6,
+    "replayed_pairs": 0,
+    "used_pairs": 0,
+    "exhaustive_pairs": 0,
+    "graph_only_pairs": 0,
+    "exhaustive_only_pairs": 0,
+    "graph_vs_base": {
+      "bodies": 0,
+      "bytes": 0
+    },
+    "graph_vs_prepared": {
+      "bodies": 0,
+      "bytes": 0
+    },
+    "historical_verdicts_matched": 98,
+    "seconds": 2.03,
+    "known_answer_control": {
+      "revision": "a8a21f9dbdf372990ee32becbccc1fd1680a701b",
+      "positive_pairs": 2,
+      "negative_pairs": 2,
+      "witnesses": [
+        {
+          "donor": 4694268,
+          "site": 4694414,
+          "proof": "a8a21f9dbdf372990ee32becbccc1fd1680a701b:decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/17"
+        },
+        {
+          "donor": 4694268,
+          "site": 4694426,
+          "proof": "a8a21f9dbdf372990ee32becbccc1fd1680a701b:decomp/recovered/project-manifest/layers/0532-pascal-vcl-142.json#/functions/0/link_proof/patches/18"
+        }
+      ]
+    },
+    "historical_prepared_passes": 4,
+    "vslot_targets_in_wanted": 0
+  },
+  "revision": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff",
+  "forecast_sha256": "658b7dead90211507dc9657b8f63c478248512c752ef08a1626ab4bfd87e6a60",
+  "frontier": [
+    {
+      "compiled": 4214240,
+      "native": 4220568,
+      "caller_candidates": [
+        5548860,
+        5549568,
+        8036588,
+        8038572
+      ]
+    },
+    {
+      "compiled": 4214260,
+      "native": 4220588,
+      "caller_candidates": [
+        5538824,
+        5545852,
+        5547540,
+        5547596,
+        5547612,
+        5547788,
+        5547924,
+        5548000,
+        5551692,
+        8036360,
+        8036668
+      ]
+    },
+    {
+      "compiled": 4222972,
+      "native": 4231372,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4245496,
+      "native": 4265588,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4247728,
+      "native": 4268172,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4285780,
+      "native": 4334232,
+      "caller_candidates": [
+        4403108,
+        9300544
+      ]
+    },
+    {
+      "compiled": 4335752,
+      "native": 4387940,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4356144,
+      "native": 4408592,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4356144,
+      "native": 5320408,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4356815,
+      "native": 4409263,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4356822,
+      "native": 4409270,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4413944,
+      "native": 4455856,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4555504,
+      "native": 4525392,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4556786,
+      "native": 4526674,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4556793,
+      "native": 4526681,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4620168,
+      "native": 4548560,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4620473,
+      "native": 4548865,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4620480,
+      "native": 4548872,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4620508,
+      "native": 4548900,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4804837,
+      "native": 4699809,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4804844,
+      "native": 4699816,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4870781,
+      "native": 4799349,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4870788,
+      "native": 4799356,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4913524,
+      "native": 4733372,
+      "caller_candidates": [
+        9311940,
+        9311968,
+        9314288
+      ]
+    },
+    {
+      "compiled": 4917260,
+      "native": 4737152,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4929124,
+      "native": 6183136,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4969380,
+      "native": 6222832,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4998408,
+      "native": 9384508,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4999052,
+      "native": 9385156,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4999056,
+      "native": 9385160,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4999192,
+      "native": 9385304,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4999196,
+      "native": 9385308,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 4999408,
+      "native": 9385404,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5000212,
+      "native": 9386152,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5000800,
+      "native": 9386528,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001164,
+      "native": 9386740,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001188,
+      "native": 9386764,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001204,
+      "native": 9386780,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001480,
+      "native": 9387032,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001488,
+      "native": 9387040,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001492,
+      "native": 9387044,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001496,
+      "native": 9387048,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001500,
+      "native": 9387052,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001720,
+      "native": 9387272,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001732,
+      "native": 9387284,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001736,
+      "native": 9387288,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001748,
+      "native": 9387300,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001768,
+      "native": 9387320,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001772,
+      "native": 9387324,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001776,
+      "native": 9387328,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001780,
+      "native": 9387600,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001784,
+      "native": 9387604,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5001980,
+      "native": 9387800,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5002044,
+      "native": 9387864,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5002692,
+      "native": 9420056,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5002760,
+      "native": 9420404,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5002776,
+      "native": 9420424,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5002872,
+      "native": 9420792,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5003044,
+      "native": 9421412,
+      "caller_candidates": [
+        4453548,
+        4453816,
+        4621928,
+        4623764,
+        4628136,
+        4631380,
+        6200352
+      ]
+    },
+    {
+      "compiled": 5003156,
+      "native": 9421848,
+      "caller_candidates": [
+        4679592
+      ]
+    },
+    {
+      "compiled": 5003392,
+      "native": 9422772,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5003448,
+      "native": 9423008,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5003492,
+      "native": 9423224,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5003500,
+      "native": 9423260,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5003692,
+      "native": 9423912,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5003764,
+      "native": 9424244,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5007996,
+      "native": 9436984,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008000,
+      "native": 9436988,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008124,
+      "native": 9437148,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008128,
+      "native": 9437152,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008132,
+      "native": 9437156,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008140,
+      "native": 9437164,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008144,
+      "native": 9437168,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008148,
+      "native": 9437172,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008152,
+      "native": 9437176,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008156,
+      "native": 9437180,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008196,
+      "native": 9437216,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008224,
+      "native": 9437248,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008268,
+      "native": 9437320,
+      "caller_candidates": []
+    },
+    {
+      "compiled": 5008312,
+      "native": 9437364,
+      "caller_candidates": []
+    }
+  ],
+  "accepted_witnesses": [],
+  "cases": [
+    {
+      "symbol": "Controls.InitWndProc",
+      "va": 4753580,
+      "size": 183,
+      "baseline": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "graph": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "prepared": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "prepared_graph": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.GetDockSiteAtPos",
+      "va": 4757084,
+      "size": 345,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.RegisterDockSite",
+      "va": 4757432,
+      "size": 93,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.TCustomForm.InitAlphaBlending",
+      "va": 4692624,
+      "size": 41,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.TWinControl.CMShowingChanged",
+      "va": 4790248,
+      "size": 40,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.RestoreFocusState",
+      "va": 4666284,
+      "size": 6,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.SendFocusMessage",
+      "va": 4666924,
+      "size": 32,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Graphics.InternalDeletePalette",
+      "va": 4393624,
+      "size": 19,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+      "va": 4646444,
+      "size": 18,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.TApplication.HookSynchronizeWakeup",
+      "va": 4709872,
+      "size": 16,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "va": 4709888,
+      "size": 13,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.TControl.BeginDrag",
+      "va": 4768228,
+      "size": 194,
+      "baseline": {
+        "error": "unresolved_address_identity: 0048adc4 -> 00471d8c (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 0048adc4 -> 00471d8c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.TControl.Dragging",
+      "va": 4768428,
+      "size": 10,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b90 -> 0090008c (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b90 -> 0090008c (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "bff7457db41bae73997e4974357bf55af04b59cfe1187f84b8b851687db6d644"
+      },
+      "prepared_graph": {
+        "proof_sha256": "bff7457db41bae73997e4974357bf55af04b59cfe1187f84b8b851687db6d644"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuKeyMsgHook",
+      "va": 4581244,
+      "size": 139,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.TToolBar.InitMenu",
+      "va": 4582796,
+      "size": 119,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "c579a82f2066118feca6fee03bb6cd1bd3af16151dd50855410f2cce3908cbb2"
+      },
+      "prepared_graph": {
+        "proof_sha256": "c579a82f2066118feca6fee03bb6cd1bd3af16151dd50855410f2cce3908cbb2"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.TWinControl.CreateSubClass",
+      "va": 4780252,
+      "size": 107,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Dialogs.TCommonDialog.MessageHook",
+      "va": 4451064,
+      "size": 40,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Graphics.GetClipboardFormats",
+      "va": 4410680,
+      "size": 32,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Graphics.GetFileFormats",
+      "va": 4410648,
+      "size": 32,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.ObjectFromHWnd",
+      "va": 4753764,
+      "size": 49,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.TWinControl.DefaultHandler",
+      "va": 4783772,
+      "size": 262,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Dialogs.DialogHook",
+      "va": 4450836,
+      "size": 103,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Dialogs.ExplorerHook",
+      "va": 4451564,
+      "size": 131,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Graphics.TBitmap.Create",
+      "va": 4419632,
+      "size": 104,
+      "baseline": {
+        "error": "regex62_unregistered_segment"
+      },
+      "graph": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared_graph": {
+        "error": "regex62_unregistered_segment"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.SetVisible",
+      "va": 4707028,
+      "size": 90,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Mask.TCustomMaskEdit.Create",
+      "va": 6183056,
+      "size": 77,
+      "baseline": {
+        "error": "regex62_unregistered_segment"
+      },
+      "graph": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared_graph": {
+        "error": "regex62_unregistered_segment"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Dialogs.CallDefWndProc",
+      "va": 4454536,
+      "size": 59,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.TScreen.MonitorFromPoint",
+      "va": 4698532,
+      "size": 48,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.DoFindWindow",
+      "va": 4666764,
+      "size": 97,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.FindTopMostWindow",
+      "va": 4666864,
+      "size": 58,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Dialogs.TFindDialog.MessageHook",
+      "va": 4455632,
+      "size": 222,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.FindButton",
+      "va": 4580232,
+      "size": 171,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "StdCtrls.TCustomMemo.CreateParams",
+      "va": 4625588,
+      "size": 100,
+      "baseline": {
+        "error": "unresolved_address_identity: 0040341c -> 0040477c (relative_branch)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 0040341c -> 0040477c (relative_branch)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4fcc -> 008f3af4 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c4fcc -> 008f3af4 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.InitToolMenuHooks",
+      "va": 4581128,
+      "size": 53,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.IsDelphiHandle",
+      "va": 4757616,
+      "size": 96,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b84 -> 00900080 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b84 -> 00900080 (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "580651765ba975b31b8996485e11501172d658d92744586830df9f62cdca10c2"
+      },
+      "prepared_graph": {
+        "proof_sha256": "580651765ba975b31b8996485e11501172d658d92744586830df9f62cdca10c2"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.FindControl",
+      "va": 4753816,
+      "size": 90,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b88 -> 00900084 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b88 -> 00900084 (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "1ee4b760ddf6aaa0d7cc201eef4c1e92eb77830b75d6eb59a5ba733051ced44d"
+      },
+      "prepared_graph": {
+        "proof_sha256": "1ee4b760ddf6aaa0d7cc201eef4c1e92eb77830b75d6eb59a5ba733051ced44d"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "va": 4581184,
+      "size": 59,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.TTabStrings.Put",
+      "va": 4526464,
+      "size": 210,
+      "baseline": {
+        "error": "regex62_handler_bound"
+      },
+      "graph": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared_graph": {
+        "error": "regex62_handler_bound"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.UpdateColumnOrder",
+      "va": 4548596,
+      "size": 269,
+      "baseline": {
+        "error": "regex62_frame_limit"
+      },
+      "graph": {
+        "error": "regex62_frame_limit"
+      },
+      "prepared": {
+        "error": "regex62_frame_limit"
+      },
+      "prepared_graph": {
+        "error": "regex62_frame_limit"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Controls.THintWindow.ActivateHint",
+      "va": 4798876,
+      "size": 473,
+      "baseline": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "graph": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "prepared": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "prepared_graph": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.TScreen.Create",
+      "va": 4693924,
+      "size": 342,
+      "baseline": {
+        "error": "regex62_unregistered_segment"
+      },
+      "graph": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared_graph": {
+        "error": "regex62_unregistered_segment"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Grids.NewStrItem",
+      "va": 6222864,
+      "size": 43,
+      "baseline": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Grids.DisposeStrItem",
+      "va": 6222908,
+      "size": 12,
+      "baseline": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Graphics.TFileFormatsList.Destroy",
+      "va": 5322524,
+      "size": 76,
+      "baseline": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "graph": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "prepared": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "prepared_graph": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.GetComCtlVersion",
+      "va": 4525352,
+      "size": 30,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Graphics.TFileFormatsList.Add",
+      "va": 4409132,
+      "size": 131,
+      "baseline": {
+        "error": "regex62_handler_bound"
+      },
+      "graph": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared_graph": {
+        "error": "regex62_handler_bound"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.TApplication.CheckIniChange",
+      "va": 4700468,
+      "size": 87,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "va": 4580404,
+      "size": 724,
+      "baseline": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "graph": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "prepared_graph": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "extra": {},
+      "negative": []
+    },
+    {
+      "symbol": "Forms.TApplication.CreateHandle",
+      "va": 4699392,
+      "size": 417,
+      "baseline": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "graph": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "prepared": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "prepared_graph": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "extra": {},
+      "negative": []
+    }
+  ]
+}

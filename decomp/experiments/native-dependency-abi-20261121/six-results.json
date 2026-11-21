@@ -1,0 +1,1944 @@
+{
+  "cutoff": "837b45adb6b5f42a3c74ab9be7df5e64d8ba4eff",
+  "forecast_sha256": "658b7dead90211507dc9657b8f63c478248512c752ef08a1626ab4bfd87e6a60",
+  "full_idr_sha256": "916d31f5a8f0ef657992143063315dde6d97c65ee2cbeb6f17c3e5aa67ab4259",
+  "summary": {
+    "total": 49,
+    "affected": 7,
+    "graph_leads": 6,
+    "confirmed": 6,
+    "new_pairs_base": 6,
+    "base_success": 0,
+    "base_additional_bodies": 0,
+    "base_additional_bytes": 0,
+    "new_pairs_prepared": 4,
+    "prepared_success": 4,
+    "prepared_additional_bodies": 0,
+    "prepared_additional_bytes": 0,
+    "other_pairs_tested": 74,
+    "other_pairs_confirmed": 4,
+    "other_new_to_prepared": 4,
+    "other_additional_bodies": 0,
+    "other_additional_bytes": 0
+  },
+  "leads": [
+    {
+      "compiled": 4214240,
+      "native": 4220568,
+      "caller_candidates": [
+        5548860,
+        5549568,
+        8036588,
+        8038572
+      ],
+      "matched": {
+        "name": "System.@New",
+        "kind": "unique qualified MAP + offset-checked historical IDR + historical named boundary",
+        "historical_boundary": [
+          "decomp/experiments/3ds-support-47/proof.json"
+        ]
+      },
+      "old_donors": [
+        {
+          "va": 5548860,
+          "sites": [
+            5548935
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0103-pascal-3ds-support.json",
+          "carrier": "pascal-3ds-support",
+          "symbol": "C3File3DS.TMaterialList.GetMaterial",
+          "previous_compiled_targets": [
+            4212312
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5549568,
+          "sites": [
+            5549642
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0103-pascal-3ds-support.json",
+          "carrier": "pascal-3ds-support",
+          "symbol": "C3File3DS.TObjectList.GetMesh",
+          "previous_compiled_targets": [
+            4212312
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 8036588,
+          "sites": [
+            8036618
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0008-pascal-camera-presets.json",
+          "carrier": "pascal-camera-presets",
+          "symbol": "CameraPresets.PresetAdd",
+          "previous_compiled_targets": [
+            4208056
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 8038572,
+          "sites": [
+            8038638
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0051-pascal-save-extensions.json",
+          "carrier": "pascal-save-extensions",
+          "symbol": "C3CameraArchive.TPresetArchive.Load",
+          "previous_compiled_targets": [
+            4212340
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled": 4214260,
+      "native": 4220588,
+      "caller_candidates": [
+        5538824,
+        5545852,
+        5547540,
+        5547596,
+        5547612,
+        5547788,
+        5547924,
+        5548000,
+        5551692,
+        8036360,
+        8036668
+      ],
+      "matched": {
+        "name": "System.@Dispose",
+        "kind": "unique qualified MAP + offset-checked historical IDR + historical named boundary",
+        "historical_boundary": [
+          "decomp/experiments/3ds-support-47/proof.json"
+        ]
+      },
+      "old_donors": [
+        {
+          "va": 5538824,
+          "sites": [
+            5539008
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseMaterial",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5545852,
+          "sites": [
+            5545879
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseMeshObj",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5547540,
+          "sites": [
+            5547588
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseLight",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5547596,
+          "sites": [
+            5547606
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseCamera",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5547612,
+          "sites": [
+            5547726
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseCameraMotion",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5547788,
+          "sites": [
+            5547914
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseObjectMotion",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5547924,
+          "sites": [
+            5547990
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseOmnilightMotion",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5548000,
+          "sites": [
+            5548166
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0107-pascal-3ds-mesh.json",
+          "carrier": "pascal-3ds-mesh",
+          "symbol": "C3MeshPacket.ReleaseSpotlightMotion",
+          "previous_compiled_targets": [
+            4212104
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 5551692,
+          "sites": [
+            5551707
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0103-pascal-3ds-support.json",
+          "carrier": "pascal-3ds-support",
+          "symbol": "C3File3DS.TFile3DS.ReleaseNodeList",
+          "previous_compiled_targets": [
+            4212332
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 8036360,
+          "sites": [
+            8036388
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0051-pascal-save-extensions.json",
+          "carrier": "pascal-save-extensions",
+          "symbol": "C3CameraArchive.TPresetArchive.ClearPresets",
+          "previous_compiled_targets": [
+            4212360
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 8036668,
+          "sites": [
+            8036701
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0008-pascal-camera-presets.json",
+          "carrier": "pascal-camera-presets",
+          "symbol": "CameraPresets.TNativePresetManager.DeleteIndex",
+          "previous_compiled_targets": [
+            4208076
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled": 4285780,
+      "native": 4334232,
+      "caller_candidates": [
+        4403108,
+        9300544
+      ],
+      "matched": {
+        "name": "EOutOfResources",
+        "kind": "unique named Delphi class header, VMT self pointer",
+        "sides": [
+          {
+            "header": 4285780,
+            "vmt": 4285856,
+            "name_address": 4285856,
+            "instance_size": 16
+          },
+          {
+            "header": 4334232,
+            "vmt": 4334308,
+            "name_address": 4334308,
+            "instance_size": 16
+          }
+        ]
+      },
+      "old_donors": [
+        {
+          "va": 4403108,
+          "sites": [
+            4403217
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0243-pascal-terra-libraries-20261116.json",
+          "carrier": "pascal-terra-libraries-20261116",
+          "symbol": "Graphics.GDIError",
+          "previous_compiled_targets": [
+            4285780
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 9300544,
+          "sites": [
+            9300687
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0232-pascal-fast-tnt-112.json",
+          "carrier": "pascal-fast-tnt-112",
+          "symbol": "TntStdCtrls.TTntListBoxStrings.Add",
+          "previous_compiled_targets": [
+            4286988
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled": 4913524,
+      "native": 4733372,
+      "caller_candidates": [
+        9311940,
+        9311968,
+        9314288
+      ],
+      "matched": {
+        "name": "menus.tmenuitem.getparentmenu",
+        "kind": "unique qualified MAP + offset-checked historical IDR + historical named boundary",
+        "historical_boundary": [
+          "decomp/experiments/unicode-ui-20261116b/proof.json"
+        ]
+      },
+      "old_donors": [
+        {
+          "va": 9311940,
+          "sites": [
+            9311952
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0217-pascal-fast-tnt-112.json",
+          "carrier": "pascal-fast-tnt-112",
+          "symbol": "TntMenus.TTntMenuItem.Loaded",
+          "previous_compiled_targets": [
+            4599780
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 9311968,
+          "sites": [
+            9311989,
+            9312005
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0217-pascal-fast-tnt-112.json",
+          "carrier": "pascal-fast-tnt-112",
+          "symbol": "TntMenus.TTntMenuItem.MenuChanged",
+          "previous_compiled_targets": [
+            4599780
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 9314288,
+          "sites": [
+            9314389
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0217-pascal-fast-tnt-112.json",
+          "carrier": "pascal-fast-tnt-112",
+          "symbol": "TntMenus.TTntMenuItem.DoDrawText",
+          "previous_compiled_targets": [
+            4599780
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled": 5003044,
+      "native": 9421412,
+      "caller_candidates": [
+        4453548,
+        4453816,
+        4621928,
+        4623764,
+        4628136,
+        4631380,
+        6200352
+      ],
+      "matched": {
+        "name": "Controls.NewStyleControls",
+        "kind": "unique relocated cell referencing initializer-proven storage",
+        "historical_initializer": {
+          "kind": "retained_native_owned_variable",
+          "symbol": "Controls.NewStyleControls",
+          "width": 1,
+          "compiled_va": 5008248,
+          "native_va": 9437300,
+          "compiled_cells": [
+            5003044
+          ],
+          "native_cells": [
+            9421412
+          ],
+          "source_credit": 0,
+          "source_data_installed": false,
+          "evidence": {
+            "native_initializer": 4813712,
+            "native_store_sequence": 4813738,
+            "native_bytes": "e84d0ff7ff25ff0000006683f8040f930574009000e87cfdffff",
+            "compiled_sequence": 4885262,
+            "compiled_bytes": "e829daf5ff25ff0000006683f8040f9305786b4c00e87cfdffff",
+            "API": "kernel32.dll.GetVersion",
+            "expression": "Lo(GetVersion)>=4"
+          }
+        },
+        "compiled_variable": 5008248,
+        "native_variable": 9437300
+      },
+      "old_donors": [
+        {
+          "va": 4453548,
+          "sites": [
+            4453599
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0242-pascal-terra-libraries-20261116.json",
+          "carrier": "pascal-terra-libraries-20261116",
+          "symbol": "Dialogs.TOpenDialog.GetFileNames",
+          "previous_compiled_targets": [
+            5003044
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 4453816,
+          "sites": [
+            4453828
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0203-pascal-vcl-121.json",
+          "carrier": "pascal-vcl-121",
+          "symbol": "Dialogs.TOpenDialog.GetFileName",
+          "previous_compiled_targets": [
+            4847052
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 4621928,
+          "sites": [
+            4621955
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0203-pascal-vcl-121.json",
+          "carrier": "pascal-vcl-121",
+          "symbol": "StdCtrls.TCustomEdit.Create",
+          "previous_compiled_targets": [
+            4847052
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 4623764,
+          "sites": [
+            4623831
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0203-pascal-vcl-121.json",
+          "carrier": "pascal-vcl-121",
+          "symbol": "StdCtrls.TCustomEdit.AdjustHeight",
+          "previous_compiled_targets": [
+            4847052
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 4628136,
+          "sites": [
+            4628146
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0203-pascal-vcl-121.json",
+          "carrier": "pascal-vcl-121",
+          "symbol": "StdCtrls.TCustomComboBox.CMParentColorChanged",
+          "previous_compiled_targets": [
+            4847052
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 4631380,
+          "sites": [
+            4631655
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0203-pascal-vcl-121.json",
+          "carrier": "pascal-vcl-121",
+          "symbol": "StdCtrls.TCustomComboBox.CreateWnd",
+          "previous_compiled_targets": [
+            4847052
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        },
+        {
+          "va": 6200352,
+          "sites": [
+            6200384
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0212-pascal-vcl-130.json",
+          "carrier": "pascal-vcl-130",
+          "symbol": "Grids.TCustomGrid.Create",
+          "previous_compiled_targets": [
+            4965948
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        }
+      ]
+    },
+    {
+      "compiled": 5003156,
+      "native": 9421848,
+      "caller_candidates": [
+        4679592
+      ],
+      "matched": {
+        "name": "MultiMon.EnumDisplayMonitors",
+        "kind": "unique relocated cell referencing initializer-proven storage",
+        "historical_initializer": {
+          "kind": "named_MultiMon_initializer_owned_API_variable",
+          "symbol": "MultiMon.EnumDisplayMonitors",
+          "compiled_va": 5007632,
+          "native_va": 9436620,
+          "width": 4,
+          "compiled_import_cells": [
+            5003156
+          ],
+          "native_import_cells": [
+            9421848
+          ],
+          "storage_retained": true,
+          "source_credit": 0
+        },
+        "compiled_variable": 5007632,
+        "native_variable": 9436620
+      },
+      "old_donors": [
+        {
+          "va": 4679592,
+          "sites": [
+            4679753
+          ],
+          "layer": "decomp/recovered/project-manifest/layers/0185-pascal-fast-vcl-113.json",
+          "carrier": "pascal-fast-vcl-113",
+          "symbol": "Forms.TCustomForm.GetMonitor",
+          "previous_compiled_targets": [
+            4686568
+          ],
+          "evidence_kinds": [
+            "pinned_symbol_binding"
+          ]
+        }
+      ]
+    }
+  ],
+  "other_matches": [
+    {
+      "compiled": 4245496,
+      "native": 4265588,
+      "evidence": {
+        "name": "sysutils.getfileversion",
+        "kind": "unique qualified MAP + offset-checked historical IDR + historical named boundary",
+        "historical_boundary": [
+          "decomp/experiments/unicode-ui-20261116b/proof.json"
+        ]
+      }
+    },
+    {
+      "compiled": 4247728,
+      "native": 4268172,
+      "evidence": {
+        "name": "sysutils.getformatsettings",
+        "kind": "unique qualified MAP + offset-checked historical IDR + historical named boundary",
+        "historical_boundary": [
+          "decomp/experiments/unicode-ui-20261116b/proof.json"
+        ]
+      }
+    },
+    {
+      "compiled": 4335752,
+      "native": 4387940,
+      "evidence": {
+        "name": "classes.makeobjectinstance",
+        "kind": "unique qualified MAP + offset-checked historical IDR + historical named boundary",
+        "historical_boundary": [
+          "decomp/experiments/unicode-ui-20261116b/proof.json"
+        ]
+      }
+    },
+    {
+      "compiled": 4917260,
+      "native": 4737152,
+      "evidence": {
+        "name": "menus.tmenu.finditem",
+        "kind": "unique qualified MAP + offset-checked historical IDR + historical named boundary",
+        "historical_boundary": [
+          "decomp/experiments/unicode-ui-20261116b/proof.json"
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "symbol": "Controls.InitWndProc",
+      "va": 4753580,
+      "size": 183,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "base_six": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "prepared": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "prepared_six": {
+        "error": "Unresolved Pascal implementation"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "Unresolved Pascal implementation"
+      }
+    },
+    {
+      "symbol": "Controls.GetDockSiteAtPos",
+      "va": 4757084,
+      "size": 345,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Controls.RegisterDockSite",
+      "va": 4757432,
+      "size": 93,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6bb8 -> 009000b4 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.TCustomForm.InitAlphaBlending",
+      "va": 4692624,
+      "size": 41,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c5108 -> 008f3c18 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Controls.TWinControl.CMShowingChanged",
+      "va": 4790248,
+      "size": 40,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c52fc -> 008f3f18 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.RestoreFocusState",
+      "va": 4666284,
+      "size": 6,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.SendFocusMessage",
+      "va": 4666924,
+      "size": 32,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c5110 -> 008f3c20 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Graphics.InternalDeletePalette",
+      "va": 4393624,
+      "size": 19,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6894 -> 008ffd50 (image_memory)"
+      }
+    },
+    {
+      "symbol": "WinHelpViewer.TWinHelpViewer.GetViewerName",
+      "va": 4646444,
+      "size": 18,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b44 -> 00900020 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.TApplication.HookSynchronizeWakeup",
+      "va": 4709872,
+      "size": 16,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.TApplication.UnhookSynchronizeWakeup",
+      "va": 4709888,
+      "size": 13,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c59ac -> 008fcc28 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Controls.TControl.BeginDrag",
+      "va": 4768228,
+      "size": 194,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 0048adc4 -> 00471d8c (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 0048adc4 -> 00471d8c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c5880 -> 008fc7b4 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Controls.TControl.Dragging",
+      "va": 4768428,
+      "size": 10,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b90 -> 0090008c (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b90 -> 0090008c (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "bff7457db41bae73997e4974357bf55af04b59cfe1187f84b8b851687db6d644"
+      },
+      "prepared_six": {
+        "proof_sha256": "bff7457db41bae73997e4974357bf55af04b59cfe1187f84b8b851687db6d644"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "proof_sha256": "bff7457db41bae73997e4974357bf55af04b59cfe1187f84b8b851687db6d644"
+      }
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuKeyMsgHook",
+      "va": 4581244,
+      "size": 139,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      }
+    },
+    {
+      "symbol": "ComCtrls.TToolBar.InitMenu",
+      "va": 4582796,
+      "size": 119,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b08 -> 008fffe8 (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "c579a82f2066118feca6fee03bb6cd1bd3af16151dd50855410f2cce3908cbb2"
+      },
+      "prepared_six": {
+        "proof_sha256": "c579a82f2066118feca6fee03bb6cd1bd3af16151dd50855410f2cce3908cbb2"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "proof_sha256": "c579a82f2066118feca6fee03bb6cd1bd3af16151dd50855410f2cce3908cbb2"
+      }
+    },
+    {
+      "symbol": "Controls.TWinControl.CreateSubClass",
+      "va": 4780252,
+      "size": 107,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6668 -> 008fd668 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Dialogs.TCommonDialog.MessageHook",
+      "va": 4451064,
+      "size": 40,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6a7c -> 008fff38 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Graphics.GetClipboardFormats",
+      "va": 4410680,
+      "size": 32,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c478c -> 008f34c4 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Graphics.GetFileFormats",
+      "va": 4410648,
+      "size": 32,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c4790 -> 008f34c8 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Controls.ObjectFromHWnd",
+      "va": 4753764,
+      "size": 49,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Controls.TWinControl.DefaultHandler",
+      "va": 4783772,
+      "size": 262,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b8c -> 00900088 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Dialogs.DialogHook",
+      "va": 4450836,
+      "size": 103,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Dialogs.ExplorerHook",
+      "va": 4451564,
+      "size": 131,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c4818 -> 008f3558 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Graphics.TBitmap.Create",
+      "va": 4419632,
+      "size": 104,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "regex62_unregistered_segment"
+      },
+      "base_six": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared_six": {
+        "error": "regex62_unregistered_segment"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "regex62_unregistered_segment"
+      }
+    },
+    {
+      "symbol": "Forms.SetVisible",
+      "va": 4707028,
+      "size": 90,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c522c -> 008f3d3c (image_memory)"
+      }
+    },
+    {
+      "symbol": "Mask.TCustomMaskEdit.Create",
+      "va": 6183056,
+      "size": 77,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "regex62_unregistered_segment"
+      },
+      "base_six": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared_six": {
+        "error": "regex62_unregistered_segment"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "regex62_unregistered_segment"
+      }
+    },
+    {
+      "symbol": "Dialogs.CallDefWndProc",
+      "va": 4454536,
+      "size": 59,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c481c -> 008f355c (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.TScreen.MonitorFromPoint",
+      "va": 4698532,
+      "size": 48,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c51f8 -> 008f3d08 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.DoFindWindow",
+      "va": 4666764,
+      "size": 97,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.FindTopMostWindow",
+      "va": 4666864,
+      "size": 58,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c5114 -> 008f3c24 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Dialogs.TFindDialog.MessageHook",
+      "va": 4455632,
+      "size": 222,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6a80 -> 008fff3c (image_memory)"
+      }
+    },
+    {
+      "symbol": "ComCtrls.FindButton",
+      "va": 4580232,
+      "size": 171,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b04 -> 008fffe4 (image_memory)"
+      }
+    },
+    {
+      "symbol": "StdCtrls.TCustomMemo.CreateParams",
+      "va": 4625588,
+      "size": 100,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 0040341c -> 0040477c (relative_branch)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 0040341c -> 0040477c (relative_branch)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c4fcc -> 008f3af4 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c4fcc -> 008f3af4 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c4fcc -> 008f3af4 (image_memory)"
+      }
+    },
+    {
+      "symbol": "ComCtrls.InitToolMenuHooks",
+      "va": 4581128,
+      "size": 53,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b1c -> 008ffffc (image_memory)"
+      }
+    },
+    {
+      "symbol": "Controls.IsDelphiHandle",
+      "va": 4757616,
+      "size": 96,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b84 -> 00900080 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b84 -> 00900080 (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "580651765ba975b31b8996485e11501172d658d92744586830df9f62cdca10c2"
+      },
+      "prepared_six": {
+        "proof_sha256": "580651765ba975b31b8996485e11501172d658d92744586830df9f62cdca10c2"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "proof_sha256": "580651765ba975b31b8996485e11501172d658d92744586830df9f62cdca10c2"
+      }
+    },
+    {
+      "symbol": "Controls.FindControl",
+      "va": 4753816,
+      "size": 90,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b88 -> 00900084 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b88 -> 00900084 (image_memory)"
+      },
+      "prepared": {
+        "proof_sha256": "1ee4b760ddf6aaa0d7cc201eef4c1e92eb77830b75d6eb59a5ba733051ced44d"
+      },
+      "prepared_six": {
+        "proof_sha256": "1ee4b760ddf6aaa0d7cc201eef4c1e92eb77830b75d6eb59a5ba733051ced44d"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "proof_sha256": "1ee4b760ddf6aaa0d7cc201eef4c1e92eb77830b75d6eb59a5ba733051ced44d"
+      }
+    },
+    {
+      "symbol": "ComCtrls.ReleaseToolMenuHooks",
+      "va": 4581184,
+      "size": 59,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b00 -> 008fffe0 (image_memory)"
+      }
+    },
+    {
+      "symbol": "ComCtrls.TTabStrings.Put",
+      "va": 4526464,
+      "size": 210,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "regex62_handler_bound"
+      },
+      "base_six": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared_six": {
+        "error": "regex62_handler_bound"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "regex62_handler_bound"
+      }
+    },
+    {
+      "symbol": "ComCtrls.UpdateColumnOrder",
+      "va": 4548596,
+      "size": 269,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "regex62_frame_limit"
+      },
+      "base_six": {
+        "error": "regex62_frame_limit"
+      },
+      "prepared": {
+        "error": "regex62_frame_limit"
+      },
+      "prepared_six": {
+        "error": "regex62_frame_limit"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "regex62_frame_limit"
+      }
+    },
+    {
+      "symbol": "Controls.THintWindow.ActivateHint",
+      "va": 4798876,
+      "size": 473,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "base_six": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "prepared": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "prepared_six": {
+        "error": "regex62_indirect_jump_or_call"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "regex62_indirect_jump_or_call"
+      }
+    },
+    {
+      "symbol": "Forms.TScreen.Create",
+      "va": 4693924,
+      "size": 342,
+      "included": [
+        5003156
+      ],
+      "new_to_base": [
+        5003156
+      ],
+      "new_to_prepared": [],
+      "base": {
+        "error": "regex62_unregistered_segment"
+      },
+      "base_six": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared": {
+        "error": "regex62_unregistered_segment"
+      },
+      "prepared_six": {
+        "error": "regex62_unregistered_segment"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "regex62_unregistered_segment"
+      }
+    },
+    {
+      "symbol": "Grids.NewStrItem",
+      "va": 6222864,
+      "size": 43,
+      "included": [
+        4214240
+      ],
+      "new_to_base": [
+        4214240
+      ],
+      "new_to_prepared": [
+        4214240
+      ],
+      "base": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Grids.DisposeStrItem",
+      "va": 6222908,
+      "size": 12,
+      "included": [
+        4214260
+      ],
+      "new_to_base": [
+        4214260
+      ],
+      "new_to_prepared": [
+        4214260
+      ],
+      "base": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004bd3a4 -> 005ef3f0 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Graphics.TFileFormatsList.Destroy",
+      "va": 5322524,
+      "size": 76,
+      "included": [
+        4214260
+      ],
+      "new_to_base": [
+        4214260
+      ],
+      "new_to_prepared": [
+        4214260
+      ],
+      "base": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "base_six": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "prepared": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "prepared_six": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "Missing unique native IDR name Graphics.TFileFormatsList.Destroy"
+      }
+    },
+    {
+      "symbol": "ComCtrls.GetComCtlVersion",
+      "va": 4525352,
+      "size": 30,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      },
+      "other_matches": [
+        4245496
+      ],
+      "other_new_to_prepared": [
+        4245496
+      ],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6afc -> 008fffdc (image_memory)"
+      }
+    },
+    {
+      "symbol": "Graphics.TFileFormatsList.Add",
+      "va": 4409132,
+      "size": 131,
+      "included": [
+        4214240
+      ],
+      "new_to_base": [
+        4214240
+      ],
+      "new_to_prepared": [
+        4214240
+      ],
+      "base": {
+        "error": "regex62_handler_bound"
+      },
+      "base_six": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared": {
+        "error": "regex62_handler_bound"
+      },
+      "prepared_six": {
+        "error": "regex62_handler_bound"
+      },
+      "other_matches": [],
+      "other_new_to_prepared": [],
+      "prepared_all": {
+        "error": "regex62_handler_bound"
+      }
+    },
+    {
+      "symbol": "Forms.TApplication.CheckIniChange",
+      "va": 4700468,
+      "size": 87,
+      "included": [],
+      "new_to_base": [],
+      "new_to_prepared": [],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      },
+      "other_matches": [
+        4247728
+      ],
+      "other_new_to_prepared": [
+        4247728
+      ],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b60 -> 00900040 (image_memory)"
+      }
+    },
+    {
+      "symbol": "ComCtrls.ToolMenuGetMsgHook",
+      "va": 4580404,
+      "size": 724,
+      "included": [
+        4913524
+      ],
+      "new_to_base": [
+        4913524
+      ],
+      "new_to_prepared": [
+        4913524
+      ],
+      "base": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "base_six": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "prepared": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "prepared_six": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      },
+      "other_matches": [
+        4917260
+      ],
+      "other_new_to_prepared": [
+        4917260
+      ],
+      "prepared_all": {
+        "error": "unresolved_address_identity: 004c6b10 -> 008ffff0 (image_memory)"
+      }
+    },
+    {
+      "symbol": "Forms.TApplication.CreateHandle",
+      "va": 4699392,
+      "size": 417,
+      "included": [
+        4285780,
+        5003044
+      ],
+      "new_to_base": [
+        4285780,
+        5003044
+      ],
+      "new_to_prepared": [
+        4285780
+      ],
+      "base": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "base_six": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "prepared": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "prepared_six": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      },
+      "other_matches": [
+        4335752
+      ],
+      "other_new_to_prepared": [
+        4335752
+      ],
+      "prepared_all": {
+        "error": "Missing unique native IDR name Forms.TApplication.CreateHandle"
+      }
+    }
+  ]
+}
