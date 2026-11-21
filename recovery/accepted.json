@@ -270,6 +270,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-osw-filer-string-20261121/proof.json": "decomp/experiments/glscene-osw-filer-string-20261121/verify.py",
+    "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-material-entrypoints-20261121/verify.py",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json": "decomp/experiments/glscene-osw-method-layouts-20261121/verify.py",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-named-entrypoints-20261121/verify.py",
     "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json": "decomp/experiments/glscene-osw-sound-registration-20261121/verify.py",
@@ -1004,6 +1005,7 @@
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
     "decomp/experiments/glscene-osw-filer-string-20261121/proof.json",
+    "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
     "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
@@ -81942,6 +81944,20 @@
       "va": 5158372
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
+        "recovered/project.json:set801"
+      ],
+      "ranges": [
+        [
+          5158484,
+          5158537
+        ]
+      ],
+      "va": 5158484
+    },
+    {
       "indexed_ranges": [
         [
           5158540,
@@ -83856,6 +83872,52 @@
     {
       "indexed_ranges": [
         [
+          5178700,
+          5178899
+        ],
+        [
+          5178906,
+          5178912
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
+        "recovered/project.json:set801"
+      ],
+      "ranges": [
+        [
+          5178700,
+          5178912
+        ]
+      ],
+      "va": 5178700
+    },
+    {
+      "indexed_ranges": [
+        [
+          5178912,
+          5179176
+        ],
+        [
+          5179183,
+          5179189
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
+        "recovered/project.json:set801"
+      ],
+      "ranges": [
+        [
+          5178912,
+          5179189
+        ]
+      ],
+      "va": 5178912
+    },
+    {
+      "indexed_ranges": [
+        [
           5179192,
           5179211
         ]
@@ -83890,6 +83952,25 @@
         ]
       ],
       "va": 5179244
+    },
+    {
+      "indexed_ranges": [
+        [
+          5179288,
+          5179454
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
+        "recovered/project.json:set801"
+      ],
+      "ranges": [
+        [
+          5179288,
+          5179454
+        ]
+      ],
+      "va": 5179288
     },
     {
       "indexed_ranges": [
@@ -84101,6 +84182,20 @@
       "va": 5180916
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
+        "recovered/project.json:set801"
+      ],
+      "ranges": [
+        [
+          5180988,
+          5181046
+        ]
+      ],
+      "va": 5180988
+    },
+    {
       "indexed_ranges": [
         [
           5181064,
@@ -84137,6 +84232,20 @@
         ]
       ],
       "va": 5181140
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-material-entrypoints-20261121/proof.json",
+        "recovered/project.json:set801"
+      ],
+      "ranges": [
+        [
+          5181356,
+          5181508
+        ]
+      ],
+      "va": 5181356
     },
     {
       "indexed_ranges": [
@@ -259775,11 +259884,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.49595530314708,
-    "full_proved_bytes": 1509523,
-    "indexed_bytes": 1303686,
-    "outside_index_bytes": 205837,
-    "unique_bodies": 14051,
-    "unique_indexed_bodies": 12266
+    "byte_percentage": 43.51734151681303,
+    "full_proved_bytes": 1510441,
+    "indexed_bytes": 1304327,
+    "outside_index_bytes": 206114,
+    "unique_bodies": 14057,
+    "unique_indexed_bodies": 12269
   }
 }

@@ -1,0 +1,146 @@
+{
+  "base": "3b9528122f5340ab8286f2f8a986a4cd8f596ae2",
+  "carriers": [
+    {
+      "candidates": [
+        {
+          "declaration": "procedure TGLLibMaterial.NotifyUsers;",
+          "label": "gltexture.tgllibmaterial.notifyusers",
+          "native_label": "oswtexture.sub_004f054c",
+          "parent": null,
+          "profile": "finally",
+          "size": 212,
+          "va": 5178700
+        },
+        {
+          "declaration": "procedure TGLLibMaterial.NotifyUsersOfTexMapChange;",
+          "label": "gltexture.tgllibmaterial.notifyusersoftexmapchange",
+          "native_label": "oswtexture.sub_004f0620",
+          "parent": null,
+          "profile": "finally",
+          "size": 277,
+          "va": 5178912
+        },
+        {
+          "declaration": "procedure TGLShader.NotifyChange(Sender : TObject);",
+          "label": "gltexture.tglshader.notifychange",
+          "native_label": "oswtexture.sub_004eb654",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 53,
+          "va": 5158484
+        },
+        {
+          "declaration": "procedure TGLLibMaterial.SetName(const val : TGLLibMaterialName);",
+          "label": "gltexture.tgllibmaterial.setname",
+          "native_label": "oswtexture.toswlibmaterial.setname",
+          "parent": null,
+          "profile": "finally",
+          "size": 166,
+          "va": 5179288
+        },
+        {
+          "declaration": "procedure TGLMaterialLibrary.SetTexturePaths(const val : String);",
+          "label": "gltexture.tglmateriallibrary.settexturepaths",
+          "native_label": "oswtexture.toswmateriallibrary.settexturepaths",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 152,
+          "va": 5181356
+        },
+        {
+          "declaration": "destructor TGLMaterialLibrary.Destroy;",
+          "label": "gltexture.tglmateriallibrary.destroy",
+          "native_label": "oswtexture.toswmateriallibrary.destroy",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 58,
+          "va": 5180988
+        }
+      ],
+      "seed": "fast-script-98ae",
+      "serial": 1
+    }
+  ],
+  "checked_intervals": [
+    [
+      5178700,
+      5178912
+    ],
+    [
+      5178912,
+      5179189
+    ],
+    [
+      5158484,
+      5158537
+    ],
+    [
+      5179288,
+      5179454
+    ],
+    [
+      5181356,
+      5181508
+    ],
+    [
+      5180988,
+      5181046
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "c67eaf3d6133b01995ca46de8330eaaaff011fff3da1cd62db62f63f7919eca5",
+  "manifest_sha256": "bc33d3e79e094d7296f1504719c214b443d64560aa0f739cff13b100a6ba72ee",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}
