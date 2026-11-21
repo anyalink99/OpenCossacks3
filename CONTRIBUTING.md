@@ -74,6 +74,12 @@ layer/ledger/ownership/catalog и настоящий audit checkpoint в чис�
 Это не publication receipt; автоматический повтор перед каждым обычным checkpoint
 дублирует уже имеющиеся проверки. [Результаты и ограничения](decomp/experiments/batch-finalization-20261118/RESULTS.md).
 
+Для широкого поиска по сохранённым Delphi DLL/MAP используйте `tools/recovery.py scan`.
+Два процесса проверяют отдельные сборки. Очередь показывает готовые тела и уникальные
+байты, для которых осталась одна привязка. Команда `accept-batches` запускает свежие
+проверки подготовленных экспериментов в отдельном клоне и объединяет упаковку,
+ledger и preflight. [Команды и воспроизводимые замеры](decomp/experiments/recovery-stream-pipeline-20261121/README.md).
+
 Для небольших library batches доступен [preparation preflight](decomp/experiments/batch-preparation-20261118/README.md):
 до компиляции проверяет явные пути unit-файлов, loaded helper pins и совместимость
 pin manifest с выбранным checkpoint. Отказ не разрешает запуск producer; `READY`

@@ -1,0 +1,696 @@
+{
+  "baseline": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "historical": {
+    "cases": {
+      "four": {
+        "cached_refusals": 0,
+        "carriers": 39,
+        "dependencies": 23,
+        "elapsed_s": 35.453,
+        "first_ready_s": 8.953,
+        "fresh_results": 3974,
+        "ready": 22,
+        "ready_unique_bytes": 5747,
+        "setup_s": 6.703,
+        "signature_requests": 10260,
+        "unique_signature_searches": 1256,
+        "workers": 4
+      },
+      "one": {
+        "cached_refusals": 0,
+        "carriers": 39,
+        "dependencies": 23,
+        "elapsed_s": 87.484,
+        "first_ready_s": 12.921,
+        "fresh_results": 3974,
+        "ready": 22,
+        "ready_unique_bytes": 5747,
+        "setup_s": 6.656,
+        "signature_requests": 10260,
+        "unique_signature_searches": 1256,
+        "workers": 1
+      },
+      "two": {
+        "cached_refusals": 0,
+        "carriers": 39,
+        "dependencies": 23,
+        "elapsed_s": 49.407,
+        "first_ready_s": 8.422,
+        "fresh_results": 3974,
+        "ready": 22,
+        "ready_unique_bytes": 5747,
+        "setup_s": 6.625,
+        "signature_requests": 10260,
+        "unique_signature_searches": 1256,
+        "workers": 2
+      },
+      "warm-two": {
+        "cached_refusals": 3750,
+        "carriers": 39,
+        "dependencies": 23,
+        "elapsed_s": 13.562,
+        "first_ready_s": 8.672,
+        "fresh_results": 224,
+        "ready": 22,
+        "ready_unique_bytes": 5747,
+        "setup_s": 6.422,
+        "signature_requests": 8102,
+        "unique_signature_searches": 631,
+        "workers": 2
+      }
+    },
+    "hashes": {
+      "queue": "03c850fc261d39c21ca1d305e0b016a46f77f7e2f4b822e245073c9907af5ea7",
+      "results": "3b731e009c7e4d301ce8eabe6379cc48d541803826159e699d3b5a6142db66d2"
+    },
+    "historical_selection": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+    "import_control": {
+      "additional": [
+        {
+          "size": 972,
+          "symbol": "grids.tcustomgrid.mousedown",
+          "va": 6216032,
+          "witnesses": [
+            {
+              "compiled": 4222560,
+              "kind": "unique_named_import_thunk",
+              "library": "user32.dll",
+              "native": 4230620,
+              "symbol": "SetTimer"
+            }
+          ]
+        },
+        {
+          "size": 361,
+          "symbol": "stdctrls.tcustomcombo.cncommand",
+          "va": 4629480,
+          "witnesses": [
+            {
+              "compiled": 4222304,
+              "kind": "unique_named_import_thunk",
+              "library": "user32.dll",
+              "native": 4230308,
+              "symbol": "PostMessageA"
+            }
+          ]
+        },
+        {
+          "size": 211,
+          "symbol": "graphics.tbitmap.setpalette",
+          "va": 4425248,
+          "witnesses": [
+            {
+              "compiled": 4220720,
+              "kind": "unique_named_import_thunk",
+              "library": "gdi32.dll",
+              "native": 4228420,
+              "symbol": "DeleteObject"
+            }
+          ]
+        },
+        {
+          "size": 72,
+          "symbol": "forms.tscreen.setcursors",
+          "va": 4696164,
+          "witnesses": [
+            {
+              "compiled": 4222200,
+              "kind": "unique_named_import_thunk",
+              "library": "user32.dll",
+              "native": 4230172,
+              "symbol": "LoadCursorA"
+            }
+          ]
+        }
+      ],
+      "additional_unique_bytes": 1616,
+      "after_ready": 22,
+      "before_ready": 18
+    },
+    "later_confirmed_ready": [
+      {
+        "archive": "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
+        "size": 1132,
+        "symbol": "grids.tcustomgrid.keydown",
+        "va": 6214836
+      },
+      {
+        "archive": "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "size": 972,
+        "symbol": "grids.tcustomgrid.mousedown",
+        "va": 6216032
+      },
+      {
+        "archive": "decomp/experiments/delphi-early-finally-unwind-20261121/proof.json",
+        "size": 512,
+        "symbol": "classes.tstreamadapter.copyto",
+        "va": 4387076
+      },
+      {
+        "archive": "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
+        "size": 416,
+        "symbol": "grids.modifypixelscrollbar",
+        "va": 6210724
+      },
+      {
+        "archive": "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
+        "size": 361,
+        "symbol": "stdctrls.tcustomcombo.cncommand",
+        "va": 4629480
+      },
+      {
+        "archive": "decomp/experiments/delphi-compiler-exception-tails-20261121/proof.json",
+        "size": 314,
+        "symbol": "extctrls.tcustompanel.cmdockclient",
+        "va": 4475912
+      },
+      {
+        "archive": "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "size": 215,
+        "symbol": "grids.tcustomgrid.changesize",
+        "va": 6208220
+      },
+      {
+        "archive": "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "size": 211,
+        "symbol": "graphics.tbitmap.setpalette",
+        "va": 4425248
+      },
+      {
+        "archive": "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
+        "size": 210,
+        "symbol": "comctrls.tcustomlistview.getnextitem",
+        "va": 4557736
+      },
+      {
+        "archive": "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "size": 173,
+        "symbol": "graphics.tpicture.setgraphic",
+        "va": 4411024
+      },
+      {
+        "archive": "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "size": 132,
+        "symbol": "classes.tstreamadapter.seek",
+        "va": 4386844
+      },
+      {
+        "archive": "decomp/experiments/delphi-except-frame-stacks-20261121/proof.json",
+        "size": 130,
+        "symbol": "comctrls.tcustomtabcontrol.tcmadjustrect",
+        "va": 4530508
+      },
+      {
+        "archive": "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "size": 124,
+        "symbol": "forms.tcustomform.docreate",
+        "va": 4674192
+      },
+      {
+        "archive": "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "size": 123,
+        "symbol": "classes.tstreamadapter.stat",
+        "va": 4387636
+      },
+      {
+        "archive": "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+        "size": 104,
+        "symbol": "graphics.tclipboardformats.add",
+        "va": 4410412
+      },
+      {
+        "archive": "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
+        "size": 104,
+        "symbol": "comctrls.tlistitem.getstate",
+        "va": 4542588
+      },
+      {
+        "archive": "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "size": 103,
+        "symbol": "classes.tstreamadapter.write",
+        "va": 4386740
+      },
+      {
+        "archive": "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "size": 102,
+        "symbol": "dialogs.tmessageform.customkeydown",
+        "va": 4456620
+      },
+      {
+        "archive": "decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/proof.json",
+        "size": 97,
+        "symbol": "classes.tstreamadapter.setsize",
+        "va": 4386976
+      },
+      {
+        "archive": "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "size": 83,
+        "symbol": "wsdlintf.twidestrings.indexof",
+        "va": 5498108
+      },
+      {
+        "archive": "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "size": 72,
+        "symbol": "forms.tscreen.setcursors",
+        "va": 4696164
+      },
+      {
+        "archive": "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "size": 57,
+        "symbol": "wsdlintf.twidestrings.get",
+        "va": 5498028
+      }
+    ],
+    "min_size": 48,
+    "reference": {
+      "actual_searches": 10260,
+      "elapsed_s": 119.39,
+      "first_ready_s": 34.921,
+      "signature_requests": 10260,
+      "unique_signature_searches": null
+    },
+    "selection_control": {
+      "equals_cold": true,
+      "recovered_after_release": true,
+      "suppressed_bytes": 1132,
+      "va": 6214836,
+      "warm_cached_refusals": 3750
+    }
+  },
+  "current": {
+    "cached_refusals": 0,
+    "elapsed_s": 13.0,
+    "first_ready_s": null,
+    "fresh_results": 804,
+    "setup_s": 4.031,
+    "signature_requests": 10260,
+    "unique_signature_searches": 1256,
+    "workers": 2,
+    "ready": 0,
+    "ready_unique_bytes": 0,
+    "last_dependencies": 0
+  },
+  "cores": [
+    {
+      "end": 5136608,
+      "library": "jpeg",
+      "proof": "decomp/experiments/jpeg-6b/proof.json",
+      "section": "_TEXT",
+      "start": 5063692
+    },
+    {
+      "end": 9393964,
+      "library": "jpeg",
+      "proof": "decomp/experiments/jpeg-6b/proof.json",
+      "section": "_DATA",
+      "start": 9391792
+    },
+    {
+      "end": 4851248,
+      "library": "zlib",
+      "proof": "decomp/experiments/zlib-104/exact-c-core-proof.json",
+      "section": "_TEXT",
+      "start": 4816168
+    },
+    {
+      "end": 9389660,
+      "library": "zlib",
+      "proof": "decomp/experiments/zlib-104/exact-c-core-proof.json",
+      "section": "_DATA",
+      "start": 9387920
+    }
+  ],
+  "group": {
+    "base": "ec8bf3aafcd67592498ff2c763a6d18f8be95fb3",
+    "bodies": 2,
+    "commit": "52878bfe35cf095839177a5db9fef45a500295f1",
+    "elapsed_s": 118.454,
+    "inputs": "367e2e5effc7e59b5c5edfecf25f2356d3e19fedba15e1b216b5403fc7bd83a4",
+    "timings": [
+      {
+        "seconds": 13.156,
+        "stage": "setup"
+      },
+      {
+        "seconds": 9.141,
+        "stage": "install delphi-toolbar-button-index-20261121"
+      },
+      {
+        "seconds": 13.187,
+        "stage": "install delphi-thread-entry-20261121"
+      },
+      {
+        "seconds": 21.485,
+        "stage": "pack"
+      },
+      {
+        "seconds": 13.625,
+        "stage": "ledger"
+      },
+      {
+        "seconds": 16.093,
+        "stage": "preflight"
+      },
+      {
+        "seconds": 4.141,
+        "stage": "fresh replay delphi-toolbar-button-index-20261121"
+      },
+      {
+        "seconds": 3.297,
+        "stage": "fresh replay delphi-thread-entry-20261121"
+      }
+    ],
+    "unique_bytes": 490,
+    "original": "fb07bf902d8cb2aa4ecdb2c5bf5e63b431d716f4",
+    "identical_paths": [
+      "decomp/recovered",
+      "recovery/accepted.json",
+      "decomp/experiments/delphi-toolbar-button-index-20261121",
+      "decomp/experiments/delphi-thread-entry-20261121"
+    ]
+  },
+  "carriers": [
+    {
+      "seed": "delphi-listbox-hint-clipboard-20261121-02-lifecycle",
+      "key": "c89d2ff3df4e2ed906c78d2a4117e75764133da65542f84131a3a21783488715",
+      "workspace": "p01",
+      "map_name": "StockSupportProbe.map",
+      "map_sha256": "486186fcaf318ae9b3c81ba13834c08969bd1d1aafcf37821e75762a502de3d6",
+      "dll_sha256": "7b1474a6b48c8b93c4fe3fe0cef8578cb6015106f5577aa33ea7dcfe3efc96d1"
+    },
+    {
+      "seed": "delphi-bookmarks-and-rtl-20261121-02",
+      "key": "e055c4270fe61c5b78f3d34d63b63e55d96271685bc830b7609abe652b7c7577",
+      "workspace": "p02",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "c28e73eb245d105bd8b8436916afb66f2459b34fb3b562514ea182e830d6cff4",
+      "dll_sha256": "e6dd46447fb0a058d133819ca03362f8a31da8951ae1debd0d4efce7d7193f75"
+    },
+    {
+      "seed": "delphi-wide-strings-and-math-20261121-01",
+      "key": "b1d9aad9c54045f31f2382e89bb194f28d30aee78d2679fd760c9c8a4e5a9bbf",
+      "workspace": "p03",
+      "map_name": "WideMathProbe.map",
+      "map_sha256": "374539fff12e37d98a099d3b2ae1121c0fc80fd7c86361cfb26075adb2b3bb59",
+      "dll_sha256": "c65ce0e5a12855c4e68c04ca503828d63bf53e075f5e8e6b3b284f9d2d7d3149"
+    },
+    {
+      "seed": "delphi-bitmap-read-dib-compression-20261121-01-frame_stack",
+      "key": "8b37c0ae30ee09ab4157d8d29e8446d2a3927cb3afcb7ab224c20c6d499ad1cb",
+      "workspace": "p04",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "8d88b2bf039aeb07e0693609d5c2030ec680b820ecea8606460ae7a926b8d8be",
+      "dll_sha256": "715c29a181f692501329b6786a84a6cd82ee5974a6c200193d2e41a540954aa6"
+    },
+    {
+      "seed": "fast-rtl-123",
+      "key": "51744cedb063883ea53a7779c29da232dec37a10bac86ba4acc9b2256af74f33",
+      "workspace": "p05",
+      "map_name": "RTLProbe123.map",
+      "map_sha256": "5476918b0640a94ba0969a23dd4d1c2c409dec1c3c13a590df8dc2678a47e0f9",
+      "dll_sha256": "507f650f5256f1016f97780b901602b03feec3c1d25ccdf02db7897669f9c56a"
+    },
+    {
+      "seed": "fast-script-98aa",
+      "key": "1f1720a22cf8de4c8fb76872dcac06ec5239221ee7598a19e0c75f39a066c832",
+      "workspace": "p06",
+      "map_name": "ScriptProbe98aa.map",
+      "map_sha256": "bbe58dd5145ff9c74dbcfc45441f8decdcc4f47b4473b3cc9a2cbee0d96eb3ae",
+      "dll_sha256": "56156fffbc5c2ea2c0c6bb242fac78af8b1dd4555d7962b2a2096c79b9d58cae"
+    },
+    {
+      "seed": "fast-tnt-112",
+      "key": "c4837eeb73d5b708863032ac2ea4f0cb53159311ddb18e7ebd52672a676af650",
+      "workspace": "p07",
+      "map_name": "TntProbe112.map",
+      "map_sha256": "9fcfb46b0fddeb952a99db84a8eb07b9a2f9ebe0c545a9c9a04b2d7df71b615f",
+      "dll_sha256": "5dc9f5238c6a91c7d6981d85e32ede0dc1e1a7e7e4ea035af963ddded157bdcd"
+    },
+    {
+      "seed": "fast-vcl-109",
+      "key": "3018a23783310d60b357c4a8a59cae110f7e39006efe85a014c5de3cd4e4b23f",
+      "workspace": "p08",
+      "map_name": "RTLProbe109.map",
+      "map_sha256": "0f75334773ef5f032858cabd2e7c3770a32833b6991538c509231236c4c8a7ee",
+      "dll_sha256": "9670fb7f4bc0057c8b041e086ff1e67fd36d34692918e32e08c260adbe9a2247"
+    },
+    {
+      "seed": "fast-vcl-117",
+      "key": "29f329f3600de7c0ce9277bf7c6ac6d3d9bc25310456f9a73f0f379db5ed1072",
+      "workspace": "p09",
+      "map_name": "RTLProbe117.map",
+      "map_sha256": "2505126d84080b07a1e3760687060690402557b91bb0ff2a71f37e336006c217",
+      "dll_sha256": "5b29411d72fe50017d2415aa8e790e5a46f57b228abaaa2079021f87d915e68f"
+    },
+    {
+      "seed": "fast-vcl-120",
+      "key": "d9fb75df3d647a77139589c979ca7133dcba30d48080ada945cfc894efac02db",
+      "workspace": "p10",
+      "map_name": "RTLProbe120.map",
+      "map_sha256": "b42fa770b92906b9b1eff38c2501a7b83315d708f0261bb189f3157ad05bab2b",
+      "dll_sha256": "14114c20a4d2ba56dfffbbe481c087c78a3aa5cdd2cf5afcafcd6af03d20f21b"
+    },
+    {
+      "seed": "fast-vcl-129",
+      "key": "93fa40c506b211cf729030c417a2e8bf67506b6fcf169448d8346121baff8400",
+      "workspace": "p11",
+      "map_name": "RTLProbe129.map",
+      "map_sha256": "909f43a1cf5f351f1c217551b5c977e24696cea64d76a72aa0272a2892fbd010",
+      "dll_sha256": "02a69643add0e493db54f2f49a6f19ba4c48e5dce227fbc3e7031f51de2117d0"
+    },
+    {
+      "seed": "imagelist-construction",
+      "key": "e16f4d3d29ea4cf84fb97955b3525f59873e80c0907f2183f7770d087da2bb18",
+      "workspace": "p12",
+      "map_name": "ImageListCreationProbe.map",
+      "map_sha256": "0f95059e4d3b3a361e07e4aaa3dc522e8704d206423fb0c2014b95aac1736913",
+      "dll_sha256": "f10352ceef9b62358d34854d41591f99d628b29fd6f24c3018e7a04da3677ec9"
+    },
+    {
+      "seed": "delphi-themed-menu-draw-20261121-01",
+      "key": "31ec4b56a30bb2d7c7fc946214d784b7e92aabb2418c336bf4592bc0649c83ee",
+      "workspace": "p13",
+      "map_name": "MenuThemedDrawProbe.map",
+      "map_sha256": "0e97f81d36c6cf07deff1cb68d6680d99c15b8a2d749fb80e8652babf7087d1d",
+      "dll_sha256": "19a1c4b38fad489c161268ff3554e179d3e0afbbd38b8da63300c117c08146cb"
+    },
+    {
+      "seed": "network-indy-20261115",
+      "key": "66f170bb3ab1e16e1517971cefdd916102e4f71c0aa9d65ef4c64b01c9e260f7",
+      "workspace": "p14",
+      "map_name": "ScriptProbe98ab.map",
+      "map_sha256": "f144440785839eb82b0ed20187f74be7f95c8f6b82fe852c54b0c49c581e428f",
+      "dll_sha256": "af0daded264019f0bfbfba9370509ea7a59e296d846e2bf075be39b03ddc445d"
+    },
+    {
+      "seed": "network-sckt-20261115",
+      "key": "38b43e4b7e5ca7e6c4855848fa4001f04d390df83b369d3af37bc9831b54dfc5",
+      "workspace": "p15",
+      "map_name": "RTLProbe120.map",
+      "map_sha256": "e0622a9e8b4f9366e3aab35372aa039b3242e54e2c1825d57ed65b44451bee46",
+      "dll_sha256": "2a57b675371a5858b8b033114aead11061f5e589f62e1e2ec0b6bc4d8a043a31"
+    },
+    {
+      "seed": "delphi-vcl-guards-and-disk-space-20261121-02",
+      "key": "9f1e486468e8107ba254859184436c288c441fc10ea68b28cae715b2db417460",
+      "workspace": "p16",
+      "map_name": "RTLProbe123.map",
+      "map_sha256": "7f9b34f827d3db178b6d743cb2261400801f0dd1e80c6bb1cdad74f2dd2dd4a3",
+      "dll_sha256": "b2f0c9a382b3af50d63b1bac2b36a9b3418983bbf71a0e5bbc8d3e40b7fd20b6"
+    },
+    {
+      "seed": "delphi-toolbar-rtl-and-control-abi-20261121-03",
+      "key": "aa19bdb438c8fc671726e54cd734310387afb3c181ac32ca7c56c6f6070427e1",
+      "workspace": "p17",
+      "map_name": "RTLProbe123.map",
+      "map_sha256": "55df09dc7fe98f807241f17785232f96c1e9bd6ab73a68f96c11f3ac579c8e3e",
+      "dll_sha256": "dff66fa564edd807c0a328faf6641f192d9b618360e1d3b05d7d5c44e43a6a66"
+    },
+    {
+      "seed": "delphi-toolbar-wrap-and-locale-era-20261121-02",
+      "key": "25fbe84058889326f1f533fc304bc4fdf05b673da891ac14d6472f19bb90bdcd",
+      "workspace": "p18",
+      "map_name": "RTLProbe123.map",
+      "map_sha256": "3f849fca556ac251361f0039b84b5c6f9d44ee49be486231ed55dfcd2cae559f",
+      "dll_sha256": "bfac4bbd92d76758e9ba151157e255d3cf421543aa49f70bea6cce612d1e23ef"
+    },
+    {
+      "seed": "delphi-path-and-imagelist-overloads-20261121-01",
+      "key": "fc1e7ee20c717f149a112182610a93b10b41e5fbe2e6576ed05880c7de00b09e",
+      "workspace": "p19",
+      "map_name": "RTLProbe123.map",
+      "map_sha256": "8b798202e759bf158911a443c9e281082ad459b7be522894d16da34365aec0b2",
+      "dll_sha256": "ee1cfba043fbe76067fba0bf92970e1b4ac03eba19d314ae5d596875e5245bf5"
+    },
+    {
+      "seed": "delphi-stock-support-units-20261120",
+      "key": "59fd211f1fecc38e7b038755e56a2176d7316aeb7663a6d0f6283aaa7523736f",
+      "workspace": "p20",
+      "map_name": "StockSupportProbe.map",
+      "map_sha256": "0dca46f97da6a3de8a736e6aecc93d16501fe8651cacc2c2d61e862cf40824d1",
+      "dll_sha256": "457969fa5629db3af78e60b9ac5dbe19ba67dc2c28ecf1e92173bc96f32daa6a"
+    },
+    {
+      "seed": "delphi-stock-vcl-dialogs-20261120",
+      "key": "c0f80842e5f9b4ff36eec10cbbf562d9645c91093daa05643a45eb6cb8ea548e",
+      "workspace": "p21",
+      "map_name": "StockVclDialogsProbe.map",
+      "map_sha256": "6d6f497ea50c7f1329edc65fe9f3d6e4b67552a1b775ffa63c78174fee0cecb8",
+      "dll_sha256": "a7a1c75e1a56b10ebc240f344ff2e9c3706e2845d9a1553ca2066125712a23b1"
+    },
+    {
+      "seed": "delphi-synedit-stable-constructors-and-helpers-20261121-01-frame_stack",
+      "key": "3ba08bf36f86ac3e4490ce9b945673228b67198de4c418cd6a6e4c048252aaaa",
+      "workspace": "p22",
+      "map_name": "SynLocaleProbe.map",
+      "map_sha256": "67166ca4ee3dd3466ac7403e888482b4a915da76a01a0bd2f1f422633bfd9a63",
+      "dll_sha256": "a98132c8e45e9207457cf935733485f83e9d35e402d820ef9c77c89fe84df21c"
+    },
+    {
+      "seed": "synedit-78",
+      "key": "f7ed453268319daad8c0c705b31fe938a4c081b49b2e6b50bfa0389cfb54b9ff",
+      "workspace": "p23",
+      "map_name": "SynProbe.map",
+      "map_sha256": "e35a8032fbc7dd9d89ae97f52782175108f8f5acbe164731d3d72a57d3941e5c",
+      "dll_sha256": "a54bbb1baaea4553e2cb2be7c573cb3236439fe3d397ceb1dc7103938d1a0fc4"
+    },
+    {
+      "seed": "synedit79-restored-20261120",
+      "key": "5e8444b0e6260e7019662e62e08ebbcc148bc9d7743e9f13d98433acdf75a7d8",
+      "workspace": "p24",
+      "map_name": "SynLocaleProbe.map",
+      "map_sha256": "988f1cbbef651b4a72113aca957a4a850629294ed33a3b429369418fbaeb13b2",
+      "dll_sha256": "f33f4ed39da641021776a68f4d29ab52c53d5844a9dd8059c8f4943d61d71095"
+    },
+    {
+      "seed": "delphi-synedit-search-and-range-20261121-01-compiler_tail",
+      "key": "f843339c6db261354a9f841965353e2cfe22f3e216c85916364945af2c5b0f30",
+      "workspace": "p25",
+      "map_name": "SynLocaleProbe.map",
+      "map_sha256": "0559d30d7129a3c9eca79c395089599171b98af312ebb29b1ca40d1ca3743728",
+      "dll_sha256": "b9205d59080b605c805d08ca35f36bc27a628dc18ccd4998e4657ed5dbdfd973"
+    },
+    {
+      "seed": "delphi-synedit-registry-handler-20261121-01-frame_stack",
+      "key": "ac0894a30b3e32067131382cd4e3b488940dbfecfcbb1a84b7b6e31127ad8422",
+      "workspace": "p26",
+      "map_name": "SynLocaleProbe.map",
+      "map_sha256": "533de454ae1af6f64fddb569bd73cf598a78e99ad0f46d62fb3184062de66c50",
+      "dll_sha256": "1dfdaf50fcb483aa53c2bda37a622a3d080752c84ee1b8e6b96fdd09a8e74f75"
+    },
+    {
+      "seed": "terra-libraries-20261116",
+      "key": "ff3e7c98d0bb7fa03642ea28a13889579941127805d907c3b6b9db7b3d860d5b",
+      "workspace": "p28",
+      "map_name": "VCLProbe142.map",
+      "map_sha256": "fb657f7f325b1ebdfa01077f2dcc7dcef433c44130f41dc75384ffec0b489903",
+      "dll_sha256": "1aa195d3a77a68e07696414ad0f45f48557524c81354e97ff6e6c0620a785443"
+    },
+    {
+      "seed": "delphi-menus-variants-and-visuals-20261121-05",
+      "key": "d0b9d6bf6eb374a6f1167e46251dc36262221e0391683cda46d5abc43e6570d5",
+      "workspace": "p29",
+      "map_name": "StockVariantProbe.map",
+      "map_sha256": "cab10a45933a47cc97b59fb1e5f4c4e73f72cc315361018472361ca9f198ac68",
+      "dll_sha256": "f80098af32bd36196cefd2fb0ef0433c756fad77b78bb58e1ff028691bcf3c32"
+    },
+    {
+      "seed": "official-vcl-142",
+      "key": "8b63a3dd09424e7e83db091e20604d650694b12847a75698f3a7f5e74af37a4d",
+      "workspace": "p30",
+      "map_name": "VCLProbe142.map",
+      "map_sha256": "3df3e85966620d3e116cb30166e6ae1803b88bad56001ff8bb5a80e23702b1ae",
+      "dll_sha256": "1aa195d3a77a68e07696414ad0f45f48557524c81354e97ff6e6c0620a785443"
+    },
+    {
+      "seed": "delphi-vcl-guards-and-disk-space-20261121-01",
+      "key": "4aab9784f025947ecefae786d08d13d44436e6177c2817e38e03b2e95bece65e",
+      "workspace": "p31",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "e0002ff07227c4a87b9705b6f6d82da5f8393b6cb181ffe5f2eb18cb1638aa35",
+      "dll_sha256": "97e506bae6512cb15cfb3437d6ac2e366b3569c0f7bdf721cd87bc9e685fdab8"
+    },
+    {
+      "seed": "delphi-toolbar-rtl-and-control-abi-20261121-04",
+      "key": "1312acf6c5a4d54c647bfe0b1e21fd05b01f9e1d37c007b860a4f4eb740d6bd1",
+      "workspace": "p32",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "a998375bba14f3b4f7744a8f8272185e89e8314bfa2e797bf389b08cead6f49a",
+      "dll_sha256": "97b4a49649638afaa66be727be8bcca9be8a85a6df7f5d06678cd6e08f5f226c"
+    },
+    {
+      "seed": "delphi-toolbar-wrap-and-locale-era-20261121-01",
+      "key": "95e3a56a9d7e8981f842d94f65ca2fe433a72991ac33abd48c3ae2c058b7782d",
+      "workspace": "p33",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "af609c633427b3fc1da2fa9199418890664fc302525f66c6fc22fb53ee280fd6",
+      "dll_sha256": "423922a179df0f0fc471aabc939c574cd6646ae55bae8f8ce912fc32576cea2c"
+    },
+    {
+      "seed": "delphi-list-stream-and-window-hooks-20261121-01",
+      "key": "f008581434f86dc25b4c6ca75ad260f8007807c266ab0fa00d37e6380ab2d48e",
+      "workspace": "p34",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "96f15533422c05d1428f58780f0359ff7444f9a129f14fcb9765fabfcee0cdfc",
+      "dll_sha256": "bfe2350c40d7e50bde135fddaca0cd34e42849eb5011425949f47a163930241c"
+    },
+    {
+      "seed": "delphi-vcl-list-and-window-dispatch-20261121-01",
+      "key": "6d5e913084930e7c790f55e58bd0d50f707cb2df8489aed2805fd8a32a6319ee",
+      "workspace": "p35",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "338ade407eb2a577a7d1c0f294a786a53765e2b90f94abfbb6c55eb3cf67fd8e",
+      "dll_sha256": "35f19e1abe47938e7dca2c32fcbf61c5404940674f3c6a17e70bc20a1683591b"
+    },
+    {
+      "seed": "delphi-listbox-hint-clipboard-20261121-01",
+      "key": "c162d9bea97745324998e3a710200a0d9127f92d103adecaabd2d43219197d57",
+      "workspace": "p36",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "0d0e1d42e29e46bf5ad213099ff2e4e7317f4332fd26601ae4ecce18406db131",
+      "dll_sha256": "8cd66b81ba14bb8426044fdc842a1f960463720d1e840d5644d80df0e86e8dc0"
+    },
+    {
+      "seed": "delphi-dialog-and-canvas-20261121-01",
+      "key": "1ae96dce0196029e0e1e4c03442f267718ba3d37190f071c0b3ce7d12a93931b",
+      "workspace": "p37",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "1c63b16b1761e70aef70cf79db50f35909c98899ea5046e35ec9ff9c472612eb",
+      "dll_sha256": "fd2f944cd9457c27458e8df7ef5ca0183d851326f3273f2552909fee1bbb9c01"
+    },
+    {
+      "seed": "delphi-win32-window-abi-20261121-02",
+      "key": "3c8ba8ce504d4b8c9eee4b7ac5ad1442071b16d0d8b94e017be635efe2df95ad",
+      "workspace": "p38",
+      "map_name": "Win32AbiProbe.map",
+      "map_sha256": "0a082b4dcc848d34f7ffd26ad0149f9d09eb8cbb352fe13cce46e9c312438be0",
+      "dll_sha256": "ee277d717033b5a37b10e80189abf1248dc0378d0a9537acde138943b1dadc3e"
+    },
+    {
+      "seed": "delphi-vector-lists-and-win32-queries-20261121-02",
+      "key": "f8c980a24ab131a0638f46b522dee31a6c7127498a7c469491ba60740509c2ad",
+      "workspace": "p39",
+      "map_name": "VCLWindowGraphicsProbe.map",
+      "map_sha256": "0bff2a35cf0e13b039eec46f5e26f1b80e53295c8b2bd04c18e4ff1e30b80460",
+      "dll_sha256": "db3c5848a75aa655a068502b5c7b6c82ff7c898f0fa5543422ad80b309c4e26a"
+    },
+    {
+      "seed": "delphi-wsdl-wide-string-record-20261121-01",
+      "key": "abd4eaed2a885e6f8eb5177d98b2f1df7387f5a31cec89998f17ac2747b4e5ab",
+      "workspace": "p40",
+      "map_name": "WideMathProbe.map",
+      "map_sha256": "7d25ca901bda58229646838672dd5a29dbbfa9b1d4ccb68a56f444c8c1a4ef6f",
+      "dll_sha256": "f6b15da0873f827907520946cda6f3ecd09ed8f06d337dc23277c8738c5b8573"
+    }
+  ],
+  "controls": {
+    "final_tool_replay": "all records and queue identical",
+    "fresh_carrier": {
+      "seed": "delphi-wide-strings-and-math-20261121-01",
+      "records": 31,
+      "ready_bytes": 140,
+      "raw_carrier_key": "50cfd500ffb8ee37845268590f4596d774ade92c04f637344b1258b5a33689f1",
+      "records_match": true
+    }
+  }
+}

@@ -66,6 +66,10 @@ def main(argv=None):
     decl.add_argument('spec',type=Path)
     decl.add_argument('name')
     first=commands.add_parser('prepare-bindings',help='Preview verified VCL bindings and their byte yield before strict trials')
+    from recovery_scan import arguments as scan_arguments
+    scan_arguments(commands.add_parser('scan', help='Stream local Delphi MAP discovery and strict binding trials'))
+    from recovery_accept_batches import arguments as accept_arguments
+    accept_arguments(commands.add_parser('accept-batches', help='Freshly install and verify a group with one ledger and preflight'))
     first.add_argument('--forecast',type=Path,required=True)
     first.add_argument('--carrier',type=Path,required=True)
     first.add_argument('--family-evidence',action='store_true',help='Verify additional linked-family VCL witnesses')
@@ -150,6 +154,13 @@ def main(argv=None):
     if args.action!='setup'and core and Path(core).resolve()!=Path(sys.executable).resolve():
         if not Path(core).exists():raise Refusal('python_environment_missing','Configured core venv disappeared; rerun setup')
         return subprocess.run([core,str(Path(__file__).resolve()),*(sys.argv[1:]if argv is None else argv)]).returncode
+    if args.action in ('scan','accept-batches'):
+        if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
+        if args.action=='scan':
+            from recovery_scan import scan
+            return scan(args)
+        from recovery_accept_batches import run as accept_batches
+        return accept_batches(args)
     if args.action=='review-refusals':
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         sys.path.insert(0,str(root/'decomp/experiments/precompile-ranking-20261118'))
