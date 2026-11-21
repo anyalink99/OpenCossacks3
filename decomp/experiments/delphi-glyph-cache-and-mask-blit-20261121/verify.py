@@ -272,7 +272,8 @@ def verify(work,install,producer_root=None):
                   v.D/'reference/library_matches.json',v.D/'reference/delphi_metadata.json',
                   Path(helper.source_check.vcl.scene.__file__),*maps))
     files.update((home/'witnesses.py',exp/'delphi-vcl-drawing-and-window-finally-20261121/finally_extents.py',
-                  exp/'delphi-editor-marks-and-socket-lists-20261121/witnesses.py'))
+                  exp/'delphi-editor-marks-and-socket-lists-20261121/witnesses.py',
+                  v.D/'reference/delphi7/Source/Rtl/Sys/SysUtils.pas'))
     for details in stable['carriers'].values():
         files.update(root/path for path in details['archives'])
         files.update(root/entry['witness']['archive'] for entry in details['address_witnesses']

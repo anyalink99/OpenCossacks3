@@ -69,8 +69,6 @@ def recover(v, helper, batch, nested, exp, manifest, index, ledger, compiled, na
     bind(ca,va,dict(kind='exact_geometry_rectangle_overload',symbol=rect,width=4,operand_offsets=(241,327)))
 
     src=(v.D/'reference/delphi7/Source/Rtl/Sys/SysUtils.pas')
-    if not src.is_file():
-        src=v.D/'reference/delphi7/Source/Rtl/Common/SysUtils.pas'
     text=src.read_text(encoding='latin1')
     require('Win32Platform := dwPlatformId;' in text and 'if GetVersionEx(OSVersionInfo) then' in text,
             'Different Delphi platform role')
