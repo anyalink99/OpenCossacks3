@@ -1,0 +1,315 @@
+{
+  "claim": "Complete Delphi 7 bodies with full CFG and fixed-slot replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ScriptProbe98ab.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "43271ea89d6c559d76e08f09a9bda938cfec4b8c95b7bc187bbbccd0a7ca8725",
+      "file_offset": 1761468,
+      "indexed_bytes": 0,
+      "instructions": 21,
+      "link_proof": {
+        "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+        "compiled_finalizer": 4296084,
+        "compiled_finally_handlers": [
+          4208316
+        ],
+        "compiled_initializer": 4296140,
+        "compiled_sha256": "7b470576d715a749c59e3f0eb76d51eb69701f7b0d935a56e6d37f8c4b99942b",
+        "compiled_unit_index": 15,
+        "compiled_va": 4296084,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          6,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "43271ea89d6c559d76e08f09a9bda938cfec4b8c95b7bc187bbbccd0a7ca8725",
+        "native_va": 5958844,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4296128,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "e8ec5a00",
+            "native_target": 5958888,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4323912,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "00439000",
+            "native_target": 9454336,
+            "offset": 19,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4296114,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 5958874,
+            "offset": 24,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4292100,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "52f0ffff",
+            "native_target": 5954860,
+            "offset": 26,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4296135,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "efec5a00",
+            "native_target": 5958895,
+            "offset": 39,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208316,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2f60e5ff",
+            "native_target": 4214044,
+            "offset": 45,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4296127,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "native_target": 5958887,
+            "offset": 50,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 53,
+        "unit_role": "finalization"
+      },
+      "map_symbol": "IdWinSock2.IdWinSock2",
+      "name": "Finalization",
+      "size": 53,
+      "unit": "IdWinSock2",
+      "va": 5958844
+    },
+    {
+      "baseline_sha256": "c09bfd33b488818d866a1b23af5c963854ea4172968485cf24d27e3248bde8c3",
+      "file_offset": 1761524,
+      "indexed_bytes": 0,
+      "instructions": 4,
+      "link_proof": {
+        "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+        "compiled_finalizer": 4296084,
+        "compiled_finally_handlers": [],
+        "compiled_initializer": 4296140,
+        "compiled_sha256": "1b284fe25efa217a6ba67ae7e3fb7e9057e69f34f48cfb56d2abe8b54b8a4622",
+        "compiled_unit_index": 15,
+        "compiled_va": 4296140,
+        "instruction_sizes": [
+          7,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "c09bfd33b488818d866a1b23af5c963854ea4172968485cf24d27e3248bde8c3",
+        "native_va": 5958900,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4323912,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "00439000",
+            "native_target": 9454336,
+            "offset": 2,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4296154,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 5958914,
+            "offset": 8,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4295780,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8afeffff",
+            "native_target": 5958540,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 15,
+        "unit_role": "initialization"
+      },
+      "map_symbol": "IdWinSock2.IdWinSock2",
+      "name": "Initialization",
+      "size": 15,
+      "unit": "IdWinSock2",
+      "va": 5958900
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-winsock-lifecycle-batch-20261121-01-lifecycle",
+  "origin": "recovered_pascal",
+  "output_image": "ScriptProbe98ab.dll",
+  "source_directory": "pascal-network-indy-20261115",
+  "sources": [
+    {
+      "path": "pascal-network-indy-20261115/IdAntiFreezeBase.pas",
+      "sha256": "709a44e9bfca7106fcf692610ee9dcc17b33f0d81fcca231de188ec57ddb9c29"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdAssignedNumbers.pas",
+      "sha256": "8b9a2944336a7de64d65563d8e156936cfb8e22418b84887beaab26d18ec3ca6"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdBaseComponent.pas",
+      "sha256": "059e1123590ee2973d172419bb3f264beb0be8ad95a6713e8e4fd9d9144a2773"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdCompilerDefines.inc",
+      "sha256": "b593e31ee84a432fd7a539c30eb738bcb6aa891959f6a68b5a37351571cbc24d"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdComponent.pas",
+      "sha256": "c9fa9848405c8833999342addde361bfa7b625a6739befab271cb585b68828b0"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdException.pas",
+      "sha256": "dc4466874d0c965e409e761536db24aafac22dd70eed71fa95205aab701c4a0b"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdGlobal.pas",
+      "sha256": "8b40b745e5a352ebb484a0ecd37c1cd8dd7561df2c9e65a720289ed125506ff0"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdResourceStrings.pas",
+      "sha256": "68857bc49801fa2320ea77373db1c95e041bb952579aa298feafb646101bf5f4"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdSocketHandle.pas",
+      "sha256": "806ffe50766070986b12d31c3ce69589516582e2c78ac9ea95fbc5f3dbbf6cd7"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdStack.pas",
+      "sha256": "7bf75820454473c20e1be01678550603bce26d018cb871321edb170ca632556a"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdStackConsts.pas",
+      "sha256": "ee81c26c842b15a8ff1429cd2f4d055c1e000cfff151e3bea5236f014319f282"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdStackWindows.pas",
+      "sha256": "c2198cb68f371270bd477ba9aad459f6ae617b680f3fa307299ea14619925360"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdThread.pas",
+      "sha256": "b2b4ecc606d6a104442b1ad9b7e5d8a9183090e3043ca133695852cc16aaee38"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdUDPBase.pas",
+      "sha256": "edded843c0dc7c99ef14703ff1e52c87797d6201d4fcab88b31fa9d66392acd4"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdUDPClient.pas",
+      "sha256": "711edc44fcf5e964e247c78ab9605c17f7ee8d4f65488f7f7910336aa5391352"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdUDPServer.pas",
+      "sha256": "7dcd8129f674dccf77a7201d580fc3dff76d71914756f82bd8fbc2ff56ec4115"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdVers.inc",
+      "sha256": "cec8dd79afdc8c42768e7b1b2c7df7852a2e5a96f92cb800b32bd2c7ffac52f0"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdWinsock2.pas",
+      "sha256": "a46d5563a59756005848a5c4a1854c7aebf0bd692731002764c78442dd5f9499"
+    },
+    {
+      "path": "pascal-network-indy-20261115/ScriptProbe98ab.dpr",
+      "sha256": "ffa3384ad4befd48aa5da1037a338c190d2127cda986a6bf3c52d9db9e70b400"
+    }
+  ]
+}

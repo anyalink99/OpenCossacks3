@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Winsock: загрузка, диспетчер и жизненный цикл. Прирост 530 байт. [Доказательства](../decomp/experiments/delphi-winsock-lifecycle-batch-20261121/README.md).
+
 21 ноября 2026, локально. Вложенное тело DoClick в VCL Menus. Прирост 337 байт. [Доказательства](../decomp/experiments/delphi-menu-shortcut-nested-20261121/README.md).
 
 21 ноября 2026, локально. Восстановить запуск SysUtils и проверку таблиц импорта. Прирост 113 байт. [Доказательства](../decomp/experiments/delphi-sysutils-bootstrap-20261121/README.md).
