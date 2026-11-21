@@ -99,6 +99,7 @@
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json": "decomp/experiments/delphi-indy-service-lookups-20261121/verify.py",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json": "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/verify.py",
+    "decomp/experiments/delphi-indy-thread-constructor-catch-20261121/proof.json": "decomp/experiments/delphi-indy-thread-constructor-catch-20261121/verify.py",
     "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json": "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/verify.py",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json": "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/verify.py",
     "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json": "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/verify.py",
@@ -821,6 +822,7 @@
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+    "decomp/experiments/delphi-indy-thread-constructor-catch-20261121/proof.json",
     "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
     "decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json",
@@ -106649,6 +106651,29 @@
         ]
       ],
       "va": 5972180
+    },
+    {
+      "indexed_ranges": [
+        [
+          5972544,
+          5972633
+        ],
+        [
+          5972659,
+          5972693
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-indy-thread-constructor-catch-20261121/proof.json",
+        "recovered/project.json:set784"
+      ],
+      "ranges": [
+        [
+          5972544,
+          5972693
+        ]
+      ],
+      "va": 5972544
     },
     {
       "indexed_ranges": [
@@ -258732,11 +258757,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.412879371745774,
-    "full_proved_bytes": 1504993,
-    "indexed_bytes": 1301196,
-    "outside_index_bytes": 203797,
-    "unique_bodies": 13991,
-    "unique_indexed_bodies": 12231
+    "byte_percentage": 43.41698312257403,
+    "full_proved_bytes": 1505142,
+    "indexed_bytes": 1301319,
+    "outside_index_bytes": 203823,
+    "unique_bodies": 13992,
+    "unique_indexed_bodies": 12232
   }
 }

@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Вложенный except в конструкторе потока Indy. Прирост 149 байт. [Доказательства](../decomp/experiments/delphi-indy-thread-constructor-catch-20261121/README.md).
+
 21 ноября 2026, локально. Чтение элементов списка, снятие оконного обработчика и поток приёма. Прирост 712 байт. [Доказательства](../decomp/experiments/delphi-list-stream-and-window-hooks-20261121/README.md).
 
 21 ноября 2026, локально. Горизонтальное размещение кнопок и форматирование эры Delphi. Прирост 902 байт. [Доказательства](../decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/README.md).
