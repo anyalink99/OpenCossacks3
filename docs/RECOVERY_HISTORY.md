@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 3 тел и 2528 уникальных байтов. [library-combo-guid-20261121](../decomp/experiments/library-combo-guid-20261121/README.md), [library-palette-stretch-20261121](../decomp/experiments/library-palette-stretch-20261121/README.md), [library-form-taskbar-20261121](../decomp/experiments/library-form-taskbar-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 4 тел и 1411 уникальных байтов. [library-vcl-frame-profile-20261121](../decomp/experiments/library-vcl-frame-profile-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 3 тел и 832 уникальных байтов. [library-preview-math-20261121](../decomp/experiments/library-preview-math-20261121/README.md), [library-indy-exception-layout-20261121](../decomp/experiments/library-indy-exception-layout-20261121/README.md).

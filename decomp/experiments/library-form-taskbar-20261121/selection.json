@@ -1,0 +1,47 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          2987,
+          3099,
+          "procedure TCustomForm.WndProc(var Message: TMessage);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomForm",
+        "compiled_class": "TCustomForm",
+        "native_sha256": "d237f1fe7399016c8d931d281df5b2303ed17d801db1fcbe9bd77aef4bd6f321",
+        "slot": 116,
+        "style": "vmt",
+        "vmt": 4660696,
+        "width": 760
+      },
+      "free_operand_observations": 8,
+      "native_name": "Forms.TCustomForm.WndProc",
+      "native_upper": 4678068,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 5,
+        "size": 1069
+      },
+      "size": 1069,
+      "source": "pascal-fast-vcl-109/Forms.pas",
+      "symbol": "forms.tcustomform.wndproc",
+      "va": 4676988
+    }
+  ],
+  "carrier": "fast-vcl-109",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "focus_messages": true,
+  "forms_globals": true,
+  "gl_aliases": true,
+  "module": "library-form-taskbar-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-form-taskbar-20261121/proof.json",
+  "taskbar_message": true,
+  "vcl_assets": true
+}
