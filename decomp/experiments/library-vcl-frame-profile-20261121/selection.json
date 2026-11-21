@@ -1,0 +1,153 @@
+{
+  "candidates": [
+    {
+      "carrier": "official-vcl-142",
+      "declarations": [
+        [
+          17970,
+          18243,
+          "function TToolBar.WrapButtons(var NewWidth, NewHeight: Integer): Boolean;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "ComCtrls.TToolBar.WrapButtons",
+      "native_upper": 4576016,
+      "next": 4576016,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 584
+      },
+      "size": 584,
+      "source": "pascal-library-vcl-frame-profile-20261121/ComCtrls.pas",
+      "symbol": "comctrls.ttoolbar.wrapbuttons",
+      "va": 4575432
+    },
+    {
+      "carrier": "official-vcl-142",
+      "declarations": [
+        [
+          3124,
+          3157,
+          "procedure TSplitter.UpdateControlSize;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "ExtCtrls.TSplitter.UpdateControlSize",
+      "native_upper": 4478348,
+      "next": 4478348,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "00005b595dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 387
+      },
+      "size": 387,
+      "source": "pascal-library-vcl-frame-profile-20261121/ExtCtrls.pas",
+      "symbol": "extctrls.tsplitter.updatecontrolsize",
+      "va": 4477960
+    },
+    {
+      "carrier": "official-vcl-142",
+      "declarations": [
+        [
+          17271,
+          17295,
+          "function TToolBar.RefreshButton(Index: Integer): Boolean;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "ComCtrls.TToolBar.RefreshButton",
+      "native_upper": 4569412,
+      "next": 4569412,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "fb5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 264
+      },
+      "size": 264,
+      "source": "pascal-library-vcl-frame-profile-20261121/ComCtrls.pas",
+      "symbol": "comctrls.ttoolbar.refreshbutton",
+      "va": 4569148
+    },
+    {
+      "carrier": "official-vcl-142",
+      "declarations": [
+        [
+          1157,
+          1190,
+          "procedure TResourceManager.FreeResource(Resource: PResource);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Graphics.TResourceManager.FreeResource",
+      "native_upper": 4394284,
+      "next": 4394284,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "fdff8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 176
+      },
+      "size": 176,
+      "source": "pascal-library-vcl-frame-profile-20261121/Graphics.pas",
+      "symbol": "graphics.tresourcemanager.freeresource",
+      "va": 4394108
+    }
+  ],
+  "carrier": "official-vcl-142",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-vcl-frame-profile-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-vcl-frame-profile-20261121/proof.json",
+  "separate_probe": {
+    "path": "pascal-library-vcl-frame-profile-20261121/VCLProbe142.dpr",
+    "sha256": "1fed2edfd874837a6e7d45d83aa3a6973afe99240daf8a7617675e98f570b696"
+  },
+  "stock_platform": true,
+  "variant_sources": [
+    {
+      "directive": "$W+",
+      "original": {
+        "path": "pascal-vcl-142/ComCtrls.pas",
+        "sha256": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a"
+      },
+      "path": "pascal-library-vcl-frame-profile-20261121/ComCtrls.pas",
+      "sha256": "d2e689d7ce59add291ef95805ee7845daaa957b0b43637ce5c11a5be86c2dc44"
+    },
+    {
+      "directive": "$W+",
+      "original": {
+        "path": "pascal-vcl-142/ExtCtrls.pas",
+        "sha256": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707"
+      },
+      "path": "pascal-library-vcl-frame-profile-20261121/ExtCtrls.pas",
+      "sha256": "e2429dc24ad491df16664b569f70e4f153b950ad948e81d2ff7afd7f0d0eef89"
+    },
+    {
+      "directive": "$W+",
+      "original": {
+        "path": "pascal-vcl-142/Graphics.pas",
+        "sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38"
+      },
+      "path": "pascal-library-vcl-frame-profile-20261121/Graphics.pas",
+      "sha256": "e5c723beb0a6927aef974da92f0df83944e98432cbd8d28fcc9acc308567e6d6"
+    }
+  ],
+  "vcl_assets": true,
+  "vcl_storage": true
+}
