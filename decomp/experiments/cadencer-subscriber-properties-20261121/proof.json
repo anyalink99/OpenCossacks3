@@ -1,0 +1,3552 @@
+{
+  "accepted_count": 9,
+  "full_native_bytes": 387,
+  "functions": [
+    {
+      "code": "53568bf28bd88b43443bf0741b85c074078bd3e828ffffff8bc689434485c074078bd3e8d8feffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "943b456c31095f10b886c4134e88962f8e79f9e6d16882ec79a69bcc70373d84",
+      "compiled_va": 4642800,
+      "graph": {
+        "entry": 4642800,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x44]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d818",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d808",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x44], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d818",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4642844
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43443bf0741b85c074078bd3e8d012f7ff8bc689434485c074078bd3e88012f7ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5871919,
+          "start": 5871876
+        }
+      ],
+      "native_graph": {
+        "entry": 5871876,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x44]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x59992c",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x59991c",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x44], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x59992c",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 5871919
+      },
+      "native_sha256": "1e226646928bff4fd72908da3e7d4edf1b1a8b1ac68a8f1cc8929708d4c9c031",
+      "native_va": 5871876,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 68,
+        "field_width": 4,
+        "instance_size": 72,
+        "owner": "TXCameraTrackList",
+        "rtti": 5863959,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4642840,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 5871916,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642824,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5871900,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d012f7ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642840,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5871916,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8012f7ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetXCameraTrackListCadencer(Self: PXCameraTrackListView; const Value: TGLCadencer);",
+        "end_line": 88,
+        "file": "CadencerProperties.pas",
+        "first_line": 76,
+        "map_lines": [
+          77,
+          78,
+          80,
+          81,
+          82,
+          83,
+          84,
+          86
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetXCameraTrackListCadencer",
+      "va": 5871876
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8fcfeffff8bc689433885c074078bd3e8acfeffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "edaa86ea3d7c4ea176e02f33283d387031d76ac8097784e64a0eb5e527d12582",
+      "compiled_va": 4642844,
+      "graph": {
+        "entry": 4642844,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d844",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d834",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d844",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4642888
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e8a81bdaff8bc689433885c074078bd3e8581bdaff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 7770199,
+          "start": 7770156
+        }
+      ],
+      "native_graph": {
+        "entry": 7770156,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x769054",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x769044",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x769054",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 7770199
+      },
+      "native_sha256": "ea897d275b8188b002f70ca7336dd5656d97dd792fc9e81ed989a9ceb4b52498",
+      "native_va": 7770156,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 56,
+        "field_width": 4,
+        "instance_size": 76,
+        "owner": "TXAIRegionManager",
+        "rtti": 7760796,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4642884,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 7770196,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642868,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 7770180,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a81bdaff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642884,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 7770196,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "581bdaff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetXAIRegionManagerCadencer(Self: PXAIRegionManagerView; const Value: TGLCadencer);",
+        "end_line": 100,
+        "file": "CadencerProperties.pas",
+        "first_line": 88,
+        "map_lines": [
+          89,
+          90,
+          92,
+          93,
+          94,
+          95,
+          96,
+          98
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetXAIRegionManagerCadencer",
+      "va": 7770156
+    },
+    {
+      "code": "53568bf28bd88b43343bf0741b85c074078bd3e8d0feffff8bc689433485c074078bd3e880feffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "fd35c752961ea92eec73a91937477c1c227e006fa1c04c49d30f20ba8f0baabf",
+      "compiled_va": 4642888,
+      "graph": {
+        "entry": 4642888,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d870",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d860",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d870",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4642932
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43343bf0741b85c074078bd3e8c8add1ff8bc689433485c074078bd3e878add1ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8322615,
+          "start": 8322572
+        }
+      ],
+      "native_graph": {
+        "entry": 8322572,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x7efe34",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x7efe24",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x7efe34",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8322615
+      },
+      "native_sha256": "22c6c691770373f73c5ffb04961b1d1bece69d1847d8b9e721d7560209beba80",
+      "native_va": 8322572,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 52,
+        "field_width": 4,
+        "instance_size": 116,
+        "owner": "TOSWAnimatedSpriteFXManager",
+        "rtti": 8309171,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4642928,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8322612,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642912,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8322596,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c8add1ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642928,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8322612,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "78add1ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWAnimatedSpriteFXManagerCadencer(Self: POSWAnimatedSpriteFXManagerView; const Value: TGLCadencer);",
+        "end_line": 112,
+        "file": "CadencerProperties.pas",
+        "first_line": 100,
+        "map_lines": [
+          101,
+          102,
+          104,
+          105,
+          106,
+          107,
+          108,
+          110
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetOSWAnimatedSpriteFXManagerCadencer",
+      "va": 8322572
+    },
+    {
+      "code": "53568bf28bd88b43343bf0741b85c074078bd3e8a4feffff8bc689433485c074078bd3e854feffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "41f2679888236297a8c5eef192bcb7a391f0e44e738bca37647add5c39e39b65",
+      "compiled_va": 4642932,
+      "graph": {
+        "entry": 4642932,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d89c",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d88c",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d89c",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4642976
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43343bf0741b85c074078bd3e8841dd1ff8bc689433485c074078bd3e8341dd1ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8359547,
+          "start": 8359504
+        }
+      ],
+      "native_graph": {
+        "entry": 8359504,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x7f8e78",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x7f8e68",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x7f8e78",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8359547
+      },
+      "native_sha256": "2f22b024f675fdeaec0895a3c5e81ef192c2f1c2420613c6bffaa04c4eb64fe7",
+      "native_va": 8359504,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 52,
+        "field_width": 4,
+        "instance_size": 84,
+        "owner": "TOSWSpriteFXManager",
+        "rtti": 8358193,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4642972,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8359544,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642956,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8359528,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "841dd1ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642972,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8359544,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "341dd1ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWSpriteFXManagerCadencer(Self: POSWSpriteFXManagerView; const Value: TGLCadencer);",
+        "end_line": 124,
+        "file": "CadencerProperties.pas",
+        "first_line": 112,
+        "map_lines": [
+          113,
+          114,
+          116,
+          117,
+          118,
+          119,
+          120,
+          122
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetOSWSpriteFXManagerCadencer",
+      "va": 8359504
+    },
+    {
+      "code": "53568bf28bd88b43343bf0741b85c074078bd3e878feffff8bc689433485c074078bd3e828feffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "c7ba276ddf15ab5459512d6cbcaca632dd693d8b88cd3259aa65ae1f2747281e",
+      "compiled_va": 4642976,
+      "graph": {
+        "entry": 4642976,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d8c8",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d8b8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d8c8",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4643020
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43343bf0741b85c074078bd3e874aed0ff8bc689433485c074078bd3e824aed0ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8387979,
+          "start": 8387936
+        }
+      ],
+      "native_graph": {
+        "entry": 8387936,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x7ffd88",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x7ffd78",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x7ffd88",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8387979
+      },
+      "native_sha256": "4da68b6d116a8e6a0ae307986b4c5b6ce174c84a3ae124dab4aa506b89290333",
+      "native_va": 8387936,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 52,
+        "field_width": 4,
+        "instance_size": 64,
+        "owner": "TOSWAtmosphereFXManager",
+        "rtti": 8383279,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4643016,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8387976,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643000,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8387960,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "74aed0ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643016,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8387976,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "24aed0ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWAtmosphereFXManagerCadencer(Self: POSWAtmosphereFXManagerView; const Value: TGLCadencer);",
+        "end_line": 136,
+        "file": "CadencerProperties.pas",
+        "first_line": 124,
+        "map_lines": [
+          125,
+          126,
+          128,
+          129,
+          130,
+          131,
+          132,
+          134
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetOSWAtmosphereFXManagerCadencer",
+      "va": 8387936
+    },
+    {
+      "code": "53568bf28bd88b43343bf0741b85c074078bd3e84cfeffff8bc689433485c074078bd3e8fcfdffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "91e3a94c3b40653ea03ffec69ef4de7799fedb883fa909364fffdd3831ac0fc5",
+      "compiled_va": 4643020,
+      "graph": {
+        "entry": 4643020,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d8f4",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d8e4",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d8f4",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4643064
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43343bf0741b85c074078bd3e8c479d0ff8bc689433485c074078bd3e87479d0ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8401467,
+          "start": 8401424
+        }
+      ],
+      "native_graph": {
+        "entry": 8401424,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x803238",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x803228",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x803238",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8401467
+      },
+      "native_sha256": "d395285a1730090783f94042d9e02cc70826819a4eef5f3514f0d2301e2e3ce1",
+      "native_va": 8401424,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 52,
+        "field_width": 4,
+        "instance_size": 72,
+        "owner": "TOSWTrailFXManager",
+        "rtti": 8396433,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4643060,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8401464,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643044,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8401448,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c479d0ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643060,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8401464,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7479d0ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWTrailFXManagerCadencer(Self: POSWTrailFXManagerView; const Value: TGLCadencer);",
+        "end_line": 148,
+        "file": "CadencerProperties.pas",
+        "first_line": 136,
+        "map_lines": [
+          137,
+          138,
+          140,
+          141,
+          142,
+          143,
+          144,
+          146
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetOSWTrailFXManagerCadencer",
+      "va": 8401424
+    },
+    {
+      "code": "53568bf28bd88b43343bf0741b85c074078bd3e820feffff8bc689433485c074078bd3e8d0fdffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "17b55b9f0589c689be6fa2975fb34d141443e75f5219ce57c3750d3aa80a7a2a",
+      "compiled_va": 4643064,
+      "graph": {
+        "entry": 4643064,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d920",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d910",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d920",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4643108
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43343bf0741b85c074078bd3e84c9ccaff8bc689433485c074078bd3e8fc9bcaff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8785843,
+          "start": 8785800
+        }
+      ],
+      "native_graph": {
+        "entry": 8785800,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x860fb0",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x860fa0",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x860fb0",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8785843
+      },
+      "native_sha256": "3401fccdc568d56ddb042c36e167051a81e5657cb15e0c65211e349c9ee56656",
+      "native_va": 8785800,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 52,
+        "field_width": 4,
+        "instance_size": 64,
+        "owner": "TXTriggerManager",
+        "rtti": 8781227,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4643104,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8785840,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643088,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8785824,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4c9ccaff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643104,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8785840,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fc9bcaff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetXTriggerManagerCadencer(Self: PXTriggerManagerView; const Value: TGLCadencer);",
+        "end_line": 160,
+        "file": "CadencerProperties.pas",
+        "first_line": 148,
+        "map_lines": [
+          149,
+          150,
+          152,
+          153,
+          154,
+          155,
+          156,
+          158
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetXTriggerManagerCadencer",
+      "va": 8785800
+    },
+    {
+      "code": "53568bf28bd88b43343bf0741b85c074078bd3e8f4fdffff8bc689433485c074078bd3e8a4fdffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f9e885cb1c6269f19dad4115e8bc4bb8f88da817d7a5eb49bdff7065f6f9b83d",
+      "compiled_va": 4643108,
+      "graph": {
+        "entry": 4643108,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d94c",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d93c",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d94c",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4643152
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43343bf0741b85c074078bd3e8100fc9ff8bc689433485c074078bd3e8c00ec9ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8887535,
+          "start": 8887492
+        }
+      ],
+      "native_graph": {
+        "entry": 8887492,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x34]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x879cec",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x879cdc",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x34], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x879cec",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8887535
+      },
+      "native_sha256": "7afea42b3b45b6e5de27eb50a85d2425c6ac1006ff699a4bc76a8e1db9a29ede",
+      "native_va": 8887492,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 52,
+        "field_width": 4,
+        "instance_size": 84,
+        "owner": "TOSWFountainFXManager",
+        "rtti": 8885597,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4643148,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8887532,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643132,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8887516,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "100fc9ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643148,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8887532,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c00ec9ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWFountainFXManagerCadencer(Self: POSWFountainFXManagerView; const Value: TGLCadencer);",
+        "end_line": 172,
+        "file": "CadencerProperties.pas",
+        "first_line": 160,
+        "map_lines": [
+          161,
+          162,
+          164,
+          165,
+          166,
+          167,
+          168,
+          170
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetOSWFountainFXManagerCadencer",
+      "va": 8887492
+    },
+    {
+      "code": "53568bf28bd88b43383bf0741b85c074078bd3e8c8fdffff8bc689433885c074078bd3e878fdffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "9f219e6a3d586de7f726a1e95e62b66617ebfc786c09b7037f3b30fac3d918c8",
+      "compiled_va": 4643152,
+      "graph": {
+        "entry": 4643152,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x46d978",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x46d968",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x46d730",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x46d978",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x46d6f0",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 4643196
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "native": "53568bf28bd88b43383bf0741b85c074078bd3e85cc5c8ff8bc689433885c074078bd3e80cc5c8ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8906403,
+          "start": 8906360
+        }
+      ],
+      "native_graph": {
+        "entry": 8906360,
+        "instructions": [
+          {
+            "mnemonic": "push",
+            "offset": 0,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "push",
+            "offset": 1,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 2,
+            "operands": "esi, edx",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 4,
+            "operands": "ebx, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 6,
+            "operands": "eax, dword ptr [ebx + 0x38]",
+            "size": 3
+          },
+          {
+            "mnemonic": "cmp",
+            "offset": 9,
+            "operands": "esi, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 11,
+            "operands": "0x87e6a0",
+            "size": 2
+          },
+          {
+            "mnemonic": "test",
+            "offset": 13,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 15,
+            "operands": "0x87e690",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 17,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 19,
+            "operands": "0x50abec",
+            "size": 5
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 24,
+            "operands": "eax, esi",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 26,
+            "operands": "dword ptr [ebx + 0x38], eax",
+            "size": 3
+          },
+          {
+            "mnemonic": "test",
+            "offset": 29,
+            "operands": "eax, eax",
+            "size": 2
+          },
+          {
+            "mnemonic": "je",
+            "offset": 31,
+            "operands": "0x87e6a0",
+            "size": 2
+          },
+          {
+            "mnemonic": "mov",
+            "offset": 33,
+            "operands": "edx, ebx",
+            "size": 2
+          },
+          {
+            "mnemonic": "call",
+            "offset": 35,
+            "operands": "0x50abac",
+            "size": 5
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 40,
+            "operands": "esi",
+            "size": 1
+          },
+          {
+            "mnemonic": "pop",
+            "offset": 41,
+            "operands": "ebx",
+            "size": 1
+          },
+          {
+            "mnemonic": "ret",
+            "offset": 42,
+            "operands": "",
+            "size": 1
+          }
+        ],
+        "size": 43,
+        "upper_bound": 8906403
+      },
+      "native_sha256": "5375e512d55d4877a585cbfcaf154d9eb4b375c2673344c18c1a75f575411c3f",
+      "native_va": 8906360,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls_from_accepted_fire_setter": 8935492,
+        "field_offset": 56,
+        "field_width": 4,
+        "instance_size": 76,
+        "owner": "TOSWThorFXManager",
+        "rtti": 8904361,
+        "value_type": "TOSWCadencer"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4643192,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8906400,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643176,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8906384,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642608,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5cc5c8ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4643192,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8906400,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4642544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0cc5c8ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "declaration": "procedure SetOSWThorFXManagerCadencer(Self: POSWThorFXManagerView; const Value: TGLCadencer);",
+        "end_line": 185,
+        "file": "CadencerProperties.pas",
+        "first_line": 172,
+        "map_lines": [
+          173,
+          174,
+          176,
+          177,
+          178,
+          179,
+          180,
+          182
+        ],
+        "parent": null,
+        "path": "pascal-cadencer-subscriber-properties/CadencerProperties.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "CadencerProperties.SetOSWThorFXManagerCadencer",
+      "va": 8906360
+    }
+  ],
+  "indexed_bytes": 387,
+  "module": "cadencer-subscriber-properties-20261121",
+  "outside_index_bytes": 0,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false
+}
