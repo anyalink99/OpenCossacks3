@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 3 тел и 494 уникальных байтов. [library-glscene-collection-paths-20261121](../decomp/experiments/library-glscene-collection-paths-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 2 тел и 62 уникальных байтов. [library-typinfo-property-overloads-20261121](../decomp/experiments/library-typinfo-property-overloads-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 2 тел и 127 уникальных байтов. [library-registry-rtti-overloads-20261121](../decomp/experiments/library-registry-rtti-overloads-20261121/README.md).

@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 415 269 / 5 768 048 байт всего EXE (24,536359614%)**. В ledger 13 785 тел и 1 420 091 доказанных байтов Pascal, из них 165 621 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-collection-paths-20261121](decomp/experiments/library-glscene-collection-paths-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 414 775 / 5 768 048 байт всего EXE (24,527795192%)**. В ledger 13 782 тел и 1 419 597 доказанных байтов Pascal, из них 165 127 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-typinfo-property-overloads-20261121](decomp/experiments/library-typinfo-property-overloads-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 414 713 / 5 768 048 байт всего EXE (24,526720305%)**. В ledger 13 780 тел и 1 419 535 доказанных байтов Pascal, из них 165 127 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-registry-rtti-overloads-20261121](decomp/experiments/library-registry-rtti-overloads-20261121/README.md).

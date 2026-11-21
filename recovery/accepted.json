@@ -266,6 +266,7 @@
     "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-binary-reader-20261121/proof.json": "decomp/experiments/library-glscene-binary-reader-20261121/verify.py",
     "decomp/experiments/library-glscene-cadencer-subscription-20261121/proof.json": "decomp/experiments/library-glscene-cadencer-subscription-20261121/verify.py",
+    "decomp/experiments/library-glscene-collection-paths-20261121/proof.json": "decomp/experiments/library-glscene-collection-paths-20261121/verify.py",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
@@ -1035,6 +1036,7 @@
     "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-binary-reader-20261121/proof.json",
     "decomp/experiments/library-glscene-cadencer-subscription-20261121/proof.json",
+    "decomp/experiments/library-glscene-collection-paths-20261121/proof.json",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
@@ -68287,6 +68289,20 @@
       "va": 4888592
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-collection-paths-20261121/proof.json",
+        "recovered/project.json:set757"
+      ],
+      "ranges": [
+        [
+          4888656,
+          4888838
+        ]
+      ],
+      "va": 4888656
+    },
+    {
       "indexed_ranges": [
         [
           4888908,
@@ -75337,6 +75353,20 @@
       "va": 5031828
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-collection-paths-20261121/proof.json",
+        "recovered/project.json:set757"
+      ],
+      "ranges": [
+        [
+          5031940,
+          5032096
+        ]
+      ],
+      "va": 5031940
+    },
+    {
       "indexed_ranges": [
         [
           5032272,
@@ -75625,6 +75655,20 @@
         ]
       ],
       "va": 5032864
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-collection-paths-20261121/proof.json",
+        "recovered/project.json:set757"
+      ],
+      "ranges": [
+        [
+          5032936,
+          5033092
+        ]
+      ],
+      "va": 5032936
     },
     {
       "indexed_ranges": [
@@ -254863,10 +254907,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.85392115059831,
-    "full_proved_bytes": 1419597,
+    "full_proved_bytes": 1420091,
     "indexed_bytes": 1254470,
-    "outside_index_bytes": 165127,
-    "unique_bodies": 13782,
+    "outside_index_bytes": 165621,
+    "unique_bodies": 13785,
     "unique_indexed_bodies": 12089
   }
 }
