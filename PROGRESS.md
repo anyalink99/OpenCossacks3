@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026, локальный `main`. GLScene behaviour and particle serialization and nested damping. Установлено 4 тел на 451 байт. Покрытие **1 508 282 / 5 768 048 байт всего EXE (26,148915543%)**. В ledger 14 101 тел и 1 513 104 доказанных байтов Pascal, из них 207 365 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-filers-20261121/README.md).
+
 21 ноября 2026, локальный `main`. GLScene bitmap conversion, picture cache, and texture methods. Установлено 7 тел на 657 байт. Покрытие **1 507 831 / 5 768 048 байт всего EXE (26,141096607%)**. В ledger 14 097 тел и 1 512 653 доказанных байтов Pascal, из них 207 051 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-graphics-20261121/README.md).
 
 21 ноября 2026, локальный `main`. Delphi System file records, memory manager and module callbacks. Установлено 21 тел на 821 байт. Покрытие **1 507 174 / 5 768 048 байт всего EXE (26,129706272%)**. В ledger 14 090 тел и 1 511 996 доказанных байтов Pascal, из них 206 565 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/delphi-system-file-allocator-20261121/README.md).
