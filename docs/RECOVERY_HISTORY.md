@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 3 тел и 523 уникальных байтов. [library-indy-startup-20261121](../decomp/experiments/library-indy-startup-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 284 уникальных байтов. [library-vcl-menu-shortcut-20261121](../decomp/experiments/library-vcl-menu-shortcut-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 263 уникальных байтов. [library-vcl-imagelist-write-20261121](../decomp/experiments/library-vcl-imagelist-write-20261121/README.md).
