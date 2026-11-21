@@ -290,6 +290,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json": "decomp/experiments/library-synedit-highlighter-ctor-20261121/verify.py",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
+    "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json": "decomp/experiments/library-sysutils-exit-callback-20261121/verify.py",
     "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json": "decomp/experiments/library-sysutils-exit-chain-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
     "decomp/experiments/library-tnt-wide-assign-20261121/proof.json": "decomp/experiments/library-tnt-wide-assign-20261121/verify.py",
@@ -1044,6 +1045,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
+    "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json",
     "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
     "decomp/experiments/library-tnt-wide-assign-20261121/proof.json",
@@ -2059,6 +2061,20 @@
         ]
       ],
       "va": 4242520
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json",
+        "recovered/project.json:set742"
+      ],
+      "ranges": [
+        [
+          4242612,
+          4242665
+        ]
+      ],
+      "va": 4242612
     },
     {
       "indexed_ranges": [
@@ -254299,10 +254315,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.799638202650556,
-    "full_proved_bytes": 1417250,
+    "full_proved_bytes": 1417303,
     "indexed_bytes": 1252843,
-    "outside_index_bytes": 164407,
-    "unique_bodies": 13752,
+    "outside_index_bytes": 164460,
+    "unique_bodies": 13753,
     "unique_indexed_bodies": 12067
   }
 }
