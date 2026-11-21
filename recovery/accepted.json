@@ -283,6 +283,7 @@
     "decomp/experiments/library-stock-vcl-20261121/proof.json": "decomp/experiments/library-stock-vcl-20261121/verify.py",
     "decomp/experiments/library-synedit-caret-coordinate-20261121/proof.json": "decomp/experiments/library-synedit-caret-coordinate-20261121/verify.py",
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json": "decomp/experiments/library-synedit-highlighter-ctor-20261121/verify.py",
+    "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json": "decomp/experiments/library-toolbar-handle-20261121/verify.py",
@@ -1024,6 +1025,7 @@
     "decomp/experiments/library-stock-vcl-20261121/proof.json",
     "decomp/experiments/library-synedit-caret-coordinate-20261121/proof.json",
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json",
+    "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
     "decomp/experiments/library-toolbar-handle-20261121/proof.json",
@@ -234410,6 +234412,25 @@
     {
       "indexed_ranges": [
         [
+          9064140,
+          9064200
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
+        "recovered/project.json:set729"
+      ],
+      "ranges": [
+        [
+          9064140,
+          9064200
+        ]
+      ],
+      "va": 9064140
+    },
+    {
+      "indexed_ranges": [
+        [
           9064200,
           9064213
         ]
@@ -253888,11 +253909,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.759067787958195,
-    "full_proved_bytes": 1415300,
-    "indexed_bytes": 1251627,
+    "byte_percentage": 41.76106961763051,
+    "full_proved_bytes": 1415360,
+    "indexed_bytes": 1251687,
     "outside_index_bytes": 163673,
-    "unique_bodies": 13731,
-    "unique_indexed_bodies": 12049
+    "unique_bodies": 13732,
+    "unique_indexed_bodies": 12050
   }
 }
