@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Коллекция TWideStrings и восьмибайтная запись Delphi WSDL. Прирост 340 байт. [Доказательства](../decomp/experiments/delphi-wsdl-wide-string-record-20261121/README.md).
+
 21 ноября 2026, локально. Вложенный обработчик настроек реестра SynEdit. Прирост 171 байт. [Доказательства](../decomp/experiments/delphi-synedit-registry-handler-20261121/README.md).
 
 21 ноября 2026, локально. Стили ListBox, создание THintAction и инициализация Clipboard. Прирост 389 байт. [Доказательства](../decomp/experiments/delphi-listbox-hint-clipboard-20261121/README.md).

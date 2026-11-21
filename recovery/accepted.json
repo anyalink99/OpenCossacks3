@@ -147,6 +147,7 @@
     "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json": "decomp/experiments/delphi-window-component-constructors-batch-20261121/verify.py",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
     "decomp/experiments/delphi-winsock-lifecycle-batch-20261121/proof.json": "decomp/experiments/delphi-winsock-lifecycle-batch-20261121/verify.py",
+    "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json": "decomp/experiments/delphi-wsdl-wide-string-record-20261121/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -858,6 +859,7 @@
     "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
     "decomp/experiments/delphi-winsock-lifecycle-batch-20261121/proof.json",
+    "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -91633,6 +91635,25 @@
     {
       "indexed_ranges": [
         [
+          5497936,
+          5498028
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          5497936,
+          5498028
+        ]
+      ],
+      "va": 5497936
+    },
+    {
+      "indexed_ranges": [
+        [
           5498028,
           5498085
         ]
@@ -91685,6 +91706,101 @@
         ]
       ],
       "va": 5498192
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498200,
+          5498260
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          5498200,
+          5498260
+        ]
+      ],
+      "va": 5498200
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498312,
+          5498367
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          5498312,
+          5498367
+        ]
+      ],
+      "va": 5498312
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498368,
+          5498402
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          5498368,
+          5498402
+        ]
+      ],
+      "va": 5498368
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498472,
+          5498515
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          5498472,
+          5498515
+        ]
+      ],
+      "va": 5498472
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498516,
+          5498572
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wsdl-wide-string-record-20261121/proof.json",
+        "recovered/project.json:set762"
+      ],
+      "ranges": [
+        [
+          5498516,
+          5498572
+        ]
+      ],
+      "va": 5498516
     },
     {
       "indexed_ranges": [
@@ -258064,11 +258180,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.16718814329631,
-    "full_proved_bytes": 1492429,
-    "indexed_bytes": 1293832,
+    "byte_percentage": 43.17853184477279,
+    "full_proved_bytes": 1492769,
+    "indexed_bytes": 1294172,
     "outside_index_bytes": 198597,
-    "unique_bodies": 13957,
-    "unique_indexed_bodies": 12201
+    "unique_bodies": 13963,
+    "unique_indexed_bodies": 12207
   }
 }
