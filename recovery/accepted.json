@@ -153,6 +153,7 @@
     "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json": "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/verify.py",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json": "decomp/experiments/delphi-vcl-switch-dispatch-20261121/verify.py",
     "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json": "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/verify.py",
+    "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/proof.json": "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json": "decomp/experiments/delphi-win32-window-abi-20261121/verify.py",
@@ -877,6 +878,7 @@
     "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
     "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+    "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json",
@@ -69513,6 +69515,20 @@
       "va": 4863848
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/proof.json",
+        "recovered/project.json:set787"
+      ],
+      "ranges": [
+        [
+          4864188,
+          4864237
+        ]
+      ],
+      "va": 4864188
+    },
+    {
       "indexed_ranges": [
         [
           4864272,
@@ -71612,6 +71628,20 @@
         ]
       ],
       "va": 4888592
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/proof.json",
+        "recovered/project.json:set787"
+      ],
+      "ranges": [
+        [
+          4888616,
+          4888654
+        ]
+      ],
+      "va": 4888616
     },
     {
       "indexed_ranges": [],
@@ -258868,10 +258898,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 43.419618864975924,
-    "full_proved_bytes": 1505658,
+    "full_proved_bytes": 1505745,
     "indexed_bytes": 1301398,
-    "outside_index_bytes": 204260,
-    "unique_bodies": 13999,
+    "outside_index_bytes": 204347,
+    "unique_bodies": 14001,
     "unique_indexed_bodies": 12234
   }
 }
