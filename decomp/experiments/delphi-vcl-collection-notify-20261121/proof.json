@@ -1,0 +1,526 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 110,
+  "functions": [
+    {
+      "bindings": {
+        "4210744": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@LStrClr"
+          ]
+        },
+        "4222424": {
+          "dll": "user32.dll",
+          "entry": "SendMessageA",
+          "kind": "same_PE_import"
+        },
+        "4300304": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Classes.TCollectionItem.GetIndex"
+          ],
+          "symbols": [
+            "Classes.TCollectionItem.GetIndex"
+          ]
+        },
+        "4302000": {
+          "kind": "paired_complete_collection_owner_delegate",
+          "patches": [
+            {
+              "access_width": 0,
+              "compiled_target": 4207644,
+              "dependency": null,
+              "evidence": "pinned_symbol_binding",
+              "kind": "relative_branch",
+              "literal_read": false,
+              "native_field_hex": "66e6fdff",
+              "native_target": 4212604,
+              "offset": 6,
+              "relative": true,
+              "width": 4
+            }
+          ]
+        },
+        "4870356": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Controls.TWinControl.GetHandle"
+          ],
+          "symbols": [
+            "Controls.TWinControl.GetHandle"
+          ]
+        }
+      },
+      "code": "53568bda8bf080e90172047430eb5c8bf3c74618ffffffffc7461cffffffffc74624ffffffffc74620ffffffff33c08946148d4610e8c6caf8ff5e5bc38bc6e8342ffafff6401c0875216a008bc3e88528faff5068440100008bc6e8182ffaffe837db020050e835f8f8ff5e5bc3",
+      "compiled_sha256": "97a442dece6ed6c50c6548ca733fdb620cff9b69a7e10542644488618f0f78c4",
+      "compiled_va": 4683064,
+      "graph": {
+        "end": 4683174,
+        "entry": 4683064,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4683079,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4683125,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4683171,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4210744,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 64,
+            "read_width": 0,
+            "relative": true,
+            "target": 4302000,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 73,
+            "read_width": 0,
+            "relative": true,
+            "target": 4683171,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 79,
+            "read_width": 0,
+            "relative": true,
+            "target": 4300304,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 92,
+            "read_width": 0,
+            "relative": true,
+            "target": 4302000,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 97,
+            "read_width": 0,
+            "relative": true,
+            "target": 4870356,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 103,
+            "read_width": 0,
+            "relative": true,
+            "target": 4222424,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4683176
+      },
+      "indexed_bytes": 0,
+      "native": "53568bda8bf080e90172047430eb5c8bf3c74618ffffffffc7461cffffffffc74624ffffffffc74620ffffffff33c08946148d4610e80e5ffaff5e5bc38bc6e8106cfcfff6401c0875216a008bc3e87165fcff5068440100008bc6e8f46bfcffe8072e030050e80998faff5e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 4584742,
+        "entry": 4584632,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4584647,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4584693,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4584739,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215808,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 64,
+            "read_width": 0,
+            "relative": true,
+            "target": 4350220,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 73,
+            "read_width": 0,
+            "relative": true,
+            "target": 4584739,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 79,
+            "read_width": 0,
+            "relative": true,
+            "target": 4348540,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 92,
+            "read_width": 0,
+            "relative": true,
+            "target": 4350220,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 97,
+            "read_width": 0,
+            "relative": true,
+            "target": 4793124,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 103,
+            "read_width": 0,
+            "relative": true,
+            "target": 4230444,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4584744
+      },
+      "native_sha256": "b098927813e0e78586b73da52df5fa84c1594581d918c212bc0d359d52642da2",
+      "outside_index_bytes": 110,
+      "ownership": {
+        "instance": {
+          "chain": [
+            [
+              "TComboExItems",
+              40
+            ],
+            [
+              "TListControlItems",
+              40
+            ],
+            [
+              "TOwnedCollection",
+              28
+            ],
+            [
+              "TCollection",
+              24
+            ],
+            [
+              "TPersistent",
+              4
+            ],
+            [
+              "TObject",
+              4
+            ]
+          ],
+          "compiled_vmt": 4556800,
+          "kind": "paired_Delphi_VMT_hierarchy",
+          "native_vmt": 4524136
+        },
+        "item_layout": {
+          "chain": [
+            [
+              "TComboExItem",
+              40
+            ],
+            [
+              "TListControlItem",
+              28
+            ],
+            [
+              "TCollectionItem",
+              12
+            ],
+            [
+              "TPersistent",
+              4
+            ],
+            [
+              "TObject",
+              4
+            ]
+          ],
+          "compiled_vmt": 4556492,
+          "kind": "paired_Delphi_VMT_hierarchy",
+          "native_vmt": 4523828
+        },
+        "kind": "paired_collection_notification_slot",
+        "map_symbol": "ComCtrls.TComboExItems.Notify",
+        "notification_ordinals": [
+          0,
+          1,
+          2
+        ],
+        "vmt_slot": 20
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4683079,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 4584647,
+          "offset": 10,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4683125,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "30",
+          "native_target": 4584693,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4683171,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5c",
+          "native_target": 4584739,
+          "offset": 14,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210744,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e5ffaff",
+          "native_target": 4215808,
+          "offset": 54,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4302000,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "106cfcff",
+          "native_target": 4350220,
+          "offset": 64,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4683171,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "21",
+          "native_target": 4584739,
+          "offset": 73,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4300304,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7165fcff",
+          "native_target": 4348540,
+          "offset": 79,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4302000,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f46bfcff",
+          "native_target": 4350220,
+          "offset": 92,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870356,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "072e0300",
+          "native_target": 4793124,
+          "offset": 97,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4222424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0998faff",
+          "native_target": 4230444,
+          "offset": 103,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 110,
+      "source": {
+        "declaration": "procedure TComboExItems.Notify(Item: TCollectionItem; Action: TCollectionNotification);",
+        "end_line": 22062,
+        "file": "ComCtrls.pas",
+        "first_line": 22042,
+        "map_lines": [
+          22044,
+          22045,
+          22049,
+          22050,
+          22051,
+          22052,
+          22053,
+          22054,
+          22057,
+          22058,
+          22060
+        ],
+        "parent": null,
+        "path": "pascal-vcl-collection-notify/ComCtrls.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "ComCtrls.TComboExItems.Notify",
+      "va": 4584632
+    }
+  ],
+  "indexed_bytes": 0,
+  "module": "delphi-vcl-collection-notify-20261121",
+  "outside_index_bytes": 110,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-vcl-142/AppEvnts.pas": "83c6b240ecd459d5ab5a9d8b14f9acf1d06c6260bdc875d486df108a3233dc79",
+    "pascal-vcl-142/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-vcl-142/Buttons.pas": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da",
+    "pascal-vcl-142/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "pascal-vcl-142/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-vcl-142/ExtCtrls.pas": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707",
+    "pascal-vcl-142/ExtDlgs.pas": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20",
+    "pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+    "pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+    "pascal-vcl-142/MultiMon.pas": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545",
+    "pascal-vcl-142/OleServer.pas": "908b0615365d1f37534ac761a625287ad7b909be3120cfe7f05adf277f23a106",
+    "pascal-vcl-142/SyncObjs.pas": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153",
+    "pascal-vcl-142/Themes.pas": "784afb5b38b6008d9d06c1588a91a15617eb9a1c170a74cc19f1eef56ba15246",
+    "pascal-vcl-142/UxTheme.pas": "ab4120bddfd3155706e2f8f5cd95ee7705dce3e0a3c7960dfa7b80b30b5f8237",
+    "pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa",
+    "pascal-vcl-collection-notify/ComCtrls.pas": "2b7ed5c41dda0b28585fa4fcce2532864954218a63e59ab9608b894e20e12fbd",
+    "pascal-vcl-collection-notify/VCLWindowGraphicsProbe.dpr": "2e607ce39fccf57c598797434d2fae162957f8b6212ce1518d5805648451c06e",
+    "pascal-vcl-guards/StdCtrls.pas": "2526c7ce7819f36fd633533525e7b6a75e52e544e260b3a354661d5beeb5e4b3",
+    "pascal-vcl-msg/Forms.pas": "d7c84d91b8e6f971151afd0d8d2f519999acfb8ee64097a860cb953af26b7619"
+  }
+}

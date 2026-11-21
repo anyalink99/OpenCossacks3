@@ -1,5 +1,9 @@
 # История восстановления
 
+21 ноября 2026, локально. Delphi startup and teardown slots. Прирост 389 байт. [Доказательства](../decomp/experiments/delphi-wide-unit-lifecycle-20261121/README.md).
+
+21 ноября 2026, локально. ComboBoxEx collection notification. Прирост 110 байт. [Доказательства](../decomp/experiments/delphi-vcl-collection-notify-20261121/README.md).
+
 21 ноября 2026, локально. SynEdit word-wrap display coordinates. Прирост 177 байт. [Доказательства](../decomp/experiments/delphi-wide-bindings-20261121/README.md).
 
 21 ноября 2026, локально. GLScene render state and resource lifecycle. Прирост 156 байт. [Доказательства](../decomp/experiments/glscene-osw-render-context-20261121/README.md).
