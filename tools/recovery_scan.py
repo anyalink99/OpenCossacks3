@@ -4,6 +4,7 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolE
 from contextlib import ExitStack
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -21,7 +22,7 @@ def arguments(parser):
     parser.add_argument('--out',type=Path,required=True)
     parser.add_argument('--live-queue',type=Path,help='Atomically updated ready queue for a concurrent reader')
     parser.add_argument('--unit',action='append',default=[])
-    parser.add_argument('--min-size',type=int,default=64)
+    parser.add_argument('--min-size',type=int,help='Override the size floor for all candidates. Defaults: unique named bodies 1 byte, others 64.')
     parser.add_argument('--workers',type=int,choices=range(1,5),default=2)
     parser.add_argument('--named-only',action='store_true')
     parser.add_argument('--no-import-bindings',action='store_true',help='Control run without named PE import witnesses')
@@ -109,9 +110,50 @@ def rank(rows):
                 last_dependency=sorted(opportunities.values(),key=lambda g:(-g['unique_bytes'],g['carrier'],g['native'],g['compiled'])),
                 unique_status=dict(Counter(r['status'] for r in chosen)))
 
+def discover_for_scan(item,names,blocked,search,minimum,named_only):
+    import recovery_scan_engine as engine
+    if minimum is not None:
+        return engine.discover(item,names,blocked,search,minimum,not named_only)
+    # The named pass does no signature searches. Old (explicit) size floors
+    # continue to apply to ambiguous symbols as well as anonymous searches.
+    named,notes=engine.discover(item,names,blocked,search,1,False)
+    if named_only:
+        return [r for r in named if r[4] or r[2]-r[1]>=64],notes
+    original,other_notes=engine.discover(item,names,blocked,search,64,True)
+    short=[r for r in named if r[4] and r[2]-r[1]<64]
+    return original+short,{**notes,**other_notes}
+
+
+def run_trials(item,candidates,minimum):
+    import recovery_scan_engine as engine
+    if minimum is not None:
+        rows=engine.run_carrier(item,candidates,minimum)
+    else:
+        # MAP extents can include padding. Apply the floor again to the real CFG.
+        named=[row for row in candidates if row[4]]
+        other=[row for row in candidates if not row[4]]
+        rows=engine.run_carrier(item,named,1) if named else []
+        if other:
+            rows.extend(engine.run_carrier(item,other,64))
+    for row in rows:
+        if row['status']!='ready' or row['size']>=64:
+            continue
+        unit,method=row['symbol'].split('.',1)
+        path=item['units'][unit]
+        _,declarations=engine.source(PROJECT/path,item['source_hashes'][path])
+        source,=[d for d in declarations[method] if d['first_line']==row['declaration']['first_line']]
+        body=re.sub(r'^\s*(?:(?:cdecl|stdcall|register|overload|inline|safecall|pascal)\s*;\s*)+',
+                    '',source['body'],flags=re.I).strip()
+        if engine.declarations.SCAFFOLD.fullmatch(body) or row['code'] in ('c3','cb'):
+            row.update(status='deferred',reason='Empty, constant or return-only implementation')
+            for key in ('proof','native','code'):
+                row.pop(key,None)
+    return rows
+
+
 def scan(args):
     import recovery_scan_engine as engine
-    if args.min_size<1:
+    if args.min_size is not None and args.min_size<1:
         raise ValueError('Choose a positive minimum body size')
     start=monotonic()
     project=project_manifest.load(PROJECT)
@@ -196,7 +238,7 @@ def scan(args):
                     if saved.get('all_failed') and saved['occupied']==selection_hash:
                         finish((item,key,path,saved['rows'],saved['discovery'],job[-1],saved['local_ranges']),[],True)
                         continue
-                    discovery_task=producer.submit(engine.discover,item,names,blocked,search,args.min_size,not args.named_only)
+                    discovery_task=producer.submit(discover_for_scan,item,names,blocked,search,args.min_size,args.named_only)
             active=set(pending)
             if discovery_task is not None:
                 active.add(discovery_task)
@@ -221,7 +263,7 @@ def scan(args):
                             fresh.append((name,ca,top,va,named))
                     work=(item,key,path,prior,dict(candidates=len(candidates),unit_diagnostics=notes),begin,ranges)
                     if fresh:
-                        pending[workers.submit(engine.run_carrier,item,fresh,args.min_size)]=work
+                        pending[workers.submit(run_trials,item,fresh,args.min_size)]=work
                     else:
                         finish(work,[])
                     discovery_task=None

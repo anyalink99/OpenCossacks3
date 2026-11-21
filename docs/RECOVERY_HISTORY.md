@@ -4,6 +4,8 @@
 
 21 ноября 2026, локально. Delphi socket status and error callback. Прирост 183 байт. [Доказательства](../decomp/experiments/delphi-socket-error-callback-20261121/README.md).
 
+21 ноября 2026, экспериментальный клон. На 39 сборках проверены три порога размера. Установлено 4 байта метода TControl.GetParentComponent. [Результаты](../decomp/experiments/named-size-sensitivity-20261121/README.md).
+
 21 ноября 2026, экспериментальный клон. Проверка родительского кадра установила 91 байт Variants.Increment, поиск коротких тел в свободных промежутках установил 4 байта AppEvnts.TMultiCaster.BeginDispatch. [Результаты по семи способам](../decomp/experiments/remainder-seven-20261121/README.md).
 
 21 ноября 2026, локально. Delphi thread entry and cleanup. Прирост 165 байт. [Доказательства](../decomp/experiments/delphi-thread-entry-20261121/README.md).

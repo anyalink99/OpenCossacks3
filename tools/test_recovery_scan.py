@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-from recovery_scan import atomic_json, rank, read_cache
+from recovery_scan import atomic_json, discover_for_scan, rank, read_cache, run_trials
 from recovery_scan_engine import SignatureSearch, load_image, unique_bindings
 from recovery_scan_inputs import Intervals, fingerprint, source_cores
 from recovery_scan_imports import UniqueThunks, checker, witness
@@ -17,6 +17,37 @@ def candidate(va, size, status, carrier='p', missing=()):
 
 
 class RecoveryScanTests(unittest.TestCase):
+    def test_short_named_bodies_in_both_modes(self):
+        short=('app.begin',100,104,500,True)
+        ambiguous=('app.overload',200,204,600,False)
+        padded=('app.padded',300,364,700,True)
+        anonymous=('rtl.other',400,470,800,False)
+        def discover(item,names,blocked,search,minimum,include_anonymous):
+            candidates=[short,ambiguous,padded]+([anonymous] if include_anonymous else [])
+            return [r for r in candidates if r[2]-r[1]>=minimum],{}
+        with patch('recovery_scan_engine.discover',side_effect=discover):
+            def select(minimum,named_only):
+                return discover_for_scan({}, {}, None, None, minimum,named_only)[0]
+            self.assertCountEqual(select(None,False),[short,padded,anonymous])
+            self.assertCountEqual(select(None,True),[short,padded])
+            self.assertCountEqual(select(48,False),[padded,anonymous])
+            self.assertCountEqual(select(1,True),[short,ambiguous,padded])
+        with patch('recovery_scan_engine.run_carrier',return_value=[]) as run:
+            run_trials({},[short,padded,anonymous],None)
+            self.assertEqual([c.args[1:] for c in run.call_args_list],
+                             [([short,padded],1),([anonymous],64)])
+
+    def test_named_scan_rejects_cdecl_constant_after_successful_replay(self):
+        item={'units':{'jpeg':'jpeg.pas'},'source_hashes':{'jpeg.pas':'hash'}}
+        record=dict(symbol='jpeg._fflush',size=7,status='ready',code='558bec33c05dc3',
+                    native='558bec33c05dc3',proof={},declaration={'first_line':759})
+        declaration=dict(first_line=759,body='cdecl; begin Result := 0; end;')
+        with patch('recovery_scan_engine.run_carrier',return_value=[record]), \
+             patch('recovery_scan_engine.source',return_value=(None,{'_fflush':[declaration]})):
+            row,=run_trials(item,[('jpeg._fflush',100,108,500,True)],1)
+        self.assertEqual(row['status'],'deferred')
+        self.assertNotIn('proof',row)
+
     def test_native_c_cores_leave_pascal_finalization_available(self):
         cores=source_cores(load_image())
         occupied=Intervals((r['start'],r['end']) for r in cores)

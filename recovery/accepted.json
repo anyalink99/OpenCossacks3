@@ -333,6 +333,7 @@
     "decomp/experiments/model-assets-55/proof.json": "decomp/experiments/model-assets-55/verify.py",
     "decomp/experiments/model-formats-53/edit-demo.json": "decomp/experiments/model-formats-53/edit_demo.py",
     "decomp/experiments/model-formats-53/proof.json": "decomp/experiments/model-formats-53/verify.py",
+    "decomp/experiments/named-size-sensitivity-20261121/proof.json": "decomp/experiments/named-size-sensitivity-20261121/verify.py",
     "decomp/experiments/native-tools-78/edit-demo.json": "decomp/experiments/native-tools-78/edit_demo.py",
     "decomp/experiments/native-tools-78/proof.json": "decomp/experiments/native-tools-78/verify.py",
     "decomp/experiments/network-more-20261117/proof.json": "decomp/experiments/network-more-20261117/verify.py",
@@ -1089,6 +1090,7 @@
     "decomp/experiments/model-assets-55/proof.json",
     "decomp/experiments/model-formats-53/edit-demo.json",
     "decomp/experiments/model-formats-53/proof.json",
+    "decomp/experiments/named-size-sensitivity-20261121/proof.json",
     "decomp/experiments/native-tools-78/edit-demo.json",
     "decomp/experiments/native-tools-78/proof.json",
     "decomp/experiments/network-more-20261117/proof.json",
@@ -59919,6 +59921,25 @@
         ]
       ],
       "va": 4763044
+    },
+    {
+      "indexed_ranges": [
+        [
+          4763052,
+          4763056
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/named-size-sensitivity-20261121/proof.json",
+        "recovered/project.json:set828"
+      ],
+      "ranges": [
+        [
+          4763052,
+          4763056
+        ]
+      ],
+      "va": 4763052
     },
     {
       "indexed_ranges": [],
@@ -261937,11 +261958,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.73947788278487,
-    "full_proved_bytes": 1521876,
-    "indexed_bytes": 1310985,
+    "byte_percentage": 43.73961133809635,
+    "full_proved_bytes": 1521880,
+    "indexed_bytes": 1310989,
     "outside_index_bytes": 210891,
-    "unique_bodies": 14175,
-    "unique_indexed_bodies": 12336
+    "unique_bodies": 14176,
+    "unique_indexed_bodies": 12337
   }
 }
