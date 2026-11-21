@@ -1,0 +1,159 @@
+{
+  "call_tree": [
+    {
+      "bodies": [
+        {
+          "compiled_sha256": "e57010563d746368057fe74d65625f5c9687a86a0fe70c3bdb4f82b813772fd8",
+          "native_names": [
+            "OSWFireFX.TOSWFireFXManager.SetInnerColor",
+            "TOSWFireFXManager.InnerColorSet"
+          ],
+          "native_sha256": "6352219fa425d7bade4878b0a927507bb5af8db9fd155b135341f23ca5144132",
+          "native_upper": 8935588,
+          "profile": {
+            "constructor": false,
+            "epilogue": "5bc3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 27
+          },
+          "size": 27,
+          "source": "pascal-glscene-effects-153/GLFireFX.pas",
+          "symbol": "glfirefx.tglfirefxmanager.setinnercolor",
+          "va": 8935560
+        },
+        {
+          "compiled_sha256": "019f9b36487fb3e69d7fe5f2d29144be8fd5d485e73efb6a977651ec6a1d7c9c",
+          "native_names": [
+            "OSWFireFX.sub_00885940"
+          ],
+          "native_sha256": "92560f473659367a91f88da04336e54ee8490164f03e845784c68bba533bfd3b",
+          "native_upper": 8935768,
+          "profile": {
+            "constructor": false,
+            "epilogue": "c3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 23
+          },
+          "size": 23,
+          "source": "pascal-glscene-effects-153/GLFireFX.pas",
+          "symbol": "glfirefx.tglfirefxmanager.fireinit",
+          "va": 8935744
+        }
+      ],
+      "edges": [
+        {
+          "child": 8935744,
+          "offset": 21,
+          "parent": 8935560
+        }
+      ],
+      "root": {
+        "native_name": "OSWFireFX.TOSWFireFXManager.SetInnerColor",
+        "native_upper": 8935588,
+        "scoped_cleanup": {
+          "constructor": false,
+          "epilogue": "5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 27
+        },
+        "size": 27,
+        "source": "pascal-glscene-effects-153/GLFireFX.pas",
+        "symbol": "glfirefx.tglfirefxmanager.setinnercolor",
+        "va": 8935560
+      }
+    },
+    {
+      "bodies": [
+        {
+          "compiled_sha256": "011a97a990d37a954a6a2212875671532d0ccd01df218955b90e3652802f27a2",
+          "native_names": [
+            "OSWFireFX.TOSWFireFXManager.SetOuterColor",
+            "TOSWFireFXManager.OuterColorSet"
+          ],
+          "native_sha256": "cbf87f913cde3de45efc0a97458bcba4ffb39529c7d9e434d84ab3bcd6622974",
+          "native_upper": 8935616,
+          "profile": {
+            "constructor": false,
+            "epilogue": "5bc3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 27
+          },
+          "size": 27,
+          "source": "pascal-glscene-effects-153/GLFireFX.pas",
+          "symbol": "glfirefx.tglfirefxmanager.setoutercolor",
+          "va": 8935588
+        },
+        {
+          "compiled_sha256": "019f9b36487fb3e69d7fe5f2d29144be8fd5d485e73efb6a977651ec6a1d7c9c",
+          "native_names": [
+            "OSWFireFX.sub_00885940"
+          ],
+          "native_sha256": "92560f473659367a91f88da04336e54ee8490164f03e845784c68bba533bfd3b",
+          "native_upper": 8935768,
+          "profile": {
+            "constructor": false,
+            "epilogue": "c3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 23
+          },
+          "size": 23,
+          "source": "pascal-glscene-effects-153/GLFireFX.pas",
+          "symbol": "glfirefx.tglfirefxmanager.fireinit",
+          "va": 8935744
+        }
+      ],
+      "edges": [
+        {
+          "child": 8935744,
+          "offset": 21,
+          "parent": 8935588
+        }
+      ],
+      "root": {
+        "native_name": "OSWFireFX.TOSWFireFXManager.SetOuterColor",
+        "native_upper": 8935616,
+        "scoped_cleanup": {
+          "constructor": false,
+          "epilogue": "5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 27
+        },
+        "size": 27,
+        "source": "pascal-glscene-effects-153/GLFireFX.pas",
+        "symbol": "glfirefx.tglfirefxmanager.setoutercolor",
+        "va": 8935588
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "native_name": "OSWFireFX.sub_00885940",
+      "native_upper": 8935768,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 23
+      },
+      "size": 23,
+      "source": "pascal-glscene-effects-153/GLFireFX.pas",
+      "symbol": "glfirefx.tglfirefxmanager.fireinit",
+      "tree_owner": true,
+      "va": 8935744
+    }
+  ],
+  "carrier": "fast-effects-153",
+  "collection_destructor": false,
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-glscene-fire-restart-20261121",
+  "receipt": "decomp/experiments/library-glscene-fire-restart-20261121/proof.json"
+}

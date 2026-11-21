@@ -263,7 +263,10 @@
     "decomp/experiments/library-frame-vcl-fn-20261121/proof.json": "decomp/experiments/library-frame-vcl-fn-20261121/verify.py",
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json": "decomp/experiments/library-gl-material-unique-name-20261121/verify.py",
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-ctors-20261121/verify.py",
+    "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-lifetime-20261121/verify.py",
+    "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
+    "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json": "decomp/experiments/library-glsound-library-access-20261121/verify.py",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
@@ -1021,7 +1024,10 @@
     "decomp/experiments/library-frame-vcl-fn-20261121/proof.json",
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json",
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json",
+    "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json",
+    "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
+    "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
@@ -75022,6 +75028,25 @@
     {
       "indexed_ranges": [
         [
+          5031248,
+          5031285
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json",
+        "recovered/project.json:set748"
+      ],
+      "ranges": [
+        [
+          5031248,
+          5031285
+        ]
+      ],
+      "va": 5031248
+    },
+    {
+      "indexed_ranges": [
+        [
           5031324,
           5031345
         ]
@@ -80011,6 +80036,29 @@
         ]
       ],
       "va": 5178664
+    },
+    {
+      "indexed_ranges": [
+        [
+          5178700,
+          5178899
+        ],
+        [
+          5178906,
+          5178912
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
+        "recovered/project.json:set746"
+      ],
+      "ranges": [
+        [
+          5178700,
+          5178912
+        ]
+      ],
+      "va": 5178700
     },
     {
       "indexed_ranges": [
@@ -112153,6 +112201,20 @@
         ]
       ],
       "va": 6232196
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json",
+        "recovered/project.json:set748"
+      ],
+      "ranges": [
+        [
+          6232320,
+          6232381
+        ]
+      ],
+      "va": 6232320
     },
     {
       "indexed_ranges": [],
@@ -225822,6 +225884,25 @@
     {
       "indexed_ranges": [
         [
+          8935744,
+          8935767
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
+        "recovered/project.json:set747"
+      ],
+      "ranges": [
+        [
+          8935744,
+          8935767
+        ]
+      ],
+      "va": 8935744
+    },
+    {
+      "indexed_ranges": [
+        [
           8937200,
           8937726
         ]
@@ -254443,11 +254524,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.812516640209154,
-    "full_proved_bytes": 1417788,
-    "indexed_bytes": 1253229,
-    "outside_index_bytes": 164559,
-    "unique_bodies": 13760,
-    "unique_indexed_bodies": 12072
+    "byte_percentage": 41.82135805459524,
+    "full_proved_bytes": 1418121,
+    "indexed_bytes": 1253494,
+    "outside_index_bytes": 164627,
+    "unique_bodies": 13764,
+    "unique_indexed_bodies": 12075
   }
 }
