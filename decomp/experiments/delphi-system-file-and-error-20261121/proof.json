@@ -1,0 +1,1025 @@
+{
+  "accepted_count": 4,
+  "full_native_bytes": 199,
+  "functions": [
+    {
+      "bindings": {
+        "4206764": {
+          "kind": "unique_paired_Delphi_routine_names",
+          "symbols": [
+            "system.@halt"
+          ]
+        },
+        "4214788": {
+          "evidence": "Halt0 tests and clears the same report pointer",
+          "extent": 4,
+          "kind": "paired_Delphi_System_data",
+          "offsets": [
+            49,
+            45
+          ],
+          "owner": [
+            4206548,
+            4215396
+          ],
+          "symbol": "erroraddr"
+        }
+      },
+      "code": "891504504000e8710b0000c3",
+      "compiled_sha256": "431615bf38af339d05ae76dfc727a44d2ea20a08cecf5e3280ef97b36fdd6099",
+      "compiled_va": 4203824,
+      "graph": {
+        "end": 4203836,
+        "entry": 4203824,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 4214788,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206764,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4203836
+      },
+      "indexed_bytes": 12,
+      "native": "891504208f00e82d230000c3",
+      "native_chunks": [
+        {
+          "end": 4206616,
+          "start": 4206604
+        }
+      ],
+      "native_graph": {
+        "end": 4206616,
+        "entry": 4206604,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 9379844,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215620,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4206616
+      },
+      "native_sha256": "ada5407431e43f6c64d97e0784288e2b3e961e3c59d7dc4c58da7effc0fef31c",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "declaration": "procedure RunErrorAt(ErrCode: Integer; ErrorAtAddr: Pointer);",
+        "kind": "exact_Delphi_System_file_and_paired_symbol",
+        "native_symbol": "system.runerrorat",
+        "source_file": "system.pas"
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4214788,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "04208f00",
+          "native_target": 9379844,
+          "offset": 2,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206764,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2d230000",
+          "native_target": 4215620,
+          "offset": 7,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 12,
+      "source": {
+        "declaration": "procedure RunErrorAt(ErrCode: Integer; ErrorAtAddr: Pointer);",
+        "end_line": 2973,
+        "file": "System.pas",
+        "first_line": 2967,
+        "map_lines": [
+          2969,
+          2970,
+          2971
+        ],
+        "parent": null,
+        "path": "pascal-system-source/System.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "System.RunErrorAt",
+      "va": 4206604
+    },
+    {
+      "bindings": {
+        "4203924": {
+          "kind": "unique_paired_Delphi_routine_names",
+          "symbols": [
+            "system.setinoutres"
+          ]
+        },
+        "4218936": {
+          "evidence": "First TextRec in finalization and input-open check",
+          "extent": 332,
+          "kind": "paired_Delphi_System_data",
+          "offsets": [
+            26,
+            26
+          ],
+          "owner": [
+            4211148,
+            4225964
+          ],
+          "symbol": "input"
+        }
+      },
+      "code": "53568bd833f6668b4304663db1d7722f663db3d777296625b2d7663db2d775078bc3ff531c8bf085f675078bc3ff53248bf085f6741b8bc6e867ffffffeb1281fb38604000740ab867000000e853ffffff8bc65e5bc3",
+      "compiled_sha256": "d731424ad7cfb8d9ea3e8c12caf4d6d9a3a6b4d4c3afe77da88c5d6aa542e31f",
+      "compiled_va": 4204016,
+      "graph": {
+        "end": 4204102,
+        "entry": 4204016,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204079,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204079,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204055,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204066,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204097,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 57,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203924,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 62,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204097,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 65,
+            "read_width": 0,
+            "relative": false,
+            "target": 4218936,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 70,
+            "read_width": 0,
+            "relative": true,
+            "target": 4204097,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 77,
+            "read_width": 0,
+            "relative": true,
+            "target": 4203924,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4204104
+      },
+      "indexed_bytes": 86,
+      "native": "53568bd833f6668b4304663db1d7722f663db3d777296625b2d7663db2d775078bc3ff531c8bf085f675078bc3ff53248bf085f6741b8bc6e80bf8ffffeb1281fb50d08f00740ab867000000e8f7f7ffff8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 4208798,
+          "start": 4208712
+        }
+      ],
+      "native_graph": {
+        "end": 4208798,
+        "entry": 4208712,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208775,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208775,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 31,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208751,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208762,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208793,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 57,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206736,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 62,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208793,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 65,
+            "read_width": 0,
+            "relative": false,
+            "target": 9424976,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 70,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208793,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 77,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206736,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4208800
+      },
+      "native_sha256": "0935099cb0a05c2b3d3ab1bfd4445d7ac2e43261f14d40abb2922108c0005705",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "declaration": "function _Close(var t: TTextRec): Integer;",
+        "kind": "exact_Delphi_System_file_and_paired_symbol",
+        "native_symbol": "system.@close",
+        "source_file": "system.pas"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4204079,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2f",
+          "native_target": 4208775,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204079,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "29",
+          "native_target": 4208775,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204055,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 4208751,
+          "offset": 31,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204066,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 4208762,
+          "offset": 42,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204097,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 4208793,
+          "offset": 53,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4203924,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0bf8ffff",
+          "native_target": 4206736,
+          "offset": 57,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204097,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12",
+          "native_target": 4208793,
+          "offset": 62,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218936,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "50d08f00",
+          "native_target": 9424976,
+          "offset": 65,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4204097,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "native_target": 4208793,
+          "offset": 70,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4203924,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f7f7ffff",
+          "native_target": 4206736,
+          "offset": 77,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 86,
+      "source": {
+        "declaration": "function _Close(var t: TTextRec): Integer;",
+        "end_line": 4479,
+        "file": "System.pas",
+        "first_line": 4462,
+        "map_lines": [
+          4463,
+          4464,
+          4465,
+          4467,
+          4468,
+          4469,
+          4470,
+          4471,
+          4472,
+          4475,
+          4476,
+          4477
+        ],
+        "parent": null,
+        "path": "pascal-system-source/System.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "System.@Close",
+      "va": 4208712
+    },
+    {
+      "bindings": {
+        "4214784": {
+          "evidence": "ExitDll exchanges the same program result",
+          "extent": 4,
+          "kind": "paired_Delphi_System_data",
+          "offsets": [
+            4,
+            4
+          ],
+          "owner": [
+            4206360,
+            4215208
+          ],
+          "symbol": "exitcode"
+        },
+        "4214788": {
+          "evidence": "Halt0 tests and clears the same report pointer",
+          "extent": 4,
+          "kind": "paired_Delphi_System_data",
+          "offsets": [
+            49,
+            45
+          ],
+          "owner": [
+            4206548,
+            4215396
+          ],
+          "symbol": "erroraddr"
+        },
+        "4214876": {
+          "evidence": "Fixed message passed to WriteFile and MessageBoxA",
+          "extent": 30,
+          "kind": "paired_Delphi_System_data",
+          "offsets": [
+            51,
+            51
+          ],
+          "owner": [
+            4206408,
+            4215256
+          ],
+          "symbol": "runerrmsg"
+        },
+        "4214908": {
+          "evidence": "Source array indexed by the four-bit runtime error digit",
+          "extent": 16,
+          "kind": "paired_Delphi_System_data",
+          "offsets": [
+            67,
+            67
+          ],
+          "owner": [
+            4206268,
+            4215116
+          ],
+          "symbol": "dig"
+        }
+      },
+      "code": "535657be5c504000b1108b1d005040008bc3bf0a00000099f7ff80c23033c08ac18814068bc3bb0a00000099f7fb8bd84985db75dbb11ca1045040008bd083e20f8a927c50400033db8ad988141ec1e8044985c075e65f5e5bc3",
+      "compiled_sha256": "2a359a48f829555d03fb8addbccd129c1bf7bfea628abdcd1491c616e427b74c",
+      "compiled_va": 4206268,
+      "graph": {
+        "end": 4206358,
+        "entry": 4206268,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": false,
+            "target": 4214876,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 12,
+            "read_width": 4,
+            "relative": false,
+            "target": 4214784,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206284,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 56,
+            "read_width": 4,
+            "relative": false,
+            "target": 4214788,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 67,
+            "read_width": 0,
+            "relative": false,
+            "target": 4214908,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 85,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206328,
+            "width": 1
+          }
+        ],
+        "upper_bound": 4206360
+      },
+      "indexed_bytes": 90,
+      "native": "535657be84208f00b1108b1d00208f008bc3bf0a00000099f7ff80c23033c08ac18814068bc3bb0a00000099f7fb8bd84985db75dbb11ca104208f008bd083e20f8a92a4208f0033db8ad988141ec1e8044985c075e65f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4215206,
+          "start": 4215116
+        }
+      ],
+      "native_graph": {
+        "end": 4215206,
+        "entry": 4215116,
+        "fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 4,
+            "read_width": 0,
+            "relative": false,
+            "target": 9379972,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 12,
+            "read_width": 4,
+            "relative": false,
+            "target": 9379840,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215132,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 56,
+            "read_width": 4,
+            "relative": false,
+            "target": 9379844,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 67,
+            "read_width": 0,
+            "relative": false,
+            "target": 9380004,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 85,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215176,
+            "width": 1
+          }
+        ],
+        "upper_bound": 4215208
+      },
+      "native_sha256": "4cc84e765c22248433ee7556fb22c691dc378356eaafa5308c9e09bf63de9891",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "declaration": "procedure MakeErrorMessage;",
+        "kind": "exact_Delphi_System_file_and_paired_symbol",
+        "native_symbol": "system.makeerrormessage",
+        "source_file": "system.pas"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4214876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "84208f00",
+          "native_target": 9379972,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4214784,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "00208f00",
+          "native_target": 9379840,
+          "offset": 12,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206284,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "db",
+          "native_target": 4215132,
+          "offset": 52,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4214788,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "04208f00",
+          "native_target": 9379844,
+          "offset": 56,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4214908,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "a4208f00",
+          "native_target": 9380004,
+          "offset": 67,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206328,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e6",
+          "native_target": 4215176,
+          "offset": 85,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "profile": "ordinary",
+      "size": 90,
+      "source": {
+        "declaration": "procedure MakeErrorMessage;",
+        "end_line": 11244,
+        "file": "System.pas",
+        "first_line": 11219,
+        "map_lines": [
+          11226,
+          11227,
+          11228,
+          11230,
+          11231,
+          11232,
+          11233,
+          11234,
+          11235,
+          11237,
+          11238,
+          11239,
+          11240,
+          11241
+        ],
+        "parent": null,
+        "path": "pascal-system-source/System.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "System.MakeErrorMessage",
+      "va": 4215116
+    },
+    {
+      "bindings": {
+        "4206548": {
+          "kind": "unique_paired_Delphi_routine_names",
+          "symbols": [
+            "system.@halt0"
+          ]
+        },
+        "4214784": {
+          "evidence": "ExitDll exchanges the same program result",
+          "extent": 4,
+          "kind": "paired_Delphi_System_data",
+          "offsets": [
+            4,
+            4
+          ],
+          "owner": [
+            4206360,
+            4215208
+          ],
+          "symbol": "exitcode"
+        }
+      },
+      "code": "a300504000e81effffffc3",
+      "compiled_sha256": "c852ffdc69c1d795b0129803f8eeff07852fd4f3311f1262b1218fee4b674e06",
+      "compiled_va": 4206764,
+      "graph": {
+        "end": 4206775,
+        "entry": 4206764,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 4,
+            "relative": false,
+            "target": 4214784,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206548,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4206776
+      },
+      "indexed_bytes": 11,
+      "native": "a300208f00e816ffffffc3",
+      "native_chunks": [
+        {
+          "end": 4215631,
+          "start": 4215620
+        }
+      ],
+      "native_graph": {
+        "end": 4215631,
+        "entry": 4215620,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 1,
+            "read_width": 4,
+            "relative": false,
+            "target": 9379840,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215396,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4215632
+      },
+      "native_sha256": "33f74bddb0ff3f661780f08e1e121caa16ac67bc28b6d43b8958fa70adc2e95e",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "declaration": "procedure _Halt;",
+        "kind": "exact_Delphi_System_file_and_paired_symbol",
+        "native_symbol": "system.@halt",
+        "source_file": "system.pas"
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4214784,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "00208f00",
+          "native_target": 9379840,
+          "offset": 1,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206548,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "16ffffff",
+          "native_target": 4215396,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 11,
+      "source": {
+        "declaration": "procedure _Halt;",
+        "end_line": 11425,
+        "file": "System.pas",
+        "first_line": 11418,
+        "map_lines": [
+          11420,
+          11421,
+          11422
+        ],
+        "parent": null,
+        "path": "pascal-system-source/System.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "System.@Halt",
+      "va": 4215620
+    }
+  ],
+  "indexed_bytes": 199,
+  "module": "delphi-system-file-and-error-20261121",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-system-source/D7SystemProbe.dpr": "3ce8fcb2428ef85e310a4a6a09aa2c8255c4c420933a86461f845db2796094ad",
+    "pascal-system-source/SysInit.pas": "6c99c3677d4048bbbd23f1778e2e8e7a1b482b934436a0023d6481612b1f400c",
+    "pascal-system-source/System.pas": "8a15c4b3445eb537ca40366a2b5c5b1375762556ce2464a61917549476c758a5",
+    "pascal-system-source/getmem.inc": "ae76ff1d92a3a293f497649a2e1c3b2239655060d0b87d10a4d85c7e0906505b"
+  },
+  "stock_runtime_abi": {
+    "pascal-system-source": {
+      "compiled_runtime_MAP": {
+        "any": 4204972,
+        "done": 4205412,
+        "exit_finally": 4205460,
+        "finally": 4205272,
+        "raise": 4205328
+      },
+      "compiler_profile": "d7-system-unit-source-v1"
+    }
+  }
+}

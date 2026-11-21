@@ -134,6 +134,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json": "decomp/experiments/delphi-system-allocator-state-20261121/verify.py",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json": "decomp/experiments/delphi-system-editable-runtime-20261121/verify.py",
+    "decomp/experiments/delphi-system-file-and-error-20261121/proof.json": "decomp/experiments/delphi-system-file-and-error-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "decomp/experiments/delphi-sysutils-bootstrap-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json": "decomp/experiments/delphi-sysutils-shutdown-20261121/verify.py",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
@@ -861,6 +862,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+    "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
@@ -1615,6 +1617,25 @@
     {
       "indexed_ranges": [
         [
+          4206604,
+          4206616
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
+        "recovered/project.json:set790"
+      ],
+      "ranges": [
+        [
+          4206604,
+          4206616
+        ]
+      ],
+      "va": 4206604
+    },
+    {
+      "indexed_ranges": [
+        [
           4206736,
           4206752
         ]
@@ -1630,6 +1651,25 @@
         ]
       ],
       "va": 4206736
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208712,
+          4208798
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
+        "recovered/project.json:set790"
+      ],
+      "ranges": [
+        [
+          4208712,
+          4208798
+        ]
+      ],
+      "va": 4208712
     },
     {
       "indexed_ranges": [
@@ -1682,6 +1722,44 @@
         ]
       ],
       "va": 4214296
+    },
+    {
+      "indexed_ranges": [
+        [
+          4215116,
+          4215206
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
+        "recovered/project.json:set790"
+      ],
+      "ranges": [
+        [
+          4215116,
+          4215206
+        ]
+      ],
+      "va": 4215116
+    },
+    {
+      "indexed_ranges": [
+        [
+          4215620,
+          4215631
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
+        "recovered/project.json:set790"
+      ],
+      "ranges": [
+        [
+          4215620,
+          4215631
+        ]
+      ],
+      "va": 4215620
     },
     {
       "indexed_ranges": [
@@ -259181,11 +259259,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.45074731638051,
-    "full_proved_bytes": 1506852,
-    "indexed_bytes": 1302331,
+    "byte_percentage": 43.45738671812703,
+    "full_proved_bytes": 1507051,
+    "indexed_bytes": 1302530,
     "outside_index_bytes": 204521,
-    "unique_bodies": 14016,
-    "unique_indexed_bodies": 12248
+    "unique_bodies": 14020,
+    "unique_indexed_bodies": 12252
   }
 }
