@@ -1,0 +1,187 @@
+{
+  "candidates": [
+    {
+      "mesh_owner": {
+        "call_offsets": [
+          31,
+          68
+        ],
+        "parent": 5198976
+      },
+      "native_name": "_Unit111.sub_004F5720",
+      "native_upper": 5199668,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 19
+      },
+      "size": 19,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.getfacegroupconnectivity",
+      "va": 5199648
+    },
+    {
+      "mesh_owner": {
+        "call_offsets": [
+          16
+        ],
+        "parent": 5199480
+      },
+      "native_name": "_Unit111.sub_004F5480",
+      "native_upper": 5199072,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "52085f5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 93
+      },
+      "size": 93,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.clear",
+      "va": 5198976
+    },
+    {
+      "dispatch": {
+        "class": "TOSWBaseMeshConnectivity",
+        "compiled_class": "TGLBaseMeshConnectivity",
+        "native_sha256": "6d81eae42b67f134fb3f04d1e18094284d2669eb075c46724f1425a096541911",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5198324,
+        "width": 16
+      },
+      "native_name": "_Unit111.TOSWBaseMeshConnectivity.Destroy",
+      "native_upper": 5199536,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 54
+      },
+      "size": 54,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.destroy",
+      "va": 5199480
+    }
+  ],
+  "carrier": "fast-script-98ad",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "mesh_connectivity": {
+    "body_contract": [
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4657196,
+        "compiled_sha256": "38f7d302a2543adae10b15de9767a316bc46d7efc90b5a05226b0ae08d8c0e2f",
+        "n_names": [
+          "_Unit111.TOSWBaseMeshConnectivity.Destroy"
+        ],
+        "native_sha256": "6d81eae42b67f134fb3f04d1e18094284d2669eb075c46724f1425a096541911",
+        "scope": {
+          "constructor": false,
+          "epilogue": "5e5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 54
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.destroy",
+        "upper": 5199536,
+        "va": 5199480
+      },
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4656700,
+        "compiled_sha256": "44001d96a807c372ddd38a3eeeb0f0051c4bc2a0294a5191d63f1bfe0964e0d1",
+        "n_names": [
+          "_Unit111.sub_004F5480"
+        ],
+        "native_sha256": "dbd86b051ae94a91e0a81f9fb4ddbf3071165e5e27791f23a26701abd6462dc2",
+        "scope": {
+          "constructor": false,
+          "epilogue": "52085f5e5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 93
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.Clear",
+        "upper": 5199072,
+        "va": 5198976
+      },
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4657252,
+        "compiled_sha256": "b13ce4cf9c295cf0c28449504768cd20935895b18c0f7eb225ffc87be3f899da",
+        "n_names": [
+          "_Unit111.sub_004F56B0"
+        ],
+        "native_sha256": "b13ce4cf9c295cf0c28449504768cd20935895b18c0f7eb225ffc87be3f899da",
+        "scope": {
+          "constructor": false,
+          "epilogue": "400c8b4008c3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 7
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.GetConnectivityCount",
+        "upper": 5199544,
+        "va": 5199536
+      },
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4657364,
+        "compiled_sha256": "5110ff7f85c69ccfd6518068aed5f2509fa514163e912ddcfe99cd059458566d",
+        "n_names": [
+          "_Unit111.sub_004F5720"
+        ],
+        "native_sha256": "ade35873add2560d137f0ff858d35375e16582b3c483aa97b68060249e783264",
+        "scope": {
+          "constructor": false,
+          "epilogue": "5e5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 19
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.GetFaceGroupConnectivity",
+        "upper": 5199668,
+        "va": 5199648
+      }
+    ],
+    "root": {
+      "dispatch": {
+        "class": "TOSWBaseMeshConnectivity",
+        "compiled_class": "TGLBaseMeshConnectivity",
+        "native_sha256": "6d81eae42b67f134fb3f04d1e18094284d2669eb075c46724f1425a096541911",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5198324,
+        "width": 16
+      },
+      "native_name": "_Unit111.TOSWBaseMeshConnectivity.Destroy",
+      "native_upper": 5199536,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 54
+      },
+      "size": 54,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.destroy",
+      "va": 5199480
+    }
+  },
+  "module": "library-glscene-silhouette-clear-20261121",
+  "receipt": "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json"
+}

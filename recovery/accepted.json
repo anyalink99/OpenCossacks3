@@ -264,6 +264,7 @@
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json": "decomp/experiments/library-gl-material-unique-name-20261121/verify.py",
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-ctors-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
+    "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json": "decomp/experiments/library-glsound-library-access-20261121/verify.py",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
@@ -1021,6 +1022,7 @@
     "decomp/experiments/library-gl-material-unique-name-20261121/proof.json",
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
+    "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glsound-library-access-20261121/proof.json",
     "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
@@ -81034,6 +81036,39 @@
     {
       "indexed_ranges": [
         [
+          5198976,
+          5199069
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
+        "recovered/project.json:set745"
+      ],
+      "ranges": [
+        [
+          5198976,
+          5199069
+        ]
+      ],
+      "va": 5198976
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
+        "recovered/project.json:set745"
+      ],
+      "ranges": [
+        [
+          5199480,
+          5199534
+        ]
+      ],
+      "va": 5199480
+    },
+    {
+      "indexed_ranges": [
+        [
           5199536,
           5199543
         ]
@@ -81048,6 +81083,25 @@
         ]
       ],
       "va": 5199536
+    },
+    {
+      "indexed_ranges": [
+        [
+          5199648,
+          5199667
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
+        "recovered/project.json:set745"
+      ],
+      "ranges": [
+        [
+          5199648,
+          5199667
+        ]
+      ],
+      "va": 5199648
     },
     {
       "indexed_ranges": [
@@ -254389,11 +254443,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.80877989148749,
-    "full_proved_bytes": 1417622,
-    "indexed_bytes": 1253117,
-    "outside_index_bytes": 164505,
-    "unique_bodies": 13757,
-    "unique_indexed_bodies": 12070
+    "byte_percentage": 41.812516640209154,
+    "full_proved_bytes": 1417788,
+    "indexed_bytes": 1253229,
+    "outside_index_bytes": 164559,
+    "unique_bodies": 13760,
+    "unique_indexed_bodies": 12072
   }
 }

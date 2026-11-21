@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 412 966 / 5 768 048 байт всего EXE (24,496432762%)**. В ledger 13 760 тел и 1 417 788 доказанных байтов Pascal, из них 164 559 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-silhouette-clear-20261121](decomp/experiments/library-glscene-silhouette-clear-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 412 800 / 5 768 048 байт всего EXE (24,493554839%)**. В ledger 13 757 тел и 1 417 622 доказанных байтов Pascal, из них 164 505 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-behaviour-ctors-20261121](decomp/experiments/library-glscene-behaviour-ctors-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 412 624 / 5 768 048 байт всего EXE (24,490503546%)**. В ledger 13 755 тел и 1 417 446 доказанных байтов Pascal, из них 164 505 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-persistent-lifetime-20261121](decomp/experiments/library-glscene-persistent-lifetime-20261121/README.md).
