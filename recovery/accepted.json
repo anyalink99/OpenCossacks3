@@ -48,6 +48,7 @@
     "decomp/experiments/bulk-vcl-literal-donors-20261121/proof.json": "decomp/experiments/bulk-vcl-literal-donors-20261121/verify.py",
     "decomp/experiments/bulk-vcl-loadres-20261121/proof.json": "decomp/experiments/bulk-vcl-loadres-20261121/verify.py",
     "decomp/experiments/bulk-vcl-managed-20261121/proof.json": "decomp/experiments/bulk-vcl-managed-20261121/verify.py",
+    "decomp/experiments/bulk-vcl-storage-20261121/proof.json": "decomp/experiments/bulk-vcl-storage-20261121/verify.py",
     "decomp/experiments/bulk-vcl142-20261121/proof.json": "decomp/experiments/bulk-vcl142-20261121/verify.py",
     "decomp/experiments/camera-controls-20261116/proof.json": "decomp/experiments/camera-controls-20261116/verify.py",
     "decomp/experiments/camera-depth-dof-20261116/proof.json": "decomp/experiments/camera-depth-dof-20261116/verify.py",
@@ -715,6 +716,7 @@
     "decomp/experiments/bulk-vcl-literal-donors-20261121/proof.json",
     "decomp/experiments/bulk-vcl-loadres-20261121/proof.json",
     "decomp/experiments/bulk-vcl-managed-20261121/proof.json",
+    "decomp/experiments/bulk-vcl-storage-20261121/proof.json",
     "decomp/experiments/bulk-vcl142-20261121/proof.json",
     "decomp/experiments/camera-controls-20261116/proof.json",
     "decomp/experiments/camera-depth-dof-20261116/proof.json",
@@ -47083,6 +47085,29 @@
         ]
       ],
       "va": 4695272
+    },
+    {
+      "indexed_ranges": [
+        [
+          4695312,
+          4695671
+        ],
+        [
+          4695678,
+          4695739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-vcl-storage-20261121/proof.json",
+        "recovered/project.json:set655"
+      ],
+      "ranges": [
+        [
+          4695312,
+          4695753
+        ]
+      ],
+      "va": 4695312
     },
     {
       "indexed_ranges": [
@@ -251381,11 +251406,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.1598868032048,
-    "full_proved_bytes": 1380723,
-    "indexed_bytes": 1233668,
-    "outside_index_bytes": 147055,
-    "unique_bodies": 13596,
-    "unique_indexed_bodies": 11980
+    "byte_percentage": 41.173899610911036,
+    "full_proved_bytes": 1381164,
+    "indexed_bytes": 1234088,
+    "outside_index_bytes": 147076,
+    "unique_bodies": 13597,
+    "unique_indexed_bodies": 11981
   }
 }
