@@ -1,0 +1,198 @@
+{
+  "base": "95bd7b9b7408f943582da21d067bb9a8f2898bc0",
+  "carriers": [
+    {
+      "candidates": [
+        {
+          "declaration": "procedure TGLCadencer.Subscribe(aComponent : TGLCadenceAbleComponent);",
+          "label": "glcadencer.tglcadencer.subscribe",
+          "native_label": "oswcadencer.sub_0050abac",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 63,
+          "va": 5286828
+        },
+        {
+          "declaration": "procedure TGLFireFXManager.Notification(AComponent: TComponent; Operation: TOperation);",
+          "label": "glfirefx.tglfirefxmanager.notification",
+          "native_label": "oswfirefx.toswfirefxmanager.notification",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 59,
+          "va": 8935664
+        },
+        {
+          "declaration": "destructor TGLCadencer.Destroy;",
+          "label": "glcadencer.tglcadencer.destroy",
+          "native_label": "oswcadencer.toswcadencer.destroy",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 57,
+          "va": 5286768
+        },
+        {
+          "declaration": "procedure TGLCadencer.Notification(AComponent: TComponent; Operation: TOperation);",
+          "label": "glcadencer.tglcadencer.notification",
+          "native_label": "oswcadencer.toswcadencer.notification",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 53,
+          "va": 5286940
+        },
+        {
+          "declaration": "destructor TGLCustomCadencedComponent.Destroy;",
+          "label": "glcadencer.tglcustomcadencedcomponent.destroy",
+          "native_label": "oswcadencer.toswcustomcadencedcomponent.destroy",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 46,
+          "va": 5289800
+        },
+        {
+          "declaration": "procedure TGLFireFXManager.SetCadencer(const val : TGLCadencer);",
+          "label": "glfirefx.tglfirefxmanager.setcadencer",
+          "native_label": "oswfirefx.toswfirefxmanager.setcadencer",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 43,
+          "va": 8935492
+        },
+        {
+          "declaration": "procedure TGLCustomCadencedComponent.Notification(AComponent: TComponent; Operation: TOperation);",
+          "label": "glcadencer.tglcustomcadencedcomponent.notification",
+          "native_label": "oswcadencer.toswcustomcadencedcomponent.notification",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 43,
+          "va": 5289848
+        },
+        {
+          "declaration": "procedure TGLCustomCadencedComponent.SetCadencer(const val : TGLCadencer);",
+          "label": "glcadencer.tglcustomcadencedcomponent.setcadencer",
+          "native_label": "oswcadencer.toswcadencedcomponent.setcadencer",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 43,
+          "va": 5289892
+        },
+        {
+          "declaration": "procedure TGLCadencer.Loaded;",
+          "label": "glcadencer.tglcadencer.loaded",
+          "native_label": "oswcadencer.toswcadencer.loaded",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 19,
+          "va": 5286996
+        },
+        {
+          "declaration": "function TGLCadencer.StoreTimeMultiplier : Boolean;",
+          "label": "glcadencer.tglcadencer.storetimemultiplier",
+          "native_label": "oswcadencer.toswcadencer.isstoredtimemultiplier",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 18,
+          "va": 5287432
+        }
+      ],
+      "seed": "glscene-vector-list-assignment-20261120",
+      "serial": 1
+    }
+  ],
+  "checked_intervals": [
+    [
+      5286828,
+      5286891
+    ],
+    [
+      8935664,
+      8935723
+    ],
+    [
+      5286768,
+      5286825
+    ],
+    [
+      5286940,
+      5286993
+    ],
+    [
+      5289800,
+      5289846
+    ],
+    [
+      8935492,
+      8935535
+    ],
+    [
+      5289848,
+      5289891
+    ],
+    [
+      5289892,
+      5289935
+    ],
+    [
+      5286996,
+      5287015
+    ],
+    [
+      5287432,
+      5287450
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "65b0686f00dc8a506ece03886180083765a250deb4efd2f337e628a2d071cbad",
+  "manifest_sha256": "64da822f87f301dd267a5d7cee8231b767b1b72d550407320f09195860055c88",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}
