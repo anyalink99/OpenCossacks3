@@ -136,6 +136,7 @@
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
     "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/proof.json": "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/verify.py",
+    "decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/proof.json": "decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/verify.py",
     "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json": "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/verify.py",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json": "decomp/experiments/delphi-vcl-switch-dispatch-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
@@ -844,6 +845,7 @@
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
     "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/proof.json",
+    "decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/proof.json",
     "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
@@ -3083,6 +3085,20 @@
         ]
       ],
       "va": 4248188
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/proof.json",
+        "recovered/project.json:set757"
+      ],
+      "ranges": [
+        [
+          4248800,
+          4248926
+        ]
+      ],
+      "va": 4248800
     },
     {
       "indexed_ranges": [
@@ -41614,6 +41630,20 @@
       "va": 4626400
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/proof.json",
+        "recovered/project.json:set758"
+      ],
+      "ranges": [
+        [
+          4626436,
+          4626527
+        ]
+      ],
+      "va": 4626436
+    },
+    {
       "indexed_ranges": [
         [
           4626528,
@@ -47759,6 +47789,20 @@
         ]
       ],
       "va": 4674472
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/proof.json",
+        "recovered/project.json:set758"
+      ],
+      "ranges": [
+        [
+          4674740,
+          4675368
+        ]
+      ],
+      "va": 4674740
     },
     {
       "indexed_ranges": [],
@@ -257951,10 +257995,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 43.15584444181982,
-    "full_proved_bytes": 1491024,
+    "full_proved_bytes": 1491869,
     "indexed_bytes": 1293492,
-    "outside_index_bytes": 197532,
-    "unique_bodies": 13950,
+    "outside_index_bytes": 198377,
+    "unique_bodies": 13953,
     "unique_indexed_bodies": 12199
   }
 }

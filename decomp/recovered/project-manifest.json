@@ -3,7 +3,7 @@
     "path": "project-manifest/base.json",
     "sha256": "1b206142575a7c6bcc24bf1d0bb625643d30b10fa7b1f28cd3d35f9c2ee72b12"
   },
-  "expanded_sha256": "c0d9c24ac05a276847c90fcd3a2b73e5d415f1044c8a1471028cd5e49b893158",
+  "expanded_sha256": "8924d2c48ba0801455d22d58651db22d6c2424b69819d0c05b184fe9533adbc4",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -3033,6 +3033,14 @@
     {
       "path": "project-manifest/layers/0755-pascal-vcl-window-graphics.json",
       "sha256": "81031d11e8b70d4cd162c5ea7dfb43e19b2671817c538803c301be6e42116a57"
+    },
+    {
+      "path": "project-manifest/layers/0756-pascal-rtl-space.json",
+      "sha256": "995283049208431e1d4f04896b2666b5d517a1ec9d8bbf47ff4d4e8f4bdccefe"
+    },
+    {
+      "path": "project-manifest/layers/0757-pascal-vcl-guards.json",
+      "sha256": "f17e7bdf5fecf4f125221baec9b73967b8f8e0c9916dcac1f103e75e11a51947"
     }
   ]
 }

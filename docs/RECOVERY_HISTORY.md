@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Чтение формы и ComboBox, запасной расчёт свободного места. Прирост 845 байт. [Доказательства](../decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/README.md).
+
 21 ноября 2026, локально. Крупные конструкторы VCL и FlipChildren. Прирост 2 026 байт. [Доказательства](../decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/README.md).
 
 21 ноября 2026, локально. Вложенные процедуры Forms, колбэки SynEdit и минимум Int64. Прирост 755 байт. [Доказательства](../decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/README.md).
