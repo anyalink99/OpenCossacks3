@@ -106,6 +106,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
+    "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
@@ -780,6 +781,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
+    "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
@@ -16295,6 +16297,20 @@
       "va": 4396788
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          4396816,
+          4397026
+        ]
+      ],
+      "va": 4396816
+    },
+    {
       "indexed_ranges": [
         [
           4397028,
@@ -16650,6 +16666,20 @@
       "va": 4398056
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          4398096,
+          4398278
+        ]
+      ],
+      "va": 4398096
+    },
+    {
       "indexed_ranges": [
         [
           4398280,
@@ -16894,6 +16924,20 @@
         ]
       ],
       "va": 4398800
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          4398840,
+          4399007
+        ]
+      ],
+      "va": 4398840
     },
     {
       "indexed_ranges": [
@@ -36356,6 +36400,29 @@
     {
       "indexed_ranges": [
         [
+          4575432,
+          4575917
+        ],
+        [
+          4575924,
+          4576016
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          4575432,
+          4576016
+        ]
+      ],
+      "va": 4575432
+    },
+    {
+      "indexed_ranges": [
+        [
           4576016,
           4576022
         ]
@@ -36584,6 +36651,20 @@
         ]
       ],
       "va": 4578976
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          4579088,
+          4579675
+        ]
+      ],
+      "va": 4579088
     },
     {
       "indexed_ranges": [
@@ -46544,6 +46625,20 @@
         ]
       ],
       "va": 4678144
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          4678208,
+          4678688
+        ]
+      ],
+      "va": 4678208
     },
     {
       "indexed_ranges": [],
@@ -111314,6 +111409,29 @@
         ]
       ],
       "va": 6225684
+    },
+    {
+      "indexed_ranges": [
+        [
+          6225792,
+          6225985
+        ],
+        [
+          6225992,
+          6226024
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          6225792,
+          6226038
+        ]
+      ],
+      "va": 6225792
     },
     {
       "indexed_ranges": [
@@ -254190,11 +254308,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.99571741905435,
-    "full_proved_bytes": 1420112,
-    "indexed_bytes": 1258720,
-    "outside_index_bytes": 161392,
-    "unique_bodies": 13749,
-    "unique_indexed_bodies": 12089
+    "byte_percentage": 42.0224752090077,
+    "full_proved_bytes": 1422568,
+    "indexed_bytes": 1259522,
+    "outside_index_bytes": 163046,
+    "unique_bodies": 13756,
+    "unique_indexed_bodies": 12091
   }
 }
