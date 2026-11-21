@@ -1,0 +1,224 @@
+{
+  "claim": "Complete Delphi 7 bodies with full CFG and fixed-slot replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "StockSupportProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "8847a802b5fe3786d12db7dfda9245e50d7f66a2ac21b2ae04a9ca1ecab35b94",
+      "file_offset": 285888,
+      "indexed_bytes": 0,
+      "instructions": 11,
+      "link_proof": {
+        "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+        "compiled_finalizer": 4358528,
+        "compiled_finally_handlers": [],
+        "compiled_initializer": 4358588,
+        "compiled_sha256": "3a13f7538575f786a0d4b517c534005b163a9bebb3bb5017537e7167ab7adf82",
+        "compiled_unit_index": 44,
+        "compiled_va": 4358588,
+        "instruction_sizes": [
+          7,
+          2,
+          5,
+          5,
+          6,
+          5,
+          5,
+          6,
+          2,
+          5,
+          1
+        ],
+        "native_sha256": "8847a802b5fe3786d12db7dfda9245e50d7f66a2ac21b2ae04a9ca1ecab35b94",
+        "native_va": 4483264,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4536960,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "78ff8f00",
+            "native_target": 9437048,
+            "offset": 2,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4358636,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "27",
+            "native_target": 4483312,
+            "offset": 8,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4358640,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "f4684400",
+            "native_target": 4483316,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4220572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0924fcff",
+            "native_target": 4230364,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 2,
+            "compiled_target": 4536956,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "74ff8f00",
+            "native_target": 9437044,
+            "offset": 21,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4358656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "04694400",
+            "native_target": 4483332,
+            "offset": 26,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4220572,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f923fcff",
+            "native_target": 4230364,
+            "offset": 31,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 2,
+            "compiled_target": 4536958,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "76ff8f00",
+            "native_target": 9437046,
+            "offset": 37,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4536964,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "7cff8f00",
+            "native_target": 9437052,
+            "offset": 44,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 49,
+        "unit_role": "initialization"
+      },
+      "map_symbol": "Clipbrd.Clipbrd",
+      "name": "Initialization",
+      "size": 49,
+      "unit": "Clipbrd",
+      "va": 4483264
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-listbox-hint-clipboard-20261121-02-lifecycle",
+  "origin": "recovered_pascal",
+  "output_image": "StockSupportProbe.dll",
+  "source_directory": "pascal-clip97",
+  "sources": [
+    {
+      "path": "pascal-stock-support-20261120/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-clip97/Clipbrd.pas",
+      "sha256": "60babdcf2d40f19299d7059d7041a0a54cf5807ec580be45dfa0252738a0c64a"
+    },
+    {
+      "path": "pascal-stock-support-20261120/Contnrs.pas",
+      "sha256": "6a9b1f7dce2c21eb1ed827c022586553534e208a2a8110f132338db5faf868ac"
+    },
+    {
+      "path": "pascal-stock-support-20261120/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-stock-support-20261120/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-stock-support-20261120/Registry.pas",
+      "sha256": "2dbfddc77aa7084e194c35b4f885c4b2dda87a5bce58ffc8e3b3225208c0cc18"
+    },
+    {
+      "path": "pascal-clip97/StockSupportProbe.dpr",
+      "sha256": "ea34a945651d498e541f84c14990c99462d364592c3c8955a353021bfaeb925d"
+    },
+    {
+      "path": "pascal-stock-support-20261120/SyncObjs.pas",
+      "sha256": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153"
+    },
+    {
+      "path": "pascal-stock-support-20261120/ToolWin.pas",
+      "sha256": "3ac159b6a91495668f2ddb1f07f54028c54d35bcf0bae7ded9bb2e43a0b46cdc"
+    },
+    {
+      "path": "pascal-stock-support-20261120/upstream.json",
+      "sha256": "d0c7c1c6932acce276d7ab6cf51c71409578869252eb256af4a2680e065faa9b"
+    }
+  ],
+  "unit_directories": [
+    "pascal-stock-support-20261120"
+  ]
+}

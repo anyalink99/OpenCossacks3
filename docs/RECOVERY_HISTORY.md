@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Стили ListBox, создание THintAction и инициализация Clipboard. Прирост 389 байт. [Доказательства](../decomp/experiments/delphi-listbox-hint-clipboard-20261121/README.md).
+
 21 ноября 2026, локально. Чтение формы и ComboBox, запасной расчёт свободного места. Прирост 845 байт. [Доказательства](../decomp/experiments/delphi-vcl-guards-and-disk-space-20261121/README.md).
 
 21 ноября 2026, локально. Крупные конструкторы VCL и FlipChildren. Прирост 2 026 байт. [Доказательства](../decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/README.md).

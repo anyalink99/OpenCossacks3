@@ -98,6 +98,7 @@
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json": "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/verify.py",
     "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json": "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/verify.py",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json": "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/verify.py",
+    "decomp/experiments/delphi-listbox-hint-clipboard-20261121/proof.json": "decomp/experiments/delphi-listbox-hint-clipboard-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
     "decomp/experiments/delphi-menu-shortcut-nested-20261121/proof.json": "decomp/experiments/delphi-menu-shortcut-nested-20261121/verify.py",
@@ -807,6 +808,7 @@
     "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
     "decomp/experiments/delphi-large-vcl-constructors-and-flip-20261121/proof.json",
     "decomp/experiments/delphi-lexical-callbacks-and-longint64-20261121/proof.json",
+    "decomp/experiments/delphi-listbox-hint-clipboard-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
     "decomp/experiments/delphi-menu-shortcut-nested-20261121/proof.json",
@@ -27642,6 +27644,20 @@
       "va": 4483204
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-listbox-hint-clipboard-20261121/proof.json",
+        "recovered/project.json:set759"
+      ],
+      "ranges": [
+        [
+          4483264,
+          4483313
+        ]
+      ],
+      "va": 4483264
+    },
+    {
       "indexed_ranges": [
         [
           4485428,
@@ -44260,6 +44276,25 @@
     {
       "indexed_ranges": [
         [
+          4641124,
+          4641407
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-listbox-hint-clipboard-20261121/proof.json",
+        "recovered/project.json:set760"
+      ],
+      "ranges": [
+        [
+          4641124,
+          4641407
+        ]
+      ],
+      "va": 4641124
+    },
+    {
+      "indexed_ranges": [
+        [
           4641416,
           4641624
         ]
@@ -44882,6 +44917,25 @@
         ]
       ],
       "va": 4645340
+    },
+    {
+      "indexed_ranges": [
+        [
+          4645652,
+          4645709
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-listbox-hint-clipboard-20261121/proof.json",
+        "recovered/project.json:set760"
+      ],
+      "ranges": [
+        [
+          4645652,
+          4645709
+        ]
+      ],
+      "va": 4645652
     },
     {
       "indexed_ranges": [
@@ -257994,11 +258048,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.15584444181982,
-    "full_proved_bytes": 1491869,
-    "indexed_bytes": 1293492,
-    "outside_index_bytes": 198377,
-    "unique_bodies": 13953,
-    "unique_indexed_bodies": 12199
+    "byte_percentage": 43.16718814329631,
+    "full_proved_bytes": 1492258,
+    "indexed_bytes": 1293832,
+    "outside_index_bytes": 198426,
+    "unique_bodies": 13956,
+    "unique_indexed_bodies": 12201
   }
 }
