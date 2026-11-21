@@ -77,6 +77,7 @@
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json": "decomp/experiments/delphi-dense-and-nested-20261121/verify.py",
+    "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json": "decomp/experiments/delphi-dialog-and-canvas-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
@@ -734,6 +735,7 @@
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
+    "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
@@ -17035,6 +17037,29 @@
     {
       "indexed_ranges": [
         [
+          4399784,
+          4400391
+        ],
+        [
+          4400469,
+          4400478
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          4399784,
+          4400478
+        ]
+      ],
+      "va": 4399784
+    },
+    {
+      "indexed_ranges": [
+        [
           4400488,
           4400614
         ]
@@ -17107,6 +17132,25 @@
         ]
       ],
       "va": 4400848
+    },
+    {
+      "indexed_ranges": [
+        [
+          4400908,
+          4400983
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          4400908,
+          4400983
+        ]
+      ],
+      "va": 4400908
     },
     {
       "indexed_ranges": [
@@ -24197,6 +24241,34 @@
       "va": 4456016
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          4456596,
+          4456617
+        ]
+      ],
+      "va": 4456596
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          4456620,
+          4456722
+        ]
+      ],
+      "va": 4456620
+    },
+    {
       "indexed_ranges": [
         [
           4457044,
@@ -24214,6 +24286,25 @@
         ]
       ],
       "va": 4457044
+    },
+    {
+      "indexed_ranges": [
+        [
+          4457716,
+          4459108
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          4457716,
+          4459125
+        ]
+      ],
+      "va": 4457716
     },
     {
       "indexed_ranges": [
@@ -24309,6 +24400,25 @@
         ]
       ],
       "va": 4459420
+    },
+    {
+      "indexed_ranges": [
+        [
+          4459444,
+          4460178
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          4459444,
+          4460237
+        ]
+      ],
+      "va": 4459444
     },
     {
       "indexed_ranges": [
@@ -48637,6 +48747,25 @@
         ]
       ],
       "va": 4696020
+    },
+    {
+      "indexed_ranges": [
+        [
+          4696164,
+          4696236
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          4696164,
+          4696236
+        ]
+      ],
+      "va": 4696164
     },
     {
       "indexed_ranges": [
@@ -252546,11 +252675,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.330943148704584,
-    "full_proved_bytes": 1389701,
-    "indexed_bytes": 1238795,
-    "outside_index_bytes": 150906,
-    "unique_bodies": 13660,
-    "unique_indexed_bodies": 12029
+    "byte_percentage": 41.427331247426814,
+    "full_proved_bytes": 1392867,
+    "indexed_bytes": 1241684,
+    "outside_index_bytes": 151183,
+    "unique_bodies": 13667,
+    "unique_indexed_bodies": 12034
   }
 }

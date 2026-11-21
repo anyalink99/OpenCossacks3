@@ -1,0 +1,183 @@
+{
+  "checked": 15,
+  "failures": [
+    {
+      "ambiguous": false,
+      "names": [
+        "dialogs.tmessageform.writetoclipboard"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4416324,
+          "detail": "regex62_unique_unlink | graph_segment_or_seh_reference",
+          "name": "dialogs.tmessageform.writetoclipboard",
+          "why": "finally_boundary"
+        }
+      ],
+      "va": 4456728
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "dialogs.tmessageform.createnew"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4416072,
+          "detail": "constructor_prologue",
+          "name": "dialogs.tmessageform.createnew",
+          "why": "finally_boundary"
+        }
+      ],
+      "va": 4456476
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "dialogs.tfinddialog.closedialog"
+      ],
+      "tries": [],
+      "va": 4455168
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "graphics.tbitmap.mask"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4370276,
+          "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+          "name": "graphics.tbitmap.mask",
+          "why": "code_mismatch"
+        }
+      ],
+      "va": 4421964
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "forms.tapplication.run"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4814664,
+          "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+          "name": "forms.tapplication.run",
+          "why": "code_mismatch"
+        }
+      ],
+      "va": 4704388
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "forms.tapplication.createform"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4814536,
+          "detail": "regex62_finally_thunk | graph_segment_or_seh_reference",
+          "name": "forms.tapplication.createform",
+          "why": "code_mismatch"
+        }
+      ],
+      "va": 4704260
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "forms.tscreen.deletecursor"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4805624,
+          "detail": "69/105",
+          "name": "forms.tscreen.deletecursor",
+          "why": "code_mismatch"
+        }
+      ],
+      "va": 4695092
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "forms.tapplication.initialize"
+      ],
+      "tries": [],
+      "va": 4704236
+    }
+  ],
+  "passed": [
+    {
+      "compiled_sha256": "537f89852e8dcf5610fc0be006aba17fd4716410b13536f68dbf143c7a54fb49",
+      "names": [
+        "dialogs.createmessagedialog"
+      ],
+      "native_sha256": "6e8ba8aebc5ebf44a113c11d13d5766faf55902b1143bb5e82213ec83b0e09a5",
+      "native_top": 4459160,
+      "size": 1409,
+      "va": 4457716
+    },
+    {
+      "compiled_sha256": "ba3cf4e978abc5d9a03333252b40166369b7a484b54c9752df5bddf6c590cfb3",
+      "names": [
+        "dialogs.inputquery"
+      ],
+      "native_sha256": "0bda2633ad68d09bac9c9f9dc3c6c61c506c1d642523955b766d3f443ea06838",
+      "native_top": 4460240,
+      "size": 793,
+      "va": 4459444
+    },
+    {
+      "compiled_sha256": "5a7f01ab2310c1aa747eeccbf1afc8114072ff2846a27440381b4a8a1b6b55e4",
+      "names": [
+        "dialogs.tmessageform.customkeydown"
+      ],
+      "native_sha256": "725b0b6e4aa84822394903d3c50389d2aba61585abdb6abbe326fadc131fcf0c",
+      "native_top": 4456728,
+      "size": 102,
+      "va": 4456620
+    },
+    {
+      "compiled_sha256": "01acc546c3c0c8c1f68c1b1b231ba11b1c1d172bfe03a3a7862e82805ff9907a",
+      "names": [
+        "dialogs.tmessageform.helpbuttonclick"
+      ],
+      "native_sha256": "b96fd295476e518e5167e936f1d8ddb646508f356791326e2083df1440f8932f",
+      "native_top": 4456620,
+      "size": 21,
+      "va": 4456596
+    },
+    {
+      "compiled_sha256": "65f5800b65b9fc05925aeec45919efb221b9750abf3940d6a30e2a744d951a47",
+      "names": [
+        "graphics.tcanvas.brushcopy"
+      ],
+      "native_sha256": "dd2b03076365dcfcacba3412ffee1e681624c5101babe157db8681b1f0c04e4d",
+      "native_top": 4400488,
+      "size": 694,
+      "va": 4399784
+    },
+    {
+      "compiled_sha256": "dcedc168ab4bee6d0a7d43881900425b3c1717bd90029bb5102dd236ab2121eb",
+      "names": [
+        "graphics.tcanvas.floodfill"
+      ],
+      "native_sha256": "28e5bba8015e96e5cc61f11026cdf904afdc02e712fbeb51a12a171372f56155",
+      "native_top": 4400988,
+      "size": 75,
+      "va": 4400908
+    },
+    {
+      "compiled_sha256": "fb3f1298339a12d121fcd08d6261628134d3113374a62c076b17925d7ee067de",
+      "names": [
+        "forms.tscreen.setcursors"
+      ],
+      "native_sha256": "e6b8e58a6138774bd0ac23b206648336e9cf70b1a591c7fe8b1b6aa59c12807e",
+      "native_top": 4696236,
+      "size": 72,
+      "va": 4696164
+    }
+  ]
+}

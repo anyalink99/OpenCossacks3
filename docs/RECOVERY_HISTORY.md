@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Восстановлены диалоговые формы, операции TCanvas и установка курсора. Прирост 3 166 байт. [Доказательства](../decomp/experiments/delphi-dialog-and-canvas-20261121/README.md).
+
 21 ноября 2026, локально. Delphi ScktComp server thread constructor. Прирост 117 байт. [Доказательства](../decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json).
 
 21 ноября 2026, локально. Установлены case-графы окна, диалога и прокрутки Grids. Прирост 1 091 байт. [Доказательства](../decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json).
