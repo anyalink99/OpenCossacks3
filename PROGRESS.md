@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 406 610 / 5 768 048 байт всего EXE (24,386239504%)**. В ledger 13 708 тел и 1 411 432 доказанных байтов Pascal, из них 160 934 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-frame-vcl-fn-20261121](decomp/experiments/library-frame-vcl-fn-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 405 974 / 5 768 048 байт всего EXE (24,375213244%)**. В ledger 13 704 тел и 1 410 796 доказанных байтов Pascal, из них 160 416 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-frame-images-20261121](decomp/experiments/library-frame-images-20261121/README.md), [library-frame-help-20261121](decomp/experiments/library-frame-help-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 405 292 / 5 768 048 байт всего EXE (24,363389486%)**. В ledger 13 702 тел и 1 410 114 доказанных байтов Pascal, из них 160 319 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-synedit-scroll-closure-20261121](decomp/experiments/library-synedit-scroll-closure-20261121/README.md), [library-toolbar-handle-20261121](decomp/experiments/library-toolbar-handle-20261121/README.md).
