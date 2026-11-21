@@ -269,6 +269,7 @@
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json": "decomp/experiments/glscene-datafile-lifetime-20261120/verify.py",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-osw-filer-string-20261121/proof.json": "decomp/experiments/glscene-osw-filer-string-20261121/verify.py",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json": "decomp/experiments/glscene-osw-method-layouts-20261121/verify.py",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-named-entrypoints-20261121/verify.py",
     "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json": "decomp/experiments/glscene-osw-sound-registration-20261121/verify.py",
@@ -1002,6 +1003,7 @@
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
+    "decomp/experiments/glscene-osw-filer-string-20261121/proof.json",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
     "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
@@ -236114,6 +236116,39 @@
       "va": 9037544
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-filer-string-20261121/proof.json",
+        "recovered/project.json:set800"
+      ],
+      "ranges": [
+        [
+          9037584,
+          9037792
+        ]
+      ],
+      "va": 9037584
+    },
+    {
+      "indexed_ranges": [
+        [
+          9037792,
+          9037980
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-filer-string-20261121/proof.json",
+        "recovered/project.json:set800"
+      ],
+      "ranges": [
+        [
+          9037792,
+          9037994
+        ]
+      ],
+      "va": 9037792
+    },
+    {
       "indexed_ranges": [
         [
           9037996,
@@ -259740,11 +259775,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.48968290350714,
-    "full_proved_bytes": 1509113,
-    "indexed_bytes": 1303498,
-    "outside_index_bytes": 205615,
-    "unique_bodies": 14049,
-    "unique_indexed_bodies": 12265
+    "byte_percentage": 43.49595530314708,
+    "full_proved_bytes": 1509523,
+    "indexed_bytes": 1303686,
+    "outside_index_bytes": 205837,
+    "unique_bodies": 14051,
+    "unique_indexed_bodies": 12266
   }
 }
