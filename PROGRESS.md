@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 419 045 / 5 768 048 байт всего EXE (24,601823702%)**. В ledger 13 813 тел и 1 423 867 доказанных байтов Pascal, из них 166 394 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-synedit-mark-gutter-20261121](decomp/experiments/library-synedit-mark-gutter-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 418 645 / 5 768 048 байт всего EXE (24,594888947%)**. В ledger 13 811 тел и 1 423 467 доказанных байтов Pascal, из них 166 394 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-vertex-lock-20261121](decomp/experiments/library-glscene-vertex-lock-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 418 498 / 5 768 048 байт всего EXE (24,592340424%)**. В ledger 13 809 тел и 1 423 320 доказанных байтов Pascal, из них 166 394 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-shader-fire-surface-20261121](decomp/experiments/library-glscene-shader-fire-surface-20261121/README.md).

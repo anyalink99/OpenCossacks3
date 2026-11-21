@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 400 уникальных байтов. [library-synedit-mark-gutter-20261121](../decomp/experiments/library-synedit-mark-gutter-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 2 тел и 147 уникальных байтов. [library-glscene-vertex-lock-20261121](../decomp/experiments/library-glscene-vertex-lock-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 2 тел и 54 уникальных байтов. [library-glscene-shader-fire-surface-20261121](../decomp/experiments/library-glscene-shader-fire-surface-20261121/README.md).

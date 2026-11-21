@@ -312,6 +312,7 @@
     "decomp/experiments/library-stock-vcl-20261121/proof.json": "decomp/experiments/library-stock-vcl-20261121/verify.py",
     "decomp/experiments/library-synedit-caret-coordinate-20261121/proof.json": "decomp/experiments/library-synedit-caret-coordinate-20261121/verify.py",
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json": "decomp/experiments/library-synedit-highlighter-ctor-20261121/verify.py",
+    "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json": "decomp/experiments/library-synedit-mark-gutter-20261121/verify.py",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
     "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json": "decomp/experiments/library-sysutils-exit-callback-20261121/verify.py",
@@ -1093,6 +1094,7 @@
     "decomp/experiments/library-stock-vcl-20261121/proof.json",
     "decomp/experiments/library-synedit-caret-coordinate-20261121/proof.json",
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json",
+    "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
     "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json",
@@ -238832,6 +238834,25 @@
     {
       "indexed_ranges": [
         [
+          9099896,
+          9100278
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json",
+        "recovered/project.json:set769"
+      ],
+      "ranges": [
+        [
+          9099896,
+          9100278
+        ]
+      ],
+      "va": 9099896
+    },
+    {
+      "indexed_ranges": [
+        [
           9102408,
           9102506
         ]
@@ -242377,6 +242398,25 @@
         ]
       ],
       "va": 9162808
+    },
+    {
+      "indexed_ranges": [
+        [
+          9162996,
+          9163014
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json",
+        "recovered/project.json:set769"
+      ],
+      "ranges": [
+        [
+          9162996,
+          9163014
+        ]
+      ],
+      "va": 9162996
     },
     {
       "indexed_ranges": [
@@ -255384,11 +255424,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.94076719454915,
-    "full_proved_bytes": 1423467,
-    "indexed_bytes": 1257073,
+    "byte_percentage": 41.954112725697954,
+    "full_proved_bytes": 1423867,
+    "indexed_bytes": 1257473,
     "outside_index_bytes": 166394,
-    "unique_bodies": 13811,
-    "unique_indexed_bodies": 12105
+    "unique_bodies": 13813,
+    "unique_indexed_bodies": 12107
   }
 }
