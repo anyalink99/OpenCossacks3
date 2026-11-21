@@ -96,6 +96,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
+    "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
@@ -758,6 +759,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
+    "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
@@ -102143,6 +102145,20 @@
         ]
       ],
       "va": 5964568
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
+        "recovered/project.json:set663"
+      ],
+      "ranges": [
+        [
+          5964596,
+          5964793
+        ]
+      ],
+      "va": 5964596
     },
     {
       "indexed_ranges": [],
@@ -245097,6 +245113,34 @@
       "va": 9268684
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
+        "recovered/project.json:set662"
+      ],
+      "ranges": [
+        [
+          9268868,
+          9269173
+        ]
+      ],
+      "va": 9268868
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
+        "recovered/project.json:set662"
+      ],
+      "ranges": [
+        [
+          9269176,
+          9269500
+        ]
+      ],
+      "va": 9269176
+    },
+    {
       "indexed_ranges": [
         [
           9269500,
@@ -253266,10 +253310,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.60559417974696,
-    "full_proved_bytes": 1400475,
+    "full_proved_bytes": 1401301,
     "indexed_bytes": 1247027,
-    "outside_index_bytes": 153448,
-    "unique_bodies": 13700,
+    "outside_index_bytes": 154274,
+    "unique_bodies": 13703,
     "unique_indexed_bodies": 12058
   }
 }

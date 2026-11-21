@@ -1,0 +1,191 @@
+{
+  "base": "371e081ee2b9a76a6cdb10e3ef31928506f73397",
+  "carriers": {
+    "pascal-fast-tnt-112": {
+      "address_witnesses": [
+        {
+          "compiled": 4288508,
+          "native": 4335784,
+          "witness": {
+            "compiled_cell": 4288508,
+            "compiled_class": {
+              "header_sha256": "59d67f547422bf9a8fbc6d84ffa9b66d507a9f2ee2e45a1fa1534074ea434308",
+              "instance_size": 16,
+              "name": "TStrings",
+              "vmt": 4288584
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4335784,
+            "native_class": {
+              "header_sha256": "b34ee500bc6d155639fc39910ae1127b3f2643d683693e8973cee13ecedbc4c6",
+              "instance_size": 16,
+              "name": "TStrings",
+              "vmt": 4335860
+            },
+            "native_unit": "Classes",
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/fast-tnt-112/proof.json",
+        "decomp/experiments/fast-tnt-118/proof.json",
+        "decomp/experiments/fast-tnt-122/proof.json",
+        "decomp/experiments/fast-tnt-125/proof.json",
+        "decomp/experiments/fast-tnt-131/proof.json",
+        "decomp/experiments/ui-unicode-20261116c/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "c6d16cffb5cc33846a9aadbe6e5c5d35989ec41b8f9a50a7d6231c3446312132",
+          "names": [
+            "tntwidestrings.twidestrings.assign"
+          ],
+          "native_sha256": "8a52a69e37a05d0e37d142390914130da9e6b3310ae299cf7d5700270a07fed2",
+          "native_top": 9269176,
+          "size": 305,
+          "va": 9268868
+        },
+        {
+          "compiled_sha256": "0b3282df59c5ad7047a0a8a4163dfe25c7851391453c59313e257888e1796b0f",
+          "names": [
+            "tntwidestrings.twidestrings.assignto"
+          ],
+          "native_sha256": "f4c1046e158bb1e147f06d096403492028abfa2dabb81760ea5c04c43534feab",
+          "native_top": 9269500,
+          "size": 324,
+          "va": 9269176
+        }
+      ],
+      "folder": "q-fast-tnt-112",
+      "producer": {
+        ".dll": "9ff12e08866d0f3c96865e45f40c24897b7b94f60c36d20c4e90e00a52af3f95",
+        ".map": "e134aa40fb0bacdd1f62789337ab654ffa4e911c18236304cca76260049700c6"
+      },
+      "seed": "fast-tnt-112",
+      "serial": 1,
+      "units": [
+        "tntactnlist",
+        "tntbuttons",
+        "tntclasses",
+        "tntcomctrls",
+        "tntcontrols",
+        "tntforms",
+        "tntmenus",
+        "tntstdactns",
+        "tntstdctrls",
+        "tntwidestrings"
+      ]
+    },
+    "pascal-network-indy-20261115": {
+      "address_witnesses": [
+        {
+          "compiled": 4320204,
+          "native": 9421812,
+          "witness": {
+            "compiled_slot": 4323896,
+            "kind": "pinned_winsock_transmitfile_cell",
+            "native_slot": 9454320,
+            "symbol": "IdWinSock2.TransmitFile",
+            "table_size": 112,
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/fast-script-98ab/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "72dc06b20bd034df1f906872280e2c91b7bffc0ce1dc6852c619f9003892b0bd",
+          "names": [
+            "idstackwindows.servefile"
+          ],
+          "native_sha256": "7d3d85e3b8edc33e519dd9e349f047e0765144080c044ce7e7d98adcedc09dd3",
+          "native_top": 5964796,
+          "size": 197,
+          "va": 5964596
+        }
+      ],
+      "folder": "p-network-indy-20261115",
+      "producer": {
+        ".dll": "6456419da0f4e38afe8975b10021d270778a46f5ed81f5c436e6a6480bc5bb9d",
+        ".map": "09a00c869cb5f14b2d5b391f146d8077c84acbbf3d691d1f1cdfaa4d8a4645d0"
+      },
+      "seed": "network-indy-20261115",
+      "serial": 2,
+      "units": [
+        "idantifreezebase",
+        "idassignednumbers",
+        "idbasecomponent",
+        "idcomponent",
+        "idexception",
+        "idglobal",
+        "idresourcestrings",
+        "idsockethandle",
+        "idstack",
+        "idstackconsts",
+        "idstackwindows",
+        "idthread",
+        "idudpbase",
+        "idudpclient",
+        "idudpserver",
+        "idwinsock2"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "c195ba807c3925e33ced418c33d09a95e562bc54927649f97bbcadb397c4ab47",
+  "manifest_sha256": "91cef515cbb66e856a209a025efe6f614deff55ec51f72feb934964e5e774dc0",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}
