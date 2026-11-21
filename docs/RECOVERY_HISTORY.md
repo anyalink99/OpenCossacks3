@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Добавлен полный Pascal-помощник Graphics.DoWrite с доказанным владельцем кадра. [Доказательства](../decomp/experiments/vcl-graphic-stream-filter-20261121/README.md).
+
 21 ноября 2026. Добавлены два Pascal-тела пользовательских типов Variant с проверкой таблицы и VMT. [Доказательства](../decomp/experiments/variants-custom-type-20261121/README.md).
 
 21 ноября 2026. Добавлены два Pascal-тела обработки ошибок Variants с проверенными классами исключений. [Доказательства](../decomp/experiments/variants-error-paths-20261121/README.md).
