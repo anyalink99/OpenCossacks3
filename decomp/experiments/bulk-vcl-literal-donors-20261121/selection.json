@@ -1,0 +1,95 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          539,
+          673,
+          "function TButtonGlyph.CreateButtonGlyph(State: TButtonState): Integer;"
+        ]
+      ],
+      "native_name": "Buttons.TButtonGlyph.CreateButtonGlyph",
+      "native_upper": 4488000,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 1494
+      },
+      "size": 1494,
+      "source": "pascal-vcl-142/Buttons.pas",
+      "symbol": "buttons.tbuttonglyph.createbuttonglyph",
+      "va": 4486504
+    },
+    {
+      "declarations": [
+        [
+          18980,
+          19049,
+          "function TToolBar.CheckMenuDropdown(Button: TToolButton): Boolean;"
+        ]
+      ],
+      "native_name": "ComCtrls.TToolBar.CheckMenuDropdown",
+      "native_upper": 4582416,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 785
+      },
+      "size": 785,
+      "source": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "comctrls.ttoolbar.checkmenudropdown",
+      "va": 4581628
+    },
+    {
+      "declarations": [
+        [
+          17296,
+          17318,
+          "procedure TToolBar.UpdateButton(Index: Integer);"
+        ]
+      ],
+      "native_name": "ComCtrls.TToolBar.UpdateButton",
+      "native_upper": 4569664,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "f05b59595dc3",
+        "frames": 2,
+        "size": 250
+      },
+      "size": 250,
+      "source": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "comctrls.ttoolbar.updatebutton",
+      "va": 4569412
+    }
+  ],
+  "carrier": "vcl-screen-constructor-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/comctrls-hook-lifecycle-20261119/proof.json",
+    "experiments/comctrls-toolbar-message-hook-20261119/proof.json",
+    "experiments/controls-paired-20261119/proof.json",
+    "experiments/official-vcl-133/proof.json",
+    "experiments/terra-vcl-20261116-b/proof.json",
+    "experiments/vcl-direct-call-closure-20261119/proof.json",
+    "experiments/vcl-dock-tree-20261120/proof.json",
+    "experiments/vcl-docking-capture-messages-20261119/proof.json",
+    "experiments/vcl-geometry-callers-20261119/proof.json",
+    "experiments/vcl-grid-edit-20261120/proof.json",
+    "experiments/vcl-grid-group-paint-20261120/proof.json",
+    "experiments/vcl-grid-mask-20261116/proof.json",
+    "experiments/vcl-speed-button-action-image-20261119/proof.json",
+    "experiments/vcl-speed-button-paint-20261119/proof.json",
+    "experiments/vcl-standard-dispatch-off-index-20261119/proof.json",
+    "experiments/vcl-window-paint-20261120/proof.json"
+  ],
+  "module": "bulk-vcl-literal-donors-20261121",
+  "receipt": "decomp/experiments/bulk-vcl-literal-donors-20261121/proof.json",
+  "vcl_assets": true,
+  "vcl_literals": true,
+  "vcl_storage": true
+}
