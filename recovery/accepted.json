@@ -37,6 +37,7 @@
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bulk-glscene-mesh-20261121/proof.json": "decomp/experiments/bulk-glscene-mesh-20261121/verify.py",
+    "decomp/experiments/bulk-vcl-managed-20261121/proof.json": "decomp/experiments/bulk-vcl-managed-20261121/verify.py",
     "decomp/experiments/bulk-vcl142-20261121/proof.json": "decomp/experiments/bulk-vcl142-20261121/verify.py",
     "decomp/experiments/camera-controls-20261116/proof.json": "decomp/experiments/camera-controls-20261116/verify.py",
     "decomp/experiments/camera-depth-dof-20261116/proof.json": "decomp/experiments/camera-depth-dof-20261116/verify.py",
@@ -693,6 +694,7 @@
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
     "decomp/experiments/bulk-glscene-mesh-20261121/proof.json",
+    "decomp/experiments/bulk-vcl-managed-20261121/proof.json",
     "decomp/experiments/bulk-vcl142-20261121/proof.json",
     "decomp/experiments/camera-controls-20261116/proof.json",
     "decomp/experiments/camera-depth-dof-20261116/proof.json",
@@ -17320,6 +17322,25 @@
     {
       "indexed_ranges": [
         [
+          4405300,
+          4405510
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-vcl-managed-20261121/proof.json",
+        "recovered/project.json:set644"
+      ],
+      "ranges": [
+        [
+          4405300,
+          4405744
+        ]
+      ],
+      "va": 4405300
+    },
+    {
+      "indexed_ranges": [
+        [
           4405744,
           4405754
         ]
@@ -17487,6 +17508,25 @@
         ]
       ],
       "va": 4407236
+    },
+    {
+      "indexed_ranges": [
+        [
+          4407248,
+          4407703
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-vcl-managed-20261121/proof.json",
+        "recovered/project.json:set644"
+      ],
+      "ranges": [
+        [
+          4407248,
+          4407756
+        ]
+      ],
+      "va": 4407248
     },
     {
       "indexed_ranges": [
@@ -24763,6 +24803,25 @@
         ]
       ],
       "va": 4483152
+    },
+    {
+      "indexed_ranges": [
+        [
+          4485428,
+          4485509
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-vcl-managed-20261121/proof.json",
+        "recovered/project.json:set644"
+      ],
+      "ranges": [
+        [
+          4485428,
+          4485509
+        ]
+      ],
+      "va": 4485428
     },
     {
       "indexed_ranges": [],
@@ -250707,11 +250766,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.88320057866223,
-    "full_proved_bytes": 1371116,
-    "indexed_bytes": 1225375,
-    "outside_index_bytes": 145741,
-    "unique_bodies": 13564,
-    "unique_indexed_bodies": 11948
+    "byte_percentage": 40.90808999425475,
+    "full_proved_bytes": 1372149,
+    "indexed_bytes": 1226121,
+    "outside_index_bytes": 146028,
+    "unique_bodies": 13567,
+    "unique_indexed_bodies": 11951
   }
 }
