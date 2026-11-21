@@ -176,8 +176,10 @@ def main():
     source_storage = {}
     for suffix, experiment in (('_hdr_glsl.asm', 'hdr-glsl-storage-20261121'),
                                ('_script_decls.asm', 'script-declaration-storage-20261121'),
-                               ('_pascal_strings.asm', 'pascal-constant-storage-20261121')):
-        if not any(row['source'].endswith(suffix) for row in manifest['chunks']):
+                               ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
+                               ('asm/rsrc_', 'editor-resource-sources-20261121')):
+        if not any((row['source'].startswith(suffix) if suffix.startswith('asm/') else row['source'].endswith(suffix))
+                   for row in manifest['chunks']):
             continue
         script = f'decomp/experiments/{experiment}/physical.py'
         read(script)
