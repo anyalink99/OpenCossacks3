@@ -1,0 +1,196 @@
+{
+  "checked": 4,
+  "failures": [
+    {
+      "ambiguous": false,
+      "names": [
+        "controls.dragdone"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4830656,
+          "detail": "unresolved_address_identity: 004c6bc0 -> 009000bc (image_memory)",
+          "fields": [
+            [
+              64,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              134,
+              "image_memory",
+              4815252,
+              4744324,
+              null
+            ],
+            [
+              417,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              425,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              447,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              458,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              479,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              489,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              499,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              508,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              550,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              558,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              575,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              586,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              631,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              639,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              659,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              665,
+              "image_memory",
+              4814644,
+              9380024,
+              null
+            ],
+            [
+              679,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ],
+            [
+              699,
+              "image_memory",
+              5008320,
+              9437372,
+              null
+            ]
+          ],
+          "name": "controls.dragdone",
+          "native_top": 4760428,
+          "size": 728,
+          "why": "open_address"
+        }
+      ],
+      "va": 4759700
+    }
+  ],
+  "passed": [
+    {
+      "compiled_sha256": "115004f0c337f973dbe75cde0887fc6e70fd408963c49a5aeb1e532e59b8e8cb",
+      "names": [
+        "winhelpviewer.twinhelpviewer.create"
+      ],
+      "native_sha256": "d2483c35cc9fc53f0397f968516e501d8b910a26993c35636296086755850c45",
+      "native_top": 4648916,
+      "size": 72,
+      "va": 4648800
+    },
+    {
+      "compiled_sha256": "e58f1c7bdc9ef236da41cef2bcb21b351ee89fd174393c53909f6b2ced958ad9",
+      "names": [
+        "comctrls.tcustomcomboboxex.createwnd"
+      ],
+      "native_sha256": "6ad358b867dd1e22dd25e0a75bb4bbea9b0eff7f48db46a0a3bba872a1d58298",
+      "native_top": 4587236,
+      "size": 800,
+      "va": 4586420
+    },
+    {
+      "compiled_sha256": "b2e42bb6536d54e58a79e2102a0b00e658f092773e1911d89f8d630e4d58fab5",
+      "names": [
+        "appevnts.tcustomapplicationevents.create"
+      ],
+      "native_sha256": "269674f4a2c82fc53156c4ca6941456b64171ba9a5a8493c2376db27a2721d79",
+      "native_top": 9242376,
+      "size": 74,
+      "va": 9242300
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "base": "1fc78104afacc338b3889a18bedd727dd7eb6145",
+  "carriers": {
+    "pascal-vcl-142": {
+      "address_witnesses": [
+        {
+          "compiled": 5008208,
+          "native": 9437228,
+          "witness": {
+            "kind": "typed_help_viewer_interface",
+            "symbol": "WinHelpViewer.HelpViewerIntf",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4680452,
+          "native": 4587220,
+          "witness": {
+            "kind": "direct_complete_guid",
+            "symbol": "ShlObj.IAutoComplete",
+            "uuid": "{00bb2762-6a77-11d0-a535-00c04fd7d062}",
+            "width": 16
+          }
+        },
+        {
+          "compiled": 5002524,
+          "native": 9419452,
+          "witness": {
+            "kind": "relocated_complete_guid_cell",
+            "symbol": "ShlObj.CLSID_AutoComplete",
+            "uuid": "{00BB2763-6A77-11D0-A535-00C04FD7D062}",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4678264,
+          "native": 4585104,
+          "witness": {
+            "compiled_cell": 4678264,
+            "compiled_class": {
+              "header_sha256": "158c96937aac2f6068a7713d9885612e6e6fc90a4fa0cd662111551abe928096",
+              "instance_size": 24,
+              "name": "TComboBoxExEnumerator",
+              "vmt": 4678340
+            },
+            "kind": "native_class_reference_cell",
+            "native_cell": 4585104,
+            "native_class": {
+              "header_sha256": "60300c767d6e8514e2827f700b72137b34ccf805280786dc94a6f104e6301a47",
+              "instance_size": 24,
+              "name": "TComboBoxExEnumerator",
+              "vmt": 4585180
+            },
+            "native_unit": null,
+            "ownership": "Native VMT and lifetime retained. Historical class is a compiler view, never an owning allocation type for native instances.",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 5002388,
+          "native": 9418920,
+          "witness": {
+            "kind": "typed_multicast_singleton",
+            "symbol": "AppEvnts.MultiCaster",
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/official-vcl-142/proof.json",
+        "decomp/experiments/terra-vcl-20261116-c/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "115004f0c337f973dbe75cde0887fc6e70fd408963c49a5aeb1e532e59b8e8cb",
+          "names": [
+            "winhelpviewer.twinhelpviewer.create"
+          ],
+          "native_sha256": "d2483c35cc9fc53f0397f968516e501d8b910a26993c35636296086755850c45",
+          "native_top": 4648916,
+          "size": 72,
+          "va": 4648800
+        },
+        {
+          "compiled_sha256": "e58f1c7bdc9ef236da41cef2bcb21b351ee89fd174393c53909f6b2ced958ad9",
+          "names": [
+            "comctrls.tcustomcomboboxex.createwnd"
+          ],
+          "native_sha256": "6ad358b867dd1e22dd25e0a75bb4bbea9b0eff7f48db46a0a3bba872a1d58298",
+          "native_top": 4587236,
+          "size": 800,
+          "va": 4586420
+        },
+        {
+          "compiled_sha256": "b2e42bb6536d54e58a79e2102a0b00e658f092773e1911d89f8d630e4d58fab5",
+          "names": [
+            "appevnts.tcustomapplicationevents.create"
+          ],
+          "native_sha256": "269674f4a2c82fc53156c4ca6941456b64171ba9a5a8493c2376db27a2721d79",
+          "native_top": 9242376,
+          "size": 74,
+          "va": 9242300
+        }
+      ],
+      "folder": "q-vcl-142",
+      "producer": {
+        ".dll": "17e2c413991d84b17c3a64cf686c99825e30a291b49ace12d1d83444d7e673db",
+        ".map": "d84769b05a3d9fe61bbd5d1b86ea9b4e282df02a284b8a3482a27c1eaf25d7f1"
+      },
+      "seed": "official-vcl-142",
+      "serial": 1,
+      "units": [
+        "appevnts",
+        "buttons",
+        "comctrls",
+        "controls",
+        "dialogs",
+        "extctrls",
+        "extdlgs",
+        "forms",
+        "graphics",
+        "grids",
+        "mask",
+        "multimon",
+        "oleserver",
+        "stdctrls",
+        "syncobjs",
+        "themes",
+        "uxtheme",
+        "winhelpviewer"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "6f30edf8bf7fc854ef2db4ef2e720885dd0687be792338bb68dfab60c6a0c6c0",
+  "manifest_sha256": "54e578ab26589b7ff9ad4bbb24f8b80d3119ce6d40130a443e55600b5abd0d2f",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}

@@ -76,6 +76,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json": "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/verify.py",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json": "decomp/experiments/delphi-dense-and-nested-20261121/verify.py",
     "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json": "decomp/experiments/delphi-dialog-and-canvas-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
@@ -734,6 +735,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
     "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
@@ -37059,6 +37061,20 @@
       "va": 4586388
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json",
+        "recovered/project.json:set658"
+      ],
+      "ranges": [
+        [
+          4586420,
+          4587220
+        ]
+      ],
+      "va": 4586420
+    },
+    {
       "indexed_ranges": [
         [
           4587236,
@@ -43249,6 +43265,25 @@
         ]
       ],
       "va": 4648660
+    },
+    {
+      "indexed_ranges": [
+        [
+          4648800,
+          4648872
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json",
+        "recovered/project.json:set658"
+      ],
+      "ranges": [
+        [
+          4648800,
+          4648872
+        ]
+      ],
+      "va": 4648800
     },
     {
       "indexed_ranges": [],
@@ -241877,6 +241912,20 @@
       "va": 9208144
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-combo-and-event-lifetimes-20261121/proof.json",
+        "recovered/project.json:set658"
+      ],
+      "ranges": [
+        [
+          9242300,
+          9242374
+        ]
+      ],
+      "va": 9242300
+    },
+    {
       "indexed_ranges": [
         [
           9242376,
@@ -252675,11 +252724,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.427331247426814,
-    "full_proved_bytes": 1392867,
-    "indexed_bytes": 1241684,
-    "outside_index_bytes": 151183,
-    "unique_bodies": 13667,
-    "unique_indexed_bodies": 12034
+    "byte_percentage": 41.4297334430336,
+    "full_proved_bytes": 1393813,
+    "indexed_bytes": 1241756,
+    "outside_index_bytes": 152057,
+    "unique_bodies": 13670,
+    "unique_indexed_bodies": 12035
   }
 }
