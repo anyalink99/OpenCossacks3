@@ -91,6 +91,7 @@
     "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json": "decomp/experiments/delphi-exception-data-bindings-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
+    "decomp/experiments/delphi-forms-modal-frame-20261121/proof.json": "decomp/experiments/delphi-forms-modal-frame-20261121/verify.py",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json": "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/verify.py",
     "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json": "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/verify.py",
     "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json": "decomp/experiments/delphi-indirect-api-and-fetch-20261121/verify.py",
@@ -124,6 +125,7 @@
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json": "decomp/experiments/delphi-synedit-insertion-closure-20261121/verify.py",
     "decomp/experiments/delphi-synedit-registry-handler-20261121/proof.json": "decomp/experiments/delphi-synedit-registry-handler-20261121/verify.py",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
+    "decomp/experiments/delphi-synedit-search-and-range-20261121/proof.json": "decomp/experiments/delphi-synedit-search-and-range-20261121/verify.py",
     "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json": "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/verify.py",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
@@ -807,6 +809,7 @@
     "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
+    "decomp/experiments/delphi-forms-modal-frame-20261121/proof.json",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json",
     "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
     "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json",
@@ -840,6 +843,7 @@
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json",
     "decomp/experiments/delphi-synedit-registry-handler-20261121/proof.json",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+    "decomp/experiments/delphi-synedit-search-and-range-20261121/proof.json",
     "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
@@ -50043,6 +50047,25 @@
         ]
       ],
       "va": 4690440
+    },
+    {
+      "indexed_ranges": [
+        [
+          4690468,
+          4690956
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-forms-modal-frame-20261121/proof.json",
+        "recovered/project.json:set773"
+      ],
+      "ranges": [
+        [
+          4690468,
+          4691196
+        ]
+      ],
+      "va": 4690468
     },
     {
       "indexed_ranges": [
@@ -243494,6 +243517,48 @@
     {
       "indexed_ranges": [
         [
+          9144804,
+          9144939
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-search-and-range-20261121/proof.json",
+        "recovered/project.json:set772"
+      ],
+      "ranges": [
+        [
+          9144804,
+          9144939
+        ]
+      ],
+      "va": 9144804
+    },
+    {
+      "indexed_ranges": [
+        [
+          9144940,
+          9146194
+        ],
+        [
+          9146201,
+          9146241
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-search-and-range-20261121/proof.json",
+        "recovered/project.json:set771"
+      ],
+      "ranges": [
+        [
+          9144940,
+          9146260
+        ]
+      ],
+      "va": 9144940
+    },
+    {
+      "indexed_ranges": [
+        [
           9146304,
           9146387
         ]
@@ -258398,11 +258463,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.287131104496176,
-    "full_proved_bytes": 1500423,
-    "indexed_bytes": 1297427,
-    "outside_index_bytes": 202996,
-    "unique_bodies": 13974,
-    "unique_indexed_bodies": 12215
+    "byte_percentage": 43.351089562526816,
+    "full_proved_bytes": 1502606,
+    "indexed_bytes": 1299344,
+    "outside_index_bytes": 203262,
+    "unique_bodies": 13977,
+    "unique_indexed_bodies": 12218
   }
 }

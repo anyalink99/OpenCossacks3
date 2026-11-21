@@ -1,5 +1,9 @@
 # История восстановления
 
+21 ноября 2026, локально. Модальная форма VCL и четыре вложенных finally. Прирост 728 байт. [Доказательства](../decomp/experiments/delphi-forms-modal-frame-20261121/README.md).
+
+21 ноября 2026, локально. Поиск, замена и вложенная проверка диапазона SynEdit. Прирост 1 455 байт. [Доказательства](../decomp/experiments/delphi-synedit-search-and-range-20261121/README.md).
+
 21 ноября 2026, локально. Конструкторы SynEdit и управляемая рамка Indy SendTo. Прирост 403 байт. [Доказательства](../decomp/experiments/delphi-synedit-construction-and-indy-send-20261121/README.md).
 
 21 ноября 2026, локально. Операции SysUtils с путями и две перегрузки ImageList.Draw. Прирост 189 байт. [Доказательства](../decomp/experiments/delphi-path-and-imagelist-overloads-20261121/README.md).
