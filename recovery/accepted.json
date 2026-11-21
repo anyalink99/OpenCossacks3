@@ -237,11 +237,14 @@
     "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
     "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
     "decomp/experiments/library-bounded-fast-script-98ae-20261121/proof.json": "decomp/experiments/library-bounded-fast-script-98ae-20261121/verify.py",
+    "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json": "decomp/experiments/library-case-fast-vcl-109-20261121/verify.py",
+    "decomp/experiments/library-case-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-case-fast-vcl-120-20261121/verify.py",
     "decomp/experiments/library-dialog-tables-20261121/proof.json": "decomp/experiments/library-dialog-tables-20261121/verify.py",
     "decomp/experiments/library-dispatch-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-dispatch-fast-script-98ac-20261121/verify.py",
     "decomp/experiments/library-dispatch-regex-62-20261121/proof.json": "decomp/experiments/library-dispatch-regex-62-20261121/verify.py",
     "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
+    "decomp/experiments/library-registry-dependencies-20261121/proof.json": "decomp/experiments/library-registry-dependencies-20261121/verify.py",
     "decomp/experiments/library-retained-vcl-20261121/proof.json": "decomp/experiments/library-retained-vcl-20261121/verify.py",
     "decomp/experiments/library-stock-rtl-20261121/proof.json": "decomp/experiments/library-stock-rtl-20261121/verify.py",
     "decomp/experiments/library-stock-vcl-20261121/proof.json": "decomp/experiments/library-stock-vcl-20261121/verify.py",
@@ -931,11 +934,14 @@
     "decomp/experiments/lan-game-session-20261116/proof.json",
     "decomp/experiments/lan-select-20261116/proof.json",
     "decomp/experiments/library-bounded-fast-script-98ae-20261121/proof.json",
+    "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json",
+    "decomp/experiments/library-case-fast-vcl-120-20261121/proof.json",
     "decomp/experiments/library-dialog-tables-20261121/proof.json",
     "decomp/experiments/library-dispatch-fast-script-98ac-20261121/proof.json",
     "decomp/experiments/library-dispatch-regex-62-20261121/proof.json",
     "decomp/experiments/library-indy-strings-20261121/proof.json",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
+    "decomp/experiments/library-registry-dependencies-20261121/proof.json",
     "decomp/experiments/library-retained-vcl-20261121/proof.json",
     "decomp/experiments/library-stock-rtl-20261121/proof.json",
     "decomp/experiments/library-stock-vcl-20261121/proof.json",
@@ -22913,6 +22919,29 @@
       "va": 4451876
     },
     {
+      "indexed_ranges": [
+        [
+          4451916,
+          4451984
+        ],
+        [
+          4452154,
+          4452168
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json",
+        "recovered/project.json:set683"
+      ],
+      "ranges": [
+        [
+          4451916,
+          4452168
+        ]
+      ],
+      "va": 4451916
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-dialog-messages-20261118/proof.json",
@@ -31020,6 +31049,29 @@
     {
       "indexed_ranges": [
         [
+          4542588,
+          4542604
+        ],
+        [
+          4542624,
+          4542692
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json",
+        "recovered/project.json:set683"
+      ],
+      "ranges": [
+        [
+          4542588,
+          4542692
+        ]
+      ],
+      "va": 4542588
+    },
+    {
+      "indexed_ranges": [
+        [
           4542692,
           4542709
         ],
@@ -32784,6 +32836,29 @@
         ]
       ],
       "va": 4557704
+    },
+    {
+      "indexed_ranges": [
+        [
+          4557736,
+          4557791
+        ],
+        [
+          4557811,
+          4557946
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json",
+        "recovered/project.json:set683"
+      ],
+      "ranges": [
+        [
+          4557736,
+          4557946
+        ]
+      ],
+      "va": 4557736
     },
     {
       "indexed_ranges": [],
@@ -107984,6 +108059,29 @@
         ]
       ],
       "va": 6214772
+    },
+    {
+      "indexed_ranges": [
+        [
+          6214836,
+          6215008
+        ],
+        [
+          6215235,
+          6215968
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-case-fast-vcl-120-20261121/proof.json",
+        "recovered/project.json:set684"
+      ],
+      "ranges": [
+        [
+          6214836,
+          6215968
+        ]
+      ],
+      "va": 6214836
     },
     {
       "indexed_ranges": [],
@@ -231585,6 +231683,39 @@
     {
       "indexed_ranges": [
         [
+          9054196,
+          9054364
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-registry-dependencies-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9054196,
+          9054410
+        ]
+      ],
+      "va": 9054196
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-registry-dependencies-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9054412,
+          9054628
+        ]
+      ],
+      "va": 9054412
+    },
+    {
+      "indexed_ranges": [
+        [
           9054628,
           9054644
         ]
@@ -252517,11 +252648,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.414919903458426,
-    "full_proved_bytes": 1392571,
-    "indexed_bytes": 1241312,
-    "outside_index_bytes": 151259,
-    "unique_bodies": 13659,
-    "unique_indexed_bodies": 12016
+    "byte_percentage": 41.46259681348753,
+    "full_proved_bytes": 1394699,
+    "indexed_bytes": 1242741,
+    "outside_index_bytes": 151958,
+    "unique_bodies": 13665,
+    "unique_indexed_bodies": 12021
   }
 }

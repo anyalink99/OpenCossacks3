@@ -1,0 +1,72 @@
+{
+  "candidates": [
+    {
+      "carrier": "fast-vcl-109",
+      "cfg": "d7-guarded-dense-case-v1",
+      "declarations": [
+        [
+          652,
+          691,
+          "procedure TOpenDialog.WndProc(var Message: TMessage);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Dialogs.TOpenDialog.WndProc",
+      "native_upper": 4452168,
+      "next": 4452168,
+      "ordinal": 0,
+      "size": 252,
+      "source": "pascal-fast-vcl-109/Dialogs.pas",
+      "symbol": "dialogs.topendialog.wndproc",
+      "va": 4451916
+    },
+    {
+      "carrier": "fast-vcl-109",
+      "cfg": "d7-guarded-dense-case-v1",
+      "declarations": [
+        [
+          15165,
+          15191,
+          "function TCustomListView.GetNextItem(StartItem: TListItem;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "ComCtrls.TCustomListView.GetNextItem",
+      "native_upper": 4557948,
+      "next": 4557948,
+      "ordinal": 0,
+      "size": 210,
+      "source": "pascal-fast-vcl-109/ComCtrls.pas",
+      "symbol": "comctrls.tcustomlistview.getnextitem",
+      "va": 4557736
+    },
+    {
+      "carrier": "fast-vcl-109",
+      "cfg": "d7-guarded-dense-case-v1",
+      "declarations": [
+        [
+          12897,
+          12912,
+          "function TListItem.GetState(Index: Integer): Boolean;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "ComCtrls.TListItem.GetState",
+      "native_upper": 4542692,
+      "next": 4542692,
+      "ordinal": 0,
+      "size": 104,
+      "source": "pascal-fast-vcl-109/ComCtrls.pas",
+      "symbol": "comctrls.tlistitem.getstate",
+      "va": 4542588
+    }
+  ],
+  "carrier": "fast-vcl-109",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-case-fast-vcl-109-20261121",
+  "receipt": "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json"
+}

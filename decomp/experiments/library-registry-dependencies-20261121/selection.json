@@ -1,0 +1,79 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          752,
+          769,
+          "function TSynCustomHighlighter.SaveToRegistry(RootKey: HKEY;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TSynCustomHighlighter",
+        "compiled_class": "TSynCustomHighlighter",
+        "native_sha256": "2b7453bf855d9b7a38c1804b20df6fd40648aa1ce06c9f7b8249194f4371da36",
+        "slot": 152,
+        "style": "vmt",
+        "vmt": 9049340,
+        "width": 104
+      },
+      "free_operand_observations": 3,
+      "native_name": "SynEditHighlighter.sub_008A28CC",
+      "native_upper": 9054628,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 216
+      },
+      "size": 216,
+      "source": "pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "synedithighlighter.tsyncustomhighlighter.savetoregistry",
+      "va": 9054412
+    },
+    {
+      "declarations": [
+        [
+          734,
+          751,
+          "function TSynCustomHighlighter.LoadFromRegistry(RootKey: HKEY;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TSynCustomHighlighter",
+        "compiled_class": "TSynCustomHighlighter",
+        "native_sha256": "d1b304c1c17218983bf19d52bd6c612580c080825b885bbe6b5288f6403cfda1",
+        "slot": 148,
+        "style": "vmt",
+        "vmt": 9049340,
+        "width": 104
+      },
+      "free_operand_observations": 3,
+      "native_name": "SynEditHighlighter.sub_008A27F4",
+      "native_upper": 9054412,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 214
+      },
+      "size": 214,
+      "source": "pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "synedithighlighter.tsyncustomhighlighter.loadfromregistry",
+      "va": 9054196
+    }
+  ],
+  "carrier": "synedit-78",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/synedit-editing-20261115/proof.json",
+    "experiments/synedit-attribute-registry-20261121/proof.json",
+    "experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json"
+  ],
+  "gl_aliases": true,
+  "module": "library-registry-dependencies-20261121",
+  "receipt": "decomp/experiments/library-registry-dependencies-20261121/proof.json",
+  "registry_create": true
+}
