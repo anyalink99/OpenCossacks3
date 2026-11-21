@@ -95,6 +95,7 @@
     "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json": "decomp/experiments/delphi-indirect-api-and-fetch-20261121/verify.py",
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json": "decomp/experiments/delphi-indy-service-lookups-20261121/verify.py",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
+    "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json": "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
     "decomp/experiments/delphi-menu-shortcut-nested-20261121/proof.json": "decomp/experiments/delphi-menu-shortcut-nested-20261121/verify.py",
@@ -797,6 +798,7 @@
     "decomp/experiments/delphi-indirect-api-and-fetch-20261121/proof.json",
     "decomp/experiments/delphi-indy-service-lookups-20261121/proof.json",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
+    "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
     "decomp/experiments/delphi-menu-shortcut-nested-20261121/proof.json",
@@ -104471,6 +104473,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+        "recovered/project.json:set745"
+      ],
+      "ranges": [
+        [
+          5961896,
+          5962090
+        ]
+      ],
+      "va": 5961896
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json",
         "recovered/project.json:set579"
       ],
@@ -105149,6 +105165,39 @@
     {
       "indexed_ranges": [
         [
+          5965816,
+          5965882
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+        "recovered/project.json:set746"
+      ],
+      "ranges": [
+        [
+          5965816,
+          5965882
+        ]
+      ],
+      "va": 5965816
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+        "recovered/project.json:set746"
+      ],
+      "ranges": [
+        [
+          5965884,
+          5965928
+        ]
+      ],
+      "va": 5965884
+    },
+    {
+      "indexed_ranges": [
+        [
           5966284,
           5966302
         ]
@@ -105221,6 +105270,34 @@
         ]
       ],
       "va": 5966872
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+        "recovered/project.json:set746"
+      ],
+      "ranges": [
+        [
+          5967056,
+          5967244
+        ]
+      ],
+      "va": 5967056
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/proof.json",
+        "recovered/project.json:set746"
+      ],
+      "ranges": [
+        [
+          5967244,
+          5967465
+        ]
+      ],
+      "va": 5967244
     },
     {
       "indexed_ranges": [
@@ -257431,11 +257508,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.03156418299659,
-    "full_proved_bytes": 1485169,
-    "indexed_bytes": 1289767,
-    "outside_index_bytes": 195402,
-    "unique_bodies": 13922,
-    "unique_indexed_bodies": 12180
+    "byte_percentage": 43.03376619563615,
+    "full_proved_bytes": 1485882,
+    "indexed_bytes": 1289833,
+    "outside_index_bytes": 196049,
+    "unique_bodies": 13927,
+    "unique_indexed_bodies": 12181
   }
 }

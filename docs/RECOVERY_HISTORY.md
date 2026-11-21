@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Инициализация стека и глобальных данных Indy. Прирост 713 байт. [Доказательства](../decomp/experiments/delphi-indy-stack-global-lifecycle-20261121/README.md).
+
 21 ноября 2026, локально. Конструкторы VCL и Indy. Прирост 1 505 байт. [Доказательства](../decomp/experiments/delphi-window-component-constructors-batch-20261121/README.md).
 
 21 ноября 2026, локально. Winsock: загрузка, диспетчер и жизненный цикл. Прирост 530 байт. [Доказательства](../decomp/experiments/delphi-winsock-lifecycle-batch-20261121/README.md).
