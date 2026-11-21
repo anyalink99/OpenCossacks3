@@ -1,0 +1,2264 @@
+{
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "section_va": 9379840,
+  "section_file_offset": 5181952,
+  "section_size": 45056,
+  "originally_copied": 43744,
+  "physical_bytes": 25628,
+  "remaining": 18116,
+  "bytes_by_kind": {
+    "memory manager": 1792,
+    "ASCII lookup": 512,
+    "VCL typed constants": 90,
+    "named identifiers": 1544,
+    "zlib": 1654,
+    "Delphi enum names": 1280,
+    "GLScene and PAK": 56,
+    "JPEG": 2144,
+    "audio": 3120,
+    "Indy Winsock": 1344,
+    "keyboard": 10537,
+    "MD5 and hex": 288,
+    "terrain cliffs": 791,
+    "PE alignment": 476
+  },
+  "remaining_by_evidence": {
+    "unbound storage": 9188,
+    "other relocated addresses": 1192,
+    "pointers to native AnsiString literals": 2556,
+    "EPSILON2 separate producer": 4,
+    "referenced linker pointer slots": 5176
+  },
+  "residual_map_sha256": "466b239076295b047b30efa1e3cce817c6e2ec7399cee43d17960c75bd32c238",
+  "inputs": {
+    "decomp/experiments/data-section-20261122/additional.py": "13f307aaabd32031f4ad9f34f70f370531d7f468069057739b984cf919148035",
+    "decomp/experiments/data-section-20261122/codec_tables.py": "c232da38a0e9fc93703a156ef6bc785d69177c399416de31d44af817ab1e099b",
+    "decomp/experiments/data-section-20261122/enumerations.py": "704a58fc7ae0930d2c371276272bca60711c4950a83437f5de0697e351d82b26",
+    "decomp/experiments/data-section-20261122/indy.py": "1ec3a3df8faf458275446610615ed2778d377c3e593dccf5f6c60da24918e60b",
+    "decomp/experiments/data-section-20261122/objects.py": "b70aadb5a4a5117ceb7b035630a3c9ca9c09f4f32690a69eb6ec317a2ae49a86",
+    "decomp/experiments/data-section-20261122/pascal.py": "c644d07597107a1460d1e7b9e83b78e9823cbc03c3e4c8e2a1688570bed25046",
+    "decomp/experiments/data-section-20261122/physical.py": "19b6c774cd4ac1958537cb3bb94ccb9a2154cf621e6f422196dcb78f3efa4b17",
+    "decomp/experiments/data-section-20261122/residue.py": "237231b89f21e094b7541e7d96ce864e184077f853df7d83e58a72de1a1524f0",
+    "decomp/experiments/data-section-20261122/runtime_tables.py": "b489aba6d94738418cee4d020e46951e80420965c3311750ca8a7e880c09db3a",
+    "decomp/experiments/data-section-20261122/verify.py": "0f3ea0436f26a210afd7f90b8dcb64f47c0063db6d594da81bcf16b2c0986bd3",
+    "decomp/recovered/pascal-audio-loader/fmod.pas": "1736243032abe847e700c1ffb3bf40f932ecd793f1cbb4f85adf35bf68e625bc",
+    "decomp/recovered/pascal-fast-script-98aa/jcdctmgr.obj": "ed3a93877b2d1bf9a1b87d714fd271c48d04977fda7a5825271cc0b7b2cc14e7",
+    "decomp/recovered/pascal-fast-script-98aa/jcparam.obj": "5f68e05f649b46b80f4ff2c80ed4436328f1a303b11ad286af04cba9b9f2c709",
+    "decomp/recovered/pascal-fast-script-98aa/jddctmgr.obj": "2c1e359ed87edb2a18ab43beadd9b2166884e468d992ec176f5382de755da08e",
+    "decomp/recovered/pascal-fast-script-98aa/jdhuff.obj": "8a1fc1456909badae3a71cb3344c2040d6dcdacadea2dfe4a814c63f206e97eb",
+    "decomp/recovered/pascal-fast-script-98aa/jdphuff.obj": "d385b87fd91dd43ecce7f2a6f67ab273e906ba51fc477c09d135d436ad92cc5d",
+    "decomp/recovered/pascal-fast-script-98aa/jquant1.obj": "336e1570d8b42f8314277a8d7d8ed199559a99dd282589ac7a85599181abd715",
+    "decomp/recovered/pascal-fast-script-98aa/jutils.obj": "695c2f34deb0b5d8e58414b0ed48f642de3e5604e821d17d3735c8913679b457",
+    "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLScene.pas": "d9ed7b216146575792f45e09005baa532e308d75422e61ba42a79f5186e78899",
+    "decomp/recovered/pascal-network-indy-20261115/IdWinsock2.pas": "a46d5563a59756005848a5c4a1854c7aebf0bd692731002764c78442dd5f9499",
+    "decomp/recovered/pascal-save-state/C3PakFiles.pas": "261c1272e98a3099bbc1294430c8918036de14519664eef10af8b73c365298cd",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditKeyCmds.pas": "8b749932cfe10517b52d43df178be48e409099eee02063447f00f6a7e0954bed",
+    "decomp/recovered/source-initialized-data/KeyAliases.pas": "97b2cdd074f597a36b72b979af5ed289cc645bec88667c0880863a92667eb9c9",
+    "decomp/recovered/source-initialized-data/enum-names.json": "6f15ff23853e2761b8ce5dd03706d994cebb7ddac851823ed5993be6f9b10b5b",
+    "decomp/recovered/source-initialized-data/jpeg-tables.json": "a1ab60bb1ee0b4c3deb841cc4af3ea50658ca3bfdfae8bad4feccd4779a72ba2",
+    "decomp/recovered/source-initialized-data/set-variants.json": "2a691945275565a0f21527095c22704456ffcf49c7cef46b35986f9e58b7650e",
+    "decomp/reference/delphi7/Source/Vcl/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/reference/delphi7/Source/Vcl/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38"
+  },
+  "symbols": [
+    {
+      "va": 9380056,
+      "size": 1792,
+      "name": "Small-block size classes",
+      "source": "decomp/experiments/data-section-20261122/runtime_tables.py",
+      "witnesses": [
+        4236448,
+        4236481,
+        4232032,
+        4232040,
+        4232060,
+        4232092,
+        4232136,
+        4232168,
+        4232204,
+        4232248,
+        4232296
+      ]
+    },
+    {
+      "va": 9382764,
+      "size": 256,
+      "name": "ASCII lowercase",
+      "source": "decomp/experiments/data-section-20261122/runtime_tables.py",
+      "witnesses": [
+        4282276
+      ]
+    },
+    {
+      "va": 9383420,
+      "size": 256,
+      "name": "ASCII uppercase",
+      "source": "decomp/experiments/data-section-20261122/runtime_tables.py",
+      "witnesses": [
+        4287570,
+        4287577
+      ]
+    },
+    {
+      "va": 9384464,
+      "size": 44,
+      "name": "Graphics.DefFontData",
+      "source": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9384512,
+      "size": 416,
+      "name": "Colors",
+      "source": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9384928,
+      "size": 144,
+      "name": "FontCharsets",
+      "source": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9385088,
+      "size": 14,
+      "name": "PenStyles",
+      "source": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9385124,
+      "size": 32,
+      "name": "PenModes",
+      "source": "decomp/reference/delphi7/Source/Vcl/Graphics.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9387620,
+      "size": 176,
+      "name": "Cursors",
+      "source": "decomp/reference/delphi7/Source/Vcl/Controls.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9387920,
+      "size": 53,
+      "name": "deflate 1.0.4 Copyright 1995-1996 Jean-loup Gailly",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": []
+    },
+    {
+      "va": 9387973,
+      "size": 120,
+      "name": "configuration_table",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": []
+    },
+    {
+      "va": 9388093,
+      "size": 6,
+      "name": "1.0.4",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4816254
+      ]
+    },
+    {
+      "va": 9388104,
+      "size": 6,
+      "name": "1.0.4",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4823441
+      ]
+    },
+    {
+      "va": 9388110,
+      "size": 27,
+      "name": "unknown compression method",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4823966
+      ]
+    },
+    {
+      "va": 9388137,
+      "size": 20,
+      "name": "invalid window size",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4824032
+      ]
+    },
+    {
+      "va": 9388157,
+      "size": 23,
+      "name": "incorrect header check",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4824166
+      ]
+    },
+    {
+      "va": 9388180,
+      "size": 16,
+      "name": "need dictionary",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4824550
+      ]
+    },
+    {
+      "va": 9388196,
+      "size": 21,
+      "name": "incorrect data check",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4825039
+      ]
+    },
+    {
+      "va": 9388220,
+      "size": 47,
+      "name": "inflate 1.0.4 Copyright 1995-1996 Mark Adler",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": []
+    },
+    {
+      "va": 9388268,
+      "size": 124,
+      "name": "cplens",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4827172,
+        4827716
+      ]
+    },
+    {
+      "va": 9388392,
+      "size": 124,
+      "name": "cplext",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4827177,
+        4827721
+      ]
+    },
+    {
+      "va": 9388516,
+      "size": 120,
+      "name": "cpdist",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4827276,
+        4827810
+      ]
+    },
+    {
+      "va": 9388636,
+      "size": 120,
+      "name": "cpdext",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4827281,
+        4827815
+      ]
+    },
+    {
+      "va": 9388760,
+      "size": 40,
+      "name": "oversubscribed dynamic bit lengths tree",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4827104
+      ]
+    },
+    {
+      "va": 9388800,
+      "size": 36,
+      "name": "incomplete dynamic bit lengths tree",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4827135
+      ]
+    },
+    {
+      "va": 9388836,
+      "size": 35,
+      "name": "oversubscribed literal/length tree",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4827228,
+        4827335
+      ]
+    },
+    {
+      "va": 9388871,
+      "size": 31,
+      "name": "incomplete literal/length tree",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4827259,
+        4827366
+      ]
+    },
+    {
+      "va": 9388904,
+      "size": 116,
+      "name": "extra_lbits",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4828088,
+        4838431,
+        9389239
+      ]
+    },
+    {
+      "va": 9389020,
+      "size": 120,
+      "name": "extra_dbits",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4828231,
+        4828356,
+        4837660,
+        4838994
+      ]
+    },
+    {
+      "va": 9389140,
+      "size": 76,
+      "name": "extra_blbits",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        9389279
+      ]
+    },
+    {
+      "va": 9389216,
+      "size": 19,
+      "name": "bl_order",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4834943
+      ]
+    },
+    {
+      "va": 9389300,
+      "size": 76,
+      "name": "border",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4843706,
+        4843774
+      ]
+    },
+    {
+      "va": 9389376,
+      "size": 19,
+      "name": "invalid block type",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4841939
+      ]
+    },
+    {
+      "va": 9389395,
+      "size": 29,
+      "name": "invalid stored block lengths",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4842244
+      ]
+    },
+    {
+      "va": 9389424,
+      "size": 36,
+      "name": "too many length or distance symbols",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4843228
+      ]
+    },
+    {
+      "va": 9389460,
+      "size": 26,
+      "name": "invalid bit length repeat",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4844604
+      ]
+    },
+    {
+      "va": 9389488,
+      "size": 28,
+      "name": "invalid literal/length code",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4847180
+      ]
+    },
+    {
+      "va": 9389516,
+      "size": 22,
+      "name": "invalid distance code",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4847882
+      ]
+    },
+    {
+      "va": 9389540,
+      "size": 68,
+      "name": "inflate_mask",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        4844170,
+        4844489,
+        4846965,
+        4847468
+      ]
+    },
+    {
+      "va": 9389608,
+      "size": 22,
+      "name": "invalid distance code",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4850762
+      ]
+    },
+    {
+      "va": 9389630,
+      "size": 28,
+      "name": "invalid literal/length code",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": [
+        4851048
+      ]
+    },
+    {
+      "va": 9391336,
+      "size": 24,
+      "name": "OSWXOpenGL.TMapTexCoordMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        4971852,
+        4976654,
+        9421076
+      ]
+    },
+    {
+      "va": 9391364,
+      "size": 24,
+      "name": "OSWContext.TOSWAntiAliasing",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        4976764,
+        4988772,
+        9419740
+      ]
+    },
+    {
+      "va": 9391388,
+      "size": 8,
+      "name": "OSWContext.TVSyncMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        4976852,
+        4988751,
+        9421824
+      ]
+    },
+    {
+      "va": 9391560,
+      "size": 12,
+      "name": "OSWScene.TLightStyle",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5013280,
+        5044396,
+        5044430,
+        5057875,
+        9422148
+      ]
+    },
+    {
+      "va": 9391612,
+      "size": 24,
+      "name": "cColorDepthToColorBits",
+      "source": "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLScene.pas",
+      "witnesses": [
+        5050329
+      ]
+    },
+    {
+      "va": 9391636,
+      "size": 16,
+      "name": "cDepthPrecisionToDepthBits",
+      "source": "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLScene.pas",
+      "witnesses": [
+        5050409
+      ]
+    },
+    {
+      "va": 9391808,
+      "size": 64,
+      "name": "extend_test",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5073728,
+        5074308
+      ]
+    },
+    {
+      "va": 9391872,
+      "size": 64,
+      "name": "extend_offset",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5073737,
+        5074317
+      ]
+    },
+    {
+      "va": 9391936,
+      "size": 64,
+      "name": "extend_test",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5078145,
+        5078445
+      ]
+    },
+    {
+      "va": 9392000,
+      "size": 64,
+      "name": "extend_offset",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5078154,
+        5078454
+      ]
+    },
+    {
+      "va": 9392064,
+      "size": 256,
+      "name": "ordered_dither_16x16",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5083052
+      ]
+    },
+    {
+      "va": 9392332,
+      "size": 128,
+      "name": "aanscales",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5097018
+      ]
+    },
+    {
+      "va": 9392460,
+      "size": 64,
+      "name": "aanscalefactor",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5097092,
+        5097106
+      ]
+    },
+    {
+      "va": 9392524,
+      "size": 320,
+      "name": "jpeg_natural_order",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5074343,
+        5075022,
+        5075592,
+        5078467
+      ]
+    },
+    {
+      "va": 9392844,
+      "size": 256,
+      "name": "quantizer luminance",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111344
+      ]
+    },
+    {
+      "va": 9393100,
+      "size": 256,
+      "name": "quantizer chrominance",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111360
+      ]
+    },
+    {
+      "va": 9393356,
+      "size": 17,
+      "name": "DC luminance code length counts",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111605
+      ]
+    },
+    {
+      "va": 9393373,
+      "size": 12,
+      "name": "DC luminance symbols",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111600
+      ]
+    },
+    {
+      "va": 9393385,
+      "size": 17,
+      "name": "DC chrominance code length counts",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111645
+      ]
+    },
+    {
+      "va": 9393402,
+      "size": 12,
+      "name": "DC chrominance symbols",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111640
+      ]
+    },
+    {
+      "va": 9393414,
+      "size": 17,
+      "name": "AC luminance code length counts",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111625
+      ]
+    },
+    {
+      "va": 9393431,
+      "size": 162,
+      "name": "AC luminance symbols",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111620
+      ]
+    },
+    {
+      "va": 9393593,
+      "size": 17,
+      "name": "AC chrominance code length counts",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111665
+      ]
+    },
+    {
+      "va": 9393610,
+      "size": 162,
+      "name": "AC chrominance symbols",
+      "source": "decomp/recovered/source-initialized-data/jpeg-tables.json",
+      "witnesses": [
+        5111660
+      ]
+    },
+    {
+      "va": 9393772,
+      "size": 128,
+      "name": "aanscales",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5128034
+      ]
+    },
+    {
+      "va": 9393900,
+      "size": 64,
+      "name": "aanscalefactor",
+      "source": "decomp/experiments/data-section-20261122/codec_tables.py",
+      "witnesses": [
+        5128149,
+        5128163
+      ]
+    },
+    {
+      "va": 9394588,
+      "size": 20,
+      "name": "OSWTexture.TOSWTextureCompression",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5143276,
+        5167691,
+        5187815,
+        9423016
+      ]
+    },
+    {
+      "va": 9394608,
+      "size": 24,
+      "name": "OSWTexture.TOSWTextureFilteringQuality",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5143384,
+        5167747,
+        5187794,
+        9421476
+      ]
+    },
+    {
+      "va": 9394632,
+      "size": 36,
+      "name": "OSWTexture.TOSWTextureImageAlpha",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5140004,
+        5168717,
+        5187773
+      ]
+    },
+    {
+      "va": 9394668,
+      "size": 36,
+      "name": "OSWTexture.TOSWTextureMappingMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5143524,
+        5167803,
+        5187752
+      ]
+    },
+    {
+      "va": 9394704,
+      "size": 60,
+      "name": "OSWTexture.TOSWTextureFormat",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5143072,
+        5168885,
+        5187731
+      ]
+    },
+    {
+      "va": 9394764,
+      "size": 16,
+      "name": "OSWTexture.TOSWTextureMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5143708,
+        5168941,
+        5187710
+      ]
+    },
+    {
+      "va": 9394780,
+      "size": 16,
+      "name": "OSWTexture.TOSWTextureWrap",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5143792,
+        5168997,
+        5187689
+      ]
+    },
+    {
+      "va": 9394796,
+      "size": 12,
+      "name": "OSWState.TPolygonMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8973564,
+        5152597,
+        5187668
+      ]
+    },
+    {
+      "va": 9394808,
+      "size": 24,
+      "name": "OSWTexture.TBlendingMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5146568,
+        5172953,
+        5187647,
+        9422424
+      ]
+    },
+    {
+      "va": 9394832,
+      "size": 12,
+      "name": "OSWTexture.TFaceCulling",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5146688,
+        5173009,
+        5187626,
+        9421420
+      ]
+    },
+    {
+      "va": 9394844,
+      "size": 8,
+      "name": "OSWTexture.TMaterialOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5146764,
+        5173105,
+        5187605
+      ]
+    },
+    {
+      "va": 9395524,
+      "size": 28,
+      "name": "OSWVectorFileObjects.TActorAnimationMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5205552,
+        5318872,
+        9419848
+      ]
+    },
+    {
+      "va": 9395564,
+      "size": 24,
+      "name": "XTypes.TXMovementMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315576,
+        5318830,
+        9422176
+      ]
+    },
+    {
+      "va": 9395652,
+      "size": 8,
+      "name": "XTypes.TXCameraControlMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315728,
+        5318725,
+        9419416
+      ]
+    },
+    {
+      "va": 9395676,
+      "size": 16,
+      "name": "OSWVectorFileObjects.TActorAnimationReference",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5205344,
+        5318683,
+        9419796
+      ]
+    },
+    {
+      "va": 9395692,
+      "size": 8,
+      "name": "OSWVectorFileObjects.TMeshNormalsOrientation",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5204700,
+        5318662,
+        9421144
+      ]
+    },
+    {
+      "va": 9395700,
+      "size": 16,
+      "name": "OSWVectorFileObjects.TActorFrameInterpolation",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5205452,
+        5318641,
+        9420836
+      ]
+    },
+    {
+      "va": 9395716,
+      "size": 16,
+      "name": "OSWVectorFileObjects.TMeshAutoCentering",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5199724,
+        5318620,
+        9421084
+      ]
+    },
+    {
+      "va": 9395756,
+      "size": 16,
+      "name": "XTypes.TXFrameAnimationSynchronizeOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315336,
+        5318557,
+        9420400
+      ]
+    },
+    {
+      "va": 9395788,
+      "size": 16,
+      "name": "XTypes.TXStateMachineProgressOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315048,
+        5318515,
+        9422764
+      ]
+    },
+    {
+      "va": 9395804,
+      "size": 16,
+      "name": "XTypes.TXStateMachineProgressChildrenOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315148,
+        5318494,
+        9421096
+      ]
+    },
+    {
+      "va": 9395820,
+      "size": 28,
+      "name": "XTypes.TXSelectionPickingMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5316084,
+        5318473,
+        9422188
+      ]
+    },
+    {
+      "va": 9395848,
+      "size": 8,
+      "name": "XTypes.TXHDRType",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315280,
+        5318452,
+        9420336
+      ]
+    },
+    {
+      "va": 9395856,
+      "size": 16,
+      "name": "XTypes.TXDisplayMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5316192,
+        5318431,
+        9421652
+      ]
+    },
+    {
+      "va": 9395896,
+      "size": 20,
+      "name": "OSWSound.TOSWSoundVolumeGroup",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5323196,
+        5337278,
+        9422732
+      ]
+    },
+    {
+      "va": 9396612,
+      "size": 12,
+      "name": "XShaderLOD.TXPoolOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5530404,
+        5533204,
+        5533475,
+        5535478,
+        9423092
+      ]
+    },
+    {
+      "va": 9396720,
+      "size": 8,
+      "name": "XBaseActor.TXActorOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5572676,
+        5585259,
+        9419316
+      ]
+    },
+    {
+      "va": 9397016,
+      "size": 16,
+      "name": "OSWImposter.TImposterOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5618196,
+        5643859,
+        5651487,
+        5666050
+      ]
+    },
+    {
+      "va": 9397040,
+      "size": 3120,
+      "name": "FMODReverbPresets",
+      "source": "decomp/recovered/pascal-audio-loader/fmod.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9400460,
+      "size": 12,
+      "name": "OSWScene.TOSWCameraInvarianceMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5006212,
+        5824665,
+        5826218
+      ]
+    },
+    {
+      "va": 9401100,
+      "size": 1344,
+      "name": "WS2StubTable",
+      "source": "decomp/recovered/pascal-network-indy-20261115/IdWinsock2.pas",
+      "witnesses": [
+        5958396,
+        5958554
+      ]
+    },
+    {
+      "va": 9402732,
+      "size": 10537,
+      "name": "KeyAliases",
+      "source": "decomp/recovered/source-initialized-data/KeyAliases.pas",
+      "witnesses": [
+        6266439,
+        6266462
+      ]
+    },
+    {
+      "va": 9413528,
+      "size": 24,
+      "name": "OSWObjects.TLineSplineMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8864696,
+        6403632,
+        6407309,
+        6408723,
+        6408744,
+        6411079,
+        6469728
+      ]
+    },
+    {
+      "va": 9413556,
+      "size": 16,
+      "name": "Hex alphabet",
+      "source": "decomp/experiments/data-section-20261122/runtime_tables.py",
+      "witnesses": [
+        7065357,
+        7065385
+      ]
+    },
+    {
+      "va": 9413572,
+      "size": 272,
+      "name": "MD5 initial state and round constants",
+      "source": "decomp/experiments/data-section-20261122/runtime_tables.py",
+      "witnesses": [
+        7066939,
+        7067631
+      ]
+    },
+    {
+      "va": 9413932,
+      "size": 40,
+      "name": "XParticleFX.TXPFXType",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        7727172,
+        7733025,
+        7733585,
+        7740686,
+        9420276
+      ]
+    },
+    {
+      "va": 9413972,
+      "size": 8,
+      "name": "XAIRegion.TXAIRegionScanMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        7758932,
+        7761051,
+        7761070,
+        7771218
+      ]
+    },
+    {
+      "va": 9414128,
+      "size": 8,
+      "name": "OSWAnimatedSprite.TSpriteFrameDimensions",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8305012,
+        8336405,
+        8343264,
+        8345362,
+        8345383,
+        8351419,
+        8357842
+      ]
+    },
+    {
+      "va": 9414136,
+      "size": 24,
+      "name": "OSWAnimatedSprite.TSpriteAnimationMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8306300,
+        8336026,
+        8342898,
+        8345798,
+        8345818,
+        8351699,
+        8357821
+      ]
+    },
+    {
+      "va": 9414160,
+      "size": 12,
+      "name": "OSWAnimatedSprite.TAnimatedSpriteFXSorting",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8308836,
+        8323352,
+        8323536,
+        8357800
+      ]
+    },
+    {
+      "va": 9414172,
+      "size": 8,
+      "name": "OSWSpriteFX.TSpriteFXSorting",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8357908,
+        8360036,
+        8360121,
+        8381504
+      ]
+    },
+    {
+      "va": 9414180,
+      "size": 8,
+      "name": "OSWAtmosphere.TOSWAtmosphereBlendingMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8381668,
+        8384634,
+        8390359,
+        8391208,
+        8392364,
+        8392384,
+        8393426,
+        8394980
+      ]
+    },
+    {
+      "va": 9414264,
+      "size": 12,
+      "name": "OSWTrail.TMarkStyle",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8395044,
+        8404512,
+        8405948,
+        8406839,
+        8406859,
+        8408399,
+        8410396
+      ]
+    },
+    {
+      "va": 9414492,
+      "size": 104,
+      "name": "OSWSound.TOSWSoundEnvironment",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5325920,
+        8607191,
+        8607211,
+        8612662
+      ]
+    },
+    {
+      "va": 9414640,
+      "size": 12,
+      "name": "XCollisionMask.TXCollisionTransformMaskOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8689112,
+        8708743,
+        9421056
+      ]
+    },
+    {
+      "va": 9414652,
+      "size": 12,
+      "name": "XCollisionMask.TXCollisionLayerOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8689260,
+        8708722,
+        9423228
+      ]
+    },
+    {
+      "va": 9414664,
+      "size": 8,
+      "name": "XCollisionMask.TXCollisionOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8689380,
+        8708701,
+        9420260
+      ]
+    },
+    {
+      "va": 9414672,
+      "size": 16,
+      "name": "XCollisionMask.TXCollisionTestTypeOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8689480,
+        8708680,
+        9423444
+      ]
+    },
+    {
+      "va": 9414688,
+      "size": 32,
+      "name": "XCollisionMask.TXCollisionTestPriorityOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8689604,
+        8708659,
+        9420256
+      ]
+    },
+    {
+      "va": 9414720,
+      "size": 16,
+      "name": "XCollisionMask.TXCollisionTestUnitOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8689756,
+        8708638,
+        9420456
+      ]
+    },
+    {
+      "va": 9414736,
+      "size": 113,
+      "name": "XCliff.TXCliffBlockSet default variant counts",
+      "source": "decomp/recovered/source-initialized-data/set-variants.json",
+      "witnesses": [
+        8715407,
+        8719044
+      ]
+    },
+    {
+      "va": 9414852,
+      "size": 678,
+      "name": "XCliff.TXCliffBlockSet name lookup",
+      "source": "decomp/recovered/source-initialized-data/set-variants.json",
+      "witnesses": [
+        8715502,
+        8719051
+      ]
+    },
+    {
+      "va": 9415764,
+      "size": 44,
+      "name": "XLightShader.TXShaderRegister",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8747844,
+        8762298,
+        8763940
+      ]
+    },
+    {
+      "va": 9415808,
+      "size": 12,
+      "name": "XLightShader.TXShaderType",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8747672,
+        8751667,
+        8751713,
+        8763919
+      ]
+    },
+    {
+      "va": 9415848,
+      "size": 12,
+      "name": "XTrigger.TXTriggerEventType",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8780400,
+        8787318,
+        9422116
+      ]
+    },
+    {
+      "va": 9415860,
+      "size": 16,
+      "name": "XTypes.TXStateMachineProgressOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315048,
+        8810175
+      ]
+    },
+    {
+      "va": 9415876,
+      "size": 16,
+      "name": "XTypes.TXStateMachineProgressChildrenOption",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        5315148,
+        8810154
+      ]
+    },
+    {
+      "va": 9415892,
+      "size": 32,
+      "name": "OSWGui.TOSWHAlign",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8810228,
+        8817411,
+        8818423,
+        8829144,
+        8830269,
+        8836928,
+        9420392
+      ]
+    },
+    {
+      "va": 9415924,
+      "size": 32,
+      "name": "OSWGui.TOSWVAlign",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8810372,
+        8817462,
+        8818450,
+        8829195,
+        8830242,
+        8836907,
+        9420164
+      ]
+    },
+    {
+      "va": 9416032,
+      "size": 16,
+      "name": "XAnimation.TXAnimationCycleItemAction",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8837256,
+        8839875,
+        8847984
+      ]
+    },
+    {
+      "va": 9416064,
+      "size": 12,
+      "name": "XAnimation.TXAnimationControllerSwitchAnimation",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8837156,
+        8847942,
+        9424168
+      ]
+    },
+    {
+      "va": 9416572,
+      "size": 16,
+      "name": "OSWParticleFX.TSpriteColorMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8947136,
+        8968181,
+        9419840
+      ]
+    },
+    {
+      "va": 9416588,
+      "size": 8,
+      "name": "OSWParticleFX.TSpritesPerTexture",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8947220,
+        8968160,
+        9421448
+      ]
+    },
+    {
+      "va": 9416596,
+      "size": 8,
+      "name": "OSWParticleFX.TOSWSourcePFXVelocityMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8944572,
+        8948392,
+        8948447,
+        8960885,
+        8968139
+      ]
+    },
+    {
+      "va": 9416604,
+      "size": 8,
+      "name": "OSWParticleFX.TOSWSourcePFXDispersionMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8944744,
+        8948472,
+        8948527,
+        8960933,
+        8968118
+      ]
+    },
+    {
+      "va": 9416612,
+      "size": 12,
+      "name": "OSWParticleFX.TOSWSourcePFXProgressMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8944828,
+        8948552,
+        8948607,
+        8961032,
+        8968097
+      ]
+    },
+    {
+      "va": 9416624,
+      "size": 8,
+      "name": "OSWParticleFX.TOSWSourcePFXPositionMode",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8944656,
+        8948632,
+        8948687,
+        8960909,
+        8968076
+      ]
+    },
+    {
+      "va": 9417268,
+      "size": 24,
+      "name": "OSWMisc.TGLMinFilter",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8977808,
+        8982826,
+        9419668
+      ]
+    },
+    {
+      "va": 9417292,
+      "size": 8,
+      "name": "OSWMisc.TGLMagFilter",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8977956,
+        8982805,
+        9423396
+      ]
+    },
+    {
+      "va": 9417300,
+      "size": 16,
+      "name": "OSWMisc.TOSWVisibilityCulling",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8978532,
+        8982784,
+        9419820
+      ]
+    },
+    {
+      "va": 9417316,
+      "size": 20,
+      "name": "OSWMisc.TOSWObjectsSorting",
+      "source": "decomp/recovered/source-initialized-data/enum-names.json",
+      "witnesses": [
+        8978404,
+        8982763,
+        9423944
+      ]
+    },
+    {
+      "va": 9417484,
+      "size": 16,
+      "name": "XorKey",
+      "source": "decomp/recovered/pascal-save-state/C3PakFiles.pas",
+      "witnesses": [
+        9028138
+      ]
+    },
+    {
+      "va": 9417916,
+      "size": 808,
+      "name": "EditorCommandStrs",
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditKeyCmds.pas",
+      "witnesses": []
+    },
+    {
+      "va": 9424420,
+      "size": 476,
+      "name": "PE file alignment",
+      "source": "decomp/experiments/data-section-20261122/additional.py",
+      "witnesses": []
+    }
+  ],
+  "intervals": [
+    {
+      "source": "asm/initialized_data_008f20d8.asm",
+      "va": 9380056,
+      "file_offset": 5182168,
+      "size": 1792,
+      "source_sha256": "53856f314abf7a28b1f710f230ef95533cf3253eb18b29e0c18455ce37b03b14",
+      "baseline_sha256": "678cb5c1a8249aa10f6801abbc820189d6c9903d979148fd20ba297aa05f99de",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f2b6c.asm",
+      "va": 9382764,
+      "file_offset": 5184876,
+      "size": 256,
+      "source_sha256": "c812608f41cbbc138ceeeac067106c0960bab5cabf90b0280582d03c7a8971ce",
+      "baseline_sha256": "00c700f38385659ba060672f86d4a9a5376eadf9ed1cabb1c63290a0fdefe36a",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f2dfc.asm",
+      "va": 9383420,
+      "file_offset": 5185532,
+      "size": 256,
+      "source_sha256": "39c2535bca0710625e41c0e93df19da83ee337b47646a2b1300d61c3a9d805e7",
+      "baseline_sha256": "8985a5a84f72643f92031c52cc557992ad6b42f7975223ea98bea822c7665294",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f3210.asm",
+      "va": 9384464,
+      "file_offset": 5186576,
+      "size": 44,
+      "source_sha256": "897737c5899b2b728c6a348ddc6cdcbc58475a3eb8e9fb9c8b182f371cc659e7",
+      "baseline_sha256": "d808d966272e6f7085145bfeb3827135cc9d1606f548ab5d1b639c9aad24b186",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f3240.asm",
+      "va": 9384512,
+      "file_offset": 5186624,
+      "size": 560,
+      "source_sha256": "81ea5b42ec6605ae0e20d7b65df5b8efbd4eb3b8cd50d655015a9c1892192691",
+      "baseline_sha256": "733920e9b2642deb6e08d9f30b6584c06d2d5defab8f90364105915eed8990ae",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f3480.asm",
+      "va": 9385088,
+      "file_offset": 5187200,
+      "size": 14,
+      "source_sha256": "306ded944c31d2998c055146cc85c8d81d173de174619202ade3b1c6a645af76",
+      "baseline_sha256": "aab9ab6716b55ed7e91249bdddb2ec1cf10305f552c1ea1f42674b7c022b8fa6",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f34a4.asm",
+      "va": 9385124,
+      "file_offset": 5187236,
+      "size": 32,
+      "source_sha256": "dc680c7014db72c725d4219fa84980bf51f721ac24cd1b8a2c33b9c507270dab",
+      "baseline_sha256": "a62a1b8260b61af8a974bc0e666016d09f19d25e259749e7c63c96e8bceff115",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f3e64.asm",
+      "va": 9387620,
+      "file_offset": 5189732,
+      "size": 176,
+      "source_sha256": "0c47f67614c18ef1dc162e67b084c5821f96b276c1f2d31a8e23cea42e19b57c",
+      "baseline_sha256": "6edc8faa1a261cfc59da0ba6099630c83090d66711d0d464fb0d600464e1c31e",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f3f90.asm",
+      "va": 9387920,
+      "file_offset": 5190032,
+      "size": 179,
+      "source_sha256": "b86c19b477a55602f2769ebad389d9c38735bce4fb1bf41cb1be86aa92fff578",
+      "baseline_sha256": "07a9688eacb2e1253675f5351b48380648450b35766721d889fbfece492bb851",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f4048.asm",
+      "va": 9388104,
+      "file_offset": 5190216,
+      "size": 113,
+      "source_sha256": "ba34d3f3ef85e3ab035dd0e2b9bbc6991cc9292f34fe04f7b3509120dc29c6b5",
+      "baseline_sha256": "668d8b575e83eddfdf1aba0eac7acb92d8e9e5decb345189a15de9c3f6f6265a",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f40bc.asm",
+      "va": 9388220,
+      "file_offset": 5190332,
+      "size": 47,
+      "source_sha256": "f0fb67bf15d16bc4901585480d9d8ebc995420939a6027248f9ce354cddc56d1",
+      "baseline_sha256": "74dfb7d518f3a7ff9cd188a607b76400431e583b6852c1d659f719ebff84b8cb",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f40ec.asm",
+      "va": 9388268,
+      "file_offset": 5190380,
+      "size": 488,
+      "source_sha256": "77ed784a8f96812e63a209c2646c621d37f91c7187ad83f3d28be8ae4c3ca7fd",
+      "baseline_sha256": "86e2808919dfd512956fd22d75c5e14ea2bbfe99a2923d947f97305131ceb9e7",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f42d8.asm",
+      "va": 9388760,
+      "file_offset": 5190872,
+      "size": 142,
+      "source_sha256": "a04121d1a4dc573161073b7f5bfb428208575a0d09797e7667061ca86e6561ae",
+      "baseline_sha256": "438890dcc2f793738950393f2ae72559b9abeaae83e28a17e364a7669ec41e2e",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f4368.asm",
+      "va": 9388904,
+      "file_offset": 5191016,
+      "size": 331,
+      "source_sha256": "698494c3e4de6ed8a04158761ddb410bc2e63f8838b34db64f570a3ce168680f",
+      "baseline_sha256": "656013e13eae31b2f9524ce81ab321f710fb9b0cafafa3706705d67198d158fd",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f44f4.asm",
+      "va": 9389300,
+      "file_offset": 5191412,
+      "size": 186,
+      "source_sha256": "2c9b28c2c7166fb5164077cb23c861959538ef5c3597b07dc06e6e9562f71533",
+      "baseline_sha256": "387fb1e3a537acf8846e81ade9cb2b005d2b4f797af95060d73b4372d48a02e3",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f45b0.asm",
+      "va": 9389488,
+      "file_offset": 5191600,
+      "size": 50,
+      "source_sha256": "ec32086ee71b98f1c105f5537e70bd425244c5976b6cf6254f65287211e53c1b",
+      "baseline_sha256": "7731245df4e302578a2e90e18b4b1bc570515432f5e5cb0582cc8b103be1aeef",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f45e4.asm",
+      "va": 9389540,
+      "file_offset": 5191652,
+      "size": 118,
+      "source_sha256": "9b028256034990813303af08856cf88d94c4da574e209e591f275cc561cdeb9d",
+      "baseline_sha256": "f766ab123f4a811d793b93bfdf6a42fb67d8594b269991272d613a7f5cc49dc0",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f4ce8.asm",
+      "va": 9391336,
+      "file_offset": 5193448,
+      "size": 24,
+      "source_sha256": "d18d7fe22c12924cc2ecf63bcd2f18436385d7beeaf9909c39ecbb33636d449f",
+      "baseline_sha256": "2837584366908c6093e997ac500075adc935fe32888b37b95d3e10354c5c9a57",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f4d04.asm",
+      "va": 9391364,
+      "file_offset": 5193476,
+      "size": 32,
+      "source_sha256": "a584aa36e81c23bf6a09a55e8057e6a0ff50627db76998a52e838c818df6cc8a",
+      "baseline_sha256": "8f2eb65d58eb336587558c8911fe50365c51969400dfa748ddce361d78919504",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f4dc8.asm",
+      "va": 9391560,
+      "file_offset": 5193672,
+      "size": 12,
+      "source_sha256": "0cd7c4acf58b52e44dc27a09004a95df2d315a95f0b75439e2afc6a7b193a8e9",
+      "baseline_sha256": "dbacb5d8ecdfd11cb68aeef59abc4ddaab4da0605add16096dc425fc1f3c21e7",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f4dfc.asm",
+      "va": 9391612,
+      "file_offset": 5193724,
+      "size": 40,
+      "source_sha256": "feb77b0fa9264a2bb4a4130a51fc297d01c016409c2eea484cc8a1115a20b97f",
+      "baseline_sha256": "587850fcaed3d2ee9028cafc703044814fe314ad0206be58c519ca4b991c330d",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f4ec0.asm",
+      "va": 9391808,
+      "file_offset": 5193920,
+      "size": 512,
+      "source_sha256": "f16dc1785dd121e3e8ac53acf070a7cf80817c85e899bb15c6cdbe8410e40a32",
+      "baseline_sha256": "7c096831441303bc1f5dc6504bed45d54cc4d973cf63cc30d31001959f7b1239",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f50cc.asm",
+      "va": 9392332,
+      "file_offset": 5194444,
+      "size": 1632,
+      "source_sha256": "70d04ee1ca02f77c80890c2b76f1c83c69e303f8fb215c5d57d32dc5a2631a56",
+      "baseline_sha256": "6f7b3381e745822ebe1d553fa133c062b1480d0cf0d35ffbbf80fc6608def769",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f599c.asm",
+      "va": 9394588,
+      "file_offset": 5196700,
+      "size": 264,
+      "source_sha256": "658761eeca8de02a50e0469c895540f63c1f02f74af44d568bc9af452ea3a1ba",
+      "baseline_sha256": "759757a3b091d70fb81ce26afc080e5e8e924c14505822df22d6560f2b2e4147",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f5d44.asm",
+      "va": 9395524,
+      "file_offset": 5197636,
+      "size": 28,
+      "source_sha256": "56f1208b8b3df84f5bde5bf025b944c00d981ae489ebed6b93a5570b4ed4835f",
+      "baseline_sha256": "86c0f902e4f8fe283cc579ae4a8ac43862913a9b08b5998bace6fba9128f3c09",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f5d6c.asm",
+      "va": 9395564,
+      "file_offset": 5197676,
+      "size": 24,
+      "source_sha256": "1af09acdd606aed823573b74a677aca1a25ddd54312b5e52c269b724f6e84f40",
+      "baseline_sha256": "c771c3a509b813e6d3f5df6d0e9513c1162e76dac8ed8a1370fb027661dd3aad",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f5dc4.asm",
+      "va": 9395652,
+      "file_offset": 5197764,
+      "size": 8,
+      "source_sha256": "79df272febe693c76b2ea2369149da01e6cbbdc18774105b817fcac0f890620e",
+      "baseline_sha256": "eee0a8ce2d6056907c6e6b9a278ccbb48a28a2298133ffe2bf82acc4099c1318",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f5ddc.asm",
+      "va": 9395676,
+      "file_offset": 5197788,
+      "size": 56,
+      "source_sha256": "c08bf33388278166dcae97e605de079b3cbde8f4f2ff8f49ced09f8eedee06cf",
+      "baseline_sha256": "cc8be3ce250deed87782304c7b07bad0f9d3d8af6f04528d8b06d613c4b439e4",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f5e2c.asm",
+      "va": 9395756,
+      "file_offset": 5197868,
+      "size": 16,
+      "source_sha256": "d85fbe5c782c026accd385c0e9b863b4d5fc3bfd06c2a244af77e170994ae0ce",
+      "baseline_sha256": "97f2978f69dbe754dbf013b63d4bc6459b4f0c8362f7fc5635f49b73bdc7eb00",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f5e4c.asm",
+      "va": 9395788,
+      "file_offset": 5197900,
+      "size": 84,
+      "source_sha256": "f0695182dcfd4d2e2b018f46b2a5b87b5c369103e2f2e8b072892209fa945821",
+      "baseline_sha256": "043de09f249b8af40e211367cdc5b7341772682a2d9809cd36d032cada42b183",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f5eb8.asm",
+      "va": 9395896,
+      "file_offset": 5198008,
+      "size": 20,
+      "source_sha256": "49e9359188d1db8ed3e4c446e62dc5abfcf721e4a057750924d87844b60c2653",
+      "baseline_sha256": "9cd3fe6b00f9022308c4a22e39a99e398615bbf1dd7cc0162f343b179e63ef98",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f6184.asm",
+      "va": 9396612,
+      "file_offset": 5198724,
+      "size": 12,
+      "source_sha256": "00359c75034e23abd83772d25e873e540d71022da2a0293555381c483fbd2473",
+      "baseline_sha256": "0830070069fa9da05b0400ee1bc523c9aa0f637ede3dcc5d96225359269bb68f",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f61f0.asm",
+      "va": 9396720,
+      "file_offset": 5198832,
+      "size": 8,
+      "source_sha256": "e673da383c0fe75ab8325d8a6e6665969d89153c0766ff1955b434dec083d1b7",
+      "baseline_sha256": "13f71e13d6c358a110f2a7dafedf0317f386cc74c3299ee04d0276760d742f05",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f6318.asm",
+      "va": 9397016,
+      "file_offset": 5199128,
+      "size": 16,
+      "source_sha256": "b42a438e2cd36a6ad03573fda3dc0c49fbce6952ff9a2d1c7a0b45c34788b7fb",
+      "baseline_sha256": "d529dc36a3179dcfafd9b6aee647d30ef0c292f36f1dadb130b7ef23e07a9e3e",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f6330.asm",
+      "va": 9397040,
+      "file_offset": 5199152,
+      "size": 3120,
+      "source_sha256": "5d9799f7585ccd165de31b28e59fb9c96635c46626484433aee4ff11227e29dc",
+      "baseline_sha256": "60146d992a6ccd709c2c3dfda161ef0a177dbccf286d83d63601a9ce9c099b90",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f708c.asm",
+      "va": 9400460,
+      "file_offset": 5202572,
+      "size": 12,
+      "source_sha256": "a254ea5f8d6f397878b6c698303f48ec9f853d1c4ca6ca1dcea8eb73a43a25b8",
+      "baseline_sha256": "726d48c72a0e26617a237bf910db2fc42792016c645c4fc5027082d2e8a20f98",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f730c.asm",
+      "va": 9401100,
+      "file_offset": 5203212,
+      "size": 1344,
+      "source_sha256": "cd7dbf27f81b1d8f114ea163d2cf0b242cd5a69ec2e0b0099245bfd94f443e09",
+      "baseline_sha256": "2a32df5aa29b515add23b4a4207e0982d592980d45bdda54d3bbd75680ff7584",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008f796c.asm",
+      "va": 9402732,
+      "file_offset": 5204844,
+      "size": 10537,
+      "source_sha256": "45c2791ec2d6ded51c3c76a23289e057fa6ded9d66828631e89baa92895f0a38",
+      "baseline_sha256": "edf40c7905ffa8f391f5bbd83261305cbcef49431ae16d75e7cae250dccd35d0",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa398.asm",
+      "va": 9413528,
+      "file_offset": 5215640,
+      "size": 24,
+      "source_sha256": "4609c5ebe1e07de5277e6454b5d29464276bac207d3232279d829e2acd6d5894",
+      "baseline_sha256": "5bbda2da2d4cdce36a8374792d9b0e01ae82ba3d9e76c5b22f962bc8d8be36eb",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa3b4.asm",
+      "va": 9413556,
+      "file_offset": 5215668,
+      "size": 288,
+      "source_sha256": "9ff256f92e44b23e50d5f7a291d54f745a2223ec63b3b3449067eb5da86ea627",
+      "baseline_sha256": "e1babfe50844423e17a379a9eac069c7e8a66c20e879126f24ba3efbba8a86cb",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa52c.asm",
+      "va": 9413932,
+      "file_offset": 5216044,
+      "size": 48,
+      "source_sha256": "1c31d2d100a060ed74263e8df871ff975067c4f7eebc6bf5889d53ab8927d55d",
+      "baseline_sha256": "c0d4ccb6f167886141b657d6137f5c5f2c00611cdf432225c54d120334a84691",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa5f0.asm",
+      "va": 9414128,
+      "file_offset": 5216240,
+      "size": 60,
+      "source_sha256": "af64a35e60fd7a0f4c0f66bb117e3248e1550e5ed76a668eecec17ce0b0cb2cc",
+      "baseline_sha256": "7e9829ed2c37d9330e5629227c323b9f0ac7800879ff3c69450b97b06acb51bf",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa678.asm",
+      "va": 9414264,
+      "file_offset": 5216376,
+      "size": 12,
+      "source_sha256": "3fd63f4b320779bde422f5a639e04ca3c5cde4b643890f3a385230cbeec9bca7",
+      "baseline_sha256": "02cf781b2df593bd41260f0340e6f379061955267dab0815cf312f31ff8618e7",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa75c.asm",
+      "va": 9414492,
+      "file_offset": 5216604,
+      "size": 104,
+      "source_sha256": "819b2b0f8b47aa31afa8bd672e787352c082d8d1901f8172ebfaf20fa3d4709d",
+      "baseline_sha256": "c3e09c2071def180520e0ae58c0ee59019b173eb1bec4bdcdbcee2aeeb6a6e17",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa7f0.asm",
+      "va": 9414640,
+      "file_offset": 5216752,
+      "size": 209,
+      "source_sha256": "7a210e378a6eafef525408a90d5626891cb609364d729723decdc156354f3e58",
+      "baseline_sha256": "3e4f1c71c579a2ee0a834ae123d5e009fcea35ec4310abcdccf82fbcf807ffe5",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fa8c4.asm",
+      "va": 9414852,
+      "file_offset": 5216964,
+      "size": 678,
+      "source_sha256": "ae55a69d5bcf4621f7d4d20613a50586280e1e9b25369e487bedf610f18caafa",
+      "baseline_sha256": "43d1133f32eee36b6d4e03d8701103a66e42a9cde8451d729fdbdb131b9e1c78",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fac54.asm",
+      "va": 9415764,
+      "file_offset": 5217876,
+      "size": 56,
+      "source_sha256": "e55638a977747014ba3acfdd4f43e884016273c1333cd57619a0216efacfe270",
+      "baseline_sha256": "0425108877c710d78549fb7f342128a60ea4ee043696f149175aaa7adfc4db21",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008faca8.asm",
+      "va": 9415848,
+      "file_offset": 5217960,
+      "size": 108,
+      "source_sha256": "9a91d5003e7d5188766bfeeb90f9d83ab56b42a8192f83e06dd0845f2a652d43",
+      "baseline_sha256": "1269fd0c9631b6f6f75f22c604681c3deb9379fb13a79b40cdd60954a0909deb",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fad60.asm",
+      "va": 9416032,
+      "file_offset": 5218144,
+      "size": 16,
+      "source_sha256": "230b17421e04af3ba456a6a884ec0b99b5911510019c891ed82cac41b25419f7",
+      "baseline_sha256": "6c7e9b593721444eb6dcfa2ac78ee12025dce19ef20b5937e0a484a3ad6069ad",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fad80.asm",
+      "va": 9416064,
+      "file_offset": 5218176,
+      "size": 12,
+      "source_sha256": "003d795375161c02a434a37c8be226fe2a3711bce44c5faba1c8096d52340ed9",
+      "baseline_sha256": "0e0cab2cd6b4f01573821b09ace30f49347cda091a9bd0c7e808fe6c49abaf03",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008faf7c.asm",
+      "va": 9416572,
+      "file_offset": 5218684,
+      "size": 60,
+      "source_sha256": "98c82fdc3d99bb5ccb9e70daea5115c4c6e3dd6e08dd3f5a9c7bf727b516a3c7",
+      "baseline_sha256": "b439a913915aa719a88d2195b84383a066f6f6d7293e3d25759302974785585e",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fb234.asm",
+      "va": 9417268,
+      "file_offset": 5219380,
+      "size": 68,
+      "source_sha256": "f38adbe46755b65f4558bed1e5d07f813eb896d0ac4794e1bd9d11f91281ace7",
+      "baseline_sha256": "62fda8509f034024c16b5b00e30d664aca11e294972021757557cb3ce81fc9c4",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fb30c.asm",
+      "va": 9417484,
+      "file_offset": 5219596,
+      "size": 16,
+      "source_sha256": "f0f17f36f1211751b89ec29d3a6b479707a323a8c656bb98bfedfbd79cd9665b",
+      "baseline_sha256": "ff6c419caa0bfef0485f5d6a2d8343ab3d1f2f6dc2b473114864f0bb7d89c079",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fb4bc.asm",
+      "va": 9417916,
+      "file_offset": 5220028,
+      "size": 808,
+      "source_sha256": "2be479a56e69ea1508ee6abc14ef408c798054e5aac4af4f4347352bcecec709",
+      "baseline_sha256": "1e52f544bf07b0a97d56b229af7607cfb552ee7148cd91df21baab3e46fedb47",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    },
+    {
+      "source": "asm/initialized_data_008fce24.asm",
+      "va": 9424420,
+      "file_offset": 5226532,
+      "size": 476,
+      "source_sha256": "be3d02bb4d3818a21251014327d226cf804ebe84c68e7b61e70537d8db6e6b5c",
+      "baseline_sha256": "d51c15401c9d321e95a53bb9f69ab1546bc108efffeac4cbaa4ead352869d7d6",
+      "instructions": 0,
+      "reassembled_instructions": 0,
+      "reassembled_bytes": 0,
+      "opaque_instruction_bytes": 0,
+      "fallbacks": []
+    }
+  ],
+  "mixed_test": {
+    "inverted_in_real_template": 43744,
+    "same_as_original": 25628,
+    "still_inverted": 18116,
+    "edited_key_file_offset": 5204848,
+    "native_comparison_bytes": 5768048,
+    "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "outside_data_from_reference": true
+  }
+}

@@ -1,0 +1,934 @@
+[
+ {
+  "va": 9391336,
+  "type": "TMapTexCoordMode",
+  "unit": "OSWXOpenGL",
+  "members": [
+   "mtcmUndefined",
+   "mtcmNull",
+   "mtcmMain",
+   "mtcmDual",
+   "mtcmSecond",
+   "mtcmArbitrary"
+  ],
+  "pool": 4971972,
+  "rtti": 4971852
+ },
+ {
+  "va": 9391364,
+  "type": "TOSWAntiAliasing",
+  "unit": "OSWContext",
+  "members": [
+   "aaDefault",
+   "aaNone",
+   "aa2x",
+   "aa2xHQ",
+   "aa4x",
+   "aa4xHQ"
+  ],
+  "pool": 4979068,
+  "rtti": 4976764
+ },
+ {
+  "va": 9391388,
+  "type": "TVSyncMode",
+  "unit": "OSWContext",
+  "members": [
+   "vsmSync",
+   "vsmNoSync"
+  ],
+  "pool": 4979168,
+  "rtti": 4976852
+ },
+ {
+  "va": 9391560,
+  "type": "TLightStyle",
+  "unit": "OSWScene",
+  "members": [
+   "lsSpot",
+   "lsOmni",
+   "lsParallel"
+  ],
+  "pool": 5018572,
+  "rtti": 5013280
+ },
+ {
+  "va": 9394588,
+  "type": "TOSWTextureCompression",
+  "unit": "OSWTexture",
+  "members": [
+   "tcDefault",
+   "tcNone",
+   "tcStandard",
+   "tcHighQuality",
+   "tcHighSpeed"
+  ],
+  "pool": 5149252,
+  "rtti": 5143276
+ },
+ {
+  "va": 9394608,
+  "type": "TOSWTextureFilteringQuality",
+  "unit": "OSWTexture",
+  "members": [
+   "tfNone",
+   "tfIsotropic",
+   "tfAnisotropic",
+   "tfAnisotropic4x",
+   "tfAnisotropic8x",
+   "tfAnisotropic16x"
+  ],
+  "pool": 5149352,
+  "rtti": 5143384
+ },
+ {
+  "va": 9394632,
+  "type": "TOSWTextureImageAlpha",
+  "unit": "OSWTexture",
+  "members": [
+   "tiaDefault",
+   "tiaAlphaFromIntensity",
+   "tiaSuperBlackTransparent",
+   "tiaLuminance",
+   "tiaLuminanceSqrt",
+   "tiaOpaque",
+   "tiaTopLeftPointColorTransparent",
+   "tiaInverseLuminance",
+   "tiaInverseLuminanceSqrt"
+  ],
+  "pool": 5149488,
+  "rtti": 5140004
+ },
+ {
+  "va": 9394668,
+  "type": "TOSWTextureMappingMode",
+  "unit": "OSWTexture",
+  "members": [
+   "tmmUser",
+   "tmmObjectLinear",
+   "tmmEyeLinear",
+   "tmmSphere",
+   "tmmCubeMapReflection",
+   "tmmCubeMapNormal",
+   "tmmCubeMapLight0",
+   "tmmEyePlane",
+   "tmmCubeMapCamera"
+  ],
+  "pool": 5149748,
+  "rtti": 5143524
+ },
+ {
+  "va": 9394704,
+  "type": "TOSWTextureFormat",
+  "unit": "OSWTexture",
+  "members": [
+   "tfDefault",
+   "tfRGB",
+   "tfRGBA",
+   "tfRGB16",
+   "tfRGBA16",
+   "tfAlpha",
+   "tfLuminance",
+   "tfLuminanceAlpha",
+   "tfIntensity",
+   "tfDepth",
+   "tfDepth16",
+   "tfDepth24",
+   "tfNormalMap",
+   "tfRGBAFloat16",
+   "tfRGBAFloat32"
+  ],
+  "pool": 5149968,
+  "rtti": 5143072
+ },
+ {
+  "va": 9394764,
+  "type": "TOSWTextureMode",
+  "unit": "OSWTexture",
+  "members": [
+   "tmDecal",
+   "tmModulate",
+   "tmBlend",
+   "tmReplace"
+  ],
+  "pool": 5150264,
+  "rtti": 5143708
+ },
+ {
+  "va": 9394780,
+  "type": "TOSWTextureWrap",
+  "unit": "OSWTexture",
+  "members": [
+   "twBoth",
+   "twNone",
+   "twVertical",
+   "twHorizontal"
+  ],
+  "pool": 5150336,
+  "rtti": 5143792
+ },
+ {
+  "va": 9394796,
+  "type": "TPolygonMode",
+  "unit": "OSWState",
+  "members": [
+   "pmFill",
+   "pmLines",
+   "pmPoints"
+  ],
+  "pool": 5150412,
+  "rtti": 8973564
+ },
+ {
+  "va": 9394808,
+  "type": "TBlendingMode",
+  "unit": "OSWTexture",
+  "members": [
+   "bmOpaque",
+   "bmTransparency",
+   "bmAdditive",
+   "bmAlphaTest50",
+   "bmAlphaTest100",
+   "bmModulate"
+  ],
+  "pool": 5150464,
+  "rtti": 5146568
+ },
+ {
+  "va": 9394832,
+  "type": "TFaceCulling",
+  "unit": "OSWTexture",
+  "members": [
+   "fcBufferDefault",
+   "fcCull",
+   "fcNoCull"
+  ],
+  "pool": 5150596,
+  "rtti": 5146688
+ },
+ {
+  "va": 9394844,
+  "type": "TMaterialOption",
+  "unit": "OSWTexture",
+  "members": [
+   "moIgnoreFog",
+   "moNoLighting"
+  ],
+  "pool": 5150656,
+  "rtti": 5146764
+ },
+ {
+  "va": 9395524,
+  "type": "TActorAnimationMode",
+  "unit": "OSWVectorFileObjects",
+  "members": [
+   "aamNone",
+   "aamPlayOnce",
+   "aamLoop",
+   "aamBounceForward",
+   "aamBounceBackward",
+   "aamLoopBackward",
+   "aamExternal"
+  ],
+  "pool": 5316448,
+  "rtti": 5205552
+ },
+ {
+  "va": 9395564,
+  "type": "TXMovementMode",
+  "unit": "XTypes",
+  "members": [
+   "mmNone",
+   "mmDoTrackOnce",
+   "mmDoTrackListLoop",
+   "mmDoTrackListBounceForward",
+   "mmDoTrackListBounceBackward",
+   "mmDoTrackPosition"
+  ],
+  "pool": 5316652,
+  "rtti": 5315576
+ },
+ {
+  "va": 9395652,
+  "type": "TXCameraControlMode",
+  "unit": "XTypes",
+  "members": [
+   "ccmNone",
+   "ccmRTS"
+  ],
+  "pool": 5317128,
+  "rtti": 5315728
+ },
+ {
+  "va": 9395676,
+  "type": "TActorAnimationReference",
+  "unit": "OSWVectorFileObjects",
+  "members": [
+   "aarMorph",
+   "aarSkeleton",
+   "aarNone",
+   "aarTransform"
+  ],
+  "pool": 5317240,
+  "rtti": 5205344
+ },
+ {
+  "va": 9395692,
+  "type": "TMeshNormalsOrientation",
+  "unit": "OSWVectorFileObjects",
+  "members": [
+   "mnoDefault",
+   "mnoInvert"
+  ],
+  "pool": 5317320,
+  "rtti": 5204700
+ },
+ {
+  "va": 9395700,
+  "type": "TActorFrameInterpolation",
+  "unit": "OSWVectorFileObjects",
+  "members": [
+   "afpNone",
+   "afpLinear",
+   "afpSkin",
+   "afpLSkin"
+  ],
+  "pool": 5317360,
+  "rtti": 5205452
+ },
+ {
+  "va": 9395716,
+  "type": "TMeshAutoCentering",
+  "unit": "OSWVectorFileObjects",
+  "members": [
+   "macCenterX",
+   "macCenterY",
+   "macCenterZ",
+   "macUseBarycenter"
+  ],
+  "pool": 5317432,
+  "rtti": 5199724
+ },
+ {
+  "va": 9395756,
+  "type": "TXFrameAnimationSynchronizeOption",
+  "unit": "XTypes",
+  "members": [
+   "fasoInherited",
+   "fasoFrame",
+   "fasoAnimation",
+   "fasoNone"
+  ],
+  "pool": 5317656,
+  "rtti": 5315336
+ },
+ {
+  "va": 9395788,
+  "type": "TXStateMachineProgressOption",
+  "unit": "XTypes",
+  "members": [
+   "smpoVisible",
+   "smpoAlways",
+   "smpoActive",
+   "smpoNever"
+  ],
+  "pool": 5317836,
+  "rtti": 5315048
+ },
+ {
+  "va": 9395804,
+  "type": "TXStateMachineProgressChildrenOption",
+  "unit": "XTypes",
+  "members": [
+   "smpcoHigherPriority",
+   "smpcoLowerPriority",
+   "smpcoAnyPriority",
+   "smpcoNever"
+  ],
+  "pool": 5317916,
+  "rtti": 5315148
+ },
+ {
+  "va": 9395820,
+  "type": "TXSelectionPickingMode",
+  "unit": "XTypes",
+  "members": [
+   "spmNone",
+   "spmClear",
+   "spmXor",
+   "spmNot",
+   "spmRunTime",
+   "spmAdd",
+   "spmRemove"
+  ],
+  "pool": 5318020,
+  "rtti": 5316084
+ },
+ {
+  "va": 9395848,
+  "type": "TXHDRType",
+  "unit": "XTypes",
+  "members": [
+   "htNone",
+   "htPseudoHDR"
+  ],
+  "pool": 5318144,
+  "rtti": 5315280
+ },
+ {
+  "va": 9395856,
+  "type": "TXDisplayMode",
+  "unit": "XTypes",
+  "members": [
+   "dmUndef",
+   "dmWindow",
+   "dmWindowFullScreen",
+   "dmFullScreen"
+  ],
+  "pool": 5318180,
+  "rtti": 5316192
+ },
+ {
+  "va": 9395896,
+  "type": "TOSWSoundVolumeGroup",
+  "unit": "OSWSound",
+  "members": [
+   "svgSFX",
+   "svgAmbient",
+   "svgMusic",
+   "svgInterface",
+   "svgVoice"
+  ],
+  "pool": 5327044,
+  "rtti": 5323196
+ },
+ {
+  "va": 9396612,
+  "type": "TXPoolOption",
+  "unit": "XShaderLOD",
+  "members": [
+   "poNone",
+   "poLibMat",
+   "poFull"
+  ],
+  "pool": 5530900,
+  "rtti": 5530404
+ },
+ {
+  "va": 9396720,
+  "type": "TXActorOption",
+  "unit": "XBaseActor",
+  "members": [
+   "aoNone",
+   "aoRenderOptimize"
+  ],
+  "pool": 5575120,
+  "rtti": 5572676
+ },
+ {
+  "va": 9397016,
+  "type": "TImposterOption",
+  "unit": "OSWImposter",
+  "members": [
+   "impoBlended",
+   "impoAlphaTest",
+   "impoPerspectiveCorrection",
+   "impoRotated"
+  ],
+  "pool": 5638800,
+  "rtti": 5618196
+ },
+ {
+  "va": 9400460,
+  "type": "TOSWCameraInvarianceMode",
+  "unit": "OSWScene",
+  "members": [
+   "cimNone",
+   "cimPosition",
+   "cimOrientation"
+  ],
+  "pool": 5816748,
+  "rtti": 5006212
+ },
+ {
+  "va": 9413528,
+  "type": "TLineSplineMode",
+  "unit": "OSWObjects",
+  "members": [
+   "lsmLines",
+   "lsmCubicSpline",
+   "lsmBezierSpline",
+   "lsmNURBSCurve",
+   "lsmSegments",
+   "lsmLoop"
+  ],
+  "pool": 6372260,
+  "rtti": 8864696
+ },
+ {
+  "va": 9413932,
+  "type": "TXPFXType",
+  "unit": "XParticleFX",
+  "members": [
+   "pfxNone",
+   "pfxPerlin",
+   "pfxFire",
+   "pfxTracer",
+   "pfxThor",
+   "pfxFountain",
+   "pfxTrail",
+   "pfxAtmosphere",
+   "pfxSprite",
+   "pfxAnimatedSprite"
+  ],
+  "pool": 7727328,
+  "rtti": 7727172
+ },
+ {
+  "va": 9413972,
+  "type": "TXAIRegionScanMode",
+  "unit": "XAIRegion",
+  "members": [
+   "airsmGameObjects",
+   "airsmGroups"
+  ],
+  "pool": 7760996,
+  "rtti": 7758932
+ },
+ {
+  "va": 9414128,
+  "type": "TSpriteFrameDimensions",
+  "unit": "OSWAnimatedSprite",
+  "members": [
+   "sfdAuto",
+   "sfdManual"
+  ],
+  "pool": 8310336,
+  "rtti": 8305012
+ },
+ {
+  "va": 9414136,
+  "type": "TSpriteAnimationMode",
+  "unit": "OSWAnimatedSprite",
+  "members": [
+   "samNone",
+   "samPlayOnce",
+   "samLoop",
+   "samBounceForward",
+   "samBounceBackward",
+   "samLoopBackward"
+  ],
+  "pool": 8310372,
+  "rtti": 8306300
+ },
+ {
+  "va": 9414160,
+  "type": "TAnimatedSpriteFXSorting",
+  "unit": "OSWAnimatedSprite",
+  "members": [
+   "assBackward",
+   "assForward",
+   "assMaterial"
+  ],
+  "pool": 8310504,
+  "rtti": 8308836
+ },
+ {
+  "va": 9414172,
+  "type": "TSpriteFXSorting",
+  "unit": "OSWSpriteFX",
+  "members": [
+   "ssBackward",
+   "ssForward"
+  ],
+  "pool": 8359080,
+  "rtti": 8357908
+ },
+ {
+  "va": 9414180,
+  "type": "TOSWAtmosphereBlendingMode",
+  "unit": "OSWAtmosphere",
+  "members": [
+   "abmOneMinusDstColor",
+   "abmOneMinusSrcAlpha"
+  ],
+  "pool": 8384044,
+  "rtti": 8381668
+ },
+ {
+  "va": 9414264,
+  "type": "TMarkStyle",
+  "unit": "OSWTrail",
+  "members": [
+   "msUp",
+   "msDirection",
+   "msFaceCamera"
+  ],
+  "pool": 8397252,
+  "rtti": 8395044
+ },
+ {
+  "va": 9414492,
+  "type": "TOSWSoundEnvironment",
+  "unit": "OSWSound",
+  "members": [
+   "seDefault",
+   "sePaddedCell",
+   "seRoom",
+   "seBathroom",
+   "seLivingRoom",
+   "seStoneroom",
+   "seAuditorium",
+   "seConcertHall",
+   "seCave",
+   "seArena",
+   "seHangar",
+   "seCarpetedHallway",
+   "seHallway",
+   "seStoneCorridor",
+   "seAlley",
+   "seForest",
+   "seCity",
+   "seMountains",
+   "seQuarry",
+   "sePlain",
+   "seParkingLot",
+   "seSewerPipe",
+   "seUnderWater",
+   "seDrugged",
+   "seDizzy",
+   "sePsychotic"
+  ],
+  "pool": 8599584,
+  "rtti": 5325920
+ },
+ {
+  "va": 9414640,
+  "type": "TXCollisionTransformMaskOption",
+  "unit": "XCollisionMask",
+  "members": [
+   "tmoScale",
+   "tmoRotate",
+   "tmoIntervalRotate"
+  ],
+  "pool": 8691148,
+  "rtti": 8689112
+ },
+ {
+  "va": 9414652,
+  "type": "TXCollisionLayerOption",
+  "unit": "XCollisionMask",
+  "members": [
+   "cloTerrain",
+   "cloWater",
+   "cloSky"
+  ],
+  "pool": 8691216,
+  "rtti": 8689260
+ },
+ {
+  "va": 9414664,
+  "type": "TXCollisionOption",
+  "unit": "XCollisionMask",
+  "members": [
+   "coTest",
+   "coWrite"
+  ],
+  "pool": 8691272,
+  "rtti": 8689380
+ },
+ {
+  "va": 9414672,
+  "type": "TXCollisionTestTypeOption",
+  "unit": "XCollisionMask",
+  "members": [
+   "cttoNone",
+   "cttoPriority",
+   "cttoClassificationUnit",
+   "cttoBaseNameUnit"
+  ],
+  "pool": 8691304,
+  "rtti": 8689480
+ },
+ {
+  "va": 9414688,
+  "type": "TXCollisionTestPriorityOption",
+  "unit": "XCollisionMask",
+  "members": [
+   "ctpoNever",
+   "ctpoAlways",
+   "ctpoLess",
+   "ctpoLequal",
+   "ctpoEqual",
+   "ctpoGequal",
+   "ctpoGreater",
+   "ctpoNotEqual"
+  ],
+  "pool": 8691408,
+  "rtti": 8689604
+ },
+ {
+  "va": 9414720,
+  "type": "TXCollisionTestUnitOption",
+  "unit": "XCollisionMask",
+  "members": [
+   "ctuoAlways",
+   "ctuoNever",
+   "ctuoAlwaysWithList",
+   "ctuoNeverWithList"
+  ],
+  "pool": 8691572,
+  "rtti": 8689756
+ },
+ {
+  "va": 9415764,
+  "type": "TXShaderRegister",
+  "unit": "XLightShader",
+  "members": [
+   "srShadowColor",
+   "srEyePos",
+   "srCameraMVM",
+   "srFogMode",
+   "srShadowed",
+   "srVertexColor",
+   "srTexShadow",
+   "srNewTime",
+   "srTexGen",
+   "srShadowSize",
+   "srPostProc"
+  ],
+  "pool": 8751280,
+  "rtti": 8747844
+ },
+ {
+  "va": 9415808,
+  "type": "TXShaderType",
+  "unit": "XLightShader",
+  "members": [
+   "stNone",
+   "stSM20",
+   "stSM30"
+  ],
+  "pool": 8751512,
+  "rtti": 8747672
+ },
+ {
+  "va": 9415848,
+  "type": "TXTriggerEventType",
+  "unit": "XTrigger",
+  "members": [
+   "tetOneShot",
+   "tetContinuous",
+   "tetPeriodic"
+  ],
+  "pool": 8781292,
+  "rtti": 8780400
+ },
+ {
+  "va": 9415860,
+  "type": "TXStateMachineProgressOption",
+  "unit": "XTypes",
+  "members": [
+   "smpoVisible",
+   "smpoAlways",
+   "smpoActive",
+   "smpoNever"
+  ],
+  "pool": 8791696,
+  "rtti": 5315048
+ },
+ {
+  "va": 9415876,
+  "type": "TXStateMachineProgressChildrenOption",
+  "unit": "XTypes",
+  "members": [
+   "smpcoHigherPriority",
+   "smpcoLowerPriority",
+   "smpcoAnyPriority",
+   "smpcoNever"
+  ],
+  "pool": 8791776,
+  "rtti": 5315148
+ },
+ {
+  "va": 9415892,
+  "type": "TOSWHAlign",
+  "unit": "OSWGui",
+  "members": [
+   "halLeft",
+   "halRight",
+   "halMiddle",
+   "halRightWidth",
+   "halParentLeft",
+   "halParentRight",
+   "halParentMiddle",
+   "halParentRightWidth"
+  ],
+  "pool": 8813064,
+  "rtti": 8810228
+ },
+ {
+  "va": 9415924,
+  "type": "TOSWVAlign",
+  "unit": "OSWGui",
+  "members": [
+   "valTop",
+   "valBottom",
+   "valMiddle",
+   "valBottomHeight",
+   "valParentTop",
+   "valParentBottom",
+   "valParentMiddle",
+   "valParentBottomHeight"
+  ],
+  "pool": 8813244,
+  "rtti": 8810372
+ },
+ {
+  "va": 9416032,
+  "type": "TXAnimationCycleItemAction",
+  "unit": "XAnimation",
+  "members": [
+   "actAnimation",
+   "actTrackPoint",
+   "actTrackPointPreset",
+   "actExecuteState"
+  ],
+  "pool": 8838800,
+  "rtti": 8837256
+ },
+ {
+  "va": 9416064,
+  "type": "TXAnimationControllerSwitchAnimation",
+  "unit": "XAnimation",
+  "members": [
+   "acsaDefault",
+   "acsaFirst",
+   "acsaRandom"
+  ],
+  "pool": 8839000,
+  "rtti": 8837156
+ },
+ {
+  "va": 9416572,
+  "type": "TSpriteColorMode",
+  "unit": "OSWParticleFX",
+  "members": [
+   "scmFade",
+   "scmInner",
+   "scmOuter",
+   "scmNone"
+  ],
+  "pool": 8947832,
+  "rtti": 8947136
+ },
+ {
+  "va": 9416588,
+  "type": "TSpritesPerTexture",
+  "unit": "OSWParticleFX",
+  "members": [
+   "sptOne",
+   "sptFour"
+  ],
+  "pool": 8947904,
+  "rtti": 8947220
+ },
+ {
+  "va": 9416596,
+  "type": "TOSWSourcePFXVelocityMode",
+  "unit": "OSWParticleFX",
+  "members": [
+   "svmAbsolute",
+   "svmRelative"
+  ],
+  "pool": 8947936,
+  "rtti": 8944572
+ },
+ {
+  "va": 9416604,
+  "type": "TOSWSourcePFXDispersionMode",
+  "unit": "OSWParticleFX",
+  "members": [
+   "sdmFast",
+   "sdmIsotropic"
+  ],
+  "pool": 8947976,
+  "rtti": 8944744
+ },
+ {
+  "va": 9416612,
+  "type": "TOSWSourcePFXProgressMode",
+  "unit": "OSWParticleFX",
+  "members": [
+   "spmBurst",
+   "spmRingExp",
+   "spmIsoExp"
+  ],
+  "pool": 8948016,
+  "rtti": 8944828
+ },
+ {
+  "va": 9416624,
+  "type": "TOSWSourcePFXPositionMode",
+  "unit": "OSWParticleFX",
+  "members": [
+   "spmAbsoluteOffset",
+   "spmRelative"
+  ],
+  "pool": 8948076,
+  "rtti": 8944656
+ },
+ {
+  "va": 9417268,
+  "type": "TGLMinFilter",
+  "unit": "OSWMisc",
+  "members": [
+   "miNearest",
+   "miLinear",
+   "miNearestMipmapNearest",
+   "miLinearMipmapNearest",
+   "miNearestMipmapLinear",
+   "miLinearMipmapLinear"
+  ],
+  "pool": 8978204,
+  "rtti": 8977808
+ },
+ {
+  "va": 9417292,
+  "type": "TGLMagFilter",
+  "unit": "OSWMisc",
+  "members": [
+   "maNearest",
+   "maLinear"
+  ],
+  "pool": 8978372,
+  "rtti": 8977956
+ },
+ {
+  "va": 9417300,
+  "type": "TOSWVisibilityCulling",
+  "unit": "OSWMisc",
+  "members": [
+   "vcInherited",
+   "vcNone",
+   "vcObjectBased",
+   "vcHierarchical"
+  ],
+  "pool": 8980064,
+  "rtti": 8978532
+ },
+ {
+  "va": 9417316,
+  "type": "TOSWObjectsSorting",
+  "unit": "OSWMisc",
+  "members": [
+   "osInherited",
+   "osNone",
+   "osRenderFarthestFirst",
+   "osRenderBlendedLast",
+   "osRenderNearestFirst"
+  ],
+  "pool": 8980148,
+  "rtti": 8978404
+ }
+]
