@@ -4183,3 +4183,5 @@ a merely scheduled checkpoint passed.
 21 ноября, HDR shader source selectors. Добавлено 40 тел и 2080 байт. [Доказательства](../decomp/experiments/hdr-shader-sources-20261121/README.md).
 
 21 ноября, сборка 40 строк GLSL из редактируемых шейдеров, 68 492 физических байта. [Проверка](../decomp/experiments/hdr-glsl-storage-20261121/README.md).
+
+21 ноября, исходные декларации 20 регистраторов. 4 837 строк, 388 260 новых физических байт. [Отчёт](../decomp/experiments/script-declaration-storage-20261121/README.md).
