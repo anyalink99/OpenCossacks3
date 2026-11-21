@@ -3,7 +3,7 @@
     "path": "project-manifest/base.json",
     "sha256": "1b206142575a7c6bcc24bf1d0bb625643d30b10fa7b1f28cd3d35f9c2ee72b12"
   },
-  "expanded_sha256": "c809f25ba99551e3d768dad9745ac9791557594f5cbe1c64bd25c97758c4da4d",
+  "expanded_sha256": "c33ba7a3867e8daa6e674fd96fc4514431cdc1f958779b402ab7098e50c1788e",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -3301,6 +3301,10 @@
     {
       "path": "project-manifest/layers/0822-pascal-rtl-thread-entry.json",
       "sha256": "76ab444938b20751182def80cc9f94b47f739db232114065fe56225df8d2a0c0"
+    },
+    {
+      "path": "project-manifest/layers/0823-pascal-scktcomp-error-callback.json",
+      "sha256": "e11d9dbc6130a0815a9a8291833d92b9f83de0f36ddcb720fccbd76ae906660b"
     }
   ]
 }
