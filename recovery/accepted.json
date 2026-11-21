@@ -80,6 +80,7 @@
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json": "decomp/experiments/delphi-construction-caret-and-float-20261121/verify.py",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json": "decomp/experiments/delphi-dense-and-nested-20261121/verify.py",
     "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json": "decomp/experiments/delphi-dialog-and-canvas-20261121/verify.py",
+    "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json": "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
@@ -744,6 +745,7 @@
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
     "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+    "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
@@ -240413,6 +240415,20 @@
       "va": 9162708
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json",
+        "recovered/project.json:set668"
+      ],
+      "ranges": [
+        [
+          9162744,
+          9162807
+        ]
+      ],
+      "va": 9162744
+    },
+    {
       "indexed_ranges": [
         [
           9162808,
@@ -245160,6 +245176,20 @@
         ]
       ],
       "va": 9268444
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json",
+        "recovered/project.json:set667"
+      ],
+      "ranges": [
+        [
+          9268480,
+          9268683
+        ]
+      ],
+      "va": 9268480
     },
     {
       "indexed_ranges": [
@@ -253378,10 +253408,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.610899028378604,
-    "full_proved_bytes": 1402069,
+    "full_proved_bytes": 1402335,
     "indexed_bytes": 1247186,
-    "outside_index_bytes": 154883,
-    "unique_bodies": 13707,
+    "outside_index_bytes": 155149,
+    "unique_bodies": 13709,
     "unique_indexed_bodies": 12060
   }
 }
