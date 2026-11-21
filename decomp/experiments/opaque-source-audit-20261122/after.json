@@ -1,0 +1,53 @@
+{
+ "image_bytes": 5768048,
+ "opaque_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+ "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+ "manifest_sha256": "52a3772eecdf14e5a2fb989414099d7ef39cf3bb34882d29c99de46f2c4a0540",
+ "assembly_chunks": 130,
+ "assembly_poison_verified": true,
+ "opaque_before_pascal_and_data": 2212717,
+ "copied_bytes": 1968240,
+ "copied_intervals": 28013,
+ "matched_union_bytes": 101255,
+ "unmatched_copied_bytes": 1866985,
+ "candidates_by_kind": {
+  "compiled_resource_only": {
+   "records": 28,
+   "union_bytes": 8374
+  },
+  "cstring": {
+   "records": 4316,
+   "union_bytes": 64361
+  },
+  "delphi_ansistring": {
+   "records": 3023,
+   "union_bytes": 52743
+  },
+  "typed_integer_array": {
+   "records": 518,
+   "union_bytes": 4112
+  },
+  "utf16_string": {
+   "records": 54,
+   "union_bytes": 1060
+  }
+ },
+ "source_files_by_extension": {
+  ".c": 13,
+  ".cpp": 69,
+  ".dfm": 50,
+  ".dpr": 569,
+  ".frag": 20,
+  ".h": 42,
+  ".inc": 38,
+  ".json": 30,
+  ".manifest": 4,
+  ".pas": 2042,
+  ".png": 1,
+  ".rc": 6,
+  ".res": 106,
+  ".vert": 2
+ },
+ "source_files": 2992,
+ "source_credit_from_matches": 0
+}

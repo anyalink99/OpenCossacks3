@@ -1,0 +1,148 @@
+{
+  "copied_before": 2012565,
+  "copied_after": 1968240,
+  "recovered_bytes": 44325,
+  "remaining_matches": 101255,
+  "remaining_without_match": 1866985,
+  "exact_interval_difference": true,
+  "primary_metric": {
+    "name": "file_bytes_generated_from_installed_pascal_and_source_data",
+    "numerator": 2112356,
+    "denominator": 5768048,
+    "percentage": 36.621678599068524,
+    "meaning": "File ownership coverage, not gameplay/subsystem readiness"
+  },
+  "records": 3436,
+  "largest_remaining_examples": {
+    "compiled_resource_only": [
+      {
+        "offset": 5505240,
+        "size": 888,
+        "kind": "compiled_resource_only",
+        "source": "decomp/recovered/pascal-synedit78/upstream/SynEdit.res",
+        "symbol": ""
+      },
+      {
+        "offset": 5500508,
+        "size": 484,
+        "kind": "compiled_resource_only",
+        "source": "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES",
+        "symbol": ""
+      },
+      {
+        "offset": 5500044,
+        "size": 464,
+        "kind": "compiled_resource_only",
+        "source": "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES",
+        "symbol": ""
+      }
+    ],
+    "delphi_ansistring": [
+      {
+        "offset": 698524,
+        "size": 178,
+        "kind": "delphi_ansistring",
+        "source": "decomp/recovered/pascal-regex/RegExpr.pas",
+        "symbol": ""
+      },
+      {
+        "offset": 698752,
+        "size": 97,
+        "kind": "delphi_ansistring",
+        "source": "decomp/recovered/pascal-regex/RegExpr.pas",
+        "symbol": ""
+      },
+      {
+        "offset": 5126808,
+        "size": 80,
+        "kind": "delphi_ansistring",
+        "source": "decomp/recovered/pascal-fast-tnt-112/TntSystem.pas",
+        "symbol": ""
+      }
+    ],
+    "cstring": [
+      {
+        "offset": 698532,
+        "size": 170,
+        "kind": "cstring",
+        "source": "decomp/recovered/pascal-regex/RegExpr.pas",
+        "symbol": ""
+      },
+      {
+        "offset": 698760,
+        "size": 89,
+        "kind": "cstring",
+        "source": "decomp/recovered/pascal-regex/RegExpr.pas",
+        "symbol": ""
+      },
+      {
+        "offset": 5126816,
+        "size": 72,
+        "kind": "cstring",
+        "source": "decomp/recovered/pascal-fast-tnt-112/TntSystem.pas",
+        "symbol": ""
+      }
+    ],
+    "utf16_string": [
+      {
+        "offset": 5130804,
+        "size": 64,
+        "kind": "utf16_string",
+        "source": "decomp/recovered/pascal-fast-tnt-112/TntSysUtils.pas",
+        "symbol": ""
+      },
+      {
+        "offset": 5620926,
+        "size": 34,
+        "kind": "utf16_string",
+        "source": "decomp/recovered/pascal-fast-tnt-112/TntWindows.pas",
+        "symbol": ""
+      },
+      {
+        "offset": 5139440,
+        "size": 32,
+        "kind": "utf16_string",
+        "source": "decomp/recovered/pascal-commctrl-listview/CommCtrl.pas",
+        "symbol": ""
+      }
+    ],
+    "typed_integer_array": [
+      {
+        "offset": 5193724,
+        "size": 24,
+        "kind": "typed_integer_array",
+        "source": "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLScene.pas",
+        "symbol": [
+          [
+            "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLScene.pas",
+            "cColorDepthToColorBits"
+          ]
+        ]
+      },
+      {
+        "offset": 5221316,
+        "size": 24,
+        "kind": "typed_integer_array",
+        "source": "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLScene.pas",
+        "symbol": [
+          [
+            "decomp/recovered/pascal-glscene-lifecycle/1000714-GLScene/GLScene.pas",
+            "cColorDepthToColorBits"
+          ]
+        ]
+      },
+      {
+        "offset": 5193724,
+        "size": 16,
+        "kind": "typed_integer_array",
+        "source": "decomp/recovered/pascal-glscene-lifecycle/svn-2003-12-31-GLObjects/GLScene.pas",
+        "symbol": [
+          [
+            "decomp/recovered/pascal-glscene-lifecycle/svn-2003-12-31-GLObjects/GLScene.pas",
+            "cColorDepthToColorBits"
+          ]
+        ]
+      }
+    ]
+  }
+}
