@@ -116,6 +116,7 @@
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
+    "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json": "decomp/experiments/delphi-unit-lifecycle-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
@@ -804,6 +805,7 @@
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
     "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
+    "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
@@ -21545,6 +21547,20 @@
       "va": 4431476
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          4431632,
+          4431647
+        ]
+      ],
+      "va": 4431632
+    },
+    {
       "indexed_ranges": [
         [
           4431648,
@@ -23455,6 +23471,20 @@
       "va": 4439844
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set714"
+      ],
+      "ranges": [
+        [
+          4439928,
+          4439992
+        ]
+      ],
+      "va": 4439928
+    },
+    {
       "indexed_ranges": [
         [
           4440216,
@@ -23728,6 +23758,39 @@
         ]
       ],
       "va": 4442380
+    },
+    {
+      "indexed_ranges": [
+        [
+          4444312,
+          4444393
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          4444312,
+          4444393
+        ]
+      ],
+      "va": 4444312
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          4444396,
+          4444423
+        ]
+      ],
+      "va": 4444396
     },
     {
       "indexed_ranges": [
@@ -25285,6 +25348,20 @@
         ]
       ],
       "va": 4460288
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          4460628,
+          4460719
+        ]
+      ],
+      "va": 4460628
     },
     {
       "indexed_ranges": [
@@ -27163,6 +27240,25 @@
       "va": 4483152
     },
     {
+      "indexed_ranges": [
+        [
+          4483204,
+          4483262
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set714"
+      ],
+      "ranges": [
+        [
+          4483204,
+          4483262
+        ]
+      ],
+      "va": 4483204
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-control-render-and-cleanup-20261120/proof.json",
@@ -28217,6 +28313,20 @@
         ]
       ],
       "va": 4493140
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          4493292,
+          4493345
+        ]
+      ],
+      "va": 4493292
     },
     {
       "indexed_ranges": [],
@@ -51913,6 +52023,20 @@
         ]
       ],
       "va": 4709888
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          4709920,
+          4710012
+        ]
+      ],
+      "va": 4709920
     },
     {
       "indexed_ranges": [
@@ -234919,6 +235043,34 @@
       "va": 9055200
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set715"
+      ],
+      "ranges": [
+        [
+          9055224,
+          9055289
+        ]
+      ],
+      "va": 9055224
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set715"
+      ],
+      "ranges": [
+        [
+          9055292,
+          9055319
+        ]
+      ],
+      "va": 9055292
+    },
+    {
       "indexed_ranges": [
         [
           9055812,
@@ -243150,6 +243302,20 @@
       "va": 9163112
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set715"
+      ],
+      "ranges": [
+        [
+          9163192,
+          9163217
+        ]
+      ],
+      "va": 9163192
+    },
+    {
       "indexed_ranges": [
         [
           9164216,
@@ -245886,6 +246052,20 @@
       "va": 9245668
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          9245832,
+          9245883
+        ]
+      ],
+      "va": 9245832
+    },
+    {
       "indexed_ranges": [
         [
           9247852,
@@ -247758,6 +247938,20 @@
         ]
       ],
       "va": 9267856
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set713"
+      ],
+      "ranges": [
+        [
+          9267944,
+          9267961
+        ]
+      ],
+      "va": 9267944
     },
     {
       "indexed_ranges": [
@@ -252767,6 +252961,39 @@
     {
       "indexed_ranges": [
         [
+          9308944,
+          9309022
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set713"
+      ],
+      "ranges": [
+        [
+          9308944,
+          9309022
+        ]
+      ],
+      "va": 9308944
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set713"
+      ],
+      "ranges": [
+        [
+          9309024,
+          9309068
+        ]
+      ],
+      "va": 9309024
+    },
+    {
+      "indexed_ranges": [
+        [
           9309488,
           9309572
         ]
@@ -253431,6 +253658,39 @@
         ]
       ],
       "va": 9315572
+    },
+    {
+      "indexed_ranges": [
+        [
+          9315912,
+          9315970
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set713"
+      ],
+      "ranges": [
+        [
+          9315912,
+          9315970
+        ]
+      ],
+      "va": 9315912
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set713"
+      ],
+      "ranges": [
+        [
+          9315972,
+          9316015
+        ]
+      ],
+      "va": 9315972
     },
     {
       "indexed_ranges": [
@@ -255687,6 +255947,20 @@
       "va": 9335328
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-unit-lifecycle-20261121/proof.json",
+        "recovered/project.json:set716"
+      ],
+      "ranges": [
+        [
+          9335392,
+          9335418
+        ]
+      ],
+      "va": 9335392
+    },
+    {
       "indexed_ranges": [
         [
           9336324,
@@ -256119,11 +256393,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.866479962685894,
-    "full_proved_bytes": 1474340,
-    "indexed_bytes": 1284819,
-    "outside_index_bytes": 189521,
-    "unique_bodies": 13844,
-    "unique_indexed_bodies": 12148
+    "byte_percentage": 42.875655015350695,
+    "full_proved_bytes": 1475255,
+    "indexed_bytes": 1285094,
+    "outside_index_bytes": 190161,
+    "unique_bodies": 13862,
+    "unique_indexed_bodies": 12152
   }
 }

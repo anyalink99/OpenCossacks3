@@ -1,0 +1,353 @@
+{
+  "base": "54dd5adda0b20e76006b18c96ca935f1a3384b79",
+  "carriers": {
+    "pascal-fast-tnt-112": {
+      "allowed_parents": [
+        4698304,
+        9259144,
+        9262844,
+        9306624,
+        9306716,
+        9308808,
+        9308904,
+        9312860,
+        9315572
+      ],
+      "candidates": [
+        {
+          "ca": 4670936,
+          "role": "initialization",
+          "size": 17,
+          "source": "pascal-fast-tnt-112/TntClasses.pas",
+          "unit": "TntClasses",
+          "va": 9267944
+        },
+        {
+          "ca": 4714012,
+          "role": "initialization",
+          "size": 44,
+          "source": "pascal-fast-tnt-112/TntForms.pas",
+          "unit": "TntForms",
+          "va": 9309024
+        },
+        {
+          "ca": 4713932,
+          "role": "finalization",
+          "size": 78,
+          "source": "pascal-fast-tnt-112/TntForms.pas",
+          "unit": "TntForms",
+          "va": 9308944
+        },
+        {
+          "ca": 4720960,
+          "role": "initialization",
+          "size": 43,
+          "source": "pascal-fast-tnt-112/TntMenus.pas",
+          "unit": "TntMenus",
+          "va": 9315972
+        },
+        {
+          "ca": 4720900,
+          "role": "finalization",
+          "size": 58,
+          "source": "pascal-fast-tnt-112/TntMenus.pas",
+          "unit": "TntMenus",
+          "va": 9315912
+        }
+      ],
+      "folder": "except-fast-tnt-112",
+      "original_table": 9374536,
+      "seed": "fast-tnt-112",
+      "serial": 1
+    },
+    "pascal-fast-vcl-129": {
+      "allowed_parents": [
+        4437008,
+        4483152,
+        4812984
+      ],
+      "candidates": [
+        {
+          "ca": 4359172,
+          "role": "finalization",
+          "size": 58,
+          "source": "pascal-fast-vcl-129/Clipbrd.pas",
+          "unit": "Clipbrd",
+          "va": 4483204
+        },
+        {
+          "ca": 4349020,
+          "role": "finalization",
+          "size": 64,
+          "source": "pascal-fast-vcl-129/HelpIntfs.pas",
+          "unit": "HelpIntfs",
+          "va": 4439928
+        }
+      ],
+      "folder": "except-fast-vcl-129",
+      "original_table": 9374536,
+      "seed": "fast-vcl-129",
+      "serial": 2
+    },
+    "pascal-synedit79": {
+      "allowed_parents": [
+        9049780,
+        9177440
+      ],
+      "candidates": [
+        {
+          "ca": 4665652,
+          "role": "initialization",
+          "size": 25,
+          "source": "pascal-synedit79/upstream/SynEdit.pas",
+          "unit": "SynEdit",
+          "va": 9163192
+        },
+        {
+          "ca": 4560188,
+          "role": "initialization",
+          "size": 27,
+          "source": "pascal-synedit79/upstream/SynEditHighlighter.pas",
+          "unit": "SynEditHighlighter",
+          "va": 9055292
+        },
+        {
+          "ca": 4560120,
+          "role": "finalization",
+          "size": 65,
+          "source": "pascal-synedit79/upstream/SynEditHighlighter.pas",
+          "unit": "SynEditHighlighter",
+          "va": 9055224
+        }
+      ],
+      "folder": "except-synedit79",
+      "original_table": 9374536,
+      "seed": "synedit79-restored-20261120",
+      "serial": 3
+    },
+    "pascal-vcl-window-graphics": {
+      "allowed_parents": [
+        4342656,
+        4343464,
+        4431476,
+        4441724,
+        4442380,
+        4457716,
+        4460288,
+        4493140,
+        4590600,
+        4666368,
+        4667032,
+        4698304,
+        4706432,
+        4794640,
+        4812984,
+        6321004,
+        9242948,
+        9243324,
+        9244120,
+        9334756
+      ],
+      "candidates": [
+        {
+          "ca": 4990380,
+          "role": "initialization",
+          "size": 51,
+          "source": "pascal-vcl-142/AppEvnts.pas",
+          "unit": "AppEvnts",
+          "va": 9245832
+        },
+        {
+          "ca": 4490732,
+          "role": "finalization",
+          "size": 53,
+          "source": "pascal-vcl-142/Buttons.pas",
+          "unit": "Buttons",
+          "va": 4493292
+        },
+        {
+          "ca": 4419892,
+          "role": "finalization",
+          "size": 91,
+          "source": "pascal-vcl-142/Dialogs.pas",
+          "unit": "Dialogs",
+          "va": 4460628
+        },
+        {
+          "ca": 4819968,
+          "role": "finalization",
+          "size": 92,
+          "source": "pascal-vcl-142/Forms.pas",
+          "unit": "Forms",
+          "va": 4709920
+        },
+        {
+          "ca": 4379580,
+          "role": "initialization",
+          "size": 15,
+          "source": "pascal-vcl-142/MultiMon.pas",
+          "unit": "MultiMon",
+          "va": 4431632
+        },
+        {
+          "ca": 4997036,
+          "role": "initialization",
+          "size": 26,
+          "source": "pascal-vcl-142/OleServer.pas",
+          "unit": "OleServer",
+          "va": 9335392
+        },
+        {
+          "ca": 4395792,
+          "role": "initialization",
+          "size": 27,
+          "source": "pascal-vcl-142/UxTheme.pas",
+          "unit": "UxTheme",
+          "va": 4444396
+        },
+        {
+          "ca": 4395708,
+          "role": "finalization",
+          "size": 81,
+          "source": "pascal-vcl-142/UxTheme.pas",
+          "unit": "UxTheme",
+          "va": 4444312
+        }
+      ],
+      "folder": "except-vcl-window-graphics",
+      "original_table": 9374536,
+      "seed": "delphi-dialog-and-canvas-20261121-01",
+      "serial": 4
+    }
+  },
+  "checked_sync_intervals": [
+    [
+      9267944,
+      9267961
+    ],
+    [
+      9309024,
+      9309068
+    ],
+    [
+      9308944,
+      9309022
+    ],
+    [
+      9315972,
+      9316015
+    ],
+    [
+      9315912,
+      9315970
+    ],
+    [
+      4483204,
+      4483262
+    ],
+    [
+      4439928,
+      4439992
+    ],
+    [
+      9163192,
+      9163217
+    ],
+    [
+      9055292,
+      9055319
+    ],
+    [
+      9055224,
+      9055289
+    ],
+    [
+      9245832,
+      9245883
+    ],
+    [
+      4493292,
+      4493345
+    ],
+    [
+      4460628,
+      4460719
+    ],
+    [
+      4709920,
+      4710012
+    ],
+    [
+      4431632,
+      4431647
+    ],
+    [
+      9335392,
+      9335418
+    ],
+    [
+      4444396,
+      4444423
+    ],
+    [
+      4444312,
+      4444393
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "b2e5e9e37f84815adc078fafe8c9ed49cf3938b446272b6f9907da1bc0cb12b2",
+  "manifest_sha256": "c97fc0c79aa3bc931ff19c0f7969bd5076e701dbb4090f48cbb705a10c549556",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}
