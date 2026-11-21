@@ -492,3 +492,17 @@ owned-профиль без изменения исходного профиля
 границ: предложенные или условные интервалы требуют независимого доказательства
 владения и обычного shared claim (`--range` и `--ownership` для внеиндексных
 диапазонов). Замороженный индекс остаётся входом существующих proofs.
+### Повторный поиск по графу Delphi
+
+В подготовленном клоне команда ниже запускает под ресурсным claim отбор по
+39 исходным DLL/MAP, графу вызовов и виртуальным таблицам. Подставьте свой
+каталог сборок, SQLite-граф ABI и свежий JSON от `recovery.py sync`.
+
+```powershell
+python tools/recovery.py run --claim $claim -- python tools/recovery_planned_scan.py --graph .local/native-abi/graph.sqlite --carrier-root .local/wide-fresh --coordination .local/sync.json --output .local/planned --workers 4
+```
+
+Повторный запуск с тем же каталогом переиспользует проверенные результаты и
+пересчитывает затронутые отказы. Короткие анонимные методы из `scan.json`
+можно проверить через `tools/recovery_confirm_vmt.py` под claim их VA.
+Считайте уникальные байты после свежего Pascal/MAP/CFG/replay и проверки ledger.
