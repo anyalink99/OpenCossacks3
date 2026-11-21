@@ -302,6 +302,9 @@
     "decomp/experiments/library-vmt-synedit-78-20261121/proof.json": "decomp/experiments/library-vmt-synedit-78-20261121/verify.py",
     "decomp/experiments/library-wide-fast-effects-153-20261121/proof.json": "decomp/experiments/library-wide-fast-effects-153-20261121/verify.py",
     "decomp/experiments/library-wide-fast-sound-159-20261121/proof.json": "decomp/experiments/library-wide-fast-sound-159-20261121/verify.py",
+    "decomp/experiments/library-wide-layout-cadencer-20261121/proof.json": "decomp/experiments/library-wide-layout-cadencer-20261121/verify.py",
+    "decomp/experiments/library-wide-layout-collection-20261121/proof.json": "decomp/experiments/library-wide-layout-collection-20261121/verify.py",
+    "decomp/experiments/library-wide-layout-sound-20261121/proof.json": "decomp/experiments/library-wide-layout-sound-20261121/verify.py",
     "decomp/experiments/library-witness-dispatch-case-synedit-78-20261121/proof.json": "decomp/experiments/library-witness-dispatch-case-synedit-78-20261121/verify.py",
     "decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/proof.json": "decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/verify.py",
     "decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/verify.py",
@@ -1046,6 +1049,9 @@
     "decomp/experiments/library-vmt-synedit-78-20261121/proof.json",
     "decomp/experiments/library-wide-fast-effects-153-20261121/proof.json",
     "decomp/experiments/library-wide-fast-sound-159-20261121/proof.json",
+    "decomp/experiments/library-wide-layout-cadencer-20261121/proof.json",
+    "decomp/experiments/library-wide-layout-collection-20261121/proof.json",
+    "decomp/experiments/library-wide-layout-sound-20261121/proof.json",
     "decomp/experiments/library-witness-dispatch-case-synedit-78-20261121/proof.json",
     "decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/proof.json",
     "decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/proof.json",
@@ -83062,6 +83068,25 @@
       "va": 5282968
     },
     {
+      "indexed_ranges": [
+        [
+          5285868,
+          5285955
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-wide-layout-cadencer-20261121/proof.json",
+        "recovered/project.json:set734"
+      ],
+      "ranges": [
+        [
+          5285868,
+          5285955
+        ]
+      ],
+      "va": 5285868
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
@@ -83792,6 +83817,25 @@
         ]
       ],
       "va": 5328140
+    },
+    {
+      "indexed_ranges": [
+        [
+          5328368,
+          5328425
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-wide-layout-sound-20261121/proof.json",
+        "recovered/project.json:set733"
+      ],
+      "ranges": [
+        [
+          5328368,
+          5328425
+        ]
+      ],
+      "va": 5328368
     },
     {
       "indexed_ranges": [
@@ -111717,6 +111761,20 @@
         ]
       ],
       "va": 6232016
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-wide-layout-collection-20261121/proof.json",
+        "recovered/project.json:set732"
+      ],
+      "ranges": [
+        [
+          6232384,
+          6232489
+        ]
+      ],
+      "va": 6232384
     },
     {
       "indexed_ranges": [
@@ -253951,11 +254009,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.76300471964709,
-    "full_proved_bytes": 1415418,
-    "indexed_bytes": 1251745,
-    "outside_index_bytes": 163673,
-    "unique_bodies": 13734,
-    "unique_indexed_bodies": 12052
+    "byte_percentage": 41.76780911086066,
+    "full_proved_bytes": 1415667,
+    "indexed_bytes": 1251889,
+    "outside_index_bytes": 163778,
+    "unique_bodies": 13737,
+    "unique_indexed_bodies": 12054
   }
 }
