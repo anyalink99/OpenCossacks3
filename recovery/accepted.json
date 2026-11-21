@@ -135,6 +135,7 @@
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json": "decomp/experiments/delphi-win32-window-abi-20261121/verify.py",
+    "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json": "decomp/experiments/delphi-window-component-constructors-batch-20261121/verify.py",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
     "decomp/experiments/delphi-winsock-lifecycle-batch-20261121/proof.json": "decomp/experiments/delphi-winsock-lifecycle-batch-20261121/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
@@ -836,6 +837,7 @@
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json",
+    "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
     "decomp/experiments/delphi-winsock-lifecycle-batch-20261121/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
@@ -27579,6 +27581,25 @@
       "va": 4483204
     },
     {
+      "indexed_ranges": [
+        [
+          4485428,
+          4485509
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set744"
+      ],
+      "ranges": [
+        [
+          4485428,
+          4485509
+        ]
+      ],
+      "va": 4485428
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-control-render-and-cleanup-20261120/proof.json",
@@ -47467,6 +47488,29 @@
     {
       "indexed_ranges": [
         [
+          4673028,
+          4673296
+        ],
+        [
+          4673326,
+          4673352
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set744"
+      ],
+      "ranges": [
+        [
+          4673028,
+          4673423
+        ]
+      ],
+      "va": 4673028
+    },
+    {
+      "indexed_ranges": [
+        [
           4673424,
           4673477
         ]
@@ -52503,6 +52547,25 @@
         ]
       ],
       "va": 4710620
+    },
+    {
+      "indexed_ranges": [
+        [
+          4710696,
+          4710777
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set742"
+      ],
+      "ranges": [
+        [
+          4710696,
+          4710777
+        ]
+      ],
+      "va": 4710696
     },
     {
       "indexed_ranges": [
@@ -66260,6 +66323,20 @@
         ]
       ],
       "va": 4802516
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set744"
+      ],
+      "ranges": [
+        [
+          4802528,
+          4802886
+        ]
+      ],
+      "va": 4802528
     },
     {
       "indexed_ranges": [],
@@ -104044,6 +104121,44 @@
     {
       "indexed_ranges": [
         [
+          5953876,
+          5953945
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set743"
+      ],
+      "ranges": [
+        [
+          5953876,
+          5953945
+        ]
+      ],
+      "va": 5953876
+    },
+    {
+      "indexed_ranges": [
+        [
+          5954644,
+          5954804
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set743"
+      ],
+      "ranges": [
+        [
+          5954644,
+          5954845
+        ]
+      ],
+      "va": 5954644
+    },
+    {
+      "indexed_ranges": [
+        [
           5954860,
           5954888
         ]
@@ -105110,6 +105225,25 @@
     {
       "indexed_ranges": [
         [
+          5968320,
+          5968434
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set743"
+      ],
+      "ranges": [
+        [
+          5968320,
+          5968472
+        ]
+      ],
+      "va": 5968320
+    },
+    {
+      "indexed_ranges": [
+        [
           5968472,
           5968575
         ]
@@ -106165,6 +106299,25 @@
         ]
       ],
       "va": 5975412
+    },
+    {
+      "indexed_ranges": [
+        [
+          5975424,
+          5975520
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set743"
+      ],
+      "ranges": [
+        [
+          5975424,
+          5975520
+        ]
+      ],
+      "va": 5975424
     },
     {
       "indexed_ranges": [],
@@ -247729,6 +247882,25 @@
       "va": 9261984
     },
     {
+      "indexed_ranges": [
+        [
+          9262024,
+          9262096
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-window-component-constructors-batch-20261121/proof.json",
+        "recovered/project.json:set741"
+      ],
+      "ranges": [
+        [
+          9262024,
+          9262096
+        ]
+      ],
+      "va": 9262024
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-stream-resource-20261119/proof.json",
@@ -257259,11 +257431,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.99930136144436,
-    "full_proved_bytes": 1483664,
-    "indexed_bytes": 1288800,
-    "outside_index_bytes": 194864,
-    "unique_bodies": 13913,
-    "unique_indexed_bodies": 12172
+    "byte_percentage": 43.03156418299659,
+    "full_proved_bytes": 1485169,
+    "indexed_bytes": 1289767,
+    "outside_index_bytes": 195402,
+    "unique_bodies": 13922,
+    "unique_indexed_bodies": 12180
   }
 }
