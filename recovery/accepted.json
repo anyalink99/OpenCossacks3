@@ -36,6 +36,7 @@
     "decomp/experiments/batch-storage-selection-20261119/proof.json": "decomp/experiments/batch-storage-selection-20261119/verify.py",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/bulk-fenced-fast-tnt-112-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-tnt-112-20261121/verify.py",
     "decomp/experiments/bulk-fenced-fast-vcl-117-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-vcl-117-20261121/verify.py",
     "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/verify.py",
     "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json": "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/verify.py",
@@ -704,6 +705,7 @@
     "decomp/experiments/batch-storage-selection-20261119/proof.json",
     "decomp/experiments/bitmap-exchange-45/edit-demo.json",
     "decomp/experiments/bitmap-exchange-45/proof.json",
+    "decomp/experiments/bulk-fenced-fast-tnt-112-20261121/proof.json",
     "decomp/experiments/bulk-fenced-fast-vcl-117-20261121/proof.json",
     "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json",
     "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json",
@@ -242203,6 +242205,25 @@
       "va": 9261984
     },
     {
+      "indexed_ranges": [
+        [
+          9262024,
+          9262096
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-fenced-fast-tnt-112-20261121/proof.json",
+        "recovered/project.json:set656"
+      ],
+      "ranges": [
+        [
+          9262024,
+          9262096
+        ]
+      ],
+      "va": 9262024
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-stream-resource-20261119/proof.json",
@@ -251406,11 +251427,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.173899610911036,
-    "full_proved_bytes": 1381164,
-    "indexed_bytes": 1234088,
+    "byte_percentage": 41.17630180651783,
+    "full_proved_bytes": 1381236,
+    "indexed_bytes": 1234160,
     "outside_index_bytes": 147076,
-    "unique_bodies": 13597,
-    "unique_indexed_bodies": 11981
+    "unique_bodies": 13598,
+    "unique_indexed_bodies": 11982
   }
 }
