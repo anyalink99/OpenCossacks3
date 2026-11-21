@@ -1,0 +1,133 @@
+{
+  "base": "da048849609cb3227eee236309e02f97942e32f7",
+  "carriers": [
+    {
+      "candidates": [
+        {
+          "declaration": "procedure TGLSoundFileFormatsList.Add(const Ext, Desc: String; DescID: Integer; AClass: TGLSoundFileClass);",
+          "label": "glsoundfileobjects.tglsoundfileformatslist.add",
+          "native_label": "oswsoundfileobjects.sub_00513768",
+          "parent": null,
+          "profile": "finally",
+          "size": 147,
+          "va": 5322600
+        },
+        {
+          "declaration": "function GetSoundLibraryByName(const aName : String) : TGLSoundLibrary;",
+          "label": "glsound.getsoundlibrarybyname",
+          "native_label": "oswsound.sub_00514928",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 84,
+          "va": 5327144
+        },
+        {
+          "declaration": "destructor TGLSoundLibrary.Destroy;",
+          "label": "glsound.tglsoundlibrary.destroy",
+          "native_label": "oswsound.toswsoundlibrary.destroy",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 57,
+          "va": 5328368
+        },
+        {
+          "declaration": "procedure RegisterSoundFileFormat(const AExtension, ADescription: String; AClass: TGLSoundFileClass);",
+          "label": "glsoundfileobjects.registersoundfileformat",
+          "native_label": "oswsoundfileobjects.sub_00512fa4",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 37,
+          "va": 5320612
+        },
+        {
+          "declaration": "function GetGLSoundFileFormats : TGLSoundFileFormatsList;",
+          "label": "glsoundfileobjects.getglsoundfileformats",
+          "native_label": "oswsoundfileobjects.sub_00512f84",
+          "parent": null,
+          "profile": "ordinary",
+          "size": 32,
+          "va": 5320580
+        }
+      ],
+      "seed": "glscene-datafile-lifetime-20261120",
+      "serial": 1
+    }
+  ],
+  "checked_intervals": [
+    [
+      5322600,
+      5322747
+    ],
+    [
+      5327144,
+      5327228
+    ],
+    [
+      5328368,
+      5328425
+    ],
+    [
+      5320612,
+      5320649
+    ],
+    [
+      5320580,
+      5320612
+    ]
+  ],
+  "claim_intervals_checked": 7807,
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "0aa680c0f8bd70d37ee48a58cd8523dc0d6f792aba456090654fbcaf94ce6348",
+  "manifest_sha256": "c294ca47d0736b5713ceed8c8006d0076b63caa78f604d057c4e78f6cc797be4",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map",
+    "derived/cossacks_idr.map"
+  ]
+}

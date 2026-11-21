@@ -271,6 +271,7 @@
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json": "decomp/experiments/glscene-osw-method-layouts-20261121/verify.py",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-named-entrypoints-20261121/verify.py",
+    "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json": "decomp/experiments/glscene-osw-sound-registration-20261121/verify.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json": "decomp/experiments/glscene-silhouette-and-byte-list-20261120/verify.py",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json": "decomp/experiments/glscene-vector-list-assignment-20261120/verify.py",
@@ -1003,6 +1004,7 @@
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+    "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
@@ -87267,6 +87269,44 @@
     {
       "indexed_ranges": [
         [
+          5320580,
+          5320612
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
+        "recovered/project.json:set799"
+      ],
+      "ranges": [
+        [
+          5320580,
+          5320612
+        ]
+      ],
+      "va": 5320580
+    },
+    {
+      "indexed_ranges": [
+        [
+          5320612,
+          5320649
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
+        "recovered/project.json:set799"
+      ],
+      "ranges": [
+        [
+          5320612,
+          5320649
+        ]
+      ],
+      "va": 5320612
+    },
+    {
+      "indexed_ranges": [
+        [
           5320680,
           5320801
         ]
@@ -87572,6 +87612,44 @@
     {
       "indexed_ranges": [
         [
+          5322600,
+          5322731
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
+        "recovered/project.json:set799"
+      ],
+      "ranges": [
+        [
+          5322600,
+          5322747
+        ]
+      ],
+      "va": 5322600
+    },
+    {
+      "indexed_ranges": [
+        [
+          5327144,
+          5327228
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
+        "recovered/project.json:set799"
+      ],
+      "ranges": [
+        [
+          5327144,
+          5327228
+        ]
+      ],
+      "va": 5327144
+    },
+    {
+      "indexed_ranges": [
+        [
           5327908,
           5327936
         ]
@@ -87662,6 +87740,25 @@
         ]
       ],
       "va": 5328140
+    },
+    {
+      "indexed_ranges": [
+        [
+          5328368,
+          5328425
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
+        "recovered/project.json:set799"
+      ],
+      "ranges": [
+        [
+          5328368,
+          5328425
+        ]
+      ],
+      "va": 5328368
     },
     {
       "indexed_ranges": [
@@ -259643,11 +259740,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.478305838202786,
-    "full_proved_bytes": 1508756,
-    "indexed_bytes": 1303157,
-    "outside_index_bytes": 205599,
-    "unique_bodies": 14044,
-    "unique_indexed_bodies": 12260
+    "byte_percentage": 43.48968290350714,
+    "full_proved_bytes": 1509113,
+    "indexed_bytes": 1303498,
+    "outside_index_bytes": 205615,
+    "unique_bodies": 14049,
+    "unique_indexed_bodies": 12265
   }
 }

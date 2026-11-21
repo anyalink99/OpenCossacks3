@@ -1,0 +1,2056 @@
+{
+  "accepted_count": 5,
+  "full_native_bytes": 357,
+  "functions": [
+    {
+      "bindings": {
+        "4208876": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@HandleFinally"
+          ]
+        },
+        "4210544": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@LStrClr"
+          ]
+        },
+        "4210628": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@LStrAsg"
+          ]
+        },
+        "4214084": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@New"
+          ]
+        },
+        "4226792": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "sysutils.AnsiLowerCase"
+          ],
+          "symbols": [
+            "SysUtils.AnsiLowerCase"
+          ]
+        },
+        "4293960": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Classes.TList.Add"
+          ],
+          "symbols": [
+            "Classes.TList.Add"
+          ]
+        },
+        "4361956": {
+          "ansi_string_offsets": [
+            4,
+            8
+          ],
+          "class_offset": 0,
+          "descriptors": [
+            4361960,
+            5320412
+          ],
+          "extent": 16,
+          "id_offset": 12,
+          "kind": "typed_GLSoundFormat_TKRecord_descriptor"
+        }
+      },
+      "code": "558bec83c4f453565733db895df4894df88955fc8bf833c055687396420064ff306489208b15e48e4200b810000000e820b7fdff8bf08bde8d55f48b45fce8b5e8fdff8b55f48d4304e886a9fdff8b450889038d43088b55f8e876a9fdff8b450c89430c8bd68bc7e8ebeefeff33c05a5959648910687a9642008d45f4e8fea8fdffc3e974a2fdffebf05f5e5b8be55dc20800",
+      "compiled_sha256": "95bfab6691bc27916ed2b93c269a7699f63d9ad4f5cc0b8bb6668ef29110a260",
+      "compiled_va": 4363760,
+      "graph": {
+        "end": 4363907,
+        "frames": [
+          {
+            "cleanup": 4363882,
+            "continuation": 4363898,
+            "handler": 4363891,
+            "normal_resume": 4363898,
+            "register": 0,
+            "registration": 4363782,
+            "unlink": 4363869
+          }
+        ],
+        "fs_sites": [
+          4363790,
+          4363793,
+          4363874
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            3
+          ],
+          [
+            33,
+            3
+          ],
+          [
+            36,
+            6
+          ],
+          [
+            42,
+            5
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            56,
+            3
+          ],
+          [
+            59,
+            3
+          ],
+          [
+            62,
+            5
+          ],
+          [
+            67,
+            3
+          ],
+          [
+            70,
+            3
+          ],
+          [
+            73,
+            5
+          ],
+          [
+            78,
+            3
+          ],
+          [
+            81,
+            2
+          ],
+          [
+            83,
+            3
+          ],
+          [
+            86,
+            3
+          ],
+          [
+            89,
+            5
+          ],
+          [
+            94,
+            3
+          ],
+          [
+            97,
+            3
+          ],
+          [
+            100,
+            2
+          ],
+          [
+            102,
+            2
+          ],
+          [
+            104,
+            5
+          ],
+          [
+            109,
+            2
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ],
+          [
+            114,
+            3
+          ],
+          [
+            117,
+            5
+          ],
+          [
+            122,
+            3
+          ],
+          [
+            125,
+            5
+          ],
+          [
+            130,
+            1
+          ],
+          [
+            131,
+            5
+          ],
+          [
+            136,
+            2
+          ],
+          [
+            138,
+            1
+          ],
+          [
+            139,
+            1
+          ],
+          [
+            140,
+            1
+          ],
+          [
+            141,
+            2
+          ],
+          [
+            143,
+            1
+          ],
+          [
+            144,
+            3
+          ]
+        ],
+        "profile": "paired_delphi_finally_forward_normal_resume",
+        "upper_bound": 4363908
+      },
+      "indexed_bytes": 131,
+      "native": "558bec83c4f453565733db895df4894df88955fc8bf833c05568eb37510064ff306489208b15d82e5100b810000000e8fc2eefff8bf08bde8d55f48b45fce8dd86efff8b55f48d4304e89e1cefff8b450889038d43088b55f8e88e1cefff8b450c89430c8bd68bc7e8cf13f1ff33c05a595964891068f23751008d45f4e8161cefffc3e92c15efffebf05f5e5b8be55dc20800",
+      "native_chunks": [
+        {
+          "end": 5322731,
+          "start": 5322600
+        }
+      ],
+      "native_graph": {
+        "end": 5322747,
+        "frames": [
+          {
+            "cleanup": 5322722,
+            "continuation": 5322738,
+            "handler": 5322731,
+            "normal_resume": 5322738,
+            "register": 0,
+            "registration": 5322622,
+            "unlink": 5322709
+          }
+        ],
+        "fs_sites": [
+          5322630,
+          5322633,
+          5322714
+        ],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            14,
+            3
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            5
+          ],
+          [
+            30,
+            3
+          ],
+          [
+            33,
+            3
+          ],
+          [
+            36,
+            6
+          ],
+          [
+            42,
+            5
+          ],
+          [
+            47,
+            5
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            2
+          ],
+          [
+            56,
+            3
+          ],
+          [
+            59,
+            3
+          ],
+          [
+            62,
+            5
+          ],
+          [
+            67,
+            3
+          ],
+          [
+            70,
+            3
+          ],
+          [
+            73,
+            5
+          ],
+          [
+            78,
+            3
+          ],
+          [
+            81,
+            2
+          ],
+          [
+            83,
+            3
+          ],
+          [
+            86,
+            3
+          ],
+          [
+            89,
+            5
+          ],
+          [
+            94,
+            3
+          ],
+          [
+            97,
+            3
+          ],
+          [
+            100,
+            2
+          ],
+          [
+            102,
+            2
+          ],
+          [
+            104,
+            5
+          ],
+          [
+            109,
+            2
+          ],
+          [
+            111,
+            1
+          ],
+          [
+            112,
+            1
+          ],
+          [
+            113,
+            1
+          ],
+          [
+            114,
+            3
+          ],
+          [
+            117,
+            5
+          ],
+          [
+            122,
+            3
+          ],
+          [
+            125,
+            5
+          ],
+          [
+            130,
+            1
+          ],
+          [
+            131,
+            5
+          ],
+          [
+            136,
+            2
+          ],
+          [
+            138,
+            1
+          ],
+          [
+            139,
+            1
+          ],
+          [
+            140,
+            1
+          ],
+          [
+            141,
+            2
+          ],
+          [
+            143,
+            1
+          ],
+          [
+            144,
+            3
+          ]
+        ],
+        "profile": "paired_delphi_finally_forward_normal_resume",
+        "upper_bound": 5322748
+      },
+      "native_sha256": "f23898aaf2c70f9b4db95302945171a09ccb774990438bc90bbe50363a5fb31d",
+      "outside_index_bytes": 16,
+      "ownership": {
+        "caller": 5320612,
+        "entry": 5322600,
+        "kind": "paired_audio_registration_insert",
+        "offset": 28
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4363891,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "eb375100",
+          "native_target": 5322731,
+          "offset": 26,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4361956,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "d82e5100",
+          "native_target": 5320408,
+          "offset": 38,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4214084,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fc2eefff",
+          "native_target": 4220568,
+          "offset": 48,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4226792,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dd86efff",
+          "native_target": 4243080,
+          "offset": 63,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210628,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9e1cefff",
+          "native_target": 4215892,
+          "offset": 74,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210628,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8e1cefff",
+          "native_target": 4215892,
+          "offset": 90,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293960,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "cf13f1ff",
+          "native_target": 4344740,
+          "offset": 105,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4363898,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "f2375100",
+          "native_target": 5322738,
+          "offset": 118,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210544,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "161cefff",
+          "native_target": 4215808,
+          "offset": 126,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2c15efff",
+          "native_target": 4214044,
+          "offset": 132,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4363882,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f0",
+          "native_target": 5322722,
+          "offset": 137,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "profile": "finally",
+      "size": 147,
+      "source": {
+        "declaration": "procedure TGLSoundFileFormatsList.Add(const Ext, Desc: String; DescID: Integer; AClass: TGLSoundFileClass);",
+        "end_line": 655,
+        "file": "GLSoundFileObjects.pas",
+        "first_line": 638,
+        "map_lines": [
+          642,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648,
+          650,
+          651
+        ],
+        "parent": null,
+        "path": "pascal-glscene-sound-159/GLSoundFileObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.TGLSoundFileFormatsList.Add",
+      "va": 5322600
+    },
+    {
+      "bindings": {
+        "4211580": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@LStrCmp"
+          ]
+        },
+        "4294308": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Classes.TList.Get"
+          ],
+          "symbols": [
+            "Classes.TList.Get"
+          ]
+        },
+        "4689488": {
+          "kind": "constructor_owned_TList_of_sound_libraries",
+          "offset": 47,
+          "owners": [
+            4670680,
+            5328284
+          ]
+        }
+      },
+      "code": "535657558bf833ed833d508e470000743ca1508e47008b70084e85f67c2f4633db8bd3a1508e4700e87746faff8b40088bd7e84503f9ff75108bd3a1508e4700e85f46faff8be8eb04434e75d48bc55d5f5e5bc3",
+      "compiled_sha256": "faf547d832bbfa797e3931e07f5dabcdb93c114438dc1c8939ae365998d06182",
+      "compiled_va": 4669440,
+      "graph": {
+        "end": 4669524,
+        "entry": 4669440,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 4689488,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4669517,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4689488,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4669517,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 36,
+            "read_width": 4,
+            "relative": false,
+            "target": 4689488,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4294308,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 51,
+            "read_width": 0,
+            "relative": true,
+            "target": 4211580,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 4669513,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 60,
+            "read_width": 4,
+            "relative": false,
+            "target": 4689488,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 65,
+            "read_width": 0,
+            "relative": true,
+            "target": 4294308,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 72,
+            "read_width": 0,
+            "relative": true,
+            "target": 4669517,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 76,
+            "read_width": 0,
+            "relative": true,
+            "target": 4669473,
+            "width": 1
+          }
+        ],
+        "upper_bound": 4669524
+      },
+      "indexed_bytes": 84,
+      "native": "535657558bf833ed833d342f900000743ca1342f90008b70084e85f67c2f4633db8bd3a1342f9000e8fb03f1ff8b40088bd7e8ad0eefff75108bd3a1342f9000e8e303f1ff8be8eb04434e75d48bc55d5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5327228,
+          "start": 5327144
+        }
+      ],
+      "native_graph": {
+        "end": 5327228,
+        "entry": 5327144,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449268,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 5327221,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449268,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 5327221,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 36,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449268,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345168,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 51,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216844,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 5327217,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 60,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449268,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 65,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345168,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 72,
+            "read_width": 0,
+            "relative": true,
+            "target": 5327221,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 76,
+            "read_width": 0,
+            "relative": true,
+            "target": 5327177,
+            "width": 1
+          }
+        ],
+        "upper_bound": 5327228
+      },
+      "native_sha256": "6a81ea5d5f93325c608d0e18e3d2ce161d3049a2102ae7c68576629567a6bd97",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "caller": 5329724,
+        "entry": 5327144,
+        "kind": "typed_sound_source_getter_direct_call",
+        "offset": 18
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4689488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "342f9000",
+          "native_target": 9449268,
+          "offset": 10,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4669517,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3c",
+          "native_target": 5327221,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4689488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "342f9000",
+          "native_target": 9449268,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4669517,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2f",
+          "native_target": 5327221,
+          "offset": 29,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4689488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "342f9000",
+          "native_target": 9449268,
+          "offset": 36,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4294308,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fb03f1ff",
+          "native_target": 4345168,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4211580,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ad0eefff",
+          "native_target": 4216844,
+          "offset": 51,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4669513,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 5327217,
+          "offset": 56,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4689488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "342f9000",
+          "native_target": 9449268,
+          "offset": 60,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4294308,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e303f1ff",
+          "native_target": 4345168,
+          "offset": 65,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4669517,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 5327221,
+          "offset": 72,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4669473,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d4",
+          "native_target": 5327177,
+          "offset": 76,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "profile": "ordinary",
+      "size": 84,
+      "source": {
+        "declaration": "function GetSoundLibraryByName(const aName : String) : TGLSoundLibrary;",
+        "end_line": 578,
+        "file": "GLSound.pas",
+        "first_line": 564,
+        "map_lines": [
+          567,
+          568,
+          569,
+          570,
+          571,
+          572,
+          573,
+          574
+        ],
+        "parent": null,
+        "path": "pascal-glscene-sound-159/GLSound.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.GetSoundLibraryByName",
+      "va": 5327144
+    },
+    {
+      "bindings": {
+        "4206936": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.TObject.Free"
+          ]
+        },
+        "4207884": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@ClassDestroy"
+          ]
+        },
+        "4207908": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@BeforeDestruction"
+          ]
+        },
+        "4294720": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Classes.TList.Remove"
+          ],
+          "symbols": [
+            "Classes.TList.Remove"
+          ]
+        },
+        "4328428": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Classes.TComponent.Destroy"
+          ],
+          "symbols": [
+            "Classes.TComponent.Destroy"
+          ]
+        },
+        "4689488": {
+          "kind": "constructor_owned_TList_of_sound_libraries",
+          "offset": 47,
+          "owners": [
+            4670680,
+            5328284
+          ]
+        }
+      },
+      "code": "5356e8f1eff8ff8bda8bf08bd6a1508e4700e8fd42faff8b4630e80decf8ff8bd380e2fc8bc6e895c6faff84db7e078bc6e8aaeff8ff5e5bc3",
+      "compiled_sha256": "e17ba0c4aa5e6aa419da330e0a18bc496959c558befb7b258ae6bb46b1530a62",
+      "compiled_va": 4670764,
+      "graph": {
+        "end": 4670821,
+        "entry": 4670764,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207908,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 14,
+            "read_width": 4,
+            "relative": false,
+            "target": 4689488,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 4294720,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206936,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4328428,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 4670818,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207884,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4670824
+      },
+      "indexed_bytes": 57,
+      "native": "5356e85dfbeeff8bda8bf08bd6a1342f9000e8e500f1ff8b4630e865f7eeff8bd380e2fc8bc6e8f195f1ff84db7e078bc6e816fbeeff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5328425,
+          "start": 5328368
+        }
+      ],
+      "native_graph": {
+        "end": 5328425,
+        "entry": 5328368,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213076,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 14,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449268,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345580,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212084,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383756,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 46,
+            "read_width": 0,
+            "relative": true,
+            "target": 5328422,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 50,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213052,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5328428
+      },
+      "native_sha256": "042cf78d8d1e2d8b1bac35161d643d12e81a9d0425158d8259568d7052c7bf6a",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "class_abi": {
+          "chain": [
+            [
+              "TOSWSoundLibrary",
+              52
+            ],
+            [
+              "TComponent",
+              48
+            ],
+            [
+              "TPersistent",
+              4
+            ],
+            [
+              "TObject",
+              4
+            ]
+          ],
+          "compiled_vmt": 4666580,
+          "kind": "paired_GLScene_OSW_VMT_hierarchy",
+          "native_vmt": 5324616
+        },
+        "compiled": "GLSound.TGLSoundLibrary.Destroy",
+        "kind": "unique_paired_GLScene_OSW_entry_names",
+        "native": "oswsound.toswsoundlibrary.destroy",
+        "vmt_slot": -4
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207908,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5dfbeeff",
+          "native_target": 4213076,
+          "offset": 3,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4689488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "342f9000",
+          "native_target": 9449268,
+          "offset": 14,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4294720,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e500f1ff",
+          "native_target": 4345580,
+          "offset": 19,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206936,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "65f7eeff",
+          "native_target": 4212084,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4328428,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f195f1ff",
+          "native_target": 4383756,
+          "offset": 39,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4670818,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5328422,
+          "offset": 46,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207884,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "16fbeeff",
+          "native_target": 4213052,
+          "offset": 50,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 57,
+      "source": {
+        "declaration": "destructor TGLSoundLibrary.Destroy;",
+        "end_line": 825,
+        "file": "GLSound.pas",
+        "first_line": 816,
+        "map_lines": [
+          817,
+          818,
+          819,
+          820,
+          821
+        ],
+        "parent": null,
+        "path": "pascal-glscene-sound-159/GLSound.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLSound.TGLSoundLibrary.Destroy",
+      "va": 5328368
+    },
+    {
+      "bindings": {
+        "4291560": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Classes.RegisterClass"
+          ],
+          "symbols": [
+            "Classes.RegisterClass"
+          ]
+        },
+        "4362120": {
+          "callers": [
+            4362152,
+            5320612
+          ],
+          "kind": "paired_direct_sound_calls",
+          "offset": 19,
+          "role": "get typed sound file formats list"
+        },
+        "4363760": {
+          "callers": [
+            4362152,
+            5320612
+          ],
+          "kind": "paired_direct_sound_calls",
+          "offset": 28,
+          "role": "insert typed audio format"
+        }
+      },
+      "code": "5356578bd98bfa8bf08bc3e830ecfeff6a0053e8c8ffffff8bcf8bd6e8270600005f5e5bc3",
+      "compiled_sha256": "f8803c69fed28f2b2f756ccf3a1b4147addaaa96fc2bb68a889a1604214d1e09",
+      "compiled_va": 4362152,
+      "graph": {
+        "end": 4362189,
+        "entry": 4362152,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4291560,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4362120,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4363760,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4362192
+      },
+      "indexed_bytes": 37,
+      "native": "5356578bd98bfa8bf08bc3e8c412f1ff6a0053e8c8ffffff8bcf8bd6e8a30700005f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5320649,
+          "start": 5320612
+        }
+      ],
+      "native_graph": {
+        "end": 5320649,
+        "entry": 5320612,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4342392,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 5320580,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 5322600,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5320680
+      },
+      "native_sha256": "1c1e09f04034cea46d7670eda9ba0b1c0dbf6c5cb909cfb9823c547ca546aca0",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "calls": [
+          {
+            "class_vmt": [
+              4361600,
+              5319724
+            ],
+            "extension": "wav",
+            "offset": 25
+          },
+          {
+            "class_vmt": [
+              4361816,
+              5319992
+            ],
+            "extension": "mp3",
+            "offset": 46
+          }
+        ],
+        "entry": 5320612,
+        "kind": "OSW_sound_registration_initializer",
+        "native_anchor": 5323000
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4291560,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c412f1ff",
+          "native_target": 4342392,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4362120,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c8ffffff",
+          "native_target": 5320580,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4363760,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a3070000",
+          "native_target": 5322600,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 37,
+      "source": {
+        "declaration": "procedure RegisterSoundFileFormat(const AExtension, ADescription: String; AClass: TGLSoundFileClass);",
+        "end_line": 235,
+        "file": "GLSoundFileObjects.pas",
+        "first_line": 227,
+        "map_lines": [
+          228,
+          229,
+          230,
+          231
+        ],
+        "parent": null,
+        "path": "pascal-glscene-sound-159/GLSoundFileObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.RegisterSoundFileFormat",
+      "va": 5320612
+    },
+    {
+      "bindings": {
+        "4206888": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.TObject.Create"
+          ]
+        },
+        "4362004": {
+          "chain": [
+            [
+              "TOSWSoundFileFormatsList",
+              16
+            ],
+            [
+              "TList",
+              16
+            ],
+            [
+              "TObject",
+              4
+            ]
+          ],
+          "compiled_vmt": 4362080,
+          "kind": "typed_formats_list_class_reference",
+          "native_vmt": 5320536
+        },
+        "4688204": {
+          "constructors": [
+            4362080,
+            5320536
+          ],
+          "kind": "guarded_audio_format_list_cell",
+          "operands": [
+            2,
+            22,
+            27
+          ]
+        }
+      },
+      "code": "833d4c894700007511b201a1148f4200e88ba1fdffa34c894700a14c894700c3",
+      "compiled_sha256": "ba96aa30e8f84db8c7eb41a6f858d885465fdb0ac895bed72fa124c92f3b9a64",
+      "compiled_va": 4362120,
+      "graph": {
+        "end": 4362152,
+        "entry": 4362120,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 4688204,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 4362146,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 12,
+            "read_width": 4,
+            "relative": false,
+            "target": 4362004,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206888,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 4,
+            "relative": false,
+            "target": 4688204,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 27,
+            "read_width": 4,
+            "relative": false,
+            "target": 4688204,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4362152
+      },
+      "indexed_bytes": 32,
+      "native": "833d2c2f9000007511b201a10c2f5100e8ab15efffa32c2f9000a12c2f9000c3",
+      "native_chunks": [
+        {
+          "end": 5320612,
+          "start": 5320580
+        }
+      ],
+      "native_graph": {
+        "end": 5320612,
+        "entry": 5320580,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 2,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449260,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 8,
+            "read_width": 0,
+            "relative": true,
+            "target": 5320606,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 12,
+            "read_width": 4,
+            "relative": false,
+            "target": 5320460,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212036,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449260,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 27,
+            "read_width": 4,
+            "relative": false,
+            "target": 9449260,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5320612
+      },
+      "native_sha256": "07125d6c97cb15feaaac8c3fae95500ee7053ddd420a8cc4d21fa5ea8f9a7336",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "caller": 5320612,
+        "entry": 5320580,
+        "kind": "paired_audio_registration_result",
+        "offset": 19
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4688204,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "2c2f9000",
+          "native_target": 9449260,
+          "offset": 2,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4362146,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "11",
+          "native_target": 5320606,
+          "offset": 8,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4362004,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "0c2f5100",
+          "native_target": 5320460,
+          "offset": 12,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ab15efff",
+          "native_target": 4212036,
+          "offset": 17,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4688204,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "2c2f9000",
+          "native_target": 9449260,
+          "offset": 22,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4688204,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "2c2f9000",
+          "native_target": 9449260,
+          "offset": 27,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 32,
+      "source": {
+        "declaration": "function GetGLSoundFileFormats : TGLSoundFileFormatsList;",
+        "end_line": 227,
+        "file": "GLSoundFileObjects.pas",
+        "first_line": 218,
+        "map_lines": [
+          220,
+          221,
+          222,
+          223
+        ],
+        "parent": null,
+        "path": "pascal-glscene-sound-159/GLSoundFileObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLSoundFileObjects.GetGLSoundFileFormats",
+      "va": 5320580
+    }
+  ],
+  "indexed_bytes": 341,
+  "module": "glscene-osw-sound-registration-20261121",
+  "outside_index_bytes": 16,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.inc": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas": "726d44610d75ac3ffba002993bc6c9fe3ee649bb291c271d37c6f4363f0a0e36",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryCatalogProbe.dpr": "16037fc9be9008f2a872c11a3a0af7fe952c37dee7e35b7ab11c38c4b4c6fcb0",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0",
+    "pascal-glscene-sound-159/GLCadencer.pas": "97e80bc2acbd4bc785d7078cc5fac6c944bfc8f3a627a942af0b50debb00da90",
+    "pascal-glscene-sound-159/GLSound.pas": "4bfb957ecff156783c52404117ba5d4dce529e344d6a924390894ca621102a4e",
+    "pascal-glscene-sound-159/GLSoundFileObjects.pas": "5bbcd7d7e4510d26157c0dfc08fc750e56fd7609ab6fbc821ea7c73deda2e960",
+    "pascal-glscene-sound-159/SoundProbe159.dpr": "84c070cf01ee7fc40548968adbc3efbcf0275d491e3d5d594afba26dec1323b1"
+  }
+}
