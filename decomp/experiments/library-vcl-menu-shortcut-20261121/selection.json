@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          2578,
+          2682,
+          "function TMenu.IsShortCut(var Message: TWMKey): Boolean;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TMenu",
+        "compiled_class": "TMenu",
+        "native_sha256": "e8bd5c38ee14a2ce96488a88431c7c1eebe6e7d188d647af96194c98a36f4b35",
+        "slot": -17,
+        "style": "dmt",
+        "vmt": 4719192,
+        "width": 88
+      },
+      "free_operand_observations": 5,
+      "native_name": "Menus.TMenu.IsShortCut",
+      "native_upper": 4738200,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "015b8be55dc3",
+        "frames": 2,
+        "size": 284
+      },
+      "size": 284,
+      "source": "pascal-fast-vcl-117/Menus.pas",
+      "symbol": "menus.tmenu.isshortcut",
+      "va": 4737916
+    }
+  ],
+  "carrier": "fast-vcl-117",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "menu_doclick": true,
+  "module": "library-vcl-menu-shortcut-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-vcl-menu-shortcut-20261121/proof.json",
+  "shortcut_stack": true
+}
