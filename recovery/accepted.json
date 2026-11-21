@@ -241,6 +241,7 @@
     "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json": "decomp/experiments/library-case-fast-vcl-109-20261121/verify.py",
     "decomp/experiments/library-case-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-case-fast-vcl-120-20261121/verify.py",
     "decomp/experiments/library-combo-guid-20261121/proof.json": "decomp/experiments/library-combo-guid-20261121/verify.py",
+    "decomp/experiments/library-delphi-web-actions-20261121/proof.json": "decomp/experiments/library-delphi-web-actions-20261121/verify.py",
     "decomp/experiments/library-dialog-tables-20261121/proof.json": "decomp/experiments/library-dialog-tables-20261121/verify.py",
     "decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/proof.json": "decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/verify.py",
     "decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/verify.py",
@@ -992,6 +993,7 @@
     "decomp/experiments/library-case-fast-vcl-109-20261121/proof.json",
     "decomp/experiments/library-case-fast-vcl-120-20261121/proof.json",
     "decomp/experiments/library-combo-guid-20261121/proof.json",
+    "decomp/experiments/library-delphi-web-actions-20261121/proof.json",
     "decomp/experiments/library-dialog-tables-20261121/proof.json",
     "decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/proof.json",
     "decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/proof.json",
@@ -42587,6 +42589,25 @@
         ]
       ],
       "va": 4645340
+    },
+    {
+      "indexed_ranges": [
+        [
+          4645652,
+          4645709
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-web-actions-20261121/proof.json",
+        "recovered/project.json:set739"
+      ],
+      "ranges": [
+        [
+          4645652,
+          4645709
+        ]
+      ],
+      "va": 4645652
     },
     {
       "indexed_ranges": [
@@ -88947,6 +88968,63 @@
     {
       "indexed_ranges": [
         [
+          5497876,
+          5497935
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-web-actions-20261121/proof.json",
+        "recovered/project.json:set739"
+      ],
+      "ranges": [
+        [
+          5497876,
+          5497935
+        ]
+      ],
+      "va": 5497876
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498028,
+          5498085
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-web-actions-20261121/proof.json",
+        "recovered/project.json:set739"
+      ],
+      "ranges": [
+        [
+          5498028,
+          5498085
+        ]
+      ],
+      "va": 5498028
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498108,
+          5498191
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-web-actions-20261121/proof.json",
+        "recovered/project.json:set739"
+      ],
+      "ranges": [
+        [
+          5498108,
+          5498191
+        ]
+      ],
+      "va": 5498108
+    },
+    {
+      "indexed_ranges": [
+        [
           5498192,
           5498199
         ]
@@ -99402,6 +99480,25 @@
         ]
       ],
       "va": 5904108
+    },
+    {
+      "indexed_ranges": [
+        [
+          5910320,
+          5910334
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-delphi-web-actions-20261121/proof.json",
+        "recovered/project.json:set739"
+      ],
+      "ranges": [
+        [
+          5910320,
+          5910334
+        ]
+      ],
+      "va": 5910320
     },
     {
       "indexed_ranges": [
@@ -254121,11 +254218,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.78305638019817,
-    "full_proved_bytes": 1416753,
-    "indexed_bytes": 1252346,
+    "byte_percentage": 41.79206461372361,
+    "full_proved_bytes": 1417023,
+    "indexed_bytes": 1252616,
     "outside_index_bytes": 164407,
-    "unique_bodies": 13743,
-    "unique_indexed_bodies": 12058
+    "unique_bodies": 13748,
+    "unique_indexed_bodies": 12063
   }
 }
