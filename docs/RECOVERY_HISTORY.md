@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Поле редактора, градиенты и выделение слов SynEdit. Прирост 3 821 байт. [Доказательства](../decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/README.md).
+
 21 ноября 2026, локально. Глифы кнопок и прозрачное копирование VCL. Прирост 2 153 байт. [Доказательства](../decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/README.md).
 
 21 ноября 2026, локально. Отрисовка bitmap, оконные сообщения и завершение Delphi finally. Прирост 2 856 байт. [Доказательства](../decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/README.md).

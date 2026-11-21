@@ -99,6 +99,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json": "decomp/experiments/delphi-synedit-construction-and-input-20261121/verify.py",
+    "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json": "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json": "decomp/experiments/delphi-synedit-insertion-closure-20261121/verify.py",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
@@ -771,6 +772,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json",
+    "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
@@ -233662,6 +233664,25 @@
     {
       "indexed_ranges": [
         [
+          9057272,
+          9057793
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9057272,
+          9057793
+        ]
+      ],
+      "va": 9057272
+    },
+    {
+      "indexed_ranges": [
+        [
           9060496,
           9060563
         ]
@@ -237262,6 +237283,39 @@
     {
       "indexed_ranges": [
         [
+          9099896,
+          9100278
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9099896,
+          9100278
+        ]
+      ],
+      "va": 9099896
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9100312,
+          9102379
+        ]
+      ],
+      "va": 9100312
+    },
+    {
+      "indexed_ranges": [
+        [
           9102408,
           9102506
         ]
@@ -238507,6 +238561,44 @@
       "va": 9122420
     },
     {
+      "indexed_ranges": [
+        [
+          9122512,
+          9122891
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9122512,
+          9122904
+        ]
+      ],
+      "va": 9122512
+    },
+    {
+      "indexed_ranges": [
+        [
+          9122936,
+          9123253
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9122936,
+          9123267
+        ]
+      ],
+      "va": 9122936
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-edit-actions-and-key-filer-20261120/proof.json",
@@ -239749,6 +239841,29 @@
         ]
       ],
       "va": 9148864
+    },
+    {
+      "indexed_ranges": [
+        [
+          9149224,
+          9149323
+        ],
+        [
+          9149330,
+          9149352
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
+        "recovered/project.json:set682"
+      ],
+      "ranges": [
+        [
+          9149224,
+          9149352
+        ]
+      ],
+      "va": 9149224
     },
     {
       "indexed_ranges": [
@@ -254040,11 +254155,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.93743081176195,
-    "full_proved_bytes": 1415337,
-    "indexed_bytes": 1256973,
-    "outside_index_bytes": 158364,
-    "unique_bodies": 13741,
-    "unique_indexed_bodies": 12083
+    "byte_percentage": 41.994816595701806,
+    "full_proved_bytes": 1419158,
+    "indexed_bytes": 1258693,
+    "outside_index_bytes": 160465,
+    "unique_bodies": 13747,
+    "unique_indexed_bodies": 12088
   }
 }
