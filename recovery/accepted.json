@@ -93,6 +93,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json": "decomp/experiments/delphi-synedit-construction-and-input-20261121/verify.py",
+    "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
@@ -754,6 +755,7 @@
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
     "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json",
+    "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
@@ -232332,6 +232334,20 @@
       "va": 9052780
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9053092,
+          9053273
+        ]
+      ],
+      "va": 9053092
+    },
+    {
       "indexed_ranges": [
         [
           9053344,
@@ -232452,6 +232468,39 @@
         ]
       ],
       "va": 9054192
+    },
+    {
+      "indexed_ranges": [
+        [
+          9054196,
+          9054364
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9054196,
+          9054410
+        ]
+      ],
+      "va": 9054196
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9054412,
+          9054628
+        ]
+      ],
+      "va": 9054412
     },
     {
       "indexed_ranges": [
@@ -236717,6 +236766,20 @@
       "va": 9099008
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9099296,
+          9099471
+        ]
+      ],
+      "va": 9099296
+    },
+    {
       "indexed_ranges": [
         [
           9099472,
@@ -236886,6 +236949,58 @@
         ]
       ],
       "va": 9104992
+    },
+    {
+      "indexed_ranges": [
+        [
+          9105088,
+          9105477
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9105088,
+          9105477
+        ]
+      ],
+      "va": 9105088
+    },
+    {
+      "indexed_ranges": [
+        [
+          9105480,
+          9107686
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9105480,
+          9107700
+        ]
+      ],
+      "va": 9105480
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9107716,
+          9108451
+        ]
+      ],
+      "va": 9107716
     },
     {
       "indexed_ranges": [
@@ -238560,6 +238675,20 @@
       "va": 9143372
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9143384,
+          9143390
+        ]
+      ],
+      "va": 9143384
+    },
+    {
       "indexed_ranges": [
         [
           9143452,
@@ -238762,6 +238891,20 @@
         ]
       ],
       "va": 9144708
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9144796,
+          9144802
+        ]
+      ],
+      "va": 9144796
     },
     {
       "indexed_ranges": [
@@ -240116,6 +240259,20 @@
       "va": 9162536
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9162548,
+          9162560
+        ]
+      ],
+      "va": 9162548
+    },
+    {
       "indexed_ranges": [
         [
           9162660,
@@ -240227,6 +240384,44 @@
         ]
       ],
       "va": 9162916
+    },
+    {
+      "indexed_ranges": [
+        [
+          9162996,
+          9163014
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9162996,
+          9163014
+        ]
+      ],
+      "va": 9162996
+    },
+    {
+      "indexed_ranges": [
+        [
+          9163016,
+          9163112
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          9163016,
+          9163112
+        ]
+      ],
+      "va": 9163016
     },
     {
       "indexed_ranges": [
@@ -253070,11 +253265,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.50960644695919,
-    "full_proved_bytes": 1396207,
-    "indexed_bytes": 1244150,
-    "outside_index_bytes": 152057,
-    "unique_bodies": 13688,
-    "unique_indexed_bodies": 12053
+    "byte_percentage": 41.60559417974696,
+    "full_proved_bytes": 1400475,
+    "indexed_bytes": 1247027,
+    "outside_index_bytes": 153448,
+    "unique_bodies": 13700,
+    "unique_indexed_bodies": 12058
   }
 }

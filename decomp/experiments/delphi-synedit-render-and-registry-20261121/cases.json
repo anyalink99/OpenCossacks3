@@ -1,0 +1,494 @@
+{
+  "base": "3fae6d27f31b2e4e649c814716e9b8621de7e423",
+  "carriers": {
+    "pascal-synedit79": {
+      "address_witnesses": [
+        {
+          "compiled": 4386232,
+          "native": 4496888,
+          "witness": {
+            "kind": "paired_registry_vmt",
+            "symbol": "TBetterRegistry",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4386488,
+          "native": 4497144,
+          "witness": {
+            "kind": "accepted_registry_constructor_abi",
+            "symbol": "Registry.TRegistry.Create",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4557676,
+          "native": 9052780,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "632af63de170c91f73a449eff34dfcf49d4fde63aee2fc34da34254d91b722b1",
+            "size": 241,
+            "symbol": "SynEditHighlighter.TSynHighlighterAttributes.LoadFromRegistry",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4557988,
+          "native": 9053092,
+          "witness": {
+            "kind": "paired_scoped_editor_call",
+            "offset": 128,
+            "parent": 9054412,
+            "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SaveToRegistry",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4595180,
+          "native": 9090284,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "45aa48f4b71024896a3de160a4572e7deea6ba0f876bf7feb5265498a3f53413",
+            "size": 94,
+            "symbol": "SynEdit.TCustomSynEdit.PixelsToRowColumn",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4665476,
+          "native": 9163016,
+          "witness": {
+            "kind": "paired_scoped_editor_call",
+            "offset": 83,
+            "parent": 9099296,
+            "symbol": "SynEdit.TSynEditMarkList.GetMarksForLine",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4607280,
+          "native": 9102384,
+          "witness": {
+            "kind": "paired_renderer_record_rtti",
+            "record_size": 28,
+            "symbol": "TokenAccu",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4213020,
+          "native": 4219220,
+          "witness": {
+            "kind": "retained_renderer_record_init",
+            "symbol": "System.@InitializeRecord",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4613356,
+          "native": 9108460,
+          "witness": {
+            "kind": "typed_editor_glyph",
+            "symbol": "SynTabGlyph",
+            "width": 2
+          }
+        },
+        {
+          "compiled": 4607304,
+          "native": 9102408,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "b9922e90c07859fc9b12b7c91569e6e6486fc393af62b02ba00117f4c7513625",
+            "size": 98,
+            "symbol": "SynEdit.colEditorBG",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4607404,
+          "native": 9102508,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "0a1c4fde77dc50d6a1a0ddc36393ce40385e68b0713b9bf987d9f63cf1a6b0be",
+            "size": 457,
+            "symbol": "SynEdit.ComputeSelectionInfo",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4610376,
+          "native": 9105480,
+          "witness": {
+            "kind": "paired_scoped_editor_call",
+            "offset": 477,
+            "parent": 9107716,
+            "symbol": "SynEdit.PaintLines",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4600772,
+          "native": 9095876,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "b1701a694a14997bb19ccda206d1d248368eafafbf3edbe49fef066d91a96864",
+            "size": 12,
+            "symbol": "SynEdit.TCustomSynEdit.InvalidateGutter",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4649472,
+          "native": 9146304,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "f395a350fba0187fb41839dde546cf9e0d1d1f588ea90dae0b7ebaa4f7217495",
+            "size": 83,
+            "symbol": "SynEdit.TCustomSynEdit.MBCSGetSelRangeInLineWhenColumnSelectionMode",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4612604,
+          "native": 9107708,
+          "witness": {
+            "kind": "typed_editor_glyph",
+            "symbol": "SynLineBreakGlyph",
+            "width": 2
+          }
+        },
+        {
+          "compiled": 4607864,
+          "native": 9102968,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "9dccc489c1bc60751bea504467c90e6b549eaeeebc323bc440d17fa445fc5cb9",
+            "size": 130,
+            "symbol": "SynEdit.SetDrawingColors",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4608028,
+          "native": 9103132,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "f86c9c4258022afc88a454bea47819b121679ac9a1d646362bfc960eb13340f5",
+            "size": 748,
+            "symbol": "SynEdit.PaintToken",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4573552,
+          "native": 9068656,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "88906689efdd509f810f3f51584cec03e22f57a3ddd31f217ab9162df763c52b",
+            "size": 23,
+            "symbol": "SynEditTextBuffer.TSynEditStringList.GetRange",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4609984,
+          "native": 9105088,
+          "witness": {
+            "kind": "paired_scoped_editor_call",
+            "offset": 1681,
+            "parent": 9105480,
+            "symbol": "SynEdit.AddHighlightToken",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4612608,
+          "native": 9107712,
+          "witness": {
+            "kind": "paired_empty_font_style_set",
+            "symbol": "TFontStyles",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4608912,
+          "native": 9104016,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "131ce4fafae82076bb872411b46a9711504410d2832a4fb5856838158b0e824b",
+            "size": 972,
+            "symbol": "SynEdit.PaintHighlightToken",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4558180,
+          "native": 9053284,
+          "witness": {
+            "kind": "typed_registry_key_literal",
+            "symbol": "Background",
+            "width": 11
+          }
+        },
+        {
+          "compiled": 4558200,
+          "native": 9053304,
+          "witness": {
+            "kind": "typed_registry_key_literal",
+            "symbol": "Foreground",
+            "width": 11
+          }
+        },
+        {
+          "compiled": 4558240,
+          "native": 9053344,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "697e2051e655ac7c3a1934f482ecad77c4f1a49c39527e09fd1447af1c6e2dc0",
+            "size": 45,
+            "symbol": "SynEditHighlighter.TSynHighlighterAttributes.GetStyleFromInt",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4558220,
+          "native": 9053324,
+          "witness": {
+            "kind": "typed_registry_key_literal",
+            "symbol": "Style",
+            "width": 6
+          }
+        },
+        {
+          "compiled": 4558236,
+          "native": 9053340,
+          "witness": {
+            "kind": "typed_registry_key_literal",
+            "symbol": "\\",
+            "width": 2
+          }
+        },
+        {
+          "compiled": 4665456,
+          "native": 9162996,
+          "witness": {
+            "kind": "paired_mark_list_getter",
+            "symbol": "SynEdit.TSynEditMarkList.Get",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4609888,
+          "native": 9104992,
+          "witness": {
+            "kind": "accepted_exact_editor_alias",
+            "native_sha256": "b85dc57bd51856b559654e35a414bbbbd464f40cad3a7b22f84a57f1aad549ce",
+            "size": 95,
+            "symbol": "SynEdit.TokenIsSpaces",
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/synedit-78/proof.json",
+        "decomp/experiments/ui-synedit-20261116c/proof.json",
+        "decomp/experiments/synedit79-restored-20261120/proof.json",
+        "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json",
+        "decomp/experiments/synedit-editing-20261115/proof.json",
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "decomp/experiments/fast-synedit-126/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "1bb036209c4f531f47e77618d91a343597396d7135a88ff29e6b17197c03812a",
+          "names": [
+            "synedithighlighter.tsyncustomhighlighter.loadfromregistry"
+          ],
+          "native_sha256": "d1b304c1c17218983bf19d52bd6c612580c080825b885bbe6b5288f6403cfda1",
+          "native_top": 9054412,
+          "size": 214,
+          "va": 9054196
+        },
+        {
+          "compiled_sha256": "8cd2766652e1a0f4f627b0625cb6a48a03fdf892a5407752fe8103f5f9d818db",
+          "names": [
+            "synedithighlighter.tsyncustomhighlighter.savetoregistry"
+          ],
+          "native_sha256": "2b7453bf855d9b7a38c1804b20df6fd40648aa1ce06c9f7b8249194f4371da36",
+          "native_top": 9054628,
+          "size": 216,
+          "va": 9054412
+        },
+        {
+          "compiled_sha256": "f14c5a47be875de3efadbf3ff813b106fddddfc63415de874049284f9bb6d824",
+          "names": [
+            "synedit.tcustomsynedit.doongutterclick"
+          ],
+          "native_sha256": "adbc292b25503e5213ec2548db2846bb76c48003ef15b4a4e1420a125e856965",
+          "native_top": 9099472,
+          "size": 175,
+          "va": 9099296
+        },
+        {
+          "compiled_sha256": "f758cc007c6c13e19b0e524dada541588352604038c972502ee035fc6629ae49",
+          "names": [
+            "synedit.tcustomsynedit.painttextlines"
+          ],
+          "native_sha256": "eea37a208dc5c6cf9c196474e4038a8066e3d5259bd2f54e9a917bf158c72331",
+          "native_top": 9108464,
+          "size": 735,
+          "va": 9107716
+        },
+        {
+          "compiled_sha256": "795a13d8017f0eb769009a7ca87697bc31ac0c83f54e3f6bda200da71b0dc6b3",
+          "names": [
+            "synedit.tcustomsynedit.selectedcolorschanged"
+          ],
+          "native_sha256": "7a514e3f170b0ff3de31df16cbfe668cea0a65febcb80531b8e5962601054a1c",
+          "native_top": 9144804,
+          "size": 6,
+          "va": 9144796
+        },
+        {
+          "compiled_sha256": "7f979a2f5910552b9e55207be75e16d2e3ef1b3dd959669d0098136bf3ba1a6f",
+          "names": [
+            "synedit.tcustomsynedit.wordwrapglyphchange"
+          ],
+          "native_sha256": "1dda35baea79b45afc6f42a2788cf51ae290f86e9b516fd8b1fee144f95d8ba9",
+          "native_top": 9162560,
+          "size": 12,
+          "va": 9162548
+        },
+        {
+          "compiled_sha256": "7a01f8bae3cd2d2881ff622bc7a73b79e80c5ee5acf2da5a83a312b7b78cecdb",
+          "names": [
+            "synedit.tcustomsynedit.marklistchange"
+          ],
+          "native_sha256": "8450cda814bffa9475a1e922fd9b3f0d4e066e2851fe065018d2b285867efa49",
+          "native_top": 9143392,
+          "size": 6,
+          "va": 9143384
+        },
+        {
+          "compiled_sha256": "46df04adc9b0dbf1e18ec77598b92fa7379a3c7b24160dcbf0b4a90d6b335431",
+          "names": [
+            "synedit.paintlines"
+          ],
+          "native_sha256": "388cb958c32546fa26b1fc0da2378ea143c6765a52cb2b1e7aad06ceb73cb5f5",
+          "native_top": 9107716,
+          "size": 2220,
+          "va": 9105480
+        },
+        {
+          "compiled_sha256": "4b2170ad1a7804edbe18be319fcdec5133a9673f0a2baf17d2f338f97302330b",
+          "names": [
+            "synedithighlighter.tsynhighlighterattributes.savetoregistry"
+          ],
+          "native_sha256": "b3a6c8aa419bf4ca50cb6260c0b84ff837e2a6c3aee48030bfad57d342e26701",
+          "native_top": 9053344,
+          "size": 181,
+          "va": 9053092
+        },
+        {
+          "compiled_sha256": "2e8196d1ebf3a21efa425a7d0cd11a74422e3264a46f29ca6bd5fa8e2331e690",
+          "names": [
+            "synedit.tsyneditmarklist.getmarksforline"
+          ],
+          "native_sha256": "272fac7ff3ddbea707e2787f28306b8ade3d6ac48ccd4ae1c0b5f94f1ce9405a",
+          "native_top": 9163112,
+          "size": 96,
+          "va": 9163016
+        },
+        {
+          "compiled_sha256": "923338fa4b30d8518fff5d73635fd6bd70dc86640cec6ca3250b00a9f9e6fb62",
+          "names": [
+            "synedit.addhighlighttoken"
+          ],
+          "native_sha256": "77d09604992ecc60cca39dc1b578e68b41a3942362dab58b6cf1044b5b051282",
+          "native_top": 9105480,
+          "size": 389,
+          "va": 9105088
+        },
+        {
+          "compiled_sha256": "d18b6f32d7a5e9b293fbec38acb50474e6029778e325e81afef7794c197de174",
+          "names": [
+            "synedit.tsyneditmarklist.get"
+          ],
+          "native_sha256": "9f956bd0215c6facd3e87a9ebca6da82ff89cb42ea87c7d2cd79f4cf974f76bb",
+          "native_top": 9163016,
+          "size": 18,
+          "va": 9162996
+        }
+      ],
+      "folder": "srender",
+      "producer": {
+        ".dll": "7b73b664f0f570fb68f5bff51a58887f1e31911deae7190df3bd2d89a89de759",
+        ".map": "ce2f7b067e5c3553c6aa9fd7455c5b9a770bd26e52638817d297ec30f8697cdf"
+      },
+      "seed": "synedit79-restored-20261120",
+      "serial": 1,
+      "units": [
+        "synedit",
+        "synedithighlighter",
+        "syneditkeycmds",
+        "syneditmiscclasses",
+        "syneditsearch",
+        "synedittextbuffer",
+        "synhighlighterpas"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "ace0855cef19dc99f28b6c38fa4d6a69126d600c2e8c6d3a369ac2072884373d",
+  "manifest_sha256": "c12fd0c59a7e615e2ac526cf800b3cfcc3967a25af653891b8d3277dd9f1330f",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}
