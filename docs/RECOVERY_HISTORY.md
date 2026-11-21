@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, экспериментальный клон. Цель прямого вызова из именованной VarIsArray установила владельца 67 байт приватной GetVarDataArrayInfo. [Доказательства](../decomp/experiments/variants-array-info-owner-20261121/README.md).
+
 21 ноября 2026, локально. Delphi socket status and error callback. Прирост 183 байт. [Доказательства](../decomp/experiments/delphi-socket-error-callback-20261121/README.md).
 
 21 ноября 2026, локально. Delphi thread entry and cleanup. Прирост 165 байт. [Доказательства](../decomp/experiments/delphi-thread-entry-20261121/README.md).

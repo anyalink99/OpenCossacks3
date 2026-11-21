@@ -1,0 +1,73 @@
+{
+  "sha256": "498490c918c1857077b30ba070201a1952b6af4c3302f185f92944bfc5a23794",
+  "exe": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "carriers": 39,
+  "ready": 0,
+  "rows": 804,
+  "distinct_va": 148,
+  "groups": {
+    "asm_or_external": {
+      "rows": 101,
+      "distinct_va": 15
+    },
+    "cfg": {
+      "rows": 428,
+      "distinct_va": 57
+    },
+    "operand_conflict": {
+      "rows": 15,
+      "distinct_va": 3
+    },
+    "size_or_overlapping_owner": {
+      "rows": 75,
+      "distinct_va": 8
+    },
+    "source_declaration": {
+      "rows": 154,
+      "distinct_va": 39
+    },
+    "unproved_native_identity_or_extent": {
+      "rows": 31,
+      "distinct_va": 27
+    }
+  },
+  "multiple_groups": {
+    "0x420ef0": [
+      "asm_or_external",
+      "cfg"
+    ]
+  },
+  "reasons": {
+    "Conflicting or repeated operand identity": 15,
+    "Implementation includes ASM or external code": 101,
+    "Independent native entry and complete owned interval required": 31,
+    "MAP does not identify one full declaration and lexical parent": 154,
+    "Native size or ownership differs": 75,
+    "compiled_cfg_gap_or_overlapping_instructions": 1,
+    "graph_conditional_edge_leaves_function": 10,
+    "graph_indirect_control_flow": 31,
+    "graph_instruction_not_supported": 34,
+    "graph_segment_or_seh_reference": 352
+  },
+  "synedit_destructor_possible_entries": 20,
+  "no_missing_operands": [
+    {
+      "va": 4299836,
+      "symbol": "c3stockvariants.increment",
+      "compiled": 4269892,
+      "size": 91
+    },
+    {
+      "va": 4299836,
+      "symbol": "c3stockvariants.increment",
+      "compiled": 4270564,
+      "size": 91
+    },
+    {
+      "va": 4326536,
+      "symbol": "c3stockvariants.getvardataarrayinfo",
+      "compiled": 4290504,
+      "size": 67
+    }
+  ]
+}
