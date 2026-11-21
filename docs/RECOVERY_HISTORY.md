@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Перетаскивание и выход из undo-блока SynEdit. Прирост 954 байт. [Доказательства](../decomp/experiments/delphi-synedit-drag-and-undo-20261121/README.md).
+
 21 ноября 2026, локально. Поле редактора, градиенты и выделение слов SynEdit. Прирост 3 821 байт. [Доказательства](../decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/README.md).
 
 21 ноября 2026, локально. Глифы кнопок и прозрачное копирование VCL. Прирост 2 153 байт. [Доказательства](../decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/README.md).
