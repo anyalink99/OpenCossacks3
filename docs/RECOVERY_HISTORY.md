@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 1284 уникальных байтов. [library-dispatch-case-fast-vcl-120-20261121](../decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/README.md), [library-dispatch-case-fast-script-98ab-20261121](../decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 327 уникальных байтов. [library-dock-nested-20261121](../decomp/experiments/library-dock-nested-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 6 тел и 2128 уникальных байтов. [library-registry-dependencies-20261121](../decomp/experiments/library-registry-dependencies-20261121/README.md), [library-case-fast-vcl-109-20261121](../decomp/experiments/library-case-fast-vcl-109-20261121/README.md), [library-case-fast-vcl-120-20261121](../decomp/experiments/library-case-fast-vcl-120-20261121/README.md).

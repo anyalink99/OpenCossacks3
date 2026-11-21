@@ -1,0 +1,37 @@
+{
+  "candidates": [
+    {
+      "cfg": "d7-guarded-dense-case-finally-v1",
+      "declarations": [
+        [
+          230,
+          276,
+          "function TIdStack.WSTranslateSocketErrorMsg(const AErr: integer): string;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TIdStack",
+        "compiled_class": "TIdStack",
+        "native_sha256": "43a408e3eab4d2de9382d894e63d627f5191cab12b3acb32e46a3e28dcf42a88",
+        "slot": 104,
+        "style": "vmt",
+        "vmt": 5959156,
+        "width": 16
+      },
+      "free_operand_observations": 78,
+      "native_name": "IdStack.sub_005AF184",
+      "native_upper": 5961100,
+      "ordinal": 0,
+      "size": 1031,
+      "source": "pascal-fast-script-98ab/IdStack.pas",
+      "symbol": "idstack.tidstack.wstranslatesocketerrormsg",
+      "va": 5960068
+    }
+  ],
+  "carrier": "fast-script-98ab",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-dispatch-case-fast-script-98ab-20261121",
+  "receipt": "decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/proof.json",
+  "resource_only": true
+}

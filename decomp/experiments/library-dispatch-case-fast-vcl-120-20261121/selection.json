@@ -1,0 +1,36 @@
+{
+  "candidates": [
+    {
+      "cfg": "d7-guarded-dense-case-v1",
+      "declarations": [
+        [
+          1833,
+          1858,
+          "procedure TCustomSocket.Event(Socket: TCustomWinSocket;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomSocket",
+        "compiled_class": "TCustomSocket",
+        "native_sha256": "279e4d0c520293073f552f8d67d0ab7ac8708879724ecc2ff4c02a1744772ee5",
+        "slot": 48,
+        "style": "vmt",
+        "vmt": 5940908,
+        "width": 144
+      },
+      "free_operand_observations": 0,
+      "native_name": "ScktComp.TCustomSocket.Event",
+      "native_upper": 5952360,
+      "ordinal": 0,
+      "size": 253,
+      "source": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "scktcomp.tcustomsocket.event",
+      "va": 5952104
+    }
+  ],
+  "carrier": "fast-vcl-120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-dispatch-case-fast-vcl-120-20261121",
+  "receipt": "decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/proof.json"
+}
