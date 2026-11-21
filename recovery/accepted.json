@@ -109,6 +109,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
+    "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json": "decomp/experiments/delphi-themed-menu-draw-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
@@ -790,6 +791,7 @@
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
+    "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
@@ -53078,6 +53080,52 @@
         ]
       ],
       "va": 4725748
+    },
+    {
+      "indexed_ranges": [
+        [
+          4725812,
+          4726942
+        ],
+        [
+          4726949,
+          4728127
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
+        "recovered/project.json:set699"
+      ],
+      "ranges": [
+        [
+          4725812,
+          4728140
+        ]
+      ],
+      "va": 4725812
+    },
+    {
+      "indexed_ranges": [
+        [
+          4728156,
+          4729290
+        ],
+        [
+          4729297,
+          4730503
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-themed-menu-draw-20261121/proof.json",
+        "recovered/project.json:set699"
+      ],
+      "ranges": [
+        [
+          4728156,
+          4730516
+        ]
+      ],
+      "va": 4728156
     },
     {
       "indexed_ranges": [
@@ -255444,11 +255492,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.45950799030314,
-    "full_proved_bytes": 1452640,
-    "indexed_bytes": 1272621,
-    "outside_index_bytes": 180019,
-    "unique_bodies": 13811,
-    "unique_indexed_bodies": 12129
+    "byte_percentage": 42.61458306225223,
+    "full_proved_bytes": 1457328,
+    "indexed_bytes": 1277269,
+    "outside_index_bytes": 180059,
+    "unique_bodies": 13813,
+    "unique_indexed_bodies": 12131
   }
 }

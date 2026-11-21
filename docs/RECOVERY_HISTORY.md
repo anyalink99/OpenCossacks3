@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Обе ветви отрисовки меню Delphi с темами Windows. Прирост 4 688 байт. [Доказательства](../decomp/experiments/delphi-themed-menu-draw-20261121/README.md).
+
 21 ноября 2026, локально. Файловые и оконные методы Delphi с общими привязками к данным. Прирост 5 291 байт. [Доказательства](../decomp/experiments/delphi-exception-data-bindings-20261121/README.md).
 
 21 ноября 2026, локально. Стандартные обработчики Delphi с try/except. Прирост 5 204 байт. [Доказательства](../decomp/experiments/delphi-except-multiframe-20261121/README.md).
