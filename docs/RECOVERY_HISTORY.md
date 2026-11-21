@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Вставка текста и строк с обновлением меток SynEdit. Прирост 1 876 байт. [Доказательства](../decomp/experiments/delphi-synedit-insertion-closure-20261121/README.md).
+
 21 ноября 2026, локально. Прокрутка и обновление меток SynEdit, списки сокетов Indy. Прирост 790 байт. [Доказательства](../decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/README.md).
 
 21 ноября 2026, локально. Методы меток SynEdit и широких списков TNT. Прирост 266 байт. [Доказательства](../decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/README.md).
