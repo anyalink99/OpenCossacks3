@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026, локальный `main`. GLScene native persistent collection and vector list serialization. Установлено 7 тел на 962 байт. Покрытие **1 515 387 / 5 768 048 байт всего EXE (26,272094130%)**. В ledger 14 159 тел и 1 520 209 доказанных байтов Pascal, из них 210 103 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-native-collections-20261121/README.md).
+
 21 ноября 2026, локальный `main`. GLScene scene object lifecycle, bounds and archive accessors. Установлено 15 тел на 735 байт. Покрытие **1 514 425 / 5 768 048 байт всего EXE (26,255416044%)**. В ledger 14 152 тел и 1 519 247 доказанных байтов Pascal, из них 209 767 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-scene-lifecycle-20261121/README.md).
 
 21 ноября 2026, локальный `main`. GLScene native scene object serialization and sphere geometry. Установлено 10 тел на 1 248 байт. Покрытие **1 513 690 / 5 768 048 байт всего EXE (26,242673431%)**. В ledger 14 137 тел и 1 518 512 доказанных байтов Pascal, из них 209 563 вне индекса. Пробная правка и выполнение в игре ожидаются. [Доказательства](decomp/experiments/glscene-osw-scene-objects-20261121/README.md).

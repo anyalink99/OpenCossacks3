@@ -280,6 +280,7 @@
     "decomp/experiments/glscene-osw-material-helpers-20261121/proof.json": "decomp/experiments/glscene-osw-material-helpers-20261121/verify.py",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json": "decomp/experiments/glscene-osw-method-layouts-20261121/verify.py",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-named-entrypoints-20261121/verify.py",
+    "decomp/experiments/glscene-osw-native-collections-20261121/proof.json": "decomp/experiments/glscene-osw-native-collections-20261121/verify.py",
     "decomp/experiments/glscene-osw-scene-lifecycle-20261121/proof.json": "decomp/experiments/glscene-osw-scene-lifecycle-20261121/verify.py",
     "decomp/experiments/glscene-osw-scene-objects-20261121/proof.json": "decomp/experiments/glscene-osw-scene-objects-20261121/verify.py",
     "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json": "decomp/experiments/glscene-osw-sound-registration-20261121/verify.py",
@@ -1025,6 +1026,7 @@
     "decomp/experiments/glscene-osw-material-helpers-20261121/proof.json",
     "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+    "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
     "decomp/experiments/glscene-osw-scene-lifecycle-20261121/proof.json",
     "decomp/experiments/glscene-osw-scene-objects-20261121/proof.json",
     "decomp/experiments/glscene-osw-sound-registration-20261121/proof.json",
@@ -72952,6 +72954,25 @@
     {
       "indexed_ranges": [
         [
+          4890708,
+          4890801
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
+        "recovered/project.json:set815"
+      ],
+      "ranges": [
+        [
+          4890708,
+          4890801
+        ]
+      ],
+      "va": 4890708
+    },
+    {
+      "indexed_ranges": [
+        [
           4890804,
           4890848
         ]
@@ -73156,6 +73177,25 @@
     {
       "indexed_ranges": [
         [
+          4891300,
+          4891393
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
+        "recovered/project.json:set815"
+      ],
+      "ranges": [
+        [
+          4891300,
+          4891393
+        ]
+      ],
+      "va": 4891300
+    },
+    {
+      "indexed_ranges": [
+        [
           4891592,
           4891619
         ]
@@ -73313,6 +73353,44 @@
         ]
       ],
       "va": 4892012
+    },
+    {
+      "indexed_ranges": [
+        [
+          4892056,
+          4892110
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
+        "recovered/project.json:set815"
+      ],
+      "ranges": [
+        [
+          4892056,
+          4892110
+        ]
+      ],
+      "va": 4892056
+    },
+    {
+      "indexed_ranges": [
+        [
+          4892112,
+          4892182
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
+        "recovered/project.json:set815"
+      ],
+      "ranges": [
+        [
+          4892112,
+          4892182
+        ]
+      ],
+      "va": 4892112
     },
     {
       "indexed_ranges": [
@@ -236871,6 +236949,20 @@
       "va": 9031460
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
+        "recovered/project.json:set815"
+      ],
+      "ranges": [
+        [
+          9032876,
+          9033085
+        ]
+      ],
+      "va": 9032876
+    },
+    {
       "indexed_ranges": [
         [
           9033088,
@@ -237414,6 +237506,20 @@
       "va": 9035476
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
+        "recovered/project.json:set815"
+      ],
+      "ranges": [
+        [
+          9035484,
+          9035568
+        ]
+      ],
+      "va": 9035484
+    },
+    {
       "indexed_ranges": [
         [
           9035568,
@@ -237664,6 +237770,25 @@
         ]
       ],
       "va": 9036212
+    },
+    {
+      "indexed_ranges": [
+        [
+          9036328,
+          9036644
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-native-collections-20261121/proof.json",
+        "recovered/project.json:set815"
+      ],
+      "ranges": [
+        [
+          9036328,
+          9036687
+        ]
+      ],
+      "va": 9036328
     },
     {
       "indexed_ranges": [
@@ -261524,11 +261649,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.689265321837496,
-    "full_proved_bytes": 1519247,
-    "indexed_bytes": 1309480,
-    "outside_index_bytes": 209767,
-    "unique_bodies": 14152,
-    "unique_indexed_bodies": 12323
+    "byte_percentage": 43.71015107808537,
+    "full_proved_bytes": 1520209,
+    "indexed_bytes": 1310106,
+    "outside_index_bytes": 210103,
+    "unique_bodies": 14159,
+    "unique_indexed_bodies": 12328
   }
 }
