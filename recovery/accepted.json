@@ -84,6 +84,7 @@
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json": "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
+    "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json": "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/verify.py",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json": "decomp/experiments/delphi-indy-socket-error-cases-20261121/verify.py",
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
@@ -753,6 +754,7 @@
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
+    "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
     "decomp/experiments/delphi-indy-socket-error-cases-20261121/proof.json",
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
@@ -18201,6 +18203,25 @@
         ]
       ],
       "va": 4405756
+    },
+    {
+      "indexed_ranges": [
+        [
+          4405900,
+          4406133
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
+        "recovered/project.json:set677"
+      ],
+      "ranges": [
+        [
+          4405900,
+          4406675
+        ]
+      ],
+      "va": 4405900
     },
     {
       "indexed_ranges": [
@@ -76917,6 +76938,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
+        "recovered/project.json:set674"
+      ],
+      "ranges": [
+        [
+          5058804,
+          5058918
+        ]
+      ],
+      "va": 5058804
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
         "recovered/project.json:set582"
       ],
@@ -102429,6 +102464,25 @@
         ]
       ],
       "va": 5966532
+    },
+    {
+      "indexed_ranges": [
+        [
+          5966640,
+          5966841
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
+        "recovered/project.json:set675"
+      ],
+      "ranges": [
+        [
+          5966640,
+          5966857
+        ]
+      ],
+      "va": 5966640
     },
     {
       "indexed_ranges": [
@@ -231611,6 +231665,25 @@
       "va": 9046724
     },
     {
+      "indexed_ranges": [
+        [
+          9046976,
+          9047042
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          9046976,
+          9047042
+        ]
+      ],
+      "va": 9046976
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
@@ -231846,6 +231919,25 @@
         ]
       ],
       "va": 9047692
+    },
+    {
+      "indexed_ranges": [
+        [
+          9047720,
+          9047835
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          9047720,
+          9047835
+        ]
+      ],
+      "va": 9047720
     },
     {
       "indexed_ranges": [],
@@ -240669,6 +240761,20 @@
         ]
       ],
       "va": 9162668
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-icon-font-and-indy-initializers-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          9162672,
+          9162705
+        ]
+      ],
+      "va": 9162672
     },
     {
       "indexed_ranges": [
@@ -253682,11 +253788,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.801906942945855,
-    "full_proved_bytes": 1409008,
-    "indexed_bytes": 1252911,
-    "outside_index_bytes": 156097,
-    "unique_bodies": 13723,
-    "unique_indexed_bodies": 12071
+    "byte_percentage": 41.82242569708714,
+    "full_proved_bytes": 1410328,
+    "indexed_bytes": 1253526,
+    "outside_index_bytes": 156802,
+    "unique_bodies": 13729,
+    "unique_indexed_bodies": 12075
   }
 }

@@ -1,0 +1,206 @@
+{
+  "active_intervals": [],
+  "base": "8c8c0b318c7a28b748f91481ef03450bf2103127",
+  "carriers": {
+    "pascal-fast-script-98aa": {
+      "address_witnesses": [],
+      "archives": [
+        "decomp/experiments/fast-script-98aa/proof.json"
+      ],
+      "candidates": [
+        {
+          "class_name": "TJPEGImage",
+          "extended_finally": false,
+          "names": [
+            "jpeg.tjpegimage.create"
+          ],
+          "va": 5058804
+        }
+      ],
+      "folder": "p-fast-script-98aa",
+      "producer": {
+        ".dll": "35196288643e22fe764c5daf076f7f007c2f49444d4a336761b922d7b99d8272",
+        ".map": "373786b7ea0f38bbe20648e551d93d3bf6c30bbe72f7e938802d75bc257683f5"
+      },
+      "seed": "fast-script-98aa",
+      "serial": 3,
+      "units": [
+        "jpeg"
+      ]
+    },
+    "pascal-network-indy-20261115": {
+      "address_witnesses": [],
+      "archives": [],
+      "candidates": [
+        {
+          "class_name": null,
+          "extended_finally": true,
+          "names": [
+            "idglobal.fetchcaseinsensitive"
+          ],
+          "va": 5966640
+        }
+      ],
+      "folder": "p-network-indy-20261115",
+      "producer": {
+        ".dll": "24b77ad8a2aa7635fa3c8c5f451b338975a7b77d9eb748f7a9de866063cb4375",
+        ".map": "4049bc3c6cfe78919ffcdf2a9760e1b69842f1501e1f36e5d83f61035c5e02ba"
+      },
+      "seed": "network-indy-20261115",
+      "serial": 4,
+      "units": [
+        "idglobal"
+      ]
+    },
+    "pascal-synedit79": {
+      "address_witnesses": [],
+      "archives": [
+        "decomp/experiments/synedit-78/proof.json",
+        "decomp/experiments/ui-synedit-20261116c/proof.json",
+        "decomp/experiments/synedit79-restored-20261120/proof.json"
+      ],
+      "candidates": [
+        {
+          "class_name": "TheFontStock",
+          "extended_finally": false,
+          "names": [
+            "syntextdrawer.thefontstock.create"
+          ],
+          "va": 9046976
+        },
+        {
+          "class_name": "TheTextDrawer",
+          "extended_finally": false,
+          "names": [
+            "syntextdrawer.thetextdrawer.create"
+          ],
+          "va": 9047720
+        },
+        {
+          "class_name": "TSynEditMark",
+          "extended_finally": false,
+          "names": [
+            "synedit.tsyneditmark.setimage"
+          ],
+          "va": 9162672
+        }
+      ],
+      "folder": "p-synedit79",
+      "producer": {
+        ".dll": "b2ccfae87af4973e26d3bf5e729e50561328d5f1992a9aa4539b0e71c16ef036",
+        ".map": "f9395f4999b8d63ed8ea7585c0f80b312a235897cce44fe6b9430641e8d5c6ae"
+      },
+      "seed": "synedit79-restored-20261120",
+      "serial": 2,
+      "units": [
+        "synedit",
+        "syntextdrawer"
+      ]
+    },
+    "pascal-vcl-window-graphics": {
+      "address_witnesses": [],
+      "archives": [],
+      "candidates": [
+        {
+          "class_name": null,
+          "extended_finally": true,
+          "names": [
+            "graphics.readicon"
+          ],
+          "va": 4405900
+        }
+      ],
+      "folder": "p-vcl-window-graphics",
+      "producer": {
+        ".dll": "a3e572375074b68202f71c98995dedc537942420981850c52f6521ef79d7e95d",
+        ".map": "0b396bb0865df11e236932dad74d3f20b9136d3910ee3059736924f5e2134a83"
+      },
+      "seed": "delphi-dialog-and-canvas-20261121-01",
+      "serial": 1,
+      "units": [
+        "graphics"
+      ]
+    }
+  },
+  "claim_intervals_checked": 7807,
+  "claim_scan_scope": [
+    [
+      4405900,
+      4406676
+    ],
+    [
+      9046976,
+      9047044
+    ],
+    [
+      9047720,
+      9047836
+    ],
+    [
+      9162672,
+      9162708
+    ],
+    [
+      5058804,
+      5058920
+    ],
+    [
+      5966640,
+      5966872
+    ]
+  ],
+  "claims_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "b517f8cb6feaea4ef4c427a3cc2b1ca8feb310eba2ce0aa27b0baefec62002a1",
+  "manifest_sha256": "01132b4914fcf408154ff6b46e6403f36167a445380e2482796d3f93ffdbddd0",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}
