@@ -1,0 +1,45 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          3241,
+          3380,
+          "procedure TPopupList.WndProc(var Message: TMessage);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TPopupList",
+        "compiled_class": "TPopupList",
+        "native_sha256": "4c59079c3e1222051314cb500566674df8c6d6b41843c782b48665a8eb8f4368",
+        "slot": 16,
+        "style": "vmt",
+        "vmt": 4720852,
+        "width": 20
+      },
+      "free_operand_observations": 11,
+      "native_name": "Menus.TPopupList.WndProc",
+      "native_upper": 4741892,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 6,
+        "size": 1345
+      },
+      "size": 1345,
+      "source": "pascal-fast-vcl-117/Menus.pas",
+      "symbol": "menus.tpopuplist.wndproc",
+      "va": 4740544
+    }
+  ],
+  "carrier": "fast-vcl-117",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": true,
+  "gl_aliases": true,
+  "module": "library-dispatch-finally-fast-vcl-117-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-dispatch-finally-fast-vcl-117-20261121/proof.json",
+  "resource_only": true
+}

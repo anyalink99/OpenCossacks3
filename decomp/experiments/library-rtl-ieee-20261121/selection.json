@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          1041,
+          1046,
+          "function IsNan(const AValue: Single): Boolean;"
+        ],
+        [
+          1047,
+          1052,
+          "function IsNan(const AValue: Double): Boolean;"
+        ],
+        [
+          1053,
+          1064,
+          "function IsNan(const AValue: Extended): Boolean;"
+        ]
+      ],
+      "native_name": "Math.IsNan",
+      "native_upper": 4432160,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "eb02b0015dc20400",
+        "frames": 0,
+        "size": 41
+      },
+      "size": 41,
+      "source": "pascal-fast-rtl-108/Math.pas",
+      "symbol": "math.isnan",
+      "va": 4432116
+    }
+  ],
+  "carrier": "library-stock-rtl-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-rtl-ieee-20261121",
+  "receipt": "decomp/experiments/library-rtl-ieee-20261121/proof.json"
+}

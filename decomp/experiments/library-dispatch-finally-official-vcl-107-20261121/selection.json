@@ -1,0 +1,212 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          4077,
+          4099,
+          "procedure TControl.Repaint;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TControl",
+        "compiled_class": "TControl",
+        "native_sha256": "2bea94bbf1f7de3b5f4aabd1c623fa0d418f2b1dc8a750f9df36a265676f40ed",
+        "slot": 128,
+        "style": "vmt",
+        "vmt": 4747776,
+        "width": 348
+      },
+      "free_operand_observations": 0,
+      "native_name": "Controls.TControl.Repaint",
+      "native_upper": 4768124,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "005b59595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 248
+      },
+      "size": 248,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.tcontrol.repaint",
+      "va": 4767876
+    },
+    {
+      "declarations": [
+        [
+          5384,
+          5453,
+          "procedure TBitmap.Draw(ACanvas: TCanvas;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TBitmap",
+        "compiled_class": "TBitmap",
+        "native_sha256": "6343508fff4b367cba8f9d383be03caf615023f2fc7d1a05087f54d0396d53dc",
+        "slot": 20,
+        "style": "vmt",
+        "vmt": 4393160,
+        "width": 60
+      },
+      "free_operand_observations": 2,
+      "native_name": "Graphics.TBitmap.Draw",
+      "native_upper": 4420992,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 586
+      },
+      "size": 586,
+      "source": "pascal-vcl-107/Graphics.pas",
+      "symbol": "graphics.tbitmap.draw",
+      "va": 4420400
+    },
+    {
+      "declarations": [
+        [
+          7007,
+          7023,
+          "procedure TWinControl.CMFloat(var Message: TCMFloat);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TWinControl",
+        "compiled_class": "TWinControl",
+        "native_sha256": "bdeed21d8146972670650022c83ce4f76c863ffd1e965b660846202c5931dd69",
+        "slot": -20422,
+        "style": "dmt",
+        "vmt": 4749540,
+        "width": 516
+      },
+      "free_operand_observations": 0,
+      "native_name": "Controls.TWinControl.CMFloat",
+      "native_upper": 4788560,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b59595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 129
+      },
+      "size": 129,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.twincontrol.cmfloat",
+      "va": 4788428
+    },
+    {
+      "declarations": [
+        [
+          1489,
+          1511,
+          "procedure TFont.Assign(Source: TPersistent);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TFont",
+        "compiled_class": "TFont",
+        "native_sha256": "7dea1b7187eafab9f3899dd79741494a21605751f89c1e434b7e0b5bf2bb5c98",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 4390700,
+        "width": 36
+      },
+      "free_operand_observations": 2,
+      "native_name": "Graphics.TFont.Assign",
+      "native_upper": 4397028,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ff5b59595dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 210
+      },
+      "size": 210,
+      "source": "pascal-vcl-107/Graphics.pas",
+      "symbol": "graphics.tfont.assign",
+      "va": 4396816
+    },
+    {
+      "declarations": [
+        [
+          1695,
+          1715,
+          "procedure TPen.Assign(Source: TPersistent);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TPen",
+        "compiled_class": "TPen",
+        "native_sha256": "1fd9173598e454b5eb51022ee942d16973764b1baf9cf7d729bbbfb077afc55d",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 4391080,
+        "width": 28
+      },
+      "free_operand_observations": 2,
+      "native_name": "Graphics.TPen.Assign",
+      "native_upper": 4398280,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ff5b59595dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 182
+      },
+      "size": 182,
+      "source": "pascal-vcl-107/Graphics.pas",
+      "symbol": "graphics.tpen.assign",
+      "va": 4398096
+    },
+    {
+      "declarations": [
+        [
+          1844,
+          1863,
+          "procedure TBrush.Assign(Source: TPersistent);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TBrush",
+        "compiled_class": "TBrush",
+        "native_sha256": "2348bcfd245a76e14be712bac83aed0ad5eb26d1cea21491ecc8a4f8dc3b9b70",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 4391336,
+        "width": 24
+      },
+      "free_operand_observations": 2,
+      "native_name": "Graphics.TBrush.Assign",
+      "native_upper": 4399008,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ff5b59595dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 167
+      },
+      "size": 167,
+      "source": "pascal-vcl-107/Graphics.pas",
+      "symbol": "graphics.tbrush.assign",
+      "va": 4398840
+    }
+  ],
+  "carrier": "official-vcl-107",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/official-vcl-116/proof.json"
+  ],
+  "forms_globals": true,
+  "gl_aliases": true,
+  "module": "library-dispatch-finally-official-vcl-107-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-dispatch-finally-official-vcl-107-20261121/proof.json"
+}

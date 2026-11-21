@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 9 тел и 3495 уникальных байтов. [library-dispatch-finally-fast-vcl-117-20261121](../decomp/experiments/library-dispatch-finally-fast-vcl-117-20261121/README.md), [library-dispatch-finally-official-vcl-107-20261121](../decomp/experiments/library-dispatch-finally-official-vcl-107-20261121/README.md), [library-dispatch-finally-official-vcl-121-20261121](../decomp/experiments/library-dispatch-finally-official-vcl-121-20261121/README.md), [library-rtl-ieee-20261121](../decomp/experiments/library-rtl-ieee-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 5 тел и 933 уникальных байтов. [library-witness-dispatch-case-synedit-78-20261121](../decomp/experiments/library-witness-dispatch-case-synedit-78-20261121/README.md), [library-witness-expanded-finally-official-vcl-107-20261121](../decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/README.md), [library-witness-vmt-fast-script-98ac-20261121](../decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/README.md), [library-witness-vmt-fast-tnt-112-20261121](../decomp/experiments/library-witness-vmt-fast-tnt-112-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 528 уникальных байтов. [library-vcl-style-owners-20261121](../decomp/experiments/library-vcl-style-owners-20261121/README.md).
