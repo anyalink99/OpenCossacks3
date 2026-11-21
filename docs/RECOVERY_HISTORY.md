@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 58 уникальных байтов. [library-wide-fast-effects-153-20261121](../decomp/experiments/library-wide-fast-effects-153-20261121/README.md), [library-wide-fast-sound-159-20261121](../decomp/experiments/library-wide-fast-sound-159-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 60 уникальных байтов. [library-synedit-notify-event-constructor-20261121](../decomp/experiments/library-synedit-notify-event-constructor-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 2 тел и 212 уникальных байтов. [library-mdi-lexical-helpers-20261121](../decomp/experiments/library-mdi-lexical-helpers-20261121/README.md), [library-synedit-highlighter-ctor-20261121](../decomp/experiments/library-synedit-highlighter-ctor-20261121/README.md).
