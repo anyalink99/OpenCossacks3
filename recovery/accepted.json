@@ -106,6 +106,7 @@
     "decomp/experiments/delphi-menus-variants-and-visuals-20261121/proof.json": "decomp/experiments/delphi-menus-variants-and-visuals-20261121/verify.py",
     "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json": "decomp/experiments/delphi-monitor-dispatch-20261121/verify.py",
     "decomp/experiments/delphi-multi-unit-body-batch-20261121/proof.json": "decomp/experiments/delphi-multi-unit-body-batch-20261121/verify.py",
+    "decomp/experiments/delphi-path-and-imagelist-overloads-20261121/proof.json": "decomp/experiments/delphi-path-and-imagelist-overloads-20261121/verify.py",
     "decomp/experiments/delphi-popup-window-and-help-20261121/proof.json": "decomp/experiments/delphi-popup-window-and-help-20261121/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json": "decomp/experiments/delphi-stock-clipboard-text-20261120/verify.py",
@@ -820,6 +821,7 @@
     "decomp/experiments/delphi-menus-variants-and-visuals-20261121/proof.json",
     "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
     "decomp/experiments/delphi-multi-unit-body-batch-20261121/proof.json",
+    "decomp/experiments/delphi-path-and-imagelist-overloads-20261121/proof.json",
     "decomp/experiments/delphi-popup-window-and-help-20261121/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
@@ -3149,6 +3151,20 @@
       "va": 4249036
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-path-and-imagelist-overloads-20261121/proof.json",
+        "recovered/project.json:set768"
+      ],
+      "ranges": [
+        [
+          4249180,
+          4249204
+        ]
+      ],
+      "va": 4249180
+    },
+    {
       "indexed_ranges": [
         [
           4249204,
@@ -4973,6 +4989,25 @@
         ]
       ],
       "va": 4266776
+    },
+    {
+      "indexed_ranges": [
+        [
+          4266840,
+          4266895
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-path-and-imagelist-overloads-20261121/proof.json",
+        "recovered/project.json:set768"
+      ],
+      "ranges": [
+        [
+          4266840,
+          4266895
+        ]
+      ],
+      "va": 4266840
     },
     {
       "indexed_ranges": [
@@ -53324,6 +53359,44 @@
         ]
       ],
       "va": 4713180
+    },
+    {
+      "indexed_ranges": [
+        [
+          4713648,
+          4713682
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-path-and-imagelist-overloads-20261121/proof.json",
+        "recovered/project.json:set767"
+      ],
+      "ranges": [
+        [
+          4713648,
+          4713682
+        ]
+      ],
+      "va": 4713648
+    },
+    {
+      "indexed_ranges": [
+        [
+          4713684,
+          4713760
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-path-and-imagelist-overloads-20261121/proof.json",
+        "recovered/project.json:set767"
+      ],
+      "ranges": [
+        [
+          4713684,
+          4713760
+        ]
+      ],
+      "va": 4713684
     },
     {
       "indexed_ranges": [
@@ -258266,11 +258339,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.26864754385508,
-    "full_proved_bytes": 1499831,
-    "indexed_bytes": 1296873,
-    "outside_index_bytes": 202958,
-    "unique_bodies": 13967,
-    "unique_indexed_bodies": 12209
+    "byte_percentage": 43.27415257545397,
+    "full_proved_bytes": 1500020,
+    "indexed_bytes": 1297038,
+    "outside_index_bytes": 202982,
+    "unique_bodies": 13971,
+    "unique_indexed_bodies": 12212
   }
 }

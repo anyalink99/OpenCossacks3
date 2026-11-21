@@ -1,0 +1,871 @@
+{
+  "accepted_count": 4,
+  "full_native_bytes": 189,
+  "functions": [
+    {
+      "bindings": {
+        "4555864": {
+          "basic_addresses": [
+            4555828,
+            4713648
+          ],
+          "callee_pop": 20,
+          "direct_call_offset": 24,
+          "kind": "paired_overloaded_draw_stack_and_direct_call",
+          "source": "procedure TCustomImageList.Draw(Canvas: TCanvas; X, Y, Index: Integer; ADrawingStyle: TDrawingStyle; AImageType: TImageType; Enabled: Boolean);",
+          "styled_addresses": [
+            4555864,
+            4713684
+          ]
+        }
+      },
+      "code": "558bec538b5d10538b5d0c538a5840538a5843538a5d0853e8070000005b5dc20c00",
+      "compiled_sha256": "c871c89a76af17b5918f92f550bf574a7ad410ff421e2dadcb57e3afc4135a96",
+      "compiled_va": 4555828,
+      "graph": {
+        "end": 4555862,
+        "entry": 4555828,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 0,
+            "relative": true,
+            "target": 4555864,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4555864
+      },
+      "indexed_bytes": 34,
+      "native": "558bec538b5d10538b5d0c538a5840538a5843538a5d0853e8070000005b5dc20c00",
+      "native_chunks": [
+        {
+          "end": 4713682,
+          "start": 4713648
+        }
+      ],
+      "native_graph": {
+        "end": 4713682,
+        "entry": 4713648,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 25,
+            "read_width": 0,
+            "relative": true,
+            "target": 4713684,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4713684
+      },
+      "native_sha256": "c871c89a76af17b5918f92f550bf574a7ad410ff421e2dadcb57e3afc4135a96",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "basic_addresses": [
+          4555828,
+          4713648
+        ],
+        "callee_pop": 12,
+        "direct_call_offset": 24,
+        "kind": "paired_overloaded_draw_stack_and_direct_call",
+        "source": "procedure TCustomImageList.Draw(Canvas: TCanvas; X, Y, Index: Integer; Enabled: Boolean);",
+        "styled_addresses": [
+          4555864,
+          4713684
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4555864,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07000000",
+          "native_target": 4713684,
+          "offset": 25,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 34,
+      "source": {
+        "declaration": "procedure TCustomImageList.Draw(Canvas: TCanvas; X, Y, Index: Integer; Enabled: Boolean);",
+        "end_line": 635,
+        "file": "ImgList.pas",
+        "first_line": 629,
+        "map_lines": [
+          631,
+          632,
+          633
+        ],
+        "parent": null,
+        "path": "pascal-fast-vcl-117/ImgList.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "ImgList.TCustomImageList.Draw",
+      "va": 4713648
+    },
+    {
+      "bindings": {
+        "4553252": {
+          "kind": "exact_installed_direct_call",
+          "operand": 7,
+          "parent": 4800420,
+          "parent_native_sha256": "de091d18a808412c15d00c67ab4fe3a3d2ac5f7393d1a627eadf4aa9905b686a",
+          "symbol": "Controls.TDragImageList.EndDrag"
+        },
+        "4566560": {
+          "declared_name": "DrawingStyles",
+          "element_width": 4,
+          "enum": "TDrawingStyle",
+          "kind": "paired_typed_ImgList_DWORD_table",
+          "offset": 36,
+          "payload": "02000000040000000000000001000000"
+        },
+        "4566576": {
+          "declared_name": "Images",
+          "element_width": 4,
+          "enum": "TImageType",
+          "kind": "paired_typed_ImgList_DWORD_table",
+          "offset": 48,
+          "payload": "0000000010000000"
+        }
+      },
+      "code": "558bec5356578bf98bf28bd88bc3e8b9f5ffff84c0742e578b45185033c08a45108b048520ae450033d28a550c0b049530ae4500508a4508508bce8b55148bc38b18ff53305f5e5b5dc21400",
+      "compiled_sha256": "876378b71cc58ea1083fa804c0c5eb25fb1e58cf2c616c5569496f0ff48bc053",
+      "compiled_va": 4555864,
+      "graph": {
+        "end": 4555940,
+        "entry": 4555864,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4553252,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4555933,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": false,
+            "target": 4566560,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": false,
+            "target": 4566576,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4555940
+      },
+      "indexed_bytes": 76,
+      "native": "558bec5356578bf98bf28bd88bc3e8b9f5ffff84c0742e578b45185033c08a45108b0485443d8f0033d28a550c0b0495543d8f00508a4508508bce8b55148bc38b18ff53305f5e5b5dc21400",
+      "native_chunks": [
+        {
+          "end": 4713760,
+          "start": 4713684
+        }
+      ],
+      "native_graph": {
+        "end": 4713760,
+        "entry": 4713684,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4711072,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4713753,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": false,
+            "target": 9387332,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": false,
+            "target": 9387348,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4713760
+      },
+      "native_sha256": "00c912e7e59bb6d01cc3f2a62a74f36c1f3a2f5f0aef144fe7a7cbb98143ea4e",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "basic_addresses": [
+          4555828,
+          4713648
+        ],
+        "callee_pop": 20,
+        "direct_call_offset": 24,
+        "kind": "paired_overloaded_draw_stack_and_direct_call",
+        "source": "procedure TCustomImageList.Draw(Canvas: TCanvas; X, Y, Index: Integer; ADrawingStyle: TDrawingStyle; AImageType: TImageType; Enabled: Boolean);",
+        "styled_addresses": [
+          4555864,
+          4713684
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4553252,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b9f5ffff",
+          "native_target": 4711072,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4555933,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2e",
+          "native_target": 4713753,
+          "offset": 22,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4566560,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "443d8f00",
+          "native_target": 9387332,
+          "offset": 36,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4566576,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "543d8f00",
+          "native_target": 9387348,
+          "offset": 48,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 76,
+      "source": {
+        "declaration": "procedure TCustomImageList.Draw(Canvas: TCanvas; X, Y, Index: Integer; ADrawingStyle: TDrawingStyle; AImageType: TImageType; Enabled: Boolean);",
+        "end_line": 643,
+        "file": "ImgList.pas",
+        "first_line": 635,
+        "map_lines": [
+          637,
+          638,
+          639,
+          641
+        ],
+        "parent": null,
+        "path": "pascal-fast-vcl-117/ImgList.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "ImgList.TCustomImageList.Draw",
+      "va": 4713684
+    },
+    {
+      "bindings": {
+        "4210276": {
+          "kind": "exact_installed_direct_call",
+          "operand": 12,
+          "parent": 4385188,
+          "parent_native_sha256": "5072d3209e221a046cffc61f33a3dc9540dcb4766087612015a6c6e495e000cd",
+          "symbol": "Classes.TComponent.ChangeName"
+        },
+        "4210896": {
+          "kind": "exact_installed_direct_call",
+          "operand": 44,
+          "parent": 4381388,
+          "parent_native_sha256": "740dcd1dc3e39f64a1837ff27336e8d48c0e5868f06222cf736307217fc40746",
+          "symbol": "Classes.TWriter.WriteWideString"
+        },
+        "4211712": {
+          "kind": "exact_installed_direct_call",
+          "operand": 151,
+          "parent": 4369964,
+          "parent_native_sha256": "f7decc0af8959b9ebb7bb8d8f90dc930753cbfb63759a05d6a20e1c72aa7a8ae",
+          "symbol": "Classes.TReader.ReadWideString"
+        },
+        "4247960": {
+          "kind": "exact_installed_direct_call",
+          "operand": 27,
+          "parent": 4266776,
+          "parent_native_sha256": "75d12ea194688745d881477d1f65aa1d0e03b3d7280b12e0d89d406c5414a67f",
+          "symbol": "SysUtils.IncludeTrailingPathDelimiter"
+        }
+      },
+      "code": "53568bda8bf08bc38bd6e8f16bffff8b03e8566effff8bd08b03e815ffffff84c074118b03e8426effff8bd04a8bc3e86871ffff5e5bc3",
+      "compiled_sha256": "1f5593d0cac3f7984be0ea3ace9b94fd0c133be68366cab6045e6a8401c8cc35",
+      "compiled_va": 4248164,
+      "graph": {
+        "end": 4248219,
+        "entry": 4248164,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4210276,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4210896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4247960,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 4248216,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 38,
+            "read_width": 0,
+            "relative": true,
+            "target": 4210896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": true,
+            "target": 4211712,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4248220
+      },
+      "indexed_bytes": 55,
+      "native": "53568bda8bf08bc38bd6e8ed38ffff8b03e8523bffff8bd08b03e829ffffff84c074118b03e83e3bffff8bd04a8bc3e8c03effff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4266895,
+          "start": 4266840
+        }
+      ],
+      "native_graph": {
+        "end": 4266895,
+        "entry": 4266840,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4215892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216512,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4266656,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 34,
+            "read_width": 0,
+            "relative": true,
+            "target": 4266892,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 38,
+            "read_width": 0,
+            "relative": true,
+            "target": 4216512,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": true,
+            "target": 4217420,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4266896
+      },
+      "native_sha256": "3c25b19e3704df22790fbe90a3149d2fcc11fd0fd453dca0c1d900279a1b771c",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "hidden_result_register": "edx",
+        "input_register": "eax",
+        "kind": "paired_SysUtils_MAP_neighbors_and_path_receiver",
+        "named_compiled_neighbors": [
+          4248080,
+          4248220
+        ],
+        "named_native_neighbors": [
+          4266776,
+          4266896
+        ],
+        "path_producer": 4247716,
+        "preceding_digest": "75d12ea194688745d881477d1f65aa1d0e03b3d7280b12e0d89d406c5414a67f",
+        "typed_call_at": 9239808
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4210276,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ed38ffff",
+          "native_target": 4215892,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210896,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "523bffff",
+          "native_target": 4216512,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4247960,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "29ffffff",
+          "native_target": 4266656,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4248216,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "11",
+          "native_target": 4266892,
+          "offset": 34,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4210896,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3e3bffff",
+          "native_target": 4216512,
+          "offset": 38,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4211712,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c03effff",
+          "native_target": 4217420,
+          "offset": 48,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 55,
+      "source": {
+        "declaration": "function ExcludeTrailingPathDelimiter(const S: string): string;",
+        "end_line": 14338,
+        "file": "SysUtils.pas",
+        "first_line": 14331,
+        "map_lines": [
+          14332,
+          14333,
+          14334,
+          14335,
+          14336
+        ],
+        "parent": null,
+        "path": "pascal-rtl-space/SysUtils.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SysUtils.ExcludeTrailingPathDelimiter",
+      "va": 4266840
+    },
+    {
+      "bindings": {
+        "4211408": {
+          "kind": "exact_installed_direct_call",
+          "operand": 50,
+          "parent": 4381080,
+          "parent_native_sha256": "6f903e95081c54a096503757e526c6c7d7114ca4aef480257eebbbc9e1bcbea8",
+          "symbol": "Classes.TWriter.WriteStr"
+        },
+        "4218912": {
+          "kind": "same_import_thunk",
+          "library": "kernel32.dll",
+          "symbol": "SetCurrentDirectoryA"
+        }
+      },
+      "code": "538bd88bc3e866b4ffff50e8b0d1ffff83f8011bc0405bc3",
+      "compiled_sha256": "eb77f9359b3e38c1b3911958863ce0f37db0e4f2a1bdeb37da607d1bfc063b78",
+      "compiled_va": 4230752,
+      "graph": {
+        "end": 4230776,
+        "entry": 4230752,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4211408,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4218912,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4230776
+      },
+      "indexed_bytes": 0,
+      "native": "538bd88bc3e85a82ffff50e878adffff83f8011bc0405bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 4249204,
+        "entry": 4249180,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4217024,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4228068,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4249204
+      },
+      "native_sha256": "89fc34f3927b94a2f134df2c5aca9ebe8f5d58772e184668a08c9bf8d524499c",
+      "outside_index_bytes": 24,
+      "ownership": {
+        "kind": "unique_compiled_and_native_symbol",
+        "symbol": "sysutils.setcurrentdir"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4211408,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5a82ffff",
+          "native_target": 4217024,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4218912,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "78adffff",
+          "native_target": 4228068,
+          "offset": 12,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 24,
+      "source": {
+        "declaration": "function SetCurrentDir(const Dir: string): Boolean;",
+        "end_line": 5979,
+        "file": "SysUtils.pas",
+        "first_line": 5969,
+        "map_lines": [
+          5970,
+          5972,
+          5977
+        ],
+        "parent": null,
+        "path": "pascal-rtl-space/SysUtils.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SysUtils.SetCurrentDir",
+      "va": 4249180
+    }
+  ],
+  "indexed_bytes": 165,
+  "module": "delphi-path-and-imagelist-overloads-20261121",
+  "outside_index_bytes": 24,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "pascal-fast-vcl-117/ActnList.pas": "08ef5287d8fc3793ff3dd475b1c2dadc77c28e9a66990fc94838ebc78135d495",
+    "pascal-fast-vcl-117/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-fast-vcl-117/Buttons.pas": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da",
+    "pascal-fast-vcl-117/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-fast-vcl-117/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-fast-vcl-117/ExtDlgs.pas": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20",
+    "pascal-fast-vcl-117/ImgList.pas": "2e578571d5592453143076198982fa700d62f6ff1da056622828b64115036007",
+    "pascal-fast-vcl-117/Menus.pas": "b3223008b8d57bf63516ba505598be158d925d4c11dc9ec6b2b39191fe0dcb5c",
+    "pascal-fast-vcl-117/RTLProbe117.dpr": "d4cef553d56b1061399b5684fdcbb63dfdfc7156cbde2ff126a1cd64a7a59c00",
+    "pascal-rtl-space/SysUtils.pas": "ec3597caf095d4d0797d402647db1c11af2406b1727aa60d7ac507c7bc060cef",
+    "pascal-rtlpaths/RTLProbe123.dpr": "32fee0fd02d55a2194c90772bc06f9595a38ae792c0b5f7d711bcc093e6846c3"
+  },
+  "stock_runtime_abi": {
+    "pascal-fast-vcl-117": [
+      {
+        "compiled_span_sha256": "4ab7b03bcc4f7fd4c48b77fa78830962432bc77f073e44861cf0b90898890f3d",
+        "named_compiled_map_span": 300,
+        "native_entry": 4213352,
+        "native_span_sha256": "a3fae6dc811a1f903d0b1b15ac1f683db695077b522b8f8c144ba90fc1167eaf",
+        "normalized_span_sha256": "01cbd5d0e09a976748273ac94e965089ddde314b42bc7e1e1fa39cb894d2e7c1",
+        "resume_delta": 5,
+        "role": "any_except",
+        "scope": "stock runtime ABI span identity; no helper implementation installed or counted",
+        "source_credit": false,
+        "symbol": "System.@HandleAnyException",
+        "unique_native_correspondence": true
+      },
+      {
+        "compiled_span_sha256": "e5d9620d27f4aa06530f2df5216dd5f340afbf66a94e725fa430c913a08e6c5e",
+        "named_compiled_map_span": 48,
+        "native_entry": 4214224,
+        "native_span_sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+        "normalized_span_sha256": "3ef4ca04100c4b6ae04d53dca5d48660aaddc74762b77d54fbcdce3e3bb0ff1e",
+        "resume_delta": null,
+        "role": "done_except",
+        "scope": "stock runtime ABI span identity; no helper implementation installed or counted",
+        "source_credit": false,
+        "symbol": "System.@DoneExcept",
+        "unique_native_correspondence": true
+      },
+      {
+        "address": 4214044,
+        "compiled_sha256": "7f665f05aa9c1df5dd839d7042c3b90a2d9a2bf9e8f6e87e3d47e466cca1aa55",
+        "native_sha256": "f6979d2fc338dafa2dcf4315982020b44497ba1b1bb48732edf607fd6d197ef1",
+        "role": "finally",
+        "size": 56
+      },
+      {
+        "address": 4213652,
+        "compiled_sha256": "874e5605809569a22e620a522e3118bc2e5b2a1f710cc1c4952ca75e907f229e",
+        "native_sha256": "384e3c35b18982d289aa5301bf3920e895f451d97a0e106baec7091f52c01bc8",
+        "role": "typed",
+        "size": 392
+      },
+      {
+        "address": 4214140,
+        "compiled_sha256": "e8d6c235e695138c20b88ba9c74bc0bbfdf36b3ff040237cd42701b2194b3e71",
+        "native_sha256": "e29672c5a034db21208adf040b10f2c6a909c73817e5a31493beeb690cca9671",
+        "role": "raise",
+        "size": 84
+      }
+    ],
+    "pascal-rtlpaths": [
+      {
+        "compiled_span_sha256": "6f1f953000e33d029c556574ccd810100329c161d7775835825d5a71d32d10c2",
+        "named_compiled_map_span": 300,
+        "native_entry": 4213352,
+        "native_span_sha256": "a3fae6dc811a1f903d0b1b15ac1f683db695077b522b8f8c144ba90fc1167eaf",
+        "normalized_span_sha256": "01cbd5d0e09a976748273ac94e965089ddde314b42bc7e1e1fa39cb894d2e7c1",
+        "resume_delta": 5,
+        "role": "any_except",
+        "scope": "stock runtime ABI span identity; no helper implementation installed or counted",
+        "source_credit": false,
+        "symbol": "System.@HandleAnyException",
+        "unique_native_correspondence": true
+      },
+      {
+        "compiled_span_sha256": "b1a501a59ba538e355283548b217dbf2ef896e68e1060b68121ca80e0a4be503",
+        "named_compiled_map_span": 48,
+        "native_entry": 4214224,
+        "native_span_sha256": "614a827bf6426a5fa0ce76688dff9a3b37b41ffc5f007772df602d9f341f7bc9",
+        "normalized_span_sha256": "3ef4ca04100c4b6ae04d53dca5d48660aaddc74762b77d54fbcdce3e3bb0ff1e",
+        "resume_delta": null,
+        "role": "done_except",
+        "scope": "stock runtime ABI span identity; no helper implementation installed or counted",
+        "source_credit": false,
+        "symbol": "System.@DoneExcept",
+        "unique_native_correspondence": true
+      },
+      {
+        "address": 4214044,
+        "compiled_sha256": "505a7454f974eee2c68d4c19fe7d67ce6ef47c6d0f6738468318fabdf79d63fa",
+        "native_sha256": "f6979d2fc338dafa2dcf4315982020b44497ba1b1bb48732edf607fd6d197ef1",
+        "role": "finally",
+        "size": 56
+      },
+      {
+        "address": 4213652,
+        "compiled_sha256": "1f5cfd4e4c2672a6d611aa780ef37747cd2574d0bd3e765d3bb69a937e883b49",
+        "native_sha256": "384e3c35b18982d289aa5301bf3920e895f451d97a0e106baec7091f52c01bc8",
+        "role": "typed",
+        "size": 392
+      },
+      {
+        "address": 4214140,
+        "compiled_sha256": "744528496bbe008d778229ab67e799d2696af4b0bccb864edc6c01066f8a95e7",
+        "native_sha256": "e29672c5a034db21208adf040b10f2c6a909c73817e5a31493beeb690cca9671",
+        "role": "raise",
+        "size": 84
+      }
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Операции SysUtils с путями и две перегрузки ImageList.Draw. Прирост 189 байт. [Доказательства](../decomp/experiments/delphi-path-and-imagelist-overloads-20261121/README.md).
+
 21 ноября 2026, локально. Сериализация ListView и полные обработчики уведомлений и оконных сообщений. Прирост 5 675 байт. [Доказательства](../decomp/experiments/delphi-vcl-list-and-window-dispatch-20261121/README.md).
 
 21 ноября 2026, локально. Полное чтение DIB с условием по формату сжатия. Прирост 1 387 байт. [Доказательства](../decomp/experiments/delphi-bitmap-read-dib-compression-20261121/README.md).
