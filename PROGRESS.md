@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 411 177 / 5 768 048 байт всего EXE (24,465417070%)**. В ledger 13 740 тел и 1 415 999 доказанных байтов Pascal, из них 163 778 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-frame-glscene-20261121](decomp/experiments/library-frame-glscene-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 411 011 / 5 768 048 байт всего EXE (24,462539147%)**. В ledger 13 739 тел и 1 415 833 доказанных байтов Pascal, из них 163 778 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glsound-library-access-20261121](decomp/experiments/library-glsound-library-access-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 410 845 / 5 768 048 байт всего EXE (24,459661223%)**. В ledger 13 737 тел и 1 415 667 доказанных байтов Pascal, из них 163 778 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-wide-layout-collection-20261121](decomp/experiments/library-wide-layout-collection-20261121/README.md), [library-wide-layout-sound-20261121](decomp/experiments/library-wide-layout-sound-20261121/README.md), [library-wide-layout-cadencer-20261121](decomp/experiments/library-wide-layout-cadencer-20261121/README.md).

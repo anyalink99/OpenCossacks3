@@ -1,0 +1,59 @@
+{
+  "candidates": [
+    {
+      "carrier": "fast-lens-137",
+      "native_name": "OSWTexture.TOSWLibMaterial.SetName",
+      "native_upper": 5179456,
+      "next": 5179456,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 166
+      },
+      "size": 166,
+      "source": "pascal-library-frame-glscene-20261121/GLTexture.pas",
+      "symbol": "gltexture.tgllibmaterial.setname",
+      "va": 5179288
+    }
+  ],
+  "carrier": "fast-lens-137",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "material_name_links": true,
+  "module": "library-frame-glscene-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-frame-glscene-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/save-replay-15/proof.json",
+    "experiments/library-bounded-fast-script-98ae-20261121/proof.json"
+  ],
+  "separate_probe": {
+    "path": "pascal-library-frame-glscene-20261121/LensProbe137.dpr",
+    "sha256": "b2e0a84d153d5449e9262b94d8e3727a7d350b146ab1d489a31b50e2f5025368"
+  },
+  "variant_sources": [
+    {
+      "directive": "$W+",
+      "normalize_indentation": true,
+      "original": {
+        "path": "pascal-fast-lens-137/GLLensFlare.pas",
+        "sha256": "4432ce25d100431200a153a8deb1b54c2658fd5b0f2eef3b958832c6c31ded98"
+      },
+      "path": "pascal-library-frame-glscene-20261121/GLLensFlare.pas",
+      "sha256": "173724deb455052198c5a78ef196a62057295ba3c8f4bb465800a9c7d29b3ad7"
+    },
+    {
+      "directive": "$W+",
+      "normalize_indentation": true,
+      "original": {
+        "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+        "sha256": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6"
+      },
+      "path": "pascal-library-frame-glscene-20261121/GLTexture.pas",
+      "sha256": "d7f44b571b53ad78dafba073f6ccb051b197fdebe0829a359098f42e38ac3e92"
+    }
+  ]
+}
