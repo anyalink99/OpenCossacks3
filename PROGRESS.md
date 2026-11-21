@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 426 685 / 5 768 048 байт всего EXE (24,734277523%)**. В ledger 13 835 тел и 1 431 507 доказанных байтов Pascal, из них 169 883 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-vcl-imagelist-write-20261121](decomp/experiments/library-vcl-imagelist-write-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 426 422 / 5 768 048 байт всего EXE (24,729717922%)**. В ledger 13 834 тел и 1 431 244 доказанных байтов Pascal, из них 169 620 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-vcl-bevel-paint-20261121](decomp/experiments/library-vcl-bevel-paint-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 425 775 / 5 768 048 байт всего EXE (24,718500956%)**. В ledger 13 833 тел и 1 430 597 доказанных байтов Pascal, из них 169 220 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-glscene-vector-format-lookup-20261121](decomp/experiments/library-glscene-vector-format-lookup-20261121/README.md).

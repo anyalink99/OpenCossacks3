@@ -332,6 +332,7 @@
     "decomp/experiments/library-vcl-bevel-paint-20261121/proof.json": "decomp/experiments/library-vcl-bevel-paint-20261121/verify.py",
     "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json": "decomp/experiments/library-vcl-drag-and-undock-20261121/verify.py",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json": "decomp/experiments/library-vcl-frame-profile-20261121/verify.py",
+    "decomp/experiments/library-vcl-imagelist-write-20261121/proof.json": "decomp/experiments/library-vcl-imagelist-write-20261121/verify.py",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json": "decomp/experiments/library-vcl-style-owners-20261121/verify.py",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json": "decomp/experiments/library-vmt-fast-behaviours-156-20261121/verify.py",
     "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-vmt-fast-script-98ac-20261121/verify.py",
@@ -1123,6 +1124,7 @@
     "decomp/experiments/library-vcl-bevel-paint-20261121/proof.json",
     "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json",
+    "decomp/experiments/library-vcl-imagelist-write-20261121/proof.json",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json",
     "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json",
@@ -51026,6 +51028,20 @@
         ]
       ],
       "va": 4716516
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vcl-imagelist-write-20261121/proof.json",
+        "recovered/project.json:set779"
+      ],
+      "ranges": [
+        [
+          4716656,
+          4716919
+        ]
+      ],
+      "va": 4716656
     },
     {
       "indexed_ranges": [
@@ -255822,10 +255838,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 42.09260597519466,
-    "full_proved_bytes": 1431244,
+    "full_proved_bytes": 1431507,
     "indexed_bytes": 1261624,
-    "outside_index_bytes": 169620,
-    "unique_bodies": 13834,
+    "outside_index_bytes": 169883,
+    "unique_bodies": 13835,
     "unique_indexed_bodies": 12120
   }
 }

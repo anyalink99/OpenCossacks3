@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 1 тел и 263 уникальных байтов. [library-vcl-imagelist-write-20261121](../decomp/experiments/library-vcl-imagelist-write-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 647 уникальных байтов. [library-vcl-bevel-paint-20261121](../decomp/experiments/library-vcl-bevel-paint-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 220 уникальных байтов. [library-glscene-vector-format-lookup-20261121](../decomp/experiments/library-glscene-vector-format-lookup-20261121/README.md).
