@@ -520,6 +520,7 @@
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json": "decomp/experiments/vcl-docking-capture-messages-20261119/verify.py",
     "decomp/experiments/vcl-drag-colors-20261119/proof.json": "decomp/experiments/vcl-drag-colors-20261119/verify.py",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json": "decomp/experiments/vcl-drag-cursor-20261118/verify.py",
+    "decomp/experiments/vcl-drag-object-hooks-20261121/proof.json": "decomp/experiments/vcl-drag-object-hooks-20261121/verify.py",
     "decomp/experiments/vcl-drag-object-lifetime-20261120/proof.json": "decomp/experiments/vcl-drag-object-lifetime-20261120/verify.py",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json": "decomp/experiments/vcl-edit-button-and-window-events-20261118/verify.py",
     "decomp/experiments/vcl-event-and-grid-dispatch-20261119/proof.json": "decomp/experiments/vcl-event-and-grid-dispatch-20261119/verify.py",
@@ -1172,6 +1173,7 @@
     "decomp/experiments/vcl-docking-capture-messages-20261119/proof.json",
     "decomp/experiments/vcl-drag-colors-20261119/proof.json",
     "decomp/experiments/vcl-drag-cursor-20261118/proof.json",
+    "decomp/experiments/vcl-drag-object-hooks-20261121/proof.json",
     "decomp/experiments/vcl-drag-object-lifetime-20261120/proof.json",
     "decomp/experiments/vcl-edit-button-and-window-events-20261118/proof.json",
     "decomp/experiments/vcl-event-and-grid-dispatch-20261119/proof.json",
@@ -52332,6 +52334,34 @@
         ]
       ],
       "va": 4755600
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-drag-object-hooks-20261121/proof.json",
+        "recovered/project.json:set640"
+      ],
+      "ranges": [
+        [
+          4755688,
+          4755701
+        ]
+      ],
+      "va": 4755688
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/vcl-drag-object-hooks-20261121/proof.json",
+        "recovered/project.json:set640"
+      ],
+      "ranges": [
+        [
+          4755704,
+          4755717
+        ]
+      ],
+      "va": 4755704
     },
     {
       "indexed_ranges": [
@@ -250577,10 +250607,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 40.872123787808725,
-    "full_proved_bytes": 1370758,
+    "full_proved_bytes": 1370784,
     "indexed_bytes": 1225043,
-    "outside_index_bytes": 145715,
-    "unique_bodies": 13557,
+    "outside_index_bytes": 145741,
+    "unique_bodies": 13559,
     "unique_indexed_bodies": 11943
   }
 }
