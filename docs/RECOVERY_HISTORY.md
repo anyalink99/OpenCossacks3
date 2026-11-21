@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 2248 уникальных байтов. [library-synedit-command-bulk-20261121](../decomp/experiments/library-synedit-command-bulk-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 3 тел и 362 уникальных байтов. [library-synedit-command-20261121](../decomp/experiments/library-synedit-command-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 2 тел и 2588 уникальных байтов. [library-synedit-gutter-paint-20261121](../decomp/experiments/library-synedit-gutter-paint-20261121/README.md).
