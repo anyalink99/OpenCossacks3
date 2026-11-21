@@ -117,6 +117,7 @@
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json": "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/verify.py",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
     "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/proof.json": "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/verify.py",
+    "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json": "decomp/experiments/delphi-vcl-switch-dispatch-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
@@ -801,6 +802,7 @@
     "decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/proof.json",
     "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
     "decomp/experiments/delphi-vcl-form-and-lead-byte-20261121/proof.json",
+    "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
@@ -25595,6 +25597,29 @@
     {
       "indexed_ranges": [
         [
+          4473492,
+          4473734
+        ],
+        [
+          4474134,
+          4474139
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
+        "recovered/project.json:set704"
+      ],
+      "ranges": [
+        [
+          4473492,
+          4474139
+        ]
+      ],
+      "va": 4473492
+    },
+    {
+      "indexed_ranges": [
+        [
           4474140,
           4474218
         ]
@@ -37214,6 +37239,20 @@
       "va": 4576400
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
+        "recovered/project.json:set704"
+      ],
+      "ranges": [
+        [
+          4576460,
+          4578592
+        ]
+      ],
+      "va": 4576460
+    },
+    {
       "indexed_ranges": [
         [
           4578596,
@@ -41410,6 +41449,20 @@
         ]
       ],
       "va": 4629208
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
+        "recovered/project.json:set704"
+      ],
+      "ranges": [
+        [
+          4629480,
+          4629841
+        ]
+      ],
+      "va": 4629480
     },
     {
       "indexed_ranges": [],
@@ -60686,6 +60739,37 @@
         ]
       ],
       "va": 4776852
+    },
+    {
+      "indexed_ranges": [
+        [
+          4776992,
+          4777497
+        ],
+        [
+          4777504,
+          4777654
+        ],
+        [
+          4777682,
+          4777889
+        ],
+        [
+          4778070,
+          4778077
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
+        "recovered/project.json:set704"
+      ],
+      "ranges": [
+        [
+          4776992,
+          4778077
+        ]
+      ],
+      "va": 4776992
     },
     {
       "indexed_ranges": [
@@ -255759,11 +255843,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.70359775501475,
-    "full_proved_bytes": 1461451,
-    "indexed_bytes": 1279937,
-    "outside_index_bytes": 181514,
-    "unique_bodies": 13827,
-    "unique_indexed_bodies": 12138
+    "byte_percentage": 42.74083178691991,
+    "full_proved_bytes": 1465676,
+    "indexed_bytes": 1281053,
+    "outside_index_bytes": 184623,
+    "unique_bodies": 13831,
+    "unique_indexed_bodies": 12140
   }
 }
