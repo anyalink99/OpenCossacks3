@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 301 уникальных байтов. [library-regexpr-defaults-20261121](../decomp/experiments/library-regexpr-defaults-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 494 уникальных байтов. [library-synedit-redo-20261121](../decomp/experiments/library-synedit-redo-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 2 тел и 2248 уникальных байтов. [library-synedit-command-bulk-20261121](../decomp/experiments/library-synedit-command-bulk-20261121/README.md).
