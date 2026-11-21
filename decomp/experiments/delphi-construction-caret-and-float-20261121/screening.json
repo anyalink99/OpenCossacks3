@@ -1,0 +1,60 @@
+{
+  "pascal-delphi-wide-and-math": {
+    "checked": 1,
+    "failures": [],
+    "passed": [
+      {
+        "compiled_sha256": "07874d9242bcdf8e98cc88d4972cfcc91cf3e0456c3eaa3bbef0d1e035ddb369",
+        "names": [
+          "math.isnan"
+        ],
+        "native_sha256": "07874d9242bcdf8e98cc88d4972cfcc91cf3e0456c3eaa3bbef0d1e035ddb369",
+        "native_top": 4432160,
+        "size": 41,
+        "va": 4432116
+      }
+    ]
+  },
+  "pascal-synedit79": {
+    "checked": 2,
+    "failures": [],
+    "passed": [
+      {
+        "compiled_sha256": "502c36f1a48ab3c2731362a3b70494e58608ca1590548320000af291893f1061",
+        "names": [
+          "synedit.tcustomsynedit.setcaretxyex"
+        ],
+        "native_sha256": "7216eb80fcc59369bcb40a7b37999c96e6e06cc2340192d2177d3129404fe04a",
+        "native_top": 9112228,
+        "size": 575,
+        "va": 9111652
+      },
+      {
+        "compiled_sha256": "52bf838619f1e29a0f9e2c73613ece0049193ba9d59a741e9b02ac6a2dcc6ed7",
+        "names": [
+          "synedit.tcustomsynedit.invalidaterect"
+        ],
+        "native_sha256": "075df4c0a1dfa5f8d119b26fa7a3b9c9c9730a7f0fff84befe9ee23c80b7dc26",
+        "native_top": 9153860,
+        "size": 34,
+        "va": 9153824
+      }
+    ]
+  },
+  "pascal-vcl-window-graphics": {
+    "checked": 1,
+    "failures": [],
+    "passed": [
+      {
+        "compiled_sha256": "9d324e25ee46442320bd28934aa7e0e6fbd4bf207dca49ba234761c684a37445",
+        "names": [
+          "dialogs.tmessageform.createnew"
+        ],
+        "native_sha256": "33ab6d98f35b1b085e6bd8efd77edb342195681d86c54df1267da48e09ef0de1",
+        "native_top": 4456596,
+        "size": 118,
+        "va": 4456476
+      }
+    ]
+  }
+}

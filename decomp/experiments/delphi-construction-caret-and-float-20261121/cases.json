@@ -1,0 +1,202 @@
+{
+  "base": "34c7ce02fa051b318315291fd039490afb097675",
+  "carriers": {
+    "pascal-delphi-wide-and-math": {
+      "address_witnesses": [],
+      "archives": [
+        "decomp/experiments/fast-rtl-108/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "07874d9242bcdf8e98cc88d4972cfcc91cf3e0456c3eaa3bbef0d1e035ddb369",
+          "names": [
+            "math.isnan"
+          ],
+          "native_sha256": "07874d9242bcdf8e98cc88d4972cfcc91cf3e0456c3eaa3bbef0d1e035ddb369",
+          "native_top": 4432160,
+          "size": 41,
+          "va": 4432116
+        }
+      ],
+      "folder": "q-delphi-wide-and-math",
+      "producer": {
+        ".dll": "d26fa271db2b3cb5254ebd29333225e1cb9cd6a23c13a2eb42c1b18de8b83369",
+        ".map": "643c598776aeeabbc78783ef151890d85baf6aaa6ca37550df8607448c2f42ec"
+      },
+      "seed": "delphi-wide-strings-and-math-20261121-01",
+      "serial": 1,
+      "units": [
+        "wsdlintf",
+        "math",
+        "registry"
+      ]
+    },
+    "pascal-synedit79": {
+      "address_witnesses": [
+        {
+          "compiled": 4659508,
+          "native": 9156340,
+          "witness": {
+            "kind": "accepted_editor_caret_alias",
+            "native_sha256": "cdcf6ce1fc4c3779ce9b1ed6e5cc496f573c77c3a7d1f4dea8778e915004e132",
+            "symbol": "SynEdit.TCustomSynEdit.InvalidateLine",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4636172,
+          "native": 9131380,
+          "witness": {
+            "kind": "accepted_editor_caret_alias",
+            "native_sha256": "c0701d3d7c4c85e9fe017f6ecc9b1126b5d773375a4a5471708efb519e553cff",
+            "symbol": "SynEdit.TCustomSynEdit.EnsureCursorPosVisible",
+            "width": 4
+          }
+        },
+        {
+          "compiled": 4597680,
+          "native": 9092784,
+          "witness": {
+            "kind": "accepted_editor_caret_alias",
+            "native_sha256": "9d32a35b4bd6e0eb60886f1e0e3d11c2398c14b8874e2671a4871a19f2d19982",
+            "symbol": "SynEdit.TCustomSynEdit.DecPaintLock",
+            "width": 4
+          }
+        }
+      ],
+      "archives": [
+        "decomp/experiments/synedit-78/proof.json",
+        "decomp/experiments/ui-synedit-20261116c/proof.json",
+        "decomp/experiments/synedit79-restored-20261120/proof.json",
+        "decomp/experiments/delphi-synedit-construction-and-input-20261121/proof.json",
+        "decomp/experiments/synedit-editing-20261115/proof.json",
+        "decomp/experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+        "decomp/experiments/fast-synedit-126/proof.json",
+        "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "502c36f1a48ab3c2731362a3b70494e58608ca1590548320000af291893f1061",
+          "names": [
+            "synedit.tcustomsynedit.setcaretxyex"
+          ],
+          "native_sha256": "7216eb80fcc59369bcb40a7b37999c96e6e06cc2340192d2177d3129404fe04a",
+          "native_top": 9112228,
+          "size": 575,
+          "va": 9111652
+        },
+        {
+          "compiled_sha256": "52bf838619f1e29a0f9e2c73613ece0049193ba9d59a741e9b02ac6a2dcc6ed7",
+          "names": [
+            "synedit.tcustomsynedit.invalidaterect"
+          ],
+          "native_sha256": "075df4c0a1dfa5f8d119b26fa7a3b9c9c9730a7f0fff84befe9ee23c80b7dc26",
+          "native_top": 9153860,
+          "size": 34,
+          "va": 9153824
+        }
+      ],
+      "folder": "srender",
+      "producer": {
+        ".dll": "7b73b664f0f570fb68f5bff51a58887f1e31911deae7190df3bd2d89a89de759",
+        ".map": "ce2f7b067e5c3553c6aa9fd7455c5b9a770bd26e52638817d297ec30f8697cdf"
+      },
+      "seed": "synedit79-restored-20261120",
+      "serial": 2,
+      "units": [
+        "synedit",
+        "synedithighlighter",
+        "syneditkeycmds",
+        "syneditmiscclasses",
+        "syneditsearch",
+        "synedittextbuffer",
+        "synhighlighterpas"
+      ]
+    },
+    "pascal-vcl-window-graphics": {
+      "address_witnesses": [],
+      "archives": [
+        "decomp/experiments/official-vcl-142/proof.json",
+        "decomp/experiments/terra-vcl-20261116-c/proof.json"
+      ],
+      "candidates": [
+        {
+          "compiled_sha256": "9d324e25ee46442320bd28934aa7e0e6fbd4bf207dca49ba234761c684a37445",
+          "names": [
+            "dialogs.tmessageform.createnew"
+          ],
+          "native_sha256": "33ab6d98f35b1b085e6bd8efd77edb342195681d86c54df1267da48e09ef0de1",
+          "native_top": 4456596,
+          "size": 118,
+          "va": 4456476
+        }
+      ],
+      "folder": "q-vcl-window-graphics",
+      "producer": {
+        ".dll": "3bc2e95778269ca1e04835910b2eff9f89b5bc5590efa1900220d40ce59cc58a",
+        ".map": "fe23333d5160d671325b313c21dae25c91901158c6695a3540fbfd537d508816"
+      },
+      "seed": "delphi-dialog-and-canvas-20261121-01",
+      "serial": 3,
+      "units": [
+        "dialogs",
+        "graphics",
+        "forms",
+        "comctrls"
+      ]
+    }
+  },
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "7c54d9614d5414e22778827f800a2a9caf1f9c14d2b0c3c3beebf92f475a53c0",
+  "manifest_sha256": "1b61d2e796f8d27a735dc3dee4d7b0340492798eff5540fb3bb9fe0abe6bc236",
+  "native_maps": [
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ]
+}

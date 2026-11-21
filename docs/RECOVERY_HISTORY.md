@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Восстановлены конструктор диалога, каретка SynEdit и IsNan для Single. Прирост 768 байт. [Доказательства](../decomp/experiments/delphi-construction-caret-and-float-20261121/README.md).
+
 21 ноября 2026, локально. Восстановлены копирование широких строк TNT и файловый помощник Indy. Прирост 826 байт. [Доказательства](../decomp/experiments/delphi-wide-assign-and-file-20261121/README.md).
 
 21 ноября 2026, локально. Восстановлены отрисовка строк, метки поля редактора и настройки подсветки SynEdit. Прирост 4 268 байт. [Доказательства](../decomp/experiments/delphi-synedit-render-and-registry-20261121/README.md).
