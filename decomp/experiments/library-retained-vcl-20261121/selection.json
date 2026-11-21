@@ -1,0 +1,171 @@
+{
+  "candidates": [
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          2036,
+          2113,
+          "procedure TCanvas.BrushCopy(const Dest: TRect;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "Graphics.TCanvas.BrushCopy",
+      "native_upper": 4400488,
+      "next": 4400488,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20800",
+        "frames": 3,
+        "size": 694
+      },
+      "size": 694,
+      "source": "pascal-library-retained-vcl-20261121/Graphics.pas",
+      "symbol": "graphics.tcanvas.brushcopy",
+      "va": 4399784
+    },
+    {
+      "carrier": "fast-vcl-109",
+      "declarations": [
+        [
+          1877,
+          1886,
+          "constructor TMessageForm.CreateNew(AOwner: TComponent);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "Dialogs.TMessageForm.CreateNew",
+      "native_upper": 4456596,
+      "next": 4456596,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 0,
+        "size": 118
+      },
+      "size": 118,
+      "source": "pascal-library-retained-vcl-20261121/Dialogs.pas",
+      "symbol": "dialogs.tmessageform.createnew",
+      "va": 4456476
+    },
+    {
+      "carrier": "fast-vcl-109",
+      "declarations": [
+        [
+          5765,
+          5778,
+          "procedure TScreen.SetCursors(Index: Integer;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "Forms.TScreen.SetCursors",
+      "native_upper": 4696236,
+      "next": 4696236,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ffff5f5e5bc3",
+        "frames": 0,
+        "size": 72
+      },
+      "size": 72,
+      "source": "pascal-library-retained-vcl-20261121/Forms.pas",
+      "symbol": "forms.tscreen.setcursors",
+      "va": 4696164
+    },
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          3707,
+          3712,
+          "function TPicture.GetIcon: TIcon;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "Graphics.TPicture.GetIcon",
+      "native_upper": 4411024,
+      "next": 4411024,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ff8b430c5bc3",
+        "frames": 0,
+        "size": 21
+      },
+      "size": 21,
+      "source": "pascal-library-retained-vcl-20261121/Graphics.pas",
+      "symbol": "graphics.tpicture.geticon",
+      "va": 4411000
+    },
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          3785,
+          3789,
+          "procedure TPicture.SaveToFile(const Filename: string);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "Graphics.TPicture.SaveToFile",
+      "native_upper": 4411532,
+      "next": 4411532,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ff51505f5ec3",
+        "frames": 0,
+        "size": 21
+      },
+      "size": 21,
+      "source": "pascal-library-retained-vcl-20261121/Graphics.pas",
+      "symbol": "graphics.tpicture.savetofile",
+      "va": 4411508
+    }
+  ],
+  "carrier": "official-vcl-142",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-retained-vcl-20261121",
+  "receipt": "decomp/experiments/library-retained-vcl-20261121/proof.json",
+  "separate_probe": {
+    "path": "pascal-library-retained-vcl-20261121/KeepProbe.dpr",
+    "sha256": "3341ff44820a022e7b192d46bf5e975deab7e5c02c0d9ba26bc83a88f567169a"
+  },
+  "variant_sources": [
+    {
+      "original": {
+        "path": "pascal-vcl-142/Dialogs.pas",
+        "sha256": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a"
+      },
+      "path": "pascal-library-retained-vcl-20261121/Dialogs.pas",
+      "sha256": "6f2b59fd50109fca0d83b567422735371f83b54ae208c28a32012c2676f56944"
+    },
+    {
+      "original": {
+        "path": "pascal-vcl-142/Forms.pas",
+        "sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b"
+      },
+      "path": "pascal-library-retained-vcl-20261121/Forms.pas",
+      "sha256": "dfef9bb8c8513bbdcc763da30d54660ec916c058598bc1da47cb88c157eb409c"
+    },
+    {
+      "original": {
+        "path": "pascal-vcl-142/Graphics.pas",
+        "sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38"
+      },
+      "path": "pascal-library-retained-vcl-20261121/Graphics.pas",
+      "sha256": "3f6090f319dee5ac604a5cb29dfda73c7ef1a41818f3489f50c55a7116b26596"
+    }
+  ],
+  "vcl_assets": true,
+  "vcl_literals": true,
+  "vcl_storage": true
+}
