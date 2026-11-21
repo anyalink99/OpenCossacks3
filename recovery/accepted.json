@@ -269,6 +269,7 @@
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json": "decomp/experiments/glscene-datafile-lifetime-20261120/verify.py",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-named-entrypoints-20261121/verify.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json": "decomp/experiments/glscene-silhouette-and-byte-list-20261120/verify.py",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json": "decomp/experiments/glscene-vector-list-assignment-20261120/verify.py",
@@ -999,6 +1000,7 @@
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
+    "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
@@ -87238,6 +87240,20 @@
       "va": 5320804
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+        "recovered/project.json:set795"
+      ],
+      "ranges": [
+        [
+          5320928,
+          5320986
+        ]
+      ],
+      "va": 5320928
+    },
+    {
       "indexed_ranges": [
         [
           5320988,
@@ -92743,6 +92759,20 @@
         ]
       ],
       "va": 5498516
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+        "recovered/project.json:set794"
+      ],
+      "ranges": [
+        [
+          5500052,
+          5500119
+        ]
+      ],
+      "va": 5500052
     },
     {
       "indexed_ranges": [
@@ -98253,6 +98283,48 @@
         ]
       ],
       "va": 5628428
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+        "recovered/project.json:set793"
+      ],
+      "ranges": [
+        [
+          5629176,
+          5629213
+        ]
+      ],
+      "va": 5629176
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+        "recovered/project.json:set793"
+      ],
+      "ranges": [
+        [
+          5629216,
+          5629265
+        ]
+      ],
+      "va": 5629216
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+        "recovered/project.json:set793"
+      ],
+      "ranges": [
+        [
+          5629268,
+          5629336
+        ]
+      ],
+      "va": 5629268
     },
     {
       "indexed_ranges": [
@@ -116070,6 +116142,20 @@
         ]
       ],
       "va": 6231624
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
+        "recovered/project.json:set793"
+      ],
+      "ranges": [
+        [
+          6231740,
+          6231798
+        ]
+      ],
+      "va": 6231740
     },
     {
       "indexed_ranges": [
@@ -259359,10 +259445,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 43.46676195375907,
-    "full_proved_bytes": 1507332,
+    "full_proved_bytes": 1507669,
     "indexed_bytes": 1302811,
-    "outside_index_bytes": 204521,
-    "unique_bodies": 14025,
+    "outside_index_bytes": 204858,
+    "unique_bodies": 14031,
     "unique_indexed_bodies": 12257
   }
 }

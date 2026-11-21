@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Исходные точки входа GLScene для поведения, частиц, текста и звуковых форматов. Прирост 337 байт. [Доказательства](../decomp/experiments/glscene-osw-named-entrypoints-20261121/README.md).
+
 21 ноября 2026, локально. Типизированные обёртки диспетчера памяти и Variant в System. Прирост 80 байт. [Доказательства](../decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json).
 
 21 ноября 2026, локально. Диспетчеризация ошибок и типизированный вызов обработчика текстового вывода System. Прирост 201 байт. [Доказательства](../decomp/experiments/delphi-system-report-callbacks-20261121/proof.json).
