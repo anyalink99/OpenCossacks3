@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Восстановить поиск служб Indy по имени и порту. Прирост 483 байт. [Доказательства](../decomp/experiments/delphi-indy-service-lookups-20261121/README.md).
+
 21 ноября 2026, локально. Явные секции инициализации и финализации модулей Delphi. Прирост 915 байт. [Доказательства](../decomp/experiments/delphi-unit-lifecycle-20261121/README.md).
 
 21 ноября 2026, локально. Перегрузки Themes и обработчики прокрутки SynEdit. Прирост 3 014 байт. [Доказательства](../decomp/experiments/delphi-theme-overloads-and-scroll-20261121/README.md).
