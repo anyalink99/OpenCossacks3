@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          1041,
+          1066,
+          "function FetchCaseInsensitive(var AInput: string;"
+        ]
+      ],
+      "native_name": "IdGlobal.FetchCaseInsensitive",
+      "native_upper": 5966872,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20400",
+        "frames": 1,
+        "size": 217
+      },
+      "size": 217,
+      "source": "pascal-network-indy-20261115/IdGlobal.pas",
+      "symbol": "idglobal.fetchcaseinsensitive",
+      "va": 5966640
+    },
+    {
+      "declarations": [
+        [
+          1067,
+          1098,
+          "function Fetch(var AInput: string;"
+        ]
+      ],
+      "native_name": "IdGlobal.Fetch",
+      "native_upper": 5967056,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b595dc20800",
+        "frames": 0,
+        "size": 163
+      },
+      "size": 163,
+      "source": "pascal-network-indy-20261115/IdGlobal.pas",
+      "symbol": "idglobal.fetch",
+      "va": 5966872
+    }
+  ],
+  "carrier": "indy-component-udp-dispatch-off-index-20261119",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "indy_position": true,
+  "module": "library-indy-strings-20261121",
+  "receipt": "decomp/experiments/library-indy-strings-20261121/proof.json"
+}

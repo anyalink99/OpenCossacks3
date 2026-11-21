@@ -236,6 +236,7 @@
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
     "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
     "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
+    "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
     "decomp/experiments/list-action-collections-20261118/proof.json": "decomp/experiments/list-action-collections-20261118/verify.py",
     "decomp/experiments/list-action-ownership-20261118/proof.json": "decomp/experiments/list-action-ownership-20261118/verify.py",
     "decomp/experiments/list-control-action-insertion-20261118/proof.json": "decomp/experiments/list-control-action-insertion-20261118/verify.py",
@@ -909,6 +910,7 @@
     "decomp/experiments/lan-client-records-20261116/proof.json",
     "decomp/experiments/lan-game-session-20261116/proof.json",
     "decomp/experiments/lan-select-20261116/proof.json",
+    "decomp/experiments/library-indy-strings-20261121/proof.json",
     "decomp/experiments/list-action-collections-20261118/proof.json",
     "decomp/experiments/list-action-ownership-20261118/proof.json",
     "decomp/experiments/list-control-action-insertion-20261118/proof.json",
@@ -100563,6 +100565,44 @@
         ]
       ],
       "va": 5966532
+    },
+    {
+      "indexed_ranges": [
+        [
+          5966640,
+          5966841
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-indy-strings-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          5966640,
+          5966857
+        ]
+      ],
+      "va": 5966640
+    },
+    {
+      "indexed_ranges": [
+        [
+          5966872,
+          5967035
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-indy-strings-20261121/proof.json",
+        "recovered/project.json:set661"
+      ],
+      "ranges": [
+        [
+          5966872,
+          5967035
+        ]
+      ],
+      "va": 5966872
     },
     {
       "indexed_ranges": [
@@ -251553,11 +251593,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.21680549355444,
-    "full_proved_bytes": 1382482,
-    "indexed_bytes": 1235374,
-    "outside_index_bytes": 147108,
-    "unique_bodies": 13604,
-    "unique_indexed_bodies": 11988
+    "byte_percentage": 41.22894992689985,
+    "full_proved_bytes": 1382862,
+    "indexed_bytes": 1235738,
+    "outside_index_bytes": 147124,
+    "unique_bodies": 13606,
+    "unique_indexed_bodies": 11990
   }
 }
