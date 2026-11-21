@@ -1,5 +1,7 @@
 # Прогресс восстановления
 
+21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 409 786 / 5 768 048 байт всего EXE (24,441301459%)**. В ledger 13 728 тел и 1 414 608 доказанных байтов Pascal, из них 163 193 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-incoming-prefix-official-vcl-142-20261121](decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 409 428 / 5 768 048 байт всего EXE (24,435094854%)**. В ledger 13 727 тел и 1 414 250 доказанных байтов Pascal, из них 162 835 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-synedit-caret-coordinate-20261121](decomp/experiments/library-synedit-caret-coordinate-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal с полным доказательством и свежей компиляцией Delphi 7. Установлено **1 408 853 / 5 768 048 байт всего EXE (24,425126143%)**. В ledger 13 726 тел и 1 413 675 доказанных байтов Pascal, из них 162 260 вне индекса. Полный checkpoint и проверка поведения ожидаются. [library-multimon-display-20261121](decomp/experiments/library-multimon-display-20261121/README.md), [library-prefix-owner-synedit-78-20261121](decomp/experiments/library-prefix-owner-synedit-78-20261121/README.md).

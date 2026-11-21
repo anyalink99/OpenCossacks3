@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 1 тел и 358 уникальных байтов. [library-incoming-prefix-official-vcl-142-20261121](../decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 575 уникальных байтов. [library-synedit-caret-coordinate-20261121](../decomp/experiments/library-synedit-caret-coordinate-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 4 тел и 574 уникальных байтов. [library-multimon-display-20261121](../decomp/experiments/library-multimon-display-20261121/README.md), [library-prefix-owner-synedit-78-20261121](../decomp/experiments/library-prefix-owner-synedit-78-20261121/README.md).

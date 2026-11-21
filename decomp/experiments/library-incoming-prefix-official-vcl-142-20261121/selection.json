@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TDockTree",
+        "native_sha256": "e6373646a01fd694c2e0572379be1949f9d3357329734fad6a30137e7f026544",
+        "slot": 36,
+        "style": "vmt",
+        "vmt": 4752624,
+        "width": 120
+      },
+      "native_name": "Controls.TDockTree.Create",
+      "native_upper": 4802888,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "docktree_alloc": true,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 358
+      },
+      "size": 358,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.tdocktree.create",
+      "va": 4802528
+    }
+  ],
+  "carrier": "official-vcl-142",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/vcl-form-dispatch-20261120/proof.json",
+    "experiments/vcl-form-lifecycle-persistence-20261120/proof.json"
+  ],
+  "focus_messages": true,
+  "gl_aliases": true,
+  "module": "library-incoming-prefix-official-vcl-142-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/vcl-form-dispatch-20261120/proof.json",
+    "experiments/vcl-form-lifecycle-persistence-20261120/proof.json"
+  ],
+  "vcl_assets": true,
+  "vcl_storage": true
+}

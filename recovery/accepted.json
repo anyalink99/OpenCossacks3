@@ -258,6 +258,7 @@
     "decomp/experiments/library-frame-help-20261121/proof.json": "decomp/experiments/library-frame-help-20261121/verify.py",
     "decomp/experiments/library-frame-images-20261121/proof.json": "decomp/experiments/library-frame-images-20261121/verify.py",
     "decomp/experiments/library-frame-vcl-fn-20261121/proof.json": "decomp/experiments/library-frame-vcl-fn-20261121/verify.py",
+    "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json": "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/verify.py",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
     "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
@@ -995,6 +996,7 @@
     "decomp/experiments/library-frame-help-20261121/proof.json",
     "decomp/experiments/library-frame-images-20261121/proof.json",
     "decomp/experiments/library-frame-vcl-fn-20261121/proof.json",
+    "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
     "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
     "decomp/experiments/library-indy-strings-20261121/proof.json",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
@@ -63478,6 +63480,20 @@
         ]
       ],
       "va": 4802516
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/proof.json",
+        "recovered/project.json:set725"
+      ],
+      "ranges": [
+        [
+          4802528,
+          4802886
+        ]
+      ],
+      "va": 4802528
     },
     {
       "indexed_ranges": [],
@@ -253815,10 +253831,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.75199465644933,
-    "full_proved_bytes": 1414250,
+    "full_proved_bytes": 1414608,
     "indexed_bytes": 1251415,
-    "outside_index_bytes": 162835,
-    "unique_bodies": 13727,
+    "outside_index_bytes": 163193,
+    "unique_bodies": 13728,
     "unique_indexed_bodies": 12047
   }
 }
