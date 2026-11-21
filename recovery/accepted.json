@@ -317,6 +317,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json": "decomp/experiments/library-synedit-highlighter-ctor-20261121/verify.py",
     "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json": "decomp/experiments/library-synedit-mark-gutter-20261121/verify.py",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json": "decomp/experiments/library-synedit-notify-event-constructor-20261121/verify.py",
+    "decomp/experiments/library-synedit-redo-20261121/proof.json": "decomp/experiments/library-synedit-redo-20261121/verify.py",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
     "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json": "decomp/experiments/library-sysutils-exit-callback-20261121/verify.py",
     "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json": "decomp/experiments/library-sysutils-exit-chain-20261121/verify.py",
@@ -1102,6 +1103,7 @@
     "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json",
     "decomp/experiments/library-synedit-mark-gutter-20261121/proof.json",
     "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json",
+    "decomp/experiments/library-synedit-redo-20261121/proof.json",
     "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
     "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json",
     "decomp/experiments/library-sysutils-exit-chain-20261121/proof.json",
@@ -240162,6 +240164,29 @@
     {
       "indexed_ranges": [
         [
+          9123792,
+          9124266
+        ],
+        [
+          9124280,
+          9124286
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-redo-20261121/proof.json",
+        "recovered/project.json:set773"
+      ],
+      "ranges": [
+        [
+          9123792,
+          9124286
+        ]
+      ],
+      "va": 9123792
+    },
+    {
+      "indexed_ranges": [
+        [
           9125816,
           9125966
         ],
@@ -255565,11 +255590,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.04429515243599,
-    "full_proved_bytes": 1429065,
-    "indexed_bytes": 1260176,
-    "outside_index_bytes": 168889,
-    "unique_bodies": 13820,
-    "unique_indexed_bodies": 12112
+    "byte_percentage": 42.06030978981456,
+    "full_proved_bytes": 1429559,
+    "indexed_bytes": 1260656,
+    "outside_index_bytes": 168903,
+    "unique_bodies": 13821,
+    "unique_indexed_bodies": 12113
   }
 }

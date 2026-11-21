@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "native_name": "SynEdit.sub_008B37D0",
+      "native_upper": 9124288,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "e55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 494
+      },
+      "size": 494,
+      "source": "pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.redo",
+      "synedit_command": true,
+      "va": 9123792
+    }
+  ],
+  "carrier": "fast-synedit-126",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-synedit-redo-20261121",
+  "receipt": "decomp/experiments/library-synedit-redo-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/delphi-stock-rtl-properties-20261120/proof.json",
+    "experiments/fast-rtl-123/proof.json",
+    "experiments/fast-synedit-126/proof.json",
+    "experiments/library-synedit-caret-coordinate-20261121/proof.json",
+    "experiments/library-synedit-gutter-paint-20261121/proof.json",
+    "experiments/library-synedit-highlighter-ctor-20261121/proof.json",
+    "experiments/library-synedit-mark-gutter-20261121/proof.json",
+    "experiments/library-synedit-notify-event-constructor-20261121/proof.json",
+    "experiments/library-synedit-scroll-closure-20261121/proof.json",
+    "experiments/official-vcl-142/proof.json",
+    "experiments/synedit-78/proof.json",
+    "experiments/synedit-editing-20261115/proof.json",
+    "experiments/synedit-font-and-highlighter-data-20261120/proof.json",
+    "experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+    "experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
+    "experiments/synedit-selection-primitives-20261120/proof.json",
+    "experiments/ui-synedit-20261116c/proof.json",
+    "experiments/library-synedit-command-20261121/proof.json"
+  ],
+  "synedit_commands": true
+}
