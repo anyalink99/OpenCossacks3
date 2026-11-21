@@ -281,10 +281,12 @@
     "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json": "decomp/experiments/library-glscene-quaternion-list-20261121/verify.py",
     "decomp/experiments/library-glscene-renderpoint-arrays-20261121/proof.json": "decomp/experiments/library-glscene-renderpoint-arrays-20261121/verify.py",
     "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json": "decomp/experiments/library-glscene-renderpoint-events-20261121/verify.py",
+    "decomp/experiments/library-glscene-scene-name-20261121/proof.json": "decomp/experiments/library-glscene-scene-name-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-fire-surface-20261121/proof.json": "decomp/experiments/library-glscene-shader-fire-surface-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
+    "decomp/experiments/library-glscene-texture-load-20261121/proof.json": "decomp/experiments/library-glscene-texture-load-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json": "decomp/experiments/library-glscene-texture-matrix-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-notification-20261121/proof.json": "decomp/experiments/library-glscene-texture-notification-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-paths-20261121/proof.json": "decomp/experiments/library-glscene-texture-paths-20261121/verify.py",
@@ -1081,10 +1083,12 @@
     "decomp/experiments/library-glscene-quaternion-list-20261121/proof.json",
     "decomp/experiments/library-glscene-renderpoint-arrays-20261121/proof.json",
     "decomp/experiments/library-glscene-renderpoint-events-20261121/proof.json",
+    "decomp/experiments/library-glscene-scene-name-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-fire-surface-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
+    "decomp/experiments/library-glscene-texture-load-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-matrix-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-notification-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-paths-20261121/proof.json",
@@ -75123,6 +75127,20 @@
       "va": 5027524
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-scene-name-20261121/proof.json",
+        "recovered/project.json:set789"
+      ],
+      "ranges": [
+        [
+          5027560,
+          5027614
+        ]
+      ],
+      "va": 5027560
+    },
+    {
       "indexed_ranges": [
         [
           5027632,
@@ -78251,6 +78269,25 @@
         ]
       ],
       "va": 5153064
+    },
+    {
+      "indexed_ranges": [
+        [
+          5153092,
+          5153179
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-texture-load-20261121/proof.json",
+        "recovered/project.json:set788"
+      ],
+      "ranges": [
+        [
+          5153092,
+          5153179
+        ]
+      ],
+      "va": 5153092
     },
     {
       "indexed_ranges": [
@@ -256144,11 +256181,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.11095608052427,
-    "full_proved_bytes": 1434263,
-    "indexed_bytes": 1262174,
-    "outside_index_bytes": 172089,
-    "unique_bodies": 13854,
-    "unique_indexed_bodies": 12125
+    "byte_percentage": 42.11385873354913,
+    "full_proved_bytes": 1434404,
+    "indexed_bytes": 1262261,
+    "outside_index_bytes": 172143,
+    "unique_bodies": 13856,
+    "unique_indexed_bodies": 12126
   }
 }
