@@ -6,7 +6,7 @@ from install import REPOSITORY, build_function, legacy
 
 
 def main(args=None, *, legacy_without_owner=False):
-    from d7_except_install_v2 import extend_builder
+    from d7_except_install_v3 import extend_builder
 
     builder = extend_builder(build_function(legacy_without_owner=legacy_without_owner), legacy.compile_pascal)
     run = FunctionType(legacy.main.__code__, dict(vars(legacy), build_project=builder),

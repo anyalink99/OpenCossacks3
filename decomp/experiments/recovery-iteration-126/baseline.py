@@ -206,11 +206,12 @@ def main():
     added_inputs[native_inputs_script.relative_to(ROOT).as_posix()] = SHA(native_inputs_script.read_bytes())
     added_inputs[extension_file.relative_to(ROOT).as_posix()] = SHA(extension_bytes)
 
-    from d7_except_install_v2 import extend_builder
+    from d7_except_install_v3 import extend_builder
 
     for name in ('d7_switch_install.py', 'd7_switch_link.py',
                  'd7_except_install.py', 'd7_except_link.py', 'd7_except_cfg.py',
-                 'd7_except_install_v2.py', 'd7_except_link_v2.py', 'd7_except_cfg_v2.py'):
+                 'd7_except_install_v2.py', 'd7_except_link_v2.py', 'd7_except_cfg_v2.py',
+                 'd7_except_install_v3.py', 'd7_except_link_v3.py', 'd7_except_cfg_v3.py'):
         path = ROOT/'decomp/toolchain/c3'/name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
 

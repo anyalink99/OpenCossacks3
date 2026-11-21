@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Delphi CopyBitmap и смежные методы с ранним выходом через finally. Прирост 2 566 байт. [Доказательства](../decomp/experiments/delphi-early-finally-unwind-20261121/README.md).
+
 21 ноября 2026, локально. Крупные таблицы переходов VCL в панели инструментов и оконных обработчиках. Прирост 4 225 байт. [Доказательства](../decomp/experiments/delphi-vcl-switch-dispatch-20261121/README.md).
 
 21 ноября 2026, локально. Потоки, JPEG и инициализация битмапа Delphi. Прирост 1 744 байт. [Доказательства](../decomp/experiments/delphi-stream-jpeg-and-bitmap-20261121/README.md).

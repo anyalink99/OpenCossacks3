@@ -80,6 +80,7 @@
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json": "decomp/experiments/delphi-construction-caret-and-float-20261121/verify.py",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json": "decomp/experiments/delphi-dense-and-nested-20261121/verify.py",
     "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json": "decomp/experiments/delphi-dialog-and-canvas-20261121/verify.py",
+    "decomp/experiments/delphi-early-finally-unwind-20261121/proof.json": "decomp/experiments/delphi-early-finally-unwind-20261121/verify.py",
     "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json": "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/verify.py",
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json": "decomp/experiments/delphi-editor-dispatcher-callees-20261121/verify.py",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json": "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/verify.py",
@@ -765,6 +766,7 @@
     "decomp/experiments/delphi-construction-caret-and-float-20261121/proof.json",
     "decomp/experiments/delphi-dense-and-nested-20261121/proof.json",
     "decomp/experiments/delphi-dialog-and-canvas-20261121/proof.json",
+    "decomp/experiments/delphi-early-finally-unwind-20261121/proof.json",
     "decomp/experiments/delphi-editor-and-wide-collection-slots-20261121/proof.json",
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json",
@@ -15711,6 +15713,20 @@
       "va": 4386976
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-early-finally-unwind-20261121/proof.json",
+        "recovered/project.json:set705"
+      ],
+      "ranges": [
+        [
+          4387076,
+          4387588
+        ]
+      ],
+      "va": 4387076
+    },
+    {
       "indexed_ranges": [
         [
           4387588,
@@ -20067,6 +20083,37 @@
         ]
       ],
       "va": 4417296
+    },
+    {
+      "indexed_ranges": [
+        [
+          4417372,
+          4418228
+        ],
+        [
+          4418235,
+          4418814
+        ],
+        [
+          4418821,
+          4418856
+        ],
+        [
+          4418993,
+          4419005
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-early-finally-unwind-20261121/proof.json",
+        "recovered/project.json:set707"
+      ],
+      "ranges": [
+        [
+          4417372,
+          4419005
+        ]
+      ],
+      "va": 4417372
     },
     {
       "indexed_ranges": [
@@ -250172,6 +250219,33 @@
       "va": 9295612
     },
     {
+      "indexed_ranges": [
+        [
+          9295660,
+          9295850
+        ],
+        [
+          9295923,
+          9296044
+        ],
+        [
+          9296069,
+          9296081
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-early-finally-unwind-20261121/proof.json",
+        "recovered/project.json:set706"
+      ],
+      "ranges": [
+        [
+          9295660,
+          9296081
+        ]
+      ],
+      "va": 9295660
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-combo-keyboard-20261119/proof.json",
@@ -255843,11 +255917,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.74083178691991,
-    "full_proved_bytes": 1465676,
-    "indexed_bytes": 1281053,
-    "outside_index_bytes": 184623,
-    "unique_bodies": 13831,
-    "unique_indexed_bodies": 12140
+    "byte_percentage": 42.80105349622889,
+    "full_proved_bytes": 1468242,
+    "indexed_bytes": 1282858,
+    "outside_index_bytes": 185384,
+    "unique_bodies": 13834,
+    "unique_indexed_bodies": 12142
   }
 }
