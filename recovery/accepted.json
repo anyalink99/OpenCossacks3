@@ -236,6 +236,8 @@
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
     "decomp/experiments/lan-game-session-20261116/proof.json": "decomp/experiments/lan-game-session-20261116/verify.py",
     "decomp/experiments/lan-select-20261116/proof.json": "decomp/experiments/lan-select-20261116/verify.py",
+    "decomp/experiments/library-dispatch-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-dispatch-fast-script-98ac-20261121/verify.py",
+    "decomp/experiments/library-dispatch-regex-62-20261121/proof.json": "decomp/experiments/library-dispatch-regex-62-20261121/verify.py",
     "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
@@ -912,6 +914,8 @@
     "decomp/experiments/lan-client-records-20261116/proof.json",
     "decomp/experiments/lan-game-session-20261116/proof.json",
     "decomp/experiments/lan-select-20261116/proof.json",
+    "decomp/experiments/library-dispatch-fast-script-98ac-20261121/proof.json",
+    "decomp/experiments/library-dispatch-regex-62-20261121/proof.json",
     "decomp/experiments/library-indy-strings-20261121/proof.json",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
@@ -67732,6 +67736,20 @@
       "va": 4893660
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-dispatch-regex-62-20261121/proof.json",
+        "recovered/project.json:set665"
+      ],
+      "ranges": [
+        [
+          4897156,
+          4897226
+        ]
+      ],
+      "va": 4897156
+    },
+    {
       "indexed_ranges": [
         [
           4897260,
@@ -81221,6 +81239,20 @@
         ]
       ],
       "va": 5274516
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-dispatch-fast-script-98ac-20261121/proof.json",
+        "recovered/project.json:set664"
+      ],
+      "ranges": [
+        [
+          5276700,
+          5276745
+        ]
+      ],
+      "va": 5276700
     },
     {
       "indexed_ranges": [
@@ -251678,10 +251710,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.280263494167,
-    "full_proved_bytes": 1384424,
+    "full_proved_bytes": 1384539,
     "indexed_bytes": 1237276,
-    "outside_index_bytes": 147148,
-    "unique_bodies": 13610,
+    "outside_index_bytes": 147263,
+    "unique_bodies": 13612,
     "unique_indexed_bodies": 11994
   }
 }

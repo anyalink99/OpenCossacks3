@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 2 тел и 115 уникальных байтов. [library-dispatch-fast-script-98ac-20261121](../decomp/experiments/library-dispatch-fast-script-98ac-20261121/README.md), [library-dispatch-regex-62-20261121](../decomp/experiments/library-dispatch-regex-62-20261121/README.md).
+
 21 ноября 2026. Р”РѕР±Р°РІР»РµРЅ РїСЂРѕРІРµСЂРµРЅРЅС‹Р№ РїР°РєРµС‚ Delphi 7 СЃ С‚РѕС‡РЅС‹РјРё РіСЂР°РЅРёС†Р°РјРё РёСЃС…РѕРґРЅС‹С… С‚РµР» Рё РґРѕРєР°Р·Р°РЅРЅС‹РјРё РїСЂРёРІСЏР·РєР°РјРё. [Доказательства](../decomp/experiments/library-tnt-event-owners-20261121/README.md).
 
 21 ноября 2026. Р”РѕР±Р°РІР»РµРЅ РїСЂРѕРІРµСЂРµРЅРЅС‹Р№ РїР°РєРµС‚ Delphi 7 СЃ С‚РѕС‡РЅС‹РјРё РіСЂР°РЅРёС†Р°РјРё РёСЃС…РѕРґРЅС‹С… С‚РµР» Рё РґРѕРєР°Р·Р°РЅРЅС‹РјРё РїСЂРёРІСЏР·РєР°РјРё. [Доказательства](../decomp/experiments/library-menu-hotkeys-20261121/README.md).
