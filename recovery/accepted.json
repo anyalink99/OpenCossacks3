@@ -264,7 +264,9 @@
     "decomp/experiments/library-rtl-ieee-20261121/proof.json": "decomp/experiments/library-rtl-ieee-20261121/verify.py",
     "decomp/experiments/library-stock-rtl-20261121/proof.json": "decomp/experiments/library-stock-rtl-20261121/verify.py",
     "decomp/experiments/library-stock-vcl-20261121/proof.json": "decomp/experiments/library-stock-vcl-20261121/verify.py",
+    "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json": "decomp/experiments/library-synedit-scroll-closure-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
+    "decomp/experiments/library-toolbar-handle-20261121/proof.json": "decomp/experiments/library-toolbar-handle-20261121/verify.py",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json": "decomp/experiments/library-vcl-frame-profile-20261121/verify.py",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json": "decomp/experiments/library-vcl-style-owners-20261121/verify.py",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json": "decomp/experiments/library-vmt-fast-behaviours-156-20261121/verify.py",
@@ -983,7 +985,9 @@
     "decomp/experiments/library-rtl-ieee-20261121/proof.json",
     "decomp/experiments/library-stock-rtl-20261121/proof.json",
     "decomp/experiments/library-stock-vcl-20261121/proof.json",
+    "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
+    "decomp/experiments/library-toolbar-handle-20261121/proof.json",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json",
     "decomp/experiments/library-vcl-style-owners-20261121/proof.json",
     "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json",
@@ -34342,6 +34346,29 @@
         ]
       ],
       "va": 4566724
+    },
+    {
+      "indexed_ranges": [
+        [
+          4567096,
+          4567387
+        ],
+        [
+          4567394,
+          4567401
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-toolbar-handle-20261121/proof.json",
+        "recovered/project.json:set708"
+      ],
+      "ranges": [
+        [
+          4567096,
+          4567401
+        ]
+      ],
+      "va": 4567096
     },
     {
       "indexed_ranges": [
@@ -237894,6 +237921,20 @@
       "va": 9120240
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
+        "recovered/project.json:set707"
+      ],
+      "ranges": [
+        [
+          9120248,
+          9121408
+        ]
+      ],
+      "va": 9120248
+    },
+    {
       "indexed_ranges": [
         [
           9121408,
@@ -253339,11 +253380,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.68800283459082,
-    "full_proved_bytes": 1408649,
-    "indexed_bytes": 1249497,
-    "outside_index_bytes": 159152,
-    "unique_bodies": 13700,
-    "unique_indexed_bodies": 12038
+    "byte_percentage": 41.69794525529667,
+    "full_proved_bytes": 1410114,
+    "indexed_bytes": 1249795,
+    "outside_index_bytes": 160319,
+    "unique_bodies": 13702,
+    "unique_indexed_bodies": 12039
   }
 }
