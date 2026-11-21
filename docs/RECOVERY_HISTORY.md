@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Принят GLScene SetElevation с проверкой RTTI, ограничения угла и уведомления коллекции. [Доказательства](../decomp/experiments/glscene-corona-elevation-20261121/README.md).
+
 21 ноября 2026. Приняты BeforeDestruction и AfterConstruction с проверкой VMT и хранения DragSave. [Доказательства](../decomp/experiments/vcl-drag-object-hooks-20261121/README.md).
 
 21 ноября 2026. Добавлено Pascal-тело GetScrollHint с проверенными ссылками на Forms.Application и класс подсказки. [Доказательства](../decomp/experiments/synedit-scroll-hint-20261121/README.md).

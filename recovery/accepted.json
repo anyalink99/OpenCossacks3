@@ -184,6 +184,7 @@
     "decomp/experiments/geometry-more-20261117/proof.json": "decomp/experiments/geometry-more-20261117/verify.py",
     "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-corona-elevation-20261121/proof.json": "decomp/experiments/glscene-corona-elevation-20261121/verify.py",
     "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json": "decomp/experiments/glscene-datafile-lifetime-20261120/verify.py",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
@@ -837,6 +838,7 @@
     "decomp/experiments/geometry-more-20261117/proof.json",
     "decomp/experiments/glscene-bitmap-44/edit-demo.json",
     "decomp/experiments/glscene-bitmap-44/proof.json",
+    "decomp/experiments/glscene-corona-elevation-20261121/proof.json",
     "decomp/experiments/glscene-data-01/proof.json",
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
@@ -91929,6 +91931,25 @@
         ]
       ],
       "va": 5629364
+    },
+    {
+      "indexed_ranges": [
+        [
+          5629408,
+          5629471
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-corona-elevation-20261121/proof.json",
+        "recovered/project.json:set641"
+      ],
+      "ranges": [
+        [
+          5629408,
+          5629471
+        ]
+      ],
+      "va": 5629408
     },
     {
       "indexed_ranges": [
@@ -250606,11 +250627,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 40.872123787808725,
-    "full_proved_bytes": 1370784,
-    "indexed_bytes": 1225043,
+    "byte_percentage": 40.87422570896466,
+    "full_proved_bytes": 1370847,
+    "indexed_bytes": 1225106,
     "outside_index_bytes": 145741,
-    "unique_bodies": 13559,
-    "unique_indexed_bodies": 11943
+    "unique_bodies": 13560,
+    "unique_indexed_bodies": 11944
   }
 }
