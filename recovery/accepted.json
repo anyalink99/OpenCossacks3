@@ -267,6 +267,7 @@
     "decomp/experiments/library-glscene-binary-reader-20261121/proof.json": "decomp/experiments/library-glscene-binary-reader-20261121/verify.py",
     "decomp/experiments/library-glscene-cadencer-subscription-20261121/proof.json": "decomp/experiments/library-glscene-cadencer-subscription-20261121/verify.py",
     "decomp/experiments/library-glscene-collection-paths-20261121/proof.json": "decomp/experiments/library-glscene-collection-paths-20261121/verify.py",
+    "decomp/experiments/library-glscene-coordinate-filers-20261121/proof.json": "decomp/experiments/library-glscene-coordinate-filers-20261121/verify.py",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
     "decomp/experiments/library-glscene-inertia-filers-20261121/proof.json": "decomp/experiments/library-glscene-inertia-filers-20261121/verify.py",
@@ -1065,6 +1066,7 @@
     "decomp/experiments/library-glscene-binary-reader-20261121/proof.json",
     "decomp/experiments/library-glscene-cadencer-subscription-20261121/proof.json",
     "decomp/experiments/library-glscene-collection-paths-20261121/proof.json",
+    "decomp/experiments/library-glscene-coordinate-filers-20261121/proof.json",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
     "decomp/experiments/library-glscene-inertia-filers-20261121/proof.json",
@@ -228243,6 +228245,44 @@
     {
       "indexed_ranges": [
         [
+          8980864,
+          8980941
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-coordinate-filers-20261121/proof.json",
+        "recovered/project.json:set786"
+      ],
+      "ranges": [
+        [
+          8980864,
+          8980941
+        ]
+      ],
+      "va": 8980864
+    },
+    {
+      "indexed_ranges": [
+        [
+          8980944,
+          8981008
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-coordinate-filers-20261121/proof.json",
+        "recovered/project.json:set786"
+      ],
+      "ranges": [
+        [
+          8980944,
+          8981008
+        ]
+      ],
+      "va": 8980944
+    },
+    {
+      "indexed_ranges": [
+        [
           8981008,
           8981079
         ]
@@ -228258,6 +228298,34 @@
         ]
       ],
       "va": 8981008
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-coordinate-filers-20261121/proof.json",
+        "recovered/project.json:set786"
+      ],
+      "ranges": [
+        [
+          8981100,
+          8981117
+        ]
+      ],
+      "va": 8981100
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-coordinate-filers-20261121/proof.json",
+        "recovered/project.json:set786"
+      ],
+      "ranges": [
+        [
+          8981120,
+          8981137
+        ]
+      ],
+      "va": 8981120
     },
     {
       "indexed_ranges": [
@@ -256060,11 +256128,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.10625178079431,
-    "full_proved_bytes": 1433353,
-    "indexed_bytes": 1262033,
-    "outside_index_bytes": 171320,
-    "unique_bodies": 13849,
-    "unique_indexed_bodies": 12123
+    "byte_percentage": 42.11095608052427,
+    "full_proved_bytes": 1433528,
+    "indexed_bytes": 1262174,
+    "outside_index_bytes": 171354,
+    "unique_bodies": 13853,
+    "unique_indexed_bodies": 12125
   }
 }
