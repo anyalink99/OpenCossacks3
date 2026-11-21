@@ -265,6 +265,7 @@
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-ctors-20261121/verify.py",
     "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-behaviour-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
+    "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
@@ -1026,6 +1027,7 @@
     "decomp/experiments/library-glscene-behaviour-ctors-20261121/proof.json",
     "decomp/experiments/library-glscene-behaviour-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
+    "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
@@ -77853,6 +77855,25 @@
     {
       "indexed_ranges": [
         [
+          5154500,
+          5154553
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
+        "recovered/project.json:set749"
+      ],
+      "ranges": [
+        [
+          5154500,
+          5154553
+        ]
+      ],
+      "va": 5154500
+    },
+    {
+      "indexed_ranges": [
+        [
           5155060,
           5155103
         ]
@@ -77870,6 +77891,25 @@
       "va": 5155060
     },
     {
+      "indexed_ranges": [
+        [
+          5155128,
+          5155181
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
+        "recovered/project.json:set749"
+      ],
+      "ranges": [
+        [
+          5155128,
+          5155181
+        ]
+      ],
+      "va": 5155128
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json",
@@ -77882,6 +77922,20 @@
         ]
       ],
       "va": 5155184
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
+        "recovered/project.json:set749"
+      ],
+      "ranges": [
+        [
+          5155668,
+          5155721
+        ]
+      ],
+      "va": 5155668
     },
     {
       "indexed_ranges": [],
@@ -254524,11 +254578,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.82135805459524,
-    "full_proved_bytes": 1418121,
-    "indexed_bytes": 1253494,
-    "outside_index_bytes": 164627,
-    "unique_bodies": 13764,
-    "unique_indexed_bodies": 12075
+    "byte_percentage": 41.82489462034967,
+    "full_proved_bytes": 1418280,
+    "indexed_bytes": 1253600,
+    "outside_index_bytes": 164680,
+    "unique_bodies": 13767,
+    "unique_indexed_bodies": 12077
   }
 }

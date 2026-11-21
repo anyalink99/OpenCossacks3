@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TOSWPictureImage",
+        "compiled_class": "TGLPictureImage",
+        "native_sha256": "1d6aff9ff3dce5dc52610dfc837ed5781ca645f0f05af092c6bc4273b601afaf",
+        "slot": 12,
+        "style": "vmt",
+        "vmt": 5141104,
+        "width": 52
+      },
+      "native_name": "OSWTexture.sub_004EA6C4",
+      "native_upper": 5154556,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 53
+      },
+      "size": 53,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLTexture.pas",
+      "symbol": "gltexture.tglpictureimage.create",
+      "va": 5154500
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          2386,
+          2392,
+          "constructor TGLPersistentImage.Create(AOwner: TPersistent);"
+        ]
+      ],
+      "native_name": "OSWTexture.TOSWPersistentImage.Create",
+      "ordinal": 0,
+      "size": 53,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLTexture.pas",
+      "symbol": "gltexture.tglpersistentimage.create",
+      "va": 5155128
+    },
+    {
+      "declarations": [
+        [
+          2468,
+          2474,
+          "constructor TGLPicFileImage.Create(AOwner: TPersistent);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWPicFileImage",
+        "compiled_class": "TGLPicFileImage",
+        "native_sha256": "07eea8509bf2cb0809d4520f26a48110ff28f7506f3630dd748f2b21cfcbf008",
+        "slot": 12,
+        "style": "vmt",
+        "vmt": 5141564,
+        "width": 64
+      },
+      "free_operand_observations": 1,
+      "native_name": "OSWTexture.sub_004EAB54",
+      "native_upper": 5155724,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "frames": 0,
+        "size": 53
+      },
+      "size": 53,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLTexture.pas",
+      "symbol": "gltexture.tglpicfileimage.create",
+      "va": 5155668
+    }
+  ],
+  "carrier": "glscene-scene-svn-2004-06-30-GLObjects",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "image_constructor": true,
+  "module": "library-glscene-image-constructors-20261121",
+  "receipt": "decomp/experiments/library-glscene-image-constructors-20261121/proof.json"
+}
