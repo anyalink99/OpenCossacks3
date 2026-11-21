@@ -246,6 +246,13 @@
     "decomp/experiments/library-stock-rtl-20261121/proof.json": "decomp/experiments/library-stock-rtl-20261121/verify.py",
     "decomp/experiments/library-stock-vcl-20261121/proof.json": "decomp/experiments/library-stock-vcl-20261121/verify.py",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json": "decomp/experiments/library-tnt-event-owners-20261121/verify.py",
+    "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-vmt-fast-script-98ac-20261121/verify.py",
+    "decomp/experiments/library-vmt-fast-vcl-109-20261121/proof.json": "decomp/experiments/library-vmt-fast-vcl-109-20261121/verify.py",
+    "decomp/experiments/library-vmt-fast-vcl-117-20261121/proof.json": "decomp/experiments/library-vmt-fast-vcl-117-20261121/verify.py",
+    "decomp/experiments/library-vmt-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-vmt-fast-vcl-120-20261121/verify.py",
+    "decomp/experiments/library-vmt-official-vcl-107-20261121/proof.json": "decomp/experiments/library-vmt-official-vcl-107-20261121/verify.py",
+    "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json": "decomp/experiments/library-vmt-official-vcl-121-20261121/verify.py",
+    "decomp/experiments/library-vmt-synedit-78-20261121/proof.json": "decomp/experiments/library-vmt-synedit-78-20261121/verify.py",
     "decomp/experiments/list-action-collections-20261118/proof.json": "decomp/experiments/list-action-collections-20261118/verify.py",
     "decomp/experiments/list-action-ownership-20261118/proof.json": "decomp/experiments/list-action-ownership-20261118/verify.py",
     "decomp/experiments/list-control-action-insertion-20261118/proof.json": "decomp/experiments/list-control-action-insertion-20261118/verify.py",
@@ -929,6 +936,13 @@
     "decomp/experiments/library-stock-rtl-20261121/proof.json",
     "decomp/experiments/library-stock-vcl-20261121/proof.json",
     "decomp/experiments/library-tnt-event-owners-20261121/proof.json",
+    "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json",
+    "decomp/experiments/library-vmt-fast-vcl-109-20261121/proof.json",
+    "decomp/experiments/library-vmt-fast-vcl-117-20261121/proof.json",
+    "decomp/experiments/library-vmt-fast-vcl-120-20261121/proof.json",
+    "decomp/experiments/library-vmt-official-vcl-107-20261121/proof.json",
+    "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+    "decomp/experiments/library-vmt-synedit-78-20261121/proof.json",
     "decomp/experiments/list-action-collections-20261118/proof.json",
     "decomp/experiments/list-action-ownership-20261118/proof.json",
     "decomp/experiments/list-control-action-insertion-20261118/proof.json",
@@ -18405,6 +18419,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set675"
+      ],
+      "ranges": [
+        [
+          4412780,
+          4412850
+        ]
+      ],
+      "va": 4412780
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-graphics-image-lifetime-20261120/proof.json",
         "recovered/project.json:set524"
       ],
@@ -18599,6 +18627,20 @@
         ]
       ],
       "va": 4413980
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set675"
+      ],
+      "ranges": [
+        [
+          4414364,
+          4414543
+        ]
+      ],
+      "va": 4414364
     },
     {
       "indexed_ranges": [],
@@ -23484,6 +23526,20 @@
         ]
       ],
       "va": 4455916
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          4455952,
+          4456013
+        ]
+      ],
+      "va": 4455952
     },
     {
       "indexed_ranges": [
@@ -29362,6 +29418,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          4535324,
+          4535533
+        ]
+      ],
+      "va": 4535324
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-common-controls-styles-and-links-20261120/proof.json",
         "recovered/project.json:set541"
       ],
@@ -30399,6 +30469,20 @@
         ]
       ],
       "va": 4540536
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-fast-vcl-109-20261121/proof.json",
+        "recovered/project.json:set672"
+      ],
+      "ranges": [
+        [
+          4540772,
+          4540840
+        ]
+      ],
+      "va": 4540772
     },
     {
       "indexed_ranges": [
@@ -33847,6 +33931,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          4565728,
+          4566160
+        ]
+      ],
+      "va": 4565728
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-common-controls-methods-20261118/proof.json",
         "recovered/project.json:set334"
       ],
@@ -37101,6 +37199,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          4618968,
+          4619053
+        ]
+      ],
+      "va": 4618968
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-winapi-dispatch-20261118/proof.json",
         "recovered/project.json:set347"
       ],
@@ -38339,6 +38451,20 @@
         ]
       ],
       "va": 4625180
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          4625396,
+          4625540
+        ]
+      ],
+      "va": 4625396
     },
     {
       "indexed_ranges": [],
@@ -41532,6 +41658,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          4644328,
+          4644434
+        ]
+      ],
+      "va": 4644328
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-standard-control-styles-20261120/proof.json",
         "recovered/project.json:set534"
       ],
@@ -44233,6 +44373,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-vmt-fast-vcl-109-20261121/proof.json",
+        "recovered/project.json:set672"
+      ],
+      "ranges": [
+        [
+          4672232,
+          4672450
+        ]
+      ],
+      "va": 4672232
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set415"
       ],
@@ -44295,6 +44449,20 @@
         ]
       ],
       "va": 4672636
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-121-20261121/proof.json",
+        "recovered/project.json:set676"
+      ],
+      "ranges": [
+        [
+          4672780,
+          4672872
+        ]
+      ],
+      "va": 4672780
     },
     {
       "indexed_ranges": [],
@@ -45735,6 +45903,20 @@
         ]
       ],
       "va": 4684892
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-fast-vcl-109-20261121/proof.json",
+        "recovered/project.json:set672"
+      ],
+      "ranges": [
+        [
+          4684920,
+          4685106
+        ]
+      ],
+      "va": 4684920
     },
     {
       "indexed_ranges": [],
@@ -49066,6 +49248,20 @@
         ]
       ],
       "va": 4710588
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-fast-vcl-117-20261121/proof.json",
+        "recovered/project.json:set673"
+      ],
+      "ranges": [
+        [
+          4710620,
+          4710694
+        ]
+      ],
+      "va": 4710620
     },
     {
       "indexed_ranges": [
@@ -61925,6 +62121,20 @@
       "va": 4800632
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set675"
+      ],
+      "ranges": [
+        [
+          4800664,
+          4800833
+        ]
+      ],
+      "va": 4800664
+    },
+    {
       "indexed_ranges": [
         [
           4800840,
@@ -62724,6 +62934,20 @@
         ]
       ],
       "va": 4806092
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set675"
+      ],
+      "ranges": [
+        [
+          4806312,
+          4806668
+        ]
+      ],
+      "va": 4806312
     },
     {
       "indexed_ranges": [],
@@ -71549,6 +71773,25 @@
         ]
       ],
       "va": 4994584
+    },
+    {
+      "indexed_ranges": [
+        [
+          4996396,
+          4996456
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-fast-script-98ac-20261121/proof.json",
+        "recovered/project.json:set671"
+      ],
+      "ranges": [
+        [
+          4996396,
+          4996456
+        ]
+      ],
+      "va": 4996396
     },
     {
       "indexed_ranges": [
@@ -99003,6 +99246,20 @@
       "va": 5949072
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-fast-vcl-120-20261121/proof.json",
+        "recovered/project.json:set674"
+      ],
+      "ranges": [
+        [
+          5949332,
+          5949611
+        ]
+      ],
+      "va": 5949332
+    },
+    {
       "indexed_ranges": [
         [
           5949612,
@@ -109833,6 +110090,20 @@
         ]
       ],
       "va": 6227196
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-fast-vcl-120-20261121/proof.json",
+        "recovered/project.json:set674"
+      ],
+      "ranges": [
+        [
+          6227264,
+          6227453
+        ]
+      ],
+      "va": 6227264
     },
     {
       "indexed_ranges": [],
@@ -230154,6 +230425,25 @@
       "va": 9046724
     },
     {
+      "indexed_ranges": [
+        [
+          9046976,
+          9047042
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-synedit-78-20261121/proof.json",
+        "recovered/project.json:set677"
+      ],
+      "ranges": [
+        [
+          9046976,
+          9047042
+        ]
+      ],
+      "va": 9046976
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/synedit-mouse-and-renderer-cleanup-20261120/proof.json",
@@ -230389,6 +230679,25 @@
         ]
       ],
       "va": 9047692
+    },
+    {
+      "indexed_ranges": [
+        [
+          9047720,
+          9047835
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-synedit-78-20261121/proof.json",
+        "recovered/project.json:set677"
+      ],
+      "ranges": [
+        [
+          9047720,
+          9047835
+        ]
+      ],
+      "va": 9047720
     },
     {
       "indexed_ranges": [],
@@ -232647,6 +232956,25 @@
         ]
       ],
       "va": 9063188
+    },
+    {
+      "indexed_ranges": [
+        [
+          9063364,
+          9063432
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-synedit-78-20261121/proof.json",
+        "recovered/project.json:set677"
+      ],
+      "ranges": [
+        [
+          9063364,
+          9063432
+        ]
+      ],
+      "va": 9063364
     },
     {
       "indexed_ranges": [],
@@ -235289,6 +235617,29 @@
     {
       "indexed_ranges": [
         [
+          9095500,
+          9095709
+        ],
+        [
+          9095755,
+          9095771
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-synedit-78-20261121/proof.json",
+        "recovered/project.json:set677"
+      ],
+      "ranges": [
+        [
+          9095500,
+          9095771
+        ]
+      ],
+      "va": 9095500
+    },
+    {
+      "indexed_ranges": [
+        [
           9095772,
           9095867
         ]
@@ -236439,6 +236790,20 @@
         ]
       ],
       "va": 9118780
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vmt-synedit-78-20261121/proof.json",
+        "recovered/project.json:set677"
+      ],
+      "ranges": [
+        [
+          9118820,
+          9119159
+        ]
+      ],
+      "va": 9118820
     },
     {
       "indexed_ranges": [
@@ -252046,11 +252411,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.397103619374775,
-    "full_proved_bytes": 1388195,
-    "indexed_bytes": 1240778,
-    "outside_index_bytes": 147417,
-    "unique_bodies": 13629,
-    "unique_indexed_bodies": 12011
+    "byte_percentage": 41.414919903458426,
+    "full_proved_bytes": 1392031,
+    "indexed_bytes": 1241312,
+    "outside_index_bytes": 150719,
+    "unique_bodies": 13652,
+    "unique_indexed_bodies": 12016
   }
 }

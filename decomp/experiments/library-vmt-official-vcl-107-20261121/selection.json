@@ -1,0 +1,137 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          9817,
+          9855,
+          "procedure TDockTree.PaintSite(DC: HDC);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TDockTree",
+        "compiled_class": "TDockTree",
+        "native_sha256": "a6eea859b9bb5f2149e99e415a7e14e4f8614cbcedc426274f2ebdb53c0a203e",
+        "slot": 40,
+        "style": "vmt",
+        "vmt": 4752624,
+        "width": 120
+      },
+      "free_operand_observations": 1,
+      "native_name": "Controls.TDockTree.PaintSite",
+      "native_upper": 4806668,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 3,
+        "size": 356
+      },
+      "size": 356,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.tdocktree.paintsite",
+      "va": 4806312
+    },
+    {
+      "declarations": [
+        [
+          8911,
+          8926,
+          "procedure TCustomControl.PaintWindow(DC: HDC);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomControl",
+        "compiled_class": "TCustomControl",
+        "native_sha256": "cb0795bbf1475646dd7bbf81050abe93fa8c2aad78adb4d3a1b920f58dd5a567",
+        "slot": 184,
+        "style": "vmt",
+        "vmt": 4750816,
+        "width": 524
+      },
+      "free_operand_observations": 0,
+      "native_name": "Controls.TCustomControl.PaintWindow",
+      "native_upper": 4800836,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ebea5b595dc3",
+        "frames": 2,
+        "size": 169
+      },
+      "size": 169,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.tcustomcontrol.paintwindow",
+      "va": 4800664
+    },
+    {
+      "declarations": [
+        [
+          4346,
+          4359,
+          "procedure TMetafile.SaveToFile(const Filename: String);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TMetafile",
+        "compiled_class": "TMetafile",
+        "native_sha256": "8b50e40b0eb3a6935f12438a46984d8191936632ab7a118bdee8ffad5a107c31",
+        "slot": 80,
+        "style": "vmt",
+        "vmt": 4392840,
+        "width": 48
+      },
+      "free_operand_observations": 1,
+      "native_name": "Graphics.TMetafile.SaveToFile",
+      "native_upper": 4414560,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "eb5b8be55dc3",
+        "frames": 2,
+        "size": 179
+      },
+      "size": 179,
+      "source": "pascal-vcl-107/Graphics.pas",
+      "symbol": "graphics.tmetafile.savetofile",
+      "va": 4414364
+    },
+    {
+      "declarations": [
+        [
+          4037,
+          4044,
+          "constructor TMetafile.Create;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TMetafile",
+        "compiled_class": "TMetafile",
+        "native_sha256": "02e48c75ed2df10904fef668160791a728ddfa20f9e61eab2357a115e70eefc3",
+        "slot": 72,
+        "style": "vmt",
+        "vmt": 4392840,
+        "width": 48
+      },
+      "free_operand_observations": 0,
+      "native_name": "Graphics.TMetafile.Create",
+      "native_upper": 4412852,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "frames": 0,
+        "size": 70
+      },
+      "size": 70,
+      "source": "pascal-vcl-107/Graphics.pas",
+      "symbol": "graphics.tmetafile.create",
+      "va": 4412780
+    }
+  ],
+  "carrier": "official-vcl-107",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-vmt-official-vcl-107-20261121",
+  "receipt": "decomp/experiments/library-vmt-official-vcl-107-20261121/proof.json"
+}

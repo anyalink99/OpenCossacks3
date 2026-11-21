@@ -1,0 +1,105 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          2286,
+          2312,
+          "procedure TScrollingWinControl.WMSize(var Message: TWMSize);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TScrollingWinControl",
+        "compiled_class": "TScrollingWinControl",
+        "native_sha256": "7c98c8305ad817dd9d2cb420cc7c81612386d766a17f6377c4432866ad65303f",
+        "slot": 5,
+        "style": "dmt",
+        "vmt": 4656752,
+        "width": 540
+      },
+      "free_operand_observations": 0,
+      "native_name": "Forms.TScrollingWinControl.WMSize",
+      "native_upper": 4672452,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ffff5b595dc3",
+        "frames": 2,
+        "size": 218
+      },
+      "size": 218,
+      "source": "pascal-fast-vcl-109/Forms.pas",
+      "symbol": "forms.tscrollingwincontrol.wmsize",
+      "va": 4672232
+    },
+    {
+      "declarations": [
+        [
+          3968,
+          3982,
+          "procedure TCustomForm.PaintWindow(DC: HDC);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomForm",
+        "compiled_class": "TCustomForm",
+        "native_sha256": "49a915e8990bbaf8689680c4d14c5af7ec52ccf4dedc6305fc3306e99facfacf",
+        "slot": 184,
+        "style": "vmt",
+        "vmt": 4660696,
+        "width": 760
+      },
+      "free_operand_observations": 0,
+      "native_name": "Forms.TCustomForm.PaintWindow",
+      "native_upper": 4685108,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ea5e5b595dc3",
+        "frames": 2,
+        "size": 186
+      },
+      "size": 186,
+      "source": "pascal-fast-vcl-109/Forms.pas",
+      "symbol": "forms.tcustomform.paintwindow",
+      "va": 4684920
+    },
+    {
+      "declarations": [
+        [
+          12576,
+          12582,
+          "constructor TWorkArea.Create(Collection: TCollection);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TWorkArea",
+        "compiled_class": "TWorkArea",
+        "native_sha256": "4274ce4683126d741f6271ef3fa3990d72d56423ed104235bbed9cf920208e5a",
+        "slot": 28,
+        "style": "vmt",
+        "vmt": 4516260,
+        "width": 36
+      },
+      "free_operand_observations": 0,
+      "native_name": "ComCtrls.TWorkArea.Create",
+      "native_upper": 4540840,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "frames": 0,
+        "size": 68
+      },
+      "size": 68,
+      "source": "pascal-fast-vcl-109/ComCtrls.pas",
+      "symbol": "comctrls.tworkarea.create",
+      "va": 4540772
+    }
+  ],
+  "carrier": "fast-vcl-109",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-vmt-fast-vcl-109-20261121",
+  "receipt": "decomp/experiments/library-vmt-fast-vcl-109-20261121/proof.json"
+}

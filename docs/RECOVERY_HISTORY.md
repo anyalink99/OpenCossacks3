@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 23 тел и 3836 уникальных байтов. [library-vmt-fast-script-98ac-20261121](../decomp/experiments/library-vmt-fast-script-98ac-20261121/README.md), [library-vmt-fast-vcl-109-20261121](../decomp/experiments/library-vmt-fast-vcl-109-20261121/README.md), [library-vmt-fast-vcl-117-20261121](../decomp/experiments/library-vmt-fast-vcl-117-20261121/README.md), [library-vmt-fast-vcl-120-20261121](../decomp/experiments/library-vmt-fast-vcl-120-20261121/README.md), [library-vmt-official-vcl-107-20261121](../decomp/experiments/library-vmt-official-vcl-107-20261121/README.md), [library-vmt-official-vcl-121-20261121](../decomp/experiments/library-vmt-official-vcl-121-20261121/README.md), [library-vmt-synedit-78-20261121](../decomp/experiments/library-vmt-synedit-78-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 5 тел и 926 уникальных байтов. [library-retained-vcl-20261121](../decomp/experiments/library-retained-vcl-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 66 уникальных байтов. [library-bounded-fast-script-98ae-20261121](../decomp/experiments/library-bounded-fast-script-98ae-20261121/README.md).

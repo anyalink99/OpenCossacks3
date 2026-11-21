@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          1415,
+          1449,
+          "procedure TServerWinSocket.Disconnect(Socket: TSocket);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TServerWinSocket",
+        "compiled_class": "TServerWinSocket",
+        "native_sha256": "8bc007a021d179268a0294111bfc324a48a0845f4bc3ed0f9b22a5a9f56c4873",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 5940228,
+        "width": 184
+      },
+      "free_operand_observations": 0,
+      "native_name": "ScktComp.TServerWinSocket.Disconnect",
+      "native_upper": 5949612,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b59595dc3",
+        "frames": 2,
+        "size": 279
+      },
+      "size": 279,
+      "source": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "scktcomp.tserverwinsocket.disconnect",
+      "va": 5949332
+    },
+    {
+      "declarations": [
+        [
+          5066,
+          5076,
+          "procedure TStringGrid.SetEditText(ACol, ARow: Longint;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TStringGrid",
+        "compiled_class": "TStringGrid",
+        "native_sha256": "2d0f72ec7837d5c04d6e472df93dbaa7caff6eddce8ad190e4a443a99e4c7ee3",
+        "slot": -82,
+        "style": "dmt",
+        "vmt": 6196392,
+        "width": 748
+      },
+      "free_operand_observations": 0,
+      "native_name": "Grids.TStringGrid.SetEditText",
+      "native_upper": 6227456,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "f05b8be55dc20400",
+        "frames": 2,
+        "size": 189
+      },
+      "size": 189,
+      "source": "pascal-fast-vcl-120/Grids.pas",
+      "symbol": "grids.tstringgrid.setedittext",
+      "va": 6227264
+    }
+  ],
+  "carrier": "fast-vcl-120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-vmt-fast-vcl-120-20261121",
+  "receipt": "decomp/experiments/library-vmt-fast-vcl-120-20261121/proof.json"
+}

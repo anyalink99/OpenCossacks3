@@ -1,0 +1,175 @@
+{
+  "claim": "Full exact independent Delphi Pascal body proofs.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLProbe117.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "b7d2d153e6ac04abe7a9d730b07dbf67485577bc834641c18838f59b114284ec",
+      "file_offset": 513244,
+      "indexed_bytes": 0,
+      "instructions": 26,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "38fa17870eea21d3c12d8b2596f6697e4efdd4f4a296561c224b4839cc96727d",
+        "compiled_va": 4552800,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          7,
+          7,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "b7d2d153e6ac04abe7a9d730b07dbf67485577bc834641c18838f59b114284ec",
+        "native_va": 4710620,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4552814,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 4710634,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207648,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0268f8ff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4297752,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c902fbff",
+            "native_target": 4383680,
+            "offset": 23,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4552869,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 4710689,
+            "offset": 53,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207736,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2d68f8ff",
+            "native_target": 4213060,
+            "offset": 55,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 74
+      },
+      "map_symbol": "ImgList.TCustomImageList.Create",
+      "name": "TCustomImageList.Create",
+      "size": 74,
+      "unit": "ImgList",
+      "va": 4710620
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "library-vmt-fast-vcl-117-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "RTLProbe117.dll",
+  "source_directory": "pascal-fast-vcl-117",
+  "sources": [
+    {
+      "path": "pascal-fast-vcl-117/ActnList.pas",
+      "sha256": "08ef5287d8fc3793ff3dd475b1c2dadc77c28e9a66990fc94838ebc78135d495"
+    },
+    {
+      "path": "pascal-fast-vcl-117/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-vcl-117/Buttons.pas",
+      "sha256": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da"
+    },
+    {
+      "path": "pascal-fast-vcl-117/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-vcl-117/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-vcl-117/ExtDlgs.pas",
+      "sha256": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20"
+    },
+    {
+      "path": "pascal-fast-vcl-117/ImgList.pas",
+      "sha256": "2e578571d5592453143076198982fa700d62f6ff1da056622828b64115036007"
+    },
+    {
+      "path": "pascal-fast-vcl-117/Menus.pas",
+      "sha256": "b3223008b8d57bf63516ba505598be158d925d4c11dc9ec6b2b39191fe0dcb5c"
+    },
+    {
+      "path": "pascal-fast-vcl-117/RTLProbe117.dpr",
+      "sha256": "d4cef553d56b1061399b5684fdcbb63dfdfc7156cbde2ff126a1cd64a7a59c00"
+    }
+  ]
+}
