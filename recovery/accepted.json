@@ -84,6 +84,7 @@
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json": "decomp/experiments/delphi-editor-dispatcher-callees-20261121/verify.py",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json": "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/verify.py",
     "decomp/experiments/delphi-except-multiframe-20261121/proof.json": "decomp/experiments/delphi-except-multiframe-20261121/verify.py",
+    "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json": "decomp/experiments/delphi-exception-data-bindings-20261121/verify.py",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_rtl.py",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json": "decomp/experiments/delphi-file-dialog-20261120/verify_vcl.py",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json": "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/verify.py",
@@ -764,6 +765,7 @@
     "decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json",
     "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/proof.json",
     "decomp/experiments/delphi-except-multiframe-20261121/proof.json",
+    "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/rtl-file-proof.json",
     "decomp/experiments/delphi-file-dialog-20261120/vcl-dialog-proof.json",
     "decomp/experiments/delphi-glyph-cache-and-mask-blit-20261121/proof.json",
@@ -19019,6 +19021,43 @@
     {
       "indexed_ranges": [
         [
+          4411200,
+          4411395
+        ],
+        [
+          4411418,
+          4411492
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4411200,
+          4411506
+        ]
+      ],
+      "va": 4411200
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4411532,
+          4411727
+        ]
+      ],
+      "va": 4411532
+    },
+    {
+      "indexed_ranges": [
+        [
           4411728,
           4411769
         ]
@@ -19166,6 +19205,20 @@
         ]
       ],
       "va": 4412056
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4412096,
+          4412373
+        ]
+      ],
+      "va": 4412096
     },
     {
       "indexed_ranges": [],
@@ -20388,6 +20441,29 @@
     {
       "indexed_ranges": [
         [
+          4421964,
+          4422134
+        ],
+        [
+          4422172,
+          4422188
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4421964,
+          4422188
+        ]
+      ],
+      "va": 4421964
+    },
+    {
+      "indexed_ranges": [
+        [
           4422188,
           4422284
         ]
@@ -20507,6 +20583,29 @@
         ]
       ],
       "va": 4424416
+    },
+    {
+      "indexed_ranges": [
+        [
+          4424528,
+          4424683
+        ],
+        [
+          4424706,
+          4424722
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4424528,
+          4424722
+        ]
+      ],
+      "va": 4424528
     },
     {
       "indexed_ranges": [],
@@ -20860,6 +20959,29 @@
         ]
       ],
       "va": 4427356
+    },
+    {
+      "indexed_ranges": [
+        [
+          4427476,
+          4427617
+        ],
+        [
+          4427640,
+          4427653
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4427476,
+          4427653
+        ]
+      ],
+      "va": 4427476
     },
     {
       "indexed_ranges": [],
@@ -24779,6 +24901,29 @@
     {
       "indexed_ranges": [
         [
+          4456728,
+          4456918
+        ],
+        [
+          4456985,
+          4457030
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4456728,
+          4457044
+        ]
+      ],
+      "va": 4456728
+    },
+    {
+      "indexed_ranges": [
+        [
           4457044,
           4457477
         ]
@@ -26760,6 +26905,29 @@
       "va": 4483028
     },
     {
+      "indexed_ranges": [
+        [
+          4483060,
+          4483102
+        ],
+        [
+          4483145,
+          4483151
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set696"
+      ],
+      "ranges": [
+        [
+          4483060,
+          4483151
+        ]
+      ],
+      "va": 4483060
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-clipboard-graphics-20261120/proof.json",
@@ -27830,6 +27998,20 @@
       "va": 4493140
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4494028,
+          4494161
+        ]
+      ],
+      "va": 4494028
+    },
+    {
       "indexed_ranges": [
         [
           4495032,
@@ -27847,6 +28029,29 @@
         ]
       ],
       "va": 4495032
+    },
+    {
+      "indexed_ranges": [
+        [
+          4495056,
+          4495372
+        ],
+        [
+          4495384,
+          4495528
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4495056,
+          4495542
+        ]
+      ],
+      "va": 4495056
     },
     {
       "indexed_ranges": [
@@ -45181,6 +45386,29 @@
     {
       "indexed_ranges": [
         [
+          4666504,
+          4666612
+        ],
+        [
+          4666637,
+          4666667
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4666504,
+          4666684
+        ]
+      ],
+      "va": 4666504
+    },
+    {
+      "indexed_ranges": [
+        [
           4666764,
           4666861
         ]
@@ -48316,6 +48544,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4688188,
+          4689588
+        ]
+      ],
+      "va": 4688188
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/vcl-form-dispatch-off-index-20261119/proof.json",
         "recovered/project.json:set415"
       ],
@@ -50601,6 +50843,20 @@
       "va": 4704260
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4704388,
+          4704623
+        ]
+      ],
+      "va": 4704388
+    },
+    {
       "indexed_ranges": [
         [
           4704624,
@@ -50765,6 +51021,29 @@
         ]
       ],
       "va": 4706312
+    },
+    {
+      "indexed_ranges": [
+        [
+          4706432,
+          4706615
+        ],
+        [
+          4706636,
+          4706704
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4706432,
+          4706718
+        ]
+      ],
+      "va": 4706432
     },
     {
       "indexed_ranges": [
@@ -55443,6 +55722,20 @@
         ]
       ],
       "va": 4755296
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set698"
+      ],
+      "ranges": [
+        [
+          4755316,
+          4755566
+        ]
+      ],
+      "va": 4755316
     },
     {
       "indexed_ranges": [
@@ -104290,6 +104583,20 @@
         ]
       ],
       "va": 5975520
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-exception-data-bindings-20261121/proof.json",
+        "recovered/project.json:set697"
+      ],
+      "ranges": [
+        [
+          5975568,
+          5976109
+        ]
+      ],
+      "va": 5975568
     },
     {
       "indexed_ranges": [
@@ -255137,11 +255444,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.395716351411856,
-    "full_proved_bytes": 1447349,
-    "indexed_bytes": 1270709,
-    "outside_index_bytes": 176640,
-    "unique_bodies": 13795,
-    "unique_indexed_bodies": 12120
+    "byte_percentage": 42.45950799030314,
+    "full_proved_bytes": 1452640,
+    "indexed_bytes": 1272621,
+    "outside_index_bytes": 180019,
+    "unique_bodies": 13811,
+    "unique_indexed_bodies": 12129
   }
 }
