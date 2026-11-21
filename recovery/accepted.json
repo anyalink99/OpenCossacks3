@@ -271,6 +271,7 @@
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json": "decomp/experiments/library-glscene-picture-callbacks-20261121/verify.py",
+    "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json": "decomp/experiments/library-glscene-picture-image-methods-20261121/verify.py",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json": "decomp/experiments/library-glscene-shader-notify-20261121/verify.py",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json": "decomp/experiments/library-glscene-silhouette-clear-20261121/verify.py",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json": "decomp/experiments/library-glscene-texture-exitem-20261121/verify.py",
@@ -1043,6 +1044,7 @@
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json",
+    "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json",
     "decomp/experiments/library-glscene-shader-notify-20261121/proof.json",
     "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
     "decomp/experiments/library-glscene-texture-exitem-20261121/proof.json",
@@ -78038,6 +78040,29 @@
       "va": 5154500
     },
     {
+      "indexed_ranges": [
+        [
+          5154848,
+          5154988
+        ],
+        [
+          5154995,
+          5155026
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json",
+        "recovered/project.json:set760"
+      ],
+      "ranges": [
+        [
+          5154848,
+          5155026
+        ]
+      ],
+      "va": 5154848
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json",
@@ -78144,6 +78169,20 @@
         ]
       ],
       "va": 5155764
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json",
+        "recovered/project.json:set760"
+      ],
+      "ranges": [
+        [
+          5155880,
+          5155993
+        ]
+      ],
+      "va": 5155880
     },
     {
       "indexed_ranges": [
@@ -254994,11 +255033,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.85392115059831,
-    "full_proved_bytes": 1420466,
-    "indexed_bytes": 1254470,
-    "outside_index_bytes": 165996,
-    "unique_bodies": 13791,
-    "unique_indexed_bodies": 12089
+    "byte_percentage": 41.859626365164424,
+    "full_proved_bytes": 1420757,
+    "indexed_bytes": 1254641,
+    "outside_index_bytes": 166116,
+    "unique_bodies": 13793,
+    "unique_indexed_bodies": 12090
   }
 }
