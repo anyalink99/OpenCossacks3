@@ -1,0 +1,723 @@
+{
+  "claim": "Full exact independent Delphi Pascal body proofs.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "CadenceSubscriptionProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "6582e277e4334352ec3472cfab26c68d77080ae1dd5e3387875bf7e3d1c9800b",
+      "file_offset": 1089516,
+      "indexed_bytes": 46,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d31a6fd42615a14fa60d39dc5f128c4a5f12f888c1d3931cc11ec2faa0d9fe8a",
+        "compiled_va": 4648496,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "6582e277e4334352ec3472cfab26c68d77080ae1dd5e3387875bf7e3d1c9800b",
+        "native_va": 5286892,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4648539,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1e",
+            "native_target": 5286935,
+            "offset": 12,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4293932,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "aca1f1ff",
+            "native_target": 4345260,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4648539,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "13",
+            "native_target": 5286935,
+            "offset": 23,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4293488,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e29ff1ff",
+            "native_target": 4344816,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4648480,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2d5c3800",
+            "native_target": 8980548,
+            "offset": 39,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 46
+      },
+      "map_symbol": "GLCadencer.TGLCadencer.UnSubscribe",
+      "name": "TGLCadencer.UnSubscribe",
+      "size": 46,
+      "unit": "GLCadencer",
+      "va": 5286892
+    },
+    {
+      "baseline_sha256": "c0b4237bb8d57e6fe32ee3786d7ab4de1c677956d290d09b8abe6101d605e7fa",
+      "file_offset": 1089452,
+      "indexed_bytes": 63,
+      "instructions": 24,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5214951ca51115df41fdcb8561302daad8352141611f18eb55a25c8d01fad8f2",
+        "compiled_va": 4648416,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          4,
+          2,
+          2,
+          5,
+          5,
+          3,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "c0b4237bb8d57e6fe32ee3786d7ab4de1c677956d290d09b8abe6101d605e7fa",
+        "native_va": 5286828,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4648443,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 5286855,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4283280,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "54234200",
+            "native_target": 4334420,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206892,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8099efff",
+            "native_target": 4212036,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4293932,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dba1f1ff",
+            "native_target": 4345260,
+            "offset": 33,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4648476,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "13",
+            "native_target": 5286888,
+            "offset": 40,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4293412,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c59ff1ff",
+            "native_target": 4344740,
+            "offset": 47,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4328044,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a838f2ff",
+            "native_target": 4383888,
+            "offset": 56,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 63
+      },
+      "map_symbol": "GLCadencer.TGLCadencer.Subscribe",
+      "name": "TGLCadencer.Subscribe",
+      "size": 63,
+      "unit": "GLCadencer",
+      "va": 5286828
+    },
+    {
+      "baseline_sha256": "488af881cc84cb811a8855980fca48c9d081dfca18a2b3f335f09172256aca1a",
+      "file_offset": 1092516,
+      "indexed_bytes": 43,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "1eaab7666a8585c4f5b47cc1526547576779f648149c9b4f9d966ef3fff69e91",
+        "compiled_va": 4649952,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          3,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "488af881cc84cb811a8855980fca48c9d081dfca18a2b3f335f09172256aca1a",
+        "native_va": 5289892,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4649992,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1b",
+            "native_target": 5289932,
+            "offset": 12,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4649976,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 5289916,
+            "offset": 16,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4648496,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "30f4ffff",
+            "native_target": 5286892,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4649992,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 5289932,
+            "offset": 32,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4648416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e0f3ffff",
+            "native_target": 5286828,
+            "offset": 36,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "GLCadencer.TGLCustomCadencedComponent.SetCadencer",
+      "name": "TGLCustomCadencedComponent.SetCadencer",
+      "size": 43,
+      "unit": "GLCadencer",
+      "va": 5289892
+    },
+    {
+      "baseline_sha256": "93af43d1ff265dac93ef486cc39e2346acee1eafc43c8bb60e9592fb96019094",
+      "file_offset": 1092424,
+      "indexed_bytes": 46,
+      "instructions": 19,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "abc179affd65b4f5e4114740dbc3b9ce006a0d9ec65c0c604579699d425e9ae0",
+        "compiled_va": 4649860,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          3,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "93af43d1ff265dac93ef486cc39e2346acee1eafc43c8bb60e9592fb96019094",
+        "native_va": 5289800,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207912,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0592efff",
+            "native_target": 4213076,
+            "offset": 3,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4649952,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "48000000",
+            "native_target": 5289892,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4327912,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a42cf2ff",
+            "native_target": 4383756,
+            "offset": 28,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4649903,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 5289843,
+            "offset": 35,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207888,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c991efff",
+            "native_target": 4213052,
+            "offset": 39,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 46
+      },
+      "map_symbol": "GLCadencer.TGLCustomCadencedComponent.Destroy",
+      "name": "TGLCustomCadencedComponent.Destroy",
+      "size": 46,
+      "unit": "GLCadencer",
+      "va": 5289800
+    },
+    {
+      "baseline_sha256": "fe10402d4cdd32ef74a00134aaa0c9975067eb1c47e1e35d86741a55bf0c33e2",
+      "file_offset": 4738116,
+      "indexed_bytes": 43,
+      "instructions": 20,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f850aac39c9419d9c41172c1f41d1202bf04b03b7cc62287d738916004e75422",
+        "compiled_va": 4651824,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          3,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "fe10402d4cdd32ef74a00134aaa0c9975067eb1c47e1e35d86741a55bf0c33e2",
+        "native_va": 8935492,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4651864,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1b",
+            "native_target": 8935532,
+            "offset": 12,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4651848,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8935516,
+            "offset": 16,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4648496,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9053c8ff",
+            "native_target": 5286892,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4651864,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 8935532,
+            "offset": 32,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4648416,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4053c8ff",
+            "native_target": 5286828,
+            "offset": 36,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 43
+      },
+      "map_symbol": "GLFireFX.TGLFireFXManager.SetCadencer",
+      "name": "TGLFireFXManager.SetCadencer",
+      "size": 43,
+      "unit": "GLFireFX",
+      "va": 8935492
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "library-glscene-cadencer-subscription-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "CadenceSubscriptionProbe.dll",
+  "source_directory": "pascal-library-glscene-cadencer-subscription-20261121",
+  "sources": [
+    {
+      "path": "pascal-glscene-effects-153/GLFireFX.pas",
+      "sha256": "6285acec27c6b8feb74f661ae83903d90d65608d7904617260267c7aaea02f07"
+    },
+    {
+      "path": "pascal-glscene-effects-153/GLParticleFX.pas",
+      "sha256": "1864911d786a0deb82fbc7e27e1bf135158461c76840614c25f2b3ba861c281d"
+    },
+    {
+      "path": "pascal-glscene-effects-153/GLSpaceText.pas",
+      "sha256": "5fe6af6dbc4de1ef18c618df7ac39b366533e754d60d1b6e4b78ca954af603ce"
+    },
+    {
+      "path": "pascal-glscene-effects-153/PerlinNoise.pas",
+      "sha256": "60e230eb958fcd395533e4100051bb316510d86083c078af5aa16f91d79d213d"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+      "sha256": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas",
+      "sha256": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas",
+      "sha256": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas",
+      "sha256": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas",
+      "sha256": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.inc",
+      "sha256": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+      "sha256": "726d44610d75ac3ffba002993bc6c9fe3ee649bb291c271d37c6f4363f0a0e36"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas",
+      "sha256": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas",
+      "sha256": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas",
+      "sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "sha256": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas",
+      "sha256": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas",
+      "sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas",
+      "sha256": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas",
+      "sha256": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas",
+      "sha256": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas",
+      "sha256": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas",
+      "sha256": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas",
+      "sha256": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas",
+      "sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas",
+      "sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+    },
+    {
+      "path": "pascal-library-glscene-cadencer-subscription-20261121/CadenceSubscriptionProbe.dpr",
+      "sha256": "0904dec6081a1836d46b630378a03a25d26abc26aa4efbd1714ac5a4e0ed55d6"
+    },
+    {
+      "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "sha256": "6a223b3f0f6e65ba69070df37d9e75bbf172dcc0cef5540ca270ed58b660d260"
+    }
+  ],
+  "unit_directories": [
+    "pascal-glscene-effects-153",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene",
+    "pascal-library-glscene-cadencer-subscription-20261121"
+  ]
+}

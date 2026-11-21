@@ -1,0 +1,2819 @@
+{
+  "accepted_count": 5,
+  "full_native_bytes": 241,
+  "functions": [
+    {
+      "bindings": {
+        "4293488": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "classes.tlist.delete"
+          ]
+        },
+        "4293932": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "classes.tlist.indexof"
+          ]
+        },
+        "4648480": {
+          "compiled_sha256": "4e3545951a14345af74200c6fc60d6b3e5d862b3700c8eca55b7339a17fa6094",
+          "compiled_size": 16,
+          "compiled_vmt": 4287324,
+          "kind": "retained_native_cadence_removal_dispatch",
+          "native_sha256": "c68ab6b475b752f9185d9068ddc1f1ea7726190b6debe493dc5416df7c05a40a",
+          "native_size": 10,
+          "native_vmt": 8978880,
+          "notification_slot": 16,
+          "operation": 1
+        }
+      },
+      "code": "53568bf28bd88b433085c0741e8bd6e8e896faff85c07c138bd08b4330e81e95faff8bd38bc6e8c5ffffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d31a6fd42615a14fa60d39dc5f128c4a5f12f888c1d3931cc11ec2faa0d9fe8a",
+      "compiled_va": 4648496,
+      "graph": {
+        "constructor": null,
+        "end": 4648542,
+        "entry": 4648496,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648539,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293932,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648539,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293488,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648480,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            5
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4648544
+      },
+      "indexed_bytes": 46,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLCadencer.UnSubscribe",
+      "native": "53568bf28bd88b433085c0741e8bd6e8aca1f1ff85c07c138bd08b4330e8e29ff1ff8bd38bc6e82d5c38005e5bc3",
+      "native_chunks": [
+        {
+          "end": 5286938,
+          "start": 5286892
+        }
+      ],
+      "native_graph": {
+        "constructor": null,
+        "end": 5286938,
+        "entry": 5286892,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286935,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345260,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286935,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4344816,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 8980548,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            5
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5286940
+      },
+      "native_name": "OSWCadencer.sub_0050ABEC",
+      "native_owner": {
+        "compiled": 4648496,
+        "direct_callers": [
+          {
+            "compiled_parent": 4649952,
+            "native_parent": 5289892,
+            "offset": 20
+          },
+          {
+            "compiled_parent": 4651824,
+            "native_parent": 8935492,
+            "offset": 20
+          }
+        ],
+        "kind": "typed_Cadencer_RTTI_and_direct_call_graph",
+        "original_source_call": null,
+        "property_or_destructor": null,
+        "root_anchors": {
+          "5289800": {
+            "compiled_vmt": 4646876,
+            "instance_size": 52,
+            "native_vmt": 5285164,
+            "slot": -4
+          },
+          "5289892": [
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 4647221,
+              "table": 4647092,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 5285515,
+              "table": 5285384,
+              "type": "TOSWCadencer"
+            }
+          ],
+          "8935492": [
+            {
+              "extent": 132,
+              "field": 64,
+              "property": 4650402,
+              "table": 4650216,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 152,
+              "field": 64,
+              "property": 8932964,
+              "table": 8932760,
+              "type": "TOSWCadencer"
+            }
+          ]
+        },
+        "source": {
+          "lines": [
+            443,
+            457
+          ],
+          "map_lines": [
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            454
+          ],
+          "nested_parent": "",
+          "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+          "signature": "procedure TGLCadencer.UnSubscribe(aComponent : TGLCadenceAbleComponent);"
+        }
+      },
+      "native_sha256": "6582e277e4334352ec3472cfab26c68d77080ae1dd5e3387875bf7e3d1c9800b",
+      "native_va": 5286892,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4648539,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1e",
+          "native_target": 5286935,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293932,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "aca1f1ff",
+          "native_target": 4345260,
+          "offset": 16,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4648539,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13",
+          "native_target": 5286935,
+          "offset": 23,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293488,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e29ff1ff",
+          "native_target": 4344816,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4648480,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2d5c3800",
+          "native_target": 8980548,
+          "offset": 39,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 46,
+      "source": {
+        "lines": [
+          443,
+          457
+        ],
+        "map_lines": [
+          446,
+          447,
+          448,
+          449,
+          450,
+          451,
+          454
+        ],
+        "nested_parent": "",
+        "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+        "signature": "procedure TGLCadencer.UnSubscribe(aComponent : TGLCadenceAbleComponent);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLCadencer.TGLCadencer.UnSubscribe",
+      "va": 5286892
+    },
+    {
+      "bindings": {
+        "4206892": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "system.tobject.create"
+          ]
+        },
+        "4283280": {
+          "compiled": {
+            "header_sha256": "d733ac338cd06843f3a2e86cde2f90b88f096158f405089a33a9baaec3cc603d",
+            "instance_size": 16,
+            "name": "TList",
+            "vmt": 4283356
+          },
+          "kind": "relocated_typed_class_cell",
+          "native": {
+            "header_sha256": "17eed8fd48a11659f081361ae9eee5a6f6afb91152dfade3aff2fe151eb5f662",
+            "instance_size": 16,
+            "name": "TList",
+            "vmt": 4334496
+          }
+        },
+        "4293412": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "classes.tlist.add"
+          ]
+        },
+        "4293932": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "classes.tlist.indexof"
+          ]
+        },
+        "4328044": {
+          "kind": "fully_replayed_admitted_callee_at_current_MAP",
+          "link": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "3b1022cab3d1b3613e1c48aa77ec5b1b5a9b7d3073b4ea38a83b825b7df3925a",
+            "compiled_va": 4328044,
+            "instruction_sizes": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              2,
+              2,
+              3,
+              2,
+              4,
+              2,
+              2,
+              5,
+              5,
+              3,
+              2,
+              3,
+              5,
+              2,
+              2,
+              2,
+              3,
+              5,
+              2,
+              2,
+              5,
+              6,
+              1,
+              1,
+              1
+            ],
+            "native_sha256": "1826070a27d2247ddc9e25019a39c6774bacc69757c8a745995a553d8254fe3a",
+            "native_va": 4383888,
+            "patches": [
+              {
+                "access_width": 0,
+                "compiled_target": 4328062,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "05",
+                "native_target": 4383906,
+                "offset": 12,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4328116,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "36",
+                "native_target": 4383960,
+                "offset": 17,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4328083,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "0f",
+                "native_target": 4383927,
+                "offset": 23,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4283280,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "54234200",
+                "native_target": 4334420,
+                "offset": 27,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4206892,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "9060fdff",
+                "native_target": 4212036,
+                "offset": 32,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4293932,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "eb68ffff",
+                "native_target": 4345260,
+                "offset": 45,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4328116,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "13",
+                "native_target": 4383960,
+                "offset": 52,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4293412,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "d566ffff",
+                "native_target": 4344740,
+                "offset": 59,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4328044,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "b8ffffff",
+                "native_target": 4383888,
+                "offset": 68,
+                "relative": true,
+                "width": 4
+              }
+            ],
+            "schema": 1,
+            "size": 81
+          },
+          "proof": "decomp/experiments/action-family-20261118/proof.json",
+          "symbol": "Classes.TComponent.FreeNotification"
+        }
+      },
+      "code": "53568bf28bd8837b3000750fb201a1905b4100e83443f9ff8943308bd68b4330e82797faff85c07d138bd68b4330e81195faff8bd38bc6e8501cfbff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "5214951ca51115df41fdcb8561302daad8352141611f18eb55a25c8d01fad8f2",
+      "compiled_va": 4648416,
+      "graph": {
+        "constructor": null,
+        "end": 4648479,
+        "entry": 4648416,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648443,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 4283280,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 33,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293932,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648476,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 47,
+            "read_width": 0,
+            "relative": true,
+            "target": 4293412,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 4328044,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            3
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            2
+          ],
+          [
+            43,
+            3
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4648480
+      },
+      "indexed_bytes": 63,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        4,
+        2,
+        2,
+        5,
+        5,
+        3,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLCadencer.Subscribe",
+      "native": "53568bf28bd8837b3000750fb201a154234200e88099efff8943308bd68b4330e8dba1f1ff85c07d138bd68b4330e8c59ff1ff8bd38bc6e8a838f2ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5286891,
+          "start": 5286828
+        }
+      ],
+      "native_graph": {
+        "constructor": null,
+        "end": 5286891,
+        "entry": 5286828,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286855,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 15,
+            "read_width": 4,
+            "relative": false,
+            "target": 4334420,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212036,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 33,
+            "read_width": 0,
+            "relative": true,
+            "target": 4345260,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286888,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 47,
+            "read_width": 0,
+            "relative": true,
+            "target": 4344740,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 56,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383888,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            14,
+            5
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            3
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            2
+          ],
+          [
+            43,
+            3
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            2
+          ],
+          [
+            55,
+            5
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            61,
+            1
+          ],
+          [
+            62,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5286892
+      },
+      "native_name": "OSWCadencer.sub_0050ABAC",
+      "native_owner": {
+        "compiled": 4648416,
+        "direct_callers": [
+          {
+            "compiled_parent": 4649952,
+            "native_parent": 5289892,
+            "offset": 36
+          },
+          {
+            "compiled_parent": 4651824,
+            "native_parent": 8935492,
+            "offset": 36
+          }
+        ],
+        "kind": "typed_Cadencer_RTTI_and_direct_call_graph",
+        "original_source_call": null,
+        "property_or_destructor": null,
+        "root_anchors": {
+          "5289800": {
+            "compiled_vmt": 4646876,
+            "instance_size": 52,
+            "native_vmt": 5285164,
+            "slot": -4
+          },
+          "5289892": [
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 4647221,
+              "table": 4647092,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 5285515,
+              "table": 5285384,
+              "type": "TOSWCadencer"
+            }
+          ],
+          "8935492": [
+            {
+              "extent": 132,
+              "field": 64,
+              "property": 4650402,
+              "table": 4650216,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 152,
+              "field": 64,
+              "property": 8932964,
+              "table": 8932760,
+              "type": "TOSWCadencer"
+            }
+          ]
+        },
+        "source": {
+          "lines": [
+            423,
+            437
+          ],
+          "map_lines": [
+            424,
+            425,
+            426,
+            427,
+            428,
+            429,
+            431
+          ],
+          "nested_parent": "",
+          "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+          "signature": "procedure TGLCadencer.Subscribe(aComponent : TGLCadenceAbleComponent);"
+        }
+      },
+      "native_sha256": "c0b4237bb8d57e6fe32ee3786d7ab4de1c677956d290d09b8abe6101d605e7fa",
+      "native_va": 5286828,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4648443,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 5286855,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4283280,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "54234200",
+          "native_target": 4334420,
+          "offset": 15,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206892,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8099efff",
+          "native_target": 4212036,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293932,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dba1f1ff",
+          "native_target": 4345260,
+          "offset": 33,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4648476,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "13",
+          "native_target": 5286888,
+          "offset": 40,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4293412,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c59ff1ff",
+          "native_target": 4344740,
+          "offset": 47,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4328044,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a838f2ff",
+          "native_target": 4383888,
+          "offset": 56,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 63,
+      "source": {
+        "lines": [
+          423,
+          437
+        ],
+        "map_lines": [
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          431
+        ],
+        "nested_parent": "",
+        "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+        "signature": "procedure TGLCadencer.Subscribe(aComponent : TGLCadenceAbleComponent);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLCadencer.TGLCadencer.Subscribe",
+      "va": 5286828
+    },
+    {
+      "bindings": {
+        "4648416": {
+          "kind": "complete_proved_body"
+        },
+        "4648496": {
+          "kind": "complete_proved_body"
+        }
+      },
+      "code": "53568bf28bd88b43303bf0741b85c074078bd3e838faffff8bc689433085c074078bd3e8d8f9ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1eaab7666a8585c4f5b47cc1526547576779f648149c9b4f9d966ef3fff69e91",
+      "compiled_va": 4649952,
+      "graph": {
+        "constructor": null,
+        "end": 4649995,
+        "entry": 4649952,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4649992,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4649976,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648496,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 4649992,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648416,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4649996
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLCustomCadencedComponent.SetCadencer",
+      "native": "53568bf28bd88b43303bf0741b85c074078bd3e830f4ffff8bc689433085c074078bd3e8e0f3ffff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5289935,
+          "start": 5289892
+        }
+      ],
+      "native_graph": {
+        "constructor": null,
+        "end": 5289935,
+        "entry": 5289892,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 5289932,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 5289916,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 5289932,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286828,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5289936
+      },
+      "native_name": "OSWCadencer.TOSWCadencedComponent.SetCadencer",
+      "native_owner": {
+        "compiled": 4649952,
+        "direct_callers": [
+          {
+            "compiled_parent": 4649860,
+            "native_parent": 5289800,
+            "offset": 16
+          }
+        ],
+        "kind": "typed_Cadencer_RTTI_and_direct_call_graph",
+        "original_source_call": "decomp/experiments/fast-script-98/proof.json",
+        "property_or_destructor": [
+          {
+            "extent": 52,
+            "field": 48,
+            "property": 4647221,
+            "table": 4647092,
+            "type": "TGLCadencer"
+          },
+          {
+            "extent": 52,
+            "field": 48,
+            "property": 5285515,
+            "table": 5285384,
+            "type": "TOSWCadencer"
+          }
+        ],
+        "root_anchors": {
+          "5289800": {
+            "compiled_vmt": 4646876,
+            "instance_size": 52,
+            "native_vmt": 5285164,
+            "slot": -4
+          },
+          "5289892": [
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 4647221,
+              "table": 4647092,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 5285515,
+              "table": 5285384,
+              "type": "TOSWCadencer"
+            }
+          ],
+          "8935492": [
+            {
+              "extent": 132,
+              "field": 64,
+              "property": 4650402,
+              "table": 4650216,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 152,
+              "field": 64,
+              "property": 8932964,
+              "table": 8932760,
+              "type": "TOSWCadencer"
+            }
+          ]
+        },
+        "source": {
+          "lines": [
+            724,
+            757
+          ],
+          "map_lines": [
+            725,
+            726,
+            727,
+            728,
+            729,
+            730,
+            731,
+            733
+          ],
+          "nested_parent": "",
+          "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+          "signature": "procedure TGLCustomCadencedComponent.SetCadencer(const val : TGLCadencer);"
+        }
+      },
+      "native_sha256": "488af881cc84cb811a8855980fca48c9d081dfca18a2b3f335f09172256aca1a",
+      "native_va": 5289892,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4649992,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 5289932,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4649976,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5289916,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4648496,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "30f4ffff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4649992,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5289932,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4648416,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e0f3ffff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "lines": [
+          724,
+          757
+        ],
+        "map_lines": [
+          725,
+          726,
+          727,
+          728,
+          729,
+          730,
+          731,
+          733
+        ],
+        "nested_parent": "",
+        "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+        "signature": "procedure TGLCustomCadencedComponent.SetCadencer(const val : TGLCadencer);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLCadencer.TGLCustomCadencedComponent.SetCadencer",
+      "va": 5289892
+    },
+    {
+      "bindings": {
+        "4207888": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "system.@classdestroy"
+          ]
+        },
+        "4207912": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "system.@beforedestruction"
+          ]
+        },
+        "4327912": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "classes.tcomponent.destroy"
+          ]
+        },
+        "4649952": {
+          "kind": "complete_proved_body"
+        }
+      },
+      "code": "5356e89d41f9ff8bda8bf033d28bc6e8480000008bd380e2fc8bc6e84416fbff84db7e078bc6e86141f9ff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "abc179affd65b4f5e4114740dbc3b9ce006a0d9ec65c0c604579699d425e9ae0",
+      "compiled_va": 4649860,
+      "graph": {
+        "constructor": null,
+        "end": 4649906,
+        "entry": 4649860,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207912,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4649952,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4327912,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 4649903,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207888,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            5
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4649908
+      },
+      "indexed_bytes": 46,
+      "instruction_sizes": [
+        1,
+        1,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        5,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLCustomCadencedComponent.Destroy",
+      "native": "5356e80592efff8bda8bf033d28bc6e8480000008bd380e2fc8bc6e8a42cf2ff84db7e078bc6e8c991efff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5289846,
+          "start": 5289800
+        }
+      ],
+      "native_graph": {
+        "constructor": null,
+        "end": 5289846,
+        "entry": 5289800,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213076,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 5289892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4383756,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 35,
+            "read_width": 0,
+            "relative": true,
+            "target": 5289843,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213052,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            5
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            5
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5289848
+      },
+      "native_name": "OSWCadencer.TOSWCustomCadencedComponent.Destroy",
+      "native_owner": {
+        "compiled": 4649860,
+        "direct_callers": [],
+        "kind": "typed_Cadencer_RTTI_and_direct_call_graph",
+        "original_source_call": null,
+        "property_or_destructor": {
+          "compiled_vmt": 4646876,
+          "instance_size": 52,
+          "native_vmt": 5285164,
+          "slot": -4
+        },
+        "root_anchors": {
+          "5289800": {
+            "compiled_vmt": 4646876,
+            "instance_size": 52,
+            "native_vmt": 5285164,
+            "slot": -4
+          },
+          "5289892": [
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 4647221,
+              "table": 4647092,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 5285515,
+              "table": 5285384,
+              "type": "TOSWCadencer"
+            }
+          ],
+          "8935492": [
+            {
+              "extent": 132,
+              "field": 64,
+              "property": 4650402,
+              "table": 4650216,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 152,
+              "field": 64,
+              "property": 8932964,
+              "table": 8932760,
+              "type": "TOSWCadencer"
+            }
+          ]
+        },
+        "source": {
+          "lines": [
+            707,
+            714
+          ],
+          "map_lines": [
+            708,
+            709,
+            710,
+            711
+          ],
+          "nested_parent": "",
+          "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+          "signature": "destructor TGLCustomCadencedComponent.Destroy;"
+        }
+      },
+      "native_sha256": "93af43d1ff265dac93ef486cc39e2346acee1eafc43c8bb60e9592fb96019094",
+      "native_va": 5289800,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207912,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0592efff",
+          "native_target": 4213076,
+          "offset": 3,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4649952,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "48000000",
+          "native_target": 5289892,
+          "offset": 16,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4327912,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a42cf2ff",
+          "native_target": 4383756,
+          "offset": 28,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4649903,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5289843,
+          "offset": 35,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c991efff",
+          "native_target": 4213052,
+          "offset": 39,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 46,
+      "source": {
+        "lines": [
+          707,
+          714
+        ],
+        "map_lines": [
+          708,
+          709,
+          710,
+          711
+        ],
+        "nested_parent": "",
+        "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+        "signature": "destructor TGLCustomCadencedComponent.Destroy;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLCadencer.TGLCustomCadencedComponent.Destroy",
+      "va": 5289800
+    },
+    {
+      "bindings": {
+        "4648416": {
+          "kind": "complete_proved_body"
+        },
+        "4648496": {
+          "kind": "complete_proved_body"
+        }
+      },
+      "code": "53568bf28bd88b43403bf0741b85c074078bd3e8e8f2ffff8bc689434085c074078bd3e888f2ffff5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f850aac39c9419d9c41172c1f41d1202bf04b03b7cc62287d738916004e75422",
+      "compiled_va": 4651824,
+      "graph": {
+        "constructor": null,
+        "end": 4651867,
+        "entry": 4651824,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4651864,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 4651848,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648496,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 4651864,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4648416,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4651868
+      },
+      "indexed_bytes": 43,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        2,
+        5,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLFireFXManager.SetCadencer",
+      "native": "53568bf28bd88b43403bf0741b85c074078bd3e89053c8ff8bc689434085c074078bd3e84053c8ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8935535,
+          "start": 8935492
+        }
+      ],
+      "native_graph": {
+        "constructor": null,
+        "end": 8935535,
+        "entry": 8935492,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 8935532,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 16,
+            "read_width": 0,
+            "relative": true,
+            "target": 8935516,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 20,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 32,
+            "read_width": 0,
+            "relative": true,
+            "target": 8935532,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 5286828,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            19,
+            5
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 8935536
+      },
+      "native_name": "OSWFireFX.TOSWFireFXManager.SetCadencer",
+      "native_owner": {
+        "compiled": 4651824,
+        "direct_callers": [],
+        "kind": "typed_Cadencer_RTTI_and_direct_call_graph",
+        "original_source_call": null,
+        "property_or_destructor": [
+          {
+            "extent": 132,
+            "field": 64,
+            "property": 4650402,
+            "table": 4650216,
+            "type": "TGLCadencer"
+          },
+          {
+            "extent": 152,
+            "field": 64,
+            "property": 8932964,
+            "table": 8932760,
+            "type": "TOSWCadencer"
+          }
+        ],
+        "root_anchors": {
+          "5289800": {
+            "compiled_vmt": 4646876,
+            "instance_size": 52,
+            "native_vmt": 5285164,
+            "slot": -4
+          },
+          "5289892": [
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 4647221,
+              "table": 4647092,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 52,
+              "field": 48,
+              "property": 5285515,
+              "table": 5285384,
+              "type": "TOSWCadencer"
+            }
+          ],
+          "8935492": [
+            {
+              "extent": 132,
+              "field": 64,
+              "property": 4650402,
+              "table": 4650216,
+              "type": "TGLCadencer"
+            },
+            {
+              "extent": 152,
+              "field": 64,
+              "property": 8932964,
+              "table": 8932760,
+              "type": "TOSWCadencer"
+            }
+          ]
+        },
+        "source": {
+          "lines": [
+            332,
+            344
+          ],
+          "map_lines": [
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            341
+          ],
+          "nested_parent": "",
+          "path": "pascal-glscene-effects-153/GLFireFX.pas",
+          "signature": "procedure TGLFireFXManager.SetCadencer(const val : TGLCadencer);"
+        }
+      },
+      "native_sha256": "fe10402d4cdd32ef74a00134aaa0c9975067eb1c47e1e35d86741a55bf0c33e2",
+      "native_va": 8935492,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4651864,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 8935532,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4651848,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8935516,
+          "offset": 16,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4648496,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9053c8ff",
+          "native_target": 5286892,
+          "offset": 20,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4651864,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8935532,
+          "offset": 32,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4648416,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4053c8ff",
+          "native_target": 5286828,
+          "offset": 36,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 43,
+      "source": {
+        "lines": [
+          332,
+          344
+        ],
+        "map_lines": [
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          341
+        ],
+        "nested_parent": "",
+        "path": "pascal-glscene-effects-153/GLFireFX.pas",
+        "signature": "procedure TGLFireFXManager.SetCadencer(const val : TGLCadencer);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLFireFX.TGLFireFXManager.SetCadencer",
+      "va": 8935492
+    }
+  ],
+  "indexed_bytes": 241,
+  "module": "library-glscene-cadencer-subscription-20261121",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false,
+  "sources": {
+    "pascal-glscene-effects-153/GLFireFX.pas": "6285acec27c6b8feb74f661ae83903d90d65608d7904617260267c7aaea02f07",
+    "pascal-glscene-effects-153/GLParticleFX.pas": "1864911d786a0deb82fbc7e27e1bf135158461c76840614c25f2b3ba861c281d",
+    "pascal-glscene-effects-153/GLSpaceText.pas": "5fe6af6dbc4de1ef18c618df7ac39b366533e754d60d1b6e4b78ca954af603ce",
+    "pascal-glscene-effects-153/PerlinNoise.pas": "60e230eb958fcd395533e4100051bb316510d86083c078af5aa16f91d79d213d",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.inc": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas": "726d44610d75ac3ffba002993bc6c9fe3ee649bb291c271d37c6f4363f0a0e36",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0",
+    "pascal-library-glscene-cadencer-subscription-20261121/CadenceSubscriptionProbe.dpr": "0904dec6081a1836d46b630378a03a25d26abc26aa4efbd1714ac5a4e0ed55d6",
+    "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas": "6a223b3f0f6e65ba69070df37d9e75bbf172dcc0cef5540ca270ed58b660d260"
+  }
+}

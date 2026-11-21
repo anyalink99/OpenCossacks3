@@ -1,0 +1,211 @@
+{
+  "cadence_source": {
+    "helper": "type\n  TCadenceNotificationAccess = class(TComponent);\n\nprocedure NotifyCadenceRemoval(AComponent, Cadencer: TComponent);\nbegin\n  TCadenceNotificationAccess(AComponent).Notification(Cadencer, opRemove);\nend;\n\n",
+    "original": "pascal-glscene-effects-153/GLCadencer.pas",
+    "original_sha256": "97e80bc2acbd4bc785d7078cc5fac6c944bfc8f3a627a942af0b50debb00da90",
+    "path": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+    "sha256": "6a223b3f0f6e65ba69070df37d9e75bbf172dcc0cef5540ca270ed58b660d260"
+  },
+  "cadencer_subscription": [
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWMisc.sub_00890844",
+      "native_upper": 8980560,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ff53105bc3",
+        "frames": 0,
+        "size": 10
+      },
+      "sha256": "c68ab6b475b752f9185d9068ddc1f1ea7726190b6debe493dc5416df7c05a40a",
+      "size": 10,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.notifycadenceremoval",
+      "va": 8980548
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.sub_0050ABEC",
+      "native_upper": 5286940,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 46
+      },
+      "sha256": "6582e277e4334352ec3472cfab26c68d77080ae1dd5e3387875bf7e3d1c9800b",
+      "size": 46,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcadencer.unsubscribe",
+      "va": 5286892
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.sub_0050ABAC",
+      "native_upper": 5286892,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 63
+      },
+      "sha256": "c0b4237bb8d57e6fe32ee3786d7ab4de1c677956d290d09b8abe6101d605e7fa",
+      "size": 63,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcadencer.subscribe",
+      "va": 5286828
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.TOSWCadencedComponent.SetCadencer",
+      "native_upper": 5289936,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 43
+      },
+      "sha256": "488af881cc84cb811a8855980fca48c9d081dfca18a2b3f335f09172256aca1a",
+      "size": 43,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcustomcadencedcomponent.setcadencer",
+      "va": 5289892
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.TOSWCustomCadencedComponent.Destroy",
+      "native_upper": 5289848,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 46
+      },
+      "sha256": "93af43d1ff265dac93ef486cc39e2346acee1eafc43c8bb60e9592fb96019094",
+      "size": 46,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcustomcadencedcomponent.destroy",
+      "va": 5289800
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWFireFX.TOSWFireFXManager.SetCadencer",
+      "native_upper": 8935536,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 43
+      },
+      "sha256": "fe10402d4cdd32ef74a00134aaa0c9975067eb1c47e1e35d86741a55bf0c33e2",
+      "size": 43,
+      "source": "pascal-glscene-effects-153/GLFireFX.pas",
+      "symbol": "glfirefx.tglfirefxmanager.setcadencer",
+      "va": 8935492
+    }
+  ],
+  "candidates": [
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.sub_0050ABEC",
+      "native_upper": 5286940,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 46
+      },
+      "size": 46,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcadencer.unsubscribe",
+      "va": 5286892
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.sub_0050ABAC",
+      "native_upper": 5286892,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 63
+      },
+      "size": 63,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcadencer.subscribe",
+      "va": 5286828
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.TOSWCadencedComponent.SetCadencer",
+      "native_upper": 5289936,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 43
+      },
+      "size": 43,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcustomcadencedcomponent.setcadencer",
+      "va": 5289892
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWCadencer.TOSWCustomCadencedComponent.Destroy",
+      "native_upper": 5289848,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 46
+      },
+      "size": 46,
+      "source": "pascal-library-glscene-cadencer-subscription-20261121/GLCadencer.pas",
+      "symbol": "glcadencer.tglcustomcadencedcomponent.destroy",
+      "va": 5289800
+    },
+    {
+      "cadencer_owned": true,
+      "native_name": "OSWFireFX.TOSWFireFXManager.SetCadencer",
+      "native_upper": 8935536,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 43
+      },
+      "size": 43,
+      "source": "pascal-glscene-effects-153/GLFireFX.pas",
+      "symbol": "glfirefx.tglfirefxmanager.setcadencer",
+      "va": 8935492
+    }
+  ],
+  "carrier": "fast-effects-153",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-glscene-cadencer-subscription-20261121",
+  "receipt": "decomp/experiments/library-glscene-cadencer-subscription-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/action-family-20261118/proof.json"
+  ],
+  "separate_probe": {
+    "path": "pascal-library-glscene-cadencer-subscription-20261121/CadenceSubscriptionProbe.dpr",
+    "sha256": "0904dec6081a1836d46b630378a03a25d26abc26aa4efbd1714ac5a4e0ed55d6"
+  }
+}
