@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 1 тел и 575 уникальных байтов. [library-synedit-caret-coordinate-20261121](../decomp/experiments/library-synedit-caret-coordinate-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 4 тел и 574 уникальных байтов. [library-multimon-display-20261121](../decomp/experiments/library-multimon-display-20261121/README.md), [library-prefix-owner-synedit-78-20261121](../decomp/experiments/library-prefix-owner-synedit-78-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 9 тел и 472 уникальных байтов. [library-prefix-owner-fast-lens-137-20261121](../decomp/experiments/library-prefix-owner-fast-lens-137-20261121/README.md), [library-prefix-owner-library-frame-vcl-fn-20261121-20261121](../decomp/experiments/library-prefix-owner-library-frame-vcl-fn-20261121-20261121/README.md), [library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121](../decomp/experiments/library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121/README.md), [library-prefix-owner-fast-script-98ae-20261121](../decomp/experiments/library-prefix-owner-fast-script-98ae-20261121/README.md), [library-prefix-owner-glscene-datafile-lifetime-20261120-20261121](../decomp/experiments/library-prefix-owner-glscene-datafile-lifetime-20261120-20261121/README.md).
