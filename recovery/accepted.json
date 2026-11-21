@@ -269,6 +269,7 @@
     "decomp/experiments/library-glscene-collection-paths-20261121/proof.json": "decomp/experiments/library-glscene-collection-paths-20261121/verify.py",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
+    "decomp/experiments/library-glscene-inertia-filers-20261121/proof.json": "decomp/experiments/library-glscene-inertia-filers-20261121/verify.py",
     "decomp/experiments/library-glscene-lens-construction-20261121/proof.json": "decomp/experiments/library-glscene-lens-construction-20261121/verify.py",
     "decomp/experiments/library-glscene-lens-lifetimes-20261121/proof.json": "decomp/experiments/library-glscene-lens-lifetimes-20261121/verify.py",
     "decomp/experiments/library-glscene-lifetimes-20261121/proof.json": "decomp/experiments/library-glscene-lifetimes-20261121/verify.py",
@@ -1066,6 +1067,7 @@
     "decomp/experiments/library-glscene-collection-paths-20261121/proof.json",
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
+    "decomp/experiments/library-glscene-inertia-filers-20261121/proof.json",
     "decomp/experiments/library-glscene-lens-construction-20261121/proof.json",
     "decomp/experiments/library-glscene-lens-lifetimes-20261121/proof.json",
     "decomp/experiments/library-glscene-lifetimes-20261121/proof.json",
@@ -113416,6 +113418,34 @@
         ]
       ],
       "va": 6232384
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-inertia-filers-20261121/proof.json",
+        "recovered/project.json:set785"
+      ],
+      "ranges": [
+        [
+          6232492,
+          6232627
+        ]
+      ],
+      "va": 6232492
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-inertia-filers-20261121/proof.json",
+        "recovered/project.json:set785"
+      ],
+      "ranges": [
+        [
+          6232628,
+          6232737
+        ]
+      ],
+      "va": 6232628
     },
     {
       "indexed_ranges": [
@@ -256031,10 +256061,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 42.10625178079431,
-    "full_proved_bytes": 1433109,
+    "full_proved_bytes": 1433353,
     "indexed_bytes": 1262033,
-    "outside_index_bytes": 171076,
-    "unique_bodies": 13847,
+    "outside_index_bytes": 171320,
+    "unique_bodies": 13849,
     "unique_indexed_bodies": 12123
   }
 }
