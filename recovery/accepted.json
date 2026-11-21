@@ -97,6 +97,7 @@
     "decomp/experiments/delphi-local-batch-20261121/proof.json": "decomp/experiments/delphi-local-batch-20261121/verify.py",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json": "decomp/experiments/delphi-local-bindings-20261121/verify.py",
     "decomp/experiments/delphi-menus-variants-and-visuals-20261121/proof.json": "decomp/experiments/delphi-menus-variants-and-visuals-20261121/verify.py",
+    "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json": "decomp/experiments/delphi-monitor-dispatch-20261121/verify.py",
     "decomp/experiments/delphi-multi-unit-body-batch-20261121/proof.json": "decomp/experiments/delphi-multi-unit-body-batch-20261121/verify.py",
     "decomp/experiments/delphi-popup-window-and-help-20261121/proof.json": "decomp/experiments/delphi-popup-window-and-help-20261121/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
@@ -789,6 +790,7 @@
     "decomp/experiments/delphi-local-batch-20261121/proof.json",
     "decomp/experiments/delphi-local-bindings-20261121/proof.json",
     "decomp/experiments/delphi-menus-variants-and-visuals-20261121/proof.json",
+    "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
     "decomp/experiments/delphi-multi-unit-body-batch-20261121/proof.json",
     "decomp/experiments/delphi-popup-window-and-help-20261121/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
@@ -21532,6 +21534,142 @@
         ]
       ],
       "va": 4429200
+    },
+    {
+      "indexed_ranges": [
+        [
+          4429720,
+          4429911
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4429720,
+          4429926
+        ]
+      ],
+      "va": 4429720
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4429952,
+          4430060
+        ]
+      ],
+      "va": 4429952
+    },
+    {
+      "indexed_ranges": [
+        [
+          4430088,
+          4430206
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4430088,
+          4430206
+        ]
+      ],
+      "va": 4430088
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4430232,
+          4430354
+        ]
+      ],
+      "va": 4430232
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4430384,
+          4430505
+        ]
+      ],
+      "va": 4430384
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4430536,
+          4430716
+        ]
+      ],
+      "va": 4430536
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4430748,
+          4430928
+        ]
+      ],
+      "va": 4430748
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4430960,
+          4431140
+        ]
+      ],
+      "va": 4430960
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-monitor-dispatch-20261121/proof.json",
+        "recovered/project.json:set727"
+      ],
+      "ranges": [
+        [
+          4431172,
+          4431447
+        ]
+      ],
+      "va": 4431172
     },
     {
       "indexed_ranges": [
@@ -256715,11 +256853,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.92419938490447,
-    "full_proved_bytes": 1478460,
-    "indexed_bytes": 1286549,
-    "outside_index_bytes": 191911,
-    "unique_bodies": 13881,
-    "unique_indexed_bodies": 12158
+    "byte_percentage": 42.93450880771692,
+    "full_proved_bytes": 1479950,
+    "indexed_bytes": 1286858,
+    "outside_index_bytes": 193092,
+    "unique_bodies": 13890,
+    "unique_indexed_bodies": 12160
   }
 }
