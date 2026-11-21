@@ -269,6 +269,7 @@
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json": "decomp/experiments/glscene-datafile-lifetime-20261120/verify.py",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json": "decomp/experiments/glscene-osw-method-layouts-20261121/verify.py",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json": "decomp/experiments/glscene-osw-named-entrypoints-20261121/verify.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json": "decomp/experiments/glscene-silhouette-and-byte-list-20261120/verify.py",
@@ -1000,6 +1001,7 @@
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
+    "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
     "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
@@ -78849,6 +78851,25 @@
     {
       "indexed_ranges": [
         [
+          5031248,
+          5031285
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set796"
+      ],
+      "ranges": [
+        [
+          5031248,
+          5031285
+        ]
+      ],
+      "va": 5031248
+    },
+    {
+      "indexed_ranges": [
+        [
           5031324,
           5031345
         ]
@@ -79045,6 +79066,20 @@
         ]
       ],
       "va": 5031828
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set796"
+      ],
+      "ranges": [
+        [
+          5031940,
+          5032096
+        ]
+      ],
+      "va": 5031940
     },
     {
       "indexed_ranges": [
@@ -79335,6 +79370,20 @@
         ]
       ],
       "va": 5032864
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set796"
+      ],
+      "ranges": [
+        [
+          5032936,
+          5033092
+        ]
+      ],
+      "va": 5032936
     },
     {
       "indexed_ranges": [
@@ -79786,6 +79835,20 @@
         ]
       ],
       "va": 5049092
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set796"
+      ],
+      "ranges": [
+        [
+          5049216,
+          5049261
+        ]
+      ],
+      "va": 5049216
     },
     {
       "indexed_ranges": [
@@ -87242,6 +87305,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set798"
+      ],
+      "ranges": [
+        [
+          5320888,
+          5320925
+        ]
+      ],
+      "va": 5320888
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
         "recovered/project.json:set795"
       ],
@@ -87346,6 +87423,25 @@
         ]
       ],
       "va": 5321080
+    },
+    {
+      "indexed_ranges": [
+        [
+          5321152,
+          5321197
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set798"
+      ],
+      "ranges": [
+        [
+          5321152,
+          5321197
+        ]
+      ],
+      "va": 5321152
     },
     {
       "indexed_ranges": [
@@ -116146,6 +116242,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set796"
+      ],
+      "ranges": [
+        [
+          6231700,
+          6231737
+        ]
+      ],
+      "va": 6231700
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/glscene-osw-named-entrypoints-20261121/proof.json",
         "recovered/project.json:set793"
       ],
@@ -116213,6 +116323,34 @@
         ]
       ],
       "va": 6232016
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set796"
+      ],
+      "ranges": [
+        [
+          6232320,
+          6232381
+        ]
+      ],
+      "va": 6232320
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set796"
+      ],
+      "ranges": [
+        [
+          6232384,
+          6232489
+        ]
+      ],
+      "va": 6232384
     },
     {
       "indexed_ranges": [
@@ -229857,6 +229995,20 @@
       "va": 8940468
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set797"
+      ],
+      "ranges": [
+        [
+          8949012,
+          8949049
+        ]
+      ],
+      "va": 8949012
+    },
+    {
       "indexed_ranges": [
         [
           8949504,
@@ -230024,6 +230176,39 @@
         ]
       ],
       "va": 8954396
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set797"
+      ],
+      "ranges": [
+        [
+          8961848,
+          8961901
+        ]
+      ],
+      "va": 8961848
+    },
+    {
+      "indexed_ranges": [
+        [
+          8961980,
+          8962244
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set797"
+      ],
+      "ranges": [
+        [
+          8961980,
+          8962244
+        ]
+      ],
+      "va": 8961980
     },
     {
       "indexed_ranges": [
@@ -230798,6 +230983,20 @@
         ]
       ],
       "va": 8980616
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-osw-method-layouts-20261121/proof.json",
+        "recovered/project.json:set798"
+      ],
+      "ranges": [
+        [
+          8980696,
+          8980750
+        ]
+      ],
+      "va": 8980696
     },
     {
       "indexed_ranges": [
@@ -259444,11 +259643,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.46676195375907,
-    "full_proved_bytes": 1507669,
-    "indexed_bytes": 1302811,
-    "outside_index_bytes": 204858,
-    "unique_bodies": 14031,
-    "unique_indexed_bodies": 12257
+    "byte_percentage": 43.478305838202786,
+    "full_proved_bytes": 1508756,
+    "indexed_bytes": 1303157,
+    "outside_index_bytes": 205599,
+    "unique_bodies": 14044,
+    "unique_indexed_bodies": 12260
   }
 }

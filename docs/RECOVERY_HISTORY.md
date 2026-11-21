@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Поля, динамические слоты и деструкторы классов GLScene и OSW. Прирост 1 087 байт. [Доказательства](../decomp/experiments/glscene-osw-method-layouts-20261121/README.md).
+
 21 ноября 2026, локально. Исходные точки входа GLScene для поведения, частиц, текста и звуковых форматов. Прирост 337 байт. [Доказательства](../decomp/experiments/glscene-osw-named-entrypoints-20261121/README.md).
 
 21 ноября 2026, локально. Типизированные обёртки диспетчера памяти и Variant в System. Прирост 80 байт. [Доказательства](../decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json).
