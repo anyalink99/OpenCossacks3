@@ -119,6 +119,7 @@
     "decomp/experiments/delphi-synedit-drag-and-undo-20261121/proof.json": "decomp/experiments/delphi-synedit-drag-and-undo-20261121/verify.py",
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json": "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/verify.py",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json": "decomp/experiments/delphi-synedit-insertion-closure-20261121/verify.py",
+    "decomp/experiments/delphi-synedit-registry-handler-20261121/proof.json": "decomp/experiments/delphi-synedit-registry-handler-20261121/verify.py",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json": "decomp/experiments/delphi-synedit-render-and-registry-20261121/verify.py",
     "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json": "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/verify.py",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json": "decomp/experiments/delphi-synedit-switch-tables-20261121/verify.py",
@@ -829,6 +830,7 @@
     "decomp/experiments/delphi-synedit-drag-and-undo-20261121/proof.json",
     "decomp/experiments/delphi-synedit-gutter-and-word-selection-20261121/proof.json",
     "decomp/experiments/delphi-synedit-insertion-closure-20261121/proof.json",
+    "decomp/experiments/delphi-synedit-registry-handler-20261121/proof.json",
     "decomp/experiments/delphi-synedit-render-and-registry-20261121/proof.json",
     "decomp/experiments/delphi-synedit-stable-constructors-and-helpers-20261121/proof.json",
     "decomp/experiments/delphi-synedit-switch-tables-20261121/proof.json",
@@ -246529,6 +246531,20 @@
       "va": 9174200
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-synedit-registry-handler-20261121/proof.json",
+        "recovered/project.json:set761"
+      ],
+      "ranges": [
+        [
+          9174848,
+          9175019
+        ]
+      ],
+      "va": 9174848
+    },
+    {
       "indexed_ranges": [
         [
           9175984,
@@ -258049,10 +258065,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 43.16718814329631,
-    "full_proved_bytes": 1492258,
+    "full_proved_bytes": 1492429,
     "indexed_bytes": 1293832,
-    "outside_index_bytes": 198426,
-    "unique_bodies": 13956,
+    "outside_index_bytes": 198597,
+    "unique_bodies": 13957,
     "unique_indexed_bodies": 12201
   }
 }
