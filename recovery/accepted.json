@@ -289,6 +289,7 @@
     "decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/proof.json": "decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/verify.py",
     "decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/verify.py",
     "decomp/experiments/library-witness-vmt-fast-tnt-112-20261121/proof.json": "decomp/experiments/library-witness-vmt-fast-tnt-112-20261121/verify.py",
+    "decomp/experiments/library-wordwrap-interface-20261121/proof.json": "decomp/experiments/library-wordwrap-interface-20261121/verify.py",
     "decomp/experiments/list-action-collections-20261118/proof.json": "decomp/experiments/list-action-collections-20261118/verify.py",
     "decomp/experiments/list-action-ownership-20261118/proof.json": "decomp/experiments/list-action-ownership-20261118/verify.py",
     "decomp/experiments/list-control-action-insertion-20261118/proof.json": "decomp/experiments/list-control-action-insertion-20261118/verify.py",
@@ -1015,6 +1016,7 @@
     "decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/proof.json",
     "decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/proof.json",
     "decomp/experiments/library-witness-vmt-fast-tnt-112-20261121/proof.json",
+    "decomp/experiments/library-wordwrap-interface-20261121/proof.json",
     "decomp/experiments/list-action-collections-20261118/proof.json",
     "decomp/experiments/list-action-ownership-20261118/proof.json",
     "decomp/experiments/list-control-action-insertion-20261118/proof.json",
@@ -235899,6 +235901,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/library-wordwrap-interface-20261121/proof.json",
+        "recovered/project.json:set714"
+      ],
+      "ranges": [
+        [
+          9080120,
+          9080297
+        ]
+      ],
+      "va": 9080120
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
         "recovered/project.json:set581"
       ],
@@ -253532,10 +253548,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.730041257709544,
-    "full_proved_bytes": 1411706,
+    "full_proved_bytes": 1411883,
     "indexed_bytes": 1250757,
-    "outside_index_bytes": 160949,
-    "unique_bodies": 13710,
+    "outside_index_bytes": 161126,
+    "unique_bodies": 13711,
     "unique_indexed_bodies": 12044
   }
 }

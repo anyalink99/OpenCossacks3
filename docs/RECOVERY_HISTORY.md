@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 1 тел и 177 уникальных байтов. [library-wordwrap-interface-20261121](../decomp/experiments/library-wordwrap-interface-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 68 уникальных байтов. [library-caller-8a0804-20261121](../decomp/experiments/library-caller-8a0804-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 206 уникальных байтов. [library-multimon-init-20261121](../decomp/experiments/library-multimon-init-20261121/README.md).
