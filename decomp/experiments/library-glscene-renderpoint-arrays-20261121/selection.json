@@ -1,0 +1,67 @@
+{
+  "candidates": [
+    {
+      "native_name": "OswScene.sub_004CEF34",
+      "native_renderpoint": true,
+      "native_upper": 5042096,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b5dc21000",
+        "frames": 0,
+        "size": 121
+      },
+      "size": 121,
+      "source": "pascal-library-glscene-renderpoint-arrays-20261121/RenderPointCallbacks.pas",
+      "symbol": "renderpointcallbacks.trenderpointview.registercallback",
+      "va": 5041972
+    },
+    {
+      "native_name": "OswScene.sub_004CEFB0",
+      "native_renderpoint": true,
+      "native_upper": 5042348,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20800",
+        "frames": 0,
+        "size": 251
+      },
+      "size": 251,
+      "source": "pascal-library-glscene-renderpoint-arrays-20261121/RenderPointCallbacks.pas",
+      "symbol": "renderpointcallbacks.trenderpointview.unregistercallback",
+      "va": 5042096
+    },
+    {
+      "native_name": "OswScene.sub_004CF0AC",
+      "native_renderpoint": true,
+      "native_upper": 5042440,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "frames": 0,
+        "size": 89
+      },
+      "size": 89,
+      "source": "pascal-library-glscene-renderpoint-arrays-20261121/RenderPointCallbacks.pas",
+      "symbol": "renderpointcallbacks.trenderpointview.clear",
+      "va": 5042348
+    }
+  ],
+  "carrier": "fast-lens-137",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "goal_renderpoint": true,
+  "module": "library-glscene-renderpoint-arrays-20261121",
+  "receipt": "decomp/experiments/library-glscene-renderpoint-arrays-20261121/proof.json",
+  "separate_probe": {
+    "path": "pascal-library-glscene-renderpoint-arrays-20261121/RenderPointProbe.dpr",
+    "sha256": "04f3df9fbeeea36a84080f43efb360b6d5a196c28909321d6fce2f0ee0b0f4dc"
+  },
+  "standalone_sources": [
+    {
+      "path": "pascal-library-glscene-renderpoint-arrays-20261121/RenderPointCallbacks.pas",
+      "sha256": "c1c7357192a3ff8adeb74e3491efd913a7f407a8752069c648aec75277719331"
+    }
+  ]
+}
