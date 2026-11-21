@@ -6,7 +6,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
 from common import ROOT, HERE, Timings, cache_module, legacy, owned_state, p, working_snapshot
 import preflight
@@ -112,6 +114,43 @@ class Contracts(unittest.TestCase):
             (root / '.local').mkdir()
             with self.assertRaisesRegex(ValueError, 'No fresh Pascal'):
                 artifacts(root, [])
+
+    def test_artifact_archive_searches_past_unmapped_witness(self):
+        import pefile
+        from workers import artifacts
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp).resolve()
+            local = root / '.local'
+            local.mkdir()
+            expected = b'body'
+            for filename in ('Carrier.pas', 'Witness.dll', 'Witness.map', 'Carrier.dll', 'Carrier.map'):
+                (local / filename).write_bytes(filename.encode())
+            proof = root / 'proof.json'
+            proof.write_text(json.dumps({'functions': [dict(
+                compiled_va=0x404000, size=len(expected),
+                compiled_sha256=hashlib.sha256(expected).hexdigest())]}), encoding='utf-8')
+            header = SimpleNamespace(Machine=0x14c)
+            optional = SimpleNamespace(ImageBase=0x400000)
+            unmapped = SimpleNamespace(FILE_HEADER=header, OPTIONAL_HEADER=optional,
+                get_data=Mock(side_effect=pefile.PEFormatError('Witness cannot map carrier RVA')))
+            matched = SimpleNamespace(FILE_HEADER=header, OPTIONAL_HEADER=optional,
+                                      get_data=Mock(return_value=expected))
+            paths = [local / name for name in ('Carrier.pas', 'Witness.dll', 'Witness.map',
+                                               'Carrier.dll', 'Carrier.map')]
+
+            with patch.object(Path, 'rglob', return_value=iter(paths)), \
+                 patch.object(pefile, 'PE', side_effect=(unmapped, matched)):
+                archive = json.loads(artifacts(root, ['proof.json'])['artifacts.json'])
+            unmapped.get_data.assert_called_once_with(0x4000, len(expected))
+            matched.get_data.assert_called_once_with(0x4000, len(expected))
+            self.assertIn('.local/Carrier.dll', archive)
+
+            matched.get_data.return_value = b'wrong'
+            with patch.object(Path, 'rglob', return_value=iter(paths)), \
+                 patch.object(pefile, 'PE', side_effect=(unmapped, matched)):
+                with self.assertRaisesRegex(ValueError, 'does not reproduce'):
+                    artifacts(root, ['proof.json'])
 
     def test_toolchain_cache_requires_tracked_owned_inputs(self):
         from workers import tracked_toolchain

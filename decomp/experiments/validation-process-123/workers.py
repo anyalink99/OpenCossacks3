@@ -72,6 +72,16 @@ def setup_arguments(parent, work):
 def artifacts(root, reports):
     """Archive complete source/MAP/image/CFG evidence, not a success log alone."""
     import pefile
+
+    def contains_body(image, row):
+        rva = row['compiled_va'] - image.OPTIONAL_HEADER.ImageBase
+        try:
+            data = image.get_data(rva, row['size'])
+        except pefile.PEFormatError:
+            # A witness DLL need not map the carrier's compiled address.
+            return False
+        return len(data) == row['size'] and sha(data) == row['compiled_sha256']
+
     paths = []
     for path in (root / '.local').rglob('*'):
         if path.is_file() and (path.suffix.lower() in ('.pas', '.dpr', '.map', '.dll', '.exe')
@@ -95,8 +105,7 @@ def artifacts(root, reports):
         for row in proof['functions']:
             require(all(key in row for key in ('compiled_va', 'size', 'compiled_sha256')),
                     'Legacy proof has no cacheable compiler-body identity')
-            require(any(sha(image.get_data(row['compiled_va']-image.OPTIONAL_HEADER.ImageBase,
-                                           row['size'])) == row['compiled_sha256'] for image in images),
+            require(any(contains_body(image, row) for image in images),
                     'Fresh image does not reproduce the frozen compiled body')
         paths.append(path)
     files, index = {}, {}
