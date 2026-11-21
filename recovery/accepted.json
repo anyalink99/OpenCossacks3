@@ -134,6 +134,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json": "decomp/experiments/delphi-system-allocator-state-20261121/verify.py",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json": "decomp/experiments/delphi-system-editable-runtime-20261121/verify.py",
+    "decomp/experiments/delphi-system-file-allocator-20261121/proof.json": "decomp/experiments/delphi-system-file-allocator-20261121/verify.py",
     "decomp/experiments/delphi-system-file-and-error-20261121/proof.json": "decomp/experiments/delphi-system-file-and-error-20261121/verify.py",
     "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json": "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/verify.py",
     "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json": "decomp/experiments/delphi-system-report-callbacks-20261121/verify.py",
@@ -871,6 +872,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
+    "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
     "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
     "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json",
     "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json",
@@ -1654,6 +1656,63 @@
     {
       "indexed_ranges": [
         [
+          4206364,
+          4206391
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4206364,
+          4206391
+        ]
+      ],
+      "va": 4206364
+    },
+    {
+      "indexed_ranges": [
+        [
+          4206392,
+          4206419
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4206392,
+          4206419
+        ]
+      ],
+      "va": 4206392
+    },
+    {
+      "indexed_ranges": [
+        [
+          4206420,
+          4206465
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4206420,
+          4206465
+        ]
+      ],
+      "va": 4206420
+    },
+    {
+      "indexed_ranges": [
+        [
           4206604,
           4206616
         ]
@@ -1711,6 +1770,205 @@
     {
       "indexed_ranges": [
         [
+          4207788,
+          4207876
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4207788,
+          4207876
+        ]
+      ],
+      "va": 4207788
+    },
+    {
+      "indexed_ranges": [
+        [
+          4207876,
+          4207886
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4207876,
+          4207886
+        ]
+      ],
+      "va": 4207876
+    },
+    {
+      "indexed_ranges": [
+        [
+          4207888,
+          4207898
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4207888,
+          4207898
+        ]
+      ],
+      "va": 4207888
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4207912,
+          4207969
+        ]
+      ],
+      "va": 4207912
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4207976,
+          4208034
+        ]
+      ],
+      "va": 4207976
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208036,
+          4208051
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4208036,
+          4208051
+        ]
+      ],
+      "va": 4208036
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208052,
+          4208083
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4208052,
+          4208083
+        ]
+      ],
+      "va": 4208052
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208512,
+          4208613
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4208512,
+          4208613
+        ]
+      ],
+      "va": 4208512
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208616,
+          4208685
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4208616,
+          4208685
+        ]
+      ],
+      "va": 4208616
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208688,
+          4208697
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4208688,
+          4208697
+        ]
+      ],
+      "va": 4208688
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208700,
+          4208709
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4208700,
+          4208709
+        ]
+      ],
+      "va": 4208700
+    },
+    {
+      "indexed_ranges": [
+        [
           4208712,
           4208798
         ]
@@ -1726,6 +1984,63 @@
         ]
       ],
       "va": 4208712
+    },
+    {
+      "indexed_ranges": [
+        [
+          4208860,
+          4208887
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4208860,
+          4208887
+        ]
+      ],
+      "va": 4208860
+    },
+    {
+      "indexed_ranges": [
+        [
+          4209232,
+          4209290
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4209232,
+          4209290
+        ]
+      ],
+      "va": 4209232
+    },
+    {
+      "indexed_ranges": [
+        [
+          4210004,
+          4210070
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4210004,
+          4210070
+        ]
+      ],
+      "va": 4210004
     },
     {
       "indexed_ranges": [
@@ -1911,6 +2226,82 @@
         ]
       ],
       "va": 4220016
+    },
+    {
+      "indexed_ranges": [
+        [
+          4222748,
+          4222819
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4222748,
+          4222819
+        ]
+      ],
+      "va": 4222748
+    },
+    {
+      "indexed_ranges": [
+        [
+          4224116,
+          4224122
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4224116,
+          4224122
+        ]
+      ],
+      "va": 4224116
+    },
+    {
+      "indexed_ranges": [
+        [
+          4224124,
+          4224130
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4224124,
+          4224130
+        ]
+      ],
+      "va": 4224124
+    },
+    {
+      "indexed_ranges": [
+        [
+          4224132,
+          4224163
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-file-allocator-20261121/proof.json",
+        "recovered/project.json:set804"
+      ],
+      "ranges": [
+        [
+          4224132,
+          4224163
+        ]
+      ],
+      "va": 4224132
     },
     {
       "indexed_ranges": [
@@ -260091,11 +260482,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.53062032030609,
-    "full_proved_bytes": 1511175,
-    "indexed_bytes": 1304725,
-    "outside_index_bytes": 206450,
-    "unique_bodies": 14069,
-    "unique_indexed_bodies": 12276
+    "byte_percentage": 43.55417518278373,
+    "full_proved_bytes": 1511996,
+    "indexed_bytes": 1305431,
+    "outside_index_bytes": 206565,
+    "unique_bodies": 14090,
+    "unique_indexed_bodies": 12295
   }
 }
