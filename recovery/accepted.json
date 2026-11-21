@@ -38,6 +38,7 @@
     "decomp/experiments/bitmap-exchange-45/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/bulk-fenced-fast-tnt-112-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-tnt-112-20261121/verify.py",
     "decomp/experiments/bulk-fenced-fast-vcl-117-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-vcl-117-20261121/verify.py",
+    "decomp/experiments/bulk-fenced-fast-vcl-120-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-vcl-120-20261121/verify.py",
     "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json": "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/verify.py",
     "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json": "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/verify.py",
     "decomp/experiments/bulk-fenced-synedit78-20261121/proof.json": "decomp/experiments/bulk-fenced-synedit78-20261121/verify.py",
@@ -707,6 +708,7 @@
     "decomp/experiments/bitmap-exchange-45/proof.json",
     "decomp/experiments/bulk-fenced-fast-tnt-112-20261121/proof.json",
     "decomp/experiments/bulk-fenced-fast-vcl-117-20261121/proof.json",
+    "decomp/experiments/bulk-fenced-fast-vcl-120-20261121/proof.json",
     "decomp/experiments/bulk-fenced-fast-vcl-129-20261121/proof.json",
     "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json",
     "decomp/experiments/bulk-fenced-synedit78-20261121/proof.json",
@@ -98770,6 +98772,25 @@
       "va": 5950424
     },
     {
+      "indexed_ranges": [
+        [
+          5950468,
+          5950533
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-fenced-fast-vcl-120-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          5950468,
+          5950533
+        ]
+      ],
+      "va": 5950468
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/scktcomp-activation-and-events-20261120/proof.json",
@@ -98782,6 +98803,25 @@
         ]
       ],
       "va": 5950536
+    },
+    {
+      "indexed_ranges": [
+        [
+          5950564,
+          5950681
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/bulk-fenced-fast-vcl-120-20261121/proof.json",
+        "recovered/project.json:set657"
+      ],
+      "ranges": [
+        [
+          5950564,
+          5950681
+        ]
+      ],
+      "va": 5950564
     },
     {
       "indexed_ranges": [],
@@ -251427,11 +251467,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.17630180651783,
-    "full_proved_bytes": 1381236,
-    "indexed_bytes": 1234160,
+    "byte_percentage": 41.182374023190526,
+    "full_proved_bytes": 1381418,
+    "indexed_bytes": 1234342,
     "outside_index_bytes": 147076,
-    "unique_bodies": 13598,
-    "unique_indexed_bodies": 11982
+    "unique_bodies": 13600,
+    "unique_indexed_bodies": 11984
   }
 }
