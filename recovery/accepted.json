@@ -152,6 +152,7 @@
     "decomp/experiments/delphi-vcl-list-and-window-dispatch-20261121/proof.json": "decomp/experiments/delphi-vcl-list-and-window-dispatch-20261121/verify.py",
     "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json": "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/verify.py",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json": "decomp/experiments/delphi-vcl-switch-dispatch-20261121/verify.py",
+    "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json": "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json": "decomp/experiments/delphi-win32-window-abi-20261121/verify.py",
@@ -875,6 +876,7 @@
     "decomp/experiments/delphi-vcl-list-and-window-dispatch-20261121/proof.json",
     "decomp/experiments/delphi-vcl-private-runtime-slots-20261121/proof.json",
     "decomp/experiments/delphi-vcl-switch-dispatch-20261121/proof.json",
+    "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-win32-window-abi-20261121/proof.json",
@@ -23973,6 +23975,25 @@
     {
       "indexed_ranges": [
         [
+          4440176,
+          4440216
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+        "recovered/project.json:set786"
+      ],
+      "ranges": [
+        [
+          4440176,
+          4440216
+        ]
+      ],
+      "va": 4440176
+    },
+    {
+      "indexed_ranges": [
+        [
           4440216,
           4440569
         ]
@@ -24244,6 +24265,25 @@
         ]
       ],
       "va": 4442380
+    },
+    {
+      "indexed_ranges": [
+        [
+          4444272,
+          4444311
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+        "recovered/project.json:set786"
+      ],
+      "ranges": [
+        [
+          4444272,
+          4444311
+        ]
+      ],
+      "va": 4444272
     },
     {
       "indexed_ranges": [
@@ -71574,6 +71614,34 @@
       "va": 4888592
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+        "recovered/project.json:set785"
+      ],
+      "ranges": [
+        [
+          4888656,
+          4888838
+        ]
+      ],
+      "va": 4888656
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+        "recovered/project.json:set785"
+      ],
+      "ranges": [
+        [
+          4888840,
+          4888908
+        ]
+      ],
+      "va": 4888840
+    },
+    {
       "indexed_ranges": [
         [
           4888908,
@@ -71593,6 +71661,34 @@
       "va": 4888908
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+        "recovered/project.json:set785"
+      ],
+      "ranges": [
+        [
+          4888948,
+          4889038
+        ]
+      ],
+      "va": 4888948
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+        "recovered/project.json:set785"
+      ],
+      "ranges": [
+        [
+          4889040,
+          4889084
+        ]
+      ],
+      "va": 4889040
+    },
+    {
       "indexed_ranges": [
         [
           4889084,
@@ -71610,6 +71706,20 @@
         ]
       ],
       "va": 4889084
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json",
+        "recovered/project.json:set785"
+      ],
+      "ranges": [
+        [
+          4889140,
+          4889193
+        ]
+      ],
+      "va": 4889140
     },
     {
       "indexed_ranges": [
@@ -258757,11 +258867,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.41698312257403,
-    "full_proved_bytes": 1505142,
-    "indexed_bytes": 1301319,
-    "outside_index_bytes": 203823,
-    "unique_bodies": 13992,
-    "unique_indexed_bodies": 12232
+    "byte_percentage": 43.419618864975924,
+    "full_proved_bytes": 1505658,
+    "indexed_bytes": 1301398,
+    "outside_index_bytes": 204260,
+    "unique_bodies": 13999,
+    "unique_indexed_bodies": 12234
   }
 }
