@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Всплывающие меню, сочетания клавиш и оглавление справки VCL. Прирост 2 044 байт. [Доказательства](../decomp/experiments/delphi-popup-window-and-help-20261121/README.md).
+
 21 ноября 2026, локально. Менеджеры ресурсов Graphics, сетка и панели инструментов VCL. Прирост 2 456 байт. [Доказательства](../decomp/experiments/delphi-vcl-brushes-grid-and-toolbar-20261121/README.md).
 
 21 ноября 2026, локально. Перетаскивание и выход из undo-блока SynEdit. Прирост 954 байт. [Доказательства](../decomp/experiments/delphi-synedit-drag-and-undo-20261121/README.md).
