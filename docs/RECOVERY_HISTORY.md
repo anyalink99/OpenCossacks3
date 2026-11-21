@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. Восстановлены перегрузки Math, конструкторы реестра и операции TWideStrings. Прирост 788 байт. [Доказательства](../decomp/experiments/delphi-wide-strings-and-math-20261121/README.md).
+
 21 ноября 2026, локально. Восстановлены инициализация окна ComboBoxEx и конструкторы WinHelp и AppEvnts. Прирост 946 байт. [Доказательства](../decomp/experiments/delphi-combo-and-event-lifetimes-20261121/README.md).
 
 21 ноября 2026, локально. Восстановлены диалоговые формы, операции TCanvas и установка курсора. Прирост 3 166 байт. [Доказательства](../decomp/experiments/delphi-dialog-and-canvas-20261121/README.md).

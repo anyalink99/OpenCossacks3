@@ -1,0 +1,240 @@
+{
+  "checked": 16,
+  "failures": [
+    {
+      "ambiguous": false,
+      "names": [
+        "math.isnan"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4327760,
+          "detail": "regex62_unrelocated_image_immediate | graph_unrelocated_image_immediate",
+          "name": "math.isnan",
+          "why": "code_mismatch"
+        },
+        {
+          "compiled_va": 4327804,
+          "detail": "regex62_unrelocated_image_immediate | graph_unrelocated_image_immediate",
+          "name": "math.isnan",
+          "why": "code_mismatch"
+        },
+        {
+          "compiled_va": 4327872,
+          "detail": "regex62_unrelocated_image_immediate | graph_unrelocated_image_immediate",
+          "name": "math.isnan",
+          "why": "code_mismatch"
+        }
+      ],
+      "va": 4432116
+    },
+    {
+      "ambiguous": false,
+      "names": [
+        "wsdlintf.twidestrings.clear"
+      ],
+      "tries": [
+        {
+          "compiled_va": 4327392,
+          "detail": "unresolved_address_identity: 0041fb58 -> 0053df08 (image_memory)",
+          "fields": [
+            [
+              35,
+              "image_memory",
+              4324184,
+              5496584,
+              null
+            ]
+          ],
+          "name": "wsdlintf.twidestrings.clear",
+          "native_top": 5498260,
+          "size": 60,
+          "why": "open_address"
+        }
+      ],
+      "va": 5498200
+    }
+  ],
+  "passed": [
+    {
+      "compiled_sha256": "fd93b22cccca12cd3c03c89b7c34775d6e4fc42e3d8d9a23d28c39d96c27cbf5",
+      "names": [
+        "math.min"
+      ],
+      "native_sha256": "fd93b22cccca12cd3c03c89b7c34775d6e4fc42e3d8d9a23d28c39d96c27cbf5",
+      "native_top": 4432260,
+      "overload_abi": {
+        "source_declaration": "function Min(const A, B: Int64): Int64;",
+        "symbol": "math.min",
+        "type": "int64"
+      },
+      "size": 64,
+      "va": 4432196
+    },
+    {
+      "compiled_sha256": "a72bc3eae5937d43ccffd5439d2b34838fd01f631bd92d673285d202af814dc3",
+      "names": [
+        "math.min"
+      ],
+      "native_sha256": "a72bc3eae5937d43ccffd5439d2b34838fd01f631bd92d673285d202af814dc3",
+      "native_top": 4432300,
+      "overload_abi": {
+        "source_declaration": "function Min(const A, B: Single): Single;",
+        "symbol": "math.min",
+        "type": "single"
+      },
+      "size": 37,
+      "va": 4432260
+    },
+    {
+      "compiled_sha256": "d82ef3cc086a2fed1bab98c01b8221642aa9c09a653bd70075268ee95a9d6be0",
+      "names": [
+        "math.min"
+      ],
+      "native_sha256": "d82ef3cc086a2fed1bab98c01b8221642aa9c09a653bd70075268ee95a9d6be0",
+      "native_top": 4432372,
+      "overload_abi": {
+        "source_declaration": "function Min(const A, B: Extended): Extended;",
+        "symbol": "math.min",
+        "type": "extended"
+      },
+      "size": 70,
+      "va": 4432300
+    },
+    {
+      "compiled_sha256": "e0e9f93dbdbff2d3ebf62ee0b5c916e002d6cc9555d05f75646014d8cf73231c",
+      "names": [
+        "math.max"
+      ],
+      "native_sha256": "e0e9f93dbdbff2d3ebf62ee0b5c916e002d6cc9555d05f75646014d8cf73231c",
+      "native_top": 4432444,
+      "overload_abi": {
+        "source_declaration": "function Max(const A, B: Int64): Int64;",
+        "symbol": "math.max",
+        "type": "int64"
+      },
+      "size": 64,
+      "va": 4432380
+    },
+    {
+      "compiled_sha256": "fcc799558a54c8be7998d845d26b0fb2a3b1bdf4ac6abd893a7ee475e77fcb0f",
+      "names": [
+        "math.max"
+      ],
+      "native_sha256": "fcc799558a54c8be7998d845d26b0fb2a3b1bdf4ac6abd893a7ee475e77fcb0f",
+      "native_top": 4432484,
+      "overload_abi": {
+        "source_declaration": "function Max(const A, B: Single): Single;",
+        "symbol": "math.max",
+        "type": "single"
+      },
+      "size": 37,
+      "va": 4432444
+    },
+    {
+      "compiled_sha256": "d881f08ff49a55189f8b7ae2a9dca1ac9fb2544b649bef974654fd9b42afb362",
+      "names": [
+        "math.max"
+      ],
+      "native_sha256": "d881f08ff49a55189f8b7ae2a9dca1ac9fb2544b649bef974654fd9b42afb362",
+      "native_top": 4432556,
+      "overload_abi": {
+        "source_declaration": "function Max(const A, B: Extended): Extended;",
+        "symbol": "math.max",
+        "type": "extended"
+      },
+      "size": 70,
+      "va": 4432484
+    },
+    {
+      "compiled_sha256": "79e3b24795a1f4709166b77f168de592dfb40c2459f670e5284d01b0d53e451a",
+      "names": [
+        "math.sign"
+      ],
+      "native_sha256": "79e3b24795a1f4709166b77f168de592dfb40c2459f670e5284d01b0d53e451a",
+      "native_top": 4432628,
+      "size": 71,
+      "va": 4432556
+    },
+    {
+      "compiled_sha256": "8dd28524aab00afc22ef1fbdfdb12ac6104493ec8e7d5a4f1d9a08b98904e1e4",
+      "names": [
+        "math.inrange"
+      ],
+      "native_sha256": "8dd28524aab00afc22ef1fbdfdb12ac6104493ec8e7d5a4f1d9a08b98904e1e4",
+      "native_top": 4432844,
+      "overload_abi": {
+        "source_declaration": "function InRange(const AValue, AMin, AMax: Integer): Boolean;",
+        "symbol": "math.inrange",
+        "type": "integer"
+      },
+      "size": 14,
+      "va": 4432828
+    },
+    {
+      "compiled_sha256": "6b93e7871a34bd6c50194bd4f7e19835373cfb7309b111d8e7632e91bc2a1d4e",
+      "names": [
+        "math.inrange"
+      ],
+      "native_sha256": "6b93e7871a34bd6c50194bd4f7e19835373cfb7309b111d8e7632e91bc2a1d4e",
+      "native_top": 4432880,
+      "overload_abi": {
+        "source_declaration": "function InRange(const AValue, AMin, AMax: Double): Boolean;",
+        "symbol": "math.inrange",
+        "type": "double"
+      },
+      "size": 35,
+      "va": 4432844
+    },
+    {
+      "compiled_sha256": "8704d1f561b894ff1ed8b3a30f3bcb9b72a72d4f6a9462871dfa4507d785ebe1",
+      "names": [
+        "registry.tregistry.create"
+      ],
+      "native_sha256": "4e83e289992cedab7eb0d7371e6a67caef4491a657becfe4e52a31dd1e5ba9d8",
+      "native_top": 4497212,
+      "size": 67,
+      "va": 4497144
+    },
+    {
+      "compiled_sha256": "e761a37ca7e3c317430244913e5aad4a1c48d29a90cba1c8ee35155ae89bbecf",
+      "names": [
+        "registry.tregistry.create"
+      ],
+      "native_sha256": "d0dec24ca83fecfe868532a724afdd9dbb865178e1cddfc6911a568f69588b03",
+      "native_top": 4497272,
+      "size": 60,
+      "va": 4497212
+    },
+    {
+      "compiled_sha256": "e23b8ede2f091139455ea6bd6cc9a25e46f7159d2256cb23b76dcdc0af509bd3",
+      "names": [
+        "wsdlintf.twidestrings.create"
+      ],
+      "native_sha256": "53197b4362b45d591f8fa1043da6757189f0b0b6963e7736181df5a4de032795",
+      "native_top": 5497936,
+      "size": 59,
+      "va": 5497876
+    },
+    {
+      "compiled_sha256": "eac9291e241183946ee7742c3fdea2fb0d7174c6a0397ef3de53f424bc3bfc57",
+      "names": [
+        "wsdlintf.twidestrings.get"
+      ],
+      "native_sha256": "099f166a399f5e10db1fb4a65139dfdef12d645792ba2400d9736b981a921000",
+      "native_top": 5498088,
+      "size": 57,
+      "va": 5498028
+    },
+    {
+      "compiled_sha256": "03d89da08e85356f3204caa7ffa7b4c22c77694dc82ccc6af565b138613f3248",
+      "names": [
+        "wsdlintf.twidestrings.indexof"
+      ],
+      "native_sha256": "cf30a487f63e16ef71bd5127b60ce0446c24d68274df92f22e49d3063317f2e4",
+      "native_top": 5498192,
+      "size": 83,
+      "va": 5498108
+    }
+  ]
+}

@@ -94,6 +94,7 @@
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
+    "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
@@ -753,6 +754,7 @@
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
+    "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
@@ -21114,6 +21116,63 @@
     {
       "indexed_ranges": [
         [
+          4432196,
+          4432260
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432196,
+          4432260
+        ]
+      ],
+      "va": 4432196
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432260,
+          4432297
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432260,
+          4432297
+        ]
+      ],
+      "va": 4432260
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432300,
+          4432370
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432300,
+          4432370
+        ]
+      ],
+      "va": 4432300
+    },
+    {
+      "indexed_ranges": [
+        [
           4432372,
           4432379
         ]
@@ -21129,6 +21188,82 @@
         ]
       ],
       "va": 4432372
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432380,
+          4432444
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432380,
+          4432444
+        ]
+      ],
+      "va": 4432380
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432444,
+          4432481
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432444,
+          4432481
+        ]
+      ],
+      "va": 4432444
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432484,
+          4432554
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432484,
+          4432554
+        ]
+      ],
+      "va": 4432484
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432556,
+          4432627
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432556,
+          4432627
+        ]
+      ],
+      "va": 4432556
     },
     {
       "indexed_ranges": [
@@ -21162,6 +21297,44 @@
         ]
       ],
       "va": 4432788
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432828,
+          4432842
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432828,
+          4432842
+        ]
+      ],
+      "va": 4432828
+    },
+    {
+      "indexed_ranges": [
+        [
+          4432844,
+          4432879
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4432844,
+          4432879
+        ]
+      ],
+      "va": 4432844
     },
     {
       "indexed_ranges": [
@@ -27429,6 +27602,44 @@
         ]
       ],
       "va": 4497104
+    },
+    {
+      "indexed_ranges": [
+        [
+          4497144,
+          4497211
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4497144,
+          4497211
+        ]
+      ],
+      "va": 4497144
+    },
+    {
+      "indexed_ranges": [
+        [
+          4497212,
+          4497272
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          4497212,
+          4497272
+        ]
+      ],
+      "va": 4497212
     },
     {
       "indexed_ranges": [],
@@ -88560,6 +88771,63 @@
         ]
       ],
       "va": 5497784
+    },
+    {
+      "indexed_ranges": [
+        [
+          5497876,
+          5497935
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          5497876,
+          5497935
+        ]
+      ],
+      "va": 5497876
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498028,
+          5498085
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          5498028,
+          5498085
+        ]
+      ],
+      "va": 5498028
+    },
+    {
+      "indexed_ranges": [
+        [
+          5498108,
+          5498191
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
+        "recovered/project.json:set659"
+      ],
+      "ranges": [
+        [
+          5498108,
+          5498191
+        ]
+      ],
+      "va": 5498108
     },
     {
       "indexed_ranges": [
@@ -252724,11 +252992,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.4297334430336,
-    "full_proved_bytes": 1393813,
-    "indexed_bytes": 1241756,
+    "byte_percentage": 41.45602413939674,
+    "full_proved_bytes": 1394601,
+    "indexed_bytes": 1242544,
     "outside_index_bytes": 152057,
-    "unique_bodies": 13670,
-    "unique_indexed_bodies": 12035
+    "unique_bodies": 13684,
+    "unique_indexed_bodies": 12049
   }
 }
