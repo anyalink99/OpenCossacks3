@@ -1,0 +1,142 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          5217,
+          5281,
+          "function CopyBitmapAsMask(Handle: HBITMAP;"
+        ]
+      ],
+      "native_name": "Graphics.CopyBitmapAsMask",
+      "native_upper": 4419632,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 524
+      },
+      "size": 524,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.copybitmapasmask",
+      "va": 4419108
+    },
+    {
+      "declarations": [
+        [
+          15334,
+          15392,
+          "procedure TCustomListView.DoAutoSize;"
+        ]
+      ],
+      "native_name": "ComCtrls.TCustomListView.DoAutoSize",
+      "native_upper": 4559344,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 402
+      },
+      "size": 402,
+      "source": "pascal-vcl-142/ComCtrls.pas",
+      "symbol": "comctrls.tcustomlistview.doautosize",
+      "va": 4558940
+    },
+    {
+      "declarations": [
+        [
+          3354,
+          3382,
+          "function TGraphic.Equals(Graphic: TGraphic): Boolean;"
+        ]
+      ],
+      "native_name": "Graphics.TGraphic.Equals",
+      "native_upper": 4408328,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 328
+      },
+      "size": 328,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.tgraphic.equals",
+      "va": 4408000
+    },
+    {
+      "declarations": [
+        [
+          2962,
+          2980,
+          "procedure FreeDeviceContexts;"
+        ]
+      ],
+      "native_name": "Controls.FreeDeviceContexts",
+      "native_upper": 4761056,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ebee8be55dc3",
+        "frames": 2,
+        "size": 169
+      },
+      "size": 169,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.freedevicecontexts",
+      "va": 4760884
+    },
+    {
+      "declarations": [
+        [
+          8566,
+          8583,
+          "procedure TGraphicControl.WMPaint(var Message: TWMPaint);"
+        ]
+      ],
+      "native_name": "Controls.TGraphicControl.WMPaint",
+      "native_upper": 4798128,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ebea5b595dc3",
+        "frames": 2,
+        "size": 166
+      },
+      "size": 166,
+      "source": "pascal-vcl-142/Controls.pas",
+      "symbol": "controls.tgraphiccontrol.wmpaint",
+      "va": 4797960
+    },
+    {
+      "declarations": [
+        [
+          2575,
+          2589,
+          "function UseThemes: Boolean;"
+        ]
+      ],
+      "native_name": "UxTheme.UseThemes",
+      "native_upper": 4444312,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "b001c333c0c3",
+        "frames": 0,
+        "size": 39
+      },
+      "size": 39,
+      "source": "pascal-vcl-142/UxTheme.pas",
+      "symbol": "uxtheme.usethemes",
+      "va": 4444272
+    }
+  ],
+  "carrier": "vcl-screen-constructor-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-fenced-vcl142-20261121",
+  "receipt": "decomp/experiments/bulk-fenced-vcl142-20261121/proof.json",
+  "vcl_assets": true,
+  "vcl_storage": true
+}
