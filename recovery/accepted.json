@@ -135,6 +135,7 @@
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json": "decomp/experiments/delphi-system-allocator-state-20261121/verify.py",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json": "decomp/experiments/delphi-system-editable-runtime-20261121/verify.py",
     "decomp/experiments/delphi-system-file-and-error-20261121/proof.json": "decomp/experiments/delphi-system-file-and-error-20261121/verify.py",
+    "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json": "decomp/experiments/delphi-system-report-callbacks-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "decomp/experiments/delphi-sysutils-bootstrap-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json": "decomp/experiments/delphi-sysutils-shutdown-20261121/verify.py",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json": "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/verify.py",
@@ -863,6 +864,7 @@
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
     "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
+    "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json",
     "decomp/experiments/delphi-theme-overloads-and-scroll-20261121/proof.json",
@@ -1636,6 +1638,25 @@
     {
       "indexed_ranges": [
         [
+          4206616,
+          4206690
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json",
+        "recovered/project.json:set791"
+      ],
+      "ranges": [
+        [
+          4206616,
+          4206690
+        ]
+      ],
+      "va": 4206616
+    },
+    {
+      "indexed_ranges": [
+        [
           4206736,
           4206752
         ]
@@ -1741,6 +1762,25 @@
         ]
       ],
       "va": 4215116
+    },
+    {
+      "indexed_ranges": [
+        [
+          4215256,
+          4215383
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json",
+        "recovered/project.json:set791"
+      ],
+      "ranges": [
+        [
+          4215256,
+          4215383
+        ]
+      ],
+      "va": 4215256
     },
     {
       "indexed_ranges": [
@@ -259259,11 +259299,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.45738671812703,
-    "full_proved_bytes": 1507051,
-    "indexed_bytes": 1302530,
+    "byte_percentage": 43.46409284752931,
+    "full_proved_bytes": 1507252,
+    "indexed_bytes": 1302731,
     "outside_index_bytes": 204521,
-    "unique_bodies": 14020,
-    "unique_indexed_bodies": 12252
+    "unique_bodies": 14022,
+    "unique_indexed_bodies": 12254
   }
 }
