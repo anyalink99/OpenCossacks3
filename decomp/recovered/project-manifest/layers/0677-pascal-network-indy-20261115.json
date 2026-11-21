@@ -1,0 +1,314 @@
+{
+  "claim": "Complete locally bounded Delphi 7 bodies with strict linker replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ScriptProbe98ab.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "23230a41b3ef48028949c4d8383187d8b8a1ff77e191da1e74071c7dcb66888c",
+      "file_offset": 1775576,
+      "indexed_bytes": 110,
+      "instructions": 45,
+      "link_proof": {
+        "compiled_finally_handlers": [
+          4208316
+        ],
+        "compiled_sha256": "938569b662d900c0f9576197341f3adee5603a5c0260ace9bab22f1ee7278ca0",
+        "compiled_va": 4310820,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          3,
+          2,
+          2,
+          5,
+          2,
+          1,
+          5,
+          3,
+          3,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          2,
+          2,
+          2,
+          2,
+          3,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          3,
+          3,
+          5,
+          1,
+          5,
+          2,
+          4,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "23230a41b3ef48028949c4d8383187d8b8a1ff77e191da1e74071c7dcb66888c",
+        "native_va": 5972952,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4310926,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "57",
+            "native_target": 5973058,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4296560,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "14a3e8ff",
+            "native_target": 4441860,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4310919,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "3b245b00",
+            "native_target": 5973051,
+            "offset": 28,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4310889,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "16",
+            "native_target": 5973021,
+            "offset": 46,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4310889,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0d",
+            "native_target": 5973021,
+            "offset": 55,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4310889,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 5973021,
+            "offset": 64,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4310891,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "02",
+            "native_target": 5973023,
+            "offset": 68,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4310930,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "46245b00",
+            "native_target": 5973062,
+            "offset": 83,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4296568,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d2a2e8ff",
+            "native_target": 4441868,
+            "offset": 94,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208316,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "dc28e5ff",
+            "native_target": 4214044,
+            "offset": 100,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4310907,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ed",
+            "native_target": 5973039,
+            "offset": 105,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 117
+      },
+      "map_symbol": "IdThread.TIdThread.GetStopped",
+      "name": "TIdThread.GetStopped",
+      "size": 117,
+      "unit": "IdThread",
+      "va": 5972952
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-vcl-drawing-and-window-finally-20261121-03",
+  "origin": "recovered_pascal",
+  "output_image": "ScriptProbe98ab.dll",
+  "source_directory": "pascal-network-indy-20261115",
+  "sources": [
+    {
+      "path": "pascal-network-indy-20261115/IdAntiFreezeBase.pas",
+      "sha256": "709a44e9bfca7106fcf692610ee9dcc17b33f0d81fcca231de188ec57ddb9c29"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdAssignedNumbers.pas",
+      "sha256": "8b9a2944336a7de64d65563d8e156936cfb8e22418b84887beaab26d18ec3ca6"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdBaseComponent.pas",
+      "sha256": "059e1123590ee2973d172419bb3f264beb0be8ad95a6713e8e4fd9d9144a2773"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdCompilerDefines.inc",
+      "sha256": "b593e31ee84a432fd7a539c30eb738bcb6aa891959f6a68b5a37351571cbc24d"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdComponent.pas",
+      "sha256": "c9fa9848405c8833999342addde361bfa7b625a6739befab271cb585b68828b0"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdException.pas",
+      "sha256": "dc4466874d0c965e409e761536db24aafac22dd70eed71fa95205aab701c4a0b"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdGlobal.pas",
+      "sha256": "8b40b745e5a352ebb484a0ecd37c1cd8dd7561df2c9e65a720289ed125506ff0"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdResourceStrings.pas",
+      "sha256": "68857bc49801fa2320ea77373db1c95e041bb952579aa298feafb646101bf5f4"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdSocketHandle.pas",
+      "sha256": "806ffe50766070986b12d31c3ce69589516582e2c78ac9ea95fbc5f3dbbf6cd7"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdStack.pas",
+      "sha256": "7bf75820454473c20e1be01678550603bce26d018cb871321edb170ca632556a"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdStackConsts.pas",
+      "sha256": "ee81c26c842b15a8ff1429cd2f4d055c1e000cfff151e3bea5236f014319f282"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdStackWindows.pas",
+      "sha256": "c2198cb68f371270bd477ba9aad459f6ae617b680f3fa307299ea14619925360"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdThread.pas",
+      "sha256": "b2b4ecc606d6a104442b1ad9b7e5d8a9183090e3043ca133695852cc16aaee38"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdUDPBase.pas",
+      "sha256": "edded843c0dc7c99ef14703ff1e52c87797d6201d4fcab88b31fa9d66392acd4"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdUDPClient.pas",
+      "sha256": "711edc44fcf5e964e247c78ab9605c17f7ee8d4f65488f7f7910336aa5391352"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdUDPServer.pas",
+      "sha256": "7dcd8129f674dccf77a7201d580fc3dff76d71914756f82bd8fbc2ff56ec4115"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdVers.inc",
+      "sha256": "cec8dd79afdc8c42768e7b1b2c7df7852a2e5a96f92cb800b32bd2c7ffac52f0"
+    },
+    {
+      "path": "pascal-network-indy-20261115/IdWinsock2.pas",
+      "sha256": "a46d5563a59756005848a5c4a1854c7aebf0bd692731002764c78442dd5f9499"
+    },
+    {
+      "path": "pascal-network-indy-20261115/ScriptProbe98ab.dpr",
+      "sha256": "ffa3384ad4befd48aa5da1037a338c190d2127cda986a6bf3c52d9db9e70b400"
+    }
+  ]
+}

@@ -103,6 +103,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json": "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/verify.py",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json": "decomp/experiments/delphi-typed-stream-and-controls-20261121/verify.py",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json": "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/verify.py",
+    "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json": "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/verify.py",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json": "decomp/experiments/delphi-wide-assign-and-file-20261121/verify.py",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json": "decomp/experiments/delphi-wide-strings-and-math-20261121/verify.py",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json": "decomp/experiments/delphi-window-dispatch-cases-20261121/verify.py",
@@ -773,6 +774,7 @@
     "decomp/experiments/delphi-synedit-tab-indent-redo-20261121/proof.json",
     "decomp/experiments/delphi-typed-stream-and-controls-20261121/proof.json",
     "decomp/experiments/delphi-variant-manager-and-stream-writer-20261121/proof.json",
+    "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
     "decomp/experiments/delphi-wide-assign-and-file-20261121/proof.json",
     "decomp/experiments/delphi-wide-strings-and-math-20261121/proof.json",
     "decomp/experiments/delphi-window-dispatch-cases-20261121/proof.json",
@@ -15973,6 +15975,29 @@
     {
       "indexed_ranges": [
         [
+          4394108,
+          4394243
+        ],
+        [
+          4394280,
+          4394284
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4394108,
+          4394284
+        ]
+      ],
+      "va": 4394108
+    },
+    {
+      "indexed_ranges": [
+        [
           4394284,
           4394403
         ]
@@ -19918,6 +19943,20 @@
         ]
       ],
       "va": 4420284
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4420400,
+          4420986
+        ]
+      ],
+      "va": 4420400
     },
     {
       "indexed_ranges": [
@@ -25691,6 +25730,33 @@
         ]
       ],
       "va": 4477540
+    },
+    {
+      "indexed_ranges": [
+        [
+          4477960,
+          4478167
+        ],
+        [
+          4478174,
+          4478276
+        ],
+        [
+          4478283,
+          4478347
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4477960,
+          4478347
+        ]
+      ],
+      "va": 4477960
     },
     {
       "indexed_ranges": [
@@ -35397,6 +35463,29 @@
         ]
       ],
       "va": 4568660
+    },
+    {
+      "indexed_ranges": [
+        [
+          4569148,
+          4569364
+        ],
+        [
+          4569400,
+          4569412
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4569148,
+          4569412
+        ]
+      ],
+      "va": 4569148
     },
     {
       "indexed_ranges": [
@@ -45712,6 +45801,20 @@
         ]
       ],
       "va": 4672192
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4672232,
+          4672450
+        ]
+      ],
+      "va": 4672232
     },
     {
       "indexed_ranges": [],
@@ -57398,6 +57501,20 @@
       "va": 4767864
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4767876,
+          4768124
+        ]
+      ],
+      "va": 4767876
+    },
+    {
       "indexed_ranges": [
         [
           4768128,
@@ -61010,6 +61127,20 @@
       "va": 4788388
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4788428,
+          4788557
+        ]
+      ],
+      "va": 4788428
+    },
+    {
       "indexed_ranges": [
         [
           4788560,
@@ -62792,6 +62923,29 @@
         ]
       ],
       "va": 4795964
+    },
+    {
+      "indexed_ranges": [
+        [
+          4796012,
+          4796315
+        ],
+        [
+          4796462,
+          4796472
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set680"
+      ],
+      "ranges": [
+        [
+          4796012,
+          4796472
+        ]
+      ],
+      "va": 4796012
     },
     {
       "indexed_ranges": [],
@@ -103033,6 +103187,29 @@
         ]
       ],
       "va": 5972848
+    },
+    {
+      "indexed_ranges": [
+        [
+          5972952,
+          5973051
+        ],
+        [
+          5973058,
+          5973069
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set678"
+      ],
+      "ranges": [
+        [
+          5972952,
+          5973069
+        ]
+      ],
+      "va": 5972952
     },
     {
       "indexed_ranges": [],
@@ -236665,6 +236842,29 @@
     {
       "indexed_ranges": [
         [
+          9095500,
+          9095709
+        ],
+        [
+          9095755,
+          9095771
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/proof.json",
+        "recovered/project.json:set679"
+      ],
+      "ranges": [
+        [
+          9095500,
+          9095771
+        ]
+      ],
+      "va": 9095500
+    },
+    {
+      "indexed_ranges": [
+        [
           9095772,
           9095867
         ]
@@ -253788,11 +253988,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.82242569708714,
-    "full_proved_bytes": 1410328,
-    "indexed_bytes": 1253526,
-    "outside_index_bytes": 156802,
-    "unique_bodies": 13729,
-    "unique_indexed_bodies": 12075
+    "byte_percentage": 41.86873469017348,
+    "full_proved_bytes": 1413184,
+    "indexed_bytes": 1254914,
+    "outside_index_bytes": 158270,
+    "unique_bodies": 13739,
+    "unique_indexed_bodies": 12081
   }
 }
