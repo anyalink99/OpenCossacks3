@@ -1,0 +1,141 @@
+{
+  "active_intervals": [],
+  "base": "147faf26e631a80b290889893c4736b19f0f9d78",
+  "carriers": {
+    "pascal-fast-vcl-129": {
+      "address_witnesses": [],
+      "archives": [],
+      "candidates": [
+        {
+          "extended_finally": true,
+          "names": [
+            "menus.tmenuitem.internalrethinkhotkeys"
+          ],
+          "symbol": "Menus.TMenuItem.InternalRethinkHotkeys",
+          "va": 4734956
+        }
+      ],
+      "folder": "p-fast-vcl-129",
+      "producer": {
+        ".dll": "5129885c155ef9534e8b1c60d8a2f2615dc1a299fe59f361a3b9c749983e3ba0",
+        ".map": "03de5946cedfa745b3aea143d920d75400fbf866f9ce700a53c8427e9d9547ae"
+      },
+      "seed": "fast-vcl-129",
+      "serial": 1,
+      "units": [
+        "menus"
+      ]
+    },
+    "pascal-vcl-window-graphics": {
+      "address_witnesses": [],
+      "archives": [],
+      "candidates": [
+        {
+          "extended_finally": true,
+          "names": [
+            "forms.tcustomform.wndproc"
+          ],
+          "symbol": "Forms.TCustomForm.WndProc",
+          "va": 4676988
+        },
+        {
+          "extended_finally": true,
+          "names": [
+            "mask.tcustommaskedit.setcursor"
+          ],
+          "symbol": "Mask.TCustomMaskEdit.SetCursor",
+          "va": 6185100
+        }
+      ],
+      "folder": "p-vcl-window-graphics",
+      "producer": {
+        ".dll": "0d5f77eaafe6f3e6fc5f07745dbc4ac340a99629424d1e874511f813fa03306b",
+        ".map": "f8aba185a8b2026adf4b8699dab8284d1ef1c0d19bf94e293de2d78af089ae4e"
+      },
+      "seed": "delphi-dialog-and-canvas-20261121-01",
+      "serial": 2,
+      "units": [
+        "forms",
+        "mask"
+      ]
+    }
+  },
+  "claim_intervals_checked": 7807,
+  "claim_scan_scope": [
+    [
+      4734956,
+      4736180
+    ],
+    [
+      4676988,
+      4678068
+    ],
+    [
+      6185100,
+      6185724
+    ]
+  ],
+  "claims_remote_main": "ec95ea6aeca63ee280937a5ef5ab15fe1f57ec5e",
+  "claims_sha256": "3b07dc4cd3bd3dc65fbe72e42c5e5b6c4ac5bb21b51c4df4c3007f44d6a81822",
+  "ledger_sha256": "be37a2a1f7c7cd6ece25371d851a21694f1dee2a8dc21d3f3afd144960241199",
+  "manifest_sha256": "036cecfcbf1608d68cdf18d8b68620864d283e1e1624649dc6d023c9d9c5c994",
+  "native_maps": [
+    "decomp/experiments/fast-script-98aa/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ab/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ad/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98af/native-idr-evidence.map",
+    "decomp/experiments/fast-script-98ag/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-112/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-122/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-125/native-idr-evidence.map",
+    "decomp/experiments/fast-tnt-131/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-113/native-idr-evidence.map",
+    "decomp/experiments/fast-vcl-117/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-110/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-114/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-116/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-121/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-124/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-127/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-130/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-133/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-136/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-139/native-idr-evidence.map",
+    "decomp/experiments/official-vcl-142/native-idr-evidence.map",
+    "decomp/experiments/terra-graphics-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-libraries-probe/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-b/native-idr-evidence.map",
+    "decomp/experiments/terra-vcl-20261116-c/native-idr-evidence.map",
+    "decomp/experiments/fast-behaviours-156/native-identities.map",
+    "decomp/experiments/fast-classes-135/native-identities.map",
+    "decomp/experiments/fast-classes-141/native-identities.map",
+    "decomp/experiments/fast-effects-153/native-identities.map",
+    "decomp/experiments/fast-rtl-123/native-identities.map",
+    "decomp/experiments/fast-sound-159/native-identities.map",
+    "decomp/experiments/fast-synedit-126/native-identities.map",
+    "decomp/experiments/fast-sysutils-138/native-identities.map",
+    "decomp/experiments/fast-typinfo-132/native-identities.map",
+    "decomp/experiments/fast-vcl-120/native-identities.map",
+    "decomp/experiments/fast-vcl-129/native-identities.map",
+    "decomp/experiments/network-sockets-20261115/native-identities.map",
+    "decomp/experiments/object-life-20261116/native-identities.map",
+    "decomp/experiments/script-diagnostics-20261116/native-identities.map",
+    "decomp/experiments/synedit-editing-20261115/native-identities.map",
+    "decomp/experiments/terra-classes-20261116/native-identities.map",
+    "decomp/experiments/terra-classes-tls-20261116/native-identities.map",
+    "decomp/experiments/ui-synedit-20261116c/native-identities.map",
+    "decomp/experiments/ui-unicode-20261116c/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116/native-identities.map",
+    "decomp/experiments/unicode-ui-20261116b/native-identities.map"
+  ],
+  "witness_inputs": [
+    "decomp/experiments/delphi-vcl-drawing-and-window-finally-20261121/finally_extents.py",
+    "decomp/experiments/official-vcl-142/object_globals.py",
+    "decomp/experiments/ansi-menu-comparison-20261118/proof.json",
+    "decomp/reference/delphi7/Source/Rtl/Win/Windows.pas",
+    "decomp/reference/delphi7/Source/Rtl/Sys/SysUtils.pas",
+    "decomp/recovered/pascal-vcl-107/Controls.pas",
+    "decomp/experiments/delphi-editor-marks-and-socket-lists-20261121/witnesses.py"
+  ]
+}
