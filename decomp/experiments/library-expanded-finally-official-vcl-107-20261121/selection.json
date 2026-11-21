@@ -1,0 +1,118 @@
+{
+  "candidates": [
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          8093,
+          8270,
+          "procedure TWinControl.CalcConstraints(var MinWidth, MinHeight, MaxWidth, MaxHeight: Integer);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Controls.TWinControl.CalcConstraints",
+      "native_upper": 4795832,
+      "next": 4795832,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20800",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 978
+      },
+      "size": 978,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.twincontrol.calcconstraints",
+      "va": 4794844
+    },
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          8299,
+          8350,
+          "function TWinControl.CanAutoSize(var NewWidth, NewHeight: Integer): Boolean;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Controls.TWinControl.CanAutoSize",
+      "native_upper": 4796472,
+      "next": 4796472,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 460
+      },
+      "size": 460,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.twincontrol.canautosize",
+      "va": 4796012
+    },
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          5760,
+          5793,
+          "procedure TWinControl.FlipChildren(AllLevels: Boolean);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Controls.TWinControl.FlipChildren",
+      "native_upper": 4779520,
+      "next": 4779520,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 319
+      },
+      "size": 319,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.twincontrol.flipchildren",
+      "va": 4779200
+    },
+    {
+      "carrier": "official-vcl-107",
+      "declarations": [
+        [
+          5442,
+          5470,
+          "procedure TWinControl.FixupTabList;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Controls.TWinControl.FixupTabList",
+      "native_upper": 4776728,
+      "next": 4776728,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 209
+      },
+      "size": 209,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.twincontrol.fixuptablist",
+      "va": 4776516
+    }
+  ],
+  "carrier": "official-vcl-107",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-expanded-finally-official-vcl-107-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json"
+}

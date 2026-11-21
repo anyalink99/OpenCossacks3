@@ -1,0 +1,37 @@
+{
+  "candidates": [
+    {
+      "carrier": "fast-vcl-120",
+      "declarations": [
+        [
+          4867,
+          4889,
+          "procedure TStringGridStrings.Assign(Source: TPersistent);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "Grids.TStringGridStrings.Assign",
+      "native_upper": 6226040,
+      "next": 6226040,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 246
+      },
+      "size": 246,
+      "source": "pascal-fast-vcl-120/Grids.pas",
+      "symbol": "grids.tstringgridstrings.assign",
+      "va": 6225792
+    }
+  ],
+  "carrier": "fast-vcl-120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-expanded-finally-fast-vcl-120-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json"
+}

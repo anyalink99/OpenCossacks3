@@ -245,6 +245,10 @@
     "decomp/experiments/library-dispatch-fast-script-98ac-20261121/proof.json": "decomp/experiments/library-dispatch-fast-script-98ac-20261121/verify.py",
     "decomp/experiments/library-dispatch-regex-62-20261121/proof.json": "decomp/experiments/library-dispatch-regex-62-20261121/verify.py",
     "decomp/experiments/library-dock-nested-20261121/proof.json": "decomp/experiments/library-dock-nested-20261121/verify.py",
+    "decomp/experiments/library-expanded-finally-fast-script-98ab-20261121/proof.json": "decomp/experiments/library-expanded-finally-fast-script-98ab-20261121/verify.py",
+    "decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/proof.json": "decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/verify.py",
+    "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/verify.py",
+    "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json": "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/verify.py",
     "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
     "decomp/experiments/library-registry-dependencies-20261121/proof.json": "decomp/experiments/library-registry-dependencies-20261121/verify.py",
@@ -945,6 +949,10 @@
     "decomp/experiments/library-dispatch-fast-script-98ac-20261121/proof.json",
     "decomp/experiments/library-dispatch-regex-62-20261121/proof.json",
     "decomp/experiments/library-dock-nested-20261121/proof.json",
+    "decomp/experiments/library-expanded-finally-fast-script-98ab-20261121/proof.json",
+    "decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/proof.json",
+    "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json",
+    "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json",
     "decomp/experiments/library-indy-strings-20261121/proof.json",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
     "decomp/experiments/library-registry-dependencies-20261121/proof.json",
@@ -49677,6 +49685,29 @@
     {
       "indexed_ranges": [
         [
+          4712060,
+          4712253
+        ],
+        [
+          4712260,
+          4712315
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/proof.json",
+        "recovered/project.json:set689"
+      ],
+      "ranges": [
+        [
+          4712060,
+          4712343
+        ]
+      ],
+      "va": 4712060
+    },
+    {
+      "indexed_ranges": [
+        [
           4712344,
           4712377
         ]
@@ -58093,6 +58124,29 @@
     {
       "indexed_ranges": [
         [
+          4776516,
+          4776712
+        ],
+        [
+          4776719,
+          4776725
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set691"
+      ],
+      "ranges": [
+        [
+          4776516,
+          4776725
+        ]
+      ],
+      "va": 4776516
+    },
+    {
+      "indexed_ranges": [
+        [
           4776728,
           4776792
         ]
@@ -58291,6 +58345,29 @@
         ]
       ],
       "va": 4778988
+    },
+    {
+      "indexed_ranges": [
+        [
+          4779200,
+          4779431
+        ],
+        [
+          4779512,
+          4779519
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set691"
+      ],
+      "ranges": [
+        [
+          4779200,
+          4779519
+        ]
+      ],
+      "va": 4779200
     },
     {
       "indexed_ranges": [
@@ -61446,6 +61523,29 @@
       "va": 4794712
     },
     {
+      "indexed_ranges": [
+        [
+          4794844,
+          4795806
+        ],
+        [
+          4795813,
+          4795822
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set691"
+      ],
+      "ranges": [
+        [
+          4794844,
+          4795822
+        ]
+      ],
+      "va": 4794844
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json",
@@ -61510,6 +61610,29 @@
         ]
       ],
       "va": 4795964
+    },
+    {
+      "indexed_ranges": [
+        [
+          4796012,
+          4796315
+        ],
+        [
+          4796462,
+          4796472
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json",
+        "recovered/project.json:set691"
+      ],
+      "ranges": [
+        [
+          4796012,
+          4796472
+        ]
+      ],
+      "va": 4796012
     },
     {
       "indexed_ranges": [],
@@ -102051,6 +102174,29 @@
       "va": 5972848
     },
     {
+      "indexed_ranges": [
+        [
+          5972952,
+          5973051
+        ],
+        [
+          5973058,
+          5973069
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-expanded-finally-fast-script-98ab-20261121/proof.json",
+        "recovered/project.json:set688"
+      ],
+      "ranges": [
+        [
+          5972952,
+          5973069
+        ]
+      ],
+      "va": 5972952
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json",
@@ -110036,6 +110182,29 @@
         ]
       ],
       "va": 6225684
+    },
+    {
+      "indexed_ranges": [
+        [
+          6225792,
+          6225985
+        ],
+        [
+          6225992,
+          6226024
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json",
+        "recovered/project.json:set690"
+      ],
+      "ranges": [
+        [
+          6225792,
+          6226038
+        ]
+      ],
+      "va": 6225792
     },
     {
       "indexed_ranges": [
@@ -252705,11 +252874,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 41.488153505637484,
-    "full_proved_bytes": 1396310,
-    "indexed_bytes": 1243507,
-    "outside_index_bytes": 152803,
-    "unique_bodies": 13668,
-    "unique_indexed_bodies": 12022
+    "byte_percentage": 41.56512385653821,
+    "full_proved_bytes": 1398922,
+    "indexed_bytes": 1245814,
+    "outside_index_bytes": 153108,
+    "unique_bodies": 13675,
+    "unique_indexed_bodies": 12029
   }
 }
