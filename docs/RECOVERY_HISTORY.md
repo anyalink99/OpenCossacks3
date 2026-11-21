@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026. Приняты партии Pascal, 1 тел и 480 уникальных байтов. [library-mdi-client-window-20261121](../decomp/experiments/library-mdi-client-window-20261121/README.md).
+
 21 ноября 2026. Приняты партии Pascal, 1 тел и 358 уникальных байтов. [library-incoming-prefix-official-vcl-142-20261121](../decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/README.md).
 
 21 ноября 2026. Приняты партии Pascal, 1 тел и 575 уникальных байтов. [library-synedit-caret-coordinate-20261121](../decomp/experiments/library-synedit-caret-coordinate-20261121/README.md).

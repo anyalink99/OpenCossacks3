@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "compiled_sha256": "edf6fa4189a1a3b9d4959a5564bd117e2649561b8bd19b8929bd24ee6bd9718d",
+      "compiled_va": 4783488,
+      "incoming": {
+        "mdi_callback": true,
+        "offset": 222,
+        "parent": 4682496,
+        "proof": "decomp/experiments/vcl-form-dispatch-20261120/proof.json"
+      },
+      "native_name": "Forms.TCustomForm.ClientWndProc",
+      "native_sha256": "a6cb93eee4d0ce6e7cbbd460bd29e07f0a8bf486de926c699feb3be251bf0203",
+      "native_upper": 4678688,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "598be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 480
+      },
+      "size": 480,
+      "source": "pascal-vcl-142/Forms.pas",
+      "symbol": "forms.tcustomform.clientwndproc",
+      "va": 4678208
+    }
+  ],
+  "carrier": "official-vcl-142",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/vcl-form-dispatch-20261120/proof.json",
+    "experiments/vcl-form-lifecycle-persistence-20261120/proof.json"
+  ],
+  "focus_messages": true,
+  "gl_aliases": true,
+  "module": "library-mdi-client-window-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-mdi-client-window-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/vcl-form-dispatch-20261120/proof.json",
+    "experiments/vcl-form-lifecycle-persistence-20261120/proof.json"
+  ],
+  "vcl_assets": true,
+  "vcl_storage": true
+}
