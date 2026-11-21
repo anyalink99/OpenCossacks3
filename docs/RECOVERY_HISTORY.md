@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. GLScene bitmap conversion, picture cache, and texture methods. Прирост 657 байт. [Доказательства](../decomp/experiments/glscene-osw-graphics-20261121/README.md).
+
 21 ноября 2026, локально. Delphi System file records, memory manager and module callbacks. Прирост 821 байт. [Доказательства](../decomp/experiments/delphi-system-file-allocator-20261121/README.md).
 
 21 ноября 2026, локально. Каденсор и FireFX, подписчики и виртуальные уведомления OSW. Прирост 444 байт. [Доказательства](../decomp/experiments/glscene-osw-cadencer-20261121/README.md).
