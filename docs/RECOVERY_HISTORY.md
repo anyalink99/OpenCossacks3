@@ -4177,3 +4177,5 @@ a merely scheduled checkpoint passed.
 21 ноября, cadencer subscriptions. Добавлено 9 тел и 387 байт. [Доказательства](../decomp/experiments/cadencer-subscriber-properties-20261121/README.md).
 
 21 ноября, effect renderer subscriptions. Добавлено 24 тел и 718 байт. [Доказательства](../decomp/experiments/effect-renderer-subscriptions-20261121/README.md).
+
+21 ноября, stock Variant operators. Добавлено 12 тел и 450 байт. [Доказательства](../decomp/experiments/stock-variant-operators-20261121/README.md).
