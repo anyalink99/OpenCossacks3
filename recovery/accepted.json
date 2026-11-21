@@ -135,6 +135,7 @@
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json": "decomp/experiments/delphi-system-allocator-state-20261121/verify.py",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json": "decomp/experiments/delphi-system-editable-runtime-20261121/verify.py",
     "decomp/experiments/delphi-system-file-and-error-20261121/proof.json": "decomp/experiments/delphi-system-file-and-error-20261121/verify.py",
+    "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json": "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/verify.py",
     "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json": "decomp/experiments/delphi-system-report-callbacks-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "decomp/experiments/delphi-sysutils-bootstrap-20261121/verify.py",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json": "decomp/experiments/delphi-sysutils-shutdown-20261121/verify.py",
@@ -864,6 +865,7 @@
     "decomp/experiments/delphi-system-allocator-state-20261121/proof.json",
     "decomp/experiments/delphi-system-editable-runtime-20261121/proof.json",
     "decomp/experiments/delphi-system-file-and-error-20261121/proof.json",
+    "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json",
     "decomp/experiments/delphi-system-report-callbacks-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
     "decomp/experiments/delphi-sysutils-shutdown-20261121/proof.json",
@@ -1619,6 +1621,25 @@
     {
       "indexed_ranges": [
         [
+          4206252,
+          4206284
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json",
+        "recovered/project.json:set792"
+      ],
+      "ranges": [
+        [
+          4206252,
+          4206284
+        ]
+      ],
+      "va": 4206252
+    },
+    {
+      "indexed_ranges": [
+        [
           4206604,
           4206616
         ]
@@ -1838,6 +1859,44 @@
         ]
       ],
       "va": 4217776
+    },
+    {
+      "indexed_ranges": [
+        [
+          4219480,
+          4219504
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json",
+        "recovered/project.json:set792"
+      ],
+      "ranges": [
+        [
+          4219480,
+          4219504
+        ]
+      ],
+      "va": 4219480
+    },
+    {
+      "indexed_ranges": [
+        [
+          4220016,
+          4220040
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json",
+        "recovered/project.json:set792"
+      ],
+      "ranges": [
+        [
+          4220016,
+          4220040
+        ]
+      ],
+      "va": 4220016
     },
     {
       "indexed_ranges": [
@@ -259299,11 +259358,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 43.46409284752931,
-    "full_proved_bytes": 1507252,
-    "indexed_bytes": 1302731,
+    "byte_percentage": 43.46676195375907,
+    "full_proved_bytes": 1507332,
+    "indexed_bytes": 1302811,
     "outside_index_bytes": 204521,
-    "unique_bodies": 14022,
-    "unique_indexed_bodies": 12254
+    "unique_bodies": 14025,
+    "unique_indexed_bodies": 12257
   }
 }

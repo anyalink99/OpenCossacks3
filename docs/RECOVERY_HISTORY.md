@@ -1,26 +1,28 @@
 # История восстановления
 
-21 ноября 2026, локально. Диспетчеризация ошибок и типизированный вызов обработчика текстового вывода System. Прирост 201 байт. [Доказательства](../decomp/experiments/delphi-system-report-callbacks-20261121/README.md).
+21 ноября 2026, локально. Типизированные обёртки диспетчера памяти и Variant в System. Прирост 80 байт. [Доказательства](../decomp/experiments/delphi-system-memory-and-variant-delegates-20261121/proof.json).
 
-21 ноября 2026, локально. Закрытие текстового файла, вывод диагностического сообщения и код завершения System. Прирост 199 байт. [Доказательства](../decomp/experiments/delphi-system-file-and-error-20261121/README.md).
+21 ноября 2026, локально. Диспетчеризация ошибок и типизированный вызов обработчика текстового вывода System. Прирост 201 байт. [Доказательства](../decomp/experiments/delphi-system-report-callbacks-20261121/proof.json).
 
-21 ноября 2026, локально. Операции аллокатора, потоковое состояние и глобальные данные System. Прирост 520 байт. [Доказательства](../decomp/experiments/delphi-system-allocator-state-20261121/README.md).
+21 ноября 2026, локально. Закрытие текстового файла, вывод диагностического сообщения и код завершения System. Прирост 199 байт. [Доказательства](../decomp/experiments/delphi-system-file-and-error-20261121/proof.json).
 
-21 ноября 2026, локально. Редактируемый System Delphi, преобразования и выделение памяти. Прирост 587 байт. [Доказательства](../decomp/experiments/delphi-system-editable-runtime-20261121/README.md).
+21 ноября 2026, локально. Операции аллокатора, потоковое состояние и глобальные данные System. Прирост 520 байт. [Доказательства](../decomp/experiments/delphi-system-allocator-state-20261121/proof.json).
 
-21 ноября 2026, локально. Чтение векторного списка и проверка нулевого вектора. Прирост 87 байт. [Доказательства](../decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/README.md).
+21 ноября 2026, локально. Редактируемый System Delphi, преобразования и выделение памяти. Прирост 587 байт. [Доказательства](../decomp/experiments/delphi-system-editable-runtime-20261121/proof.json).
 
-21 ноября 2026, локально. Векторные списки GLScene и проверки Win32 Common Controls. Прирост 516 байт. [Доказательства](../decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/README.md).
+21 ноября 2026, локально. Чтение векторного списка и проверка нулевого вектора. Прирост 87 байт. [Доказательства](../decomp/experiments/delphi-vector-reader-and-null-predicate-20261121/proof.json).
 
-21 ноября 2026, локально. Вложенный except в конструкторе потока Indy. Прирост 149 байт. [Доказательства](../decomp/experiments/delphi-indy-thread-constructor-catch-20261121/README.md).
+21 ноября 2026, локально. Векторные списки GLScene и проверки Win32 Common Controls. Прирост 516 байт. [Доказательства](../decomp/experiments/delphi-vector-lists-and-win32-queries-20261121/proof.json).
 
-21 ноября 2026, локально. Чтение элементов списка, снятие оконного обработчика и поток приёма. Прирост 712 байт. [Доказательства](../decomp/experiments/delphi-list-stream-and-window-hooks-20261121/README.md).
+21 ноября 2026, локально. Вложенный except в конструкторе потока Indy. Прирост 149 байт. [Доказательства](../decomp/experiments/delphi-indy-thread-constructor-catch-20261121/proof.json).
 
-21 ноября 2026, локально. Горизонтальное размещение кнопок и форматирование эры Delphi. Прирост 902 байт. [Доказательства](../decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/README.md).
+21 ноября 2026, локально. Чтение элементов списка, снятие оконного обработчика и поток приёма. Прирост 712 байт. [Доказательства](../decomp/experiments/delphi-list-stream-and-window-hooks-20261121/proof.json).
 
-21 ноября 2026, локально. Разметка панели инструментов, конструктор исключения, Indy и CommCtrl. Прирост 387 байт. [Доказательства](../decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/README.md).
+21 ноября 2026, локально. Горизонтальное размещение кнопок и форматирование эры Delphi. Прирост 902 байт. [Доказательства](../decomp/experiments/delphi-toolbar-wrap-and-locale-era-20261121/proof.json).
 
-21 ноября 2026, локально. Закладки SynEdit и инициализация общих элементов Windows. Прирост 386 байт. [Доказательства](../decomp/experiments/delphi-bookmarks-and-rtl-20261121/README.md).
+21 ноября 2026, локально. Разметка панели инструментов, конструктор исключения, Indy и CommCtrl. Прирост 387 байт. [Доказательства](../decomp/experiments/delphi-toolbar-rtl-and-control-abi-20261121/proof.json).
+
+21 ноября 2026, локально. Закладки SynEdit и инициализация общих элементов Windows. Прирост 386 байт. [Доказательства](../decomp/experiments/delphi-bookmarks-and-rtl-20261121/proof.json).
 
 21 ноября 2026, локально. Модальная форма VCL и четыре вложенных finally. Прирост 728 байт. [Доказательства](../decomp/experiments/delphi-forms-modal-frame-20261121/README.md).
 
@@ -100,7 +102,7 @@
 
 21 ноября 2026, локально. Стандартные обработчики Delphi с try/except. Прирост 5 204 байт. [Доказательства](../decomp/experiments/delphi-except-multiframe-20261121/README.md).
 
-21 ноября 2026, локально. Вызовы из диспетчера SynEdit. Прирост 229 байт. [Доказательства](../decomp/experiments/delphi-editor-dispatcher-callees-20261121/README.md).
+21 ноября 2026, локально. Вызовы из диспетчера SynEdit. Прирост 229 байт. [Доказательства](../decomp/experiments/delphi-editor-dispatcher-callees-20261121/proof.json).
 
 21 ноября 2026, локально. Таблицы переходов и обработчики SynEdit. Прирост 14 414 байт. [Доказательства](../decomp/experiments/delphi-synedit-switch-tables-20261121/README.md).
 
