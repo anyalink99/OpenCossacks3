@@ -1,0 +1,53 @@
+{
+  "preflight": {
+    "base": "c0047432f06a88a695d0b93244dabaf36346902e",
+    "new_layers": 2,
+    "new_installed_bodies": 2,
+    "old_ledger_bodies_preserved": 14173,
+    "passed": true
+  },
+  "accepted_delta_bytes": 95,
+  "accepted_delta_bodies": 2,
+  "fresh_replay": [
+    {
+      "indexed_ranges": [
+        [
+          4299836,
+          4299927
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/remainder-seven-20261121/proof.json",
+        "recovered/project.json:set826"
+      ],
+      "ranges": [
+        [
+          4299836,
+          4299927
+        ]
+      ],
+      "va": 4299836
+    },
+    {
+      "indexed_ranges": [
+        [
+          9242944,
+          9242948
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/appevnts-dispatch-gap-20261121/proof.json",
+        "recovered/project.json:set827"
+      ],
+      "ranges": [
+        [
+          9242944,
+          9242948
+        ]
+      ],
+      "va": 9242944
+    }
+  ],
+  "full_exe_checkpoint": false,
+  "runtime_tested": false
+}

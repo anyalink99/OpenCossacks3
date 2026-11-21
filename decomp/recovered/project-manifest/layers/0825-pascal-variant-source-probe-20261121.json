@@ -1,0 +1,143 @@
+{
+  "claim": "Nested editable RTL with verified parent frame, static link and exact replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "FrameProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "27e28dfb9e9dd5cd490472f1032d0d27fb0de3077944e51296bec0b1269c6dbd",
+      "file_offset": 102460,
+      "indexed_bytes": 91,
+      "instructions": 33,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "27e28dfb9e9dd5cd490472f1032d0d27fb0de3077944e51296bec0b1269c6dbd",
+        "compiled_va": 4253412,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          1,
+          2,
+          3,
+          7,
+          3,
+          7,
+          2,
+          3,
+          7,
+          3,
+          7,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          7,
+          3,
+          1,
+          1,
+          5,
+          1,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "27e28dfb9e9dd5cd490472f1032d0d27fb0de3077944e51296bec0b1269c6dbd",
+        "native_va": 4299836,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4253497,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "22",
+            "native_target": 4299921,
+            "offset": 50,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4253471,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4299895,
+            "offset": 54,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4253497,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1a",
+            "native_target": 4299921,
+            "offset": 58,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4253412,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "aeffffff",
+            "native_target": 4299836,
+            "offset": 78,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 91
+      },
+      "name": "Increment",
+      "size": 91,
+      "unit": "C3StockVariants",
+      "va": 4299836
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "remainder-seven-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "FrameProbe.dll",
+  "source_directory": "pascal-variant-source-probe-20261121",
+  "sources": [
+    {
+      "path": "pascal-variant-source-probe-20261121/C3StockVariants.pas",
+      "sha256": "a60651e879515e28e3d5f814e02f9138296c6bac020201b77b6c4854ed4d865c"
+    },
+    {
+      "path": "pascal-variant-source-probe-20261121/FrameProbe.dpr",
+      "sha256": "9da78dc782eb1964e2e556197d442a023dea1a3ad81a53f9cc0120c27ed1672a"
+    }
+  ],
+  "unit_directories": [
+    "pascal-variant-source-probe-20261121"
+  ]
+}
