@@ -270,6 +270,7 @@
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json": "decomp/experiments/library-glscene-fire-restart-20261121/verify.py",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json": "decomp/experiments/library-glscene-image-constructors-20261121/verify.py",
     "decomp/experiments/library-glscene-lens-construction-20261121/proof.json": "decomp/experiments/library-glscene-lens-construction-20261121/verify.py",
+    "decomp/experiments/library-glscene-lifetimes-20261121/proof.json": "decomp/experiments/library-glscene-lifetimes-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json": "decomp/experiments/library-glscene-persistent-destructors-20261121/verify.py",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json": "decomp/experiments/library-glscene-persistent-lifetime-20261121/verify.py",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json": "decomp/experiments/library-glscene-picture-callbacks-20261121/verify.py",
@@ -331,6 +332,7 @@
     "decomp/experiments/library-toolbar-handle-20261121/proof.json": "decomp/experiments/library-toolbar-handle-20261121/verify.py",
     "decomp/experiments/library-typinfo-property-overloads-20261121/proof.json": "decomp/experiments/library-typinfo-property-overloads-20261121/verify.py",
     "decomp/experiments/library-vcl-bevel-paint-20261121/proof.json": "decomp/experiments/library-vcl-bevel-paint-20261121/verify.py",
+    "decomp/experiments/library-vcl-combo-ex-constructor-20261121/proof.json": "decomp/experiments/library-vcl-combo-ex-constructor-20261121/verify.py",
     "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json": "decomp/experiments/library-vcl-drag-and-undock-20261121/verify.py",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json": "decomp/experiments/library-vcl-frame-profile-20261121/verify.py",
     "decomp/experiments/library-vcl-imagelist-write-20261121/proof.json": "decomp/experiments/library-vcl-imagelist-write-20261121/verify.py",
@@ -1064,6 +1066,7 @@
     "decomp/experiments/library-glscene-fire-restart-20261121/proof.json",
     "decomp/experiments/library-glscene-image-constructors-20261121/proof.json",
     "decomp/experiments/library-glscene-lens-construction-20261121/proof.json",
+    "decomp/experiments/library-glscene-lifetimes-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-destructors-20261121/proof.json",
     "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
     "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json",
@@ -1125,6 +1128,7 @@
     "decomp/experiments/library-toolbar-handle-20261121/proof.json",
     "decomp/experiments/library-typinfo-property-overloads-20261121/proof.json",
     "decomp/experiments/library-vcl-bevel-paint-20261121/proof.json",
+    "decomp/experiments/library-vcl-combo-ex-constructor-20261121/proof.json",
     "decomp/experiments/library-vcl-drag-and-undock-20261121/proof.json",
     "decomp/experiments/library-vcl-frame-profile-20261121/proof.json",
     "decomp/experiments/library-vcl-imagelist-write-20261121/proof.json",
@@ -36832,6 +36836,20 @@
         ]
       ],
       "va": 4584744
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-vcl-combo-ex-constructor-20261121/proof.json",
+        "recovered/project.json:set782"
+      ],
+      "ranges": [
+        [
+          4585204,
+          4585465
+        ]
+      ],
+      "va": 4585204
     },
     {
       "indexed_ranges": [],
@@ -81289,6 +81307,20 @@
       "va": 5186956
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-lifetimes-20261121/proof.json",
+        "recovered/project.json:set783"
+      ],
+      "ranges": [
+        [
+          5188540,
+          5188594
+        ]
+      ],
+      "va": 5188540
+    },
+    {
       "indexed_ranges": [
         [
           5188628,
@@ -81876,6 +81908,25 @@
       "va": 5198976
     },
     {
+      "indexed_ranges": [
+        [
+          5199368,
+          5199477
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-lifetimes-20261121/proof.json",
+        "recovered/project.json:set783"
+      ],
+      "ranges": [
+        [
+          5199368,
+          5199477
+        ]
+      ],
+      "va": 5199368
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/library-glscene-silhouette-clear-20261121/proof.json",
@@ -82269,6 +82320,20 @@
       "va": 5208860
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-lifetimes-20261121/proof.json",
+        "recovered/project.json:set783"
+      ],
+      "ranges": [
+        [
+          5208964,
+          5209032
+        ]
+      ],
+      "va": 5208964
+    },
+    {
       "indexed_ranges": [
         [
           5209288,
@@ -82532,6 +82597,20 @@
         ]
       ],
       "va": 5212948
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-glscene-lifetimes-20261121/proof.json",
+        "recovered/project.json:set783"
+      ],
+      "ranges": [
+        [
+          5213108,
+          5213184
+        ]
+      ],
+      "va": 5213108
     },
     {
       "indexed_ranges": [
@@ -255907,11 +255986,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 42.10261512355626,
-    "full_proved_bytes": 1432314,
-    "indexed_bytes": 1261924,
-    "outside_index_bytes": 170390,
-    "unique_bodies": 13839,
-    "unique_indexed_bodies": 12122
+    "byte_percentage": 42.10625178079431,
+    "full_proved_bytes": 1432882,
+    "indexed_bytes": 1262033,
+    "outside_index_bytes": 170849,
+    "unique_bodies": 13844,
+    "unique_indexed_bodies": 12123
   }
 }
