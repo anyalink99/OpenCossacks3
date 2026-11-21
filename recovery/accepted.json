@@ -252,8 +252,10 @@
     "decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/proof.json": "decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/verify.py",
     "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json": "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/verify.py",
     "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json": "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/verify.py",
+    "decomp/experiments/library-indy-exception-layout-20261121/proof.json": "decomp/experiments/library-indy-exception-layout-20261121/verify.py",
     "decomp/experiments/library-indy-strings-20261121/proof.json": "decomp/experiments/library-indy-strings-20261121/verify.py",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json": "decomp/experiments/library-menu-hotkeys-20261121/verify.py",
+    "decomp/experiments/library-preview-math-20261121/proof.json": "decomp/experiments/library-preview-math-20261121/verify.py",
     "decomp/experiments/library-registry-dependencies-20261121/proof.json": "decomp/experiments/library-registry-dependencies-20261121/verify.py",
     "decomp/experiments/library-retained-vcl-20261121/proof.json": "decomp/experiments/library-retained-vcl-20261121/verify.py",
     "decomp/experiments/library-rtl-ieee-20261121/proof.json": "decomp/experiments/library-rtl-ieee-20261121/verify.py",
@@ -965,8 +967,10 @@
     "decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/proof.json",
     "decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/proof.json",
     "decomp/experiments/library-expanded-finally-official-vcl-107-20261121/proof.json",
+    "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
     "decomp/experiments/library-indy-strings-20261121/proof.json",
     "decomp/experiments/library-menu-hotkeys-20261121/proof.json",
+    "decomp/experiments/library-preview-math-20261121/proof.json",
     "decomp/experiments/library-registry-dependencies-20261121/proof.json",
     "decomp/experiments/library-retained-vcl-20261121/proof.json",
     "decomp/experiments/library-rtl-ieee-20261121/proof.json",
@@ -26662,6 +26666,20 @@
         ]
       ],
       "va": 4495792
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-preview-math-20261121/proof.json",
+        "recovered/project.json:set701"
+      ],
+      "ranges": [
+        [
+          4495844,
+          4496473
+        ]
+      ],
+      "va": 4495844
     },
     {
       "indexed_ranges": [],
@@ -101719,6 +101737,20 @@
       "va": 5965348
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
+        "recovered/project.json:set702"
+      ],
+      "ranges": [
+        [
+          5965380,
+          5965480
+        ]
+      ],
+      "va": 5965380
+    },
+    {
       "indexed_ranges": [
         [
           5965480,
@@ -101735,6 +101767,20 @@
         ]
       ],
       "va": 5965480
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
+        "recovered/project.json:set702"
+      ],
+      "ranges": [
+        [
+          5965484,
+          5965587
+        ]
+      ],
+      "va": 5965484
     },
     {
       "indexed_ranges": [],
@@ -253139,10 +253185,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 41.6229433702404,
-    "full_proved_bytes": 1403878,
+    "full_proved_bytes": 1404710,
     "indexed_bytes": 1247547,
-    "outside_index_bytes": 156331,
-    "unique_bodies": 13690,
+    "outside_index_bytes": 157163,
+    "unique_bodies": 13693,
     "unique_indexed_bodies": 12033
   }
 }

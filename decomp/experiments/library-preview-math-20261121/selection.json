@@ -1,0 +1,48 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          211,
+          261,
+          "procedure TOpenPictureDialog.PreviewClick(Sender: TObject);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOpenPictureDialog",
+        "compiled_class": "TOpenPictureDialog",
+        "native_sha256": "32ceaf4a25f649e6568c195c347980b981336a760c4e850c36209700ca9e1bba",
+        "slot": 68,
+        "style": "vmt",
+        "vmt": 4493464,
+        "width": 208
+      },
+      "free_operand_observations": 11,
+      "native_name": "ExtDlgs.sub_004499E4",
+      "native_upper": 4496528,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b59595dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 629
+      },
+      "size": 629,
+      "source": "pascal-fast-vcl-117/ExtDlgs.pas",
+      "symbol": "extdlgs.topenpicturedialog.previewclick",
+      "va": 4495844
+    }
+  ],
+  "carrier": "fast-vcl-117",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": true,
+  "gl_aliases": true,
+  "leaf_donors": [
+    "experiments/delphi-stock-rtl-properties-20261120/proof.json"
+  ],
+  "module": "library-preview-math-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-preview-math-20261121/proof.json",
+  "resource_only": true
+}

@@ -1,0 +1,78 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          507,
+          515,
+          "function TIdSocketListWindows.GetItem(AIndex: Integer): TIdStackSocketHandle;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TIdSocketListWindows",
+        "compiled_class": "TIdSocketListWindows",
+        "native_sha256": "367987a6755395463d9e93f417f88e8fd69eef7335b44cfb3fc36da56d3e0e32",
+        "slot": 0,
+        "style": "vmt",
+        "vmt": 5961632,
+        "width": 264
+      },
+      "free_operand_observations": 3,
+      "native_name": "IdStackWindows.sub_005B06AC",
+      "native_upper": 5965588,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "8bc35b595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 103
+      },
+      "size": 103,
+      "source": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "symbol": "idstackwindows.tidsocketlistwindows.getitem",
+      "va": 5965484
+    },
+    {
+      "declarations": [
+        [
+          493,
+          501,
+          "procedure TIdSocketListWindows.Add(AHandle: TIdStackSocketHandle);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TIdSocketListWindows",
+        "compiled_class": "TIdSocketListWindows",
+        "native_sha256": "ac0edbb397fd4475a0f6cbbaf6230572fef2a34b4a464c37eb323d16dbef2fd6",
+        "slot": 4,
+        "style": "vmt",
+        "vmt": 5961632,
+        "width": 264
+      },
+      "free_operand_observations": 3,
+      "native_name": "IdStackWindows.sub_005B0644",
+      "native_upper": 5965480,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ffebf0595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 100
+      },
+      "size": 100,
+      "source": "pascal-fast-script-98ab/IdStackWindows.pas",
+      "symbol": "idstackwindows.tidsocketlistwindows.add",
+      "va": 5965380
+    }
+  ],
+  "carrier": "fast-script-98ab",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "indy_exception": true,
+  "module": "library-indy-exception-layout-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-indy-exception-layout-20261121/proof.json",
+  "resource_only": true
+}
