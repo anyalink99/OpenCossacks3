@@ -1,5 +1,7 @@
 # История восстановления
 
+21 ноября 2026, локально. GLScene scene object lifecycle, bounds and archive accessors. Прирост 735 байт. [Доказательства](../decomp/experiments/glscene-osw-scene-lifecycle-20261121/README.md).
+
 21 ноября 2026, локально. GLScene native scene object serialization and sphere geometry. Прирост 1 248 байт. [Доказательства](../decomp/experiments/glscene-osw-scene-objects-20261121/README.md).
 
 21 ноября 2026, локально. GLScene texture dispatch, cube map switch and scene child methods. Прирост 937 байт. [Доказательства](../decomp/experiments/glscene-osw-texture-dispatch-20261121/README.md).

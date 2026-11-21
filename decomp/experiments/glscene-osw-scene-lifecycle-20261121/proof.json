@@ -1,0 +1,2763 @@
+{
+  "accepted_count": 15,
+  "full_native_bytes": 735,
+  "functions": [
+    {
+      "bindings": {},
+      "code": "8bd0d982ac000000d81d44674600dfe09e0f95c0c3",
+      "compiled_sha256": "df6fb1418973bab10a5eff3a11f0f0bf18f22f7096bcbf767231fbf089035d72",
+      "compiled_va": 4613932,
+      "graph": {
+        "end": 4613953,
+        "entry": 4613932,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 4613956,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4613960
+      },
+      "indexed_bytes": 0,
+      "native": "8bd0d982ac000000d81df0ea4c00dfe09e0f95c0c3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 5040877,
+        "entry": 5040856,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 5040880,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5040884
+      },
+      "native_sha256": "ad8cf75850a622566fa163d47597f2c157c8e0c5b3a619b2b1790efdc9f995b7",
+      "outside_index_bytes": 21,
+      "ownership": {
+        "field": 172,
+        "kind": "published_stored_property_selector",
+        "property": "NearPlaneBias",
+        "vmt": [
+          4598256,
+          5014480
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4613956,
+          "dependency": {
+            "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+            "size": 4,
+            "va": 4613956
+          },
+          "evidence": "readonly_literal_e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "f0ea4c00",
+          "native_target": 5040880,
+          "offset": 10,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 21,
+      "source": {
+        "declaration": "function TGLCamera.StoreNearPlaneBias : Boolean;",
+        "end_line": 5158,
+        "file": "GLScene.pas",
+        "first_line": 5151,
+        "map_lines": [
+          5152,
+          5153,
+          5154
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLCamera.StoreNearPlaneBias",
+      "va": 5040856
+    },
+    {
+      "bindings": {},
+      "code": "8bd0d982b0000000d81da82d4700dfe09e0f95c0c3",
+      "compiled_sha256": "86a1cb014593700bb45505454d39f38621af3699a6096542763e9a13a3e87da0",
+      "compiled_va": 4664720,
+      "graph": {
+        "end": 4664741,
+        "entry": 4664720,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 4664744,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4664748
+      },
+      "indexed_bytes": 0,
+      "native": "8bd0d982b0000000d81d04748700dfe09e0f95c0c3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 8877057,
+        "entry": 8877036,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 8877060,
+            "width": 4
+          }
+        ],
+        "upper_bound": 8877064
+      },
+      "native_sha256": "c1a2e0dd246546eee50aaa3af06d870c5cf271f78ad0dc9e9b2ab284556d19a0",
+      "outside_index_bytes": 21,
+      "ownership": {
+        "field": 176,
+        "kind": "published_stored_property_selector",
+        "property": "LineWidth",
+        "vmt": [
+          4654176,
+          8865272
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4664744,
+          "dependency": {
+            "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+            "size": 4,
+            "va": 4664744
+          },
+          "evidence": "readonly_literal_e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "04748700",
+          "native_target": 8877060,
+          "offset": 10,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 21,
+      "source": {
+        "declaration": "function TGLLineBase.StoreLineWidth : Boolean;",
+        "end_line": 2053,
+        "file": "GLObjects.pas",
+        "first_line": 2046,
+        "map_lines": [
+          2047,
+          2048,
+          2049
+        ],
+        "parent": null,
+        "path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLObjects.TGLLineBase.StoreLineWidth",
+      "va": 8877036
+    },
+    {
+      "bindings": {},
+      "code": "53568bda8bf0d986b0000000d9e1d91b9b8b038943048b0389430833c089430c5e5bc3",
+      "compiled_sha256": "fb312327fbfc0c9013fe64dee66eaa63d9c236ae41634e5c2df2efcc2af6014e",
+      "compiled_va": 4675604,
+      "graph": {
+        "end": 4675639,
+        "entry": 4675604,
+        "fields": [],
+        "upper_bound": 4675640
+      },
+      "indexed_bytes": 0,
+      "native": "53568bda8bf0d986b0000000d9e1d91b9b8b038943048b0389430833c089430c5e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 8885211,
+        "entry": 8885176,
+        "fields": [],
+        "upper_bound": 8885212
+      },
+      "native_sha256": "fb312327fbfc0c9013fe64dee66eaa63d9c236ae41634e5c2df2efcc2af6014e",
+      "outside_index_bytes": 35,
+      "ownership": {
+        "kind": "paired_lifecycle_VMT",
+        "radius": 176,
+        "role": "AxisAlignedDimensionsUnscaled",
+        "slots": [
+          76,
+          84
+        ],
+        "vmt": [
+          4656456,
+          8867320
+        ]
+      },
+      "patches": [],
+      "profile": "ordinary",
+      "size": 35,
+      "source": {
+        "declaration": "function TGLSphere.AxisAlignedDimensionsUnscaled : TVector;",
+        "end_line": 3272,
+        "file": "GLObjects.pas",
+        "first_line": 3258,
+        "map_lines": [
+          3259,
+          3260,
+          3261,
+          3262,
+          3263,
+          3264
+        ],
+        "parent": null,
+        "path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLObjects.TGLSphere.AxisAlignedDimensionsUnscaled",
+      "va": 8885176
+    },
+    {
+      "bindings": {
+        "4592688": {
+          "class_vmt": [
+            4592764,
+            5007608
+          ],
+          "field": 144,
+          "kind": "typed_scene_collection_factory"
+        },
+        "4610284": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "OSWScene.TOSWBehaviours.Create"
+          ],
+          "symbols": [
+            "GLScene.TGLBehaviours.Create"
+          ]
+        }
+      },
+      "code": "538bd883bb900000000075148bcbb201a130144600e83a0100008983900000008b83900000005bc3",
+      "compiled_sha256": "834e6a9df98daf74cb94f16c4a67fd0696dd601b4c58f042abcd562e7d10bc77",
+      "compiled_va": 4609944,
+      "graph": {
+        "end": 4609984,
+        "entry": 4609944,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4609976,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 17,
+            "read_width": 4,
+            "relative": false,
+            "target": 4592688,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4610284,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4609984
+      },
+      "indexed_bytes": 40,
+      "native": "538bd883bb900000000075148bcbb201a1ac684c00e8ce0300008983900000008b83900000005bc3",
+      "native_chunks": [
+        {
+          "end": 5030924,
+          "start": 5030884
+        }
+      ],
+      "native_graph": {
+        "end": 5030924,
+        "entry": 5030884,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 5030916,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 17,
+            "read_width": 4,
+            "relative": false,
+            "target": 5007532,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 5031884,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5030924
+      },
+      "native_sha256": "c0a552d7ffee96c876a03c404ce06b5f4a02436d1953bd4463af0c2dac70ad40",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "caller": [
+          4602892,
+          5020540
+        ],
+        "field": 144,
+        "kind": "paired_typed_lifecycle_call",
+        "offset": 45,
+        "role": "typed scene collection accessor"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4609976,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 5030916,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4592688,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "ac684c00",
+          "native_target": 5007532,
+          "offset": 17,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4610284,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ce030000",
+          "native_target": 5031884,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 40,
+      "source": {
+        "declaration": "function TGLBaseSceneObject.GetBehaviours : TGLBehaviours;",
+        "end_line": 4229,
+        "file": "GLScene.pas",
+        "first_line": 4220,
+        "map_lines": [
+          4221,
+          4222,
+          4223,
+          4224,
+          4225
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLBaseSceneObject.GetBehaviours",
+      "va": 5030884
+    },
+    {
+      "bindings": {
+        "4593040": {
+          "class_vmt": [
+            4593116,
+            5008712
+          ],
+          "field": 148,
+          "kind": "typed_scene_collection_factory"
+        },
+        "4610648": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "OSWScene.TOSWObjectEffects.Create"
+          ],
+          "symbols": [
+            "GLScene.TGLObjectEffects.Create"
+          ]
+        }
+      },
+      "code": "538bd883bb940000000075148bcbb201a190154600e8660200008983940000008b83940000005bc3",
+      "compiled_sha256": "64cab77f0c7222f8acbf110d5b760918459a71814748d4922f64a160fd13bb3e",
+      "compiled_va": 4610008,
+      "graph": {
+        "end": 4610048,
+        "entry": 4610008,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4610040,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 17,
+            "read_width": 4,
+            "relative": false,
+            "target": 4593040,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4610648,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4610048
+      },
+      "indexed_bytes": 40,
+      "native": "538bd883bb940000000075148bcbb201a1fc6c4c00e85a0700008983940000008b83940000005bc3",
+      "native_chunks": [
+        {
+          "end": 5031000,
+          "start": 5030960
+        }
+      ],
+      "native_graph": {
+        "end": 5031000,
+        "entry": 5030960,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 5030992,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 17,
+            "read_width": 4,
+            "relative": false,
+            "target": 5008636,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 5032868,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5031000
+      },
+      "native_sha256": "dd3f214bbc761018520f0452026b3b74bee73f0a68d0ad38ce5832ed5d649064",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "caller": [
+          4603076,
+          5020724
+        ],
+        "field": 148,
+        "kind": "paired_typed_lifecycle_call",
+        "offset": 45,
+        "role": "typed scene collection accessor"
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4610040,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "14",
+          "native_target": 5030992,
+          "offset": 11,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4593040,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "fc6c4c00",
+          "native_target": 5008636,
+          "offset": 17,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4610648,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5a070000",
+          "native_target": 5032868,
+          "offset": 22,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 40,
+      "source": {
+        "declaration": "function TGLBaseSceneObject.GetEffects : TGLObjectEffects;",
+        "end_line": 4245,
+        "file": "GLScene.pas",
+        "first_line": 4236,
+        "map_lines": [
+          4237,
+          4238,
+          4239,
+          4240,
+          4241
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLBaseSceneObject.GetEffects",
+      "va": 5030960
+    },
+    {
+      "bindings": {
+        "4358356": {
+          "caller": [
+            4614724,
+            5041668
+          ],
+          "kind": "paired_typed_lifecycle_call",
+          "offset": 16,
+          "role": "restore texture coord mapping before callback"
+        }
+      },
+      "code": "53568bf28bd86683bbb2000000007415e87b16fcff8bce8bd38b83b4000000ff93b00000005e5bc3",
+      "compiled_sha256": "e3f5f2e394eedc15175709cca545f6fa61e4d57448314c148ea403ca93765129",
+      "compiled_va": 4614724,
+      "graph": {
+        "end": 4614764,
+        "entry": 4614724,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4614761,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4358356,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4614764
+      },
+      "indexed_bytes": 0,
+      "native": "53568bf28bd86683bbb2000000007415e8f3fcfeff8bce8bd38b83b4000000ff93b00000005e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 5041708,
+        "entry": 5041668,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 5041705,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4975372,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5041708
+      },
+      "native_sha256": "b53a15f2f0160c031fa03bf62c210ea21235f44c7e77948e1da8972fcbd7f645",
+      "outside_index_bytes": 40,
+      "ownership": {
+        "field": 180,
+        "kind": "paired_lifecycle_VMT",
+        "role": "BuildList",
+        "slots": [
+          100,
+          144
+        ],
+        "vmt": [
+          4595784,
+          5011704
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4614761,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 5041705,
+          "offset": 15,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4358356,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f3fcfeff",
+          "native_target": 4975372,
+          "offset": 17,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 40,
+      "source": {
+        "declaration": "procedure TGLDirectOpenGL.BuildList(var rci : TRenderContextInfo);",
+        "end_line": 5301,
+        "file": "GLScene.pas",
+        "first_line": 5291,
+        "map_lines": [
+          5292,
+          5293,
+          5294,
+          5295,
+          5297
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLDirectOpenGL.BuildList",
+      "va": 5041668
+    },
+    {
+      "bindings": {},
+      "code": "53568bda8bf0d986b0000000d9e1d80d0c144700d91b9b8b038943048b0389430833c089430c5e5bc3",
+      "compiled_sha256": "e03164dfd3f2ff0af2c86a947460b2c82b215503aeb564e567ad59c818a70178",
+      "compiled_va": 4658144,
+      "graph": {
+        "end": 4658185,
+        "entry": 4658144,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 16,
+            "read_width": 4,
+            "relative": false,
+            "target": 4658188,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4658192
+      },
+      "indexed_bytes": 0,
+      "native": "53568bda8bf0d986b0000000d9e1d80d0c558700d91b9b8b038943048b0389430833c089430c5e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 8869129,
+        "entry": 8869088,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 16,
+            "read_width": 4,
+            "relative": false,
+            "target": 8869132,
+            "width": 4
+          }
+        ],
+        "upper_bound": 8869136
+      },
+      "native_sha256": "1470014beeb853c75df1908e5009d291a04e53343f861dc8f82b3ef07ab28bfd",
+      "outside_index_bytes": 41,
+      "ownership": {
+        "field": 176,
+        "kind": "paired_lifecycle_VMT",
+        "role": "AxisAlignedDimensionsUnscaled",
+        "slots": [
+          76,
+          84
+        ],
+        "vmt": [
+          4651084,
+          8862116
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4658188,
+          "dependency": {
+            "sha256": "d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57",
+            "size": 4,
+            "va": 4658188
+          },
+          "evidence": "readonly_literal_d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "0c558700",
+          "native_target": 8869132,
+          "offset": 16,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 41,
+      "source": {
+        "declaration": "function TGLDummyCube.AxisAlignedDimensionsUnscaled : TVector;",
+        "end_line": 1042,
+        "file": "GLObjects.pas",
+        "first_line": 1032,
+        "map_lines": [
+          1033,
+          1034,
+          1035,
+          1036,
+          1037,
+          1038
+        ],
+        "parent": null,
+        "path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLObjects.TGLDummyCube.AxisAlignedDimensionsUnscaled",
+      "va": 8869088
+    },
+    {
+      "bindings": {
+        "4328228": {
+          "ancestor": [
+            4592028,
+            5006748
+          ],
+          "caller": [
+            4613516,
+            5039672
+          ],
+          "kind": "paired_typed_lifecycle_call",
+          "offset": 37,
+          "role": "inherited Notification"
+        },
+        "4613564": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "OSWScene.TOSWCamera.SetTargetObject"
+          ],
+          "symbols": [
+            "GLScene.TGLCamera.SetTargetObject"
+          ]
+        }
+      },
+      "code": "5356578bd98bf28bf880fb0175113bb7b4000000750933d28bc7e8110000008bcb8bd68bc7e86ea5fbff5f5e5bc3",
+      "compiled_sha256": "78bbd6b354716f7e88cfed8923a72e67181b9a06d6c18a8f488fc17d15c63069",
+      "compiled_va": 4613516,
+      "graph": {
+        "end": 4613562,
+        "entry": 4613516,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 4613547,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4613547,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 4613564,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 38,
+            "read_width": 0,
+            "relative": true,
+            "target": 4328228,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4613564
+      },
+      "indexed_bytes": 0,
+      "native": "5356578bd98bf28bf880fb0175113bb7b4000000750933d28bc7e8110000008bcb8bd68bc7e8d2213c005f5e5bc3",
+      "native_chunks": [],
+      "native_graph": {
+        "end": 5039718,
+        "entry": 5039672,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 13,
+            "read_width": 0,
+            "relative": true,
+            "target": 5039703,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 5039703,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 27,
+            "read_width": 0,
+            "relative": true,
+            "target": 5039720,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 38,
+            "read_width": 0,
+            "relative": true,
+            "target": 8980532,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5039720
+      },
+      "native_sha256": "33f22fed770c9074a173422d5e0bc65b413cbcc1be3dea881bce5a92cbae29a6",
+      "outside_index_bytes": 46,
+      "ownership": {
+        "kind": "paired_lifecycle_VMT",
+        "role": "Notification(TComponent,TOperation)",
+        "slots": [
+          16,
+          16
+        ],
+        "target": 180,
+        "vmt": [
+          4598256,
+          5014480
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4613547,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "11",
+          "native_target": 5039703,
+          "offset": 13,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4613547,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "09",
+          "native_target": 5039703,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4613564,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "11000000",
+          "native_target": 5039720,
+          "offset": 27,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4328228,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d2213c00",
+          "native_target": 8980532,
+          "offset": 38,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 46,
+      "source": {
+        "declaration": "procedure TGLCamera.Notification(AComponent: TComponent; Operation: TOperation);",
+        "end_line": 4814,
+        "file": "GLScene.pas",
+        "first_line": 4805,
+        "map_lines": [
+          4806,
+          4807,
+          4808,
+          4809,
+          4810
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLCamera.Notification",
+      "va": 5039672
+    },
+    {
+      "bindings": {
+        "4207296": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@IsClass"
+          ]
+        },
+        "4594548": {
+          "kind": "paired_scene_assignment_class_cell",
+          "vmt": [
+            4594624,
+            5010416
+          ]
+        },
+        "4611320": {
+          "caller": [
+            4614172,
+            5041104
+          ],
+          "extent": 73,
+          "kind": "paired_typed_lifecycle_call",
+          "offset": 39,
+          "role": "inherited Assign(TPersistent)"
+        }
+      },
+      "code": "53568bf28bd88bc68b15741b4600e891caf9ff84c0740c8a86a80000008883a80000008bd68bc3e8b0f4ffff5e5bc3",
+      "compiled_sha256": "e8a86128f45465a76019e3adb5eb290d4fb83dc7250fb5def97d430a3de4ada6",
+      "compiled_va": 4614172,
+      "graph": {
+        "end": 4614219,
+        "entry": 4614172,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 4594548,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207296,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 4614207,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 4611320,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4614220
+      },
+      "indexed_bytes": 47,
+      "native": "53568bf28bd88bc68b15a4734c00e8295bf3ff84c0740c8a86a80000008883a80000008bd68bc3e888e4ffff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5041151,
+          "start": 5041104
+        }
+      ],
+      "native_graph": {
+        "end": 5041151,
+        "entry": 5041104,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 10,
+            "read_width": 4,
+            "relative": false,
+            "target": 5010340,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 15,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212492,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 22,
+            "read_width": 0,
+            "relative": true,
+            "target": 5041139,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 40,
+            "read_width": 0,
+            "relative": true,
+            "target": 5034116,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5041152
+      },
+      "native_sha256": "5e1d7a07fa5d37797f3eb56c5e0f026d1cf5d8ba66195d5917fc6b27ab7e3ff4",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "kind": "paired_lifecycle_VMT",
+        "role": "Assign(TPersistent)",
+        "slots": [
+          8,
+          8
+        ],
+        "vmt": [
+          4594624,
+          5010416
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4594548,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "a4734c00",
+          "native_target": 5010340,
+          "offset": 10,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207296,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "295bf3ff",
+          "native_target": 4212492,
+          "offset": 15,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4614207,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0c",
+          "native_target": 5041139,
+          "offset": 22,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4611320,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "88e4ffff",
+          "native_target": 5034116,
+          "offset": 40,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 47,
+      "source": {
+        "declaration": "procedure TGLCameraInvariantObject.Assign(Source: TPersistent);",
+        "end_line": 5214,
+        "file": "GLScene.pas",
+        "first_line": 5204,
+        "map_lines": [
+          5205,
+          5206,
+          5207,
+          5209,
+          5210
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLCameraInvariantObject.Assign",
+      "va": 5041104
+    },
+    {
+      "bindings": {
+        "4206900": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.TObject.Free"
+          ]
+        },
+        "4207848": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@ClassDestroy"
+          ]
+        },
+        "4207872": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@BeforeDestruction"
+          ]
+        },
+        "4602032": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "OSWScene.TOSWBaseSceneObject.Destroy"
+          ],
+          "symbols": [
+            "GLScene.TGLBaseSceneObject.Destroy"
+          ]
+        }
+      },
+      "code": "5356e831d8f9ff8bda8bf08bd380e2fc8bc6e8d1dbffff8b86a0000000e84ad4f9ff84db7e078bc6e8f3d7f9ff5e5bc3",
+      "compiled_sha256": "9dd1d87aa4511c112653699ca75264d001e55c0888ee75f3b9995413794390f8",
+      "compiled_va": 4611272,
+      "graph": {
+        "end": 4611320,
+        "entry": 4611272,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207872,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 4602032,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206900,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4611317,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4611320
+      },
+      "indexed_bytes": 48,
+      "native": "5356e8f978f3ff8bda8bf08bd380e2fc8bc6e8a1c7ffff8b86a0000000e8fe74f3ff84db7e078bc6e8bb78f3ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5034116,
+          "start": 5034068
+        }
+      ],
+      "native_graph": {
+        "end": 5034116,
+        "entry": 5034068,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213076,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 5019660,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212084,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 5034113,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213052,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5034116
+      },
+      "native_sha256": "f71416f462d98de86f0b177fd4ead5740ca3ac6975c8e95338fb5820b0cf49a7",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "kind": "paired_lifecycle_VMT",
+        "owned_pointer_fields": [
+          160
+        ],
+        "role": "Destroy",
+        "slots": [
+          -4,
+          -4
+        ],
+        "vmt": [
+          4593288,
+          5008888
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207872,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f978f3ff",
+          "native_target": 4213076,
+          "offset": 3,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4602032,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a1c7ffff",
+          "native_target": 5019660,
+          "offset": 19,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206900,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fe74f3ff",
+          "native_target": 4212084,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4611317,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 5034113,
+          "offset": 37,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "bb78f3ff",
+          "native_target": 4213052,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 48,
+      "source": {
+        "declaration": "destructor TGLCustomSceneObject.Destroy;",
+        "end_line": 4531,
+        "file": "GLScene.pas",
+        "first_line": 4523,
+        "map_lines": [
+          4524,
+          4525,
+          4526,
+          4527
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLCustomSceneObject.Destroy",
+      "va": 5034068
+    },
+    {
+      "bindings": {
+        "4206900": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.TObject.Free"
+          ]
+        },
+        "4207848": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@ClassDestroy"
+          ]
+        },
+        "4207872": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@BeforeDestruction"
+          ]
+        },
+        "4611272": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "OSWScene.TOSWCustomSceneObject.Destroy"
+          ],
+          "symbols": [
+            "GLScene.TGLCustomSceneObject.Destroy"
+          ]
+        }
+      },
+      "code": "5356e80908f9ff8bda8bf08b86a8000000e82e04f9ff8bd380e2fc8bc6e8b62fffff84db7e078bc6e8cb07f9ff5e5bc3",
+      "compiled_sha256": "f3796889055803a911119d73f29eaff9f8cd7d92e6c2b863c1f5a88359d28c7f",
+      "compiled_va": 4664560,
+      "graph": {
+        "end": 4664608,
+        "entry": 4664560,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207872,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206900,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4611272,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4664605,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4664608
+      },
+      "indexed_bytes": 48,
+      "native": "5356e81dd6b8ff8bda8bf08b86a8000000e82ed2b8ff8bd380e2fc8bc6e8025dc5ff84db7e078bc6e8dfd5b8ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8876896,
+          "start": 8876848
+        }
+      ],
+      "native_graph": {
+        "end": 8876896,
+        "entry": 8876848,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213076,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212084,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 5034068,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 8876893,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213052,
+            "width": 4
+          }
+        ],
+        "upper_bound": 8876896
+      },
+      "native_sha256": "79ddfdf9bd1d4675985d6b5c2446eddb38f68393e4d8da0dfaa58cb84fa672c0",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "kind": "paired_lifecycle_VMT",
+        "owned_pointer_fields": [
+          168
+        ],
+        "role": "Destroy",
+        "slots": [
+          -4,
+          -4
+        ],
+        "vmt": [
+          4654176,
+          8865272
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207872,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1dd6b8ff",
+          "native_target": 4213076,
+          "offset": 3,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206900,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2ed2b8ff",
+          "native_target": 4212084,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4611272,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "025dc5ff",
+          "native_target": 5034068,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4664605,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8876893,
+          "offset": 37,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dfd5b8ff",
+          "native_target": 4213052,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 48,
+      "source": {
+        "declaration": "destructor TGLLineBase.Destroy;",
+        "end_line": 2018,
+        "file": "GLObjects.pas",
+        "first_line": 2010,
+        "map_lines": [
+          2011,
+          2012,
+          2013,
+          2014
+        ],
+        "parent": null,
+        "path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLObjects.TGLLineBase.Destroy",
+      "va": 8876848
+    },
+    {
+      "bindings": {
+        "4206900": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.TObject.Free"
+          ]
+        },
+        "4207848": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@ClassDestroy"
+          ]
+        },
+        "4207872": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@BeforeDestruction"
+          ]
+        },
+        "4611272": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "OSWScene.TOSWCustomSceneObject.Destroy"
+          ],
+          "symbols": [
+            "GLScene.TGLCustomSceneObject.Destroy"
+          ]
+        }
+      },
+      "code": "5356e8b121f9ff8bda8bf08b86bc000000e8d61df9ff8b86b4000000e8cb1df9ff8bd380e2fc8bc6e85349ffff84db7e078bc6e86821f9ff5e5bc3",
+      "compiled_sha256": "1927b6a5bdad9fb83c03be9879ffb3f3069400a6aca1f21537a6987e41bd1462",
+      "compiled_va": 4657992,
+      "graph": {
+        "end": 4658051,
+        "entry": 4657992,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207872,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206900,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206900,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 4611272,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": true,
+            "target": 4658048,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207848,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4658052
+      },
+      "indexed_bytes": 59,
+      "native": "5356e8fdf4b8ff8bda8bf08b86bc000000e80ef1b8ff8b86b4000000e803f1b8ff8bd380e2fc8bc6e8d77bc5ff84db7e078bc6e8b4f4b8ff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8869003,
+          "start": 8868944
+        }
+      ],
+      "native_graph": {
+        "end": 8869003,
+        "entry": 8868944,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 3,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213076,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 18,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212084,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 29,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212084,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 41,
+            "read_width": 0,
+            "relative": true,
+            "target": 5034068,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 48,
+            "read_width": 0,
+            "relative": true,
+            "target": 8869000,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213052,
+            "width": 4
+          }
+        ],
+        "upper_bound": 8869004
+      },
+      "native_sha256": "ef5e43d02638c4f679ae2b116d77c31dd8b14f76b399c7b3bcc1bdfca425b4b5",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "kind": "paired_lifecycle_VMT",
+        "owned_pointer_fields": [
+          188,
+          180
+        ],
+        "role": "Destroy",
+        "slots": [
+          -4,
+          -4
+        ],
+        "vmt": [
+          4651084,
+          8862116
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4207872,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "fdf4b8ff",
+          "native_target": 4213076,
+          "offset": 3,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206900,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0ef1b8ff",
+          "native_target": 4212084,
+          "offset": 18,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206900,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "03f1b8ff",
+          "native_target": 4212084,
+          "offset": 29,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4611272,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d77bc5ff",
+          "native_target": 5034068,
+          "offset": 41,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4658048,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 8869000,
+          "offset": 48,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b4f4b8ff",
+          "native_target": 4213052,
+          "offset": 52,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 59,
+      "source": {
+        "declaration": "destructor TGLDummyCube.Destroy;",
+        "end_line": 1019,
+        "file": "GLObjects.pas",
+        "first_line": 1010,
+        "map_lines": [
+          1011,
+          1012,
+          1013,
+          1014,
+          1015
+        ],
+        "parent": null,
+        "path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLObjects.TGLDummyCube.Destroy",
+      "va": 8868944
+    },
+    {
+      "bindings": {
+        "4328536": {
+          "kind": "unique_paired_code_names",
+          "native_symbols": [
+            "Classes.TComponent.Loaded"
+          ],
+          "symbols": [
+            "Classes.TComponent.Loaded"
+          ]
+        },
+        "4362140": {
+          "caller": [
+            4602676,
+            5020324
+          ],
+          "kind": "paired_typed_lifecycle_call",
+          "offset": 23,
+          "role": "SetCoordinate(3, Single)",
+          "vectors": [
+            24,
+            28
+          ]
+        },
+        "4587300": {
+          "caller": [
+            4602676,
+            5020324
+          ],
+          "entry": [
+            4587300,
+            4998992
+          ],
+          "kind": "paired_collection_Loaded",
+          "native_item_DMT_promotion_to_VMT": 24
+        }
+      },
+      "code": "538bd88bc3e81ad1fbff680000803fba030000008b4344e84c54fcff8b839000000085c07405e8c5c3ffff8b839400000085c07405e8b6c3ffff5bc3",
+      "compiled_sha256": "162ffb36209a9f06522697a3b9c30efdc9c1fd529460dda812ee20da2db4096d",
+      "compiled_va": 4602676,
+      "graph": {
+        "end": 4602736,
+        "entry": 4602676,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4328536,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4362140,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 4602719,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4587300,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 4602734,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4587300,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4602736
+      },
+      "indexed_bytes": 60,
+      "native": "538bd88bc3e8624df6ff680000803fba030000008b4344e874723c008b839000000085c07405e881acffff8b839400000085c07405e872acffff5bc3",
+      "native_chunks": [
+        {
+          "end": 5020384,
+          "start": 5020324
+        }
+      ],
+      "native_graph": {
+        "end": 5020384,
+        "entry": 5020324,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 6,
+            "read_width": 0,
+            "relative": true,
+            "target": 4384784,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 8981812,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 37,
+            "read_width": 0,
+            "relative": true,
+            "target": 5020367,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 39,
+            "read_width": 0,
+            "relative": true,
+            "target": 4998992,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 52,
+            "read_width": 0,
+            "relative": true,
+            "target": 5020382,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 54,
+            "read_width": 0,
+            "relative": true,
+            "target": 4998992,
+            "width": 4
+          }
+        ],
+        "upper_bound": 5020384
+      },
+      "native_sha256": "ea930f8b6a94edf65372a10f0defb33c32babb8478982aa969df6ac2fcdc8d5e",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "behaviours": 144,
+        "effects": 148,
+        "kind": "paired_lifecycle_VMT",
+        "role": "Loaded",
+        "slots": [
+          12,
+          12
+        ],
+        "vmt": [
+          4592028,
+          5006748
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4328536,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "624df6ff",
+          "native_target": 4384784,
+          "offset": 6,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4362140,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "74723c00",
+          "native_target": 8981812,
+          "offset": 24,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4602719,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 5020367,
+          "offset": 37,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4587300,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "81acffff",
+          "native_target": 4998992,
+          "offset": 39,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4602734,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "05",
+          "native_target": 5020382,
+          "offset": 52,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4587300,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "72acffff",
+          "native_target": 4998992,
+          "offset": 54,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 60,
+      "source": {
+        "declaration": "procedure TGLBaseSceneObject.Loaded;",
+        "end_line": 2539,
+        "file": "GLScene.pas",
+        "first_line": 2527,
+        "map_lines": [
+          2528,
+          2529,
+          2530,
+          2531,
+          2532,
+          2533,
+          2534,
+          2535
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLBaseSceneObject.Loaded",
+      "va": 5020324
+    },
+    {
+      "bindings": {
+        "4214652": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@DynArrayHigh"
+          ]
+        }
+      },
+      "code": "53565755518914248bd88b83a8000000e84fe4f9ff8bf085f67c1b4633ff8b83a80000008d2cf88b0c248bd38b4504ff5500474e75e85a5d5f5e5bc3",
+      "compiled_sha256": "d13249adcf8e5b872ab73ea86e7084648ddb6500bd782fd67d9b003c5add4d2b",
+      "compiled_va": 4614936,
+      "graph": {
+        "end": 4614996,
+        "entry": 4614936,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4214652,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": true,
+            "target": 4614990,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 4614966,
+            "width": 1
+          }
+        ],
+        "upper_bound": 4614996
+      },
+      "indexed_bytes": 60,
+      "native": "53565755518914248bd88b83a8000000e86f7cf3ff8bf085f67c1b4633ff8b83a80000008d2cf88b0c248bd38b4504ff5500474e75e85a5d5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5041972,
+          "start": 5041912
+        }
+      ],
+      "native_graph": {
+        "end": 5041972,
+        "entry": 5041912,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 17,
+            "read_width": 0,
+            "relative": true,
+            "target": 4221820,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": true,
+            "target": 5041966,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 53,
+            "read_width": 0,
+            "relative": true,
+            "target": 5041942,
+            "width": 1
+          }
+        ],
+        "upper_bound": 5041972
+      },
+      "native_sha256": "ffb464c587be45b5c8dc8f3a3a4750e73f300f78ebdee1d5c85575516269a7ea",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "field": 168,
+        "kind": "paired_lifecycle_VMT",
+        "role": "BuildList",
+        "slots": [
+          100,
+          144
+        ],
+        "vmt": [
+          4596176,
+          5012200
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4214652,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6f7cf3ff",
+          "native_target": 4221820,
+          "offset": 17,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4614990,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 5041966,
+          "offset": 26,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4614966,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e8",
+          "native_target": 5041942,
+          "offset": 53,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "profile": "ordinary",
+      "size": 60,
+      "source": {
+        "declaration": "procedure TGLRenderPoint.BuildList(var rci : TRenderContextInfo);",
+        "end_line": 5343,
+        "file": "GLScene.pas",
+        "first_line": 5333,
+        "map_lines": [
+          5336,
+          5337,
+          5338,
+          5339
+        ],
+        "parent": null,
+        "path": "pascal-glscene-native-scene-objects/GLScene.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLScene.TGLRenderPoint.BuildList",
+      "va": 5041912
+    },
+    {
+      "bindings": {
+        "4207296": {
+          "kind": "unique_stock_symbol",
+          "symbols": [
+            "System.@IsClass"
+          ]
+        },
+        "4656380": {
+          "kind": "paired_scene_assignment_class_cell",
+          "vmt": [
+            4656456,
+            8867320
+          ]
+        },
+        "4672156": {
+          "caller": [
+            4675472,
+            8885044
+          ],
+          "extent": 65,
+          "kind": "paired_typed_lifecycle_call",
+          "offset": 121,
+          "role": "inherited Assign(TPersistent)"
+        }
+      },
+      "code": "53568bda8bf085db746b8bc38b15fc0c4700e819dbf8ff84c0745a8bc38b90b00000008996b00000008b90b40000008996b40000008b90b80000008996b80000008a90bd0000008896bd0000008a90bc0000008896bc000000668b90be000000668996be000000668b80c0000000668986c00000008bd38bc6e88ef2ffff5e5bc3",
+      "compiled_sha256": "653f6dd824850966b3affc573cb93e07a6b1e6feac514b2871bce01f61d09709",
+      "compiled_va": 4675472,
+      "graph": {
+        "end": 4675601,
+        "entry": 4675472,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4675589,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 14,
+            "read_width": 4,
+            "relative": false,
+            "target": 4656380,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207296,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": true,
+            "target": 4675589,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 122,
+            "read_width": 0,
+            "relative": true,
+            "target": 4672156,
+            "width": 4
+          }
+        ],
+        "upper_bound": 4675604
+      },
+      "indexed_bytes": 129,
+      "native": "53568bda8bf085db746b8bc38b15ac4d8700e8c1b3b8ff84c0745a8bc38b90b00000008996b00000008b90b40000008996b40000008b90b80000008996b80000008a90bd0000008896bd0000008a90bc0000008896bc000000668b90be000000668996be000000668b80c0000000668986c00000008bd38bc6e8d6f2ffff5e5bc3",
+      "native_chunks": [
+        {
+          "end": 8885173,
+          "start": 8885044
+        }
+      ],
+      "native_graph": {
+        "end": 8885173,
+        "entry": 8885044,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 8885161,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 14,
+            "read_width": 4,
+            "relative": false,
+            "target": 8867244,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212492,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": true,
+            "target": 8885161,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 122,
+            "read_width": 0,
+            "relative": true,
+            "target": 8881800,
+            "width": 4
+          }
+        ],
+        "upper_bound": 8885176
+      },
+      "native_sha256": "35c9f9c81fcba3e157bae2aa6066d2e87d1beec1d9273d192c4749fad76018df",
+      "outside_index_bytes": 0,
+      "ownership": {
+        "kind": "paired_lifecycle_VMT",
+        "role": "Assign(TPersistent)",
+        "slots": [
+          8,
+          8
+        ],
+        "vmt": [
+          4656456,
+          8867320
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4675589,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6b",
+          "native_target": 8885161,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4656380,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "ac4d8700",
+          "native_target": 8867244,
+          "offset": 14,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207296,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "c1b3b8ff",
+          "native_target": 4212492,
+          "offset": 19,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4675589,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "5a",
+          "native_target": 8885161,
+          "offset": 26,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4672156,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d6f2ffff",
+          "native_target": 8881800,
+          "offset": 122,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "profile": "ordinary",
+      "size": 129,
+      "source": {
+        "declaration": "procedure TGLSphere.Assign(Source : TPersistent);",
+        "end_line": 3258,
+        "file": "GLObjects.pas",
+        "first_line": 3242,
+        "map_lines": [
+          3243,
+          3244,
+          3245,
+          3246,
+          3247,
+          3248,
+          3249,
+          3250,
+          3251,
+          3253,
+          3254
+        ],
+        "parent": null,
+        "path": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLObjects.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLObjects.TGLSphere.Assign",
+      "va": 8885044
+    }
+  ],
+  "indexed_bytes": 531,
+  "module": "glscene-osw-scene-lifecycle-20261121",
+  "outside_index_bytes": 204,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-glscene-native-scene-objects/GLScene.pas": "03cf528d094b09c9940fa9eab64c1512135d60cb1ab5887ebeb4cbaebb2ae53e",
+    "pascal-glscene-native-scene-objects/GeometryCatalogProbe.dpr": "c063bc0303a6e4a0d9c379820bebf720620bc6abbf8711509030c4b135295083",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/ApplicationFileIO.pas": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLContext.pas": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLCrossPlatform.pas": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLGraphics.pas": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLMisc.pas": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLObjects.pas": "1ee095e4052e4734bd0452d496cd5bfa9fa76c818c2f15cfae6bd1b6693d6abb",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLScene.inc": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLSilhouette.pas": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLState.pas": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLStrings.pas": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLTexture.pas": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLUtils.pas": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/GeometryBB.pas": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/OpenGL1x.pas": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/PersistentClasses.pas": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/Spline.pas": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/VectorGeometry.pas": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/VectorLists.pas": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/VectorTypes.pas": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/XCollection.pas": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c",
+    "pascal-glscene-scene/svn-2004-06-30-GLObjects/XOpenGL.pas": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+  }
+}
