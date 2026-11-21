@@ -1,7 +1,9 @@
 """One-time reconstruction of editable artwork and typed resource descriptions."""
 import argparse
+import hashlib
 import json
 import struct
+import tempfile
 from pathlib import Path
 import pefile
 import dib
@@ -11,10 +13,13 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 def save(path,obj):path.write_bytes((json.dumps(obj,indent=2,ensure_ascii=False)+'\n').encode('utf-8'))
 
-def extract(dest):
+def write_resources(dest):
     dest.mkdir(parents=True,exist_ok=False)
     rec=ROOT/'decomp/recovered';ref=ROOT/'decomp/game/cossacks.exe'
-    pe=pefile.PE(str(ref));sec,=[s for s in pe.sections if s.Name.rstrip(b'\0')==b'.rsrc']
+    raw_image=ref.read_bytes()
+    if hashlib.sha256(raw_image).hexdigest()!='1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040':
+        raise ValueError('Unexpected source executable')
+    pe=pefile.PE(data=raw_image);sec,=[s for s in pe.sections if s.Name.rstrip(b'\0')==b'.rsrc']
     forms={r['name']:r for r in read(rec/'source-editor-layouts/forms.json')}
     entries=[]
     for typ in pe.DIRECTORY_ENTRY_RESOURCE.entries:
@@ -54,5 +59,13 @@ def extract(dest):
                 entries.append(r)
     save(dest/'resources.json',dict(timestamp=pe.DIRECTORY_ENTRY_RESOURCE.struct.TimeDateStamp,
          rva=sec.VirtualAddress,file_alignment=pe.OPTIONAL_HEADER.FileAlignment,extent=sec.SizeOfRawData,leaves=entries))
+
+def extract(dest):
+    if dest.exists():raise FileExistsError(dest)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        staged=Path(tmp)/'artwork'
+        write_resources(staged)
+        staged.rename(dest)
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('destination',type=Path);extract(p.parse_args().destination)
