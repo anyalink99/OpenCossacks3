@@ -12,7 +12,6 @@ PROJECT = ROOT/'decomp/recovered'
 IMAGE = ROOT/'decomp/game/cossacks.exe'
 INDEX = ROOT/'decomp/reference/native_index_v2.json'
 IDR = ROOT/'derived/cossacks_idr.map'
-LEGACY_PROFILE = 'legacy-fixed-image-compile-v0'
 LEDGER = ROOT/'recovery/accepted.json'
 BASELINE = '1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040'
 C_PROOFS = {
@@ -111,9 +110,7 @@ def carrier_inventory(project, roots, units):
     """Index source files and carrier paths once, allowing distinct builds of one unit."""
     layers = defaultdict(list)
     for layer in (project['pascal'],*project['pascal_layers']):
-        # Legacy layers without a profile build through the unchanged original
-        # compiler; the marker only keeps their cache keys distinct.
-        if layer.get('origin')=='stock_dcu' or layer.get('origin')!='recovered_pascal' and not layer.get('compiler_profile'):
+        if layer.get('origin')=='stock_dcu' or not layer.get('compiler_profile'):
             continue
         output = Path(layer.get('output_image',''))
         if output.suffix.casefold() != '.dll':
@@ -122,8 +119,8 @@ def carrier_inventory(project, roots, units):
         if not any(Path(s).suffix.casefold()=='.pas' and (not units or Path(s).stem.casefold() in units)
                    for s in sources):
             continue
-        key = (layer['source_directory'].replace(chr(92),'/').strip('/').casefold(),output.stem.casefold())
-        recipe = dict(module=layer.get('module'),sources=sources,profile=layer.get('compiler_profile') or LEGACY_PROFILE)
+        key = (layer['source_directory'].casefold(),output.stem.casefold())
+        recipe = dict(module=layer.get('module'),sources=sources,profile=layer['compiler_profile'])
         if not any(item['sources']==sources and item['profile']==recipe['profile'] for item in layers[key]):
             layers[key].append(recipe)
     maps = sorted({p.resolve() for root in roots for p in (root.rglob('*.map') if root.is_dir() else (root,))})
@@ -136,19 +133,14 @@ def carrier_inventory(project, roots, units):
     carriers = []
     skipped = []
     for mp in maps:
+        slug = mp.parent.parent.name
         dll = mp.with_suffix('.dll')
         if mp.parent.name.lower()!='build' or not dll.is_file() or not mp.is_file():
             continue
-        # A source_directory may be nested (pascal-glscene-math/2003); match
-        # the whole relative path and take the workspace above it.
-        parts = [q.casefold() for q in mp.parent.parent.parts]
-        found = [(directory,stem) for directory,stem in layers if stem==mp.stem.casefold()
-                 and parts[-len(directory.split('/')):]==directory.split('/')]
-        if len(found)!=1:
+        recipes = layers.get((slug.casefold(),mp.stem.casefold()),[])
+        if not recipes:
             continue
-        directory,_ = found[0]
-        recipes = layers[found[0]]
-        folder = mp.parent.parent.parents[len(directory.split('/'))-1]
+        folder = mp.parent.parent.parent
         matches = [r for r in recipes if all(
             h==file_digest(folder/path)==file_digest(PROJECT/path) for path,h in r['sources'].items())]
         if not matches:

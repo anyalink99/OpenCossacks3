@@ -12,26 +12,7 @@ sys.path.insert(0,str(ROOT/'decomp/toolchain/c3'))
 import capstone
 from address_link import (LinkFailure, address_fields, decode, image_bytes, prove_body,
                           relocation_types, replay_link)
-from graph_link import bounded_body as graph_bounded_body
-import d7_frames_bounds
-
-FRAME_FALLBACK = ('graph_segment_or_seh_reference', 'recovery_seh_')
-
-
-def bounded_body(pe, address, upper, profile='recovery', finally_handlers=()):
-    """Ordinary bounds first; Delphi frame shapes fall back to the versioned frames profile.
-
-    The fallback only widens which FS instructions may appear inside a body
-    (paired finally frames, constructor frame removal). Proofs stay ordinary
-    prove_body/replay_link proofs over the same bytes.
-    """
-    try:
-        return graph_bounded_body(pe, address, upper, profile=profile, finally_handlers=finally_handlers)
-    except LinkFailure as exc:
-        if profile != 'recovery' or not str(exc).startswith(FRAME_FALLBACK):
-            raise
-    code, fields, _ = d7_frames_bounds.bounded(pe, address, upper, finally_handlers)
-    return code, fields
+from graph_link import bounded_body
 from library_batch import map_entries
 from recovery_map_bounds import MapBounds
 from recovery_pe_index import load_indexed_pe
@@ -190,23 +171,10 @@ def unique_bindings(entries, native_names):
             by_address[next(iter(vas))].add(next(iter(targets)))
     return {ca:next(iter(targets)) for ca,targets in by_address.items() if len(targets)==1}
 
-@lru_cache(maxsize=1)
-def _project():
-    import json
-    return json.loads((PROJECT/'project.json').read_bytes())
-
-
 def run_carrier(item, candidates, min_size):
     image,text,entries=read_carrier(item)
     lines=line_tables(text,image)
     known=unique_bindings(entries,COMMON['names'])
-    # GLScene carriers vs the renamed OSW fork: rename-aware names, class headers and
-    # installed proved symbols (see recovery_osw_bindings). Exact names win on conflict.
-    import recovery_osw_bindings as osw
-    extra=dict(osw.renamed_name_bindings(entries,COMMON['names']))
-    extra.update(osw.class_header_bindings(image,NATIVE)[0])
-    extra.update(osw.installed_symbol_bindings(entries,image,NATIVE,_project())[0])
-    known={**extra,**known}
     handlers=(0x404d1c,) if 0x404d1c in known.values() else ()
     rebuilt_handlers=tuple(ca for ca,va in known.items() if va in handlers)
     compiled_cache={}

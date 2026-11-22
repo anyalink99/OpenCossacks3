@@ -81,8 +81,9 @@ layer/ledger/ownership/catalog и настоящий audit checkpoint в чис�
 ledger и preflight. [Команды и воспроизводимые замеры](decomp/experiments/recovery-stream-pipeline-20261121/README.md).
 
 Носители для `scan` пересобираются командой `python tools/recovery_carriers.py --out .local/carriers --match glscene`
-(профили компилятора legacy и текущий; вложенные каталоги исходников поддерживаются). Сканер
-пробует границы с кадрами Delphi (`decomp/toolchain/c3/d7_frames_bounds.py`: try/finally с любым
+(профили компилятора legacy и текущий). Версионированный вход сканера
+`python tools/recovery_scan_frames.py` (аргументы как у `recovery.py scan`, закреплённые модули сканера
+не меняются) принимает legacy-слои и вложенные каталоги исходников, пробует границы с кадрами Delphi (`decomp/toolchain/c3/d7_frames_bounds.py`: try/finally с любым
 регистром, конструкторы, вызовы через процедурные переменные) и правила привязки форка OSW
 (`tools/recovery_osw_bindings.py`). Отказы с кадрами исключений пересматривает
 `python tools/recovery_frame_review.py --scan SCAN.json --out REVIEW.json`: границы с кадрами либо
