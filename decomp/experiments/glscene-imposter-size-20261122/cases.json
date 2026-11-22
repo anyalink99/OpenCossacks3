@@ -1,0 +1,34 @@
+{
+  "carriers": {
+    "fast-behaviours-156": {
+      "candidates": [
+        {
+          "va": 5635588,
+          "size": 274,
+          "native_upper": 5635864,
+          "source": "pascal-glscene-imposter-size-20261122/ImposterTextureSize.pas",
+          "incoming": true,
+          "native_name": "OSWImposter.sub_0055FE04",
+          "symbol": "impostertexturesize.timpostertexturesizeview.computeoptimaltexturesize",
+          "method": "ComputeOptimalTextureSize"
+        },
+        {
+          "va": 5632928,
+          "size": 207,
+          "native_upper": 5633172,
+          "source": "pascal-glscene-imposter-size-20261122/ImposterTextureSize.pas",
+          "incoming": true,
+          "native_name": "OSWImposter.TOSWStaticImposterBuilder.GetTextureSizeInfo",
+          "symbol": "impostertexturesize.timpostertexturesizeview.gettexturesizeinfo",
+          "method": "GetTextureSizeInfo",
+          "scoped_cleanup": {
+            "size": 207,
+            "epilogue": "5f5e5b8be55dc3",
+            "frames": 1,
+            "constructor": false
+          }
+        }
+      ]
+    }
+  }
+}

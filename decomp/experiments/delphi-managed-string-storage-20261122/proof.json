@@ -1,0 +1,196 @@
+{
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/decomp.py": "6b35d573ba86fc5eb9e084d960023c11eff530517b6972c0eaef049428822828",
+    "decomp/experiments/data-section-20261122/residual.tsv": "466b239076295b047b30efa1e3cce817c6e2ec7399cee43d17960c75bd32c238",
+    "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json": "25b8d46d0b43d56ce8f97534f7251618b6b893caf64834cf2b7983252288864c",
+    "decomp/experiments/delphi-managed-string-storage-20261122/cases.json": "f8712dec4dfaa12493c0a7ff1a739ebba04f0802b12bb18f8e818b0057229122",
+    "decomp/experiments/delphi-managed-string-storage-20261122/physical.py": "74641b495346ca81845d34a17f3001204bea6ff22be1e5f732b16cdf868a00e7",
+    "decomp/experiments/delphi-managed-string-storage-20261122/verify.py": "2fb06916731366e7f82c4a280092441bb6d676d522d3bb05dce33a776ff40973",
+    "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json": "d6333276d667429a4611c9eef25f192c60780ce0f2cc80fa35aa1e31ad72b574",
+    "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json": "4e653c5b087580f1506d5b8768a1c5a2c88592a2b33dd7d135f644bd19a94ee4",
+    "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/recovered/pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/recovered/pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "decomp/recovered/pascal-fast-script-98af/VariantProbe98af.dpr": "8718480e43bdde3035d1b03621a10103ee873ed33d561ef1b2301b82c950737c",
+    "decomp/recovered/pascal-fast-script-98af/VariantView98af.pas": "8f2be6ef7521c1191528cc1f6a5f65c3b5b034fc8904804138f5d60a0b4dd03e",
+    "decomp/recovered/pascal-rtl-ini-typinfo-lifecycle/IniFiles.pas": "f03b51949aceef9fb78bc94e442291dd17f3965d604c3a307b79e9dd19e05670",
+    "decomp/recovered/pascal-rtl-ini-typinfo-lifecycle/ManagedUnitsProbe.dpr": "89632dd66398b219786344283f83ce7d29c99fa82b308f8fec160c689703fac3",
+    "decomp/recovered/pascal-rtl-registry-close/Registry.pas": "849f51c2fb2cf717746de749f8785cdb1e3f58efd3d435e2c853d4014ed6b635",
+    "decomp/recovered/pascal-rtl-registry-close/RegistryCloseProbe.dpr": "e41cf0a15b647d306c4f02b518691f272b911876e6f2dfc645bd5713dbeaa0bf",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65"
+  },
+  "module": "delphi-managed-string-storage-20261122",
+  "physical_bytes": 112,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "poison": {
+    "distinct_file_intervals": [
+      [
+        5186316,
+        5186400
+      ],
+      [
+        5186420,
+        5186432
+      ],
+      [
+        5188208,
+        5188216
+      ],
+      [
+        5188216,
+        5188224
+      ]
+    ],
+    "mutation": "xor ff in each owned interval",
+    "poisoned_template_sha256": "990dc62d8f1451849615795f1822c31588d96cf74993efe42f047e4cd5cd22ec",
+    "restored_byte_count": 112,
+    "restored_template_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+    "retained_without_producers_sha256": "990dc62d8f1451849615795f1822c31588d96cf74993efe42f047e4cd5cd22ec"
+  },
+  "tables": [
+    {
+      "abi_proof": "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json",
+      "compiled_finalizer": 4275124,
+      "compiled_map_symbols": [
+        "VariantView98af.CText"
+      ],
+      "compiled_table": 4277388,
+      "interval": {
+        "baseline_sha256": "b12749c9ceec35a67c05a67eecaebecd6c5a3d2b4393566d9714dd07704cf91c",
+        "fallbacks": [],
+        "file_offset": 5186316,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 84,
+        "source": "asm/delphi_managed_string_storage_008f310c.asm",
+        "source_sha256": "099fad48c918d8ff738467ee64b0c660f99312355a352eb25d2996fb29149965",
+        "va": 9384204
+      },
+      "literal_pool": 4325520,
+      "native_finalizer": 4327940,
+      "source": "decomp/recovered/pascal-fast-script-98af/VariantView98af.pas",
+      "strings": [
+        "Empty",
+        "Null",
+        "Smallint",
+        "Integer",
+        "Single",
+        "Double",
+        "Currency",
+        "Date",
+        "OleStr",
+        "Dispatch",
+        "Error",
+        "Boolean",
+        "Variant",
+        "Unknown",
+        "Decimal",
+        "$0F",
+        "ShortInt",
+        "Byte",
+        "Word",
+        "LongWord",
+        "Int64"
+      ],
+      "symbol": "Variants.CText"
+    },
+    {
+      "abi_proof": "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+      "compiled_finalizer": 4254212,
+      "compiled_map_symbols": [
+        "TypInfo.BooleanIdents",
+        "TypInfo.DotSep"
+      ],
+      "compiled_table": 4273044,
+      "interval": {
+        "baseline_sha256": "f231ee6e3d51f2fc8e1bc5037204f61a3b285035f624f72352b9bdefef2cbfc2",
+        "fallbacks": [],
+        "file_offset": 5186420,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 12,
+        "source": "asm/delphi_managed_string_storage_008f3174.asm",
+        "source_sha256": "e48cd570e6e69654177c682e887709c7c0e2d884350da6f468a2c85dbdca38d0",
+        "va": 9384308
+      },
+      "literal_pool": 4328696,
+      "native_finalizer": 4332224,
+      "source": "decomp/recovered/pascal-fast-rtl-123/TypInfo.pas",
+      "strings": [
+        "False",
+        "True",
+        "."
+      ],
+      "symbol": "TypInfo.BooleanIdents and DotSep"
+    },
+    {
+      "abi_proof": "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+      "compiled_finalizer": 4267852,
+      "compiled_map_symbols": [
+        "IniFiles.Values"
+      ],
+      "compiled_table": 4273060,
+      "interval": {
+        "baseline_sha256": "62afe21408a3603c1f37f2e63efc5e39406f22c1294c1cffe662d244b6f4ee17",
+        "fallbacks": [],
+        "file_offset": 5188208,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_managed_string_storage_008f3870.asm",
+        "source_sha256": "07f98a047a1040afba75e92794196f0c625ab454c0e62093ceb3be3d20011f63",
+        "va": 9386096
+      },
+      "literal_pool": 4496696,
+      "native_finalizer": 4496712,
+      "source": "decomp/recovered/pascal-rtl-ini-typinfo-lifecycle/IniFiles.pas",
+      "strings": [
+        "0",
+        "1"
+      ],
+      "symbol": "IniFiles.Values"
+    },
+    {
+      "abi_proof": "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
+      "compiled_finalizer": 4268280,
+      "compiled_map_symbols": [
+        "Registry.Values"
+      ],
+      "compiled_table": 4273068,
+      "interval": {
+        "baseline_sha256": "eac2a74c4de80815a6f7e3f7816c6d6877e4c836b05aed22384def122588d733",
+        "fallbacks": [],
+        "file_offset": 5188216,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_managed_string_storage_008f3878.asm",
+        "source_sha256": "a5f3f656af43fedf4ba398709f558c37a3ca7ef06622ede874325b9538821194",
+        "va": 9386104
+      },
+      "literal_pool": 4499052,
+      "native_finalizer": 4499068,
+      "source": "decomp/recovered/pascal-rtl-registry-close/Registry.pas",
+      "strings": [
+        "0",
+        "1"
+      ],
+      "symbol": "Registry.Values"
+    }
+  ]
+}

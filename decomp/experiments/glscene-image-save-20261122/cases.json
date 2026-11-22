@@ -1,0 +1,44 @@
+{
+  "carriers": {
+    "fast-script-98ae": {
+      "candidates": [
+        {
+          "va": 5153904,
+          "native_upper": 5154096,
+          "size": 138,
+          "source": "pascal-glscene-image-save-20261122/TextureImageSave.pas",
+          "incoming": true,
+          "symbol": "textureimagesave.ttextureimagesaveview.saveblanktofile",
+          "native_name": "OSWTexture.sub_004EA470",
+          "image": "Blank",
+          "method": "SaveBlankToFile",
+          "constructor": 5153572,
+          "scoped_cleanup": {
+            "size": 138,
+            "frames": 1,
+            "constructor": false,
+            "epilogue": "5e5b8be55dc3"
+          }
+        },
+        {
+          "va": 5186180,
+          "native_upper": 5186376,
+          "size": 138,
+          "source": "pascal-glscene-image-save-20261122/TextureImageSave.pas",
+          "incoming": true,
+          "symbol": "textureimagesave.ttextureimagesaveview.savefloatdatatofile",
+          "native_name": "OSWTexture.sub_004F2284",
+          "image": "FloatData",
+          "method": "SaveFloatDataToFile",
+          "constructor": 5185848,
+          "scoped_cleanup": {
+            "size": 138,
+            "frames": 1,
+            "constructor": false,
+            "epilogue": "5e5b8be55dc3"
+          }
+        }
+      ]
+    }
+  }
+}

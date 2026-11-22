@@ -1,0 +1,73 @@
+{
+  "carriers": {
+    "fast-behaviours-156": {
+      "candidates": [
+        {
+          "incoming": true,
+          "native_name": "OSWImposter.TOSWStaticImposterBuilder.SetCoronas",
+          "va": 5632664,
+          "native_upper": 5632688,
+          "size": 22,
+          "source": "pascal-glscene-imposter-sampling-20261122/ImposterSampling.pas",
+          "symbol": "impostersampling.timpostersamplingview.setcoronas",
+          "property": "Coronas",
+          "role": 8,
+          "field": 120,
+          "field_type": "TGLStaticImposterBuilderCoronas"
+        },
+        {
+          "incoming": true,
+          "native_name": "OSWImposter.TOSWStaticImposterBuilder.SetSamplingRatioBias",
+          "va": 5632744,
+          "native_upper": 5632832,
+          "size": 81,
+          "source": "pascal-glscene-imposter-sampling-20261122/ImposterSampling.pas",
+          "symbol": "impostersampling.timpostersamplingview.setsamplingratiobias",
+          "property": "SamplingRatioBias",
+          "role": 8,
+          "field": 152,
+          "field_type": "Single"
+        },
+        {
+          "incoming": true,
+          "native_name": "OSWImposter.TOSWStaticImposterBuilder.StoreSamplingRatioBias",
+          "va": 5632832,
+          "native_upper": 5632860,
+          "size": 21,
+          "source": "pascal-glscene-imposter-sampling-20261122/ImposterSampling.pas",
+          "symbol": "impostersampling.timpostersamplingview.storesamplingratiobias",
+          "property": "SamplingRatioBias",
+          "role": 12,
+          "field": 152,
+          "field_type": "Single"
+        },
+        {
+          "incoming": true,
+          "native_name": "OSWImposter.TOSWStaticImposterBuilder.SetSamplesAlphaScale",
+          "va": 5632860,
+          "native_upper": 5632900,
+          "size": 39,
+          "source": "pascal-glscene-imposter-sampling-20261122/ImposterSampling.pas",
+          "symbol": "impostersampling.timpostersamplingview.setsamplesalphascale",
+          "property": "SamplesAlphaScale",
+          "role": 8,
+          "field": 160,
+          "field_type": "Single"
+        },
+        {
+          "incoming": true,
+          "native_name": "OSWImposter.TOSWStaticImposterBuilder.StoreSamplesAlphaScale",
+          "va": 5632900,
+          "native_upper": 5632928,
+          "size": 21,
+          "source": "pascal-glscene-imposter-sampling-20261122/ImposterSampling.pas",
+          "symbol": "impostersampling.timpostersamplingview.storesamplesalphascale",
+          "property": "SamplesAlphaScale",
+          "role": 12,
+          "field": 160,
+          "field_type": "Single"
+        }
+      ]
+    }
+  }
+}

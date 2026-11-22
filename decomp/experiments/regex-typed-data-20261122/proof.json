@@ -1,0 +1,126 @@
+{
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/regex-error-raise-20261122/inputs-sha256.json": "f5c94122ee6d1d0b9353fd7a28e84dd2683028a3fe0a85d95449734462b1cfb1",
+    "decomp/experiments/regex-error-raise-20261122/proof.json": "b28b2f138f2a033acfa1cb7feb3f14d2aa73cf4f147f09b35dfd445da41cef5f",
+    "decomp/experiments/regex-error-raise-20261122/verify.py": "150098e540cfe9396960f34d2cf128f69a7eaaaa9507dc5761ba83613cf3cfa8",
+    "decomp/experiments/regex-first-set-20261122/inputs-sha256.json": "758dc49ccadd9e8d0dbe56e205a283bad78100a055700f6f0ebc7e1fab1068ab",
+    "decomp/experiments/regex-first-set-20261122/proof.json": "580b6d0813de9497d9df33d650876182f1bd7303ee67ae0a372b8e5f286378af",
+    "decomp/experiments/regex-first-set-20261122/verify.py": "5766e64bd478d0e0164c3abbeea78c3c35211143a62df1237da6fe8a3af5a440",
+    "decomp/experiments/regex-typed-data-20261122/cases.json": "e7e32c60ef51192912c95d4b98b0b2a4b79d858f0ceab680b39f5597748c5b3b",
+    "decomp/experiments/regex-typed-data-20261122/verify.py": "b1d15dc0dfccf479c5c2c2316ed5d686430504491f138f5e8bcd7d5eaf405538",
+    "decomp/recovered/asm/00_004a1002_pascal_strings.asm": "7a18b877fb67fc201fda249c79bcfa87ec97b71969d45810e20a07d012263c40",
+    "decomp/recovered/pascal-regex-first-set/RegExpr.pas": "fc0bcaeb0663db7d1c099ef2c8ef7c739506e100fa7766a18cf71f1584db7ee9",
+    "decomp/recovered/pascal-regex/RegExpr.pas": "22d09975ac1fdfa3693e3480ff1a1f52ef81516507ea486fa871486d07c7c810",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/typed_opaque_fields.py": "eb9685aa8ce4efe52a57ac98cbc347e1dcbc241556819498e3cbd1d44613d914",
+    "decomp/toolchain/c3/typed_opaque_install.py": "af6ecac58402ad310e332d3564819a782d2d0a484941c3cdc94c7ce41964e2a9"
+  },
+  "install_key": "source_typed_fields",
+  "module": "regex-typed-data-20261122",
+  "objects": [
+    {
+      "compiled_va": 4284540,
+      "offset": 712536,
+      "sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+      "size": 32,
+      "type": "ByteCharSet",
+      "va": 4909912
+    },
+    {
+      "compiled_va": 4284572,
+      "offset": 712568,
+      "sha256": "0aa0053cc481a0d6763b72321dd227c93ac4d1622ba9046ea955103faca7c2a9",
+      "size": 32,
+      "type": "ByteCharSet",
+      "va": 4909944
+    },
+    {
+      "compiled_va": 4284604,
+      "offset": 712600,
+      "sha256": "ce0aec96bb8f236c70e6481f6f6244760ab224b0b4cddd66837cd6f9f81a0f8f",
+      "size": 32,
+      "type": "ByteCharSet",
+      "va": 4909976
+    },
+    {
+      "compiled_va": 4286712,
+      "offset": 713756,
+      "sha256": "03203e1207eb21add62f936f3a2ee68df61b48378a524b70f9adce110a07c6e7",
+      "size": 15,
+      "type": "AnsiString",
+      "va": 4911132
+    },
+    {
+      "compiled_va": 4286728,
+      "offset": 713772,
+      "sha256": "c77fa104a91c210a860b2a78e153fc1e82da5b132972a581c35be35001e97488",
+      "size": 10,
+      "type": "AnsiString",
+      "va": 4911148
+    }
+  ],
+  "physical_bytes": 121,
+  "producer": "asm/00_004a1002_pascal_strings.asm",
+  "source_fields": [
+    {
+      "name": "All characters",
+      "offset": 56150,
+      "ranges": [
+        [
+          0,
+          256
+        ]
+      ],
+      "size": 32,
+      "type": "ByteCharSet"
+    },
+    {
+      "name": "ASCII digits",
+      "offset": 56182,
+      "ranges": [
+        [
+          48,
+          58
+        ]
+      ],
+      "size": 32,
+      "type": "ByteCharSet"
+    },
+    {
+      "name": "Characters except ASCII digits",
+      "offset": 56214,
+      "ranges": [
+        [
+          0,
+          48
+        ],
+        [
+          58,
+          256
+        ]
+      ],
+      "size": 32,
+      "type": "ByteCharSet"
+    },
+    {
+      "offset": 57370,
+      "size": 15,
+      "text": " (pos ",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 57386,
+      "size": 10,
+      "text": ")",
+      "type": "AnsiString"
+    }
+  ],
+  "substitution": {
+    "image_match": true,
+    "inverted_bytes": 121,
+    "ordinary_assembly_chunks": 1
+  }
+}

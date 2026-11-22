@@ -207,7 +207,7 @@ def main():
     added_inputs[native_inputs_script.relative_to(ROOT).as_posix()] = SHA(native_inputs_script.read_bytes())
     added_inputs[extension_file.relative_to(ROOT).as_posix()] = SHA(extension_bytes)
 
-    from operand_storage_install import extend_builder
+    from combined_source_install import extend_builder
 
     for name in ('d7_switch_install.py', 'd7_switch_link.py',
                  'd7_except_install.py', 'd7_except_link.py', 'd7_except_cfg.py',
@@ -218,7 +218,11 @@ def main():
                  'd7_except_near_finally.py', 'd7_except_near_install.py',
                  'd7_ctor_catch_link.py', 'd7_ctor_catch_install.py',
                  'd7_system_compile.py', 'd7_system_install.py',
-                 'operand_storage_fields.py', 'operand_storage_install.py'):
+                 'operand_storage_fields.py', 'operand_storage_install.py',
+                 'd7_regexpr_switch.py', 'd7_regexpr_switch_install.py',
+                 'd7_regexpr_first_set.py', 'd7_regexpr_first_set_install.py',
+                 'd7_regexpr_raise.py', 'd7_regexpr_raise_install.py',
+                 'typed_opaque_fields.py', 'typed_opaque_install.py', 'combined_source_install.py'):
         path = ROOT/'decomp/toolchain/c3'/name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
 

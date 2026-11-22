@@ -1,0 +1,44 @@
+{
+  "carriers": {
+    "fast-script-98ae": {
+      "candidates": [
+        {
+          "va": 5165612,
+          "native_upper": 5165640,
+          "size": 28,
+          "source": "pascal-glscene-texture-destroy-20261122/TextureHandleState.pas",
+          "incoming": true,
+          "symbol": "texturehandlestate.ttexturehandleview.destroyhandles",
+          "native_name": "OSWTexture.sub_004ED22C",
+          "owner": "TGLTexture",
+          "method": "DestroyHandles",
+          "stock": "texture"
+        },
+        {
+          "va": 5176600,
+          "native_upper": 5176616,
+          "size": 15,
+          "source": "pascal-glscene-texture-destroy-20261122/TextureHandleState.pas",
+          "incoming": true,
+          "symbol": "texturehandlestate.tmaterialhandleview.destroyhandles",
+          "native_name": "OSWTexture.sub_004EFD18",
+          "owner": "TGLMaterial",
+          "method": "DestroyHandles",
+          "stock": "texture"
+        },
+        {
+          "va": 5034244,
+          "native_upper": 5034268,
+          "size": 23,
+          "source": "pascal-glscene-texture-destroy-20261122/TextureHandleState.pas",
+          "incoming": true,
+          "symbol": "texturehandlestate.tscenematerialhandleview.destroyhandle",
+          "native_name": "OSWScene.sub_004CD104",
+          "owner": "TGLCustomSceneObject",
+          "method": "DestroyHandle",
+          "stock": "scene"
+        }
+      ]
+    }
+  }
+}

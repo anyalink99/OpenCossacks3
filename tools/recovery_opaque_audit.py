@@ -56,10 +56,14 @@ def dependencies(manifest, native, workers, validate):
             mask[off:off+n]=b'\1'*n
     sys.path.insert(0,str(ROOT/'decomp/experiments/fixed-map-bindings-127'))
     from mixed_data_image import emit_source_strings, opaque_reads
+    from functools import partial
     from operand_storage_fields import KEY as operand_fields, emit as emit_operands
+    from typed_opaque_fields import all_fields, emit as emit_typed
+
+    emit_source_fields = partial(emit_typed, emit_strings=emit_source_strings)
 
     def source_fields(chunk):
-        return [*chunk.get('source_strings', ()), *chunk.get(operand_fields, ())]
+        return [*all_fields(chunk), *chunk.get(operand_fields, ())]
 
     if validate:
         with tempfile.TemporaryDirectory(prefix='opaque-',dir=ROOT/'.local') as tmp:
@@ -76,7 +80,7 @@ def dependencies(manifest, native, workers, validate):
                 if built!=expected or sha(native[off:off+n])!=r['baseline_sha256']:
                     raise ValueError('Poison trace disagrees with static reads in '+r['source'])
                 if source_fields(r):
-                    produced=emit_operands(r,built,opaque_reads(src,r),emit_source_strings)
+                    produced=emit_operands(r,built,opaque_reads(src,r),emit_source_fields)
                     expected=bytearray(expected)
                     for item in source_fields(r):
                         i=item['offset'];j=i+item['size']

@@ -1,0 +1,149 @@
+{
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/decomp.py": "6b35d573ba86fc5eb9e084d960023c11eff530517b6972c0eaef049428822828",
+    "decomp/experiments/data-section-20261122/residual.tsv": "466b239076295b047b30efa1e3cce817c6e2ec7399cee43d17960c75bd32c238",
+    "decomp/experiments/delphi-dialogs-panel-data-20261122/cases.json": "3826be0e526f17bcc80d239b5ddcbab5a9ae4a4cbb3df247f63fa4a32cb83b63",
+    "decomp/experiments/delphi-dialogs-panel-data-20261122/physical.py": "7e89f03c7652c17b6e8a53dac3e28fbd1bf4057482d677746459d8deaad3db1d",
+    "decomp/experiments/delphi-dialogs-panel-data-20261122/verify.py": "78c235de478e658896b605eb4bf4eb524a90c5753c3ef7eb39496af62d09b50a",
+    "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/recovered/pascal-vcl-142/ExtCtrls.pas": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707"
+  },
+  "module": "delphi-dialogs-panel-data-20261122",
+  "physical_bytes": 64,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "poison": {
+    "distinct_file_intervals": [
+      [
+        5187696,
+        5187740
+      ],
+      [
+        5187740,
+        5187748
+      ],
+      [
+        5187748,
+        5187760
+      ]
+    ],
+    "mutation": "xor ff in each owned interval",
+    "poisoned_template_sha256": "df84897627dcd01e21550ff1dc824b559c9bbd228ee34ca7774c9503069d3675",
+    "restored_byte_count": 64,
+    "restored_template_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+    "retained_without_producers_sha256": "df84897627dcd01e21550ff1dc824b559c9bbd228ee34ca7774c9503069d3675"
+  },
+  "probe_source_sha256": "532a9c7971aba868ca685bdebdb0b63c18290d086a89ab1e9a2556fe98a2b5c7",
+  "tables": [
+    {
+      "compiled_map_symbol": "OrdinalTables.ModalResults",
+      "compiled_va": 4513088,
+      "interval": {
+        "baseline_sha256": "82afc664eab57f902c812cb9f0e8600d47055a00b94daf686ca6ec38ef31aa27",
+        "fallbacks": [],
+        "file_offset": 5187696,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 44,
+        "source": "asm/delphi_dialogs_panel_data_008f3670.asm",
+        "source_sha256": "11f6c68bda3adc78d407b17a9bd774db8b79f150169a42696527f029ee4d584c",
+        "va": 9385584
+      },
+      "member_names": [
+        "mrYes",
+        "mrNo",
+        "mrOk",
+        "mrCancel",
+        "mrAbort",
+        "mrRetry",
+        "mrIgnore",
+        "mrAll",
+        "mrNoToAll",
+        "mrYesToAll",
+        "0"
+      ],
+      "native_relocation": 4458863,
+      "source": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.ModalResults",
+      "values": [
+        6,
+        7,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        0
+      ]
+    },
+    {
+      "compiled_map_symbol": "OrdinalTables.BorderStyles",
+      "compiled_va": 4513132,
+      "interval": {
+        "baseline_sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188",
+        "fallbacks": [],
+        "file_offset": 5187740,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_dialogs_panel_data_008f369c.asm",
+        "source_sha256": "af0caba451d2df40906ca5a3ed1a9fac9b240f60837c21d30521786b6ce36169",
+        "va": 9385628
+      },
+      "member_names": [
+        "0",
+        "WS_BORDER"
+      ],
+      "native_relocation": 4474830,
+      "source": "decomp/recovered/pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TCustomPanel.BorderStyles",
+      "values": [
+        0,
+        8388608
+      ]
+    },
+    {
+      "compiled_map_symbol": "OrdinalTables.Alignments",
+      "compiled_va": 4513140,
+      "interval": {
+        "baseline_sha256": "be3e63ddb18e272dd8a8ba102772e6585e672d87230e0048635f47405926109f",
+        "fallbacks": [],
+        "file_offset": 5187748,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 12,
+        "source": "asm/delphi_dialogs_panel_data_008f36a4.asm",
+        "source_sha256": "f98f78cff83f407d8dfe63b7aa8844fd52940ba1a7d600b8f68b2bfc6e5ab09b",
+        "va": 9385636
+      },
+      "member_names": [
+        "DT_LEFT",
+        "DT_RIGHT",
+        "DT_CENTER"
+      ],
+      "native_relocation": 4475567,
+      "source": "decomp/recovered/pascal-vcl-142/ExtCtrls.pas",
+      "symbol": "ExtCtrls.TCustomPanel.Alignments",
+      "values": [
+        0,
+        2,
+        1
+      ]
+    }
+  ]
+}

@@ -15447,7 +15447,230 @@
       ],
       "source_operand_proof": "pascal-string-operand-storage-20261122",
       "source_sha256": "7a18b877fb67fc201fda249c79bcfa87ec97b71969d45810e20a07d012263c40",
+      "source_string_proof": "regex-error-literals-20261122",
       "source_strings": [
+        {
+          "offset": 41198,
+          "size": 18,
+          "text": "No errors",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41218,
+          "size": 38,
+          "text": "TRegExpr(comp): Null Argument",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41258,
+          "size": 39,
+          "text": "TRegExpr(comp): Regexp Too Big",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41298,
+          "size": 45,
+          "text": "TRegExpr(comp): ParseReg Too Many ()",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41346,
+          "size": 46,
+          "text": "TRegExpr(comp): ParseReg Unmatched ()",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41394,
+          "size": 45,
+          "text": "TRegExpr(comp): ParseReg Junk On End",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41442,
+          "size": 50,
+          "text": "TRegExpr(comp): *+ Operand Could Be Empty",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41494,
+          "size": 35,
+          "text": "TRegExpr(comp): Nested *?+",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41530,
+          "size": 38,
+          "text": "TRegExpr(comp): Bad Hex Digit",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41570,
+          "size": 41,
+          "text": "TRegExpr(comp): Invalid [] Range",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41614,
+          "size": 46,
+          "text": "TRegExpr(comp): Parse Atom Trailing \\",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41662,
+          "size": 45,
+          "text": "TRegExpr(comp): No Hex Code After \\x",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41710,
+          "size": 53,
+          "text": "TRegExpr(comp): Hex Code After \\x Is Too Big",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41766,
+          "size": 37,
+          "text": "TRegExpr(comp): Unmatched []",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41806,
+          "size": 37,
+          "text": "TRegExpr(comp): Internal Urp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41846,
+          "size": 45,
+          "text": "TRegExpr(comp): ?+*{ Follows Nothing",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41894,
+          "size": 35,
+          "text": "TRegExpr(comp): Trailing \\",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41930,
+          "size": 52,
+          "text": "TRegExpr(comp): RarseAtom Internal Disaster",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 41982,
+          "size": 48,
+          "text": "TRegExpr(comp): BRACES Argument Too Big",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42030,
+          "size": 57,
+          "text": "TRegExpr(comp): BRACE Min Param Greater then Max",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42090,
+          "size": 45,
+          "text": "TRegExpr(comp): Unclosed (?#Comment)",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42138,
+          "size": 178,
+          "text": "TRegExpr(comp): If you want take part in beta-testing BRACES '{min,max}' and non-greedy ops '*?', '+?', '??' for complex cases - remove '.' from {.$DEFINE ComplexBraces}",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42318,
+          "size": 45,
+          "text": "TRegExpr(comp): Urecognized Modifier",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42366,
+          "size": 97,
+          "text": "TRegExpr(comp): LinePairedSeparator must countain two different chars or no chars at all",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42466,
+          "size": 57,
+          "text": "TRegExpr(exec): RegRepeat Called Inappropriately",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42526,
+          "size": 52,
+          "text": "TRegExpr(exec): MatchPrim Memory Corruption",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42578,
+          "size": 53,
+          "text": "TRegExpr(exec): MatchPrim Corrupted Pointers",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42634,
+          "size": 57,
+          "text": "TRegExpr(exec): Not Assigned Expression Property",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42694,
+          "size": 42,
+          "text": "TRegExpr(exec): Corrupted Program",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42738,
+          "size": 50,
+          "text": "TRegExpr(exec): No Inpit String Specified",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42790,
+          "size": 54,
+          "text": "TRegExpr(exec): Offset Must Be Greater Then 0",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42846,
+          "size": 51,
+          "text": "TRegExpr(exec): ExecNext Without Exec[Pos]",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42898,
+          "size": 59,
+          "text": "TRegExpr(exec): GetInputString Without InputString",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 42958,
+          "size": 41,
+          "text": "TRegExpr(dump): Corrupted Opcode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43002,
+          "size": 44,
+          "text": "TRegExpr(exec): Loop stack Exceeded",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43046,
+          "size": 49,
+          "text": "TRegExpr(exec): Loop Without LoopEntry !",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43098,
+          "size": 22,
+          "text": "Unknown error",
+          "type": "AnsiString"
+        },
         {
           "offset": 44290,
           "size": 11,
@@ -15497,6 +15720,61 @@
           "type": "AnsiString"
         }
       ],
+      "source_typed_fields": [
+        {
+          "name": "All characters",
+          "offset": 56150,
+          "ranges": [
+            [
+              0,
+              256
+            ]
+          ],
+          "size": 32,
+          "type": "ByteCharSet"
+        },
+        {
+          "name": "ASCII digits",
+          "offset": 56182,
+          "ranges": [
+            [
+              48,
+              58
+            ]
+          ],
+          "size": 32,
+          "type": "ByteCharSet"
+        },
+        {
+          "name": "Characters except ASCII digits",
+          "offset": 56214,
+          "ranges": [
+            [
+              0,
+              48
+            ],
+            [
+              58,
+              256
+            ]
+          ],
+          "size": 32,
+          "type": "ByteCharSet"
+        },
+        {
+          "offset": 57370,
+          "size": 15,
+          "text": " (pos ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 57386,
+          "size": 10,
+          "text": ")",
+          "type": "AnsiString"
+        }
+      ],
+      "source_typed_proof": "regex-typed-data-20261122",
       "va": 4853762
     },
     {
@@ -58513,6 +58791,318 @@
       "source": "asm/initialized_data_008fce24.asm",
       "source_sha256": "be3d02bb4d3818a21251014327d226cf804ebe84c68e7b61e70537d8db6e6b5c",
       "va": 9424420
+    },
+    {
+      "baseline_sha256": "9c4917ceac7c486262904bf6efca6b4ea9e2aeea13279a34b7cc4406c3d06bcb",
+      "fallbacks": [],
+      "file_offset": 5187760,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 376,
+      "source": "asm/delphi_extctrls_color_table_008f36b0.asm",
+      "source_sha256": "f5952b633c6c83970c96c7a735dfbaf6303c3916ab1902c8f080b71c4de5d1a8",
+      "va": 9385648
+    },
+    {
+      "baseline_sha256": "b12749c9ceec35a67c05a67eecaebecd6c5a3d2b4393566d9714dd07704cf91c",
+      "fallbacks": [],
+      "file_offset": 5186316,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 84,
+      "source": "asm/delphi_managed_string_storage_008f310c.asm",
+      "source_sha256": "099fad48c918d8ff738467ee64b0c660f99312355a352eb25d2996fb29149965",
+      "va": 9384204
+    },
+    {
+      "baseline_sha256": "f231ee6e3d51f2fc8e1bc5037204f61a3b285035f624f72352b9bdefef2cbfc2",
+      "fallbacks": [],
+      "file_offset": 5186420,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 12,
+      "source": "asm/delphi_managed_string_storage_008f3174.asm",
+      "source_sha256": "e48cd570e6e69654177c682e887709c7c0e2d884350da6f468a2c85dbdca38d0",
+      "va": 9384308
+    },
+    {
+      "baseline_sha256": "62afe21408a3603c1f37f2e63efc5e39406f22c1294c1cffe662d244b6f4ee17",
+      "fallbacks": [],
+      "file_offset": 5188208,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_managed_string_storage_008f3870.asm",
+      "source_sha256": "07f98a047a1040afba75e92794196f0c625ab454c0e62093ceb3be3d20011f63",
+      "va": 9386096
+    },
+    {
+      "baseline_sha256": "eac2a74c4de80815a6f7e3f7816c6d6877e4c836b05aed22384def122588d733",
+      "fallbacks": [],
+      "file_offset": 5188216,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_managed_string_storage_008f3878.asm",
+      "source_sha256": "a5f3f656af43fedf4ba398709f558c37a3ca7ef06622ede874325b9538821194",
+      "va": 9386104
+    },
+    {
+      "baseline_sha256": "82afc664eab57f902c812cb9f0e8600d47055a00b94daf686ca6ec38ef31aa27",
+      "fallbacks": [],
+      "file_offset": 5187696,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 44,
+      "source": "asm/delphi_dialogs_panel_data_008f3670.asm",
+      "source_sha256": "11f6c68bda3adc78d407b17a9bd774db8b79f150169a42696527f029ee4d584c",
+      "va": 9385584
+    },
+    {
+      "baseline_sha256": "24b5d6e79d4d3dab7575da7f0beceafa9281c19295c6ce5ab31951db761ef188",
+      "fallbacks": [],
+      "file_offset": 5187740,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_dialogs_panel_data_008f369c.asm",
+      "source_sha256": "af0caba451d2df40906ca5a3ed1a9fac9b240f60837c21d30521786b6ce36169",
+      "va": 9385628
+    },
+    {
+      "baseline_sha256": "be3e63ddb18e272dd8a8ba102772e6585e672d87230e0048635f47405926109f",
+      "fallbacks": [],
+      "file_offset": 5187748,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 12,
+      "source": "asm/delphi_dialogs_panel_data_008f36a4.asm",
+      "source_sha256": "f98f78cff83f407d8dfe63b7aa8844fd52940ba1a7d600b8f68b2bfc6e5ab09b",
+      "va": 9385636
+    },
+    {
+      "baseline_sha256": "36e0b79fea7da6097611dbc6fe944069c7be280f1d293d89f5ed921424887668",
+      "fallbacks": [],
+      "file_offset": 5186504,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 28,
+      "source": "asm/delphi_vcl_ordinal_options_008f31c8.asm",
+      "source_sha256": "3e7680c11a02ca892b29695a3b9d1e7972a1d38448293514dda3e852ddfd72ec",
+      "va": 9384392
+    },
+    {
+      "baseline_sha256": "b1e8db10651143f3c1632e387f5917b7f2d11ceccceb98ea8306136352dfc821",
+      "fallbacks": [],
+      "file_offset": 5187296,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 64,
+      "source": "asm/delphi_vcl_ordinal_options_008f34e0.asm",
+      "source_sha256": "f95ef1ef24dcc785251a20145f9fea066cbedaf3728da36d69ab38e1e8cf4d0d",
+      "va": 9385184
+    },
+    {
+      "baseline_sha256": "a793829a02facc184584d96f9b5ab078907a0894a4588be70485afd1741001f1",
+      "fallbacks": [],
+      "file_offset": 5187364,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 12,
+      "source": "asm/delphi_vcl_ordinal_options_008f3524.asm",
+      "source_sha256": "3e2a8bc16ed570084cf7af709f368b75dc290d3d56e0aa4e3c33d41109b3378d",
+      "va": 9385252
+    },
+    {
+      "baseline_sha256": "ad5dc1478de06a4c2728ea528bd9361a4b945e92a414bf4d180cedaaeaa5f4cc",
+      "fallbacks": [],
+      "file_offset": 5187376,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 12,
+      "source": "asm/delphi_vcl_ordinal_options_008f3530.asm",
+      "source_sha256": "045d8c8d7222ce80e0f6e272e4dc239daa299a0f9939b851254eb006cab17f0b",
+      "va": 9385264
+    },
+    {
+      "baseline_sha256": "b54b1a339e9f1b672af88b397362d05c99e30d790835dbfd74fc9117a6de76d3",
+      "fallbacks": [],
+      "file_offset": 5187388,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_vcl_ordinal_options_008f353c.asm",
+      "source_sha256": "28b1a47f9595d598d0265ec795973fc2738e96b7648bdf72dcbd5f1c801f8945",
+      "va": 9385276
+    },
+    {
+      "baseline_sha256": "fb8963807614fddb1243cf796158dc450348270b19a41aa8dd52b797b2dda499",
+      "fallbacks": [],
+      "file_offset": 5187424,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 88,
+      "source": "asm/delphi_vcl_ordinal_options_008f3560.asm",
+      "source_sha256": "69c27ffd59751dcbbcd5508708dd6e52cc328357f9be95847154be4525427485",
+      "va": 9385312
+    },
+    {
+      "baseline_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "fallbacks": [],
+      "file_offset": 5187512,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 4,
+      "source": "asm/delphi_vcl_ordinal_options_008f35b8.asm",
+      "source_sha256": "8d5be84f0df70266870cfcc71470039d80c164d592a6a78645e40006db6f8870",
+      "va": 9385400
+    },
+    {
+      "baseline_sha256": "d4a3c48b54dbf9d8b86394dcc59d4f7ff5e9d2293a391a23d1f53322be53bfd6",
+      "fallbacks": [],
+      "file_offset": 5187516,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 52,
+      "source": "asm/delphi_vcl_ordinal_options_008f35bc.asm",
+      "source_sha256": "51d4ab8272e91031ecc82dae53a3bf2eaaf9ac162e12a18fe0ad798cf659763f",
+      "va": 9385404
+    },
+    {
+      "baseline_sha256": "0be3ea7b6635ca40d5c587b9ad4c27cee2812c03cfc7d94e57434a76051164a6",
+      "fallbacks": [],
+      "file_offset": 5187588,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 20,
+      "source": "asm/delphi_vcl_ordinal_options_008f3604.asm",
+      "source_sha256": "6f913d36064fa1264496aec84416c7a9f137f033151b93dd83e75d9f2c48c633",
+      "va": 9385476
+    },
+    {
+      "baseline_sha256": "3871debeb761105881f03cb15016744820fc7cdd6f30bb5348817d0df01d654c",
+      "fallbacks": [],
+      "file_offset": 5188600,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_vcl_ordinal_options_008f39f8.asm",
+      "source_sha256": "6bc5c5eded0b5fdb40442b1774fbcd61cac3f3acd2e9f1f17b30e56224d78cc3",
+      "va": 9386488
+    },
+    {
+      "baseline_sha256": "a35ffc7906347f2497cb66ab04abf16fb27d3f81a85f9ab9e556adda77b64b3e",
+      "fallbacks": [],
+      "file_offset": 5188608,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_vcl_ordinal_options_008f3a00.asm",
+      "source_sha256": "0390122891fd9f029a0a8c4fa5c3d11d372a63f2f040bfb6bcde7bdd0d71dc49",
+      "va": 9386496
+    },
+    {
+      "baseline_sha256": "a35ffc7906347f2497cb66ab04abf16fb27d3f81a85f9ab9e556adda77b64b3e",
+      "fallbacks": [],
+      "file_offset": 5188616,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_vcl_ordinal_options_008f3a08.asm",
+      "source_sha256": "64d91f79ca158d28c31187809390d4c72baad35e21a59ba9e687de2cf62d23ac",
+      "va": 9386504
+    },
+    {
+      "baseline_sha256": "763cb06a4315ce67ad6ee034881011a548eedb0305b72fa0196cc012b4b834e0",
+      "fallbacks": [],
+      "file_offset": 5188624,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_vcl_ordinal_options_008f3a10.asm",
+      "source_sha256": "dd5be5afabf0ce71b5f9ac01113112f8784a0f317815a9de129a40080b73d8c4",
+      "va": 9386512
+    },
+    {
+      "baseline_sha256": "f976b84a6792a2ba0959787a04b09482a1b8c68d44c7aefe7751b1b66629e0dd",
+      "fallbacks": [],
+      "file_offset": 5188632,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 8,
+      "source": "asm/delphi_vcl_ordinal_options_008f3a18.asm",
+      "source_sha256": "d57283b19d3f86a665230e2b08f951d810279975274dcc615638af9b7721b874",
+      "va": 9386520
+    },
+    {
+      "baseline_sha256": "88a785e43f0814338c5cb47bde7de708c7172eabad671e4511199c78a3b4daa1",
+      "fallbacks": [],
+      "file_offset": 5188644,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 12,
+      "source": "asm/delphi_vcl_ordinal_options_008f3a24.asm",
+      "source_sha256": "a2e40b0c26f1866c52e0446709ea624a0b201ee84f0ebe8a85e68738a4f0269b",
+      "va": 9386532
+    },
+    {
+      "baseline_sha256": "8bcb7cb85b6eb1c76a7701098873122a214f481a43e0c8db2882757fe1e7afe2",
+      "fallbacks": [],
+      "file_offset": 5188656,
+      "instructions": 0,
+      "opaque_instruction_bytes": 0,
+      "reassembled_bytes": 0,
+      "reassembled_instructions": 0,
+      "size": 20,
+      "source": "asm/delphi_vcl_ordinal_options_008f3a30.asm",
+      "source_sha256": "84cbbf43458456e22cb058c9153375b3adc66878e2ca911497f08167c0c43423",
+      "va": 9386544
     }
   ],
   "claim": "Mixed assembly/binary reconstruction; NOT recovered standalone Delphi sources",

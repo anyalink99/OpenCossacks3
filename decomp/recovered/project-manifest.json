@@ -1,9 +1,9 @@
 {
   "base": {
     "path": "project-manifest/base.json",
-    "sha256": "41686939b6656eae3d666d256e34fd3f5147c90fe0f34a038ab9941efeddff13"
+    "sha256": "d45db1c76fc293cc263fc0bacb06e4d749735eb1103e9ac2df0667a830ccc44c"
   },
-  "expanded_sha256": "08c66c0049beee898d4f9b1f84a4e1cfe5bdb0d72e7c3b7f02760f75f3bd1c6d",
+  "expanded_sha256": "1fead94c6aa19f612092252b635a6a0bda8b395ed9a3ed5dd498f0e74729b300",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -24,7 +24,7 @@
     },
     {
       "path": "project-manifest/layers/0003-pascal-stock-rtl.json",
-      "sha256": "5c4569aefcf02080361f4a744c9ef64561beeda5305732c727cea715c9a18f9f"
+      "sha256": "f5c60b9649a52ce4d2b8b3990fafb9e8e5bf32ce4ffafaa876423cb24cd6ea1a"
     },
     {
       "path": "project-manifest/layers/0004-pascal-primitives-compound.json",
@@ -3883,28 +3883,148 @@
       "sha256": "a318a377ea8f51f509d78c1b763531df340aa48dab1a729621260fcdba109ef6"
     },
     {
-      "path": "project-manifest/layers/0968-pascal-stock-variant-operators.json",
-      "sha256": "f20bb9040964ec80f57d33e1d72e4621c93bd237d2cd3ad10e70dc83d4510da7"
+      "path": "project-manifest/layers/0968-pascal-glscene-behaviours-156.json",
+      "sha256": "37db9c2845e277062b71e289a8e0e291ed7b2fe710a5cb9a532ab68a9bdcbf23"
     },
     {
-      "path": "project-manifest/layers/0969-pascal-glscene-native-collections.json",
-      "sha256": "7447b986be343ab8b1bc1d7ae989a9602cc35572f457c27a57a1aedda5d6e9ea"
+      "path": "project-manifest/layers/0969-pascal-fast-script-98ac.json",
+      "sha256": "6e7275409c369e6a0d4f9bafd015ef0d482ffef33d6a70c2aa4038cb64d31d0c"
     },
     {
-      "path": "project-manifest/layers/0970-pascal-stock-variant-operators.json",
-      "sha256": "408ccf26c520ac5f86fdb09cfe3be38b1ebf78286586050027cf3ba83c801468"
+      "path": "project-manifest/layers/0970-pascal-fast-lens-137.json",
+      "sha256": "6dd06a801a16f4b9ca1e3b7b6eb6c6210132e19fec99d8504c06e971843488df"
     },
     {
-      "path": "project-manifest/layers/0971-pascal-stock-variant-operators.json",
-      "sha256": "b599a3d388a77ca49cda78ec7ba2c8afc41b6b63c105e5cfc93329120d8078d1"
+      "path": "project-manifest/layers/0971-pascal-glscene-effects-153.json",
+      "sha256": "3a99da19eb0fe834f8bec493906215a82eacb4d0c5c97247145a0b85bc9a33c6"
     },
     {
-      "path": "project-manifest/layers/0972-pascal-stock-variant-operators.json",
-      "sha256": "5db1e803d5493fc6d910c3899f8529603efe4727ceab2cc061ee68e33bef71bc"
+      "path": "project-manifest/layers/0972-pascal-fast-script-98ac.json",
+      "sha256": "2f9e5685e0193d325d419dabd3e4ce482ff96a9517a1e221cd76334f6c07b025"
     },
     {
-      "path": "project-manifest/layers/0973-pascal-stock-variant-operators.json",
-      "sha256": "93787a318c737e47e424b69c548f85534e294f0c182469420c7788400c5d5820"
+      "path": "project-manifest/layers/0973-pascal-glscene-scene_1000714-GLScene.json",
+      "sha256": "a951ec72617701bc97797e0128eae045341cda27ba17b465e7eebbc322775894"
+    },
+    {
+      "path": "project-manifest/layers/0974-pascal-glscene-scene_091-GLScene.json",
+      "sha256": "1ed443191c9fa69898ba25a0166df18c29d1c24dd0d604177fcaf2be3758f6f2"
+    },
+    {
+      "path": "project-manifest/layers/0975-pascal-glscene-effects-153.json",
+      "sha256": "2b5f9d8dea2aa2d30c4faaf0b04216949a41e85b83b015048d0c25e893a34a67"
+    },
+    {
+      "path": "project-manifest/layers/0976-pascal-fast-lens-137.json",
+      "sha256": "2c7ee13aa0bcfc8b4b5d704d672aa891505eb2876c2da9a1368332b5f3661f53"
+    },
+    {
+      "path": "project-manifest/layers/0977-pascal-glscene-effects-153.json",
+      "sha256": "1850401a6e744b1207375b1de772bbc9c73f6092f43a4c5b62ab6478c2d91b77"
+    },
+    {
+      "path": "project-manifest/layers/0978-pascal-glscene-effects-153.json",
+      "sha256": "365a43f4b106093732fc31e126741e94da2255990dda9df646f0bd6197faa3f1"
+    },
+    {
+      "path": "project-manifest/layers/0979-pascal-glscene-behaviours-156.json",
+      "sha256": "45d61545898cb7dd4c786b71a1315fd4d8f85a424ea300a3e4572d84da31c50b"
+    },
+    {
+      "path": "project-manifest/layers/0980-pascal-glscene-imposter-sampling-20261122.json",
+      "sha256": "602406ca265277b1ca4944b7408f2d09e1c03215e1d8ebe892ceae09ed8e90c4"
+    },
+    {
+      "path": "project-manifest/layers/0981-pascal-glscene-material-textureex-20261122.json",
+      "sha256": "4d615e7497902fa149938b9063cd371d16ce85eede37da560a250008df63f770"
+    },
+    {
+      "path": "project-manifest/layers/0982-pascal-glscene-texture-loaded-20261122.json",
+      "sha256": "ceae04993ce3aff4bcd41d45e4d090a37e38f4f3439a0fe8bba6e4348b104fbe"
+    },
+    {
+      "path": "project-manifest/layers/0983-pascal-glscene-texture-destroy-20261122.json",
+      "sha256": "f61cdde7461d1d38ab1cfcec6681003d74cae5f363d7d333730ff2582d65a8f3"
+    },
+    {
+      "path": "project-manifest/layers/0984-pascal-glscene-imposter-size-20261122.json",
+      "sha256": "c5214ec24bbc0a9f1d3a7ec0b1bc05e66e7c3a713e191c5c8edb77db5d327e2b"
+    },
+    {
+      "path": "project-manifest/layers/0985-pascal-glscene-clearbuffers-20261122.json",
+      "sha256": "05599c739b40d108246547be6c612c63be4365b7ff6b8888aced933552e26907"
+    },
+    {
+      "path": "project-manifest/layers/0986-pascal-glscene-imposter-registry-20261122.json",
+      "sha256": "a6573aca34882ff72f3eb88877fdd792db93c92163f942c6728ec6ae89aa1d3f"
+    },
+    {
+      "path": "project-manifest/layers/0987-pascal-glscene-image-save-20261122.json",
+      "sha256": "2a1857286db36b85c87e98cf261bd40cb7ce9331db3c749f6919ff0e17e12094"
+    },
+    {
+      "path": "project-manifest/layers/0988-pascal-glscene-corona-tangent-20261122.json",
+      "sha256": "814d609895bfd82ecf874f785bfa7c90e0a2d47f138d0fb9e81f2c0f5febf453"
+    },
+    {
+      "path": "project-manifest/layers/0989-pascal-fast-script-98ac.json",
+      "sha256": "78bfc82cc0741ed78cf21f5ea6eb0504d6703e50fbab0dc7600e60c6cbe3e276"
+    },
+    {
+      "path": "project-manifest/layers/0990-pascal-fast-script-98ac.json",
+      "sha256": "bee972fbcffb0c657b492ad550895b19505e5112558fa1021a5a1b2ae7ce622b"
+    },
+    {
+      "path": "project-manifest/layers/0991-pascal-fast-script-98ac.json",
+      "sha256": "9985ad167374456cf2dcee6e0add22e4692c3c6393213a5bf0d8c7a31efb5086"
+    },
+    {
+      "path": "project-manifest/layers/0992-pascal-rtl-variant-null.json",
+      "sha256": "3a1e6a05910de0f4b5ec1f135867c3078e600b004400a4f39012eb32670412d1"
+    },
+    {
+      "path": "project-manifest/layers/0993-pascal-fast-script-98af.json",
+      "sha256": "d0c9ad905bced3ac5db6c974eaf8c185037a4888b7764cfb5e9bcf688e1990f5"
+    },
+    {
+      "path": "project-manifest/layers/0994-pascal-system-file-allocator.json",
+      "sha256": "35903914b8ae2e2dcd0ff8cabfd8a4d91c7e0d912930ea62aeb94e1e5c6010cb"
+    },
+    {
+      "path": "project-manifest/layers/0995-pascal-fast-script-98aa.json",
+      "sha256": "155a69a049b31a612a5fde8cf866eadcb52a339171f28e0cf14b4043fdb9ab0e"
+    },
+    {
+      "path": "project-manifest/layers/0996-pascal-system-allocator-cleanup-profile.json",
+      "sha256": "5b12c7446116f4071546ff75341cbddea20ce1e794622c48397a8d96d9c09e4b"
+    },
+    {
+      "path": "project-manifest/layers/0997-pascal-system-file-allocator.json",
+      "sha256": "445e77a7c47cc3535ffd1d596f8e9bbc40869890f6aa306f01bd6d5d68430db7"
+    },
+    {
+      "path": "project-manifest/layers/0998-pascal-regex-execution.json",
+      "sha256": "6aa85183b95334315beaae12c597ecd1c3c71621873073cff027a39b10d73a9f"
+    },
+    {
+      "path": "project-manifest/layers/0999-pascal-regex-error-dispatch.json",
+      "sha256": "3d745e165b93530b55ad9627460a8809f9f3ead57cfa7a380278c30c63f4d04a"
+    },
+    {
+      "path": "project-manifest/layers/1000-pascal-regex.json",
+      "sha256": "77c14c21c3a82236d1b3907e46b0573b6f6ec9575985df8c55a4890998df8472"
+    },
+    {
+      "path": "project-manifest/layers/1001-pascal-regex.json",
+      "sha256": "4a53fd8f649a5427c6e30fc0e3f6765cd98d924d58585ccc4107bccca5b91447"
+    },
+    {
+      "path": "project-manifest/layers/1002-pascal-regex-first-set.json",
+      "sha256": "115337cb471d7f91d3946ef6452f710545f3374a38bf9692d37ed98c92d218c5"
+    },
+    {
+      "path": "project-manifest/layers/1003-pascal-regex.json",
+      "sha256": "702e99345d594bb1926fe12927ebbf4f731be8519ffec256f870897f187f311f"
     }
   ]
 }
