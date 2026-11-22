@@ -542,6 +542,7 @@
     "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json": "decomp/experiments/synedit-shift-tab-and-delete-20261121/verify.py",
     "decomp/experiments/synedit-source-methods-20261118/proof.json": "decomp/experiments/synedit-source-methods-20261118/verify.py",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json": "decomp/experiments/synedit-stream-dispatch-off-index-20261119/verify.py",
+    "decomp/experiments/synedit-tnt-counter-finalization-20261122/proof.json": "decomp/experiments/synedit-tnt-counter-finalization-20261122/verify.py",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json": "decomp/experiments/synedit-virtual-drawers-and-events-20261120/verify.py",
     "decomp/experiments/synedit-width-one-tabs-20261121/proof.json": "decomp/experiments/synedit-width-one-tabs-20261121/verify.py",
     "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json": "decomp/experiments/synedit-word-motion-and-paint-20261120/verify.py",
@@ -1351,6 +1352,7 @@
     "decomp/experiments/synedit-shift-tab-and-delete-20261121/proof.json",
     "decomp/experiments/synedit-source-methods-20261118/proof.json",
     "decomp/experiments/synedit-stream-dispatch-off-index-20261119/proof.json",
+    "decomp/experiments/synedit-tnt-counter-finalization-20261122/proof.json",
     "decomp/experiments/synedit-virtual-drawers-and-events-20261120/proof.json",
     "decomp/experiments/synedit-width-one-tabs-20261121/proof.json",
     "decomp/experiments/synedit-word-motion-and-paint-20261120/proof.json",
@@ -252408,6 +252410,25 @@
       "va": 9163112
     },
     {
+      "indexed_ranges": [
+        [
+          9163144,
+          9163190
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-tnt-counter-finalization-20261122/proof.json",
+        "recovered/project.json:set961"
+      ],
+      "ranges": [
+        [
+          9163144,
+          9163190
+        ]
+      ],
+      "va": 9163144
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/combined-main-20261122/proof.json",
@@ -254335,6 +254356,25 @@
         ]
       ],
       "va": 9176272
+    },
+    {
+      "indexed_ranges": [
+        [
+          9176320,
+          9176366
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-tnt-counter-finalization-20261122/proof.json",
+        "recovered/project.json:set962"
+      ],
+      "ranges": [
+        [
+          9176320,
+          9176366
+        ]
+      ],
+      "va": 9176320
     },
     {
       "indexed_ranges": [],
@@ -257288,6 +257328,25 @@
         ]
       ],
       "va": 9267856
+    },
+    {
+      "indexed_ranges": [
+        [
+          9267896,
+          9267942
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-tnt-counter-finalization-20261122/proof.json",
+        "recovered/project.json:set963"
+      ],
+      "ranges": [
+        [
+          9267896,
+          9267942
+        ]
+      ],
+      "va": 9267896
     },
     {
       "indexed_ranges": [],
@@ -265790,11 +265849,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.1001074982534,
-    "full_proved_bytes": 1537032,
-    "indexed_bytes": 1321794,
+    "byte_percentage": 44.10471170649974,
+    "full_proved_bytes": 1537170,
+    "indexed_bytes": 1321932,
     "outside_index_bytes": 215238,
-    "unique_bodies": 14386,
-    "unique_indexed_bodies": 12493
+    "unique_bodies": 14389,
+    "unique_indexed_bodies": 12496
   }
 }
