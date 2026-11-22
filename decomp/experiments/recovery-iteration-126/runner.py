@@ -50,8 +50,10 @@ def compare_checkpoint_inputs(previous, current):
 legacy.old.compare = compare_checkpoint_inputs
 SCRIPT = HERE.relative_to(ROOT).as_posix() + '/runner.py'
 process.SCRIPT = legacy.old.SCRIPT = SCRIPT
-EARLY = ('tools/test_native_catalog_cli.py',
-         'decomp/experiments/validation-catalog-growth-125/test_catalog_growth.py',
+OLD_CATALOG_TEST = 'decomp/experiments/validation-catalog-growth-125/test_catalog_growth.py'
+CATALOG_HISTORY = (SYSUTILS_TRANSITION / 'test_catalog_history.py').relative_to(ROOT).as_posix()
+legacy.TESTS = tuple(CATALOG_HISTORY if test == OLD_CATALOG_TEST else test for test in legacy.TESTS)
+EARLY = ('tools/test_native_catalog_cli.py', CATALOG_HISTORY,
          'decomp/experiments/action-family-acceptance-20261118/test_serialization.py',
          'decomp/experiments/fixed-map-bindings-127/test_map_binding.py')
 TEST_SYSUTILS_TRANSITION = (SYSUTILS_TRANSITION / 'test_transition.py').relative_to(ROOT).as_posix()
