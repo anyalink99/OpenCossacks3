@@ -87,7 +87,27 @@ def inspect_project(repo, base, project):
     return additions, fresh
 
 
-def inspect_ledger(repo, base, ledger, fresh):
+def installed_labels(project, additions):
+    """Ledger proof-source labels of the layers this candidate appends (set0 is project['pascal'])."""
+    first = len(project['pascal_layers']) - len(additions) + 1
+    return frozenset(f'recovered/project.json:set{first + i}' for i in range(len(additions)))
+
+
+def reused_entry(before, after, labels):
+    """An accepted entry may only gain proof sources naming newly appended installed layers.
+
+    This installs an already accepted body without new credit: its VA, ranges and
+    indexed ranges stay identical and no earlier proof source is dropped.
+    """
+    if not labels or after is None or {k: v for k, v in after.items() if k != 'proof_sources'} != \
+            {k: v for k, v in before.items() if k != 'proof_sources'}:
+        return False
+    old, new = before['proof_sources'], after['proof_sources']
+    added = set(new) - set(old)
+    return set(old) <= set(new) and bool(added) and added <= labels and new == sorted(new)
+
+
+def inspect_ledger(repo, base, ledger, fresh, labels=frozenset()):
     old = repo.json_at(base, 'recovery/accepted.json')
     if any(ledger[key] != old[key] for key in ('binary_sha256', 'index_sha256', 'denominator')):
         raise Refusal('native_inputs_changed', 'Native image, index or denominator differs from accepted base')
@@ -100,7 +120,7 @@ def inspect_ledger(repo, base, ledger, fresh):
     if len(current) != len(ledger['functions']):
         raise Refusal('ledger_overlap', 'Duplicate accepted VA')
     for f in old['functions']:
-        if current.get(f['va']) != f:
+        if current.get(f['va']) != f and not reused_entry(f, current.get(f['va']), labels):
             raise Refusal('ledger_prefix_changed', f'Accepted ledger entry {f["va"]:08X} changed')
     intervals = sorted((lo, hi, f['va']) for f in ledger['functions'] for lo, hi in f['ranges'])
     for index, (lo, hi, va) in enumerate(intervals):
@@ -121,7 +141,7 @@ def preflight(repo, base):
     project = json.loads((repo.root / 'decomp/recovered/project.json').read_bytes())
     ledger = json.loads((repo.root / 'recovery/accepted.json').read_bytes())
     additions, fresh = inspect_project(repo, base, project)
-    prior = inspect_ledger(repo, base, ledger, fresh)
+    prior = inspect_ledger(repo, base, ledger, fresh, installed_labels(project, additions))
     return {'base': base, 'new_layers': len(additions), 'new_installed_bodies': len(fresh),
             'old_ledger_bodies_preserved': prior, 'passed': True}
 

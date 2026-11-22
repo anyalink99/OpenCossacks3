@@ -1,0 +1,1 @@
+unit PilotBody007D95A0; interface type PObj=^TObj; TObj=packed record Pad:array[0..7] of Byte; Value:Integer; Pad2:array[0..7] of Byte; Divisor:Word; end; function sub_007D95A0(Self:PObj):Integer; implementation function sub_007D95A0(Self:PObj):Integer; begin Result := Self^.Value div Self^.Divisor; end; end.
