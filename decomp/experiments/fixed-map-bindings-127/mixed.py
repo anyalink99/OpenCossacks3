@@ -36,18 +36,26 @@ def synedit_artifact(compile):
     return fresh
 
 
+def compile_with_verified_layout(project, settings, compile_project, compile_fresh):
+    source_globals = _carrier.__globals__
+    carrier = FunctionType(_carrier.__code__, dict(source_globals, SCOPED_CARRIERS=SCOPED_CARRIERS))
+    return carrier(project, settings, compile_project, synedit_artifact(compile_fresh))
+
+
 @contextmanager
 def baseline_compilers(enabled=True):
-    original = legacy.compile_pascal
+    import install
+    original = install.compile_layer
     if enabled:
-        legacy.compile_pascal = synedit_artifact(original)
+        install.compile_layer = FunctionType(compile_with_verified_layout.__code__, dict(
+            globals(), _carrier=original, SCOPED_CARRIERS=original.__globals__['SCOPED_CARRIERS']))
     try:
         yield
     finally:
-        legacy.compile_pascal = original
+        install.compile_layer = original
 
 
-def proof_compiler(default):
+def proof_compiler(default, *, exact=True):
     # These proofs expose only their declared VCL units. Resolving siblings
     # from a populated checkout can silently select different Delphi units.
     scoped = FunctionType(compile_declared_sources.__code__, {
@@ -58,18 +66,20 @@ def proof_compiler(default):
     })
 
     def compile(project, settings):
-        return scoped(project, settings, default, legacy.compile_pascal)
+        fresh = synedit_artifact(legacy.compile_pascal) if exact else legacy.compile_pascal
+        return scoped(project, settings, default, fresh)
     return compile
 
 
 def main(args=None, *, legacy_without_owner=False):
     from d7_system_install import extend_builder
 
-    compile = proof_compiler(legacy.compile_pascal)
-    builder = extend_builder(build_function(compile, legacy_without_owner=legacy_without_owner), compile)
-    run = FunctionType(legacy.main.__code__, dict(vars(legacy), build_project=builder),
-                       argdefs=legacy.main.__defaults__)
-    with baseline_compilers('--allow-changes' not in (sys.argv[1:] if args is None else args)):
+    exact = '--allow-changes' not in (sys.argv[1:] if args is None else args)
+    with baseline_compilers(exact):
+        compile = proof_compiler(legacy.compile_pascal, exact=exact)
+        builder = extend_builder(build_function(compile, legacy_without_owner=legacy_without_owner), compile)
+        run = FunctionType(legacy.main.__code__, dict(vars(legacy), build_project=builder),
+                           argdefs=legacy.main.__defaults__)
         return run(args)
 
 
