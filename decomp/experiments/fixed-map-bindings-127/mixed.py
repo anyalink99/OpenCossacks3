@@ -9,15 +9,28 @@ from carrier_sources import compile_layer as compile_declared_sources
 from map_binding import MapBindings
 
 
+SYNEDIT_CARRIERS = {('pascal-synedit78', 'SynProbe.dpr'), ('pascal-synedit79', 'SynLocaleProbe.dpr'),
+                    ('pascal-synfind', 'SynLocaleProbe.dpr')}
+
+
+def needs_synedit_scope(settings):
+    return ((settings.get('source_directory'), settings.get('entry_point')) in SYNEDIT_CARRIERS
+            and (settings.get('module', '').startswith('delphi-')
+                 or settings.get('module') == 'synedit79-restored-20261120'))
+
+
 def synedit_artifact(compile):
     """Select the pinned link layout when DCC emits either of two layouts."""
     def fresh(project, settings):
         directory = settings.get('source_directory')
         entry = settings.get('entry_point')
-        if directory not in {'pascal-synedit78', 'pascal-synedit79', 'pascal-synfind'}:
+        if not needs_synedit_scope(settings):
             return compile(project, settings)
+        # These two proof formats pin the contiguous unlinked body at the MAP
+        # address. Other formats own split bodies or compiler-generated entries.
         rows = [r for r in settings['functions'] if r.get('map_symbol')
-                and r.get('link_proof', {}).get('compiled_sha256')]
+                and r.get('link_proof', {}).get('compiled_sha256') and
+                r['link_proof'].get('cfg_profile') in (None, 'd7-guarded-switch-multiframe-v1')]
         if not rows:
             return compile(project, settings)
         path = project/directory/'build'/Path(entry).with_suffix('.map')
@@ -58,15 +71,21 @@ def baseline_compilers(enabled=True):
 def proof_compiler(default, *, exact=True):
     # These proofs expose only their declared VCL units. Resolving siblings
     # from a populated checkout can silently select different Delphi units.
-    scoped = FunctionType(compile_declared_sources.__code__, {
-        **compile_declared_sources.__globals__, 'SCOPED_CARRIERS': {
-            ('pascal-vcl-nxt', 'VCLWindowGraphicsProbe.dpr'),
-            ('pascal-synfind', 'SynLocaleProbe.dpr'),
-        },
-    })
+    declared_modules = {
+        'delphi-listbox-hint-clipboard-20261121-01',
+        'delphi-list-stream-and-window-hooks-20261121-01',
+        'delphi-vector-lists-and-win32-queries-20261121-01',
+        'delphi-vector-reader-and-null-predicate-20261121-01',
+    }
+    fresh = synedit_artifact(legacy.compile_pascal) if exact else legacy.compile_pascal
 
     def compile(project, settings):
-        fresh = synedit_artifact(legacy.compile_pascal) if exact else legacy.compile_pascal
+        if settings.get('module') not in declared_modules and not needs_synedit_scope(settings):
+            return default(project, settings)
+        scoped = FunctionType(compile_declared_sources.__code__, {
+            **compile_declared_sources.__globals__,
+            'SCOPED_CARRIERS': {(settings['source_directory'], settings['entry_point'])},
+        })
         return scoped(project, settings, default, fresh)
     return compile
 
