@@ -26,19 +26,22 @@ def synedit_artifact(compile):
         entry = settings.get('entry_point')
         if not needs_synedit_scope(settings):
             return compile(project, settings)
-        # These two proof formats pin the contiguous unlinked body at the MAP
-        # address. Other formats own split bodies or compiler-generated entries.
+        from d7_unit_lifecycle import PROFILE as lifecycle_profile, resolve_layer
+        # Lifecycle finalizers are addressed by the Delphi startup table.
+        # Their MAP name points to the initializer, not always to the body.
         rows = [r for r in settings['functions'] if r.get('map_symbol')
                 and r.get('link_proof', {}).get('compiled_sha256') and
-                r['link_proof'].get('cfg_profile') in (None, 'd7-guarded-switch-multiframe-v1')]
+                r['link_proof'].get('cfg_profile') in (None, 'd7-guarded-switch-multiframe-v1', lifecycle_profile)]
         if not rows:
             return compile(project, settings)
+        lifecycle = [r for r in rows if r['link_proof'].get('cfg_profile') == lifecycle_profile]
         path = project/directory/'build'/Path(entry).with_suffix('.map')
         for _ in range(5):
             image = compile(project, settings)
             bindings = MapBindings(path.read_text(), image)
             try:
-                addresses = [bindings.resolve(r) for r in rows]
+                locations = resolve_layer(bindings,image,lifecycle) if lifecycle else {}
+                addresses = [locations[r['va']] if r['va'] in locations else bindings.resolve(r) for r in rows]
             except ValueError:
                 continue
             if all(legacy.digest(image.get_data(at-image.OPTIONAL_HEADER.ImageBase, r['size']))

@@ -14,6 +14,30 @@ from map_entries_indexed import map_entries as indexed_entries
 
 
 class MapBindingTests(unittest.TestCase):
+    def test_synedit_finalizer_retries_layout_and_requires_exact_body(self):
+        from d7_unit_lifecycle import PROFILE
+        from mixed import synedit_artifact
+        directory='pascal-synedit79'
+        proof=dict(cfg_profile=PROFILE,compiled_sha256=legacy.digest(b'F'),compiled_va=32,
+                   compiled_initializer=16,compiled_finalizer=32,compiled_unit_index=0,unit_role='finalization')
+        settings=dict(module='delphi-unit-lifecycle-fixture',source_directory=directory,entry_point='SynLocaleProbe.dpr',
+                      functions=[dict(va=100,size=1,map_symbol='SynEdit.SynEdit',link_proof=proof)])
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            folder=root/directory/'build'
+            folder.mkdir(parents=True)
+            (folder/'SynLocaleProbe.map').write_text('fixture')
+            def image(raw):
+                return SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0),
+                                       get_data=lambda at,size: raw if at==32 and size==1 else b'')
+            from unittest.mock import Mock
+            compile=Mock(side_effect=[image(b'F'),image(b'?'),image(b'F')])
+            tables=[(0,[(16,33)]),(0,[(16,32)]),(0,[(16,32)])]
+            with patch('mixed.MapBindings') as bindings, patch('d7_unit_lifecycle.select_table',side_effect=tables):
+                bindings.return_value.resolve.return_value=16
+                self.assertEqual(synedit_artifact(compile)(root,settings).get_data(32,1),b'F')
+            self.assertEqual(compile.call_count,3)
+
     def setUp(self):
         rows = [
             ('Windows._CreateWindowEx', 0x100, 1),
