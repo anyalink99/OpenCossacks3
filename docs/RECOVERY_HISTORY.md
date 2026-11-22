@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Объединены локальные партии по 36 claims RegExpr, GLScene и Delphi. Прирост установленного исходного покрытия составил 13 423 уникальных байта. [Пакет и маршрут проверки](../decomp/experiments/combined-publication-20261122/README.md).
+
 22 ноября 2026. Из проверенных Pascal-значений порождаются 42 строковых операнда PsAPI и SynEdit, 942 уникальных байта данных. [Доказательства](../decomp/experiments/pascal-string-operand-storage-20261122/README.md).
 
 22 ноября 2026. Подключены 547 байт из штатного Delphi 7 PsAPI, включая загрузчик, обёртку `GetProcessMemoryInfo` и пару стартовых слотов. [Доказательства](../decomp/experiments/delphi-psapi-20261122/README.md).

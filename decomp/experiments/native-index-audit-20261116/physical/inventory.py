@@ -54,7 +54,8 @@ def load_storage_adapter(experiment, read):
 
 def storage_adapters(manifest, read):
     extensions = {name: load_storage_adapter(name, read)
-                  for name in ('synedit-command-name-storage-20261122', 'library-ansi-storage-20261122')
+                  for name in ('synedit-command-name-storage-20261122', 'library-ansi-storage-20261122',
+                               'regex-error-literals-20261122')
                   if any(row.get('source_string_proof') == name for row in manifest['chunks'])}
     for suffix, experiment in (('_hdr_glsl.asm', 'hdr-glsl-storage-20261121'),
                                ('_script_decls.asm', 'script-declaration-storage-20261121'),
@@ -62,6 +63,10 @@ def storage_adapters(manifest, read):
                                ('asm/owned_opaque_audit_', 'opaque-source-audit-20261122'),
                                ('asm/resource_fields_', 'resource-section-20261122'),
                                ('asm/initialized_data_', 'data-section-20261122'),
+                               ('asm/delphi_extctrls_color_table_', 'delphi-extctrls-color-storage-20261122'),
+                               ('asm/delphi_managed_string_storage_', 'delphi-managed-string-storage-20261122'),
+                               ('asm/delphi_dialogs_panel_data_', 'delphi-dialogs-panel-data-20261122'),
+                               ('asm/delphi_vcl_ordinal_options_', 'delphi-vcl-ordinal-options-20261122'),
                                ('asm/rsrc_', 'editor-resource-sources-20261121'),
                                ('asm/form_part_', 'editor-form-layout-20261121')):
         if not any((row['source'].startswith(suffix) if suffix.startswith('asm/') else row['source'].endswith(suffix))
@@ -79,6 +84,9 @@ def storage_adapters(manifest, read):
     operand_names = 'pascal-string-operand-storage-20261122'
     if any(row.get('source_operand_proof') == operand_names for row in manifest['chunks']):
         yield operand_names, load_storage_adapter(operand_names, read)
+    typed = 'regex-typed-data-20261122'
+    if any(row.get('source_typed_proof') == typed for row in manifest['chunks']):
+        yield typed, load_storage_adapter(typed, read)
 
 
 def main():

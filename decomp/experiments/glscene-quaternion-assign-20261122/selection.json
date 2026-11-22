@@ -1,0 +1,35 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          2572,
+          2582,
+          "procedure TQuaternionList.Assign(Src: TPersistent);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TQuaternionList",
+        "native_sha256": "ce727eddd4b9c07557da5db85e72f3525cad4376a02e633650efaafd1c6a7070",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 4886536,
+        "width": 40
+      },
+      "native_name": "OSWVectorLists.TQuaternionList.Assign",
+      "ordinal": 0,
+      "size": 66,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas",
+      "symbol": "vectorlists.tquaternionlist.assign",
+      "va": 4892948
+    }
+  ],
+  "carrier": "fast-script-98ac",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "glscene-quaternion-assign-20261122",
+  "receipt": "decomp/experiments/glscene-quaternion-assign-20261122/proof.json",
+  "retarget_donors": [
+    "experiments/geometry-math-56/proof.json"
+  ]
+}

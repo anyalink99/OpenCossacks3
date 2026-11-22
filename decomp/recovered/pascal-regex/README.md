@@ -7,6 +7,31 @@ class metadata, uninstalled helper bodies and the assembler `ReturnAddr` routine
 earn no source credit. This is a compiler/parser and property increment; the
 entire regular-expression engine is not yet recovered.
 
+The `regex-unquote-20261122` layer installs the nested escape decoder from this
+same unit. Its 333 bytes include 56 bytes of compiler-generated switch data.
+`UnQuoteChar` borrows the parser cursor and parent frame, calls the admitted
+`HexDig` routine, and dispatches errors through the native VMT.
+[Proof and edit path](../../experiments/regex-unquote-20261122/README.md)
+
+The `regex-bitset-switch-20261122` layer installs `TRegExpr.regrepeat` and
+`TRegExpr.MatchPrim` from this unit, including their Delphi opcode tables.
+They borrow the existing instance and keep the installed callback and virtual
+error ABI. [Proof and edit path](../../experiments/regex-bitset-switch-20261122/README.md)
+
+The `regex-first-set-20261122` layer installs `TRegExpr.FillFirstCharSet` from
+the [older source variant](../pascal-regex-first-set/RegExpr.pas). It updates
+the existing object's character set and retains three typed native constant
+bindings. [Proof and edit path](../../experiments/regex-first-set-20261122/README.md)
+
+The `regex-error-raise-20261122` layer installs the Pascal `TRegExpr.Error`
+body and its compiler-generated cleanup. The separate lexical `ReturnAddr`
+helper and the Delphi RTL exception runtime retain their native bindings.
+[Proof and edit path](../../experiments/regex-error-raise-20261122/README.md)
+
+The mixed image can generate the matcher's three fixed byte sets and the
+error method's two string literals from typed declarations. The five objects
+cover 121 bytes. [Data proof](../../experiments/regex-typed-data-20261122/README.md)
+
 `RegExpr.pas` retains the public `TRegExpr` API: `Expression`, `InputString`,
 `Compile`, `Exec`, `ExecNext`, `Match`, `MatchPos`, `MatchLen`, modifiers and
 `SubExprMatchCount`. The accepted subset includes expression/input setters,
@@ -25,8 +50,7 @@ equivalence claims and are not installed.
 `TRegExpr` and `ERegExpr` have independently checked native/source instance sizes
 336 and 20 bytes. Installed methods operate on existing native instances and
 their native VMTs. No source VMT is installed. Native construction, destruction,
-heap lifetime, exception dispatch, `MatchPrim`, `regrepeat`, `UnQuoteChar`,
-first-character optimization and other unaccepted helpers remain boundaries.
+heap lifetime, exception dispatch and other unaccepted helpers remain boundaries.
 Do not infer native allocation or destruction authority from the matching class
 size. `AnsiString` results use the original managed-string ABI; compiled source
 setters preserve their exact native allocation/copy/cleanup calls.

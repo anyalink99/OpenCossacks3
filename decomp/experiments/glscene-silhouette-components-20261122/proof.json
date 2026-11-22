@@ -1,0 +1,2712 @@
+{
+  "accepted_count": 4,
+  "full_native_bytes": 241,
+  "functions": [
+    {
+      "bindings": {
+        "4207800": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4207888": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4593128": {
+          "compiled_graph": {
+            "afterconstruction": 4207888,
+            "allocation_guard": 4593134,
+            "classcreate": 4207800,
+            "end": 4593291,
+            "entry": 4593128,
+            "fs_unlink": 4593274,
+            "kind": "d7_conditional_constructor_cleanup",
+            "prologue": "558bec515356",
+            "saved_flag": "807dff00"
+          },
+          "compiled_vmt": 4592844,
+          "kind": "full_replay_of_admitted_connectivity_constructor",
+          "link": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "d4ef954be385bc07db16232f9048e2c4bd04fb45941ab4636a66b1b58444f21b",
+            "compiled_va": 4593128,
+            "instruction_sizes": [
+              1,
+              2,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              5,
+              2,
+              3,
+              2,
+              2,
+              5,
+              5,
+              3,
+              2,
+              5,
+              5,
+              3,
+              2,
+              5,
+              5,
+              3,
+              2,
+              5,
+              5,
+              3,
+              2,
+              5,
+              5,
+              3,
+              3,
+              2,
+              5,
+              5,
+              3,
+              2,
+              5,
+              5,
+              3,
+              2,
+              4,
+              2,
+              5,
+              7,
+              3,
+              2,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "native_sha256": "1ed1e3e0765ff8a908af5270e7582899a706d46b550e0f803651116a6d4fb560",
+            "native_va": 5004520,
+            "patches": [
+              {
+                "access_width": 0,
+                "compiled_target": 4593146,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "08",
+                "native_target": 5004538,
+                "offset": 9,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4207800,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "f2ebf3ff",
+                "native_target": 4212972,
+                "offset": 14,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4354744,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "f48e4a00",
+                "native_target": 4886260,
+                "offset": 28,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4358872,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "f74afeff",
+                "native_target": 4892676,
+                "offset": 33,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4354412,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "5c8d4a00",
+                "native_target": 4885852,
+                "offset": 43,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4358364,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "c847feff",
+                "native_target": 4891876,
+                "offset": 48,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4353876,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "ac894a00",
+                "native_target": 4884908,
+                "offset": 58,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4357100,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "593efeff",
+                "native_target": 4889476,
+                "offset": 63,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4354412,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "5c8d4a00",
+                "native_target": 4885852,
+                "offset": 73,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4358364,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "aa47feff",
+                "native_target": 4891876,
+                "offset": 78,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4354412,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "5c8d4a00",
+                "native_target": 4885852,
+                "offset": 88,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4358364,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "9b47feff",
+                "native_target": 4891876,
+                "offset": 93,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4354412,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "5c8d4a00",
+                "native_target": 4885852,
+                "offset": 106,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4358364,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "8947feff",
+                "native_target": 4891876,
+                "offset": 111,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 4,
+                "compiled_target": 4353876,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "image_memory",
+                "literal_read": true,
+                "native_field_hex": "ac894a00",
+                "native_target": 4884908,
+                "offset": 121,
+                "relative": false,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4357100,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "1a3efeff",
+                "native_target": 4889476,
+                "offset": 126,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4593284,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "0f",
+                "native_target": 5004676,
+                "offset": 140,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4207888,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "caebf3ff",
+                "native_target": 4213060,
+                "offset": 142,
+                "relative": true,
+                "width": 4
+              }
+            ],
+            "schema": 1,
+            "size": 163
+          },
+          "native_graph": {
+            "afterconstruction": 4213060,
+            "allocation_guard": 5004526,
+            "classcreate": 4212972,
+            "end": 5004683,
+            "entry": 5004520,
+            "fs_unlink": 5004666,
+            "kind": "d7_conditional_constructor_cleanup",
+            "prologue": "558bec515356",
+            "saved_flag": "807dff00"
+          },
+          "native_vmt": 5004236,
+          "report": "experiments/glscene-lifecycle-20261025/pass06/report.json"
+        }
+      },
+      "code": "535684d2740883c4f0e89a28f9ff8bda8bf033d28bc6e8bd09ffffc64628018bc684db740fe8d628f9ff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3a1c7324deffadc82f800124b8a29b9b874759456fd230ff17b1b284eded3fa4",
+      "compiled_va": 4656144,
+      "graph": {
+        "constructor": {
+          "allocation_guard": 4656146,
+          "flag": 4656177,
+          "helpers": [
+            4207800,
+            4207888
+          ],
+          "release": 4656186
+        },
+        "end": 4656201,
+        "entry": 4656144,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 4656158,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207800,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 4593128,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 4656196,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 38,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207888,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            4
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            5
+          ],
+          [
+            42,
+            7
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            1
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4656204
+      },
+      "indexed_bytes": 57,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        5,
+        4,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "name": "TFaceGroupConnectivity.Create",
+      "native": "535684d2740883c4f0e87af6f0ff8bda8bf033d28bc6e8690afdffc64628018bc684db740fe8b6f6f0ff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 5198493,
+          "start": 5198436
+        }
+      ],
+      "native_graph": {
+        "constructor": {
+          "allocation_guard": 5198438,
+          "flag": 5198469,
+          "helpers": [
+            4212972,
+            4213060
+          ],
+          "release": 5198478
+        },
+        "end": 5198493,
+        "entry": 5198436,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 5,
+            "read_width": 0,
+            "relative": true,
+            "target": 5198450,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 10,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212972,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 23,
+            "read_width": 0,
+            "relative": true,
+            "target": 5004520,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 36,
+            "read_width": 0,
+            "relative": true,
+            "target": 5198488,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 38,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213060,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            27,
+            4
+          ],
+          [
+            31,
+            2
+          ],
+          [
+            33,
+            2
+          ],
+          [
+            35,
+            2
+          ],
+          [
+            37,
+            5
+          ],
+          [
+            42,
+            7
+          ],
+          [
+            49,
+            3
+          ],
+          [
+            52,
+            2
+          ],
+          [
+            54,
+            1
+          ],
+          [
+            55,
+            1
+          ],
+          [
+            56,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5198496
+      },
+      "native_name": "TFaceGroupConnectivity.vmt[12]",
+      "native_owner": {
+        "compiled": {
+          "header_sha256": "16f10f6c8a4673ec9665d282f7bdebe4835fa423b525c6c6b9dcbf53de95c577",
+          "instance_size": 44,
+          "name": "TFaceGroupConnectivity",
+          "vmt": 4655916
+        },
+        "kind": "paired_Delphi_dispatch_owner",
+        "native": {
+          "header_sha256": "f89757f642164a2366b0519d811ffff126d1e7e0fec06078b56234ed4fc54bfa",
+          "instance_size": 44,
+          "name": "TFaceGroupConnectivity",
+          "vmt": 5198204
+        },
+        "slot": 12,
+        "style": "vmt"
+      },
+      "native_sha256": "1f9d3eb3136f13cb22243f47051fa2c3c9314823f929bb90255dc1379ec0ac13",
+      "native_va": 5198436,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4656158,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 5198450,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207800,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7af6f0ff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4593128,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "690afdff",
+          "native_target": 5004520,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4656196,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 5198488,
+          "offset": 36,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b6f6f0ff",
+          "native_target": 4213060,
+          "offset": 38,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 57,
+      "source": {
+        "lines": [
+          95,
+          101
+        ],
+        "map_lines": [
+          96,
+          97,
+          99,
+          100
+        ],
+        "nested_parent": "",
+        "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "signature": "constructor TFaceGroupConnectivity.Create(PrecomputeFaceNormal: boolean);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLBaseMeshSilhouette.TFaceGroupConnectivity.Create",
+      "va": 5198436
+    },
+    {
+      "bindings": {
+        "4206884": {
+          "kind": "unique_named_MAP_and_native_identity",
+          "symbols": [
+            "system.tobject.create"
+          ]
+        },
+        "4207800": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4207888": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4283032": {
+          "compiled": {
+            "header_sha256": "4988bef19f697060567e28dc0ba5473784320ca81a069229a93fe124254949ce",
+            "instance_size": 16,
+            "name": "TList",
+            "vmt": 4283108
+          },
+          "kind": "relocated_typed_class_cell",
+          "native": {
+            "header_sha256": "17eed8fd48a11659f081361ae9eee5a6f6afb91152dfade3aff2fe151eb5f662",
+            "instance_size": 16,
+            "name": "TList",
+            "vmt": 4334496
+          }
+        },
+        "4593076": {
+          "compiled_graph": {
+            "afterconstruction": 4207888,
+            "allocation_guard": 4593076,
+            "classcreate": 4207800,
+            "end": 4593111,
+            "entry": 4593076,
+            "fs_unlink": 4593100,
+            "kind": "d7_conditional_constructor_cleanup",
+            "prologue": "",
+            "saved_flag": "84d2"
+          },
+          "compiled_vmt": 4592732,
+          "kind": "full_replay_of_admitted_connectivity_constructor",
+          "link": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "db1901dd528f722a9d99fa37cd63508fdff0dd8d7bb4951eef2bd7f1a50fbe50",
+            "compiled_va": 4593076,
+            "instruction_sizes": [
+              2,
+              2,
+              3,
+              5,
+              3,
+              2,
+              2,
+              5,
+              7,
+              3,
+              1
+            ],
+            "native_sha256": "01f8a5233bf82b8be04f52e1c58434810f091eb44991196463676f750ff41cd6",
+            "native_va": 5004468,
+            "patches": [
+              {
+                "access_width": 0,
+                "compiled_target": 4593088,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "08",
+                "native_target": 5004480,
+                "offset": 3,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4207800,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "2cecf3ff",
+                "native_target": 4212972,
+                "offset": 8,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4593110,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "0f",
+                "native_target": 5004502,
+                "offset": 18,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4207888,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "78ecf3ff",
+                "native_target": 4213060,
+                "offset": 20,
+                "relative": true,
+                "width": 4
+              }
+            ],
+            "schema": 1,
+            "size": 35
+          },
+          "native_graph": {
+            "afterconstruction": 4213060,
+            "allocation_guard": 5004468,
+            "classcreate": 4212972,
+            "end": 5004503,
+            "entry": 5004468,
+            "fs_unlink": 5004492,
+            "kind": "d7_conditional_constructor_cleanup",
+            "prologue": "",
+            "saved_flag": "84d2"
+          },
+          "native_vmt": 5004124,
+          "report": "experiments/glscene-lifecycle-20261025/pass06/report.json"
+        }
+      },
+      "code": "558bec51535684d2740883c4f0e80a26f9ff8bd98855ff8bf0b201a1985a4100e86322f9ff89460c8bcb33d28bc6e8e506ffff8bc6807dff00740fe83426f9ff648f050000000083c40c8bc65e5b595dc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d98ebe2939ed1e8f0cca5f0d73336de4107ace939383d6ddc0a95b8396d6282e",
+      "compiled_va": 4656796,
+      "graph": {
+        "constructor": {
+          "allocation_guard": 4656802,
+          "flag": 4656849,
+          "helpers": [
+            4207800,
+            4207888
+          ],
+          "release": 4656860
+        },
+        "end": 4656877,
+        "entry": 4656796,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 4656814,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207800,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 28,
+            "read_width": 4,
+            "relative": false,
+            "target": 4283032,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 33,
+            "read_width": 0,
+            "relative": true,
+            "target": 4206884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 47,
+            "read_width": 0,
+            "relative": true,
+            "target": 4593076,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 4656870,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 60,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207888,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            3
+          ],
+          [
+            40,
+            2
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            4
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            59,
+            5
+          ],
+          [
+            64,
+            7
+          ],
+          [
+            71,
+            3
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            1
+          ],
+          [
+            77,
+            1
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            79,
+            1
+          ],
+          [
+            80,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4656880
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        3,
+        2,
+        2,
+        5,
+        5,
+        3,
+        2,
+        2,
+        2,
+        5,
+        2,
+        4,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLBaseMeshConnectivity.Create",
+      "native": "558bec51535684d2740883c4f0e8faf3f0ff8bd98855ff8bf0b201a154234200e83ff0f0ff89460c8bcb33d28bc6e8a107fdff8bc6807dff00740fe824f4f0ff648f050000000083c40c8bc65e5b595dc3",
+      "native_chunks": [],
+      "native_graph": {
+        "constructor": {
+          "allocation_guard": 5199078,
+          "flag": 5199125,
+          "helpers": [
+            4212972,
+            4213060
+          ],
+          "release": 5199136
+        },
+        "end": 5199153,
+        "entry": 5199072,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 9,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199090,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 14,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212972,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 28,
+            "read_width": 4,
+            "relative": false,
+            "target": 4334420,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 33,
+            "read_width": 0,
+            "relative": true,
+            "target": 4212036,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 47,
+            "read_width": 0,
+            "relative": true,
+            "target": 5004468,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 58,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199146,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 60,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213060,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            5
+          ],
+          [
+            32,
+            5
+          ],
+          [
+            37,
+            3
+          ],
+          [
+            40,
+            2
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            51,
+            2
+          ],
+          [
+            53,
+            4
+          ],
+          [
+            57,
+            2
+          ],
+          [
+            59,
+            5
+          ],
+          [
+            64,
+            7
+          ],
+          [
+            71,
+            3
+          ],
+          [
+            74,
+            2
+          ],
+          [
+            76,
+            1
+          ],
+          [
+            77,
+            1
+          ],
+          [
+            78,
+            1
+          ],
+          [
+            79,
+            1
+          ],
+          [
+            80,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5199156
+      },
+      "native_name": "TOSWBaseMeshConnectivity.vmt[12]",
+      "native_owner": {
+        "compiled": {
+          "header_sha256": "99bc851e934803ff4637c25fd15ac1284f90f399ea54e139eec065e83b7dba72",
+          "instance_size": 16,
+          "name": "TGLBaseMeshConnectivity",
+          "vmt": 4656036
+        },
+        "kind": "paired_Delphi_dispatch_owner",
+        "native": {
+          "header_sha256": "0419f09d2cee0e93a481575a502a4b20354529ec73c70d62d019755ad33abae5",
+          "instance_size": 16,
+          "name": "TOSWBaseMeshConnectivity",
+          "vmt": 5198324
+        },
+        "slot": 12,
+        "style": "vmt"
+      },
+      "native_sha256": "035c47c72aa39b3932ef0eb6c28423364019f65b61c063098078bb73ba9ede7f",
+      "native_va": 5199072,
+      "outside_index_bytes": 81,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4656814,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 5199090,
+          "offset": 9,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207800,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "faf3f0ff",
+          "native_target": 4212972,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4283032,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "54234200",
+          "native_target": 4334420,
+          "offset": 28,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206884,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3ff0f0ff",
+          "native_target": 4212036,
+          "offset": 33,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4593076,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a107fdff",
+          "native_target": 5004468,
+          "offset": 47,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4656870,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 5199146,
+          "offset": 58,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "24f4f0ff",
+          "native_target": 4213060,
+          "offset": 60,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 81,
+      "source": {
+        "lines": [
+          213,
+          219
+        ],
+        "map_lines": [
+          214,
+          215,
+          217,
+          218
+        ],
+        "nested_parent": "",
+        "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "signature": "constructor TGLBaseMeshConnectivity.Create(PrecomputeFaceNormal: boolean);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.Create",
+      "va": 5199072
+    },
+    {
+      "bindings": {
+        "4657252": {
+          "kind": "recompiled_previously_admitted_mesh_list_count",
+          "owner": {
+            "call_offsets": [
+              12,
+              49
+            ],
+            "compiled": 4657252,
+            "compiled_parent": 4656700,
+            "compiled_vmt": 4656036,
+            "kind": "mapped_call_chain_from_named_destructor_slot",
+            "native_root": {
+              "header_sha256": "0419f09d2cee0e93a481575a502a4b20354529ec73c70d62d019755ad33abae5",
+              "instance_size": 16,
+              "name": "TOSWBaseMeshConnectivity",
+              "vmt": 5198324
+            },
+            "native_vmt": 5198324,
+            "parent": 5198976,
+            "root_slot": -4,
+            "scope": [
+              5199536,
+              5199543
+            ],
+            "source": {
+              "lines": [
+                274,
+                278
+              ],
+              "map_lines": [
+                276,
+                277
+              ],
+              "nested_parent": "",
+              "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+              "signature": "function TGLBaseMeshConnectivity.GetConnectivityCount: integer;"
+            }
+          },
+          "sha256": "b13ce4cf9c295cf0c28449504768cd20935895b18c0f7eb225ffc87be3f899da",
+          "size": 7,
+          "source": {
+            "lines": [
+              274,
+              278
+            ],
+            "map_lines": [
+              276,
+              277
+            ],
+            "nested_parent": "",
+            "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+            "signature": "function TGLBaseMeshConnectivity.GetConnectivityCount: integer;"
+          }
+        },
+        "4657364": {
+          "kind": "full_replay_of_admitted_mesh_getter",
+          "owner": {
+            "call_offsets": [
+              31,
+              68
+            ],
+            "compiled": 4657364,
+            "compiled_parent": 4656700,
+            "compiled_vmt": 4656036,
+            "kind": "mapped_call_chain_from_named_destructor_slot",
+            "native_root": {
+              "header_sha256": "0419f09d2cee0e93a481575a502a4b20354529ec73c70d62d019755ad33abae5",
+              "instance_size": 16,
+              "name": "TOSWBaseMeshConnectivity",
+              "vmt": 5198324
+            },
+            "native_vmt": 5198324,
+            "parent": 5198976,
+            "root_slot": -4,
+            "scope": [
+              5199648,
+              5199667
+            ],
+            "source": {
+              "lines": [
+                297,
+                302
+              ],
+              "map_lines": [
+                299,
+                300,
+                301
+              ],
+              "nested_parent": "",
+              "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+              "signature": "function TGLBaseMeshConnectivity.GetFaceGroupConnectivity( i: integer): TFaceGroupConnectivity;"
+            }
+          },
+          "report": "experiments/library-glscene-silhouette-clear-20261121/proof.json"
+        }
+      },
+      "code": "535657558bf833ed8bc7e8b5ffffff8bd84b85db7c174333f68bd68bc7e8120000008b10ff520403e8464b75ec8bc55d5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "3ba9ee844f97821f2e6e21d24059bf50f53a4f7c88d7b2ab3d008ccc5b615157",
+      "compiled_va": 4657312,
+      "graph": {
+        "constructor": null,
+        "end": 4657364,
+        "entry": 4657312,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657252,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657357,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657364,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 44,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657337,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            3
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            51,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4657364
+      },
+      "indexed_bytes": 52,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLBaseMeshConnectivity.GetFaceCount",
+      "native": "535657558bf833ed8bc7e8b5ffffff8bd84b85db7c174333f68bd68bc7e8120000008b10ff520403e8464b75ec8bc55d5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5199648,
+          "start": 5199596
+        }
+      ],
+      "native_graph": {
+        "constructor": null,
+        "end": 5199648,
+        "entry": 5199596,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199536,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199641,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199648,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 44,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199621,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            3
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            45,
+            2
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            51,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5199648
+      },
+      "native_name": "TOSWBaseMeshConnectivity.vmt[1]",
+      "native_owner": {
+        "compiled": {
+          "header_sha256": "99bc851e934803ff4637c25fd15ac1284f90f399ea54e139eec065e83b7dba72",
+          "instance_size": 16,
+          "name": "TGLBaseMeshConnectivity",
+          "vmt": 4656036
+        },
+        "kind": "paired_Delphi_dispatch_owner",
+        "native": {
+          "header_sha256": "0419f09d2cee0e93a481575a502a4b20354529ec73c70d62d019755ad33abae5",
+          "instance_size": 16,
+          "name": "TOSWBaseMeshConnectivity",
+          "vmt": 5198324
+        },
+        "slot": 4,
+        "style": "vmt"
+      },
+      "native_sha256": "3ba9ee844f97821f2e6e21d24059bf50f53a4f7c88d7b2ab3d008ccc5b615157",
+      "native_va": 5199596,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4657252,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b5ffffff",
+          "native_target": 5199536,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4657357,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "17",
+          "native_target": 5199641,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4657364,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "12000000",
+          "native_target": 5199648,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4657337,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ec",
+          "native_target": 5199621,
+          "offset": 44,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "schema": 1,
+      "size": 52,
+      "source": {
+        "lines": [
+          288,
+          296
+        ],
+        "map_lines": [
+          291,
+          292,
+          293,
+          294,
+          295
+        ],
+        "nested_parent": "",
+        "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "signature": "function TGLBaseMeshConnectivity.GetFaceCount: integer;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.GetFaceCount",
+      "va": 5199596
+    },
+    {
+      "bindings": {
+        "4657252": {
+          "kind": "recompiled_previously_admitted_mesh_list_count",
+          "owner": {
+            "call_offsets": [
+              12,
+              49
+            ],
+            "compiled": 4657252,
+            "compiled_parent": 4656700,
+            "compiled_vmt": 4656036,
+            "kind": "mapped_call_chain_from_named_destructor_slot",
+            "native_root": {
+              "header_sha256": "0419f09d2cee0e93a481575a502a4b20354529ec73c70d62d019755ad33abae5",
+              "instance_size": 16,
+              "name": "TOSWBaseMeshConnectivity",
+              "vmt": 5198324
+            },
+            "native_vmt": 5198324,
+            "parent": 5198976,
+            "root_slot": -4,
+            "scope": [
+              5199536,
+              5199543
+            ],
+            "source": {
+              "lines": [
+                274,
+                278
+              ],
+              "map_lines": [
+                276,
+                277
+              ],
+              "nested_parent": "",
+              "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+              "signature": "function TGLBaseMeshConnectivity.GetConnectivityCount: integer;"
+            }
+          },
+          "sha256": "b13ce4cf9c295cf0c28449504768cd20935895b18c0f7eb225ffc87be3f899da",
+          "size": 7,
+          "source": {
+            "lines": [
+              274,
+              278
+            ],
+            "map_lines": [
+              276,
+              277
+            ],
+            "nested_parent": "",
+            "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+            "signature": "function TGLBaseMeshConnectivity.GetConnectivityCount: integer;"
+          }
+        },
+        "4657364": {
+          "kind": "full_replay_of_admitted_mesh_getter",
+          "owner": {
+            "call_offsets": [
+              31,
+              68
+            ],
+            "compiled": 4657364,
+            "compiled_parent": 4656700,
+            "compiled_vmt": 4656036,
+            "kind": "mapped_call_chain_from_named_destructor_slot",
+            "native_root": {
+              "header_sha256": "0419f09d2cee0e93a481575a502a4b20354529ec73c70d62d019755ad33abae5",
+              "instance_size": 16,
+              "name": "TOSWBaseMeshConnectivity",
+              "vmt": 5198324
+            },
+            "native_vmt": 5198324,
+            "parent": 5198976,
+            "root_slot": -4,
+            "scope": [
+              5199648,
+              5199667
+            ],
+            "source": {
+              "lines": [
+                297,
+                302
+              ],
+              "map_lines": [
+                299,
+                300,
+                301
+              ],
+              "nested_parent": "",
+              "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+              "signature": "function TGLBaseMeshConnectivity.GetFaceGroupConnectivity( i: integer): TFaceGroupConnectivity;"
+            }
+          },
+          "report": "experiments/library-glscene-silhouette-clear-20261121/proof.json"
+        }
+      },
+      "code": "535657558bf833ed8bc7e8e9ffffff8bd84b85db7c164333f68bd68bc7e8460000008b10ff1203e8464b75ed8bc55d5f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "01ff33363741908d770978181f56c58d1f857f7f7e46608e419675960b84e8f3",
+      "compiled_va": 4657260,
+      "graph": {
+        "constructor": null,
+        "end": 4657311,
+        "entry": 4657260,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657252,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657304,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657364,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 43,
+            "read_width": 0,
+            "relative": true,
+            "target": 4657285,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            50,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 4657312
+      },
+      "indexed_bytes": 51,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        5,
+        2,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "name": "TGLBaseMeshConnectivity.GetEdgeCount",
+      "native": "535657558bf833ed8bc7e8e9ffffff8bd84b85db7c164333f68bd68bc7e8460000008b10ff1203e8464b75ed8bc55d5f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 5199595,
+          "start": 5199544
+        }
+      ],
+      "native_graph": {
+        "constructor": null,
+        "end": 5199595,
+        "entry": 5199544,
+        "fields": [
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 11,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199536,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 21,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199588,
+            "width": 1
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 30,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199648,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 43,
+            "read_width": 0,
+            "relative": true,
+            "target": 5199569,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            2
+          ],
+          [
+            25,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            5
+          ],
+          [
+            34,
+            2
+          ],
+          [
+            36,
+            2
+          ],
+          [
+            38,
+            2
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            2
+          ],
+          [
+            44,
+            2
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            50,
+            1
+          ]
+        ],
+        "profile": "scoped_D7_registered_cleanup",
+        "upper": 5199596
+      },
+      "native_name": "TOSWBaseMeshConnectivity.vmt[0]",
+      "native_owner": {
+        "compiled": {
+          "header_sha256": "99bc851e934803ff4637c25fd15ac1284f90f399ea54e139eec065e83b7dba72",
+          "instance_size": 16,
+          "name": "TGLBaseMeshConnectivity",
+          "vmt": 4656036
+        },
+        "kind": "paired_Delphi_dispatch_owner",
+        "native": {
+          "header_sha256": "0419f09d2cee0e93a481575a502a4b20354529ec73c70d62d019755ad33abae5",
+          "instance_size": 16,
+          "name": "TOSWBaseMeshConnectivity",
+          "vmt": 5198324
+        },
+        "slot": 0,
+        "style": "vmt"
+      },
+      "native_sha256": "01ff33363741908d770978181f56c58d1f857f7f7e46608e419675960b84e8f3",
+      "native_va": 5199544,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4657252,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e9ffffff",
+          "native_target": 5199536,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4657304,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "16",
+          "native_target": 5199588,
+          "offset": 21,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4657364,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "46000000",
+          "native_target": 5199648,
+          "offset": 30,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4657285,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ed",
+          "native_target": 5199569,
+          "offset": 43,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "schema": 1,
+      "size": 51,
+      "source": {
+        "lines": [
+          279,
+          287
+        ],
+        "map_lines": [
+          282,
+          283,
+          284,
+          285,
+          286
+        ],
+        "nested_parent": "",
+        "path": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "signature": "function TGLBaseMeshConnectivity.GetEdgeCount: integer;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.GetEdgeCount",
+      "va": 5199544
+    }
+  ],
+  "indexed_bytes": 160,
+  "module": "glscene-silhouette-components-20261122",
+  "outside_index_bytes": 81,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false,
+  "sources": {
+    "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas": "133c93575c468bca8852271c9b9ad9b71eb70e8a4f2a21a3466f11db2c105b5e",
+    "pascal-fast-script-98ac/GLMesh.pas": "fe78f12d4c502ae2b12aef212a0fee91eb3f6a455d34a9c35b4d551932d77fbc",
+    "pascal-fast-script-98ac/GLVectorFileObjects.pas": "633124501d8e589fc4a4974ba72a055b30f44bcad23a8b5b3f0d5e3ca37c116b",
+    "pascal-fast-script-98ac/GLVectorProbe98ac.dpr": "6483104b6d83b95cbaf5e96565a58a460d95225c8d4a5e9201c89cf00ae8aa8b",
+    "pascal-fast-script-98ac/MeshUtils.pas": "f8173f39dbee19c22ccb7674382b9fd8441b073641dbcf83afc8c6695ade2ae3",
+    "pascal-fast-script-98ac/Octree.pas": "00f0dd7166f586a1ecc88353e393c56125e0d802dc4bbd809176ae52fbc4fa46",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.inc": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas": "726d44610d75ac3ffba002993bc6c9fe3ee649bb291c271d37c6f4363f0a0e36",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryCatalogProbe.dpr": "16037fc9be9008f2a872c11a3a0af7fe952c37dee7e35b7ab11c38c4b4c6fcb0",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "carriers": {
+    "fast-script-98ac": {
+      "candidates": [
+        {
+          "declarations": [
+            [
+              192,
+              202,
+              "constructor TVertexList.Create(AOwner: TPersistent);"
+            ]
+          ],
+          "dispatch": {
+            "class": "TVertexList",
+            "compiled_class": "TVertexList",
+            "native_sha256": "d5a813cd134ce7e3a639375e6e1ab48d055b1cda0c8dec71ea1f8247d0e409c5",
+            "slot": 12,
+            "style": "vmt",
+            "vmt": 5188024,
+            "width": 44
+          },
+          "free_operand_observations": 1,
+          "native_name": "OSWMesh.TVertexList.Create",
+          "native_upper": 5188540,
+          "scoped_cleanup": {
+            "constructor": true,
+            "epilogue": "0c8bc65e5bc3",
+            "frames": 0,
+            "size": 75
+          },
+          "size": 75,
+          "source": "pascal-fast-script-98ac/GLMesh.pas",
+          "symbol": "glmesh.tvertexlist.create",
+          "va": 5188464
+        }
+      ]
+    }
+  }
+}

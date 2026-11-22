@@ -97,8 +97,12 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-dialogs-panel-data-20261122/proof.json": "decomp/experiments/delphi-dialogs-panel-data-20261122/verify.py",
+    "decomp/experiments/delphi-extctrls-color-storage-20261122/proof.json": "decomp/experiments/delphi-extctrls-color-storage-20261122/verify.py",
     "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json": "decomp/experiments/delphi-extctrls-record-finalization-20261122/verify.py",
     "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json": "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/verify.py",
+    "decomp/experiments/delphi-jpeg-vcl-startup-20261122/proof.json": "decomp/experiments/delphi-jpeg-vcl-startup-20261122/verify.py",
+    "decomp/experiments/delphi-managed-string-storage-20261122/proof.json": "decomp/experiments/delphi-managed-string-storage-20261122/verify.py",
     "decomp/experiments/delphi-psapi-20261122/proof.json": "decomp/experiments/delphi-psapi-20261122/verify.py",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json": "decomp/experiments/delphi-registry-close-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
@@ -109,7 +113,13 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
+    "decomp/experiments/delphi-system-allocator-cleanup-20261122/proof.json": "decomp/experiments/delphi-system-allocator-cleanup-20261122/verify.py",
+    "decomp/experiments/delphi-system-unicode-overloads-20261122/proof.json": "decomp/experiments/delphi-system-unicode-overloads-20261122/verify.py",
+    "decomp/experiments/delphi-system-unit-startup-20261122/proof.json": "decomp/experiments/delphi-system-unit-startup-20261122/verify.py",
     "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json": "decomp/experiments/delphi-sysutils-calendar-exception-20261122/verify.py",
+    "decomp/experiments/delphi-variant-null-error-20261122/proof.json": "decomp/experiments/delphi-variant-null-error-20261122/verify.py",
+    "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json": "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/verify.py",
+    "decomp/experiments/delphi-vcl-ordinal-options-20261122/proof.json": "decomp/experiments/delphi-vcl-ordinal-options-20261122/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -209,15 +219,37 @@
     "decomp/experiments/geometry-more-20261117/proof.json": "decomp/experiments/geometry-more-20261117/verify.py",
     "decomp/experiments/glscene-bitmap-44/edit-demo.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-bitmap-44/proof.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-clearbuffers-20261122/proof.json": "decomp/experiments/glscene-clearbuffers-20261122/verify.py",
+    "decomp/experiments/glscene-constructor-owner-20261122/proof.json": "decomp/experiments/glscene-constructor-owner-20261122/verify.py",
     "decomp/experiments/glscene-corona-elevation-20261121/proof.json": "decomp/experiments/glscene-corona-elevation-20261121/verify.py",
+    "decomp/experiments/glscene-corona-tangent-20261122/proof.json": "decomp/experiments/glscene-corona-tangent-20261122/verify.py",
     "decomp/experiments/glscene-data-01/proof.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json": "decomp/experiments/glscene-datafile-lifetime-20261120/verify.py",
+    "decomp/experiments/glscene-face-group-clear-20261122/proof.json": "decomp/experiments/glscene-face-group-clear-20261122/verify.py",
+    "decomp/experiments/glscene-flaregradient-constructor-20261122/proof.json": "decomp/experiments/glscene-flaregradient-constructor-20261122/verify.py",
+    "decomp/experiments/glscene-image-save-20261122/proof.json": "decomp/experiments/glscene-image-save-20261122/verify.py",
+    "decomp/experiments/glscene-imposter-registry-20261122/proof.json": "decomp/experiments/glscene-imposter-registry-20261122/verify.py",
+    "decomp/experiments/glscene-imposter-renderpoint-20261122/proof.json": "decomp/experiments/glscene-imposter-renderpoint-20261122/verify.py",
+    "decomp/experiments/glscene-imposter-sampling-20261122/proof.json": "decomp/experiments/glscene-imposter-sampling-20261122/verify.py",
+    "decomp/experiments/glscene-imposter-size-20261122/proof.json": "decomp/experiments/glscene-imposter-size-20261122/verify.py",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-material-textureex-20261122/proof.json": "decomp/experiments/glscene-material-textureex-20261122/verify.py",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json": "decomp/experiments/3ds-material-50/archive.py",
+    "decomp/experiments/glscene-particle-filer-20261122/proof.json": "decomp/experiments/glscene-particle-filer-20261122/verify.py",
+    "decomp/experiments/glscene-particle-life-20261122/proof.json": "decomp/experiments/glscene-particle-life-20261122/verify.py",
+    "decomp/experiments/glscene-persistent-constructor-20261122/proof.json": "decomp/experiments/glscene-persistent-constructor-20261122/verify.py",
+    "decomp/experiments/glscene-quaternion-assign-20261122/proof.json": "decomp/experiments/glscene-quaternion-assign-20261122/verify.py",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json": "decomp/experiments/3ds-material-50/archive.py",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json": "decomp/experiments/glscene-silhouette-and-byte-list-20261120/verify.py",
+    "decomp/experiments/glscene-silhouette-components-20261122/proof.json": "decomp/experiments/glscene-silhouette-components-20261122/verify.py",
+    "decomp/experiments/glscene-skeleton-constructor-20261122/proof.json": "decomp/experiments/glscene-skeleton-constructor-20261122/verify.py",
     "decomp/experiments/glscene-sound-sampling-20261121/proof.json": "decomp/experiments/glscene-sound-sampling-20261121/verify.py",
+    "decomp/experiments/glscene-stock-lifecycle-20261122/proof.json": "decomp/experiments/glscene-stock-lifecycle-20261122/verify.py",
+    "decomp/experiments/glscene-texture-destroy-20261122/proof.json": "decomp/experiments/glscene-texture-destroy-20261122/verify.py",
+    "decomp/experiments/glscene-texture-image-subclasses-20261122/proof.json": "decomp/experiments/glscene-texture-image-subclasses-20261122/verify.py",
+    "decomp/experiments/glscene-texture-loaded-20261122/proof.json": "decomp/experiments/glscene-texture-loaded-20261122/verify.py",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json": "decomp/experiments/glscene-vector-list-assignment-20261120/verify.py",
+    "decomp/experiments/glscene-vertexlist-constructor-20261122/proof.json": "decomp/experiments/glscene-vertexlist-constructor-20261122/verify.py",
     "decomp/experiments/graphics-dpi-20261118/proof.json": "decomp/experiments/graphics-dpi-20261118/verify.py",
     "decomp/experiments/graphics-format-storage-20261119/proof.json": "decomp/experiments/graphics-format-storage-20261119/verify.py",
     "decomp/experiments/group-contacts-73/edit-demo.json": "decomp/experiments/group-contacts-73/edit_demo.py",
@@ -421,6 +453,14 @@
     "decomp/experiments/recovery-productivity-89/proof.json": "decomp/experiments/recovery-productivity-89/verify.py",
     "decomp/experiments/regex-62/edit-demo.json": "decomp/experiments/regex-62/edit_demo.py",
     "decomp/experiments/regex-62/proof.json": "decomp/experiments/regex-62/verify.py",
+    "decomp/experiments/regex-bitset-switch-20261122/proof.json": "decomp/experiments/regex-bitset-switch-20261122/verify.py",
+    "decomp/experiments/regex-error-dispatch-20261122/proof.json": "decomp/experiments/regex-error-dispatch-20261122/verify.py",
+    "decomp/experiments/regex-error-literals-20261122/proof.json": "decomp/experiments/regex-error-literals-20261122/verify.py",
+    "decomp/experiments/regex-error-raise-20261122/proof.json": "decomp/experiments/regex-error-raise-20261122/verify.py",
+    "decomp/experiments/regex-execution-20261122/proof.json": "decomp/experiments/regex-execution-20261122/verify.py",
+    "decomp/experiments/regex-first-set-20261122/proof.json": "decomp/experiments/regex-first-set-20261122/verify.py",
+    "decomp/experiments/regex-typed-data-20261122/proof.json": "decomp/experiments/regex-typed-data-20261122/verify.py",
+    "decomp/experiments/regex-unquote-20261122/proof.json": "decomp/experiments/regex-unquote-20261122/verify.py",
     "decomp/experiments/render-settings-62/edit-demo.json": "decomp/experiments/render-settings-62/edit_demo.py",
     "decomp/experiments/render-settings-62/proof.json": "decomp/experiments/render-settings-62/verify.py",
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json": "decomp/experiments/rtl-class-collection-methods-20261118/verify.py",
@@ -912,8 +952,12 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-dialogs-panel-data-20261122/proof.json",
+    "decomp/experiments/delphi-extctrls-color-storage-20261122/proof.json",
     "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json",
     "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+    "decomp/experiments/delphi-jpeg-vcl-startup-20261122/proof.json",
+    "decomp/experiments/delphi-managed-string-storage-20261122/proof.json",
     "decomp/experiments/delphi-psapi-20261122/proof.json",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
@@ -924,7 +968,13 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
+    "decomp/experiments/delphi-system-allocator-cleanup-20261122/proof.json",
+    "decomp/experiments/delphi-system-unicode-overloads-20261122/proof.json",
+    "decomp/experiments/delphi-system-unit-startup-20261122/proof.json",
     "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
+    "decomp/experiments/delphi-variant-null-error-20261122/proof.json",
+    "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json",
+    "decomp/experiments/delphi-vcl-ordinal-options-20261122/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -1024,15 +1074,37 @@
     "decomp/experiments/geometry-more-20261117/proof.json",
     "decomp/experiments/glscene-bitmap-44/edit-demo.json",
     "decomp/experiments/glscene-bitmap-44/proof.json",
+    "decomp/experiments/glscene-clearbuffers-20261122/proof.json",
+    "decomp/experiments/glscene-constructor-owner-20261122/proof.json",
     "decomp/experiments/glscene-corona-elevation-20261121/proof.json",
+    "decomp/experiments/glscene-corona-tangent-20261122/proof.json",
     "decomp/experiments/glscene-data-01/proof.json",
     "decomp/experiments/glscene-datafile-lifetime-20261120/proof.json",
+    "decomp/experiments/glscene-face-group-clear-20261122/proof.json",
+    "decomp/experiments/glscene-flaregradient-constructor-20261122/proof.json",
+    "decomp/experiments/glscene-image-save-20261122/proof.json",
+    "decomp/experiments/glscene-imposter-registry-20261122/proof.json",
+    "decomp/experiments/glscene-imposter-renderpoint-20261122/proof.json",
+    "decomp/experiments/glscene-imposter-sampling-20261122/proof.json",
+    "decomp/experiments/glscene-imposter-size-20261122/proof.json",
     "decomp/experiments/glscene-lifecycle-20261025/pass06/report.json",
+    "decomp/experiments/glscene-material-textureex-20261122/proof.json",
     "decomp/experiments/glscene-math-batch-20261025/pass03/report.json",
+    "decomp/experiments/glscene-particle-filer-20261122/proof.json",
+    "decomp/experiments/glscene-particle-life-20261122/proof.json",
+    "decomp/experiments/glscene-persistent-constructor-20261122/proof.json",
+    "decomp/experiments/glscene-quaternion-assign-20261122/proof.json",
     "decomp/experiments/glscene-scene-batch-20261025/pass08/report.json",
     "decomp/experiments/glscene-silhouette-and-byte-list-20261120/proof.json",
+    "decomp/experiments/glscene-silhouette-components-20261122/proof.json",
+    "decomp/experiments/glscene-skeleton-constructor-20261122/proof.json",
     "decomp/experiments/glscene-sound-sampling-20261121/proof.json",
+    "decomp/experiments/glscene-stock-lifecycle-20261122/proof.json",
+    "decomp/experiments/glscene-texture-destroy-20261122/proof.json",
+    "decomp/experiments/glscene-texture-image-subclasses-20261122/proof.json",
+    "decomp/experiments/glscene-texture-loaded-20261122/proof.json",
     "decomp/experiments/glscene-vector-list-assignment-20261120/proof.json",
+    "decomp/experiments/glscene-vertexlist-constructor-20261122/proof.json",
     "decomp/experiments/graphics-dpi-20261118/proof.json",
     "decomp/experiments/graphics-format-storage-20261119/proof.json",
     "decomp/experiments/group-contacts-73/edit-demo.json",
@@ -1236,6 +1308,14 @@
     "decomp/experiments/recovery-productivity-89/proof.json",
     "decomp/experiments/regex-62/edit-demo.json",
     "decomp/experiments/regex-62/proof.json",
+    "decomp/experiments/regex-bitset-switch-20261122/proof.json",
+    "decomp/experiments/regex-error-dispatch-20261122/proof.json",
+    "decomp/experiments/regex-error-literals-20261122/proof.json",
+    "decomp/experiments/regex-error-raise-20261122/proof.json",
+    "decomp/experiments/regex-execution-20261122/proof.json",
+    "decomp/experiments/regex-first-set-20261122/proof.json",
+    "decomp/experiments/regex-typed-data-20261122/proof.json",
+    "decomp/experiments/regex-unquote-20261122/proof.json",
     "decomp/experiments/render-settings-62/edit-demo.json",
     "decomp/experiments/render-settings-62/proof.json",
     "decomp/experiments/rtl-class-collection-methods-20261118/proof.json",
@@ -1692,6 +1772,29 @@
         ]
       ],
       "va": 4200336
+    },
+    {
+      "indexed_ranges": [
+        [
+          4201892,
+          4202136
+        ],
+        [
+          4202143,
+          4202147
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-allocator-cleanup-20261122/proof.json",
+        "recovered/project.json:set997"
+      ],
+      "ranges": [
+        [
+          4201892,
+          4202147
+        ]
+      ],
+      "va": 4201892
     },
     {
       "indexed_ranges": [
@@ -2479,6 +2582,44 @@
     {
       "indexed_ranges": [
         [
+          4224812,
+          4225032
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-unicode-overloads-20261122/proof.json",
+        "recovered/project.json:set998"
+      ],
+      "ranges": [
+        [
+          4224812,
+          4225032
+        ]
+      ],
+      "va": 4224812
+    },
+    {
+      "indexed_ranges": [
+        [
+          4225032,
+          4225341
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-unicode-overloads-20261122/proof.json",
+        "recovered/project.json:set998"
+      ],
+      "ranges": [
+        [
+          4225032,
+          4225341
+        ]
+      ],
+      "va": 4225032
+    },
+    {
+      "indexed_ranges": [
+        [
           4225344,
           4225515
         ]
@@ -2551,6 +2692,34 @@
         ]
       ],
       "va": 4225848
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-unit-startup-20261122/proof.json",
+        "recovered/project.json:set995"
+      ],
+      "ranges": [
+        [
+          4225964,
+          4226047
+        ]
+      ],
+      "va": 4225964
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-system-unit-startup-20261122/proof.json",
+        "recovered/project.json:set995"
+      ],
+      "ranges": [
+        [
+          4226048,
+          4226259
+        ]
+      ],
+      "va": 4226048
     },
     {
       "indexed_ranges": [
@@ -6705,6 +6874,25 @@
     {
       "indexed_ranges": [
         [
+          4297636,
+          4297720
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-variant-null-error-20261122/proof.json",
+        "recovered/project.json:set993"
+      ],
+      "ranges": [
+        [
+          4297636,
+          4297720
+        ]
+      ],
+      "va": 4297636
+    },
+    {
+      "indexed_ranges": [
+        [
           4297720,
           4297863
         ]
@@ -8694,6 +8882,34 @@
         ]
       ],
       "va": 4327788
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json",
+        "recovered/project.json:set994"
+      ],
+      "ranges": [
+        [
+          4327940,
+          4328060
+        ]
+      ],
+      "va": 4327940
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json",
+        "recovered/project.json:set994"
+      ],
+      "ranges": [
+        [
+          4328060,
+          4328230
+        ]
+      ],
+      "va": 4328060
     },
     {
       "indexed_ranges": [
@@ -74590,6 +74806,20 @@
       "va": 4892880
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-quaternion-assign-20261122/proof.json",
+        "recovered/project.json:set990"
+      ],
+      "ranges": [
+        [
+          4892948,
+          4893014
+        ]
+      ],
+      "va": 4892948
+    },
+    {
       "indexed_ranges": [
         [
           4893136,
@@ -74716,6 +74946,20 @@
         ]
       ],
       "va": 4893660
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/regex-error-dispatch-20261122/proof.json",
+        "recovered/project.json:set1000"
+      ],
+      "ranges": [
+        [
+          4894088,
+          4894958
+        ]
+      ],
+      "va": 4894088
     },
     {
       "indexed_ranges": [
@@ -75345,6 +75589,29 @@
     {
       "indexed_ranges": [
         [
+          4902808,
+          4902848
+        ],
+        [
+          4902904,
+          4903141
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/regex-unquote-20261122/proof.json",
+        "recovered/project.json:set1001"
+      ],
+      "ranges": [
+        [
+          4902808,
+          4903141
+        ]
+      ],
+      "va": 4902808
+    },
+    {
+      "indexed_ranges": [
+        [
           4903144,
           4905689
         ]
@@ -75383,6 +75650,29 @@
     {
       "indexed_ranges": [
         [
+          4905856,
+          4905948
+        ],
+        [
+          4906022,
+          4906600
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/regex-bitset-switch-20261122/proof.json",
+        "recovered/project.json:set1002"
+      ],
+      "ranges": [
+        [
+          4905856,
+          4906600
+        ]
+      ],
+      "va": 4905856
+    },
+    {
+      "indexed_ranges": [
+        [
           4906600,
           4906628
         ]
@@ -75402,6 +75692,71 @@
     {
       "indexed_ranges": [
         [
+          4906628,
+          4906702
+        ],
+        [
+          4906873,
+          4909109
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/regex-bitset-switch-20261122/proof.json",
+        "recovered/project.json:set1002"
+      ],
+      "ranges": [
+        [
+          4906628,
+          4909109
+        ]
+      ],
+      "va": 4906628
+    },
+    {
+      "indexed_ranges": [
+        [
+          4909112,
+          4909167
+        ],
+        [
+          4909330,
+          4909912
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/regex-first-set-20261122/proof.json",
+        "recovered/project.json:set1003"
+      ],
+      "ranges": [
+        [
+          4909112,
+          4909912
+        ]
+      ],
+      "va": 4909112
+    },
+    {
+      "indexed_ranges": [
+        [
+          4910008,
+          4910073
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/regex-execution-20261122/proof.json",
+        "recovered/project.json:set999"
+      ],
+      "ranges": [
+        [
+          4910008,
+          4910073
+        ]
+      ],
+      "va": 4910008
+    },
+    {
+      "indexed_ranges": [
+        [
           4910076,
           4910100
         ]
@@ -75417,6 +75772,25 @@
         ]
       ],
       "va": 4910076
+    },
+    {
+      "indexed_ranges": [
+        [
+          4910100,
+          4910480
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/regex-execution-20261122/proof.json",
+        "recovered/project.json:set999"
+      ],
+      "ranges": [
+        [
+          4910100,
+          4910496
+        ]
+      ],
+      "va": 4910100
     },
     {
       "indexed_ranges": [
@@ -75474,6 +75848,25 @@
         ]
       ],
       "va": 4910760
+    },
+    {
+      "indexed_ranges": [
+        [
+          4910916,
+          4911090
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/regex-error-raise-20261122/proof.json",
+        "recovered/project.json:set1004"
+      ],
+      "ranges": [
+        [
+          4910916,
+          4911131
+        ]
+      ],
+      "va": 4910916
     },
     {
       "indexed_ranges": [
@@ -80899,6 +81292,25 @@
       "va": 5031828
     },
     {
+      "indexed_ranges": [
+        [
+          5031884,
+          5031937
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-stock-lifecycle-20261122/proof.json",
+        "recovered/project.json:set977"
+      ],
+      "ranges": [
+        [
+          5031884,
+          5031937
+        ]
+      ],
+      "va": 5031884
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/library-glscene-collection-paths-20261121/proof.json",
@@ -81285,6 +81697,44 @@
     {
       "indexed_ranges": [
         [
+          5034204,
+          5034227
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-loaded-20261122/proof.json",
+        "recovered/project.json:set983"
+      ],
+      "ranges": [
+        [
+          5034204,
+          5034227
+        ]
+      ],
+      "va": 5034204
+    },
+    {
+      "indexed_ranges": [
+        [
+          5034244,
+          5034267
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-destroy-20261122/proof.json",
+        "recovered/project.json:set984"
+      ],
+      "ranges": [
+        [
+          5034244,
+          5034267
+        ]
+      ],
+      "va": 5034244
+    },
+    {
+      "indexed_ranges": [
+        [
           5034456,
           5034530
         ]
@@ -81318,6 +81768,25 @@
         ]
       ],
       "va": 5034536
+    },
+    {
+      "indexed_ranges": [
+        [
+          5034692,
+          5034738
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-stock-lifecycle-20261122/proof.json",
+        "recovered/project.json:set977"
+      ],
+      "ranges": [
+        [
+          5034692,
+          5034738
+        ]
+      ],
+      "va": 5034692
     },
     {
       "indexed_ranges": [],
@@ -82099,6 +82568,25 @@
         ]
       ],
       "va": 5052844
+    },
+    {
+      "indexed_ranges": [
+        [
+          5054396,
+          5054460
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-clearbuffers-20261122/proof.json",
+        "recovered/project.json:set986"
+      ],
+      "ranges": [
+        [
+          5054396,
+          5054460
+        ]
+      ],
+      "va": 5054396
     },
     {
       "indexed_ranges": [
@@ -83387,6 +83875,34 @@
       "va": 5116324
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-jpeg-vcl-startup-20261122/proof.json",
+        "recovered/project.json:set996"
+      ],
+      "ranges": [
+        [
+          5136608,
+          5136672
+        ]
+      ],
+      "va": 5136608
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-jpeg-vcl-startup-20261122/proof.json",
+        "recovered/project.json:set996"
+      ],
+      "ranges": [
+        [
+          5136672,
+          5136819
+        ]
+      ],
+      "va": 5136672
+    },
+    {
       "indexed_ranges": [
         [
           5150868,
@@ -83948,6 +84464,20 @@
       "va": 5153544
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-image-subclasses-20261122/proof.json",
+        "recovered/project.json:set975"
+      ],
+      "ranges": [
+        [
+          5153572,
+          5153639
+        ]
+      ],
+      "va": 5153572
+    },
+    {
       "indexed_ranges": [
         [
           5153788,
@@ -84010,6 +84540,20 @@
         ]
       ],
       "va": 5153880
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-image-save-20261122/proof.json",
+        "recovered/project.json:set988"
+      ],
+      "ranges": [
+        [
+          5153904,
+          5154042
+        ]
+      ],
+      "va": 5153904
     },
     {
       "indexed_ranges": [
@@ -85520,6 +86064,25 @@
     {
       "indexed_ranges": [
         [
+          5165612,
+          5165640
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-destroy-20261122/proof.json",
+        "recovered/project.json:set984"
+      ],
+      "ranges": [
+        [
+          5165612,
+          5165640
+        ]
+      ],
+      "va": 5165612
+    },
+    {
+      "indexed_ranges": [
+        [
           5165644,
           5165655
         ]
@@ -85868,6 +86431,25 @@
         ]
       ],
       "va": 5171148
+    },
+    {
+      "indexed_ranges": [
+        [
+          5171160,
+          5171204
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-loaded-20261122/proof.json",
+        "recovered/project.json:set983"
+      ],
+      "ranges": [
+        [
+          5171160,
+          5171204
+        ]
+      ],
+      "va": 5171160
     },
     {
       "indexed_ranges": [
@@ -86402,6 +86984,39 @@
     {
       "indexed_ranges": [
         [
+          5174168,
+          5174199
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-material-textureex-20261122/proof.json",
+        "recovered/project.json:set982"
+      ],
+      "ranges": [
+        [
+          5174168,
+          5174199
+        ]
+      ],
+      "va": 5174168
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-material-textureex-20261122/proof.json",
+        "recovered/project.json:set982"
+      ],
+      "ranges": [
+        [
+          5174200,
+          5174233
+        ]
+      ],
+      "va": 5174200
+    },
+    {
+      "indexed_ranges": [
+        [
           5174268,
           5174300
         ]
@@ -86417,6 +87032,25 @@
         ]
       ],
       "va": 5174268
+    },
+    {
+      "indexed_ranges": [
+        [
+          5174300,
+          5174315
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-loaded-20261122/proof.json",
+        "recovered/project.json:set983"
+      ],
+      "ranges": [
+        [
+          5174300,
+          5174315
+        ]
+      ],
+      "va": 5174300
     },
     {
       "indexed_ranges": [
@@ -86455,6 +87089,25 @@
         ]
       ],
       "va": 5176532
+    },
+    {
+      "indexed_ranges": [
+        [
+          5176600,
+          5176615
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-destroy-20261122/proof.json",
+        "recovered/project.json:set984"
+      ],
+      "ranges": [
+        [
+          5176600,
+          5176615
+        ]
+      ],
+      "va": 5176600
     },
     {
       "indexed_ranges": [
@@ -87107,6 +87760,20 @@
       "va": 5185732
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-texture-image-subclasses-20261122/proof.json",
+        "recovered/project.json:set974"
+      ],
+      "ranges": [
+        [
+          5185848,
+          5185915
+        ]
+      ],
+      "va": 5185848
+    },
+    {
       "indexed_ranges": [
         [
           5186064,
@@ -87171,6 +87838,20 @@
       "va": 5186156
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-image-save-20261122/proof.json",
+        "recovered/project.json:set988"
+      ],
+      "ranges": [
+        [
+          5186180,
+          5186318
+        ]
+      ],
+      "va": 5186180
+    },
+    {
       "indexed_ranges": [
         [
           5186796,
@@ -87206,6 +87887,25 @@
         ]
       ],
       "va": 5186956
+    },
+    {
+      "indexed_ranges": [
+        [
+          5188464,
+          5188539
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-vertexlist-constructor-20261122/proof.json",
+        "recovered/project.json:set970"
+      ],
+      "ranges": [
+        [
+          5188464,
+          5188539
+        ]
+      ],
+      "va": 5188464
     },
     {
       "indexed_ranges": [],
@@ -87790,6 +88490,39 @@
       "va": 5196660
     },
     {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-face-group-clear-20261122/proof.json",
+        "recovered/project.json:set992"
+      ],
+      "ranges": [
+        [
+          5198368,
+          5198435
+        ]
+      ],
+      "va": 5198368
+    },
+    {
+      "indexed_ranges": [
+        [
+          5198436,
+          5198493
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-silhouette-components-20261122/proof.json",
+        "recovered/project.json:set991"
+      ],
+      "ranges": [
+        [
+          5198436,
+          5198493
+        ]
+      ],
+      "va": 5198436
+    },
+    {
       "indexed_ranges": [
         [
           5198976,
@@ -87807,6 +88540,20 @@
         ]
       ],
       "va": 5198976
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-silhouette-components-20261122/proof.json",
+        "recovered/project.json:set991"
+      ],
+      "ranges": [
+        [
+          5199072,
+          5199153
+        ]
+      ],
+      "va": 5199072
     },
     {
       "indexed_ranges": [
@@ -87858,6 +88605,44 @@
         ]
       ],
       "va": 5199536
+    },
+    {
+      "indexed_ranges": [
+        [
+          5199544,
+          5199595
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-silhouette-components-20261122/proof.json",
+        "recovered/project.json:set991"
+      ],
+      "ranges": [
+        [
+          5199544,
+          5199595
+        ]
+      ],
+      "va": 5199544
+    },
+    {
+      "indexed_ranges": [
+        [
+          5199596,
+          5199648
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-silhouette-components-20261122/proof.json",
+        "recovered/project.json:set991"
+      ],
+      "ranges": [
+        [
+          5199596,
+          5199648
+        ]
+      ],
+      "va": 5199596
     },
     {
       "indexed_ranges": [
@@ -88498,6 +89283,25 @@
         ]
       ],
       "va": 5212948
+    },
+    {
+      "indexed_ranges": [
+        [
+          5213004,
+          5213108
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-skeleton-constructor-20261122/proof.json",
+        "recovered/project.json:set973"
+      ],
+      "ranges": [
+        [
+          5213004,
+          5213108
+        ]
+      ],
+      "va": 5213004
     },
     {
       "indexed_ranges": [],
@@ -101884,6 +102688,53 @@
     {
       "indexed_ranges": [
         [
+          5627732,
+          5627747
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-registry-20261122/proof.json",
+        "recovered/project.json:set987"
+      ],
+      "ranges": [
+        [
+          5627732,
+          5627747
+        ]
+      ],
+      "va": 5627732
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-renderpoint-20261122/proof.json",
+        "recovered/project.json:set980"
+      ],
+      "ranges": [
+        [
+          5628328,
+          5628407
+        ]
+      ],
+      "va": 5628328
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-renderpoint-20261122/proof.json",
+        "recovered/project.json:set980"
+      ],
+      "ranges": [
+        [
+          5628408,
+          5628414
+        ]
+      ],
+      "va": 5628408
+    },
+    {
+      "indexed_ranges": [
+        [
           5628416,
           5628425
         ]
@@ -101918,6 +102769,25 @@
         ]
       ],
       "va": 5628428
+    },
+    {
+      "indexed_ranges": [
+        [
+          5628852,
+          5628877
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-registry-20261122/proof.json",
+        "recovered/project.json:set987"
+      ],
+      "ranges": [
+        [
+          5628852,
+          5628877
+        ]
+      ],
+      "va": 5628852
     },
     {
       "indexed_ranges": [],
@@ -102168,6 +103038,25 @@
     {
       "indexed_ranges": [
         [
+          5629852,
+          5630198
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-corona-tangent-20261122/proof.json",
+        "recovered/project.json:set989"
+      ],
+      "ranges": [
+        [
+          5629852,
+          5630198
+        ]
+      ],
+      "va": 5629852
+    },
+    {
+      "indexed_ranges": [
+        [
           5630204,
           5630346
         ]
@@ -102187,6 +103076,124 @@
     {
       "indexed_ranges": [
         [
+          5632648,
+          5632663
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-registry-20261122/proof.json",
+        "recovered/project.json:set987"
+      ],
+      "ranges": [
+        [
+          5632648,
+          5632663
+        ]
+      ],
+      "va": 5632648
+    },
+    {
+      "indexed_ranges": [
+        [
+          5632664,
+          5632686
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-sampling-20261122/proof.json",
+        "recovered/project.json:set981"
+      ],
+      "ranges": [
+        [
+          5632664,
+          5632686
+        ]
+      ],
+      "va": 5632664
+    },
+    {
+      "indexed_ranges": [
+        [
+          5632744,
+          5632825
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-sampling-20261122/proof.json",
+        "recovered/project.json:set981"
+      ],
+      "ranges": [
+        [
+          5632744,
+          5632825
+        ]
+      ],
+      "va": 5632744
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-sampling-20261122/proof.json",
+        "recovered/project.json:set981"
+      ],
+      "ranges": [
+        [
+          5632832,
+          5632853
+        ]
+      ],
+      "va": 5632832
+    },
+    {
+      "indexed_ranges": [
+        [
+          5632860,
+          5632899
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-sampling-20261122/proof.json",
+        "recovered/project.json:set981"
+      ],
+      "ranges": [
+        [
+          5632860,
+          5632899
+        ]
+      ],
+      "va": 5632860
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-sampling-20261122/proof.json",
+        "recovered/project.json:set981"
+      ],
+      "ranges": [
+        [
+          5632900,
+          5632921
+        ]
+      ],
+      "va": 5632900
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-size-20261122/proof.json",
+        "recovered/project.json:set985"
+      ],
+      "ranges": [
+        [
+          5632928,
+          5633135
+        ]
+      ],
+      "va": 5632928
+    },
+    {
+      "indexed_ranges": [
+        [
           5633172,
           5633173
         ]
@@ -102201,6 +103208,44 @@
         ]
       ],
       "va": 5633172
+    },
+    {
+      "indexed_ranges": [
+        [
+          5635588,
+          5635862
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-size-20261122/proof.json",
+        "recovered/project.json:set985"
+      ],
+      "ranges": [
+        [
+          5635588,
+          5635862
+        ]
+      ],
+      "va": 5635588
+    },
+    {
+      "indexed_ranges": [
+        [
+          5635864,
+          5635933
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-imposter-registry-20261122/proof.json",
+        "recovered/project.json:set987"
+      ],
+      "ranges": [
+        [
+          5635864,
+          5635933
+        ]
+      ],
+      "va": 5635864
     },
     {
       "indexed_ranges": [
@@ -104379,6 +105424,20 @@
         ]
       ],
       "va": 5755816
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-flaregradient-constructor-20261122/proof.json",
+        "recovered/project.json:set971"
+      ],
+      "ranges": [
+        [
+          5767436,
+          5767523
+        ]
+      ],
+      "va": 5767436
     },
     {
       "indexed_ranges": [
@@ -120825,6 +121884,25 @@
         ]
       ],
       "va": 6231624
+    },
+    {
+      "indexed_ranges": [
+        [
+          6231644,
+          6231697
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-constructor-owner-20261122/proof.json",
+        "recovered/project.json:set969"
+      ],
+      "ranges": [
+        [
+          6231644,
+          6231697
+        ]
+      ],
+      "va": 6231644
     },
     {
       "indexed_ranges": [],
@@ -235562,6 +236640,25 @@
       "va": 8949140
     },
     {
+      "indexed_ranges": [
+        [
+          8949236,
+          8949320
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-persistent-constructor-20261122/proof.json",
+        "recovered/project.json:set972"
+      ],
+      "ranges": [
+        [
+          8949236,
+          8949320
+        ]
+      ],
+      "va": 8949236
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/library-glscene-persistent-lifetime-20261121/proof.json",
@@ -235574,6 +236671,20 @@
         ]
       ],
       "va": 8949320
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-particle-filer-20261122/proof.json",
+        "recovered/project.json:set979"
+      ],
+      "ranges": [
+        [
+          8949408,
+          8949474
+        ]
+      ],
+      "va": 8949408
     },
     {
       "indexed_ranges": [
@@ -235629,6 +236740,25 @@
         ]
       ],
       "va": 8949988
+    },
+    {
+      "indexed_ranges": [
+        [
+          8950480,
+          8950526
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-stock-lifecycle-20261122/proof.json",
+        "recovered/project.json:set976"
+      ],
+      "ranges": [
+        [
+          8950480,
+          8950526
+        ]
+      ],
+      "va": 8950480
     },
     {
       "indexed_ranges": [
@@ -235928,6 +237058,39 @@
         ]
       ],
       "va": 8962472
+    },
+    {
+      "indexed_ranges": [
+        [
+          8962580,
+          8962598
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/glscene-particle-life-20261122/proof.json",
+        "recovered/project.json:set978"
+      ],
+      "ranges": [
+        [
+          8962580,
+          8962598
+        ]
+      ],
+      "va": 8962580
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/glscene-particle-life-20261122/proof.json",
+        "recovered/project.json:set978"
+      ],
+      "ranges": [
+        [
+          8962624,
+          8962689
+        ]
+      ],
+      "va": 8962624
     },
     {
       "indexed_ranges": [
@@ -266202,11 +267365,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.1288337540512,
-    "full_proved_bytes": 1538203,
-    "indexed_bytes": 1322655,
-    "outside_index_bytes": 215548,
-    "unique_bodies": 14411,
-    "unique_indexed_bodies": 12503
+    "byte_percentage": 44.36711821271309,
+    "full_proved_bytes": 1548747,
+    "indexed_bytes": 1329797,
+    "outside_index_bytes": 218950,
+    "unique_bodies": 14473,
+    "unique_indexed_bodies": 12542
   }
 }

@@ -11,7 +11,7 @@ if __name__ == '__main__':
     ensure(Path(__file__).resolve().parents[1] / 'decomp/recovered')
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'decomp/experiments/fixed-map-bindings-127'))
     import install as binder
-    from operand_storage_install import source_data_backend
+    from combined_source_install import source_data_backend
 
     source_data.backend = source_data_backend(source_data.backend, binder)
     source_data.main()

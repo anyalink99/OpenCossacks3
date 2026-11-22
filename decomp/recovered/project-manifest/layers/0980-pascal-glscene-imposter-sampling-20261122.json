@@ -1,0 +1,418 @@
+{
+  "claim": "14 original GLScene imposter corona and damping Pascal methods with 856 indexed bytes",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ImposterProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "5b3db91cc00a35fb8186ad2cc2638288d8584a1541286d1adba3a4a33d4b3baa",
+      "file_offset": 1435288,
+      "indexed_bytes": 22,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5b3db91cc00a35fb8186ad2cc2638288d8584a1541286d1adba3a4a33d4b3baa",
+        "compiled_va": 4647304,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "5b3db91cc00a35fb8186ad2cc2638288d8584a1541286d1adba3a4a33d4b3baa",
+        "native_va": 5632664,
+        "patches": [],
+        "schema": 1,
+        "size": 22
+      },
+      "map_symbol": "ImposterSampling.TImposterSamplingView.SetCoronas",
+      "name": "TImposterSamplingView.SetCoronas",
+      "size": 22,
+      "unit": "ImposterSampling",
+      "va": 5632664
+    },
+    {
+      "baseline_sha256": "9498559096d6d00c46473d4267b130312c140f8ed6d005ed6dbc4213cdde3281",
+      "file_offset": 1435368,
+      "indexed_bytes": 81,
+      "instructions": 28,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "95f812d926e62947e90850d9db559b3f3f2db310e4b7eab9034da8f000cc45ac",
+        "compiled_va": 4647328,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          5,
+          5,
+          5,
+          3,
+          1,
+          3,
+          6,
+          2,
+          1,
+          2,
+          3,
+          6,
+          6,
+          3,
+          6,
+          1,
+          2,
+          2,
+          2,
+          3,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "9498559096d6d00c46473d4267b130312c140f8ed6d005ed6dbc4213cdde3281",
+        "native_va": 5632744,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4339544,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "647bf4ff",
+            "native_target": 4877924,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4647404,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "22",
+            "native_target": 5632820,
+            "offset": 41,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4647412,
+            "dependency": {
+              "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+              "size": 4,
+              "va": 4647412
+            },
+            "evidence": "readonly_literal_e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "3cf35500",
+            "native_target": 5632828,
+            "offset": 53,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 81
+      },
+      "map_symbol": "ImposterSampling.TImposterSamplingView.SetSamplingRatioBias",
+      "name": "TImposterSamplingView.SetSamplingRatioBias",
+      "size": 81,
+      "unit": "ImposterSampling",
+      "va": 5632744
+    },
+    {
+      "baseline_sha256": "0056aea76e5c1a01b682f897e79be033cc58d0514e282e70913d81b06b5a1ebc",
+      "file_offset": 1435456,
+      "indexed_bytes": 0,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d93a73968b001960ece6bb5cfb7615db2145b897ab7205ba9e85088acd0c82a1",
+        "compiled_va": 4647416,
+        "instruction_sizes": [
+          2,
+          6,
+          6,
+          2,
+          1,
+          3,
+          1
+        ],
+        "native_sha256": "0056aea76e5c1a01b682f897e79be033cc58d0514e282e70913d81b06b5a1ebc",
+        "native_va": 5632832,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4647440,
+            "dependency": {
+              "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+              "size": 4,
+              "va": 4647440
+            },
+            "evidence": "readonly_literal_e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "58f35500",
+            "native_target": 5632856,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "ImposterSampling.TImposterSamplingView.StoreSamplingRatioBias",
+      "name": "TImposterSamplingView.StoreSamplingRatioBias",
+      "size": 21,
+      "unit": "ImposterSampling",
+      "va": 5632832
+    },
+    {
+      "baseline_sha256": "fb0495dfba0ac5c0da76e95eadabe9a3c35b095db97147b1d6a36bbb1d5dde26",
+      "file_offset": 1435484,
+      "indexed_bytes": 39,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "fb0495dfba0ac5c0da76e95eadabe9a3c35b095db97147b1d6a36bbb1d5dde26",
+        "compiled_va": 4647444,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          6,
+          3,
+          2,
+          1,
+          2,
+          3,
+          6,
+          2,
+          2,
+          3,
+          1,
+          3
+        ],
+        "native_sha256": "fb0495dfba0ac5c0da76e95eadabe9a3c35b095db97147b1d6a36bbb1d5dde26",
+        "native_va": 5632860,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4647479,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "10",
+            "native_target": 5632895,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 39
+      },
+      "map_symbol": "ImposterSampling.TImposterSamplingView.SetSamplesAlphaScale",
+      "name": "TImposterSamplingView.SetSamplesAlphaScale",
+      "size": 39,
+      "unit": "ImposterSampling",
+      "va": 5632860
+    },
+    {
+      "baseline_sha256": "9ad1a6a8b2999c20f17860d0b6a3f2bc9b9449537076a61b8804d189744f688c",
+      "file_offset": 1435524,
+      "indexed_bytes": 0,
+      "instructions": 7,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e058a0ec15a8453c275f163dbd03895dc4f75ccdd9e2a26d6842976157a2b758",
+        "compiled_va": 4647484,
+        "instruction_sizes": [
+          2,
+          6,
+          6,
+          2,
+          1,
+          3,
+          1
+        ],
+        "native_sha256": "9ad1a6a8b2999c20f17860d0b6a3f2bc9b9449537076a61b8804d189744f688c",
+        "native_va": 5632900,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4647508,
+            "dependency": {
+              "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+              "size": 4,
+              "va": 4647508
+            },
+            "evidence": "readonly_literal_e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "9cf35500",
+            "native_target": 5632924,
+            "offset": 10,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 21
+      },
+      "map_symbol": "ImposterSampling.TImposterSamplingView.StoreSamplesAlphaScale",
+      "name": "TImposterSamplingView.StoreSamplesAlphaScale",
+      "size": 21,
+      "unit": "ImposterSampling",
+      "va": 5632900
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "glscene-imposter-sampling-20261122-fast-behaviours-156",
+  "origin": "recovered_pascal",
+  "output_image": "ImposterProbe.dll",
+  "source_directory": "pascal-glscene-imposter-sampling-20261122",
+  "sources": [
+    {
+      "path": "pascal-glscene-behaviours-156/GLBehaviours.pas",
+      "sha256": "5abd13cc23cbd0c58046bf428a93bc8e44bee6cb3e17255353ad07f30e4b554c"
+    },
+    {
+      "path": "pascal-glscene-behaviours-156/GLImposter.pas",
+      "sha256": "32ba3c75a8790fb72519b62f6d3d9cc98b995e4bf444a32321ca5b815b42afdb"
+    },
+    {
+      "path": "pascal-glscene-imposter-sampling-20261122/ImposterProbe.dpr",
+      "sha256": "497b9349b740185fd5f1b5e4c90dda43fecd0b08f65cb4d11be1e3b7057bcb5b"
+    },
+    {
+      "path": "pascal-glscene-imposter-sampling-20261122/ImposterSampling.pas",
+      "sha256": "29427ce26c437e6723b6bf25ad7a7293c2c97022ebf41ae3fc07c3ec6e96e884"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/ApplicationFileIO.pas",
+      "sha256": "01b2e921f0269b0b90e9655a5b80e6e867adf458f78ca7742e3bb4938cfb7044"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLContext.pas",
+      "sha256": "9454a5b6fea6cc2a0539a2e3cfb95694ff44c4a1a8c7838a7086f59b92c4a4d7"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLCrossPlatform.pas",
+      "sha256": "5ebc8fa687be55881568342d1b81639811b076fad1530e41c7ab0b20b3ce146a"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas",
+      "sha256": "74cb654ab5a9af929c685064eca8e854410b27e82b55576e7584b683a8317f44"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLMisc.pas",
+      "sha256": "1a004d56523740ff7894d173704ef033574391d79cc62f13bdcbf16f43c77878"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.inc",
+      "sha256": "58998e823365069f88d1d1614aaa9c108add787f04b2698011c38f2e6ad572d2"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+      "sha256": "726d44610d75ac3ffba002993bc6c9fe3ee649bb291c271d37c6f4363f0a0e36"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas",
+      "sha256": "34987fc81d6b5ebf74e1cefa36e4bb3f05622ea053d2196306a1fff7208f6c4e"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLState.pas",
+      "sha256": "7f63db2f37667c6e41c4116242cdf0a61fc1ed6e2bb0deab412478bd45cf2b39"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLStrings.pas",
+      "sha256": "3d074a8fb6e95487368ace402a4df47694e57f316582976e8c464c37d09bf4a5"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "sha256": "8f4256def0f900bc8b1265e65202c5502fb6bb7accdcea95cbd7de5d7ab659e6"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLUtils.pas",
+      "sha256": "ce91b07b2ec0928e3418ae1a550f159b33c15a7dee28c0c5f45ffe823b03038b"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/GeometryBB.pas",
+      "sha256": "2924f5e95abe786b8b99e87f82a3ee29ea4a736b9110cc021b67c47113f01260"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/OpenGL1x.pas",
+      "sha256": "c32f584f8d11639a0669339bbc500089ffa9aed5e8f73c34a730a3a5a64a8491"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/PersistentClasses.pas",
+      "sha256": "41872aece8ab68b951efaa87d2d66672e4e9be23860571a5511ad12546405492"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/Spline.pas",
+      "sha256": "48f9fe9906fc0a0436e82d9dd1c4b8269df388dac175e8fbdacfcf74b3ee03b6"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorGeometry.pas",
+      "sha256": "04760a880c375ad5097f826de5f13ad0afb7463a6bd4733565a44f8216931b20"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorLists.pas",
+      "sha256": "e0d5771f2cfe742a1d6014503833c101bed72c51e3886539fdfe5e0b2be0eaec"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/VectorTypes.pas",
+      "sha256": "151ad147c238f769aa317d5d6642d15db4bf97cae53d019cb9020b03591f760b"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/XCollection.pas",
+      "sha256": "5af24f615f126d4d81a6684380b5adfac9dd142ffb4aa5ae7421294c8b22f98c"
+    },
+    {
+      "path": "pascal-glscene-scene/svn-2004-06-30-GLScene/XOpenGL.pas",
+      "sha256": "e5144a5ed97c8552f89c4d8e5b12913e1c0da1045f50142347bbe4e479e98aa0"
+    }
+  ],
+  "unit_directories": [
+    "pascal-glscene-behaviours-156",
+    "pascal-glscene-imposter-sampling-20261122",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene"
+  ]
+}

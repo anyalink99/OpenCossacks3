@@ -1,0 +1,668 @@
+{
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/decomp.py": "6b35d573ba86fc5eb9e084d960023c11eff530517b6972c0eaef049428822828",
+    "decomp/experiments/data-section-20261122/residual.tsv": "466b239076295b047b30efa1e3cce817c6e2ec7399cee43d17960c75bd32c238",
+    "decomp/experiments/delphi-dialogs-panel-data-20261122/physical.py": "7e89f03c7652c17b6e8a53dac3e28fbd1bf4057482d677746459d8deaad3db1d",
+    "decomp/experiments/delphi-dialogs-panel-data-20261122/verify.py": "78c235de478e658896b605eb4bf4eb524a90c5753c3ef7eb39496af62d09b50a",
+    "decomp/experiments/delphi-vcl-ordinal-options-20261122/cases.json": "4bab0a73f9722c502a42acdc602252c5e89c20a053ea098d3e32cfb3b579889e",
+    "decomp/experiments/delphi-vcl-ordinal-options-20261122/physical.py": "f552426ffbc6fc3663c35e6437ea36bc46dc77bbd5ddbd453a91c2648a83d945",
+    "decomp/experiments/delphi-vcl-ordinal-options-20261122/tables.json": "6f70c4448048a6ea1eb3ff59bf51d4f40abee84c22ac10b438f2e6a72e628adb",
+    "decomp/experiments/delphi-vcl-ordinal-options-20261122/verify.py": "336b9bbf8c00e098394042bdadcc220853d2293aeb731bac1af35041b2926869",
+    "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/recovered/pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-fast-vcl-129/ToolWin.pas": "3ac159b6a91495668f2ddb1f07f54028c54d35bcf0bae7ded9bb2e43a0b46cdc",
+    "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+    "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38"
+  },
+  "module": "delphi-vcl-ordinal-options-20261122",
+  "physical_bytes": 360,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "poison": {
+    "distinct_file_intervals": [
+      [
+        5186504,
+        5186532
+      ],
+      [
+        5187296,
+        5187360
+      ],
+      [
+        5187364,
+        5187376
+      ],
+      [
+        5187376,
+        5187388
+      ],
+      [
+        5187388,
+        5187396
+      ],
+      [
+        5187424,
+        5187512
+      ],
+      [
+        5187512,
+        5187516
+      ],
+      [
+        5187516,
+        5187568
+      ],
+      [
+        5187588,
+        5187608
+      ],
+      [
+        5188600,
+        5188608
+      ],
+      [
+        5188608,
+        5188616
+      ],
+      [
+        5188616,
+        5188624
+      ],
+      [
+        5188624,
+        5188632
+      ],
+      [
+        5188632,
+        5188640
+      ],
+      [
+        5188644,
+        5188656
+      ],
+      [
+        5188656,
+        5188676
+      ]
+    ],
+    "mutation": "xor ff in each owned interval",
+    "poisoned_template_sha256": "3c94f9c9c34d9fef1632611605d7f316a31e3f15d00b45298ed9af4d553d1944",
+    "restored_byte_count": 360,
+    "restored_template_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa",
+    "retained_without_producers_sha256": "3c94f9c9c34d9fef1632611605d7f316a31e3f15d00b45298ed9af4d553d1944"
+  },
+  "probe_source_sha256": "1d15c0179d97ca7a318f8c0b74ea933bc4894c6265e6f8ed79ea7ea01f97de10",
+  "tables": [
+    {
+      "compiled_map_symbol": "VclOptionTables.Priorities",
+      "compiled_va": 4513088,
+      "interval": {
+        "baseline_sha256": "36e0b79fea7da6097611dbc6fe944069c7be280f1d293d89f5ed921424887668",
+        "fallbacks": [],
+        "file_offset": 5186504,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 28,
+        "source": "asm/delphi_vcl_ordinal_options_008f31c8.asm",
+        "source_sha256": "3e7680c11a02ca892b29695a3b9d1e7972a1d38448293514dda3e852ddfd72ec",
+        "va": 9384392
+      },
+      "member_names": [
+        "THREAD_PRIORITY_IDLE",
+        "THREAD_PRIORITY_LOWEST",
+        "THREAD_PRIORITY_BELOW_NORMAL",
+        "THREAD_PRIORITY_NORMAL",
+        "THREAD_PRIORITY_ABOVE_NORMAL",
+        "THREAD_PRIORITY_HIGHEST",
+        "THREAD_PRIORITY_TIME_CRITICAL"
+      ],
+      "native_relocation": 4382908,
+      "source": "decomp/recovered/pascal-fast-rtl-123/Classes.pas",
+      "symbol": "Classes.Priorities",
+      "values": [
+        4294967281,
+        4294967294,
+        4294967295,
+        0,
+        1,
+        2,
+        15
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.Pal16",
+      "compiled_va": 4513116,
+      "interval": {
+        "baseline_sha256": "b1e8db10651143f3c1632e387f5917b7f2d11ceccceb98ea8306136352dfc821",
+        "fallbacks": [],
+        "file_offset": 5187296,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 64,
+        "source": "asm/delphi_vcl_ordinal_options_008f34e0.asm",
+        "source_sha256": "f95ef1ef24dcc785251a20145f9fea066cbedaf3728da36d69ab38e1e8cf4d0d",
+        "va": 9385184
+      },
+      "member_names": [
+        "clBlack",
+        "clMaroon",
+        "clGreen",
+        "clOlive",
+        "clNavy",
+        "clPurple",
+        "clTeal",
+        "clDkGray",
+        "clLtGray",
+        "clRed",
+        "clLime",
+        "clYellow",
+        "clBlue",
+        "clFuchsia",
+        "clAqua",
+        "clWhite"
+      ],
+      "native_relocation": 4428224,
+      "source": "decomp/recovered/pascal-vcl-142/Graphics.pas",
+      "symbol": "Graphics.Pal16",
+      "values": [
+        0,
+        128,
+        32768,
+        32896,
+        8388608,
+        8388736,
+        8421376,
+        8421504,
+        12632256,
+        255,
+        65280,
+        65535,
+        16711680,
+        16711935,
+        16776960,
+        16777215
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.InnerStyles",
+      "compiled_va": 4513180,
+      "interval": {
+        "baseline_sha256": "a793829a02facc184584d96f9b5ab078907a0894a4588be70485afd1741001f1",
+        "fallbacks": [],
+        "file_offset": 5187364,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 12,
+        "source": "asm/delphi_vcl_ordinal_options_008f3524.asm",
+        "source_sha256": "3e2a8bc16ed570084cf7af709f368b75dc290d3d56e0aa4e3c33d41109b3378d",
+        "va": 9385252
+      },
+      "member_names": [
+        "0",
+        "BDR_RAISEDINNER",
+        "BDR_SUNKENINNER"
+      ],
+      "native_relocation": 4445736,
+      "source": "decomp/recovered/pascal-fast-vcl-129/ToolWin.pas",
+      "symbol": "ToolWin.InnerStyles",
+      "values": [
+        0,
+        4,
+        8
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.OuterStyles",
+      "compiled_va": 4513192,
+      "interval": {
+        "baseline_sha256": "ad5dc1478de06a4c2728ea528bd9361a4b945e92a414bf4d180cedaaeaa5f4cc",
+        "fallbacks": [],
+        "file_offset": 5187376,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 12,
+        "source": "asm/delphi_vcl_ordinal_options_008f3530.asm",
+        "source_sha256": "045d8c8d7222ce80e0f6e272e4dc239daa299a0f9939b851254eb006cab17f0b",
+        "va": 9385264
+      },
+      "member_names": [
+        "0",
+        "BDR_RAISEDOUTER",
+        "BDR_SUNKENOUTER"
+      ],
+      "native_relocation": 4445751,
+      "source": "decomp/recovered/pascal-fast-vcl-129/ToolWin.pas",
+      "symbol": "ToolWin.OuterStyles",
+      "values": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.Ctl3DStyles",
+      "compiled_va": 4513204,
+      "interval": {
+        "baseline_sha256": "b54b1a339e9f1b672af88b397362d05c99e30d790835dbfd74fc9117a6de76d3",
+        "fallbacks": [],
+        "file_offset": 5187388,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_vcl_ordinal_options_008f353c.asm",
+        "source_sha256": "28b1a47f9595d598d0265ec795973fc2738e96b7648bdf72dcbd5f1c801f8945",
+        "va": 9385276
+      },
+      "member_names": [
+        "BF_MONO",
+        "0"
+      ],
+      "native_relocation": 4445715,
+      "source": "decomp/recovered/pascal-fast-vcl-129/ToolWin.pas",
+      "symbol": "ToolWin.Ctl3DStyles",
+      "values": [
+        32768,
+        0
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.OpenOptions",
+      "compiled_va": 4513212,
+      "interval": {
+        "baseline_sha256": "fb8963807614fddb1243cf796158dc450348270b19a41aa8dd52b797b2dda499",
+        "fallbacks": [],
+        "file_offset": 5187424,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 88,
+        "source": "asm/delphi_vcl_ordinal_options_008f3560.asm",
+        "source_sha256": "69c27ffd59751dcbbcd5508708dd6e52cc328357f9be95847154be4525427485",
+        "va": 9385312
+      },
+      "member_names": [
+        "OFN_READONLY",
+        "OFN_OVERWRITEPROMPT",
+        "OFN_HIDEREADONLY",
+        "OFN_NOCHANGEDIR",
+        "OFN_SHOWHELP",
+        "OFN_NOVALIDATE",
+        "OFN_ALLOWMULTISELECT",
+        "OFN_EXTENSIONDIFFERENT",
+        "OFN_PATHMUSTEXIST",
+        "OFN_FILEMUSTEXIST",
+        "OFN_CREATEPROMPT",
+        "OFN_SHAREAWARE",
+        "OFN_NOREADONLYRETURN",
+        "OFN_NOTESTFILECREATE",
+        "OFN_NONETWORKBUTTON",
+        "OFN_NOLONGNAMES",
+        "OFN_EXPLORER",
+        "OFN_NODEREFERENCELINKS",
+        "OFN_ENABLEINCLUDENOTIFY",
+        "OFN_ENABLESIZING",
+        "OFN_DONTADDTORECENT",
+        "OFN_FORCESHOWHIDDEN"
+      ],
+      "native_relocation": 4452825,
+      "source": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.OpenOptions",
+      "values": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        256,
+        512,
+        1024,
+        2048,
+        4096,
+        8192,
+        16384,
+        32768,
+        65536,
+        131072,
+        262144,
+        524288,
+        1048576,
+        4194304,
+        8388608,
+        33554432,
+        268435456
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.OpenOptionsEx",
+      "compiled_va": 4513300,
+      "interval": {
+        "baseline_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+        "fallbacks": [],
+        "file_offset": 5187512,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 4,
+        "source": "asm/delphi_vcl_ordinal_options_008f35b8.asm",
+        "source_sha256": "8d5be84f0df70266870cfcc71470039d80c164d592a6a78645e40006db6f8870",
+        "va": 9385400
+      },
+      "member_names": [
+        "OFN_EX_NOPLACESBAR"
+      ],
+      "native_relocation": 4452928,
+      "source": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.OpenOptionsEx",
+      "values": [
+        1
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.FindOptions",
+      "compiled_va": 4513304,
+      "interval": {
+        "baseline_sha256": "d4a3c48b54dbf9d8b86394dcc59d4f7ff5e9d2293a391a23d1f53322be53bfd6",
+        "fallbacks": [],
+        "file_offset": 5187516,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 52,
+        "source": "asm/delphi_vcl_ordinal_options_008f35bc.asm",
+        "source_sha256": "51d4ab8272e91031ecc82dae53a3bf2eaaf9ac162e12a18fe0ad798cf659763f",
+        "va": 9385404
+      },
+      "member_names": [
+        "FR_DOWN",
+        "FR_FINDNEXT",
+        "FR_HIDEMATCHCASE",
+        "FR_HIDEWHOLEWORD",
+        "FR_HIDEUPDOWN",
+        "FR_MATCHCASE",
+        "FR_NOMATCHCASE",
+        "FR_NOUPDOWN",
+        "FR_NOWHOLEWORD",
+        "FR_REPLACE",
+        "FR_REPLACEALL",
+        "FR_WHOLEWORD",
+        "FR_SHOWHELP"
+      ],
+      "native_relocation": 4455362,
+      "source": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.FindOptions",
+      "values": [
+        1,
+        8,
+        32768,
+        65536,
+        16384,
+        4,
+        2048,
+        1024,
+        4096,
+        16,
+        32,
+        2,
+        128
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.IconIDs",
+      "compiled_va": 4513356,
+      "interval": {
+        "baseline_sha256": "0be3ea7b6635ca40d5c587b9ad4c27cee2812c03cfc7d94e57434a76051164a6",
+        "fallbacks": [],
+        "file_offset": 5187588,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 20,
+        "source": "asm/delphi_vcl_ordinal_options_008f3604.asm",
+        "source_sha256": "6f913d36064fa1264496aec84416c7a9f137f033151b93dd83e75d9f2c48c633",
+        "va": 9385476
+      },
+      "member_names": [
+        "IDI_EXCLAMATION",
+        "IDI_HAND",
+        "IDI_ASTERISK",
+        "IDI_QUESTION",
+        "nil"
+      ],
+      "native_relocation": 4458233,
+      "source": "decomp/recovered/pascal-vcl-142/Dialogs.pas",
+      "symbol": "Dialogs.IconIDs",
+      "values": [
+        32515,
+        32513,
+        32516,
+        32514,
+        0
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.ListStyles",
+      "compiled_va": 4513376,
+      "interval": {
+        "baseline_sha256": "3871debeb761105881f03cb15016744820fc7cdd6f30bb5348817d0df01d654c",
+        "fallbacks": [],
+        "file_offset": 5188600,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_vcl_ordinal_options_008f39f8.asm",
+        "source_sha256": "6bc5c5eded0b5fdb40442b1774fbcd61cac3f3acd2e9f1f17b30e56224d78cc3",
+        "va": 9386488
+      },
+      "member_names": [
+        "0",
+        "TBSTYLE_LIST"
+      ],
+      "native_relocation": 4566445,
+      "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.ListStyles",
+      "values": [
+        0,
+        4096
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.FlatStyles",
+      "compiled_va": 4513384,
+      "interval": {
+        "baseline_sha256": "a35ffc7906347f2497cb66ab04abf16fb27d3f81a85f9ab9e556adda77b64b3e",
+        "fallbacks": [],
+        "file_offset": 5188608,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_vcl_ordinal_options_008f3a00.asm",
+        "source_sha256": "0390122891fd9f029a0a8c4fa5c3d11d372a63f2f040bfb6bcde7bdd0d71dc49",
+        "va": 9386496
+      },
+      "member_names": [
+        "0",
+        "TBSTYLE_FLAT"
+      ],
+      "native_relocation": 4566430,
+      "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.FlatStyles",
+      "values": [
+        0,
+        2048
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.FlatOnXp",
+      "compiled_va": 4513392,
+      "interval": {
+        "baseline_sha256": "a35ffc7906347f2497cb66ab04abf16fb27d3f81a85f9ab9e556adda77b64b3e",
+        "fallbacks": [],
+        "file_offset": 5188616,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_vcl_ordinal_options_008f3a08.asm",
+        "source_sha256": "64d91f79ca158d28c31187809390d4c72baad35e21a59ba9e687de2cf62d23ac",
+        "va": 9386504
+      },
+      "member_names": [
+        "0",
+        "TBSTYLE_FLAT"
+      ],
+      "native_relocation": 4566409,
+      "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.FlatOnXp",
+      "values": [
+        0,
+        2048
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.TransparentStyles",
+      "compiled_va": 4513400,
+      "interval": {
+        "baseline_sha256": "763cb06a4315ce67ad6ee034881011a548eedb0305b72fa0196cc012b4b834e0",
+        "fallbacks": [],
+        "file_offset": 5188624,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_vcl_ordinal_options_008f3a10.asm",
+        "source_sha256": "dd5be5afabf0ce71b5f9ac01113112f8784a0f317815a9de129a40080b73d8c4",
+        "va": 9386512
+      },
+      "member_names": [
+        "0",
+        "TBSTYLE_TRANSPARENT"
+      ],
+      "native_relocation": 4566460,
+      "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.TransparentStyles",
+      "values": [
+        0,
+        32768
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.CustomizeStyles",
+      "compiled_va": 4513408,
+      "interval": {
+        "baseline_sha256": "f976b84a6792a2ba0959787a04b09482a1b8c68d44c7aefe7751b1b66629e0dd",
+        "fallbacks": [],
+        "file_offset": 5188632,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 8,
+        "source": "asm/delphi_vcl_ordinal_options_008f3a18.asm",
+        "source_sha256": "d57283b19d3f86a665230e2b08f951d810279975274dcc615638af9b7721b874",
+        "va": 9386520
+      },
+      "member_names": [
+        "0",
+        "CCS_ADJUSTABLE"
+      ],
+      "native_relocation": 4566475,
+      "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.CustomizeStyles",
+      "values": [
+        0,
+        32
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.ComboBoxExStyles",
+      "compiled_va": 4513416,
+      "interval": {
+        "baseline_sha256": "88a785e43f0814338c5cb47bde7de708c7172eabad671e4511199c78a3b4daa1",
+        "fallbacks": [],
+        "file_offset": 5188644,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 12,
+        "source": "asm/delphi_vcl_ordinal_options_008f3a24.asm",
+        "source_sha256": "a2e40b0c26f1866c52e0446709ea624a0b201ee84f0ebe8a85e68738a4f0269b",
+        "va": 9386532
+      },
+      "member_names": [
+        "CBS_DROPDOWN",
+        "CBS_SIMPLE",
+        "CBS_DROPDOWNLIST"
+      ],
+      "native_relocation": 4585774,
+      "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.ComboBoxExStyles",
+      "values": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "compiled_map_symbol": "VclOptionTables.ComboExStyles",
+      "compiled_va": 4513428,
+      "interval": {
+        "baseline_sha256": "8bcb7cb85b6eb1c76a7701098873122a214f481a43e0c8db2882757fe1e7afe2",
+        "fallbacks": [],
+        "file_offset": 5188656,
+        "instructions": 0,
+        "opaque_instruction_bytes": 0,
+        "reassembled_bytes": 0,
+        "reassembled_instructions": 0,
+        "size": 20,
+        "source": "asm/delphi_vcl_ordinal_options_008f3a30.asm",
+        "source_sha256": "84cbbf43458456e22cb058c9153375b3adc66878e2ca911497f08167c0c43423",
+        "va": 9386544
+      },
+      "member_names": [
+        "CBES_EX_CASESENSITIVE",
+        "CBES_EX_NOEDITIMAGE",
+        "CBES_EX_NOEDITIMAGEINDENT",
+        "CBES_EX_NOSIZELIMIT",
+        "CBES_EX_PATHWORDBREAKPROC"
+      ],
+      "native_relocation": 4587298,
+      "source": "decomp/recovered/pascal-vcl-142/ComCtrls.pas",
+      "symbol": "ComCtrls.ComboExStyles",
+      "values": [
+        16,
+        1,
+        2,
+        8,
+        4
+      ]
+    }
+  ]
+}

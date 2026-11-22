@@ -1,0 +1,57 @@
+{
+  "carriers": {
+    "fast-effects-153": {
+      "candidates": [
+        {
+          "native_name": "OSWParticleFX.TOSWParticleFXEffect.Destroy",
+          "native_upper": 8950528,
+          "scoped_cleanup": {
+            "constructor": false,
+            "epilogue": "5e5bc3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 46
+          },
+          "size": 46,
+          "source": "pascal-glscene-effects-153/GLParticleFX.pas",
+          "symbol": "glparticlefx.tglparticlefxeffect.destroy",
+          "va": 8950480
+        }
+      ]
+    },
+    "fast-lens-137": {
+      "candidates": [
+        {
+          "native_name": "OSWScene.TOSWBehaviours.Create",
+          "native_upper": 5031940,
+          "scoped_cleanup": {
+            "constructor": true,
+            "epilogue": "0c8bc65e5bc3",
+            "expanded_finally": false,
+            "frames": 0,
+            "size": 53
+          },
+          "size": 53,
+          "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+          "symbol": "glscene.tglbehaviours.create",
+          "va": 5031884
+        },
+        {
+          "native_name": "OSWScene.TOSWCamera.Destroy",
+          "native_upper": 5034740,
+          "scoped_cleanup": {
+            "constructor": false,
+            "epilogue": "5e5bc3",
+            "expanded_finally": false,
+            "frames": 0,
+            "size": 46
+          },
+          "size": 46,
+          "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+          "symbol": "glscene.tglcamera.destroy",
+          "va": 5034692
+        }
+      ]
+    }
+  }
+}

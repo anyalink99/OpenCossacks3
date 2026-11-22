@@ -1,0 +1,35 @@
+{
+  "carriers": {
+    "fast-script-98ae": {
+      "candidates": [
+        {
+          "va": 5171160,
+          "native_upper": 5171204,
+          "size": 44,
+          "source": "pascal-glscene-scene/1000714-GLScene/GLTexture.pas",
+          "incoming": true,
+          "symbol": "gltexture.tgltextureex.loaded",
+          "native_name": "OSWTexture.sub_004EE7D8"
+        },
+        {
+          "va": 5174300,
+          "native_upper": 5174316,
+          "size": 15,
+          "source": "pascal-glscene-texture-loaded-20261122/TextureLoaded.pas",
+          "incoming": true,
+          "symbol": "textureloaded.tmaterialloadview.loaded",
+          "native_name": "OSWTexture.sub_004EF41C"
+        },
+        {
+          "va": 5034204,
+          "native_upper": 5034228,
+          "size": 23,
+          "source": "pascal-glscene-texture-loaded-20261122/TextureLoaded.pas",
+          "incoming": true,
+          "symbol": "textureloaded.tscenematerialloadview.loaded",
+          "native_name": "OSWScene.TOSWCustomSceneObject.Loaded"
+        }
+      ]
+    }
+  }
+}

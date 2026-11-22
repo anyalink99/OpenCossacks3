@@ -1,0 +1,245 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          95,
+          101,
+          "constructor TFaceGroupConnectivity.Create(PrecomputeFaceNormal: boolean);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TFaceGroupConnectivity",
+        "compiled_class": "TFaceGroupConnectivity",
+        "native_sha256": "1f9d3eb3136f13cb22243f47051fa2c3c9314823f929bb90255dc1379ec0ac13",
+        "slot": 12,
+        "style": "vmt",
+        "vmt": 5198204,
+        "width": 44
+      },
+      "free_operand_observations": 1,
+      "native_name": "TFaceGroupConnectivity.vmt[12]",
+      "native_upper": 5198496,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "frames": 0,
+        "size": 57
+      },
+      "size": 57,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tfacegroupconnectivity.create",
+      "va": 5198436
+    },
+    {
+      "declarations": [
+        [
+          213,
+          219,
+          "constructor TGLBaseMeshConnectivity.Create(PrecomputeFaceNormal: boolean);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWBaseMeshConnectivity",
+        "compiled_class": "TGLBaseMeshConnectivity",
+        "native_sha256": "035c47c72aa39b3932ef0eb6c28423364019f65b61c063098078bb73ba9ede7f",
+        "slot": 12,
+        "style": "vmt",
+        "vmt": 5198324,
+        "width": 16
+      },
+      "free_operand_observations": 2,
+      "native_name": "TOSWBaseMeshConnectivity.vmt[12]",
+      "native_upper": 5199156,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c65e5b595dc3",
+        "frames": 0,
+        "size": 81
+      },
+      "size": 81,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.create",
+      "va": 5199072
+    },
+    {
+      "declarations": [
+        [
+          288,
+          296,
+          "function TGLBaseMeshConnectivity.GetFaceCount: integer;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWBaseMeshConnectivity",
+        "compiled_class": "TGLBaseMeshConnectivity",
+        "native_sha256": "3ba9ee844f97821f2e6e21d24059bf50f53a4f7c88d7b2ab3d008ccc5b615157",
+        "slot": 4,
+        "style": "vmt",
+        "vmt": 5198324,
+        "width": 16
+      },
+      "free_operand_observations": 2,
+      "native_name": "TOSWBaseMeshConnectivity.vmt[1]",
+      "native_upper": 5199648,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c55d5f5e5bc3",
+        "frames": 0,
+        "size": 52
+      },
+      "size": 52,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.getfacecount",
+      "va": 5199596
+    },
+    {
+      "declarations": [
+        [
+          279,
+          287,
+          "function TGLBaseMeshConnectivity.GetEdgeCount: integer;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWBaseMeshConnectivity",
+        "compiled_class": "TGLBaseMeshConnectivity",
+        "native_sha256": "01ff33363741908d770978181f56c58d1f857f7f7e46608e419675960b84e8f3",
+        "slot": 0,
+        "style": "vmt",
+        "vmt": 5198324,
+        "width": 16
+      },
+      "free_operand_observations": 2,
+      "native_name": "TOSWBaseMeshConnectivity.vmt[0]",
+      "native_upper": 5199596,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c55d5f5e5bc3",
+        "frames": 0,
+        "size": 51
+      },
+      "size": 51,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.getedgecount",
+      "va": 5199544
+    }
+  ],
+  "carrier": "fast-script-98ad",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "mesh_connectivity": {
+    "body_contract": [
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4657196,
+        "compiled_sha256": "38f7d302a2543adae10b15de9767a316bc46d7efc90b5a05226b0ae08d8c0e2f",
+        "n_names": [
+          "_Unit111.TOSWBaseMeshConnectivity.Destroy"
+        ],
+        "native_sha256": "6d81eae42b67f134fb3f04d1e18094284d2669eb075c46724f1425a096541911",
+        "scope": {
+          "constructor": false,
+          "epilogue": "5e5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 54
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.destroy",
+        "upper": 5199536,
+        "va": 5199480
+      },
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4656700,
+        "compiled_sha256": "44001d96a807c372ddd38a3eeeb0f0051c4bc2a0294a5191d63f1bfe0964e0d1",
+        "n_names": [
+          "_Unit111.sub_004F5480"
+        ],
+        "native_sha256": "dbd86b051ae94a91e0a81f9fb4ddbf3071165e5e27791f23a26701abd6462dc2",
+        "scope": {
+          "constructor": false,
+          "epilogue": "52085f5e5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 93
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.Clear",
+        "upper": 5199072,
+        "va": 5198976
+      },
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4657252,
+        "compiled_sha256": "b13ce4cf9c295cf0c28449504768cd20935895b18c0f7eb225ffc87be3f899da",
+        "n_names": [
+          "_Unit111.sub_004F56B0"
+        ],
+        "native_sha256": "b13ce4cf9c295cf0c28449504768cd20935895b18c0f7eb225ffc87be3f899da",
+        "scope": {
+          "constructor": false,
+          "epilogue": "400c8b4008c3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 7
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.GetConnectivityCount",
+        "upper": 5199544,
+        "va": 5199536
+      },
+      {
+        "archive": "C:\\cossacks-deep\\.local\\bk-f4e2ab6",
+        "compiled": 4657364,
+        "compiled_sha256": "5110ff7f85c69ccfd6518068aed5f2509fa514163e912ddcfe99cd059458566d",
+        "n_names": [
+          "_Unit111.sub_004F5720"
+        ],
+        "native_sha256": "ade35873add2560d137f0ff858d35375e16582b3c483aa97b68060249e783264",
+        "scope": {
+          "constructor": false,
+          "epilogue": "5e5bc3",
+          "expanded_finally": true,
+          "frames": 0,
+          "size": 19
+        },
+        "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+        "symbol": "GLBaseMeshSilhouette.TGLBaseMeshConnectivity.GetFaceGroupConnectivity",
+        "upper": 5199668,
+        "va": 5199648
+      }
+    ],
+    "root": {
+      "dispatch": {
+        "class": "TOSWBaseMeshConnectivity",
+        "compiled_class": "TGLBaseMeshConnectivity",
+        "native_sha256": "6d81eae42b67f134fb3f04d1e18094284d2669eb075c46724f1425a096541911",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5198324,
+        "width": 16
+      },
+      "native_name": "_Unit111.TOSWBaseMeshConnectivity.Destroy",
+      "native_upper": 5199536,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 54
+      },
+      "size": 54,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.destroy",
+      "va": 5199480
+    }
+  },
+  "module": "glscene-silhouette-components-20261122",
+  "receipt": "decomp/experiments/glscene-silhouette-components-20261122/proof.json"
+}

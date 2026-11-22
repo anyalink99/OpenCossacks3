@@ -6,6 +6,7 @@ from pathlib import Path
 
 from recovery_coordination import Repository, Refusal
 from recovery_sysutils_transition import normalize_previous
+from recovery_unicode_transition import normalize_unicode_previous
 
 # Versioned narrative paths from validation-policy-80 and fast119.  A new
 # documentation path needs an explicit review before it can rebind a receipt.
@@ -51,6 +52,7 @@ def overlaps(left, right):
 def inspect_project(repo, base, project):
     old = repo.json_at(base, 'decomp/recovered/project.json')
     try:
+        old = normalize_unicode_previous(old, project)
         old = normalize_previous(old, project)
     except (KeyError, TypeError, ValueError) as error:
         raise Refusal('manifest_prefix_changed', str(error)) from error

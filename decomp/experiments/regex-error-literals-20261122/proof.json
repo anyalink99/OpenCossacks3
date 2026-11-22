@@ -1,0 +1,714 @@
+{
+  "consumer": "RegExpr.TRegExpr.ErrorMsg",
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/opaque-source-audit-20261122/proof.json": "3b8f60315662b16f50f05a5db0ee3c7b65044d103e0217758d0864a5337434dd",
+    "decomp/experiments/opaque-source-audit-20261122/storage.py": "8f41a2fb17de4ff53f2d73631b943d8d2a6f8b8b5e8c380685051ab013842bf6",
+    "decomp/experiments/opaque-source-audit-20261122/verify.py": "2da61fb9b863247f2a120a31af7b01b616562aac5f1dde0a0ca6c2d56fe53839",
+    "decomp/experiments/regex-error-dispatch-20261122/inputs-sha256.json": "72752e387dfbabfa3adcd00fee1e456d9ad4f53b89d29fdf575f8f0570aca0ae",
+    "decomp/experiments/regex-error-dispatch-20261122/proof.json": "e4e3f6cc47b945433c4e72f00355f88de006d90e8045927e6cea351266bb242e",
+    "decomp/experiments/regex-error-literals-20261122/cases.json": "04657f73dbec766af03b3ceea7a6bea08f9de86fb8c56649ed60fd0ea227747d",
+    "decomp/experiments/regex-error-literals-20261122/physical.py": "efdb2c73352c5841aea0cd8fb249ac8fff58da9525156cb31f74c00a04609e20",
+    "decomp/experiments/regex-error-literals-20261122/verify.py": "6defbbd536ca44d666d06f8ddc1e0c079c066223d0e46b88c7115684a25eb5c3",
+    "decomp/recovered/asm/00_004a1002_pascal_strings.asm": "7a18b877fb67fc201fda249c79bcfa87ec97b71969d45810e20a07d012263c40",
+    "decomp/recovered/pascal-regex-error-dispatch/RegExpr.pas": "a3b323b295ccaa9eca14b5ed193134312ef6e9ca538858b42ede760319db0de0"
+  },
+  "module": "regex-error-literals-20261122",
+  "native_consumer": 4894088,
+  "objects": [
+    {
+      "compiled_pointer": 4269548,
+      "offset": 697584,
+      "operands": [
+        341
+      ],
+      "sha256": "9eb3bc1df1f2a4d6b16c51d211b57655fd5c9999553ffaee1d27cce393417423",
+      "size": 18,
+      "text": "No errors",
+      "va": 4894960
+    },
+    {
+      "compiled_pointer": 4269568,
+      "offset": 697604,
+      "operands": [
+        355
+      ],
+      "sha256": "6e049c8ce7ccbe4eebdb4cd3ee16067dead8bffc9eb3eb818320fe549c575121",
+      "size": 38,
+      "text": "TRegExpr(comp): Null Argument",
+      "va": 4894980
+    },
+    {
+      "compiled_pointer": 4269608,
+      "offset": 697644,
+      "operands": [
+        369
+      ],
+      "sha256": "6ed99ea9323f2e2d29428972e1c5670dc5208c2e415ae34e2aea6ae47662d1c5",
+      "size": 39,
+      "text": "TRegExpr(comp): Regexp Too Big",
+      "va": 4895020
+    },
+    {
+      "compiled_pointer": 4269648,
+      "offset": 697684,
+      "operands": [
+        383
+      ],
+      "sha256": "4a83e27b5c98910db22877f5fb4103f62c84fdad327c3008a46c75e3d09fd3de",
+      "size": 45,
+      "text": "TRegExpr(comp): ParseReg Too Many ()",
+      "va": 4895060
+    },
+    {
+      "compiled_pointer": 4269696,
+      "offset": 697732,
+      "operands": [
+        397,
+        411
+      ],
+      "sha256": "8a9b4e47855426e23a33e12250c1e23f07645d8c9c8f08051287989e58af6f03",
+      "size": 46,
+      "text": "TRegExpr(comp): ParseReg Unmatched ()",
+      "va": 4895108
+    },
+    {
+      "compiled_pointer": 4269744,
+      "offset": 697780,
+      "operands": [
+        425
+      ],
+      "sha256": "836c7632590ad387499a68b386218db76eb4a50c8a188ff2b1ecadea2742f150",
+      "size": 45,
+      "text": "TRegExpr(comp): ParseReg Junk On End",
+      "va": 4895156
+    },
+    {
+      "compiled_pointer": 4269792,
+      "offset": 697828,
+      "operands": [
+        439
+      ],
+      "sha256": "8ff3330e55caa1e538380e9449cde35a0be6873b2506d076e24894d4fcdc85ff",
+      "size": 50,
+      "text": "TRegExpr(comp): *+ Operand Could Be Empty",
+      "va": 4895204
+    },
+    {
+      "compiled_pointer": 4269844,
+      "offset": 697880,
+      "operands": [
+        453
+      ],
+      "sha256": "57d8f7a4d0c3fd222531e117de4db798b3f3f6dfde6c1de0fa9e3274a7ff83da",
+      "size": 35,
+      "text": "TRegExpr(comp): Nested *?+",
+      "va": 4895256
+    },
+    {
+      "compiled_pointer": 4269880,
+      "offset": 697916,
+      "operands": [
+        467
+      ],
+      "sha256": "3c37a60a6f1bc0e43bd06e531c9a17f30ff87c633748eac98d5d7d3c1385ce04",
+      "size": 38,
+      "text": "TRegExpr(comp): Bad Hex Digit",
+      "va": 4895292
+    },
+    {
+      "compiled_pointer": 4269920,
+      "offset": 697956,
+      "operands": [
+        481
+      ],
+      "sha256": "780f07816393b5e2e1db27353ec6d9eda59ca076d8f57b7200753e9f31d3273b",
+      "size": 41,
+      "text": "TRegExpr(comp): Invalid [] Range",
+      "va": 4895332
+    },
+    {
+      "compiled_pointer": 4269964,
+      "offset": 698000,
+      "operands": [
+        495
+      ],
+      "sha256": "7e7ac2a870036afbccb33ee3561663f1cb9bd7a558ee84ccb9713ad250c1ba84",
+      "size": 46,
+      "text": "TRegExpr(comp): Parse Atom Trailing \\",
+      "va": 4895376
+    },
+    {
+      "compiled_pointer": 4270012,
+      "offset": 698048,
+      "operands": [
+        509
+      ],
+      "sha256": "e44e0992837b4df9a14cbe59b18542058fe77e51a84d22bacf79eb80c1b9e660",
+      "size": 45,
+      "text": "TRegExpr(comp): No Hex Code After \\x",
+      "va": 4895424
+    },
+    {
+      "compiled_pointer": 4270060,
+      "offset": 698096,
+      "operands": [
+        523
+      ],
+      "sha256": "cb07ca42e8fedd23d62974cb16a375af088b1618be1ac7bd76092eb700afca8e",
+      "size": 53,
+      "text": "TRegExpr(comp): Hex Code After \\x Is Too Big",
+      "va": 4895472
+    },
+    {
+      "compiled_pointer": 4270116,
+      "offset": 698152,
+      "operands": [
+        537
+      ],
+      "sha256": "ddd41a4ff1a64097114adb732b312b4faa20ecd97e24a623fae87ffa225071d1",
+      "size": 37,
+      "text": "TRegExpr(comp): Unmatched []",
+      "va": 4895528
+    },
+    {
+      "compiled_pointer": 4270156,
+      "offset": 698192,
+      "operands": [
+        551
+      ],
+      "sha256": "e20217cd6f9dcfde4ae087c0b2d974e116c6b1be4d07355e33a862deb16e17d0",
+      "size": 37,
+      "text": "TRegExpr(comp): Internal Urp",
+      "va": 4895568
+    },
+    {
+      "compiled_pointer": 4270196,
+      "offset": 698232,
+      "operands": [
+        565
+      ],
+      "sha256": "428127b50534b5c6405b3b14ac40eb65378d2bd0602c6c6cda7f794cf651ae6f",
+      "size": 45,
+      "text": "TRegExpr(comp): ?+*{ Follows Nothing",
+      "va": 4895608
+    },
+    {
+      "compiled_pointer": 4270244,
+      "offset": 698280,
+      "operands": [
+        579
+      ],
+      "sha256": "6e7735372a367b98c827482d3ce96e9976d4bca8dc2622b897bb2bda3645eadb",
+      "size": 35,
+      "text": "TRegExpr(comp): Trailing \\",
+      "va": 4895656
+    },
+    {
+      "compiled_pointer": 4270280,
+      "offset": 698316,
+      "operands": [
+        593
+      ],
+      "sha256": "0098c2dc0d0812c11a49871dfa7d1c72030b80584c5f012261d4f254d8dcf9fe",
+      "size": 52,
+      "text": "TRegExpr(comp): RarseAtom Internal Disaster",
+      "va": 4895692
+    },
+    {
+      "compiled_pointer": 4270332,
+      "offset": 698368,
+      "operands": [
+        607
+      ],
+      "sha256": "b98d7f04fd147544e6f06be2c1b4238383646e63cdbf09a115fe136de40b7489",
+      "size": 48,
+      "text": "TRegExpr(comp): BRACES Argument Too Big",
+      "va": 4895744
+    },
+    {
+      "compiled_pointer": 4270380,
+      "offset": 698416,
+      "operands": [
+        621
+      ],
+      "sha256": "566937e159fc6e2a97b62228b2b352c8a152360763db0544a2712a8008fc10ec",
+      "size": 57,
+      "text": "TRegExpr(comp): BRACE Min Param Greater then Max",
+      "va": 4895792
+    },
+    {
+      "compiled_pointer": 4270440,
+      "offset": 698476,
+      "operands": [
+        635
+      ],
+      "sha256": "4a077e75503ef08cc05108150ec21d0918394f84b41c8307403fc68cf724e74f",
+      "size": 45,
+      "text": "TRegExpr(comp): Unclosed (?#Comment)",
+      "va": 4895852
+    },
+    {
+      "compiled_pointer": 4270488,
+      "offset": 698524,
+      "operands": [
+        649
+      ],
+      "sha256": "65bcb1f58b6cf4b6e63ee125750e07a04a1e59dfb0b200668cdbc2122a1ad482",
+      "size": 178,
+      "text": "TRegExpr(comp): If you want take part in beta-testing BRACES '{min,max}' and non-greedy ops '*?', '+?', '??' for complex cases - remove '.' from {.$DEFINE ComplexBraces}",
+      "va": 4895900
+    },
+    {
+      "compiled_pointer": 4270668,
+      "offset": 698704,
+      "operands": [
+        663
+      ],
+      "sha256": "2c00f9c05f7b1ada59cc97b329a0cedf5b8fe6c5ffa64604e1373bdfa78ae9e9",
+      "size": 45,
+      "text": "TRegExpr(comp): Urecognized Modifier",
+      "va": 4896080
+    },
+    {
+      "compiled_pointer": 4270716,
+      "offset": 698752,
+      "operands": [
+        677
+      ],
+      "sha256": "55218c4c953ac2fd319092d18f750f4d9f316e807318d18f743878780f63aa98",
+      "size": 97,
+      "text": "TRegExpr(comp): LinePairedSeparator must countain two different chars or no chars at all",
+      "va": 4896128
+    },
+    {
+      "compiled_pointer": 4270816,
+      "offset": 698852,
+      "operands": [
+        691
+      ],
+      "sha256": "3cd9423cb622b792ee6328cb157f5a71d5ff5106ee78594dcd81c23cbbdd7fa3",
+      "size": 57,
+      "text": "TRegExpr(exec): RegRepeat Called Inappropriately",
+      "va": 4896228
+    },
+    {
+      "compiled_pointer": 4270876,
+      "offset": 698912,
+      "operands": [
+        705
+      ],
+      "sha256": "e3509720d213dc72661133bd72f81eec468cc7681004a273d20146701e2c69ee",
+      "size": 52,
+      "text": "TRegExpr(exec): MatchPrim Memory Corruption",
+      "va": 4896288
+    },
+    {
+      "compiled_pointer": 4270928,
+      "offset": 698964,
+      "operands": [
+        719
+      ],
+      "sha256": "131ed952c2b273fa8ba7abf4b0548ff0430b922b1f50948d441c05a7efb95ba0",
+      "size": 53,
+      "text": "TRegExpr(exec): MatchPrim Corrupted Pointers",
+      "va": 4896340
+    },
+    {
+      "compiled_pointer": 4270984,
+      "offset": 699020,
+      "operands": [
+        733
+      ],
+      "sha256": "7e584f99b7a049800481dbd158b6edce7b3847d8e9ae13797912a08389dc3705",
+      "size": 57,
+      "text": "TRegExpr(exec): Not Assigned Expression Property",
+      "va": 4896396
+    },
+    {
+      "compiled_pointer": 4271044,
+      "offset": 699080,
+      "operands": [
+        747
+      ],
+      "sha256": "8fda5ca6b0930f3d0102bff85ec74286c6bec350b39c10a01df55cc1d1cd863d",
+      "size": 42,
+      "text": "TRegExpr(exec): Corrupted Program",
+      "va": 4896456
+    },
+    {
+      "compiled_pointer": 4271088,
+      "offset": 699124,
+      "operands": [
+        761
+      ],
+      "sha256": "b4bc430239863cc292479be979f7817388230eff2219e04afb76f195f6523ac7",
+      "size": 50,
+      "text": "TRegExpr(exec): No Inpit String Specified",
+      "va": 4896500
+    },
+    {
+      "compiled_pointer": 4271140,
+      "offset": 699176,
+      "operands": [
+        775
+      ],
+      "sha256": "48450446244b2946c64754ab64400b724aa64c1b6d0cc982998e1dec37b04106",
+      "size": 54,
+      "text": "TRegExpr(exec): Offset Must Be Greater Then 0",
+      "va": 4896552
+    },
+    {
+      "compiled_pointer": 4271196,
+      "offset": 699232,
+      "operands": [
+        789
+      ],
+      "sha256": "4f12ef010fe6ec9b9854d493d0599befbd7a795285fc3a13756b439915a22cd4",
+      "size": 51,
+      "text": "TRegExpr(exec): ExecNext Without Exec[Pos]",
+      "va": 4896608
+    },
+    {
+      "compiled_pointer": 4271248,
+      "offset": 699284,
+      "operands": [
+        803
+      ],
+      "sha256": "acd8c7a808556ba6c413f1edf3df2b543b4596e51e7e1fffcb47458bdc171259",
+      "size": 59,
+      "text": "TRegExpr(exec): GetInputString Without InputString",
+      "va": 4896660
+    },
+    {
+      "compiled_pointer": 4271308,
+      "offset": 699344,
+      "operands": [
+        817
+      ],
+      "sha256": "ec16cfeebd14d1da28cb3c882b8acf2b78262a7d37145b156011b21d12768239",
+      "size": 41,
+      "text": "TRegExpr(dump): Corrupted Opcode",
+      "va": 4896720
+    },
+    {
+      "compiled_pointer": 4271352,
+      "offset": 699388,
+      "operands": [
+        831
+      ],
+      "sha256": "3edb3fc7fa0dd7b1386447d14cd1bb3e3772b34577077918ab539a389b68a930",
+      "size": 44,
+      "text": "TRegExpr(exec): Loop stack Exceeded",
+      "va": 4896764
+    },
+    {
+      "compiled_pointer": 4271396,
+      "offset": 699432,
+      "operands": [
+        845
+      ],
+      "sha256": "0a69c98a7fe74f0751119451b85d487f4b841c550abb65ec6bbfca7ea5cc7486",
+      "size": 49,
+      "text": "TRegExpr(exec): Loop Without LoopEntry !",
+      "va": 4896808
+    },
+    {
+      "compiled_pointer": 4271448,
+      "offset": 699484,
+      "operands": [
+        859
+      ],
+      "sha256": "872891cba496e76732680ac4382ea17796e65ed49c82d95922a09945528ba15e",
+      "size": 22,
+      "text": "Unknown error",
+      "va": 4896860
+    }
+  ],
+  "physical_bytes": 1846,
+  "previous_source_fields": [
+    {
+      "offset": 44290,
+      "size": 11,
+      "text": "iI",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 44302,
+      "size": 11,
+      "text": "rR",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 44314,
+      "size": 11,
+      "text": "sS",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 44326,
+      "size": 11,
+      "text": "gG",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 44338,
+      "size": 11,
+      "text": "mM",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 44350,
+      "size": 11,
+      "text": "xX",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 48002,
+      "size": 19,
+      "text": "0123456789",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 52042,
+      "size": 19,
+      "text": "0123456789",
+      "type": "AnsiString"
+    }
+  ],
+  "producer": "asm/00_004a1002_pascal_strings.asm",
+  "source": "decomp/recovered/pascal-regex-error-dispatch/RegExpr.pas",
+  "source_fields": [
+    {
+      "offset": 41198,
+      "size": 18,
+      "text": "No errors",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41218,
+      "size": 38,
+      "text": "TRegExpr(comp): Null Argument",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41258,
+      "size": 39,
+      "text": "TRegExpr(comp): Regexp Too Big",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41298,
+      "size": 45,
+      "text": "TRegExpr(comp): ParseReg Too Many ()",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41346,
+      "size": 46,
+      "text": "TRegExpr(comp): ParseReg Unmatched ()",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41394,
+      "size": 45,
+      "text": "TRegExpr(comp): ParseReg Junk On End",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41442,
+      "size": 50,
+      "text": "TRegExpr(comp): *+ Operand Could Be Empty",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41494,
+      "size": 35,
+      "text": "TRegExpr(comp): Nested *?+",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41530,
+      "size": 38,
+      "text": "TRegExpr(comp): Bad Hex Digit",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41570,
+      "size": 41,
+      "text": "TRegExpr(comp): Invalid [] Range",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41614,
+      "size": 46,
+      "text": "TRegExpr(comp): Parse Atom Trailing \\",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41662,
+      "size": 45,
+      "text": "TRegExpr(comp): No Hex Code After \\x",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41710,
+      "size": 53,
+      "text": "TRegExpr(comp): Hex Code After \\x Is Too Big",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41766,
+      "size": 37,
+      "text": "TRegExpr(comp): Unmatched []",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41806,
+      "size": 37,
+      "text": "TRegExpr(comp): Internal Urp",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41846,
+      "size": 45,
+      "text": "TRegExpr(comp): ?+*{ Follows Nothing",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41894,
+      "size": 35,
+      "text": "TRegExpr(comp): Trailing \\",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41930,
+      "size": 52,
+      "text": "TRegExpr(comp): RarseAtom Internal Disaster",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 41982,
+      "size": 48,
+      "text": "TRegExpr(comp): BRACES Argument Too Big",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42030,
+      "size": 57,
+      "text": "TRegExpr(comp): BRACE Min Param Greater then Max",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42090,
+      "size": 45,
+      "text": "TRegExpr(comp): Unclosed (?#Comment)",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42138,
+      "size": 178,
+      "text": "TRegExpr(comp): If you want take part in beta-testing BRACES '{min,max}' and non-greedy ops '*?', '+?', '??' for complex cases - remove '.' from {.$DEFINE ComplexBraces}",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42318,
+      "size": 45,
+      "text": "TRegExpr(comp): Urecognized Modifier",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42366,
+      "size": 97,
+      "text": "TRegExpr(comp): LinePairedSeparator must countain two different chars or no chars at all",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42466,
+      "size": 57,
+      "text": "TRegExpr(exec): RegRepeat Called Inappropriately",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42526,
+      "size": 52,
+      "text": "TRegExpr(exec): MatchPrim Memory Corruption",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42578,
+      "size": 53,
+      "text": "TRegExpr(exec): MatchPrim Corrupted Pointers",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42634,
+      "size": 57,
+      "text": "TRegExpr(exec): Not Assigned Expression Property",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42694,
+      "size": 42,
+      "text": "TRegExpr(exec): Corrupted Program",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42738,
+      "size": 50,
+      "text": "TRegExpr(exec): No Inpit String Specified",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42790,
+      "size": 54,
+      "text": "TRegExpr(exec): Offset Must Be Greater Then 0",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42846,
+      "size": 51,
+      "text": "TRegExpr(exec): ExecNext Without Exec[Pos]",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42898,
+      "size": 59,
+      "text": "TRegExpr(exec): GetInputString Without InputString",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 42958,
+      "size": 41,
+      "text": "TRegExpr(dump): Corrupted Opcode",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 43002,
+      "size": 44,
+      "text": "TRegExpr(exec): Loop stack Exceeded",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 43046,
+      "size": 49,
+      "text": "TRegExpr(exec): Loop Without LoopEntry !",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 43098,
+      "size": 22,
+      "text": "Unknown error",
+      "type": "AnsiString"
+    }
+  ],
+  "substitution": {
+    "assembled_chunks": 1,
+    "candidate_bytes": 1846,
+    "complete_image_match": true,
+    "mode": "invert persisted template bytes",
+    "source_edit_guard": true
+  }
+}
