@@ -1,8 +1,8 @@
-"""Fresh Pascal/MAP/CFG/link proof for 134 game routines written from shape templates.
+"""Fresh Pascal/MAP/CFG/link proof for game routines written from shape templates.
 
 Each unit holds one `sub_<VA>` body (a plain routine, or a method of a borrowed class
 view whose fields sit at the native offsets) plus `dep_<VA>` stubs that stand for native
-call targets. RTL calls bind by their unique IDR name (`system.@LStrAsg`), and the
+call targets (plain routines, static methods of the view, or a parent constructor). RTL calls bind by their unique IDR name (`system.@LStrAsg`), and the
 finally runtime by its pinned address. Every body is compiled fresh and proved by the
 strict `prove_body` and exact replay; a template is only a way to write the source.
 """
@@ -18,6 +18,7 @@ base = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(base)
 from address_link import image_bytes, sha, decode, replay_link
 from graph_link import code_symbols
+import d7_frames_bounds as frames
 UNIT = 'pascal-game-template-bodies-20261123'
 MODULE = 'game-template-bodies-20261123'
 ENTRY, IMAGE = 'GameTemplateBodies.dpr', 'GameTemplateBodies.dll'
@@ -39,6 +40,18 @@ def idr_names():
         if int(offset, 16) + 0x401000 == va:
             names.setdefault(label.casefold(), set()).add(va)
     return names
+
+
+def bounded(pe, at, upper, handler):
+    """Ordinary bounds; Delphi constructor frames (pop fs:[0]) use the frame-aware profile."""
+    try:
+        code, shape = base.bound(pe, at, upper, handler)
+        return code, shape, 'ordinary'
+    except Exception as error:
+        if not any(k in str(error) for k in ('segment', 'seh', 'frame', 'unreachable')):
+            raise
+    code, _, shape = frames.bounded(pe, at, upper, (handler,))
+    return code, shape, frames.PROFILE
 
 
 def run():
@@ -75,15 +88,15 @@ def run():
         symbols = code_symbols(text, c, item['unit'], allow_methods=True)
         chunks = index['ranges'][str(va)]['chunks']
         assert len(chunks) == 1 and chunks[0]['start'] == va
-        raw, ng = base.bound(n, va, chunks[0]['end'], FINALLY)
-        code, cg = base.bound(c, at, symbols[at]['upper_bound'], handler)
-        assert len(raw) == chunks[0]['end'] - va and not ng['frames'] and not cg['frames']
+        raw, ng, nprofile = bounded(n, va, chunks[0]['end'], FINALLY)
+        code, cg, cprofile = bounded(c, at, symbols[at]['upper_bound'], handler)
+        assert len(raw) == chunks[0]['end'] - va and nprofile == cprofile
         patches = base.base.p.prove_body(code, at, c, raw, va, n, bindings, finally_handlers=[FINALLY])
         q = dict(name=item['symbol'].split('.')[-1], symbol=item['symbol'], map_symbol=item['symbol'], va=va, compiled_va=at,
                  size=len(code), indexed_bytes=len(raw), outside_index_bytes=0, code=code.hex(), native=raw.hex(),
                  graph=cg, native_graph=ng, patches=patches, status='full_pascal_exact', compiled_sha256=sha(code),
                  native_sha256=sha(raw), instruction_sizes=[i.size for i in decode(code, at)], compiled_finally_handlers=[],
-                 native_chunks=chunks, idr_name=item['idr_name'])
+                 native_chunks=chunks, idr_name=item['idr_name'], bounds=cprofile)
         assert replay_link(code, at, c, va, link_proof(q)) == raw
         rows.append(q)
     own = {q['va'] for q in rows}

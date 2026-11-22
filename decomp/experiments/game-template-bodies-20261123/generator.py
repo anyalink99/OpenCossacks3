@@ -25,12 +25,13 @@ def at(expr, off, typ='Pointer'):
     return f'P{rec(off, typ)}({expr})^.F'
 
 
-def method(fields, head, body, stubs, deps):
-    """A borrowed class view: fields at their native offsets (the VMT pointer occupies 0..3)."""
-    return ('method', fields, head, body, stubs, deps)
+def method(fields, head, body, stubs, deps, methods=()):
+    """A borrowed class view: fields at their native offsets (the VMT pointer occupies 0..3).
+    ``methods`` are static-method stubs of the view that stand for native call targets."""
+    return ('method', fields, head, body, stubs, deps, list(methods))
 
 
-def class_decl(cls, fields, head):
+def class_decl(cls, fields, head, methods=()):
     parts, pos, k = [], 4, 0
     for off in sorted(fields):
         name, typ = fields[off]
@@ -39,17 +40,43 @@ def class_decl(cls, fields, head):
             parts.append(f'Pad{k}: array[0..{off - pos - 1}] of Byte;'); k += 1
         parts.append(f'{name}: {typ};')
         pos = off + 4
-    return f'{cls} = class(TObject) ' + ' '.join(parts) + f' {head} end;'
+    return f'{cls} = class(TObject) ' + ' '.join(parts) + ' ' + ' '.join(methods) + f' {head} end;'
 
 
 def match(asm):
     s = ' ; '.join(a.strip() for a in asm)
+    # List getter through static Count/Get methods of the same class.
+    m = re.fullmatch(rf'push ebx ; push esi ; mov esi, edx ; mov ebx, eax ; (cmp esi, -1 ; jle|test esi, esi ; jl) {H} ; mov eax, ebx ; call {H} ; cmp esi, eax ; jge {H} ; mov edx, esi ; mov eax, ebx ; call {H} ; pop esi ; pop ebx ; ret ; xor eax, eax ; pop esi ; pop ebx ; ret', s)
+    if m:
+        low = '(I > -1)' if m[1].startswith('cmp') else '(I >= 0)'
+        tc, tg = n(m[3]), n(m[5])
+        return method({}, 'function sub_X(I: Integer): TObject;',
+                      f'begin if {low} and (I < dep_{tc:08X}) then Result := TObject(dep_{tg:08X}(I)) else Result := nil; end;',
+                      [], [tc, tg], [f'function dep_{tc:08X}: Integer;', f'function dep_{tg:08X}(I: Integer): Pointer;'])
+    # Result := static method of the same class.
+    m = re.fullmatch(rf'push ebx ; mov ebx, eax ; mov eax, ebx ; call {H} ; pop ebx ; ret', s)
+    if m:
+        t = n(m[1])
+        return method({}, 'function sub_X: TObject;', f'begin Result := TObject(dep_{t:08X}); end;', [], [t],
+                      [f'function dep_{t:08X}: Pointer;'])
+    # M2(M1(B)) through static methods.
+    m = re.fullmatch(rf'push ebx ; push esi ; mov esi, edx ; mov ebx, eax ; mov edx, esi ; mov eax, ebx ; call {H} ; mov edx, eax ; mov eax, ebx ; call {H} ; pop esi ; pop ebx ; ret', s)
+    if m:
+        t1, t2 = n(m[1]), n(m[2])
+        meth = [f'function dep_{t1:08X}(B: TObject): TObject;'] + ([f'procedure dep_{t2:08X}(B: TObject);'] if t2 != t1 else [])
+        return method({}, 'procedure sub_X(B: TObject);', f'begin dep_{t2:08X}(dep_{t1:08X}(B)); end;', [], [t1, t2], meth)
+    # Constructor: inherited Create, optionally clearing one field.
+    m = re.fullmatch(rf'push ebx ; push esi ; test dl, dl ; je {H} ; add esp, -0x10 ; call {H} ; mov ebx, edx ; mov esi, eax ; xor edx, edx ; mov eax, esi ; call {H} ;(?: xor eax, eax ; mov dword ptr \[esi \+ {H}\], eax ;)? mov eax, esi ; test bl, bl ; je {H} ; call {H} ; pop dword ptr fs:\[0\] ; add esp, 0xc ; mov eax, esi ; pop esi ; pop ebx ; ret', s)
+    if m:
+        parent, field = n(m[3]), (n(m[4]) if m[4] else None)
+        body = 'begin inherited Create;' + (f' F{field:X} := nil;' if field is not None else '') + ' end;'
+        return ('ctor', parent, field, body)
     m = re.fullmatch(rf'push ebx ; push esi ; mov esi, edx ; mov ebx, eax ; cmp esi, -1 ; jle {H} ; cmp esi, dword ptr \[ebx \+ {H}\] ; jge {H} ; mov edx, esi ; mov eax, ebx ; call {H} ; pop esi ; pop ebx ; ret ; xor eax, eax ; pop esi ; pop ebx ; ret', s)
     if m:
         cnt, t = n(m[2]), n(m[4])
-        return method({cnt: ('FCount', 'Integer')}, f'function sub_X(I: Integer): Pointer;',
-                      f'begin if (I > -1) and (I < FCount) then Result := dep_{t:08X}(Self, I) else Result := nil; end;',
-                      [f'function dep_{t:08X}(A: Pointer; I: Integer): Pointer;'], [t])
+        return method({cnt: ('FCount', 'Integer')}, f'function sub_X(I: Integer): TObject;',
+                      f'begin if (I > -1) and (I < FCount) then Result := TObject(dep_{t:08X}(I)) else Result := nil; end;',
+                      [], [t], [f'function dep_{t:08X}(I: Integer): Pointer;'])
     m = re.fullmatch(rf'push ebx ; mov ebx, eax ; cmp dword ptr \[ebx \+ {H}\], 0 ; je {H} ; cmp dword ptr \[ebx \+ {H}\], 0 ; je {H} ; mov edx, dword ptr \[ebx \+ {H}\] ; mov eax, dword ptr \[ebx \+ {H}\] ; call {H} ; mov eax, ebx ; call {H} ; pop ebx ; ret', s)
     if m and {n(m[1]), n(m[3])} == {n(m[5]), n(m[6])} and n(m[1]) != n(m[3]):
         x, y, dx, ax, t1, t2 = n(m[1]), n(m[3]), n(m[5]), n(m[6]), n(m[7]), n(m[8])
@@ -136,14 +163,30 @@ for c in C:
     if not r:
         continue
     key = '%08X' % c['va']
+    if r[0] == 'ctor':
+        _, parent, field, body = r
+        cls, par = 'TV' + key, 'TP' + key
+        fields = f' Pad0: array[0..{field - 5}] of Byte; F{field:X}: Pointer;' if field is not None and field > 4 else \
+            (f' F{field:X}: Pointer;' if field is not None else '')
+        lines = [f'unit GB{key};', 'interface', 'type', f'{par} = class(TObject) constructor Create; end;',
+                 f'{cls} = class({par}){fields} constructor Create; end;', 'implementation',
+                 f'constructor {par}.Create; begin end;', f'constructor {cls}.Create;', body, 'end.', '']
+        out.append(dict(va=c['va'], key=key, size=c['size'], name=c['name'], unit='GB' + key,
+                        symbol=f'GB{key}.{cls}.Create', keep=f'@{cls}.Create', binds={f'GB{key}.{par}.Create': parent},
+                        text='\n'.join(lines)))
+        continue
     if r[0] == 'method':
-        _, fields, head, body, stubs, deps = r
+        _, fields, head, body, stubs, deps, methods = r
         cls = 'TV' + key
         head = head.replace('sub_X', 'sub_' + key)
         impl = re.sub(r'^(function|procedure) ', rf'\1 {cls}.', head)
-        lines = [f'unit GB{key};', 'interface', 'type', class_decl(cls, fields, head), *stubs, 'implementation']
+        lines = [f'unit GB{key};', 'interface', 'type', class_decl(cls, fields, head, methods), *stubs, 'implementation']
         for st in stubs:
             lines += [st, 'begin end;' if st.startswith('procedure') else 'begin Result := nil; end;']
+        for st in methods:
+            lines += [re.sub(r'^(function|procedure) ', rf'\1 {cls}.', st),
+                      'begin end;' if st.startswith('procedure') else
+                      ('begin Result := 0; end;' if st.endswith(': Integer;') else 'begin Result := nil; end;')]
         lines += [impl, body, 'end.', '']
         out.append(dict(va=c['va'], key=key, size=c['size'], name=c['name'], unit='GB' + key,
                         symbol=f'GB{key}.{cls}.sub_{key}', keep=f'@{cls}.sub_{key}', text='\n'.join(lines)))

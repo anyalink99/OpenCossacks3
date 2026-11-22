@@ -1,7 +1,7 @@
 unit GB00705DE0;
 interface
 type
-TV00705DE0 = class(TObject) Pad0: array[0..71] of Byte; FItem: Pointer; function sub_00705DE0: Pointer; end;
+TV00705DE0 = class(TObject) Pad0: array[0..71] of Byte; FItem: Pointer;  function sub_00705DE0: Pointer; end;
 function dep_00710260(A: Pointer): Pointer;
 implementation
 function dep_00710260(A: Pointer): Pointer;
