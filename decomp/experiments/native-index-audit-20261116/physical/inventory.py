@@ -53,9 +53,9 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
-    extension = 'synedit-command-name-storage-20261122'
-    command_names = (load_storage_adapter(extension, read)
-                     if any(row.get('source_string_proof') == extension for row in manifest['chunks']) else None)
+    extensions = {name: load_storage_adapter(name, read)
+                  for name in ('synedit-command-name-storage-20261122', 'library-ansi-storage-20261122')
+                  if any(row.get('source_string_proof') == name for row in manifest['chunks'])}
     for suffix, experiment in (('_hdr_glsl.asm', 'hdr-glsl-storage-20261121'),
                                ('_script_decls.asm', 'script-declaration-storage-20261121'),
                                ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
@@ -68,13 +68,14 @@ def storage_adapters(manifest, read):
                    for row in manifest['chunks']):
             continue
         adapter = load_storage_adapter(experiment, read)
-        if command_names is not None and experiment == 'opaque-source-audit-20261122':
+        if extensions and experiment == 'opaque-source-audit-20261122':
             def previous_owners(reader, current, blob, previous=adapter.owners):
-                return previous(reader, command_names.prior_manifest(reader, current), blob)
+                for extension in extensions.values():
+                    current = extension.prior_manifest(reader, current)
+                return previous(reader, current, blob)
             adapter = SimpleNamespace(owners=previous_owners)
         yield experiment, adapter
-    if command_names is not None:
-        yield extension, command_names
+    yield from extensions.items()
 
 
 def main():

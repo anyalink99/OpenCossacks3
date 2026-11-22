@@ -793,6 +793,7 @@
       "size": 65537,
       "source": "asm/00_00401000.asm",
       "source_sha256": "0992993ba8ea0cefbcb4b59b147aa727f075a2db76a8ff041e6f09d768c5ca05",
+      "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
         {
           "offset": 47792,
@@ -804,6 +805,30 @@
           "offset": 47808,
           "size": 14,
           "text": "False",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 49356,
+          "size": 11,
+          "text": "\\:",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 49440,
+          "size": 11,
+          "text": "\\:",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 49644,
+          "size": 11,
+          "text": "\\:",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 49716,
+          "size": 12,
+          "text": ".\\:",
           "type": "AnsiString"
         },
         {
@@ -834,6 +859,36 @@
           "offset": 63760,
           "size": 10,
           "text": "1",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64244,
+          "size": 10,
+          "text": "1",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64260,
+          "size": 12,
+          "text": "ggg",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64280,
+          "size": 13,
+          "text": "eeee",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64300,
+          "size": 11,
+          "text": "ee",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64312,
+          "size": 10,
+          "text": "e",
           "type": "AnsiString"
         }
       ],
@@ -1420,6 +1475,7 @@
       "size": 65536,
       "source": "asm/00_00421002.asm",
       "source_sha256": "670c3c875a0ab65a83737366110fb75ed48550e8c7c3aa17a5dfed77dbc0af89",
+      "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
         {
           "offset": 5352,
@@ -1596,9 +1652,21 @@
           "type": "ShortString"
         },
         {
+          "offset": 18286,
+          "size": 12,
+          "text": "nil",
+          "type": "AnsiString"
+        },
+        {
           "offset": 18474,
           "size": 10,
           "text": ".",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 19294,
+          "size": 15,
+          "text": "%s[%d]",
           "type": "AnsiString"
         },
         {
@@ -1614,9 +1682,21 @@
           "type": "AnsiString"
         },
         {
+          "offset": 23318,
+          "size": 11,
+          "text": "\r\n",
+          "type": "AnsiString"
+        },
+        {
           "offset": 31786,
           "size": 14,
           "text": "Owner",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 39190,
+          "size": 14,
+          "text": "%s_%d",
           "type": "AnsiString"
         },
         {
@@ -1665,6 +1745,18 @@
           "offset": 49126,
           "size": 15,
           "text": ".Owner",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55202,
+          "size": 13,
+          "text": "Left",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55218,
+          "size": 12,
+          "text": "Top",
           "type": "AnsiString"
         },
         {
@@ -2484,6 +2576,7 @@
       "size": 65536,
       "source": "asm/00_00431002.asm",
       "source_sha256": "695f2eadf873ba8560a966d92dd74b80046559f2aa3c7f8a706d674198080db3",
+      "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
         {
           "offset": 2550,
@@ -2495,6 +2588,30 @@
           "offset": 12974,
           "size": 13,
           "text": "Data",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13998,
+          "size": 12,
+          "text": "wmf",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14010,
+          "size": 12,
+          "text": "emf",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14022,
+          "size": 12,
+          "text": "ico",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14034,
+          "size": 12,
+          "text": "bmp",
           "type": "AnsiString"
         },
         {
@@ -2840,6 +2957,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 57490,
+          "size": 10,
+          "text": "\u0000",
+          "type": "AnsiString"
+        },
+        {
           "offset": 58526,
           "size": 10,
           "text": "\\",
@@ -2886,6 +3009,36 @@
           "size": 8,
           "text": "Dialogs",
           "type": "ShortString"
+        },
+        {
+          "offset": 62482,
+          "size": 11,
+          "text": "\r\n",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62498,
+          "size": 10,
+          "text": "&",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62510,
+          "size": 29,
+          "text": "%s%s%s%s%s%s%s%s%s%s",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64118,
+          "size": 14,
+          "text": "Image",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64134,
+          "size": 16,
+          "text": "Message",
+          "type": "AnsiString"
         }
       ],
       "va": 4395010
@@ -7480,6 +7633,7 @@
       "size": 65536,
       "source": "asm/00_00461002.asm",
       "source_sha256": "ba67ae5674b1eeef26bcc5773d5ed8c4da94ae5f017abc976927ba9c96d77fc0",
+      "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
         {
           "offset": 2292,
@@ -10530,6 +10684,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 33286,
+          "size": 11,
+          "text": "\r\n",
+          "type": "AnsiString"
+        },
+        {
           "offset": 53950,
           "size": 12,
           "text": "THintAction",
@@ -11102,6 +11262,7 @@
       "size": 65536,
       "source": "asm/00_00471002.asm",
       "source_sha256": "bbbd4bd1d8c3d83efa41d0d7d157293e74b3ffd541ae2a93fd8e55bf9cc36b76",
+      "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
         {
           "offset": 440,
@@ -12452,6 +12613,18 @@
           "size": 8,
           "text": "OnPopup",
           "type": "ShortString"
+        },
+        {
+          "offset": 64670,
+          "size": 10,
+          "text": "F",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 65010,
+          "size": 10,
+          "text": "^",
+          "type": "AnsiString"
         }
       ],
       "va": 4657154
@@ -27090,6 +27263,7 @@
       "size": 65536,
       "source": "asm/00_005a1012.asm",
       "source_sha256": "d715186e9ac865fa5e03b045c578b5ad7e0a4b9d13a53415259f310fdbeae48e",
+      "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
         {
           "offset": 38416,
@@ -27416,6 +27590,12 @@
           "type": "AnsiString"
         },
         {
+          "offset": 52494,
+          "size": 11,
+          "text": ": ",
+          "type": "AnsiString"
+        },
+        {
           "offset": 57674,
           "size": 18,
           "text": "LOCALHOST",
@@ -27443,6 +27623,18 @@
           "offset": 62650,
           "size": 10,
           "text": ".",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64506,
+          "size": 10,
+          "text": "\u0000",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64682,
+          "size": 10,
+          "text": "\u0000",
           "type": "AnsiString"
         },
         {
@@ -53440,7 +53632,44 @@
       "size": 65537,
       "source": "asm/00_008b1033.asm",
       "source_sha256": "b2632b1214b471a1a4e3a723fd2902e195f4a9b768430ca01e736c58c2ae9413",
+      "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
+        {
+          "offset": 9253,
+          "size": 31,
+          "text": "GetStringTypeEx failed",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 9617,
+          "size": 10,
+          "text": "\u0000",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 28241,
+          "size": 11,
+          "text": "\r\n",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 32609,
+          "size": 43,
+          "text": "No search engine has been assigned",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 47285,
+          "size": 26,
+          "text": "RemovedKeystrokes",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 47313,
+          "size": 24,
+          "text": "AddedKeystrokes",
+          "type": "AnsiString"
+        },
         {
           "offset": 49973,
           "size": 11,
@@ -53554,6 +53783,12 @@
           "size": 14,
           "text": "SynEditSearch",
           "type": "ShortString"
+        },
+        {
+          "offset": 63441,
+          "size": 25,
+          "text": "Pattern is empty",
+          "type": "AnsiString"
         }
       ],
       "va": 9113651
