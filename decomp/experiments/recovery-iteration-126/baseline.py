@@ -72,7 +72,7 @@ def main():
     sys.path.insert(0, str(binder))
     from carrier_sources import compile_layer as compile_scoped_carrier
     from install import build_function, compile_pascal as compile_fresh
-    from mixed import proof_compiler
+    from mixed import baseline_compilers, proof_compiler
     pe_cache_script = HERE.parent / 'canonical-pe-cache-20261120' / 'pe_cache.py'
     sys.path.insert(0, str(pe_cache_script.parent))
     from pe_cache import compiler_for_build
@@ -257,7 +257,8 @@ def main():
     subprocess.run = launch
     sys.argv = [str(TRANSPORT), str(BASELINE), *sys.argv[1:]]
     try:
-        runpy.run_path(str(TRANSPORT), run_name='__main__')
+        with baseline_compilers():
+            runpy.run_path(str(TRANSPORT), run_name='__main__')
     finally:
         backend.Store = store_type
         backend.functions = original_functions
