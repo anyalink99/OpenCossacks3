@@ -48,6 +48,7 @@ def ownership(report):
             for q in layer.get('functions',[]):assert not overlaps(q['va'],q['va']+q['size']),hex(q['va'])
         else:labels.add('recovered/project.json:set%d'%n)
     assert len(labels)<=1
+    labels.add('decomp/experiments/pilot-bodies-20261122/proof.json')
     seen=set()
     for q in json.loads((ROOT/'recovery/accepted.json').read_bytes())['functions']:
         if q['va']in vas:

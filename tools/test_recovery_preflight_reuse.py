@@ -72,6 +72,23 @@ class Reuse(unittest.TestCase):
         with self.assertRaisesRegex(Refusal, 'changed'):
             self.check(ledger)
 
+    def test_newly_registered_verified_experiment_may_label_the_reuse(self):
+        report = 'decomp/experiments/pilot-bodies/proof.json'
+        ledger = self.reused()
+        ledger['functions'][0]['proof_sources'] = sorted([PILOT, NEW, report])
+        ledger['experiments'] = [PILOT, report]
+        with self.assertRaisesRegex(Refusal, 'changed'):
+            self.check(ledger)                       # registered without a verifier
+        ledger['experiment_verifiers'] = {report: 'decomp/experiments/pilot-bodies/verify.py'}
+        self.assertEqual(self.check(ledger), 2)
+        with self.assertRaisesRegex(Refusal, 'changed'):
+            self.check(ledger, frozenset())          # no appended installed layer: no reuse at all
+        old = copy.deepcopy(self.old)
+        old['experiments'] = [PILOT, report]
+        old['experiment_verifiers'] = {report: 'decomp/experiments/pilot-bodies/verify.py'}
+        with self.assertRaisesRegex(Refusal, 'changed'):  # an already accepted experiment cannot relabel
+            inspect_ledger(Repository(old), 'base', ledger, self.fresh, frozenset({NEW}))
+
     def test_unchanged_entry_is_not_a_reuse(self):
         self.assertFalse(reused_entry(entry(), entry(), {NEW}))
 

@@ -116,6 +116,10 @@ def inspect_ledger(repo, base, ledger, fresh, labels=frozenset()):
     for report, script in old.get('experiment_verifiers', {}).items():
         if ledger.get('experiment_verifiers', {}).get(report) != script:
             raise Refusal('proof_assignment_changed', f'Accepted verifier changed: {report}')
+    # A newly registered experiment with its own fresh verifier may also label reused entries.
+    verifiers = ledger.get('experiment_verifiers', {})
+    labels = frozenset(labels) | {report for report in set(ledger.get('experiments', [])) - set(old.get('experiments', []))
+                                  if report in verifiers} if labels else frozenset()
     current = {f['va']: f for f in ledger['functions']}
     if len(current) != len(ledger['functions']):
         raise Refusal('ledger_overlap', 'Duplicate accepted VA')

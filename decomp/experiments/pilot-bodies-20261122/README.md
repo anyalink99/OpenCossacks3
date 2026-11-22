@@ -6,7 +6,11 @@ the Sol repeat, the complex-recovery probes, the REA pilot and the division
 regression. Their Pascal was never added to the manifest, so the installed
 source coverage was 4,826 bytes below the ledger. This experiment closes that
 gap. It adds **no new source credit**: each body reuses the ledger interval its
-pilot already proved, and the ledger VA set does not change.
+pilot already proved, and the ledger VA set and byte totals do not change. The
+experiment is registered in the ledger with this `verify.py`; its 80 entries gain
+this proof and the installed layer as additional proof sources. The preflight
+admits exactly that change (`tools/test_recovery_preflight_reuse.py`) and refuses
+any other edit to an accepted entry.
 
 The installed sources are the pilot texts themselves. `selection.json` pins each
 origin file by SHA-256 and `prepare.py --check` regenerates the layer from it.
