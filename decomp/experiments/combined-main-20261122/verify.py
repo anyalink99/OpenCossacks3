@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -91,6 +92,40 @@ def run_frozen(work, verifier, name):
             result.check_returncode()
 
 
+@contextmanager
+def historical_text(work, pins):
+    """Restore only text representations authenticated by the original trial."""
+    saved = {}
+    manifest = work / pins
+    try:
+        if manifest.is_file():
+            for name, expected in json.loads(manifest.read_bytes()).items():
+                relative = Path(name)
+                if relative.suffix not in {'.py', '.frag', '.vert'} or relative.parts[:1] != ('decomp',):
+                    continue
+                file = (work / relative).resolve()
+                current = (ROOT / relative).resolve()
+                require(work in file.parents and ROOT in current.parents, 'Invalid frozen input path')
+                if not file.is_file() or not current.is_file():
+                    continue
+                # Only these trial directories have explicitly preserved the
+                # original LF or mixed line endings in the integrated checkout.
+                if not (current.parent / '.gitattributes').is_file():
+                    continue
+                raw = file.read_bytes()
+                if hashlib.sha256(raw).hexdigest() == expected:
+                    continue
+                exact = current.read_bytes()
+                if (hashlib.sha256(exact).hexdigest() == expected and
+                    raw.replace(b'\r\n', b'\n') == exact.replace(b'\r\n', b'\n')):
+                    saved[file] = raw
+                    file.write_bytes(exact)
+        yield
+    finally:
+        for file, raw in saved.items():
+            file.write_bytes(raw)
+
+
 def replay_lane(items):
     # The frozen trials also test exclusion of previously installed addresses. Replay each on
     # its original committed installation, then verify the projected layer above on the merged tree.
@@ -123,10 +158,11 @@ def replay_lane(items):
                 subprocess.run([sys.executable,'-B','tools/project_manifest.py','materialize'],cwd=work,check=True)
                 previous=revision
             require((work/name).read_bytes()==(ROOT/name).read_bytes(),'Wrong frozen evidence '+name)
-            require((work/verifier).read_bytes()==(ROOT/verifier).read_bytes(),'Wrong verifier '+verifier)
             print(verifier,revision,flush=True)
             try:
-                run_frozen(work, verifier, name)
+                with historical_text(work, pins):
+                    require((work/verifier).read_bytes()==(ROOT/verifier).read_bytes(),'Wrong verifier '+verifier)
+                    run_frozen(work, verifier, name)
             except subprocess.CalledProcessError:
                 failures.append(verifier)
             subprocess.run([*checkout_git,'diff','--quiet','HEAD'],cwd=work,check=True)
