@@ -99,6 +99,7 @@
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
     "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json": "decomp/experiments/delphi-extctrls-record-finalization-20261122/verify.py",
     "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json": "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/verify.py",
+    "decomp/experiments/delphi-psapi-20261122/proof.json": "decomp/experiments/delphi-psapi-20261122/verify.py",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json": "decomp/experiments/delphi-registry-close-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json": "decomp/experiments/delphi-stock-clipboard-text-20261120/verify.py",
@@ -910,6 +911,7 @@
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
     "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json",
     "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+    "decomp/experiments/delphi-psapi-20261122/proof.json",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
@@ -75466,6 +75468,77 @@
         ]
       ],
       "va": 4910760
+    },
+    {
+      "indexed_ranges": [
+        [
+          4911268,
+          4911726
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-psapi-20261122/proof.json",
+        "recovered/project.json:set967"
+      ],
+      "ranges": [
+        [
+          4911268,
+          4911726
+        ]
+      ],
+      "va": 4911268
+    },
+    {
+      "indexed_ranges": [
+        [
+          4912144,
+          4912179
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-psapi-20261122/proof.json",
+        "recovered/project.json:set967"
+      ],
+      "ranges": [
+        [
+          4912144,
+          4912179
+        ]
+      ],
+      "va": 4912144
+    },
+    {
+      "indexed_ranges": [
+        [
+          4912180,
+          4912226
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-psapi-20261122/proof.json",
+        "recovered/project.json:set968"
+      ],
+      "ranges": [
+        [
+          4912180,
+          4912226
+        ]
+      ],
+      "va": 4912180
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-psapi-20261122/proof.json",
+        "recovered/project.json:set968"
+      ],
+      "ranges": [
+        [
+          4912228,
+          4912236
+        ]
+      ],
+      "va": 4912228
     },
     {
       "indexed_ranges": [
@@ -266123,11 +266196,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.11085065082819,
-    "full_proved_bytes": 1537656,
-    "indexed_bytes": 1322116,
-    "outside_index_bytes": 215540,
-    "unique_bodies": 14407,
-    "unique_indexed_bodies": 12500
+    "byte_percentage": 44.1288337540512,
+    "full_proved_bytes": 1538203,
+    "indexed_bytes": 1322655,
+    "outside_index_bytes": 215548,
+    "unique_bodies": 14411,
+    "unique_indexed_bodies": 12503
   }
 }
