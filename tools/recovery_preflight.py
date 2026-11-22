@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 from recovery_coordination import Repository, Refusal
-from recovery_sysutils_transition import normalize_previous
+from recovery_dcu_retirement import normalize_previous
 
 # Versioned narrative paths from validation-policy-80 and fast119.  A new
 # documentation path needs an explicit review before it can rebind a receipt.

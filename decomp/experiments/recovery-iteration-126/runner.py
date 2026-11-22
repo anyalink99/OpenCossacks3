@@ -39,7 +39,7 @@ data_metadata = data_transition.extend_metadata(process.p.metadata)
 
 
 def checkpoint_metadata(old_project, project, old_ledger, ledger):
-    from recovery_sysutils_transition import normalize_previous
+    from recovery_dcu_retirement import normalize_previous
 
     return data_metadata(normalize_previous(old_project, project), project, old_ledger, ledger)
 

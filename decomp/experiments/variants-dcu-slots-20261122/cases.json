@@ -1,0 +1,56 @@
+[
+ {
+  "va": 4322368,
+  "method": "EmptyCompare",
+  "size": 19,
+  "declaration": "function EmptyCompare(L, R: TBaseType): TVarCompareResult;"
+ },
+ {
+  "va": 4322620,
+  "method": "IntCompare",
+  "size": 18,
+  "declaration": "function IntCompare(A, B: Integer): TVarCompareResult;"
+ },
+ {
+  "va": 4322640,
+  "method": "Int64Compare",
+  "size": 57,
+  "declaration": "function Int64Compare(const A, B: Int64): TVarCompareResult;"
+ },
+ {
+  "va": 4322700,
+  "method": "RealCompare",
+  "size": 39,
+  "declaration": "function RealCompare(const A, B: Double): TVarCompareResult;"
+ },
+ {
+  "va": 4322740,
+  "method": "DateCompare",
+  "size": 39,
+  "declaration": "function DateCompare(const A, B: TDateTime): TVarCompareResult;"
+ },
+ {
+  "va": 4322780,
+  "method": "CurrCompare",
+  "size": 43,
+  "declaration": "function CurrCompare(const A, B: Currency): TVarCompareResult;"
+ },
+ {
+  "va": 4327208,
+  "method": "TCustomVariantType.LeftPromotion",
+  "size": 19,
+  "declaration": "function TCustomVariantType.LeftPromotion(const V: TVarData; const Operator: TVarOp; out RequiredVarType: TVarType): Boolean;"
+ },
+ {
+  "va": 4327228,
+  "method": "TCustomVariantType.OlePromotion",
+  "size": 8,
+  "declaration": "function TCustomVariantType.OlePromotion(const V: TVarData; out RequiredVarType: TVarType): Boolean;"
+ },
+ {
+  "va": 4327260,
+  "method": "TCustomVariantType.RightPromotion",
+  "size": 19,
+  "declaration": "function TCustomVariantType.RightPromotion(const V: TVarData; const Operator: TVarOp; out RequiredVarType: TVarType): Boolean;"
+ }
+]

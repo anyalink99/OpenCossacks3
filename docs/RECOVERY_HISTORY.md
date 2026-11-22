@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Общее правило замены слотов штатного DCU на доказанный Pascal; первые девять слотов `Variants` дали 261 байт. Сканер и пересборка носителей теперь принимают legacy-слои и вложенные каталоги исходников. [Доказательства](../decomp/experiments/variants-dcu-slots-20261122/README.md).
+
 22 ноября 2026. Delphi `Variants._VarNeg`, `NullCompare`, `_VarFromInt` и `_VarToIntf` подключены из Pascal: 1 224 байта исходного покрытия. [Доказательства](../decomp/experiments/variants-pascal-remainder-20261122/README.md).
 
 22 ноября 2026. Из проверенных Pascal-значений порождаются 42 строковых операнда PsAPI и SynEdit, 942 уникальных байта данных. [Доказательства](../decomp/experiments/pascal-string-operand-storage-20261122/README.md).
