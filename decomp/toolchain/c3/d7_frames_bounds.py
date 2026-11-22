@@ -9,11 +9,14 @@ solely inside complete, paired Delphi 7 shapes:
 * try/finally: ``xor R,R; push ebp; push HANDLER; push fs:[R]; mov fs:[R],esp``
   for R in eax/ecx/edx/ebx, any number of frames, nested or sequential. HANDLER
   is a relocated internal address whose code is exactly ``jmp FINALLY_RUNTIME;
-  jmp short CLEANUP``. Exactly one unlink ``xor R,R; pop Q; pop ecx; pop ecx;
-  mov fs:[R],Q; push HANDLER+7`` (relocated) exists per frame, and CLEANUP is the
-  instruction following that push.
+  jmp short CLEANUP``. The unlink ``xor Z,Z; pop Q; pop ecx; pop ecx;
+  mov fs:[Z],Q; push CONTINUATION`` ends exactly at CLEANUP, CONTINUATION is a
+  relocated internal address (the code after the handler or a shared epilogue),
+  and no second identical unlink pushes the same continuation.
 * constructor frame removal: ``pop dword ptr fs:[0]`` directly after a direct
   call, in a body whose prologue tests the constructor flag (``test dl,dl``).
+* calls through a relocated absolute procedure variable (``call dword ptr [abs]``),
+  which return to their fallthrough; the operand remains a field to bind.
 
 try/except (HandleAnyException/HandleOnException) remains refused: its
 continuation and handler tables need their own proof. graph_link is unchanged;
@@ -58,21 +61,21 @@ def recognize(raw, start, upper, relocations, runtimes):
         if runtime not in runtimes:
             fail('handler_runtime_not_finally', hex(handler))
         cleanup = handler + 7 + struct.unpack_from('<b', raw, h + 6)[0]
-        continuation = handler + 7
-        unlinks = []
-        for u in range(off + 14, h - 13):
-            # The unlink may zero a different register than the registration (edx vs eax).
-            zero = raw[u + 1] & 7
-            if (raw[u] == 0x33 and raw[u + 1] >> 6 == 3 and (raw[u + 1] >> 3) & 7 == zero and zero in REGISTERS
-                    and 0x58 <= raw[u + 2] <= 0x5B and raw[u + 3:u + 5] == b'\x59\x59'
-                    and raw[u + 5:u + 8] == bytes([0x64, 0x89, (raw[u + 2] - 0x58) << 3 | zero])
-                    and raw[u + 8] == 0x68 and struct.unpack_from('<I', raw, u + 9)[0] == continuation):
-                unlinks.append(u)
-        if len(unlinks) != 1:
+        # The unlink is the 13 bytes just before the cleanup the handler bridges back to:
+        # xor Z,Z; pop Q; pop ecx; pop ecx; mov fs:[Z],Q; push CONTINUATION (relocated, internal).
+        u = cleanup - start - 13
+        zero = raw[u + 1] & 7 if 0 <= u < len(raw) - 13 else None
+        if (zero is None or not off + 14 <= u or u + 13 > h or raw[u] != 0x33 or raw[u + 1] >> 6 != 3
+                or (raw[u + 1] >> 3) & 7 != zero or zero not in REGISTERS
+                or not 0x58 <= raw[u + 2] <= 0x5B or raw[u + 3:u + 5] != b'YY'
+                or raw[u + 5:u + 8] != bytes([0x64, 0x89, (raw[u + 2] - 0x58) << 3 | zero]) or raw[u + 8] != 0x68):
             fail('unlink_count', hex(handler))
-        u, = unlinks
-        if relocations.get(start + u + 9) != 3 or cleanup != start + u + 13:
+        continuation = struct.unpack_from('<I', raw, u + 9)[0]
+        if relocations.get(start + u + 9) != 3 or not start + off + 14 < continuation < upper:
             fail('unlink_or_cleanup_target', hex(handler))
+        if any(raw[v:v + 8] == raw[u:u + 8] and struct.unpack_from('<I', raw, v + 9)[0] == continuation
+               for v in range(off + 14, h - 13) if v != u and raw[v + 8] == 0x68):
+            fail('unlink_count', hex(handler))
         frame = dict(registration=start + off, register=REGISTERS[reg], handler=handler, runtime=runtime,
                      unlink=start + u, cleanup=cleanup, continuation=continuation)
         frames.append(frame)
@@ -126,7 +129,12 @@ def bounded(pe, address, upper, runtimes):
             if op is None or op.type != X86_OP_IMM:
                 dynamic = (op is not None and op.size == 4 and
                            (op.type == X86_OP_REG or (op.type == X86_OP_MEM and (op.mem.base or op.mem.index))))
-                if not call or not dynamic:
+                # A call through a relocated absolute procedure variable also returns to its
+                # fallthrough; its memory operand is an address field that the proof must bind.
+                absolute = (op is not None and op.type == X86_OP_MEM and op.size == 4 and not op.mem.base
+                            and not op.mem.index and not op.mem.segment
+                            and relocations.get(at + ins.disp_offset) == 3)
+                if not call or not (dynamic or absolute):
                     raise LinkFailure('graph_indirect_control_flow')
             else:
                 target = op.imm & 0xFFFFFFFF

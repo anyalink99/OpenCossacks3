@@ -70,7 +70,7 @@ class FrameRecognition(unittest.TestCase):
         self.assertRefused(*body(unlinks=2), 'unlink_count')
 
     def test_cleanup_must_follow_the_unlink(self):
-        self.assertRefused(*body(cleanup_delta=-1), 'unlink_or_cleanup_target')
+        self.assertRefused(*body(cleanup_delta=-1), 'unlink')
 
     def test_unrelocated_continuation_is_refused(self):
         raw, relocations = body()

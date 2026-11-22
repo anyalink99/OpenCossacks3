@@ -97,5 +97,101 @@
   "va": 4320660,
   "profile": "ordinary",
   "declaration": "procedure NullOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);"
+ },
+ {
+  "method": "EmptyOp",
+  "va": 4320832,
+  "profile": "frames",
+  "declaration": "procedure EmptyOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);"
+ },
+ {
+  "method": "_VarToDate",
+  "va": 4310352,
+  "profile": "dense_case",
+  "declaration": "function _VarToDate(const V: TVarData): TDateTime;"
+ },
+ {
+  "method": "_VarToCurrency",
+  "va": 4311736,
+  "profile": "dense_case",
+  "declaration": "function _VarToCurrency(const V: TVarData): Currency;"
+ },
+ {
+  "method": "AnyOp",
+  "va": 4319472,
+  "profile": "frames",
+  "declaration": "procedure AnyOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);",
+  "joint": true
+ },
+ {
+  "method": "RealOp",
+  "va": 4319612,
+  "profile": "ordinary",
+  "declaration": "procedure RealOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);"
+ },
+ {
+  "method": "DateOp",
+  "va": 4319760,
+  "profile": "ordinary",
+  "declaration": "procedure DateOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);"
+ },
+ {
+  "method": "IntOp",
+  "va": 4319876,
+  "profile": "dense_case",
+  "declaration": "procedure IntOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);",
+  "dependency_only": true
+ },
+ {
+  "method": "Int64Op",
+  "va": 4320156,
+  "profile": "except",
+  "declaration": "procedure Int64Op(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);",
+  "except_profile": "auto"
+ },
+ {
+  "method": "CurrOp",
+  "va": 4320984,
+  "profile": "ordinary",
+  "declaration": "procedure CurrOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp; const LeftBase, RightBase: TBaseType);"
+ },
+ {
+  "method": "VarStrCat",
+  "va": 4318412,
+  "profile": "frames",
+  "declaration": "procedure VarStrCat(var Dest: Variant; const Source: Variant);"
+ },
+ {
+  "method": "_VarCast",
+  "va": 4301896,
+  "profile": "dense_case",
+  "declaration": "procedure _VarCast(var Dest: TVarData; const Source: TVarData; AVarType: Integer);"
+ },
+ {
+  "method": "VarOpRare",
+  "va": 4318592,
+  "profile": "frames",
+  "declaration": "procedure VarOpRare(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);",
+  "joint": true
+ },
+ {
+  "method": "SimpleVarOp",
+  "va": 4321376,
+  "profile": "dense_case",
+  "declaration": "procedure SimpleVarOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);",
+  "joint": true
+ },
+ {
+  "method": "_VarOp",
+  "va": 4322012,
+  "profile": "ordinary",
+  "declaration": "procedure _VarOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);",
+  "joint": true
+ },
+ {
+  "method": "VarCompareSimple",
+  "va": 4322932,
+  "profile": "dense_case",
+  "declaration": "function VarCompareSimple(const Left, Right: TVarData; const OpCode: TVarOp): TVarCompareResult;"
  }
 ]
