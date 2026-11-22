@@ -108,7 +108,13 @@ def replay_lane(items):
             # Some trials tightened a source pin after publishing the unchanged
             # report. Replay the revision containing all three final inputs.
             pins = (Path(verifier).parent/'inputs-sha256.json').as_posix()
-            revision=git(ROOT,'log','-1','--format=%H',LOCAL,'--',name,verifier,pins).decode().strip()
+            history = [name, verifier, pins]
+            if name == 'decomp/experiments/delphi-themed-menu-draw-20261121/proof.json':
+                # The original receipt pinned these three resource hashes.
+                # They entered Git in the follow-up that made the probe portable.
+                history.extend('decomp/recovered/pascal-menu-themed-draw/'+resource
+                               for resource in ('BUTTONS.RES', 'CONTROLS.RES', 'EXTDLGS.RES'))
+            revision=git(ROOT,'log','-1','--format=%H',LOCAL,'--',*history).decode().strip()
             require(revision,'Missing proof history '+name)
             if revision!=previous:
                 subprocess.run([*checkout_git,'checkout','-q','--detach',revision],cwd=work,check=True)
