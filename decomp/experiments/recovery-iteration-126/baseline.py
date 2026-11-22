@@ -222,7 +222,8 @@ def main():
                  'd7_regexpr_switch.py', 'd7_regexpr_switch_install.py',
                  'd7_regexpr_first_set.py', 'd7_regexpr_first_set_install.py',
                  'd7_regexpr_raise.py', 'd7_regexpr_raise_install.py',
-                 'typed_opaque_fields.py', 'typed_opaque_install.py', 'combined_source_install.py'):
+                 'typed_opaque_fields.py', 'typed_opaque_install.py', 'combined_source_install.py',
+                 'd7_except_sparse_cfg.py', 'd7_except_sparse_link.py', 'd7_except_sparse_install.py'):
         path = ROOT/'decomp/toolchain/c3'/name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
 
