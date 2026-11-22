@@ -16,7 +16,6 @@ prior = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prior)
 process, legacy = prior.process, prior.legacy
 prior.prior.growth.tooling.INVENTORY = HERE / 'reviewed-inputs.json'
-prior.prior.DATA_TRANSITION = HERE
 process.SCRIPT = legacy.old.SCRIPT = (HERE / 'runner.py').relative_to(prior.ROOT).as_posix()
 
 import json  # noqa: E402
