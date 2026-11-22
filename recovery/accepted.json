@@ -97,6 +97,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json": "decomp/experiments/delphi-extctrls-record-finalization-20261122/verify.py",
     "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json": "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json": "decomp/experiments/delphi-registry-close-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
@@ -904,6 +905,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json",
     "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
@@ -29035,6 +29037,20 @@
         ]
       ],
       "va": 4480052
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json",
+        "recovered/project.json:set959"
+      ],
+      "ranges": [
+        [
+          4480868,
+          4480937
+        ]
+      ],
+      "va": 4480868
     },
     {
       "indexed_ranges": [],
@@ -265759,10 +265775,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 44.1001074982534,
-    "full_proved_bytes": 1536894,
+    "full_proved_bytes": 1536963,
     "indexed_bytes": 1321794,
-    "outside_index_bytes": 215100,
-    "unique_bodies": 14384,
+    "outside_index_bytes": 215169,
+    "unique_bodies": 14385,
     "unique_indexed_bodies": 12493
   }
 }
