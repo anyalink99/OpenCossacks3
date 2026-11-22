@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Смешанная сборка порождает 101 имя команды SynEdit из доказанных Pascal-значений, 2 056 уникальных байт данных. [Доказательства](../decomp/experiments/synedit-command-name-storage-20261122/README.md).
+
 22 ноября 2026. Подключены 486 байт инициализации и финализации девяти модулей TNT, SynEdit и Indy. [Доказательства](../decomp/experiments/paired-library-counters-20261122/README.md).
 
 22 ноября 2026. Подключены 138 уникальных байт из трёх финализаторов SynEdit и TNT с доказанным владением счётчиками парных стартовых слотов. [Доказательства](../decomp/experiments/synedit-tnt-counter-finalization-20261122/README.md).

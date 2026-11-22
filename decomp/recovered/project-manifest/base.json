@@ -51700,6 +51700,7 @@
       "size": 65537,
       "source": "asm/00_008a1032.asm",
       "source_sha256": "59d22f9f6fb31d5a0e73e87455484c78b8df5208a4d7d60097ead9f424b2c72e",
+      "source_string_proof": "synedit-command-name-storage-20261122",
       "source_strings": [
         {
           "offset": 956,
@@ -52198,6 +52199,612 @@
           "size": 15,
           "text": "SynEditKeyCmds",
           "type": "ShortString"
+        },
+        {
+          "offset": 24526,
+          "size": 15,
+          "text": "ecNone",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24542,
+          "size": 15,
+          "text": "ecLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24558,
+          "size": 16,
+          "text": "ecRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24574,
+          "size": 13,
+          "text": "ecUp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24590,
+          "size": 15,
+          "text": "ecDown",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24606,
+          "size": 19,
+          "text": "ecWordLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24626,
+          "size": 20,
+          "text": "ecWordRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24646,
+          "size": 20,
+          "text": "ecLineStart",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24666,
+          "size": 18,
+          "text": "ecLineEnd",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24686,
+          "size": 17,
+          "text": "ecPageUp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24706,
+          "size": 19,
+          "text": "ecPageDown",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24726,
+          "size": 19,
+          "text": "ecPageLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24746,
+          "size": 20,
+          "text": "ecPageRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24766,
+          "size": 18,
+          "text": "ecPageTop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24786,
+          "size": 21,
+          "text": "ecPageBottom",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24810,
+          "size": 20,
+          "text": "ecEditorTop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24830,
+          "size": 23,
+          "text": "ecEditorBottom",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24854,
+          "size": 17,
+          "text": "ecGotoXY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24874,
+          "size": 18,
+          "text": "ecSelLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24894,
+          "size": 19,
+          "text": "ecSelRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24914,
+          "size": 16,
+          "text": "ecSelUp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24930,
+          "size": 18,
+          "text": "ecSelDown",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24950,
+          "size": 22,
+          "text": "ecSelWordLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24974,
+          "size": 23,
+          "text": "ecSelWordRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 24998,
+          "size": 23,
+          "text": "ecSelLineStart",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25022,
+          "size": 21,
+          "text": "ecSelLineEnd",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25046,
+          "size": 20,
+          "text": "ecSelPageUp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25066,
+          "size": 22,
+          "text": "ecSelPageDown",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25090,
+          "size": 22,
+          "text": "ecSelPageLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25114,
+          "size": 23,
+          "text": "ecSelPageRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25138,
+          "size": 21,
+          "text": "ecSelPageTop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25162,
+          "size": 24,
+          "text": "ecSelPageBottom",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25186,
+          "size": 23,
+          "text": "ecSelEditorTop",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25210,
+          "size": 26,
+          "text": "ecSelEditorBottom",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25238,
+          "size": 20,
+          "text": "ecSelGotoXY",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25258,
+          "size": 18,
+          "text": "ecSelWord",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25278,
+          "size": 20,
+          "text": "ecSelectAll",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25298,
+          "size": 25,
+          "text": "ecDeleteLastChar",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25326,
+          "size": 21,
+          "text": "ecDeleteChar",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25350,
+          "size": 21,
+          "text": "ecDeleteWord",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25374,
+          "size": 25,
+          "text": "ecDeleteLastWord",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25402,
+          "size": 20,
+          "text": "ecDeleteBOL",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25422,
+          "size": 20,
+          "text": "ecDeleteEOL",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25442,
+          "size": 21,
+          "text": "ecDeleteLine",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25466,
+          "size": 19,
+          "text": "ecClearAll",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25486,
+          "size": 20,
+          "text": "ecLineBreak",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25506,
+          "size": 21,
+          "text": "ecInsertLine",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25530,
+          "size": 15,
+          "text": "ecChar",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25546,
+          "size": 17,
+          "text": "ecImeStr",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25566,
+          "size": 15,
+          "text": "ecUndo",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25582,
+          "size": 15,
+          "text": "ecRedo",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25598,
+          "size": 14,
+          "text": "ecCut",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25614,
+          "size": 15,
+          "text": "ecCopy",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25630,
+          "size": 16,
+          "text": "ecPaste",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25646,
+          "size": 19,
+          "text": "ecScrollUp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25666,
+          "size": 21,
+          "text": "ecScrollDown",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25690,
+          "size": 21,
+          "text": "ecScrollLeft",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25714,
+          "size": 22,
+          "text": "ecScrollRight",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25738,
+          "size": 21,
+          "text": "ecInsertMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25762,
+          "size": 24,
+          "text": "ecOverwriteMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25786,
+          "size": 21,
+          "text": "ecToggleMode",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25810,
+          "size": 22,
+          "text": "ecBlockIndent",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25834,
+          "size": 24,
+          "text": "ecBlockUnindent",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25858,
+          "size": 14,
+          "text": "ecTab",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25874,
+          "size": 19,
+          "text": "ecShiftTab",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25894,
+          "size": 23,
+          "text": "ecMatchBracket",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25918,
+          "size": 23,
+          "text": "ecCommentBlock",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25942,
+          "size": 23,
+          "text": "ecNormalSelect",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25966,
+          "size": 23,
+          "text": "ecColumnSelect",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 25990,
+          "size": 21,
+          "text": "ecLineSelect",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26014,
+          "size": 25,
+          "text": "ecAutoCompletion",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26042,
+          "size": 20,
+          "text": "ecUserFirst",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26062,
+          "size": 22,
+          "text": "ecContextHelp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26086,
+          "size": 22,
+          "text": "ecGotoMarker0",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26110,
+          "size": 22,
+          "text": "ecGotoMarker1",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26134,
+          "size": 22,
+          "text": "ecGotoMarker2",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26158,
+          "size": 22,
+          "text": "ecGotoMarker3",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26182,
+          "size": 22,
+          "text": "ecGotoMarker4",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26206,
+          "size": 22,
+          "text": "ecGotoMarker5",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26230,
+          "size": 22,
+          "text": "ecGotoMarker6",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26254,
+          "size": 22,
+          "text": "ecGotoMarker7",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26278,
+          "size": 22,
+          "text": "ecGotoMarker8",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26302,
+          "size": 22,
+          "text": "ecGotoMarker9",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26326,
+          "size": 21,
+          "text": "ecSetMarker0",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26350,
+          "size": 21,
+          "text": "ecSetMarker1",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26374,
+          "size": 21,
+          "text": "ecSetMarker2",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26398,
+          "size": 21,
+          "text": "ecSetMarker3",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26422,
+          "size": 21,
+          "text": "ecSetMarker4",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26446,
+          "size": 21,
+          "text": "ecSetMarker5",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26470,
+          "size": 21,
+          "text": "ecSetMarker6",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26494,
+          "size": 21,
+          "text": "ecSetMarker7",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26518,
+          "size": 21,
+          "text": "ecSetMarker8",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26542,
+          "size": 21,
+          "text": "ecSetMarker9",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26566,
+          "size": 20,
+          "text": "ecUpperCase",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26586,
+          "size": 20,
+          "text": "ecLowerCase",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26606,
+          "size": 21,
+          "text": "ecToggleCase",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26630,
+          "size": 20,
+          "text": "ecTitleCase",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26650,
+          "size": 25,
+          "text": "ecUpperCaseBlock",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26678,
+          "size": 25,
+          "text": "ecLowerCaseBlock",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26706,
+          "size": 26,
+          "text": "ecToggleCaseBlock",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 26734,
+          "size": 17,
+          "text": "ecString",
+          "type": "AnsiString"
         },
         {
           "offset": 38322,

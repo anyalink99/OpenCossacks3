@@ -1,0 +1,2788 @@
+{
+  "compiled_array": 4685380,
+  "consumer": "SynEditKeyCmds.EditorCommandStrs",
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/opaque-source-audit-20261122/proof.json": "3b8f60315662b16f50f05a5db0ee3c7b65044d103e0217758d0864a5337434dd",
+    "decomp/experiments/opaque-source-audit-20261122/storage.py": "8f41a2fb17de4ff53f2d73631b943d8d2a6f8b8b5e8c380685051ab013842bf6",
+    "decomp/experiments/opaque-source-audit-20261122/verify.py": "2da61fb9b863247f2a120a31af7b01b616562aac5f1dde0a0ca6c2d56fe53839",
+    "decomp/experiments/synedit-command-name-storage-20261122/cases.json": "ca7ea83d35bd008721c5ace0c7e29ea0cf9d7378309345cfb91b5f864be27202",
+    "decomp/experiments/synedit-command-name-storage-20261122/physical.py": "3c39fcd17f6b67b228b76887e96ef01051290f9a6b3e3b02576b0a8740b111bd",
+    "decomp/experiments/synedit-command-name-storage-20261122/verify.py": "7e138105814eadc91b31697bc78dc4d03e4cfeab3f41edafbb6bfb2ac8b5892e",
+    "decomp/experiments/synedit-keycmds-finalization-20261122/inputs-sha256.json": "52eab3a1c6a08122d35ca23acb581a30432121496c43f7dcf36ea352571965a0",
+    "decomp/experiments/synedit-keycmds-finalization-20261122/proof.json": "957c56b4425d20bff93ed0900ca7557ff062d335e0984b1161b9c6db2add4d08",
+    "decomp/experiments/synedit-keycmds-finalization-20261122/verify.py": "dc5322f1143c340c7cfd852ccd468425506275d67871694e0ac854db1f64d363",
+    "decomp/recovered/asm/00_008a1032.asm": "59d22f9f6fb31d5a0e73e87455484c78b8df5208a4d7d60097ead9f424b2c72e",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditKeyCmds.pas": "ac76c6f5e9f875c9bda43b2245e2978713d6b16cb1248a1cbb3f0dfd52dd0590"
+  },
+  "module": "synedit-command-name-storage-20261122",
+  "native_array": 9417916,
+  "native_array_offset": 5220028,
+  "objects": [
+    {
+      "array_slot": 0,
+      "compiled_pointer": 4577544,
+      "native_pointer_cell": 9417920,
+      "offset": 4875264,
+      "sha256": "cbc7825c9d48d08b52c9f41ded8834240e0bc6b46fc0837b9cdc1dfd0e9b3e18",
+      "size": 15,
+      "text": "ecNone",
+      "va": 9072640,
+      "value": 0
+    },
+    {
+      "array_slot": 1,
+      "compiled_pointer": 4577560,
+      "native_pointer_cell": 9417928,
+      "offset": 4875280,
+      "sha256": "9d956b0a2521b966051c407efa79ae543fc342a334eebaec764feafd0c39bd45",
+      "size": 15,
+      "text": "ecLeft",
+      "va": 9072656,
+      "value": 1
+    },
+    {
+      "array_slot": 2,
+      "compiled_pointer": 4577576,
+      "native_pointer_cell": 9417936,
+      "offset": 4875296,
+      "sha256": "442bf71df522009002779861e48db94e5154a98148f9202a7b8cb3e2f3f993e6",
+      "size": 16,
+      "text": "ecRight",
+      "va": 9072672,
+      "value": 2
+    },
+    {
+      "array_slot": 3,
+      "compiled_pointer": 4577592,
+      "native_pointer_cell": 9417944,
+      "offset": 4875312,
+      "sha256": "2be75f727c7c05e26e93084393e568e3b9f8e81b1aa4482b79b9615221105802",
+      "size": 13,
+      "text": "ecUp",
+      "va": 9072688,
+      "value": 3
+    },
+    {
+      "array_slot": 4,
+      "compiled_pointer": 4577608,
+      "native_pointer_cell": 9417952,
+      "offset": 4875328,
+      "sha256": "545db045688ad90808be776763f10995a964e6f1d50bee13332a24de8937d88a",
+      "size": 15,
+      "text": "ecDown",
+      "va": 9072704,
+      "value": 4
+    },
+    {
+      "array_slot": 5,
+      "compiled_pointer": 4577624,
+      "native_pointer_cell": 9417960,
+      "offset": 4875344,
+      "sha256": "0ea817cc82c795fb0f58f0d7001be44b78396d79f38db214091bd758020cc82a",
+      "size": 19,
+      "text": "ecWordLeft",
+      "va": 9072720,
+      "value": 5
+    },
+    {
+      "array_slot": 6,
+      "compiled_pointer": 4577644,
+      "native_pointer_cell": 9417968,
+      "offset": 4875364,
+      "sha256": "aa51a05815e905d235fe197aa7afc39142ddbad8c443547dabc9757e40502f07",
+      "size": 20,
+      "text": "ecWordRight",
+      "va": 9072740,
+      "value": 6
+    },
+    {
+      "array_slot": 7,
+      "compiled_pointer": 4577664,
+      "native_pointer_cell": 9417976,
+      "offset": 4875384,
+      "sha256": "9f552938a2ab69ff3fba5bc0c595388e028fd8bc4832b2f21b02e62063323bfe",
+      "size": 20,
+      "text": "ecLineStart",
+      "va": 9072760,
+      "value": 7
+    },
+    {
+      "array_slot": 8,
+      "compiled_pointer": 4577684,
+      "native_pointer_cell": 9417984,
+      "offset": 4875404,
+      "sha256": "4d077d20129737380858c395317bcecfd3d2a39ebeabf09ab8ad3f60b094cd1d",
+      "size": 18,
+      "text": "ecLineEnd",
+      "va": 9072780,
+      "value": 8
+    },
+    {
+      "array_slot": 9,
+      "compiled_pointer": 4577704,
+      "native_pointer_cell": 9417992,
+      "offset": 4875424,
+      "sha256": "04581c6e1fd98b7f1580adff9a5b6d03fbf6dacea22f75030780faabb8068b9d",
+      "size": 17,
+      "text": "ecPageUp",
+      "va": 9072800,
+      "value": 9
+    },
+    {
+      "array_slot": 10,
+      "compiled_pointer": 4577724,
+      "native_pointer_cell": 9418000,
+      "offset": 4875444,
+      "sha256": "6c44e5187df287081011057b9713c2688da987d10feefd5d9235fa153f414e24",
+      "size": 19,
+      "text": "ecPageDown",
+      "va": 9072820,
+      "value": 10
+    },
+    {
+      "array_slot": 11,
+      "compiled_pointer": 4577744,
+      "native_pointer_cell": 9418008,
+      "offset": 4875464,
+      "sha256": "61551b68c112707c848cef0bc94405c9c913329c60d56d014ec2fe800c852ba9",
+      "size": 19,
+      "text": "ecPageLeft",
+      "va": 9072840,
+      "value": 11
+    },
+    {
+      "array_slot": 12,
+      "compiled_pointer": 4577764,
+      "native_pointer_cell": 9418016,
+      "offset": 4875484,
+      "sha256": "72c35f618cfb9ce6c9fa62debac53074455b87fbd687d7dd3adf4ecd570a90f2",
+      "size": 20,
+      "text": "ecPageRight",
+      "va": 9072860,
+      "value": 12
+    },
+    {
+      "array_slot": 13,
+      "compiled_pointer": 4577784,
+      "native_pointer_cell": 9418024,
+      "offset": 4875504,
+      "sha256": "25b675e74d07943845d9cc22b70f50117fa9ae8c6ac8e72f0a46ea5bfdc7540a",
+      "size": 18,
+      "text": "ecPageTop",
+      "va": 9072880,
+      "value": 13
+    },
+    {
+      "array_slot": 14,
+      "compiled_pointer": 4577804,
+      "native_pointer_cell": 9418032,
+      "offset": 4875524,
+      "sha256": "e3c8eecf216861e3bb5389c9b7fc14bfb1a32992e7e8ce618c9849ccd6db852f",
+      "size": 21,
+      "text": "ecPageBottom",
+      "va": 9072900,
+      "value": 14
+    },
+    {
+      "array_slot": 15,
+      "compiled_pointer": 4577828,
+      "native_pointer_cell": 9418040,
+      "offset": 4875548,
+      "sha256": "71a1f4529a8b548b0f9e0fb91d4c56000a923fce3c1c389967979fc62467ae1a",
+      "size": 20,
+      "text": "ecEditorTop",
+      "va": 9072924,
+      "value": 15
+    },
+    {
+      "array_slot": 16,
+      "compiled_pointer": 4577848,
+      "native_pointer_cell": 9418048,
+      "offset": 4875568,
+      "sha256": "c09ee646988c9dafb0f7e32353856b9885cdac261471be9a7c6eabecdc354d5e",
+      "size": 23,
+      "text": "ecEditorBottom",
+      "va": 9072944,
+      "value": 16
+    },
+    {
+      "array_slot": 17,
+      "compiled_pointer": 4577872,
+      "native_pointer_cell": 9418056,
+      "offset": 4875592,
+      "sha256": "228f64a523918f1eb5bcb95d3c4810e0400aa401941f71dff4d2828be28b9543",
+      "size": 17,
+      "text": "ecGotoXY",
+      "va": 9072968,
+      "value": 17
+    },
+    {
+      "array_slot": 18,
+      "compiled_pointer": 4577892,
+      "native_pointer_cell": 9418064,
+      "offset": 4875612,
+      "sha256": "b9ab6b804882f97562ec5b8163cdf1a2d9e83ce91488dc8920230f1de91d48ef",
+      "size": 18,
+      "text": "ecSelLeft",
+      "va": 9072988,
+      "value": 101
+    },
+    {
+      "array_slot": 19,
+      "compiled_pointer": 4577912,
+      "native_pointer_cell": 9418072,
+      "offset": 4875632,
+      "sha256": "f2d6455310a3a2a18e21cca54d793be7a19a6231804c469a96851ff4799d4743",
+      "size": 19,
+      "text": "ecSelRight",
+      "va": 9073008,
+      "value": 102
+    },
+    {
+      "array_slot": 20,
+      "compiled_pointer": 4577932,
+      "native_pointer_cell": 9418080,
+      "offset": 4875652,
+      "sha256": "5e01ce3bc99958f04fa6742e66efc3ae39fea7c04f6252124f3fa7fb3b605a6b",
+      "size": 16,
+      "text": "ecSelUp",
+      "va": 9073028,
+      "value": 103
+    },
+    {
+      "array_slot": 21,
+      "compiled_pointer": 4577948,
+      "native_pointer_cell": 9418088,
+      "offset": 4875668,
+      "sha256": "63fd413500866f902ea9fcbceebc2df8566cdee17fe47cc335d933aab2462bfc",
+      "size": 18,
+      "text": "ecSelDown",
+      "va": 9073044,
+      "value": 104
+    },
+    {
+      "array_slot": 22,
+      "compiled_pointer": 4577968,
+      "native_pointer_cell": 9418096,
+      "offset": 4875688,
+      "sha256": "550a5513ea23049c95d7b2a6504ac2b17c7988f89d3dc1e219fd0c50a1dd4bc8",
+      "size": 22,
+      "text": "ecSelWordLeft",
+      "va": 9073064,
+      "value": 105
+    },
+    {
+      "array_slot": 23,
+      "compiled_pointer": 4577992,
+      "native_pointer_cell": 9418104,
+      "offset": 4875712,
+      "sha256": "04e9c3ddd0af01e4541093084c0b7995a97b83b850dbf8e037c1e878cbb309bd",
+      "size": 23,
+      "text": "ecSelWordRight",
+      "va": 9073088,
+      "value": 106
+    },
+    {
+      "array_slot": 24,
+      "compiled_pointer": 4578016,
+      "native_pointer_cell": 9418112,
+      "offset": 4875736,
+      "sha256": "a3b9342923004367ba48e64b1247eea2ce4a30abfcde7571d063a6c1a3de2af9",
+      "size": 23,
+      "text": "ecSelLineStart",
+      "va": 9073112,
+      "value": 107
+    },
+    {
+      "array_slot": 25,
+      "compiled_pointer": 4578040,
+      "native_pointer_cell": 9418120,
+      "offset": 4875760,
+      "sha256": "5111cebcd59cfdf8dabf0d3481f3d2c4b95703f430fc35654e13ec9aef0fa8a0",
+      "size": 21,
+      "text": "ecSelLineEnd",
+      "va": 9073136,
+      "value": 108
+    },
+    {
+      "array_slot": 26,
+      "compiled_pointer": 4578064,
+      "native_pointer_cell": 9418128,
+      "offset": 4875784,
+      "sha256": "a459636a39203d987704877b1a5e6b4e22addd9463b235d853aaa94f85c9a096",
+      "size": 20,
+      "text": "ecSelPageUp",
+      "va": 9073160,
+      "value": 109
+    },
+    {
+      "array_slot": 27,
+      "compiled_pointer": 4578084,
+      "native_pointer_cell": 9418136,
+      "offset": 4875804,
+      "sha256": "ad7464e68f88aab61faf31113546af28e35ba645804d58a1eeb9cc90881664ec",
+      "size": 22,
+      "text": "ecSelPageDown",
+      "va": 9073180,
+      "value": 110
+    },
+    {
+      "array_slot": 28,
+      "compiled_pointer": 4578108,
+      "native_pointer_cell": 9418144,
+      "offset": 4875828,
+      "sha256": "0a93dafb9e0b82581845c11ee0d2ebf3f863fd36b7fd0c19d3327603bda3075d",
+      "size": 22,
+      "text": "ecSelPageLeft",
+      "va": 9073204,
+      "value": 111
+    },
+    {
+      "array_slot": 29,
+      "compiled_pointer": 4578132,
+      "native_pointer_cell": 9418152,
+      "offset": 4875852,
+      "sha256": "0d7dd380c01f085fb0ab7504f1aa4abf07fb7b6ead47919dca218975bf368eda",
+      "size": 23,
+      "text": "ecSelPageRight",
+      "va": 9073228,
+      "value": 112
+    },
+    {
+      "array_slot": 30,
+      "compiled_pointer": 4578156,
+      "native_pointer_cell": 9418160,
+      "offset": 4875876,
+      "sha256": "70d6d8deb7f3c5a7700475fe00bb24b62e56bdd2ff84bd6ac0cc84902246632a",
+      "size": 21,
+      "text": "ecSelPageTop",
+      "va": 9073252,
+      "value": 113
+    },
+    {
+      "array_slot": 31,
+      "compiled_pointer": 4578180,
+      "native_pointer_cell": 9418168,
+      "offset": 4875900,
+      "sha256": "8a4d6dd544e01675727c66bb9a3314d83905addb944d2404ba81a42d4f9f1cda",
+      "size": 24,
+      "text": "ecSelPageBottom",
+      "va": 9073276,
+      "value": 114
+    },
+    {
+      "array_slot": 32,
+      "compiled_pointer": 4578204,
+      "native_pointer_cell": 9418176,
+      "offset": 4875924,
+      "sha256": "f4d01b38d7e1236ac870235e6fd6b0824a2d2e3d399e8d8356f73cf6106c48e2",
+      "size": 23,
+      "text": "ecSelEditorTop",
+      "va": 9073300,
+      "value": 115
+    },
+    {
+      "array_slot": 33,
+      "compiled_pointer": 4578228,
+      "native_pointer_cell": 9418184,
+      "offset": 4875948,
+      "sha256": "a7fdaa2d43d8c421264533bfbeec3bbd538ef5aa350ad5e94424bf81e89d32ac",
+      "size": 26,
+      "text": "ecSelEditorBottom",
+      "va": 9073324,
+      "value": 116
+    },
+    {
+      "array_slot": 34,
+      "compiled_pointer": 4578256,
+      "native_pointer_cell": 9418192,
+      "offset": 4875976,
+      "sha256": "d8722d600b492a7f38d517982a835ee5c46d0f2cc49d6517b97cddc207f1b33b",
+      "size": 20,
+      "text": "ecSelGotoXY",
+      "va": 9073352,
+      "value": 117
+    },
+    {
+      "array_slot": 35,
+      "compiled_pointer": 4578276,
+      "native_pointer_cell": 9418200,
+      "offset": 4875996,
+      "sha256": "5fe8175c02f6bcd33ba5b437e3ef93ca0d1ec4a893019071e7e3b1d71133724e",
+      "size": 18,
+      "text": "ecSelWord",
+      "va": 9073372,
+      "value": 198
+    },
+    {
+      "array_slot": 36,
+      "compiled_pointer": 4578296,
+      "native_pointer_cell": 9418208,
+      "offset": 4876016,
+      "sha256": "d21691d91327085a4b81e190a34fc57f9794cddcae5c3570c92a299bec5d8c1a",
+      "size": 20,
+      "text": "ecSelectAll",
+      "va": 9073392,
+      "value": 199
+    },
+    {
+      "array_slot": 37,
+      "compiled_pointer": 4578316,
+      "native_pointer_cell": 9418216,
+      "offset": 4876036,
+      "sha256": "61c5ab9e7752ad1b0157340e9c1954630efe955ea782bf3d89c39795f01fbeb7",
+      "size": 25,
+      "text": "ecDeleteLastChar",
+      "va": 9073412,
+      "value": 501
+    },
+    {
+      "array_slot": 38,
+      "compiled_pointer": 4578344,
+      "native_pointer_cell": 9418224,
+      "offset": 4876064,
+      "sha256": "cade06a45354d1410e7675d6ffe0c35a5435dc69522ebbada00774224b769e05",
+      "size": 21,
+      "text": "ecDeleteChar",
+      "va": 9073440,
+      "value": 502
+    },
+    {
+      "array_slot": 39,
+      "compiled_pointer": 4578368,
+      "native_pointer_cell": 9418232,
+      "offset": 4876088,
+      "sha256": "8237d23979a3c0d5d7f87c4ef498d194a69747ebef44ef2b1576e4b7f3240bf8",
+      "size": 21,
+      "text": "ecDeleteWord",
+      "va": 9073464,
+      "value": 503
+    },
+    {
+      "array_slot": 40,
+      "compiled_pointer": 4578392,
+      "native_pointer_cell": 9418240,
+      "offset": 4876112,
+      "sha256": "7159f73fcf0c280b51f8abb74498341f103564fb873e28c187e9cab5fbd76b88",
+      "size": 25,
+      "text": "ecDeleteLastWord",
+      "va": 9073488,
+      "value": 504
+    },
+    {
+      "array_slot": 41,
+      "compiled_pointer": 4578420,
+      "native_pointer_cell": 9418248,
+      "offset": 4876140,
+      "sha256": "cede5143d5b67111470c43ece08d415cbd76f596f7f62ac052b170d6cae2a29d",
+      "size": 20,
+      "text": "ecDeleteBOL",
+      "va": 9073516,
+      "value": 505
+    },
+    {
+      "array_slot": 42,
+      "compiled_pointer": 4578440,
+      "native_pointer_cell": 9418256,
+      "offset": 4876160,
+      "sha256": "967b1b90f30247bf4a2cd12850282f9020037d2288f001c2a6a8f40b72b552e4",
+      "size": 20,
+      "text": "ecDeleteEOL",
+      "va": 9073536,
+      "value": 506
+    },
+    {
+      "array_slot": 43,
+      "compiled_pointer": 4578460,
+      "native_pointer_cell": 9418264,
+      "offset": 4876180,
+      "sha256": "bb797f0d9f22c46f8b420c1ca90cfa7d4b536f24927321ea249a470f56892c87",
+      "size": 21,
+      "text": "ecDeleteLine",
+      "va": 9073556,
+      "value": 507
+    },
+    {
+      "array_slot": 44,
+      "compiled_pointer": 4578484,
+      "native_pointer_cell": 9418272,
+      "offset": 4876204,
+      "sha256": "b54c664edbde70cea47ae71fbb756abe1709f71a73ee47025331e6f1a030fece",
+      "size": 19,
+      "text": "ecClearAll",
+      "va": 9073580,
+      "value": 508
+    },
+    {
+      "array_slot": 45,
+      "compiled_pointer": 4578504,
+      "native_pointer_cell": 9418280,
+      "offset": 4876224,
+      "sha256": "755389f2c549644d5d314c3750c8c61022da7d8555a79e31976a236c7055a79b",
+      "size": 20,
+      "text": "ecLineBreak",
+      "va": 9073600,
+      "value": 509
+    },
+    {
+      "array_slot": 46,
+      "compiled_pointer": 4578524,
+      "native_pointer_cell": 9418288,
+      "offset": 4876244,
+      "sha256": "a3ecaf780ec95a0c6d21e89ddbe32f4d0766f6f147e22d3427b303964f23aad4",
+      "size": 21,
+      "text": "ecInsertLine",
+      "va": 9073620,
+      "value": 510
+    },
+    {
+      "array_slot": 47,
+      "compiled_pointer": 4578548,
+      "native_pointer_cell": 9418296,
+      "offset": 4876268,
+      "sha256": "77263c3b78288a004a13c6d8caae6557c573efda7ea1dab85c310d42b8884420",
+      "size": 15,
+      "text": "ecChar",
+      "va": 9073644,
+      "value": 511
+    },
+    {
+      "array_slot": 48,
+      "compiled_pointer": 4578564,
+      "native_pointer_cell": 9418304,
+      "offset": 4876284,
+      "sha256": "90680deb59a595b3a2bd7b440d88c6aaad9c1b07a69ffdd6ddf2a245b49567e0",
+      "size": 17,
+      "text": "ecImeStr",
+      "va": 9073660,
+      "value": 550
+    },
+    {
+      "array_slot": 49,
+      "compiled_pointer": 4578584,
+      "native_pointer_cell": 9418312,
+      "offset": 4876304,
+      "sha256": "e76b1978985d917f1eb0c3d80e60fa8eec74a0fd83f844add237796e2979120a",
+      "size": 15,
+      "text": "ecUndo",
+      "va": 9073680,
+      "value": 601
+    },
+    {
+      "array_slot": 50,
+      "compiled_pointer": 4578600,
+      "native_pointer_cell": 9418320,
+      "offset": 4876320,
+      "sha256": "3e9583b9c6ed760b14556e38c09d975842f02058290f9fbdfa1109378a0ca8ce",
+      "size": 15,
+      "text": "ecRedo",
+      "va": 9073696,
+      "value": 602
+    },
+    {
+      "array_slot": 51,
+      "compiled_pointer": 4578616,
+      "native_pointer_cell": 9418328,
+      "offset": 4876336,
+      "sha256": "49fef605c929e1d849d5b15663dc5814dbb83de4a3ecd5326755d4e8f094ec38",
+      "size": 14,
+      "text": "ecCut",
+      "va": 9073712,
+      "value": 603
+    },
+    {
+      "array_slot": 52,
+      "compiled_pointer": 4578632,
+      "native_pointer_cell": 9418336,
+      "offset": 4876352,
+      "sha256": "ab7743ae159edceaef7909aa5a7832129a5bd84c3a105693218c9dc2929967f4",
+      "size": 15,
+      "text": "ecCopy",
+      "va": 9073728,
+      "value": 201
+    },
+    {
+      "array_slot": 53,
+      "compiled_pointer": 4578648,
+      "native_pointer_cell": 9418344,
+      "offset": 4876368,
+      "sha256": "412c43736b44225fb137e5870df7111a3af6403f9db9e5fbe39b7208ab3fa6a6",
+      "size": 16,
+      "text": "ecPaste",
+      "va": 9073744,
+      "value": 604
+    },
+    {
+      "array_slot": 54,
+      "compiled_pointer": 4578664,
+      "native_pointer_cell": 9418352,
+      "offset": 4876384,
+      "sha256": "55c6005fb6e675e1ae1abe04925c81bd94027d3661563e11187b20277502ee34",
+      "size": 19,
+      "text": "ecScrollUp",
+      "va": 9073760,
+      "value": 211
+    },
+    {
+      "array_slot": 55,
+      "compiled_pointer": 4578684,
+      "native_pointer_cell": 9418360,
+      "offset": 4876404,
+      "sha256": "9e8371447d2d3b88d6d0249e14e647710b914184547c764086e93fe307b88803",
+      "size": 21,
+      "text": "ecScrollDown",
+      "va": 9073780,
+      "value": 212
+    },
+    {
+      "array_slot": 56,
+      "compiled_pointer": 4578708,
+      "native_pointer_cell": 9418368,
+      "offset": 4876428,
+      "sha256": "fe2965533488d82799237177671a36c9423d952d64096c5498d038f52280f51e",
+      "size": 21,
+      "text": "ecScrollLeft",
+      "va": 9073804,
+      "value": 213
+    },
+    {
+      "array_slot": 57,
+      "compiled_pointer": 4578732,
+      "native_pointer_cell": 9418376,
+      "offset": 4876452,
+      "sha256": "a111c10b914537f6693353d5c2b3bed32bab5a5e7f488894bedd3d8a6a6d198c",
+      "size": 22,
+      "text": "ecScrollRight",
+      "va": 9073828,
+      "value": 214
+    },
+    {
+      "array_slot": 58,
+      "compiled_pointer": 4578756,
+      "native_pointer_cell": 9418384,
+      "offset": 4876476,
+      "sha256": "2089454178177a2bfe120673caf06bfbd44f5e517b227acf9153a4cfba172a1e",
+      "size": 21,
+      "text": "ecInsertMode",
+      "va": 9073852,
+      "value": 221
+    },
+    {
+      "array_slot": 59,
+      "compiled_pointer": 4578780,
+      "native_pointer_cell": 9418392,
+      "offset": 4876500,
+      "sha256": "fa1be0788d9c2cc218706ec43d1901d0d9502884efa0090b4a887ed0a4d3247d",
+      "size": 24,
+      "text": "ecOverwriteMode",
+      "va": 9073876,
+      "value": 222
+    },
+    {
+      "array_slot": 60,
+      "compiled_pointer": 4578804,
+      "native_pointer_cell": 9418400,
+      "offset": 4876524,
+      "sha256": "3ca8e5e59f2944dcaa9b18bc6450e778b3d40dfc20b3cc3b28d6c683a5d5fae3",
+      "size": 21,
+      "text": "ecToggleMode",
+      "va": 9073900,
+      "value": 223
+    },
+    {
+      "array_slot": 61,
+      "compiled_pointer": 4578828,
+      "native_pointer_cell": 9418408,
+      "offset": 4876548,
+      "sha256": "cf618f62cba63c8d6a9460675b52fb565cab5ef57b58183011fdae7072be5a1c",
+      "size": 22,
+      "text": "ecBlockIndent",
+      "va": 9073924,
+      "value": 610
+    },
+    {
+      "array_slot": 62,
+      "compiled_pointer": 4578852,
+      "native_pointer_cell": 9418416,
+      "offset": 4876572,
+      "sha256": "578817a1f320e40b9c83514153140fef9c407f621a16c66ef23d16d4205075da",
+      "size": 24,
+      "text": "ecBlockUnindent",
+      "va": 9073948,
+      "value": 611
+    },
+    {
+      "array_slot": 63,
+      "compiled_pointer": 4578876,
+      "native_pointer_cell": 9418424,
+      "offset": 4876596,
+      "sha256": "b51bde6015a7a4d5552f21062c5acc8db119f8099aca5274676b8e7669630eee",
+      "size": 14,
+      "text": "ecTab",
+      "va": 9073972,
+      "value": 612
+    },
+    {
+      "array_slot": 64,
+      "compiled_pointer": 4578892,
+      "native_pointer_cell": 9418432,
+      "offset": 4876612,
+      "sha256": "98b4e9d92e3ccaff51cf2abe8bb938f208e9dafcaed3ad04f70c5181a9ae9cd9",
+      "size": 19,
+      "text": "ecShiftTab",
+      "va": 9073988,
+      "value": 613
+    },
+    {
+      "array_slot": 65,
+      "compiled_pointer": 4578912,
+      "native_pointer_cell": 9418440,
+      "offset": 4876632,
+      "sha256": "2a20a1dadc42e59da8c6549eebb8a2dbec04aee4e198672f806f035fa1180787",
+      "size": 23,
+      "text": "ecMatchBracket",
+      "va": 9074008,
+      "value": 250
+    },
+    {
+      "array_slot": 66,
+      "compiled_pointer": 4578936,
+      "native_pointer_cell": 9418448,
+      "offset": 4876656,
+      "sha256": "431b31a706b035e651f43e2f53c54c25507d6f8e05053a29b53c4f0eeedf0f11",
+      "size": 23,
+      "text": "ecCommentBlock",
+      "va": 9074032,
+      "value": 251
+    },
+    {
+      "array_slot": 67,
+      "compiled_pointer": 4578960,
+      "native_pointer_cell": 9418456,
+      "offset": 4876680,
+      "sha256": "fbd51076839be2b7950f5dfae05323ca079de1a8e2f9021e2b441c276bf6accd",
+      "size": 23,
+      "text": "ecNormalSelect",
+      "va": 9074056,
+      "value": 231
+    },
+    {
+      "array_slot": 68,
+      "compiled_pointer": 4578984,
+      "native_pointer_cell": 9418464,
+      "offset": 4876704,
+      "sha256": "06eb531a92f480010a5af5de6965dabdba33208771726c323b803d01dfca7ca8",
+      "size": 23,
+      "text": "ecColumnSelect",
+      "va": 9074080,
+      "value": 232
+    },
+    {
+      "array_slot": 69,
+      "compiled_pointer": 4579008,
+      "native_pointer_cell": 9418472,
+      "offset": 4876728,
+      "sha256": "e05c1e388de81f0c7b6a03df0e50845c0733f0f816fce6e6e7b76ac35edcd78f",
+      "size": 21,
+      "text": "ecLineSelect",
+      "va": 9074104,
+      "value": 233
+    },
+    {
+      "array_slot": 70,
+      "compiled_pointer": 4579032,
+      "native_pointer_cell": 9418480,
+      "offset": 4876752,
+      "sha256": "76aa07532feb76357a62656978e93ed1c85fbaa0697bf8d9c6fc289bdb7c37a3",
+      "size": 25,
+      "text": "ecAutoCompletion",
+      "va": 9074128,
+      "value": 650
+    },
+    {
+      "array_slot": 71,
+      "compiled_pointer": 4579060,
+      "native_pointer_cell": 9418488,
+      "offset": 4876780,
+      "sha256": "adb81e4ab3b4602fa8df488d4ce4cf0ec5eb5b8d1d3bf62660ba1a8aff31c2c3",
+      "size": 20,
+      "text": "ecUserFirst",
+      "va": 9074156,
+      "value": 1001
+    },
+    {
+      "array_slot": 72,
+      "compiled_pointer": 4579080,
+      "native_pointer_cell": 9418496,
+      "offset": 4876800,
+      "sha256": "45be799602fbf43a28d2695735e26c7f9b8f8a9bc4b4a468e75f5623aadc962e",
+      "size": 22,
+      "text": "ecContextHelp",
+      "va": 9074176,
+      "value": 490
+    },
+    {
+      "array_slot": 73,
+      "compiled_pointer": 4579104,
+      "native_pointer_cell": 9418504,
+      "offset": 4876824,
+      "sha256": "1d49a955d3db4341deced0387a4c365fbcb791d572c46a398df8f3056daa6645",
+      "size": 22,
+      "text": "ecGotoMarker0",
+      "va": 9074200,
+      "value": 301
+    },
+    {
+      "array_slot": 74,
+      "compiled_pointer": 4579128,
+      "native_pointer_cell": 9418512,
+      "offset": 4876848,
+      "sha256": "e08fcac53a4877cc74fc39388ea941867993e6b0405bed66d38ed259180aa5ea",
+      "size": 22,
+      "text": "ecGotoMarker1",
+      "va": 9074224,
+      "value": 302
+    },
+    {
+      "array_slot": 75,
+      "compiled_pointer": 4579152,
+      "native_pointer_cell": 9418520,
+      "offset": 4876872,
+      "sha256": "8ef56e8c408762e52cb97d5997816f50820a7d563bb41489f0d0ced72db7a4db",
+      "size": 22,
+      "text": "ecGotoMarker2",
+      "va": 9074248,
+      "value": 303
+    },
+    {
+      "array_slot": 76,
+      "compiled_pointer": 4579176,
+      "native_pointer_cell": 9418528,
+      "offset": 4876896,
+      "sha256": "481a97a75e7e11ffb9ce983ba9fd57dcab718af91860b7b33ce4fb541f0077b2",
+      "size": 22,
+      "text": "ecGotoMarker3",
+      "va": 9074272,
+      "value": 304
+    },
+    {
+      "array_slot": 77,
+      "compiled_pointer": 4579200,
+      "native_pointer_cell": 9418536,
+      "offset": 4876920,
+      "sha256": "ac4e2e9189382130f8e57265d382862822c0458b0cab623a9aa12197f7a49703",
+      "size": 22,
+      "text": "ecGotoMarker4",
+      "va": 9074296,
+      "value": 305
+    },
+    {
+      "array_slot": 78,
+      "compiled_pointer": 4579224,
+      "native_pointer_cell": 9418544,
+      "offset": 4876944,
+      "sha256": "1a05e5cd1147b87dd546ea28252640e525891e0974d3af8de197a25e5fa78ccb",
+      "size": 22,
+      "text": "ecGotoMarker5",
+      "va": 9074320,
+      "value": 306
+    },
+    {
+      "array_slot": 79,
+      "compiled_pointer": 4579248,
+      "native_pointer_cell": 9418552,
+      "offset": 4876968,
+      "sha256": "973b92a13ca59188674a3bd04a1ac7ff356cd604764b697019676ed4ec3801cf",
+      "size": 22,
+      "text": "ecGotoMarker6",
+      "va": 9074344,
+      "value": 307
+    },
+    {
+      "array_slot": 80,
+      "compiled_pointer": 4579272,
+      "native_pointer_cell": 9418560,
+      "offset": 4876992,
+      "sha256": "b0d574586e4178de67e182885f4b1be1365c69fdefcb7eaf1b85f6f69a8f04ab",
+      "size": 22,
+      "text": "ecGotoMarker7",
+      "va": 9074368,
+      "value": 308
+    },
+    {
+      "array_slot": 81,
+      "compiled_pointer": 4579296,
+      "native_pointer_cell": 9418568,
+      "offset": 4877016,
+      "sha256": "66494796864c94d9ae761cb43fa85187489c3e1cc8beb1921cff96a5b8f149ef",
+      "size": 22,
+      "text": "ecGotoMarker8",
+      "va": 9074392,
+      "value": 309
+    },
+    {
+      "array_slot": 82,
+      "compiled_pointer": 4579320,
+      "native_pointer_cell": 9418576,
+      "offset": 4877040,
+      "sha256": "a67e3871fd6df10137549eed1f4097d268a7f2013e9aa38fb75f997f8574b961",
+      "size": 22,
+      "text": "ecGotoMarker9",
+      "va": 9074416,
+      "value": 310
+    },
+    {
+      "array_slot": 83,
+      "compiled_pointer": 4579344,
+      "native_pointer_cell": 9418584,
+      "offset": 4877064,
+      "sha256": "4b3dcdb391f226119208d945d22e592fc638514d5efac2657cdc8ffdb1fd1388",
+      "size": 21,
+      "text": "ecSetMarker0",
+      "va": 9074440,
+      "value": 351
+    },
+    {
+      "array_slot": 84,
+      "compiled_pointer": 4579368,
+      "native_pointer_cell": 9418592,
+      "offset": 4877088,
+      "sha256": "0a389d5efb374f3ab878ff6ac5e4fa2f99fc11af7c4302f8b40fa02c3b3b908c",
+      "size": 21,
+      "text": "ecSetMarker1",
+      "va": 9074464,
+      "value": 352
+    },
+    {
+      "array_slot": 85,
+      "compiled_pointer": 4579392,
+      "native_pointer_cell": 9418600,
+      "offset": 4877112,
+      "sha256": "b89fd3654fa4d59dfac7b7a562eabc38965bbaff851b9b3f97a0ef455a29994d",
+      "size": 21,
+      "text": "ecSetMarker2",
+      "va": 9074488,
+      "value": 353
+    },
+    {
+      "array_slot": 86,
+      "compiled_pointer": 4579416,
+      "native_pointer_cell": 9418608,
+      "offset": 4877136,
+      "sha256": "75fa23652a38bff157d18f38c974ff30ae22e04af75ca081db2ce20e83f501a5",
+      "size": 21,
+      "text": "ecSetMarker3",
+      "va": 9074512,
+      "value": 354
+    },
+    {
+      "array_slot": 87,
+      "compiled_pointer": 4579440,
+      "native_pointer_cell": 9418616,
+      "offset": 4877160,
+      "sha256": "dafeb9914bed42b14e0e0289971d854a84caf3573ce888aa87e848fc1d272e67",
+      "size": 21,
+      "text": "ecSetMarker4",
+      "va": 9074536,
+      "value": 355
+    },
+    {
+      "array_slot": 88,
+      "compiled_pointer": 4579464,
+      "native_pointer_cell": 9418624,
+      "offset": 4877184,
+      "sha256": "7223f77870e766e2d162168479534a0193b7ccdd5c391c6f74d8eb9763714162",
+      "size": 21,
+      "text": "ecSetMarker5",
+      "va": 9074560,
+      "value": 356
+    },
+    {
+      "array_slot": 89,
+      "compiled_pointer": 4579488,
+      "native_pointer_cell": 9418632,
+      "offset": 4877208,
+      "sha256": "07523c458bf8dd1b512fc84e594c123efdeddf7201b9e29124db5332746d7ac8",
+      "size": 21,
+      "text": "ecSetMarker6",
+      "va": 9074584,
+      "value": 357
+    },
+    {
+      "array_slot": 90,
+      "compiled_pointer": 4579512,
+      "native_pointer_cell": 9418640,
+      "offset": 4877232,
+      "sha256": "ce57867a836fb9dd6c005829af21a379df1dbe1959178bc52e8548c6b3b220f4",
+      "size": 21,
+      "text": "ecSetMarker7",
+      "va": 9074608,
+      "value": 358
+    },
+    {
+      "array_slot": 91,
+      "compiled_pointer": 4579536,
+      "native_pointer_cell": 9418648,
+      "offset": 4877256,
+      "sha256": "13a1639db888776b1e5d8808d6c058b26fc17950d323c9cb15de4e61817b6342",
+      "size": 21,
+      "text": "ecSetMarker8",
+      "va": 9074632,
+      "value": 359
+    },
+    {
+      "array_slot": 92,
+      "compiled_pointer": 4579560,
+      "native_pointer_cell": 9418656,
+      "offset": 4877280,
+      "sha256": "51a279e4a13733d7f62496653775ca3b6411491e89107be30de90f0a9fe394d6",
+      "size": 21,
+      "text": "ecSetMarker9",
+      "va": 9074656,
+      "value": 360
+    },
+    {
+      "array_slot": 93,
+      "compiled_pointer": 4579584,
+      "native_pointer_cell": 9418664,
+      "offset": 4877304,
+      "sha256": "d15ebead1af00ac1fe9f061d7f4300d2ad1f7b461583a38c1ea602ddc16b8866",
+      "size": 20,
+      "text": "ecUpperCase",
+      "va": 9074680,
+      "value": 620
+    },
+    {
+      "array_slot": 94,
+      "compiled_pointer": 4579604,
+      "native_pointer_cell": 9418672,
+      "offset": 4877324,
+      "sha256": "4dc461c0c9f8d75587455ddfe58e4a631099b1b3ec4c41a0017b07fc72790fa0",
+      "size": 20,
+      "text": "ecLowerCase",
+      "va": 9074700,
+      "value": 621
+    },
+    {
+      "array_slot": 95,
+      "compiled_pointer": 4579624,
+      "native_pointer_cell": 9418680,
+      "offset": 4877344,
+      "sha256": "44226d46b9927b0c589afc44cd88933189d7ee38a1e1a80234943caad3c9b237",
+      "size": 21,
+      "text": "ecToggleCase",
+      "va": 9074720,
+      "value": 622
+    },
+    {
+      "array_slot": 96,
+      "compiled_pointer": 4579648,
+      "native_pointer_cell": 9418688,
+      "offset": 4877368,
+      "sha256": "2d8bc4c3bc375113d36ee17752f7d468dab5654d3b2bf7736781efdb5d5f7d4f",
+      "size": 20,
+      "text": "ecTitleCase",
+      "va": 9074744,
+      "value": 623
+    },
+    {
+      "array_slot": 97,
+      "compiled_pointer": 4579668,
+      "native_pointer_cell": 9418696,
+      "offset": 4877388,
+      "sha256": "2f54876d9fe33c00e6e7c39898e5a9892ad21657946e3891ba50948dd751b8c2",
+      "size": 25,
+      "text": "ecUpperCaseBlock",
+      "va": 9074764,
+      "value": 625
+    },
+    {
+      "array_slot": 98,
+      "compiled_pointer": 4579696,
+      "native_pointer_cell": 9418704,
+      "offset": 4877416,
+      "sha256": "7888c68fc268411d4983ebfa9bc5e7fd4d5af0b16fb8b9ffa312d48e4486c6f3",
+      "size": 25,
+      "text": "ecLowerCaseBlock",
+      "va": 9074792,
+      "value": 626
+    },
+    {
+      "array_slot": 99,
+      "compiled_pointer": 4579724,
+      "native_pointer_cell": 9418712,
+      "offset": 4877444,
+      "sha256": "9276e24f84c5b49abcf5ca43315061c4c0fe97b099b208ad9ef2d1ab82ac69e2",
+      "size": 26,
+      "text": "ecToggleCaseBlock",
+      "va": 9074820,
+      "value": 627
+    },
+    {
+      "array_slot": 100,
+      "compiled_pointer": 4579752,
+      "native_pointer_cell": 9418720,
+      "offset": 4877472,
+      "sha256": "b08dab7ece3623278c76cf5dc978ffea39ebd7d76944575e7cdeac3ef4bbe825",
+      "size": 17,
+      "text": "ecString",
+      "va": 9074848,
+      "value": 630
+    }
+  ],
+  "physical_bytes": 2056,
+  "previous_source_fields": [
+    {
+      "offset": 956,
+      "size": 26,
+      "text": "TSynHighlighterAttributes",
+      "type": "ShortString"
+    },
+    {
+      "offset": 987,
+      "size": 26,
+      "text": "TSynHighlighterAttributes",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1023,
+      "size": 19,
+      "text": "SynEditHighlighter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1070,
+      "size": 11,
+      "text": "Background",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1107,
+      "size": 11,
+      "text": "Foreground",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1144,
+      "size": 6,
+      "text": "Style",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1400,
+      "size": 22,
+      "text": "TSynCustomHighlighter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1427,
+      "size": 22,
+      "text": "TSynCustomHighlighter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1459,
+      "size": 19,
+      "text": "SynEditHighlighter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1506,
+      "size": 14,
+      "text": "DefaultFilter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 1546,
+      "size": 8,
+      "text": "Enabled",
+      "type": "ShortString"
+    },
+    {
+      "offset": 2938,
+      "size": 10,
+      "text": "1",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 2954,
+      "size": 10,
+      "text": "B",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 2970,
+      "size": 10,
+      "text": "I",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 2986,
+      "size": 10,
+      "text": "U",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 9826,
+      "size": 18,
+      "text": "TSynSelectedColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 9851,
+      "size": 18,
+      "text": "TSynSelectedColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 9879,
+      "size": 19,
+      "text": "SynEditMiscClasses",
+      "type": "ShortString"
+    },
+    {
+      "offset": 9926,
+      "size": 11,
+      "text": "Background",
+      "type": "ShortString"
+    },
+    {
+      "offset": 9963,
+      "size": 11,
+      "text": "Foreground",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10000,
+      "size": 9,
+      "text": "OnChange",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10186,
+      "size": 11,
+      "text": "TSynGutter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10203,
+      "size": 11,
+      "text": "TSynGutter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10224,
+      "size": 19,
+      "text": "SynEditMiscClasses",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10271,
+      "size": 9,
+      "text": "AutoSize",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10306,
+      "size": 12,
+      "text": "BorderStyle",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10344,
+      "size": 6,
+      "text": "Color",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10376,
+      "size": 12,
+      "text": "BorderColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10414,
+      "size": 7,
+      "text": "Cursor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10447,
+      "size": 11,
+      "text": "DigitCount",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10484,
+      "size": 5,
+      "text": "Font",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10515,
+      "size": 13,
+      "text": "LeadingZeros",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10554,
+      "size": 11,
+      "text": "LeftOffset",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10591,
+      "size": 12,
+      "text": "RightOffset",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10629,
+      "size": 16,
+      "text": "ShowLineNumbers",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10671,
+      "size": 13,
+      "text": "UseFontStyle",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10710,
+      "size": 8,
+      "text": "Visible",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10744,
+      "size": 6,
+      "text": "Width",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10776,
+      "size": 10,
+      "text": "ZeroStart",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10812,
+      "size": 16,
+      "text": "LineNumberStart",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10854,
+      "size": 9,
+      "text": "Gradient",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10889,
+      "size": 19,
+      "text": "GradientStartColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10934,
+      "size": 17,
+      "text": "GradientEndColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 10977,
+      "size": 14,
+      "text": "GradientSteps",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11017,
+      "size": 9,
+      "text": "OnChange",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11114,
+      "size": 16,
+      "text": "TSynBookMarkOpt",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11135,
+      "size": 16,
+      "text": "TSynBookMarkOpt",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11161,
+      "size": 19,
+      "text": "SynEditMiscClasses",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11208,
+      "size": 15,
+      "text": "BookmarkImages",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11249,
+      "size": 19,
+      "text": "DrawBookmarksFirst",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11294,
+      "size": 11,
+      "text": "EnableKeys",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11331,
+      "size": 14,
+      "text": "GlyphsVisible",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11371,
+      "size": 11,
+      "text": "LeftMargin",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11408,
+      "size": 8,
+      "text": "Xoffset",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11442,
+      "size": 9,
+      "text": "OnChange",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11542,
+      "size": 10,
+      "text": "TSynGlyph",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11559,
+      "size": 10,
+      "text": "TSynGlyph",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11579,
+      "size": 19,
+      "text": "SynEditMiscClasses",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11626,
+      "size": 6,
+      "text": "Glyph",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11658,
+      "size": 10,
+      "text": "MaskColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11694,
+      "size": 8,
+      "text": "Visible",
+      "type": "ShortString"
+    },
+    {
+      "offset": 11728,
+      "size": 9,
+      "text": "OnChange",
+      "type": "ShortString"
+    },
+    {
+      "offset": 12298,
+      "size": 21,
+      "text": "TSynEditSearchCustom",
+      "type": "ShortString"
+    },
+    {
+      "offset": 12327,
+      "size": 21,
+      "text": "TSynEditSearchCustom",
+      "type": "ShortString"
+    },
+    {
+      "offset": 12358,
+      "size": 19,
+      "text": "SynEditMiscClasses",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17358,
+      "size": 19,
+      "text": "TSynEditStringList",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17383,
+      "size": 19,
+      "text": "TSynEditStringList",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17412,
+      "size": 18,
+      "text": "SynEditTextBuffer",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17636,
+      "size": 17,
+      "text": "TSynEditUndoItem",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17659,
+      "size": 17,
+      "text": "TSynEditUndoItem",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17686,
+      "size": 18,
+      "text": "SynEditTextBuffer",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17794,
+      "size": 17,
+      "text": "TSynEditUndoList",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17819,
+      "size": 17,
+      "text": "TSynEditUndoList",
+      "type": "ShortString"
+    },
+    {
+      "offset": 17846,
+      "size": 18,
+      "text": "SynEditTextBuffer",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24154,
+      "size": 18,
+      "text": "TSynEditKeyStroke",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24179,
+      "size": 18,
+      "text": "TSynEditKeyStroke",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24207,
+      "size": 15,
+      "text": "SynEditKeyCmds",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24250,
+      "size": 8,
+      "text": "Command",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24284,
+      "size": 9,
+      "text": "ShortCut",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24319,
+      "size": 10,
+      "text": "ShortCut2",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24454,
+      "size": 19,
+      "text": "TSynEditKeyStrokes",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24479,
+      "size": 19,
+      "text": "TSynEditKeyStrokes",
+      "type": "ShortString"
+    },
+    {
+      "offset": 24508,
+      "size": 15,
+      "text": "SynEditKeyCmds",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38322,
+      "size": 15,
+      "text": "TCustomSynEdit",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38343,
+      "size": 15,
+      "text": "TCustomSynEdit",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38368,
+      "size": 8,
+      "text": "SynEdit",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38404,
+      "size": 7,
+      "text": "Cursor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38842,
+      "size": 9,
+      "text": "TSynEdit",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38859,
+      "size": 9,
+      "text": "TSynEdit",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38878,
+      "size": 8,
+      "text": "SynEdit",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38914,
+      "size": 6,
+      "text": "Align",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38946,
+      "size": 8,
+      "text": "Anchors",
+      "type": "ShortString"
+    },
+    {
+      "offset": 38980,
+      "size": 12,
+      "text": "Constraints",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39018,
+      "size": 6,
+      "text": "Color",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39050,
+      "size": 16,
+      "text": "ActiveLineColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39092,
+      "size": 6,
+      "text": "Ctl3D",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39124,
+      "size": 12,
+      "text": "ParentCtl3D",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39162,
+      "size": 8,
+      "text": "Enabled",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39196,
+      "size": 5,
+      "text": "Font",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39227,
+      "size": 7,
+      "text": "Height",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39260,
+      "size": 5,
+      "text": "Name",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39291,
+      "size": 12,
+      "text": "ParentColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39329,
+      "size": 11,
+      "text": "ParentFont",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39366,
+      "size": 15,
+      "text": "ParentShowHint",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39407,
+      "size": 10,
+      "text": "PopupMenu",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39443,
+      "size": 9,
+      "text": "ShowHint",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39478,
+      "size": 9,
+      "text": "TabOrder",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39513,
+      "size": 8,
+      "text": "TabStop",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39547,
+      "size": 8,
+      "text": "Visible",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39581,
+      "size": 6,
+      "text": "Width",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39613,
+      "size": 8,
+      "text": "OnClick",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39647,
+      "size": 11,
+      "text": "OnDblClick",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39684,
+      "size": 11,
+      "text": "OnDragDrop",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39721,
+      "size": 11,
+      "text": "OnDragOver",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39758,
+      "size": 10,
+      "text": "OnEndDock",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39794,
+      "size": 12,
+      "text": "OnStartDock",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39832,
+      "size": 10,
+      "text": "OnEndDrag",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39868,
+      "size": 8,
+      "text": "OnEnter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39902,
+      "size": 7,
+      "text": "OnExit",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39935,
+      "size": 10,
+      "text": "OnKeyDown",
+      "type": "ShortString"
+    },
+    {
+      "offset": 39971,
+      "size": 11,
+      "text": "OnKeyPress",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40008,
+      "size": 8,
+      "text": "OnKeyUp",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40042,
+      "size": 12,
+      "text": "OnMouseDown",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40080,
+      "size": 12,
+      "text": "OnMouseMove",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40118,
+      "size": 10,
+      "text": "OnMouseUp",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40154,
+      "size": 12,
+      "text": "OnStartDrag",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40192,
+      "size": 16,
+      "text": "BookMarkOptions",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40234,
+      "size": 12,
+      "text": "BorderStyle",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40272,
+      "size": 17,
+      "text": "ExtraLineSpacing",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40315,
+      "size": 7,
+      "text": "Gutter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40348,
+      "size": 14,
+      "text": "HideSelection",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40388,
+      "size": 12,
+      "text": "Highlighter",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40426,
+      "size": 12,
+      "text": "InsertCaret",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40464,
+      "size": 11,
+      "text": "InsertMode",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40501,
+      "size": 11,
+      "text": "Keystrokes",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40538,
+      "size": 6,
+      "text": "Lines",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40570,
+      "size": 15,
+      "text": "MaxScrollWidth",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40611,
+      "size": 8,
+      "text": "MaxUndo",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40645,
+      "size": 8,
+      "text": "Options",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40679,
+      "size": 15,
+      "text": "OverwriteCaret",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40720,
+      "size": 9,
+      "text": "ReadOnly",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40755,
+      "size": 10,
+      "text": "RightEdge",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40791,
+      "size": 15,
+      "text": "RightEdgeColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40832,
+      "size": 16,
+      "text": "ScrollHintColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40874,
+      "size": 17,
+      "text": "ScrollHintFormat",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40917,
+      "size": 11,
+      "text": "ScrollBars",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40954,
+      "size": 13,
+      "text": "SearchEngine",
+      "type": "ShortString"
+    },
+    {
+      "offset": 40993,
+      "size": 14,
+      "text": "SelectedColor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41033,
+      "size": 14,
+      "text": "SelectionMode",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41073,
+      "size": 9,
+      "text": "TabWidth",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41108,
+      "size": 12,
+      "text": "WantReturns",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41146,
+      "size": 9,
+      "text": "WantTabs",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41181,
+      "size": 9,
+      "text": "WordWrap",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41216,
+      "size": 14,
+      "text": "WordWrapGlyph",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41256,
+      "size": 9,
+      "text": "OnChange",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41291,
+      "size": 16,
+      "text": "OnClearBookmark",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41333,
+      "size": 19,
+      "text": "OnCommandProcessed",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41378,
+      "size": 14,
+      "text": "OnContextHelp",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41418,
+      "size": 12,
+      "text": "OnDropFiles",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41456,
+      "size": 14,
+      "text": "OnGutterClick",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41496,
+      "size": 16,
+      "text": "OnGutterGetText",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41538,
+      "size": 14,
+      "text": "OnGutterPaint",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41578,
+      "size": 14,
+      "text": "OnMouseCursor",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41618,
+      "size": 8,
+      "text": "OnPaint",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41652,
+      "size": 16,
+      "text": "OnPlaceBookmark",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41694,
+      "size": 17,
+      "text": "OnProcessCommand",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41737,
+      "size": 21,
+      "text": "OnProcessUserCommand",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41784,
+      "size": 14,
+      "text": "OnReplaceText",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41824,
+      "size": 9,
+      "text": "OnScroll",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41859,
+      "size": 20,
+      "text": "OnSpecialLineColors",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41905,
+      "size": 15,
+      "text": "OnStatusChange",
+      "type": "ShortString"
+    },
+    {
+      "offset": 41946,
+      "size": 17,
+      "text": "OnPaintTransient",
+      "type": "ShortString"
+    }
+  ],
+  "producer": "asm/00_008a1032.asm",
+  "source": "decomp/recovered/pascal-synedit79/upstream/SynEditKeyCmds.pas",
+  "source_fields": [
+    {
+      "offset": 24526,
+      "size": 15,
+      "text": "ecNone",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24542,
+      "size": 15,
+      "text": "ecLeft",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24558,
+      "size": 16,
+      "text": "ecRight",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24574,
+      "size": 13,
+      "text": "ecUp",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24590,
+      "size": 15,
+      "text": "ecDown",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24606,
+      "size": 19,
+      "text": "ecWordLeft",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24626,
+      "size": 20,
+      "text": "ecWordRight",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24646,
+      "size": 20,
+      "text": "ecLineStart",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24666,
+      "size": 18,
+      "text": "ecLineEnd",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24686,
+      "size": 17,
+      "text": "ecPageUp",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24706,
+      "size": 19,
+      "text": "ecPageDown",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24726,
+      "size": 19,
+      "text": "ecPageLeft",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24746,
+      "size": 20,
+      "text": "ecPageRight",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24766,
+      "size": 18,
+      "text": "ecPageTop",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24786,
+      "size": 21,
+      "text": "ecPageBottom",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24810,
+      "size": 20,
+      "text": "ecEditorTop",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24830,
+      "size": 23,
+      "text": "ecEditorBottom",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24854,
+      "size": 17,
+      "text": "ecGotoXY",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24874,
+      "size": 18,
+      "text": "ecSelLeft",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24894,
+      "size": 19,
+      "text": "ecSelRight",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24914,
+      "size": 16,
+      "text": "ecSelUp",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24930,
+      "size": 18,
+      "text": "ecSelDown",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24950,
+      "size": 22,
+      "text": "ecSelWordLeft",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24974,
+      "size": 23,
+      "text": "ecSelWordRight",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 24998,
+      "size": 23,
+      "text": "ecSelLineStart",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25022,
+      "size": 21,
+      "text": "ecSelLineEnd",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25046,
+      "size": 20,
+      "text": "ecSelPageUp",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25066,
+      "size": 22,
+      "text": "ecSelPageDown",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25090,
+      "size": 22,
+      "text": "ecSelPageLeft",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25114,
+      "size": 23,
+      "text": "ecSelPageRight",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25138,
+      "size": 21,
+      "text": "ecSelPageTop",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25162,
+      "size": 24,
+      "text": "ecSelPageBottom",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25186,
+      "size": 23,
+      "text": "ecSelEditorTop",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25210,
+      "size": 26,
+      "text": "ecSelEditorBottom",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25238,
+      "size": 20,
+      "text": "ecSelGotoXY",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25258,
+      "size": 18,
+      "text": "ecSelWord",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25278,
+      "size": 20,
+      "text": "ecSelectAll",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25298,
+      "size": 25,
+      "text": "ecDeleteLastChar",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25326,
+      "size": 21,
+      "text": "ecDeleteChar",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25350,
+      "size": 21,
+      "text": "ecDeleteWord",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25374,
+      "size": 25,
+      "text": "ecDeleteLastWord",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25402,
+      "size": 20,
+      "text": "ecDeleteBOL",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25422,
+      "size": 20,
+      "text": "ecDeleteEOL",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25442,
+      "size": 21,
+      "text": "ecDeleteLine",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25466,
+      "size": 19,
+      "text": "ecClearAll",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25486,
+      "size": 20,
+      "text": "ecLineBreak",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25506,
+      "size": 21,
+      "text": "ecInsertLine",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25530,
+      "size": 15,
+      "text": "ecChar",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25546,
+      "size": 17,
+      "text": "ecImeStr",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25566,
+      "size": 15,
+      "text": "ecUndo",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25582,
+      "size": 15,
+      "text": "ecRedo",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25598,
+      "size": 14,
+      "text": "ecCut",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25614,
+      "size": 15,
+      "text": "ecCopy",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25630,
+      "size": 16,
+      "text": "ecPaste",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25646,
+      "size": 19,
+      "text": "ecScrollUp",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25666,
+      "size": 21,
+      "text": "ecScrollDown",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25690,
+      "size": 21,
+      "text": "ecScrollLeft",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25714,
+      "size": 22,
+      "text": "ecScrollRight",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25738,
+      "size": 21,
+      "text": "ecInsertMode",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25762,
+      "size": 24,
+      "text": "ecOverwriteMode",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25786,
+      "size": 21,
+      "text": "ecToggleMode",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25810,
+      "size": 22,
+      "text": "ecBlockIndent",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25834,
+      "size": 24,
+      "text": "ecBlockUnindent",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25858,
+      "size": 14,
+      "text": "ecTab",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25874,
+      "size": 19,
+      "text": "ecShiftTab",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25894,
+      "size": 23,
+      "text": "ecMatchBracket",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25918,
+      "size": 23,
+      "text": "ecCommentBlock",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25942,
+      "size": 23,
+      "text": "ecNormalSelect",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25966,
+      "size": 23,
+      "text": "ecColumnSelect",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 25990,
+      "size": 21,
+      "text": "ecLineSelect",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26014,
+      "size": 25,
+      "text": "ecAutoCompletion",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26042,
+      "size": 20,
+      "text": "ecUserFirst",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26062,
+      "size": 22,
+      "text": "ecContextHelp",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26086,
+      "size": 22,
+      "text": "ecGotoMarker0",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26110,
+      "size": 22,
+      "text": "ecGotoMarker1",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26134,
+      "size": 22,
+      "text": "ecGotoMarker2",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26158,
+      "size": 22,
+      "text": "ecGotoMarker3",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26182,
+      "size": 22,
+      "text": "ecGotoMarker4",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26206,
+      "size": 22,
+      "text": "ecGotoMarker5",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26230,
+      "size": 22,
+      "text": "ecGotoMarker6",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26254,
+      "size": 22,
+      "text": "ecGotoMarker7",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26278,
+      "size": 22,
+      "text": "ecGotoMarker8",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26302,
+      "size": 22,
+      "text": "ecGotoMarker9",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26326,
+      "size": 21,
+      "text": "ecSetMarker0",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26350,
+      "size": 21,
+      "text": "ecSetMarker1",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26374,
+      "size": 21,
+      "text": "ecSetMarker2",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26398,
+      "size": 21,
+      "text": "ecSetMarker3",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26422,
+      "size": 21,
+      "text": "ecSetMarker4",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26446,
+      "size": 21,
+      "text": "ecSetMarker5",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26470,
+      "size": 21,
+      "text": "ecSetMarker6",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26494,
+      "size": 21,
+      "text": "ecSetMarker7",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26518,
+      "size": 21,
+      "text": "ecSetMarker8",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26542,
+      "size": 21,
+      "text": "ecSetMarker9",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26566,
+      "size": 20,
+      "text": "ecUpperCase",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26586,
+      "size": 20,
+      "text": "ecLowerCase",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26606,
+      "size": 21,
+      "text": "ecToggleCase",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26630,
+      "size": 20,
+      "text": "ecTitleCase",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26650,
+      "size": 25,
+      "text": "ecUpperCaseBlock",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26678,
+      "size": 25,
+      "text": "ecLowerCaseBlock",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26706,
+      "size": 26,
+      "text": "ecToggleCaseBlock",
+      "type": "AnsiString"
+    },
+    {
+      "offset": 26734,
+      "size": 17,
+      "text": "ecString",
+      "type": "AnsiString"
+    }
+  ],
+  "substitution": {
+    "assembled_chunks": 1,
+    "candidate_bytes": 2056,
+    "complete_image_match": true,
+    "mode": "invert persisted template bytes",
+    "source_edit_guard": true
+  }
+}
