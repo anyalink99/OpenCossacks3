@@ -10,7 +10,7 @@ SHARED_INPUTS=('decomp/reference/native_ranges.json','decomp/toolchain/c3',
                'decomp/experiments/validation-policy-80',
                'decomp/experiments/validation-baseline-95',
                'decomp/experiments/validation-fast-119',
-               'tools/recovery.py','tools/recovery_coordination.py',
+               'tools/recovery.py','tools/recovery_coordination.py','tools/recovery_batch_targets.py',
                'tools/project_manifest.py','decomp/experiments/validation-manifest-121',
                'decomp/experiments/validation-process-123')
 
@@ -108,13 +108,15 @@ class Repository:
         except FileNotFoundError:raise Refusal('not_owner','This checkout has no ownership capability for this claim')
     def owner(self,row,identity):
         if row['owner_token_sha256']!=digest(self.token(identity).encode()):raise Refusal('not_owner','Ownership capability was revoked or belongs to another claim')
-    def mutate(self,operation,label):
+    def mutate(self,operation,label,*,unchanged=None):
         transaction=str(uuid.uuid4())
         for attempt in range(12):
             base,parent=self.fetch();accepted=self.accepted(base);state=self.state(parent)
             confirmed=next((t for t in state.get('transactions',[])if t['id']==transaction),None)
             if confirmed is not None:return confirmed['result']
             result=operation(state,base,accepted)
+            if unchanged and unchanged(result):
+                return result
             state['transactions']=(state.get('transactions',[])+[{'id':transaction,'at':now(),'result':result}])[-128:]
             blob=self.git('hash-object','-w','--stdin',input=encoded(state).decode()).stdout.strip()
             tree=self.git('mktree',input=f'100644 blob {blob}\tclaims.json\n').stdout.strip()
@@ -205,24 +207,140 @@ class Repository:
             if row is None:raise Refusal('unknown_claim',identity)
             self.owner(row,identity)
             if row['status']!='active':raise Refusal('inactive_claim','Use recover for an interrupted publication; inactive claims cannot be renewed/released')
+            if status and row.get('scan_batches'):
+                raise Refusal('batch_running', 'A reserved scanner batch is still outstanding')
+            if status == 'released' and row.get('hold_until_main'):
+                raise Refusal('awaiting_publication', 'Batch recovery started; keep ownership until finish verifies the ranges in remote main')
             if status=='completed':
+                from recovery_batch_targets import merge_ranges
                 owned=[r for t in row['targets']for r in t['ranges']]
                 if not owned:raise Refusal('validation_required','Maintenance work completes through guarded publish, or is explicitly released')
-                proved=[r for t in accepted['functions']for r in t['ranges']]
+                proved=merge_ranges(r for t in accepted['functions']for r in t['ranges'])
                 if owned and not all(any(a<=lo and hi<=b for a,b in proved)for lo,hi in owned):raise Refusal('proof_missing','Finish requires every claimed interval in the upstream accepted ledger')
             row.update(renewed_at=now())
             if status:row.update(status=status,reason=reason,finished_at=now())
             return row
         return self.mutate(apply,'Update claim '+identity)
-    def run(self,identity,command):
-        row,base,_=self.current(identity)
+    def check_run_base(self,row,base):
         if self.git('merge-base','--is-ancestor',base,'HEAD',check=False).returncode:
             changed=self.dependency_changes(row,base)
             if changed is None or changed:
                 detail='; changed upstream inputs: '+', '.join(changed) if changed else ''
                 raise Refusal('stale_base','Integrate latest remote main before expensive work'+detail)
+
+    def admit(self, identities, targets, *, scan=False):
+        """Reserve every producer interval in one Git update before dispatch."""
+        from recovery_batch_targets import normalize, overlap_lookup
+        batch = normalize(targets)
+        identities = list(dict.fromkeys(identities))
+        ticket = str(uuid.uuid4()) if scan else None
+        if not identities:
+            raise Refusal('claim_required', 'Source recovery needs the owning claim')
+        if scan and len(identities) != 1:
+            raise Refusal('claim_required', 'A scanner dispatch needs one owning claim')
+
+        def apply(state, base, accepted):
+            rows = {r['id']: r for r in state['claims']}
+            owners = []
+            for identity in identities:
+                row = rows.get(identity)
+                if row is None:
+                    raise Refusal('unknown_claim', identity)
+                self.owner(row, identity)
+                if row['status'] != 'active' or row['binary_sha256'] != accepted['binary_sha256'] or row['index_sha256'] != accepted['index_sha256']:
+                    raise Refusal('inactive_claim', 'Require an active claim for this native image and index')
+                if PUBLISH_WINDOW in row['resources']:
+                    raise Refusal('invalid_publication_window', 'Use a separate native claim for source work')
+                if any(resource.startswith('diagnostics:script-errors:v1:') for resource in row['resources']):
+                    raise Refusal('native_claim_required', 'The diagnostics task board manages resource-only claims')
+                self.check_run_base(row, base)
+                owners.append(row)
+            accepted_here = overlap_lookup(accepted['functions'])
+            foreign = overlap_lookup([t for r in rows.values() if r['id'] not in identities
+                                and r['status'] in ('active','publishing')
+                                and r['binary_sha256'] == accepted['binary_sha256'] for t in r['targets']])
+            owned = [overlap_lookup(r['targets']) for r in owners]
+            additions = [[] for r in owners]
+            allowed, skipped = [], []
+            for target in batch:
+                reason = 'accepted_skip' if accepted_here(target) else 'claim_conflict' if foreign(target) else None
+                matches = [i for i, intersects in enumerate(owned) if intersects(target)]
+                if len(matches) > 1:
+                    reason = 'split_ownership'
+                if reason:
+                    if not scan:
+                        raise Refusal(reason, f"Cannot reserve native intervals at {target['va']:08X}")
+                    skipped.append(dict(va=target['va'], reason=reason))
+                    continue
+                index = matches[0] if matches else 0
+                additions[index].append(target)
+                allowed.append(target['va'])
+            changed = False
+            for row, extra in zip(owners, additions):
+                if extra:
+                    combined = normalize(row['targets'] + extra)
+                    if not scan and row.get('hold_until_main') and not row.get('scan_batches') and combined == row['targets']:
+                        continue
+                    changed = True
+                    if scan:
+                        if not row.get('scan_batches'):
+                            row['retained_targets'] = row['targets']
+                        row.setdefault('scan_batches', {})[ticket] = extra
+                    else:
+                        if row.get('scan_batches'):
+                            row['retained_targets'] = normalize(row['retained_targets'] + extra)
+                        row['hold_until_main'] = True
+                    row['targets'] = combined
+                    row['renewed_at'] = now()
+            for i, extra in enumerate(additions[:-1]):
+                siblings = overlap_lookup([t for other in owners[i+1:] for t in other['targets']])
+                if any(siblings(target) for target in extra):
+                    raise Refusal('split_ownership', 'Two source claims would cover the same batch interval')
+            return dict(allowed=allowed, skipped=skipped, base=base, ticket=ticket if allowed else None,changed=changed)
+        return self.mutate(apply, 'Reserve recovery batch '+identities[0],unchanged=lambda result: not result['changed'])
+
+    def finish_scan(self, identity, ticket, ready):
+        """Release speculative ranges after the worker returns, retaining exact ready bytes."""
+        from recovery_batch_targets import normalize
+        proved = normalize(ready) if ready else []
+        def apply(state, base, accepted):
+            row = next(r for r in state['claims'] if r['id']==identity)
+            self.owner(row, identity)
+            if row['status'] != 'active' or ticket not in row.get('scan_batches', {}):
+                raise Refusal('batch_missing', 'No active scanner dispatch with this ticket')
+            reserved = {t['va']: t['ranges'] for t in row['scan_batches'].pop(ticket)}
+            for t in proved:
+                if not all(any(a<=lo and hi<=b for a,b in reserved.get(t['va'],[])) for lo,hi in t['ranges']):
+                    raise Refusal('undeclared_result', f"Scanner returned unreserved bytes at {t['va']:08X}")
+            if proved:
+                row['retained_targets'] = normalize(row['retained_targets'] + proved)
+                row['hold_until_main'] = True
+            targets = row['retained_targets'] + [t for job in row['scan_batches'].values() for t in job]
+            row['targets'] = normalize(targets) if targets else []
+            if not row['scan_batches']:
+                del row['scan_batches'], row['retained_targets']
+            return dict(claim=identity, ready=len(proved))
+        return self.mutate(apply, 'Finish scanner dispatch '+ticket)
+
+    def run(self,identity,command,*,manifest=None,maintenance=False):
         if not command:raise Refusal('command_missing','Supply a command after --')
-        result=subprocess.run(command,cwd=self.root)
+        from recovery_batch_targets import producer_targets
+        targets = producer_targets(self, command, manifest)
+        if targets is None:
+            args = list(command[1:])
+            while args and args[0] in ('-B','-u'):
+                args.pop(0)
+            script = (self.root / args[0]).resolve() if args and str(args[0]).endswith('.py') else None
+            dynamic = (script == self.root/'tools/recovery_planned_scan.py' or
+                       (script == self.root/'tools/recovery.py' and args[1:2] in (['scan'],['accept-batches'])))
+            row,base,_=self.current(identity,check_reuse=not dynamic)
+            self.check_run_base(row,base)
+            if not dynamic and (not maintenance or row['targets']):
+                raise Refusal('batch_required', 'Native recovery requires producer cases or --batch; resource-only maintenance must be explicit')
+        else:
+            self.admit([identity],targets)
+        env = dict(os.environ, C3_RECOVERY_CLAIM=identity, C3_RECOVERY_REMOTE=self.remote, C3_RECOVERY_MAIN=self.main)
+        result=subprocess.run(command,cwd=self.root,env=env)
         return {'claim':identity,'exit_code':result.returncode}
     def rebind(self,identity):
         """Rebind a fast119 receipt only across documentation-only integration."""

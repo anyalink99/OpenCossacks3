@@ -245,7 +245,7 @@ class Workflow:
         self.check_dependencies(board, task)
         # Same ancestry/accepted-ledger checks as ordinary recovery run.
         # This is a cooperative guard, not a sandbox or a runtime authorization.
-        return self.repo.run(task['claim'], command)
+        return self.repo.run(task['claim'], command, maintenance=True)
 
     def handoff(self, tasks, explanation):
         """Owner-authorized move to another clone, without transporting secrets."""

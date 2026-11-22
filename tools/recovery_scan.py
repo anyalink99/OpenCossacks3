@@ -16,6 +16,7 @@ from recovery_scan_inputs import (BASELINE,IDR,INDEX,PROJECT,ROOT,carrier_invent
 import project_manifest
 
 def arguments(parser):
+    parser.add_argument('--claim', help='Active native or discovery claim for newly dispatched candidates')
     parser.add_argument('--carrier-root',type=Path,action='append',required=True,
                         help='Directory of Delphi producer workspaces or individual MAP; repeatable')
     parser.add_argument('--coordination',type=Path,required=True,help='Output of recovery.py sync')
@@ -162,15 +163,39 @@ def evidence_keys(row):
     keys.update('va:%08x'%missing[1] for missing in row.get('missing',[]))
     return keys
 
-def scan(args):
+def reserve_candidates(repo, claim, candidates, owners):
+    # A successful body must fit the producer MAP and the known native bound.
+    targets = [dict(va=va,ranges=[[va,min(owners.get(va,va+top-ca),va+top-ca)]])
+               for _,ca,top,va,_ in candidates]
+    admission = repo.admit([claim],targets,scan=True)
+    allowed = set(admission['allowed'])
+    return [r for r in candidates if r[3] in allowed], admission
+
+
+def scan(args, repo=None):
     import recovery_scan_engine as engine
+    from recovery_coordination import Refusal, Repository
+    claim = args.claim or os.environ.get('C3_RECOVERY_CLAIM')
+    if not claim:
+        raise Refusal('claim_required','Scanning native candidates requires --claim')
+    if repo is None:
+        repo = Repository(ROOT,os.environ.get('C3_RECOVERY_REMOTE','origin'),os.environ.get('C3_RECOVERY_MAIN','main'))
+    row, base, _ = repo.current(claim, check_reuse=False)
+    repo.check_run_base(row, base)
     if args.min_size is not None and args.min_size<1:
         raise ValueError('Choose a positive minimum body size')
     start=monotonic()
     project=project_manifest.load(PROJECT)
     native=engine.load_image()
     selection = project_manifest.load_git(ROOT,args.replay_selection) if args.replay_selection else project
-    blocked,core=native_inputs(native,selection,args.coordination,args.replay_selection)
+    # Historical proofs hash the original snapshot reader. Supply the same
+    # format, excluding only this authenticated owner's existing reservations.
+    with tempfile.TemporaryDirectory() as temp:
+        snapshot = read(args.coordination)
+        snapshot['claims'] = [r for r in snapshot['claims'] if r['id'] != claim]
+        selection_file = Path(temp)/'selection.json'
+        atomic_json(selection_file,snapshot)
+        blocked,core=native_inputs(native,selection,selection_file,args.replay_selection)
     del selection
     names,owners,spans,starts=names_and_bounds()
     common=dict(names=names,owners=owners,spans=spans,starts=starts,blocked=blocked,use_imports=not args.no_import_bindings)
@@ -209,6 +234,7 @@ def scan(args):
         if type(count)!=int or count not in (1,2,3,4): raise ValueError('Invalid measured worker count')
         args.workers=min(count,os.cpu_count() or 1)
     pending={}
+    tickets={}
     records=[]
     timings=[]
     events=[]
@@ -241,7 +267,7 @@ def scan(args):
         records.extend(rows)
         if not cached:
             negatives=[r for r in rows if r['status']!='ready']
-            value=dict(rows=negatives,all_failed=len(negatives)==len(rows),discovery=discovery,
+            value=dict(rows=negatives,all_failed=len(negatives)==len(rows) and not discovery.get('reservation_skipped'),discovery=discovery,
                        evidence=relevant(negatives),worker_s=stats.get('worker_s',0),occupied=selection_hash,local_ranges=local_ranges,ready_bytes=rank(rows)['ready_unique_bytes'])
             atomic_json(path,dict(key=key,results=value,digest=fingerprint(value)))
         elapsed=monotonic()-start
@@ -327,17 +353,28 @@ def scan(args):
                             fresh.append((name,ca,top,va,named))
                     work=(item,key,path,prior,discovery,begin,ranges)
                     if fresh:
+                        fresh, admission = reserve_candidates(repo,claim,fresh,owners)
+                        if admission['skipped']:
+                            notify('reservation_skipped', targets=admission['skipped'])
+                            # A live ownership conflict is not a reusable negative trial.
+                            discovery['reservation_skipped'] = len(admission['skipped'])
+                    if fresh:
                         if priority: fresh.sort(key=lambda row:-priority.get(row[3],0))
                         if optimized:
                             future_job=workers.submit(work_cache.run,item,fresh,args.min_size,anchor_rows)
                         else:
                             future_job=workers.submit(run_trials,item,fresh,args.min_size)
                         pending[future_job]=work
+                        tickets[future_job]=admission['ticket']
                     else:
                         finish(work,[])
                     discovery_task=None
                 else:
                     payload=future.result()
+                    result_rows = payload[0] if optimized else payload
+                    ready = [dict(va=r['va'], ranges=[[r['va'],r['va']+r['size']]])
+                             for r in result_rows if r['status']=='ready']
+                    repo.finish_scan(claim,tickets.pop(future),ready)
                     if optimized:
                         rows,stats=payload
                         finish(pending.pop(future),rows,stats=stats)

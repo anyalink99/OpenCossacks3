@@ -69,6 +69,100 @@ class Coordination(unittest.TestCase):
         results=self.processes([(self.a,['claim','--actor','a','--task','different-a','--va','00401000']),(self.b,['claim','--actor','b','--task','different-b','--va','00402000'])])
         self.assertEqual([r[0]for r in results],[0,0],results)
         self.assertEqual(len(self.ra.sync()['claims']),2)
+
+    def test_two_clones_race_to_start_actual_batch_and_keep_winner_until_main(self):
+        function = dict(va=0x410F60,size=70)
+        claims = [self.claim(repo,resource='worker-'+repo.root.name) for repo in (self.ra,self.rb)]
+        commands = []
+        for repo, claim in zip((self.ra,self.rb),claims):
+            folder=repo.root/'producer'
+            folder.mkdir()
+            (folder/'cases.json').write_bytes(encoded({'carriers':{'rtl':{'candidates':[function]}}}))
+            (folder/'verify.py').write_text("from pathlib import Path\nPath('producer-started').touch()\n")
+            commands.append((repo.root,['run','--claim',claim['id'],'--',sys.executable,'producer/verify.py']))
+        results=self.processes(commands)
+        self.assertEqual(sorted(r[0] for r in results),[0,2],results)
+        self.assertIn('claim_conflict',''.join(r[2] for r in results))
+        winner,loser=(self.ra,self.rb) if results[0][0]==0 else (self.rb,self.ra)
+        owner,other=claims if winner==self.ra else claims[::-1]
+        self.assertTrue((winner.root/'producer-started').exists())
+        self.assertFalse((loser.root/'producer-started').exists())
+        self.assertEqual(loser.current(other['id'])[0]['targets'],[])
+        with self.assertRaises(Refusal) as early:
+            winner.change(owner['id'],'released','local result ready')
+        self.assertEqual(early.exception.code,'awaiting_publication')
+        with self.assertRaises(Refusal) as early:
+            winner.change(owner['id'],'completed','only saved locally')
+        self.assertEqual(early.exception.code,'proof_missing')
+        target=dict(va=0x410F60,ranges=[[0x410F60,0x410FA6]])
+        self.ledger['functions']=[target]
+        (self.seed/'recovery/accepted.json').write_bytes(encoded(self.ledger))
+        git(self.seed,'add','.');git(self.seed,'commit','-m','publish recovered body');git(self.seed,'push','origin','main')
+        self.assertEqual(winner.change(owner['id'],'completed','in main')['status'],'completed')
+        with self.assertRaises(Refusal) as after:
+            loser.claim('b','again',[target])
+        self.assertEqual(after.exception.code,'accepted_skip')
+
+    def test_partial_overlap_in_second_chunk_refuses_entire_batch(self):
+        owner=self.claim(self.ra,resource='first')
+        other=self.claim(self.rb,'00402000')
+        manifest=self.a/'batch.json'
+        manifest.write_bytes(encoded({'targets':[dict(va=0x401000,ranges=[[0x401000,0x401004],[0x40201f,0x402040]])]}))
+        with self.assertRaises(Refusal) as failure:
+            self.ra.run(owner['id'],[sys.executable,'-c',"open('started','w')"],manifest=manifest)
+        self.assertEqual(failure.exception.code,'claim_conflict')
+        self.assertFalse((self.a/'started').exists())
+        self.assertEqual(self.ra.current(owner['id'])[0]['targets'],[])
+        with self.assertRaises(Refusal) as failure:
+            self.rb.run(other['id'],[sys.executable,'-c',"open('started','w')"])
+        self.assertEqual(failure.exception.code,'batch_required')
+        self.assertFalse((self.b/'started').exists())
+
+    def test_scanner_reserves_before_dispatch_and_retains_only_ready_bytes(self):
+        from recovery_scan import reserve_candidates
+        a=self.claim(self.ra,resource='discovery-a')['id']
+        b=self.claim(self.rb,resource='discovery-b')['id']
+        candidates=self.ra.targets(['00401000','00402000'])
+        jobs=[('Unit.fn',0x1000,0x1020,t['va'],True) for t in candidates]
+        dispatch,run=reserve_candidates(self.ra,a,jobs,{})
+        self.assertEqual(dispatch,jobs)
+        dispatch,lost=reserve_candidates(self.rb,b,jobs,{})
+        self.assertEqual(dispatch,[])
+        self.assertEqual(lost['allowed'],[])
+        self.assertEqual([r['reason'] for r in lost['skipped']],['claim_conflict']*2)
+        with self.assertRaises(Refusal) as busy:
+            self.ra.change(a,'released','worker still running')
+        self.assertEqual(busy.exception.code,'batch_running')
+        with self.assertRaises(Refusal):
+            self.ra.finish_scan(a,run['ticket'],[dict(va=0x402000,ranges=[[0x402000,0x402021]])])
+        self.ra.finish_scan(a,run['ticket'],[dict(va=0x402000,ranges=[[0x402000,0x402004]])])
+        second=self.rb.admit([b],candidates,scan=True)
+        self.assertEqual(second['allowed'],[0x401000])
+        self.assertEqual(second['skipped'],[dict(va=0x402000,reason='claim_conflict')])
+        self.assertEqual(self.ra.current(a)[0]['targets'],[dict(va=0x402000,ranges=[[0x402000,0x402004]])])
+
+    def test_accept_batches_checks_real_cases_before_staging_and_run_cannot_narrow_them(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import recovery_accept_batches as batches
+        self.claim(self.ra,'00401000')
+        other=self.claim(self.rb,resource='staging')
+        batch=Path('decomp/experiments/fixture')
+        folder=self.b/batch
+        folder.mkdir(parents=True)
+        (folder/'verify.py').write_text("raise RuntimeError('should not execute')")
+        (folder/'cases.json').write_bytes(encoded([dict(va=0x401010,size=8)]))
+        narrow=self.b/'narrow.json'
+        narrow.write_bytes(encoded([dict(va=0x402000,size=1)]))
+        with self.assertRaises(Refusal) as mismatch:
+            self.rb.run(other['id'],[sys.executable,str(batch/'verify.py')],manifest=narrow)
+        self.assertEqual(mismatch.exception.code,'claim_conflict')
+        workspace=self.root/'stage'
+        args=SimpleNamespace(batch=[batch],base='HEAD',workspace=workspace,input=[],claim=[other['id']],queue=None)
+        with patch.object(batches,'ROOT',self.b),self.assertRaises(Refusal) as failure:
+            batches.run(args,self.rb)
+        self.assertEqual(failure.exception.code,'claim_conflict')
+        self.assertFalse(workspace.exists())
     def test_alias_interval_conflicts_and_release_allows_new_owner(self):
         row=self.claim(self.ra)
         with self.assertRaisesRegex(Refusal,'owned by'):self.claim(self.rb,'00401010')
@@ -98,7 +192,7 @@ class Coordination(unittest.TestCase):
         self.ra.sync();git(self.a,'merge','--ff-only','origin/main')
         row=self.ra.claim('a','dependency task',[],['maintenance-a'],upstream_inputs=['source.pas'])
         (self.seed/'README.md').write_text('unrelated documentation');git(self.seed,'add','.');git(self.seed,'commit','-m','docs');git(self.seed,'push','origin','main')
-        self.assertEqual(self.ra.run(row['id'],[sys.executable,'-c','print("allowed")'])['exit_code'],0)
+        self.assertEqual(self.ra.run(row['id'],[sys.executable,'-c','print("allowed")'],maintenance=True)['exit_code'],0)
         (self.seed/'source.pas').write_text('changed source');git(self.seed,'add','.');git(self.seed,'commit','-m','change dependency');git(self.seed,'push','origin','main')
         with self.assertRaises(Refusal)as failure:self.ra.run(row['id'],[sys.executable,'-c','print("blocked")'])
         self.assertEqual(failure.exception.code,'stale_base');self.assertIn('source.pas',str(failure.exception))

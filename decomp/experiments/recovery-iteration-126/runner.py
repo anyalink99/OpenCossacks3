@@ -25,7 +25,7 @@ DATA_TRANSITION = HERE.parent / 'checkpoint-data-20261122'
 data_spec = importlib.util.spec_from_file_location('_checkpoint_data_transition', DATA_TRANSITION / 'transition.py')
 data_transition = importlib.util.module_from_spec(data_spec)
 data_spec.loader.exec_module(data_transition)
-growth.tooling.INVENTORY = DATA_TRANSITION / 'reviewed-inputs.json'
+growth.tooling.INVENTORY = HERE.parent / 'batch-range-admission-20261122/reviewed-inputs.json'
 process.p.metadata = data_transition.extend_metadata(process.p.metadata)
 
 

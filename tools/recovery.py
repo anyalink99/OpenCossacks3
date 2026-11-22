@@ -55,7 +55,7 @@ def experiment_scripts(root,ledger):
     return sorted(set(result))
 
 def main(argv=None):
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default='origin');ap.add_argument('--main',default='main')
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1]);ap.add_argument('--remote',default=os.environ.get('C3_RECOVERY_REMOTE','origin'));ap.add_argument('--main',default=os.environ.get('C3_RECOVERY_MAIN','main'))
     commands=ap.add_subparsers(dest='action',required=True)
     commands.add_parser('doctor');commands.add_parser('sync');commands.add_parser('status')
     archive=commands.add_parser('archive-evidence',help='Query the verified VCL and GLScene archive')
@@ -113,8 +113,12 @@ def main(argv=None):
         parser=commands.add_parser(action);parser.add_argument('--claim',required=True)
         if action in ['finish','release']:parser.add_argument('--reason',required=True)
     run=commands.add_parser('run');run.add_argument('--claim',required=True);run.add_argument('--capture-spec')
+    run.add_argument('--batch',type=Path,help='Actual native cases or a manifest of VA/ranges to reserve before starting')
+    run.add_argument('--maintenance',action='store_true',help='Resource-only work that does not recover native bodies')
     run.add_argument('--review-report');run.add_argument('--review-symbol');run.add_argument('--changed-fact')
     run.add_argument('command',nargs=argparse.REMAINDER)
+    reserve=commands.add_parser('reserve',help='Extend an active claim before dispatching newly discovered native targets')
+    reserve.add_argument('--claim',required=True);reserve.add_argument('--batch',required=True,type=Path)
     validate=commands.add_parser('validate');validate.add_argument('--claim',required=True);validate.add_argument('--proof-script',action='append',default=[])
     early=commands.add_parser('preflight');early.add_argument('--base',default='origin/main')
     reg=commands.add_parser('ledger');reg.add_argument('--experiment',action='append',default=[]);reg.add_argument('--experiment-verifier',action='append',default=[],metavar='REPORT=SCRIPT');reg.add_argument('--check',action='store_true')
@@ -158,9 +162,9 @@ def main(argv=None):
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         if args.action=='scan':
             from recovery_scan import scan
-            return scan(args)
+            return scan(args, Repository(root,args.remote,args.main))
         from recovery_accept_batches import run as accept_batches
-        return accept_batches(args)
+        return accept_batches(args, Repository(root,args.remote,args.main))
     if args.action=='review-refusals':
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         sys.path.insert(0,str(root/'decomp/experiments/precompile-ranking-20261118'))
@@ -203,6 +207,9 @@ def main(argv=None):
             if args.range and not args.ownership:raise Refusal('ownership_missing','Explicit unindexed ranges need independent ownership evidence/note')
             result=repo.claim(args.actor,args.task,repo.targets(args.va,args.range),args.resource,args.ownership,args.upstream_input)
         elif args.action=='renew':result=repo.change(args.claim)
+        elif args.action=='reserve':
+            from recovery_batch_targets import read_batch
+            result=repo.admit([args.claim],read_batch(repo,root/args.batch))
         elif args.action=='release':result=repo.change(args.claim,'released',args.reason)
         elif args.action=='finish':result=repo.change(args.claim,'completed',args.reason)
         elif args.action=='recover':result=repo.recover(args.claim)
@@ -222,7 +229,7 @@ def main(argv=None):
             elif args.capture_spec:
                 if not command:raise ValueError('Capture requires a producer command')
                 command=[sys.executable,str(root/'tools/recovery_trial.py'),'--repo',str(root),'--spec',args.capture_spec,'--',*command]
-            result=repo.run(args.claim,command)
+            result=repo.run(args.claim,command,manifest=args.batch,maintenance=args.maintenance)
             if result['exit_code']:print(json.dumps(result));return result['exit_code']
         elif args.action=='validate':
             if (root/'decomp/recovered/project-manifest.json').exists():

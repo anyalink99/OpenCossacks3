@@ -237,11 +237,37 @@ accepted ledger. Временные detached worktrees для проверки �
 
 ```powershell
 python tools/recovery.py claim --actor YOUR_NAME --task "camera task" --va NATIVE_HEX_VA
-python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/YOUR_TASK/build.py --round pass01
+python tools/recovery.py run --claim CLAIM_UUID --batch decomp/experiments/YOUR_TASK/cases.json -- python decomp/experiments/YOUR_TASK/build.py --round pass01
 python tools/recovery.py renew --claim CLAIM_UUID
 ```
 
 Для индексированного входа инструмент сам берёт все принадлежащие ему chunks.
+Перед запуском `run` читает `cases.json` рядом со скриптом пакета. Поддерживаются
+список функций с `va` и `size`, список с индексированными `va` и
+`carriers.*.candidates`. Для собственного производителя передайте `--batch FILE`.
+Пример явного диапазона для `0x410F60` длиной 70 байт:
+
+```json
+{"targets":[{"va":4263776,"ranges":[[4263776,4263846]]}]}
+```
+
+Адреса в JSON десятичные, правая граница исключается. У функции с несколькими
+фрагментами перечислите каждую пару. Координатор атомарно добавляет новые
+диапазоны в активную заявку перед запуском. При пересечении хотя бы одного
+байта с чужой заявкой весь пакет получает отказ. Если пользовательский
+производитель обнаружил дополнительные адреса во время исполнения, сначала
+вызовите `python tools/recovery.py reserve --claim CLAIM_UUID --batch NEW.json`;
+передавайте их рабочему процессу только после успешного возврата команды.
+`scan --claim CLAIM_UUID` делает это перед отправкой заданий воркерам и
+пропускает занятые кандидаты. После ответа воркера готовые байты остаются
+занятыми, временная бронь на отклонённые гипотезы и лишние байты снимается.
+При обрыве задания его бронь сохраняется. `accept-batches --claim CLAIM_UUID`
+проверяет все пакеты до создания промежуточного клона и установки.
+
+После запуска восстановления сохраняйте заявку до принятия диапазонов в
+`origin/main`, затем вызывайте `finish`. Обычный `release` для готовых
+локальных результатов заблокирован. Для служебной команды без восстановления
+используйте ресурсный claim и `run --maintenance`.
 Для независимо доказанного внеиндексного диапазона используйте
 `--range START_HEX:END_HEX --ownership "evidence path and basis"`.
 Это не добавляет диапазон в знаменатель. Для обслуживания инструментов/документов
@@ -275,7 +301,7 @@ state и отказывается. Независимые диапазоны м�
 Claims не истекают автоматически. Для освобождения:
 
 ```powershell
-python tools/recovery.py release --claim CLAIM_UUID --reason "scope completed or abandoned"
+python tools/recovery.py release --claim UNUSED_CLAIM_UUID --reason "scope abandoned before recovery"
 ```
 
 Не удаляйте «старую» чужую запись по времени. При потерянном owner checkout
@@ -436,7 +462,7 @@ lock всей камеры не требуется. Локальный build/job
 Перед правкой камеры проверьте реальные типы и зависимости:
 
 ```powershell
-python tools/recovery.py run --claim CLAIM_UUID -- python decomp/toolchain/c3/camera_contract.py
+python tools/recovery.py run --claim RESOURCE_CLAIM_UUID --maintenance -- python decomp/toolchain/c3/camera_contract.py
 ```
 
 Этот fresh verifier компилирует текущие три camera units, проверяет 105 размеров/
@@ -456,7 +482,7 @@ managed-данные или lifetime, сверяйтесь с [полным ко
 
 ```powershell
 python tools/recovery.py runtime-assets --installed "C:/Program Files (x86)/Steam/steamapps/common/Cossacks 3" --destination .local/owned-assets
-python tools/recovery.py run --claim CLAIM_UUID -- python decomp/experiments/camera-runtime-20261023/native_runtime.py --edited-project decomp/.local/my-camera --assets .local/owned-assets
+python tools/recovery.py run --claim RESOURCE_CLAIM_UUID --maintenance -- python decomp/experiments/camera-runtime-20261023/native_runtime.py --edited-project decomp/.local/my-camera --assets .local/owned-assets
 ```
 
 Snapshot отказывается идти через reparse points и сохраняет manifest. Малые

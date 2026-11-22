@@ -19,7 +19,7 @@ def arguments(parser):
     parser.add_argument('--workspace',type=Path,required=True,help='New private staging clone, or the same completed run')
     parser.add_argument('--base',default='HEAD',help='Local integration base; a historical base is useful for replay')
     parser.add_argument('--apply',action='store_true',help='Fast-forward this checkout to the verified local commit')
-    parser.add_argument('--claim',action='append',default=[],help='Owned VA claim covering additions, for --apply')
+    parser.add_argument('--claim',action='append',default=[],help='Owned claim for native work; repeat for jointly covered batches')
     parser.add_argument('--queue',type=Path,help='Compare all fresh bodies to an optional scan or live queue')
 
 def git(root,*args):
@@ -73,7 +73,7 @@ def selected_inputs(batches,inputs):
             raise ValueError(f'Missing verifier: {batch}')
     return all_inputs
 
-def apply_verified(work,base,commit,claims):
+def apply_verified(work,base,commit,claims,repo):
     from project_manifest import ensure
     if git(ROOT,'rev-parse','HEAD')==commit:
         ensure(ROOT/'decomp/recovered')
@@ -82,11 +82,9 @@ def apply_verified(work,base,commit,claims):
         raise ValueError('Local HEAD moved; keep the verified commit and integrate against the new base')
     if not claims:
         raise ValueError('Applying new source requires the owning VA claim(s)')
-    from recovery_coordination import Repository
-    repo=Repository(ROOT,'origin','main')
     coverage=[]
     for identity in claims:
-        row,remote,_=repo.current(identity)
+        row,remote,_=repo.current(identity,check_reuse=False)
         if subprocess.run(['git','merge-base','--is-ancestor',remote,base],cwd=ROOT).returncode:
             raise ValueError('Updated remote base needs integration before local acceptance')
         coverage.extend((a,b) for item in row['targets'] for a,b in item['ranges'])
@@ -107,7 +105,9 @@ def check_queue(queue,rows):
                 raise ValueError(f'Fresh result absent or different in the supplied queue: {row["va"]:08x}')
 
 
-def run(args):
+def run(args,repo):
+    from recovery_batch_targets import producer_targets, normalize
+    from recovery_coordination import Refusal
     if len(set(args.batch))!=len(args.batch):
         raise ValueError('Duplicate batch')
     base=git(ROOT,'rev-parse','--verify','--end-of-options',args.base+'^{commit}')
@@ -115,6 +115,12 @@ def run(args):
     if work==ROOT or ROOT.is_relative_to(work) or (work.is_relative_to(ROOT) and not work.is_relative_to(ROOT/'.local')):
         raise ValueError('Use a dedicated staging directory outside the checkout or under .local')
     inputs=selected_inputs(args.batch,args.input)
+    claims = args.claim or ([os.environ['C3_RECOVERY_CLAIM']] if 'C3_RECOVERY_CLAIM' in os.environ else [])
+    # Bind the admission to the inputs that will be copied and hash-checked below.
+    targets = normalize(row for batch in args.batch
+                        for row in producer_targets(repo,[str(batch/'verify.py'),'--install'],input_hashes=inputs))
+    planned = {row['va']:row['ranges'] for row in targets}
+    repo.admit(claims,targets)
     queue=None
     if args.queue:
         doc=read(args.queue)
@@ -186,6 +192,10 @@ def run(args):
             delta={f['va'] for f in ledger['functions']}-{f['va'] for f in old['functions']}
             if delta!=new_vas:
                 raise ValueError('Batch reports do not exactly cover the new ledger entries')
+            for row in ledger['functions']:
+                if row['va'] in delta and not all(any(a<=lo and hi<=b for a,b in planned.get(row['va'],[]))
+                                                 for lo,hi in row['ranges']):
+                    raise Refusal('undeclared_result', f"Verifier produced bytes outside its batch at {row['va']:08X}")
             # Only the declared inputs, producer outputs and canonical accounting enter the commit.
             files=[*inputs,'decomp/recovered/project-manifest.json','decomp/recovered/project-manifest','recovery/accepted.json']
             for batch in args.batch:
@@ -206,6 +216,6 @@ def run(args):
             atomic_json(receipt,result)
         if args.apply:
             with exclusive(ROOT/'.local/group-apply.lock'):
-                apply_verified(work,base,result['commit'],args.claim)
+                apply_verified(work,base,result['commit'],claims,repo)
     print(json.dumps(result,indent=2))
     return 0
