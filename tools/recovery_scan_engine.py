@@ -190,10 +190,23 @@ def unique_bindings(entries, native_names):
             by_address[next(iter(vas))].add(next(iter(targets)))
     return {ca:next(iter(targets)) for ca,targets in by_address.items() if len(targets)==1}
 
+@lru_cache(maxsize=1)
+def _project():
+    import json
+    return json.loads((PROJECT/'project.json').read_bytes())
+
+
 def run_carrier(item, candidates, min_size):
     image,text,entries=read_carrier(item)
     lines=line_tables(text,image)
     known=unique_bindings(entries,COMMON['names'])
+    # GLScene carriers vs the renamed OSW fork: rename-aware names, class headers and
+    # installed proved symbols (see recovery_osw_bindings). Exact names win on conflict.
+    import recovery_osw_bindings as osw
+    extra=dict(osw.renamed_name_bindings(entries,COMMON['names']))
+    extra.update(osw.class_header_bindings(image,NATIVE)[0])
+    extra.update(osw.installed_symbol_bindings(entries,image,NATIVE,_project())[0])
+    known={**extra,**known}
     handlers=(0x404d1c,) if 0x404d1c in known.values() else ()
     rebuilt_handlers=tuple(ca for ca,va in known.items() if va in handlers)
     compiled_cache={}
