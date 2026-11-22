@@ -1,0 +1,150 @@
+{
+  "claim": "Typed OpenGL program attribute lookup.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GLProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "8a719e8c6e3d7f91f5ba0053c4ac12050c48f31c68962f26b370ea4676d5f1b5",
+      "file_offset": 787228,
+      "indexed_bytes": 30,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "21783cca12e5429e0125a3991fe4d4154f31f5b5995fa75627331cb1ed3f9586",
+        "compiled_va": 4335252,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          1,
+          3,
+          1,
+          5,
+          2,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "8a719e8c6e3d7f91f5ba0053c4ac12050c48f31c68962f26b370ea4676d5f1b5",
+        "native_va": 4984604,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4210228,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "9749f4ff",
+            "native_target": 4217024,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4346920,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "40bd8f00",
+            "native_target": 9420096,
+            "offset": 19,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "C3GLContext.TGLProgramHandle.GetAttribLocation",
+      "name": "TGLProgramHandle.GetAttribLocation",
+      "size": 30,
+      "unit": "C3GLContext",
+      "va": 4984604
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "opengl-shader-attribute-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "GLProbe.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-opengl",
+  "sources": [
+    {
+      "path": "pascal-opengl/C3GLContext.pas",
+      "sha256": "3f0b63ecb07b1bf26e48760e90785a471127f8f3b9ff3df7bd41178a2c9fb2df"
+    },
+    {
+      "path": "pascal-opengl/C3GLContextState.pas",
+      "sha256": "43c78932888fb4359f8b523a311f0ece2297ea2c4df8d9d62e0a350a9514c0dd"
+    },
+    {
+      "path": "pascal-opengl/C3GLImports.pas",
+      "sha256": "4214467c71709b6c54d612818b61b336416b6d9e49e5ef78cad6ebcfd05ffdf5"
+    },
+    {
+      "path": "pascal-opengl/C3GLInfo.pas",
+      "sha256": "13839f1c8fe5da69d37f758d7924729aa126b9aaf15424250a7e4dc555f0694b"
+    },
+    {
+      "path": "pascal-opengl/C3GLNative.pas",
+      "sha256": "66f52d4d3354fbec7be296ed24f8cfbdbff79393b3c98f299e03d0794ab40bb1"
+    },
+    {
+      "path": "pascal-opengl/C3GLProcedures.pas",
+      "sha256": "031b3cad20c33a0aa366e07c62af4b10d6043a6482f4420338a368d3474f5573"
+    },
+    {
+      "path": "pascal-opengl/C3GLStrings.pas",
+      "sha256": "e3c5d35ef7339a15f1688412b02f94d9596672361a96533a88727ff823717a34"
+    },
+    {
+      "path": "pascal-opengl/C3GLTypes.pas",
+      "sha256": "fcc9bfea7686fb97e4272d8cd26009473964c0ef82efee3bc98a2f4fc071ccd5"
+    },
+    {
+      "path": "pascal-opengl/C3XOpenGL.pas",
+      "sha256": "4f0393eff3e0a4d5b11bedae998584f2e945118e0d727f2a041c31eacb7fa443"
+    },
+    {
+      "path": "pascal-opengl/GLChecks.dpr",
+      "sha256": "e7d2505126ff126ac2c0912ca20a71cabfb5aa475a73749188262dcddd8d32fb"
+    },
+    {
+      "path": "pascal-opengl/GLProbe.dpr",
+      "sha256": "1abdba73adb7d9952b22a37cdeae5c536658d673f7480e84bb98f33ef58cf53e"
+    }
+  ]
+}

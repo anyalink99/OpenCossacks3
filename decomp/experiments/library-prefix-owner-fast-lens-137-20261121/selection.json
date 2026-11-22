@@ -1,0 +1,109 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TOSWSilhouette",
+        "compiled_class": "TGLSilhouette",
+        "native_sha256": "5256797d08a7e1c230c0b62998cdbd31c9f34eda4e9f0fe7b8a750e11ef02f05",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5004028,
+        "width": 44
+      },
+      "native_name": "_Unit103.TOSWSilhouette.Destroy",
+      "native_upper": 5004436,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 61
+      },
+      "size": 61,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLSilhouette.pas",
+      "symbol": "glsilhouette.tglsilhouette.destroy",
+      "va": 5004372
+    },
+    {
+      "dispatch": {
+        "class": "TOSWLinesNode",
+        "compiled_class": "TGLLinesNode",
+        "native_sha256": "897d1b4126250d1d594d894a2150bc06213eb368bdcec6df5ddcd78f8aaad2b9",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 8864892,
+        "width": 32
+      },
+      "native_name": "OSWObjects.TOSWLinesNode.Destroy",
+      "native_upper": 8878280,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 45
+      },
+      "size": 45,
+      "source": "pascal-fast-lens-137/GLObjects.pas",
+      "symbol": "globjects.tgllinesnode.destroy",
+      "va": 8878232
+    },
+    {
+      "dispatch": {
+        "class": "TOSWPersistentImage",
+        "compiled_class": "TGLPersistentImage",
+        "native_sha256": "fcddaa8863e0a9411e98177303271bc9444c558ee1a6f3a6ef2a381450b872ac",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5141316,
+        "width": 56
+      },
+      "native_name": "OSWTexture.TOSWPersistentImage.Destroy",
+      "native_upper": 5155224,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 37
+      },
+      "size": 37,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglpersistentimage.destroy",
+      "va": 5155184
+    },
+    {
+      "dispatch": {
+        "class": "TOSWPicFileImage",
+        "compiled_class": "TGLPicFileImage",
+        "native_sha256": "7bd0000b7e6ee59c37dd28d676b4fe8d61048981217c6f233dbec0fb594c5190",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5141564,
+        "width": 64
+      },
+      "native_name": "OSWTexture.TOSWPicFileImage.Destroy",
+      "native_upper": 5155764,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 37
+      },
+      "size": 37,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglpicfileimage.destroy",
+      "va": 5155724
+    }
+  ],
+  "carrier": "fast-lens-137",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-prefix-owner-fast-lens-137-20261121",
+  "receipt": "decomp/experiments/library-prefix-owner-fast-lens-137-20261121/proof.json"
+}

@@ -1,0 +1,78 @@
+{
+  "candidates": [
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          3261,
+          3327,
+          "procedure WriteIcon(Stream: TStream;"
+        ]
+      ],
+      "native_name": "Graphics.WriteIcon",
+      "native_upper": 4407756,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b8be55dc3",
+        "frames": 2,
+        "size": 508
+      },
+      "size": 508,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.writeicon",
+      "va": 4407248
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          2931,
+          2980,
+          "procedure TwoBitsFromDIB(var BI: TBitmapInfoHeader;"
+        ]
+      ],
+      "native_name": "Graphics.TwoBitsFromDIB",
+      "native_upper": 4405744,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b8be55dc20400",
+        "frames": 3,
+        "size": 444
+      },
+      "size": 444,
+      "source": "pascal-vcl-142/Graphics.pas",
+      "symbol": "graphics.twobitsfromdib",
+      "va": 4405300
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          374,
+          379,
+          "constructor TGlyphList.CreateSize(AWidth, AHeight: Integer);"
+        ]
+      ],
+      "native_name": "Buttons.TGlyphList.CreateSize",
+      "native_upper": 4485728,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "8bc65e5b5dc20400",
+        "frames": 0,
+        "size": 81
+      },
+      "size": 81,
+      "source": "pascal-vcl-142/Buttons.pas",
+      "symbol": "buttons.tglyphlist.createsize",
+      "va": 4485428
+    }
+  ],
+  "carrier": "vcl-screen-constructor-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-vcl-managed-20261121",
+  "receipt": "decomp/experiments/bulk-vcl-managed-20261121/proof.json",
+  "vcl_storage": true
+}

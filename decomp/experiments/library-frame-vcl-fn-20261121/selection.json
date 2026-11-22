@@ -1,0 +1,104 @@
+{
+  "candidates": [
+    {
+      "compiled_va": 4376528,
+      "multimon_callback": true,
+      "multimon_slot": "MonitorFromRect",
+      "native_name": "MultiMon.xMonitorFromRect",
+      "native_upper": 4430232,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c65f5e5b5dc20800",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 118
+      },
+      "size": 118,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon.xmonitorfromrect",
+      "va": 4430088
+    },
+    {
+      "compiled_va": 4376672,
+      "multimon_callback": true,
+      "multimon_slot": "MonitorFromWindow",
+      "native_name": "MultiMon.xMonitorFromWindow",
+      "native_upper": 4430384,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20800",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 122
+      },
+      "size": 122,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon.xmonitorfromwindow",
+      "va": 4430232
+    },
+    {
+      "compiled_va": 4376824,
+      "multimon_callback": true,
+      "multimon_slot": "MonitorFromPoint",
+      "native_name": "MultiMon.xMonitorFromPoint",
+      "native_upper": 4430536,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "c35f5e5b5dc20c00",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 121
+      },
+      "size": 121,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon.xmonitorfrompoint",
+      "va": 4430384
+    },
+    {
+      "compiled_va": 4377612,
+      "multimon_callback": true,
+      "multimon_slot": "EnumDisplayMonitors",
+      "native_name": "MultiMon.xEnumDisplayMonitors",
+      "native_upper": 4431476,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc21000",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 275
+      },
+      "size": 275,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon.xenumdisplaymonitors",
+      "va": 4431172
+    }
+  ],
+  "carrier": "official-vcl-142",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": false,
+  "module": "library-frame-vcl-fn-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-frame-vcl-fn-20261121/proof.json",
+  "resource_only": false,
+  "separate_probe": {
+    "path": "pascal-library-frame-vcl-fn-20261121/VCLProbe142.dpr",
+    "sha256": "1fed2edfd874837a6e7d45d83aa3a6973afe99240daf8a7617675e98f570b696"
+  },
+  "typed_multimon": true,
+  "variant_sources": [
+    {
+      "directive": "$W+",
+      "original": {
+        "path": "pascal-vcl-142/MultiMon.pas",
+        "sha256": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545"
+      },
+      "path": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "sha256": "d7d9845a08990238370f57a9a06913ca71337302fb85407680374231ce358387"
+    }
+  ],
+  "vcl_assets": false
+}

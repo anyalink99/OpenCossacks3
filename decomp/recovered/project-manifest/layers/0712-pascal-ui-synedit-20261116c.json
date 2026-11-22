@@ -1,0 +1,244 @@
+{
+  "claim": "Full exact independent Delphi Pascal body proofs.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "SynProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "4265e00295f62f8b38511e3d67b7a69a8b0178069bed5ebd850692902906730c",
+      "file_offset": 4848644,
+      "indexed_bytes": 68,
+      "instructions": 25,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "27535f4a98981ba8838f54896e93f0ab1bbcbf56d0e6598d141d6c79d09bae9d",
+        "compiled_va": 4550860,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          5,
+          3,
+          2,
+          2,
+          2,
+          5,
+          7,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "4265e00295f62f8b38511e3d67b7a69a8b0178069bed5ebd850692902906730c",
+        "native_va": 9046020,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4550874,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 9046034,
+            "offset": 5,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207824,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "da40b6ff",
+            "native_target": 4212972,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206908,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "253db6ff",
+            "native_target": 4212036,
+            "offset": 23,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4285132,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "54234200",
+            "native_target": 4334420,
+            "offset": 30,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206908,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "193db6ff",
+            "native_target": 4212036,
+            "offset": 35,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4550923,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0f",
+            "native_target": 9046083,
+            "offset": 47,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207912,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0b41b6ff",
+            "native_target": 4213060,
+            "offset": 49,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 68
+      },
+      "map_symbol": "SynTextDrawer.TheFontsInfoManager.Create",
+      "name": "TheFontsInfoManager.Create",
+      "size": 68,
+      "unit": "SynTextDrawer",
+      "va": 9046020
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "library-caller-8a0804-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "SynProbe.dll",
+  "source_directory": "pascal-ui-synedit-20261116c",
+  "sources": [
+    {
+      "path": "pascal-ui-synedit-20261116c/SynProbe.dpr",
+      "sha256": "9d8edcbe8b940ad1b1793818b9a96c3064660347a4ae36620fd99fb13c972ba3"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEdit.inc",
+      "sha256": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "sha256": "7ba7b8a9bccc3d0ea76f4b22109437bce3d5970063be1a85bf42c017e74b6757"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEdit.res",
+      "sha256": "e8ebfef79fceccb19ffa0941e83bc9d983991242d152b148b4195c743683044e"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas",
+      "sha256": "598d9fbdb2b9a7223fa22380cc54b335c7d88c03eed0b666785a8c75e9f45fbf"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas",
+      "sha256": "d24a5e89bafe7919e504e087bbd85208c0442d06c4dc65eda673fb7c8465aa40"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas",
+      "sha256": "8b749932cfe10517b52d43df178be48e409099eee02063447f00f6a7e0954bed"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditKeyConst.pas",
+      "sha256": "c6c98c68b35b94360dfb98c569594fa8602a62fd499822560a0fbaf92b57f72e"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "sha256": "8d9364474ad2d6ca855fcdcd63150a8975639f3555b5cbb64c94e932cee4b8e5"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditMiscProcs.pas",
+      "sha256": "e4a9b464c7133b716c8eec68932bb5a5d9ddc3220bec3e6feec66514fe2dfc83"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditSearch.pas",
+      "sha256": "17eb5d24d1d84e00327d009c38be6c2a44d152f633c20f856f2b2efb7f48cb05"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditStrConst.pas",
+      "sha256": "b24588497541b1f17ffff48466e7736c6af19bc34c4c65f0353aeb52cf652df8"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas",
+      "sha256": "3a93ff445f243ffd6485b11abb2bc2e59afd9d49f520d249427fd17a276df805"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditTypes.pas",
+      "sha256": "f4f5bcff0de2a62f300a0f6c85bbf0d821df4af6e9583427ff46751bd75633a3"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynEditWordWrap.pas",
+      "sha256": "af1670da8310e72bf3184bc1fc270d2e9170d97b8df7c4097f26df8968b1f726"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynHighlighterMulti.pas",
+      "sha256": "0ad0bc205c077b318c78e4ff86a9ee1370dc60e71f99671cdfac07a12e2ddfe3"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynHighlighterPas.pas",
+      "sha256": "0297374bbdbbce3c1819788e0795e8def4417c8bd97cbff446e44b160144285d"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynRegExpr.pas",
+      "sha256": "4cfa90d910096d2eae247c2737a0c0e5e03e81786d0105a42198c31a4ca5acf0"
+    },
+    {
+      "path": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "sha256": "d32592eb80461ed989fffe3eaef1a993733b113f34459afe88115d9786978ba4"
+    }
+  ],
+  "unit_directories": [
+    "pascal-ui-synedit-20261116c/upstream",
+    "pascal-glscene-scene/svn-2004-06-30-GLScene"
+  ]
+}

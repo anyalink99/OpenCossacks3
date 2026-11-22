@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          4130,
+          4136,
+          "function TGLTextureExItem.GetDisplayName : String;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWTextureExItem",
+        "compiled_class": "TGLTextureExItem",
+        "native_sha256": "dae20c9fcd12aa7f2939aad4655a2ad48731fb71ddaa8b13c963ecb65f8f2e14",
+        "slot": 12,
+        "style": "vmt",
+        "vmt": 5145460,
+        "width": 100
+      },
+      "free_operand_observations": 1,
+      "native_name": "OSWTexture.TOSWTextureExItem.GetDisplayName",
+      "native_upper": 5170668,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "ff595a5e5bc3",
+        "frames": 0,
+        "size": 43
+      },
+      "size": 43,
+      "source": "pascal-glscene-scene/1000714-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tgltextureexitem.getdisplayname",
+      "va": 5170604
+    },
+    {
+      "declarations": [
+        [
+          2636,
+          2644,
+          "procedure TGLPicFileImage.Assign(Source: TPersistent);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWPicFileImage",
+        "compiled_class": "TGLPicFileImage",
+        "native_sha256": "799817ebfb19fc834262cfddda89cd5b8c5b5059781a485a3a632dc2ac5b4381",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 5141564,
+        "width": 64
+      },
+      "free_operand_observations": 2,
+      "native_name": "OSWTexture.TOSWPicFileImage.Assign",
+      "native_upper": 5155816,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "fbffff5e5bc3",
+        "frames": 0,
+        "size": 49
+      },
+      "size": 49,
+      "source": "pascal-glscene-scene/1000714-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglpicfileimage.assign",
+      "va": 5155764
+    }
+  ],
+  "carrier": "fast-script-98ae",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-vmt-fast-script-98ae-20261121",
+  "receipt": "decomp/experiments/library-vmt-fast-script-98ae-20261121/proof.json"
+}

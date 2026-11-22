@@ -1,0 +1,64 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TWideStrings",
+        "native_sha256": "8a52a69e37a05d0e37d142390914130da9e6b3310ae299cf7d5700270a07fed2",
+        "slot": 8,
+        "style": "vmt",
+        "tnt_wide_assign": true,
+        "vmt": 9268108,
+        "width": 20
+      },
+      "native_name": "TntWideStrings.TWideStrings.Assign",
+      "native_upper": 9269176,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b595dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 305
+      },
+      "size": 305,
+      "source": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "symbol": "tntwidestrings.twidestrings.assign",
+      "va": 9268868
+    },
+    {
+      "dispatch": {
+        "class": "TWideStrings",
+        "native_sha256": "f4c1046e158bb1e147f06d096403492028abfa2dabb81760ea5c04c43534feab",
+        "slot": 0,
+        "style": "vmt",
+        "tnt_wide_assign": true,
+        "vmt": 9268108,
+        "width": 20
+      },
+      "native_name": "TntWideStrings.TWideStrings.AssignTo",
+      "native_upper": 9269500,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 2,
+        "size": 324
+      },
+      "size": 324,
+      "source": "pascal-fast-tnt-112/TntWideStrings.pas",
+      "symbol": "tntwidestrings.twidestrings.assignto",
+      "va": 9269176
+    }
+  ],
+  "carrier": "fast-tnt-112",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/fast-tnt-112/proof.json"
+  ],
+  "module": "library-tnt-wide-assign-20261121",
+  "receipt": "decomp/experiments/library-tnt-wide-assign-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/fast-tnt-112/proof.json"
+  ]
+}

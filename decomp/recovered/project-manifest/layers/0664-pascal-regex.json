@@ -1,0 +1,214 @@
+{
+  "claim": "Full exact independent Delphi Pascal body proofs.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RegexProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "14a6588bcf75e45d18e8078c16c6b92bb0e892d09053e2229b34d7089ea165c5",
+      "file_offset": 699780,
+      "indexed_bytes": 0,
+      "instructions": 24,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "69235dc94639d4aaded7c9792d9f23fb9c34fcc5355b90ca9698467b8968dc29",
+        "compiled_va": 4271820,
+        "instruction_sizes": [
+          1,
+          1,
+          5,
+          2,
+          2,
+          6,
+          2,
+          2,
+          5,
+          6,
+          2,
+          2,
+          5,
+          6,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "14a6588bcf75e45d18e8078c16c6b92bb0e892d09053e2229b34d7089ea165c5",
+        "native_va": 4897156,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207232,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c98ff5ff",
+            "native_target": 4213076,
+            "offset": 3,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4271846,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4897182,
+            "offset": 20,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204104,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e75f5ff",
+            "native_target": 4206252,
+            "offset": 22,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4271861,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4897197,
+            "offset": 35,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204104,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ff74f5ff",
+            "native_target": 4206252,
+            "offset": 37,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4271876,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 4897212,
+            "offset": 50,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4204104,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f074f5ff",
+            "native_target": 4206252,
+            "offset": 52,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4271887,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "07",
+            "native_target": 4897223,
+            "offset": 59,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207208,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "758ff5ff",
+            "native_target": 4213052,
+            "offset": 63,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 70
+      },
+      "map_symbol": "RegExpr.TRegExpr.Destroy",
+      "name": "TRegExpr.Destroy",
+      "size": 70,
+      "unit": "RegExpr",
+      "va": 4897156
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "library-dispatch-regex-62-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "RegexProbe.dll",
+  "skipped": [
+    {
+      "detail": "matching_session_not_exact",
+      "name": "TOSWCollectionItem_MoveTo",
+      "reason": "matching_session_not_exact"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c4d88",
+      "name": "OSWCollection.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    },
+    {
+      "detail": "native_ownership_not_one_complete_span: 0x4c5aa8",
+      "name": "OSWGeometryBB.initialization",
+      "reason": "native_ownership_not_one_complete_span"
+    }
+  ],
+  "source_directory": "pascal-regex",
+  "sources": [
+    {
+      "path": "pascal-regex/RegExpr.pas",
+      "sha256": "22d09975ac1fdfa3693e3480ff1a1f52ef81516507ea486fa871486d07c7c810"
+    },
+    {
+      "path": "pascal-regex/RegexProbe.dpr",
+      "sha256": "03f6ccf9bf9e85248c0b3c6080233771d76e18540561bad589a62cce6ddb68e5"
+    }
+  ]
+}

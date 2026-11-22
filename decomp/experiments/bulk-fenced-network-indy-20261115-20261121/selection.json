@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          169,
+          177,
+          "constructor TIdUDPListenerThread.Create(const ABufferSize: integer;"
+        ]
+      ],
+      "native_name": "IdUDPServer.TIdUDPListenerThread.Create",
+      "native_upper": 5975520,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c75f5e5b5dc20400",
+        "frames": 0,
+        "size": 96
+      },
+      "size": 96,
+      "source": "pascal-network-indy-20261115/IdUDPServer.pas",
+      "symbol": "idudpserver.tidudplistenerthread.create",
+      "va": 5975424
+    },
+    {
+      "declarations": [
+        [
+          108,
+          114,
+          "constructor EIdSocketError.CreateError(const AErr: Integer;"
+        ]
+      ],
+      "native_name": "IdException.EIdSocketError.CreateError",
+      "native_upper": 5953948,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c75f5e5b5dc20400",
+        "frames": 0,
+        "size": 69
+      },
+      "size": 69,
+      "source": "pascal-network-indy-20261115/IdException.pas",
+      "symbol": "idexception.eidsocketerror.createerror",
+      "va": 5953876
+    }
+  ],
+  "carrier": "indy-component-udp-dispatch-off-index-20261119",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-fenced-network-indy-20261115-20261121",
+  "receipt": "decomp/experiments/bulk-fenced-network-indy-20261115-20261121/proof.json"
+}

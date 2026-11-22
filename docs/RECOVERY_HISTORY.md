@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. После объединения локального и опубликованного восстановления установлено 2 217 343 байта из 5 768 048 (38,441826420%). Из 748 локальных тел 230 уже имели опубликованных владельцев. Установлены 518 дополнительных тел на 101 992 байта. История обеих линий приведена ниже.
+
 22 ноября 2026. Таблицы клавиатуры, FMOD, менеджера памяти, JPEG, zlib, VCL, Indy, XCliff и другие данные добавили 25 628 байт. После подмены всех исходно зависимых байтов DATA осталось 18 116 отличий. [Результаты проверки](../decomp/experiments/data-section-20261122/README.md).
 
 22 ноября 2026. Ресурсный каталог, 35 редактируемых PNG, данные модулей, диалога и версии позволили восстановить 68 463 байта. Секция `.rsrc` собирается из исходников на 127 984 из 128 000 байт. Не установлен исходный вход для 16 байт DVCLAL. [Отчёт](../decomp/experiments/resource-section-20261122/README.md).
@@ -253,6 +255,270 @@
 20 ноября 2026, локально. Подключены чтение и запись файловых потоков Classes и стандартные диалоги VCL. Восстановлены полные продолжения `finally` в `GetFormText` и `MessageDlgPosHelp`. [Доказательства](../decomp/experiments/delphi-file-dialog-20261120/README.md).
 
 20 ноября 2026, локально. Подключён `TypInfo.GetEnumValue` с проверкой именованного вызова и двух элементов таблицы `BooleanIdents`. [Доказательства](../decomp/experiments/typinfo-enum-value-20261120/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 27 уникальных байтов. [library-glscene-lens-progress-20261121](../decomp/experiments/library-glscene-lens-progress-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 141 уникальных байтов. [library-glscene-texture-load-20261121](../decomp/experiments/library-glscene-texture-load-20261121/README.md), [library-glscene-scene-name-20261121](../decomp/experiments/library-glscene-scene-name-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 735 уникальных байтов. [library-synedit-paint-text-20261121](../decomp/experiments/library-synedit-paint-text-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 4 тел и 175 уникальных байтов. [library-glscene-coordinate-filers-20261121](../decomp/experiments/library-glscene-coordinate-filers-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 244 уникальных байтов. [library-glscene-inertia-filers-20261121](../decomp/experiments/library-glscene-inertia-filers-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 227 уникальных байтов. [library-glscene-lens-lifetimes-20261121](../decomp/experiments/library-glscene-lens-lifetimes-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 5 тел и 568 уникальных байтов. [library-vcl-combo-ex-constructor-20261121](../decomp/experiments/library-vcl-combo-ex-constructor-20261121/README.md), [library-glscene-lifetimes-20261121](../decomp/experiments/library-glscene-lifetimes-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 523 уникальных байтов. [library-indy-startup-20261121](../decomp/experiments/library-indy-startup-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 284 уникальных байтов. [library-vcl-menu-shortcut-20261121](../decomp/experiments/library-vcl-menu-shortcut-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 263 уникальных байтов. [library-vcl-imagelist-write-20261121](../decomp/experiments/library-vcl-imagelist-write-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 647 уникальных байтов. [library-vcl-bevel-paint-20261121](../decomp/experiments/library-vcl-bevel-paint-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 220 уникальных байтов. [library-glscene-vector-format-lookup-20261121](../decomp/experiments/library-glscene-vector-format-lookup-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 209 уникальных байтов. [library-glscene-vector-formats-20261121](../decomp/experiments/library-glscene-vector-formats-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 6 тел и 308 уникальных байтов. [library-glscene-persistent-destructors-20261121](../decomp/experiments/library-glscene-persistent-destructors-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 301 уникальных байтов. [library-regexpr-defaults-20261121](../decomp/experiments/library-regexpr-defaults-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 494 уникальных байтов. [library-synedit-redo-20261121](../decomp/experiments/library-synedit-redo-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 2248 уникальных байтов. [library-synedit-command-bulk-20261121](../decomp/experiments/library-synedit-command-bulk-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 362 уникальных байтов. [library-synedit-command-20261121](../decomp/experiments/library-synedit-command-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 2588 уникальных байтов. [library-synedit-gutter-paint-20261121](../decomp/experiments/library-synedit-gutter-paint-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 400 уникальных байтов. [library-synedit-mark-gutter-20261121](../decomp/experiments/library-synedit-mark-gutter-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 147 уникальных байтов. [library-glscene-vertex-lock-20261121](../decomp/experiments/library-glscene-vertex-lock-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 54 уникальных байтов. [library-glscene-shader-fire-surface-20261121](../decomp/experiments/library-glscene-shader-fire-surface-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 344 уникальных байтов. [library-glscene-texture-notification-20261121](../decomp/experiments/library-glscene-texture-notification-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 116 уникальных байтов. [library-glscene-renderpoint-events-20261121](../decomp/experiments/library-glscene-renderpoint-events-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 461 уникальных байтов. [library-glscene-renderpoint-arrays-20261121](../decomp/experiments/library-glscene-renderpoint-arrays-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 701 уникальных байтов. [library-glscene-lens-construction-20261121](../decomp/experiments/library-glscene-lens-construction-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 159 уникальных байтов. [library-glscene-quaternion-list-20261121](../decomp/experiments/library-glscene-quaternion-list-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 728 уникальных байтов. [library-vcl-drag-and-undock-20261121](../decomp/experiments/library-vcl-drag-and-undock-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 291 уникальных байтов. [library-glscene-picture-image-methods-20261121](../decomp/experiments/library-glscene-picture-image-methods-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 4 тел и 58 уникальных байтов. [library-glscene-picture-callbacks-20261121](../decomp/experiments/library-glscene-picture-callbacks-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 317 уникальных байтов. [library-glscene-texture-paths-20261121](../decomp/experiments/library-glscene-texture-paths-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 494 уникальных байтов. [library-glscene-collection-paths-20261121](../decomp/experiments/library-glscene-collection-paths-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 62 уникальных байтов. [library-typinfo-property-overloads-20261121](../decomp/experiments/library-typinfo-property-overloads-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 127 уникальных байтов. [library-registry-rtti-overloads-20261121](../decomp/experiments/library-registry-rtti-overloads-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 410 уникальных байтов. [library-glscene-binary-reader-20261121](../decomp/experiments/library-glscene-binary-reader-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 201 уникальных байтов. [library-indy-winsock-exception-20261121](../decomp/experiments/library-indy-winsock-exception-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 98 уникальных байтов. [library-glscene-texture-matrix-20261121](../decomp/experiments/library-glscene-texture-matrix-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 178 уникальных байтов. [library-glscene-texture-exitem-20261121](../decomp/experiments/library-glscene-texture-exitem-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 5 тел и 241 уникальных байтов. [library-glscene-cadencer-subscription-20261121](../decomp/experiments/library-glscene-cadencer-subscription-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 159 уникальных байтов. [library-glscene-image-constructors-20261121](../decomp/experiments/library-glscene-image-constructors-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 4 тел и 333 уникальных байтов. [library-glscene-shader-notify-20261121](../decomp/experiments/library-glscene-shader-notify-20261121/README.md), [library-glscene-fire-restart-20261121](../decomp/experiments/library-glscene-fire-restart-20261121/README.md), [library-glscene-behaviour-lifetime-20261121](../decomp/experiments/library-glscene-behaviour-lifetime-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 166 уникальных байтов. [library-glscene-silhouette-clear-20261121](../decomp/experiments/library-glscene-silhouette-clear-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 176 уникальных байтов. [library-glscene-behaviour-ctors-20261121](../decomp/experiments/library-glscene-behaviour-ctors-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 143 уникальных байтов. [library-glscene-persistent-lifetime-20261121](../decomp/experiments/library-glscene-persistent-lifetime-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 53 уникальных байтов. [library-sysutils-exit-callback-20261121](../decomp/experiments/library-sysutils-exit-callback-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 70 уникальных байтов. [library-sysutils-exit-chain-20261121](../decomp/experiments/library-sysutils-exit-chain-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 157 уникальных байтов. [library-delphi-wide-cleanup-20261121](../decomp/experiments/library-delphi-wide-cleanup-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 5 тел и 270 уникальных байтов. [library-delphi-web-actions-20261121](../decomp/experiments/library-delphi-web-actions-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 629 уникальных байтов. [library-tnt-wide-assign-20261121](../decomp/experiments/library-tnt-wide-assign-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 125 уникальных байтов. [library-gl-material-unique-name-20261121](../decomp/experiments/library-gl-material-unique-name-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 166 уникальных байтов. [library-frame-glscene-20261121](../decomp/experiments/library-frame-glscene-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 166 уникальных байтов. [library-glsound-library-access-20261121](../decomp/experiments/library-glsound-library-access-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 249 уникальных байтов. [library-wide-layout-collection-20261121](../decomp/experiments/library-wide-layout-collection-20261121/README.md), [library-wide-layout-sound-20261121](../decomp/experiments/library-wide-layout-sound-20261121/README.md), [library-wide-layout-cadencer-20261121](../decomp/experiments/library-wide-layout-cadencer-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 58 уникальных байтов. [library-wide-fast-effects-153-20261121](../decomp/experiments/library-wide-fast-effects-153-20261121/README.md), [library-wide-fast-sound-159-20261121](../decomp/experiments/library-wide-fast-sound-159-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 60 уникальных байтов. [library-synedit-notify-event-constructor-20261121](../decomp/experiments/library-synedit-notify-event-constructor-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 212 уникальных байтов. [library-mdi-lexical-helpers-20261121](../decomp/experiments/library-mdi-lexical-helpers-20261121/README.md), [library-synedit-highlighter-ctor-20261121](../decomp/experiments/library-synedit-highlighter-ctor-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 480 уникальных байтов. [library-mdi-client-window-20261121](../decomp/experiments/library-mdi-client-window-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 358 уникальных байтов. [library-incoming-prefix-official-vcl-142-20261121](../decomp/experiments/library-incoming-prefix-official-vcl-142-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 575 уникальных байтов. [library-synedit-caret-coordinate-20261121](../decomp/experiments/library-synedit-caret-coordinate-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 4 тел и 574 уникальных байтов. [library-multimon-display-20261121](../decomp/experiments/library-multimon-display-20261121/README.md), [library-prefix-owner-synedit-78-20261121](../decomp/experiments/library-prefix-owner-synedit-78-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 9 тел и 472 уникальных байтов. [library-prefix-owner-fast-lens-137-20261121](../decomp/experiments/library-prefix-owner-fast-lens-137-20261121/README.md), [library-prefix-owner-library-frame-vcl-fn-20261121-20261121](../decomp/experiments/library-prefix-owner-library-frame-vcl-fn-20261121-20261121/README.md), [library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121](../decomp/experiments/library-prefix-owner-library-vmt-fast-behaviours-156-20261121-20261121/README.md), [library-prefix-owner-fast-script-98ae-20261121](../decomp/experiments/library-prefix-owner-fast-script-98ae-20261121/README.md), [library-prefix-owner-glscene-datafile-lifetime-20261120-20261121](../decomp/experiments/library-prefix-owner-glscene-datafile-lifetime-20261120-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 395 уникальных байтов. [library-record-copy-fast-vcl-109-20261121](../decomp/experiments/library-record-copy-fast-vcl-109-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 351 уникальных байтов. [library-record-copy-official-vcl-107-20261121](../decomp/experiments/library-record-copy-official-vcl-107-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 177 уникальных байтов. [library-wordwrap-interface-20261121](../decomp/experiments/library-wordwrap-interface-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 68 уникальных байтов. [library-caller-8a0804-20261121](../decomp/experiments/library-caller-8a0804-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 206 уникальных байтов. [library-multimon-init-20261121](../decomp/experiments/library-multimon-init-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 4 тел и 636 уникальных байтов. [library-frame-vcl-fn-20261121](../decomp/experiments/library-frame-vcl-fn-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 682 уникальных байтов. [library-frame-images-20261121](../decomp/experiments/library-frame-images-20261121/README.md), [library-frame-help-20261121](../decomp/experiments/library-frame-help-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 1465 уникальных байтов. [library-synedit-scroll-closure-20261121](../decomp/experiments/library-synedit-scroll-closure-20261121/README.md), [library-toolbar-handle-20261121](../decomp/experiments/library-toolbar-handle-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 2528 уникальных байтов. [library-combo-guid-20261121](../decomp/experiments/library-combo-guid-20261121/README.md), [library-palette-stretch-20261121](../decomp/experiments/library-palette-stretch-20261121/README.md), [library-form-taskbar-20261121](../decomp/experiments/library-form-taskbar-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 4 тел и 1411 уникальных байтов. [library-vcl-frame-profile-20261121](../decomp/experiments/library-vcl-frame-profile-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 3 тел и 832 уникальных байтов. [library-preview-math-20261121](../decomp/experiments/library-preview-math-20261121/README.md), [library-indy-exception-layout-20261121](../decomp/experiments/library-indy-exception-layout-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 9 тел и 3495 уникальных байтов. [library-dispatch-finally-fast-vcl-117-20261121](../decomp/experiments/library-dispatch-finally-fast-vcl-117-20261121/README.md), [library-dispatch-finally-official-vcl-107-20261121](../decomp/experiments/library-dispatch-finally-official-vcl-107-20261121/README.md), [library-dispatch-finally-official-vcl-121-20261121](../decomp/experiments/library-dispatch-finally-official-vcl-121-20261121/README.md), [library-rtl-ieee-20261121](../decomp/experiments/library-rtl-ieee-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 5 тел и 933 уникальных байтов. [library-witness-dispatch-case-synedit-78-20261121](../decomp/experiments/library-witness-dispatch-case-synedit-78-20261121/README.md), [library-witness-expanded-finally-official-vcl-107-20261121](../decomp/experiments/library-witness-expanded-finally-official-vcl-107-20261121/README.md), [library-witness-vmt-fast-script-98ac-20261121](../decomp/experiments/library-witness-vmt-fast-script-98ac-20261121/README.md), [library-witness-vmt-fast-tnt-112-20261121](../decomp/experiments/library-witness-vmt-fast-tnt-112-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 528 уникальных байтов. [library-vcl-style-owners-20261121](../decomp/experiments/library-vcl-style-owners-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 7 тел и 2612 уникальных байтов. [library-expanded-finally-fast-script-98ab-20261121](../decomp/experiments/library-expanded-finally-fast-script-98ab-20261121/README.md), [library-expanded-finally-fast-vcl-117-20261121](../decomp/experiments/library-expanded-finally-fast-vcl-117-20261121/README.md), [library-expanded-finally-fast-vcl-120-20261121](../decomp/experiments/library-expanded-finally-fast-vcl-120-20261121/README.md), [library-expanded-finally-official-vcl-107-20261121](../decomp/experiments/library-expanded-finally-official-vcl-107-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 1284 уникальных байтов. [library-dispatch-case-fast-vcl-120-20261121](../decomp/experiments/library-dispatch-case-fast-vcl-120-20261121/README.md), [library-dispatch-case-fast-script-98ab-20261121](../decomp/experiments/library-dispatch-case-fast-script-98ab-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 327 уникальных байтов. [library-dock-nested-20261121](../decomp/experiments/library-dock-nested-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 6 тел и 2128 уникальных байтов. [library-registry-dependencies-20261121](../decomp/experiments/library-registry-dependencies-20261121/README.md), [library-case-fast-vcl-109-20261121](../decomp/experiments/library-case-fast-vcl-109-20261121/README.md), [library-case-fast-vcl-120-20261121](../decomp/experiments/library-case-fast-vcl-120-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 7 тел и 540 уникальных байтов. [library-vmt-fast-behaviours-156-20261121](../decomp/experiments/library-vmt-fast-behaviours-156-20261121/README.md), [library-vmt-fast-script-98ae-20261121](../decomp/experiments/library-vmt-fast-script-98ae-20261121/README.md), [library-vmt-glscene-scene-svn-2004-06-30-GLObjects-20261121](../decomp/experiments/library-vmt-glscene-scene-svn-2004-06-30-GLObjects-20261121/README.md), [library-vmt-official-vcl-127-20261121](../decomp/experiments/library-vmt-official-vcl-127-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 23 тел и 3836 уникальных байтов. [library-vmt-fast-script-98ac-20261121](../decomp/experiments/library-vmt-fast-script-98ac-20261121/README.md), [library-vmt-fast-vcl-109-20261121](../decomp/experiments/library-vmt-fast-vcl-109-20261121/README.md), [library-vmt-fast-vcl-117-20261121](../decomp/experiments/library-vmt-fast-vcl-117-20261121/README.md), [library-vmt-fast-vcl-120-20261121](../decomp/experiments/library-vmt-fast-vcl-120-20261121/README.md), [library-vmt-official-vcl-107-20261121](../decomp/experiments/library-vmt-official-vcl-107-20261121/README.md), [library-vmt-official-vcl-121-20261121](../decomp/experiments/library-vmt-official-vcl-121-20261121/README.md), [library-vmt-synedit-78-20261121](../decomp/experiments/library-vmt-synedit-78-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 5 тел и 926 уникальных байтов. [library-retained-vcl-20261121](../decomp/experiments/library-retained-vcl-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 66 уникальных байтов. [library-bounded-fast-script-98ae-20261121](../decomp/experiments/library-bounded-fast-script-98ae-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 1409 уникальных байтов. [library-dialog-tables-20261121](../decomp/experiments/library-dialog-tables-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 1 тел и 793 уникальных байтов. [library-stock-vcl-20261121](../decomp/experiments/library-stock-vcl-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 9 тел и 462 уникальных байтов. [library-stock-rtl-20261121](../decomp/experiments/library-stock-rtl-20261121/README.md).
+
+21 ноября 2026. Приняты партии Pascal, 2 тел и 115 уникальных байтов. [library-dispatch-fast-script-98ac-20261121](../decomp/experiments/library-dispatch-fast-script-98ac-20261121/README.md), [library-dispatch-regex-62-20261121](../decomp/experiments/library-dispatch-regex-62-20261121/README.md).
+
+21 ноября 2026. Р”РѕР±Р°РІР»РµРЅ РїСЂРѕРІРµСЂРµРЅРЅС‹Р№ РїР°РєРµС‚ Delphi 7 СЃ С‚РѕС‡РЅС‹РјРё РіСЂР°РЅРёС†Р°РјРё РёСЃС…РѕРґРЅС‹С… С‚РµР» Рё РґРѕРєР°Р·Р°РЅРЅС‹РјРё РїСЂРёРІСЏР·РєР°РјРё. [Доказательства](../decomp/experiments/library-tnt-event-owners-20261121/README.md).
+
+21 ноября 2026. Р”РѕР±Р°РІР»РµРЅ РїСЂРѕРІРµСЂРµРЅРЅС‹Р№ РїР°РєРµС‚ Delphi 7 СЃ С‚РѕС‡РЅС‹РјРё РіСЂР°РЅРёС†Р°РјРё РёСЃС…РѕРґРЅС‹С… С‚РµР» Рё РґРѕРєР°Р·Р°РЅРЅС‹РјРё РїСЂРёРІСЏР·РєР°РјРё. [Доказательства](../decomp/experiments/library-menu-hotkeys-20261121/README.md).
+
+21 ноября 2026. Р”РѕР±Р°РІР»РµРЅ РїСЂРѕРІРµСЂРµРЅРЅС‹Р№ РїР°РєРµС‚ Delphi 7 СЃ С‚РѕС‡РЅС‹РјРё РіСЂР°РЅРёС†Р°РјРё РёСЃС…РѕРґРЅС‹С… С‚РµР» Рё РґРѕРєР°Р·Р°РЅРЅС‹РјРё РїСЂРёРІСЏР·РєР°РјРё. [Доказательства](../decomp/experiments/library-indy-strings-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl-mask-keys-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-synedit-retained-image-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl-menu-pending-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-fenced-fast-vcl-120-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-fenced-fast-tnt-112-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl-storage-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-glscene-2003-layout-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-glscene-effects-layout-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-fenced-fast-vcl-117-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl-loadres-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl-literal-donors-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-fenced-network-indy-20261115-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-fenced-synedit78-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-fenced-fast-vcl-129-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-fenced-vcl142-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl-boundaries-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl-managed-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-glscene-mesh-20261121/README.md).
+
+21 ноября 2026. Добавлен проверенный пакет Delphi 7 с точными границами исходных тел и доказанными привязками. [Доказательства](../decomp/experiments/bulk-vcl142-20261121/README.md).
+
+21 ноября 2026. Принят GLScene SetElevation с проверкой RTTI, ограничения угла и уведомления коллекции. [Доказательства](../decomp/experiments/glscene-corona-elevation-20261121/README.md).
+
+21 ноября 2026. Приняты BeforeDestruction и AfterConstruction с проверкой VMT и хранения DragSave. [Доказательства](../decomp/experiments/vcl-drag-object-hooks-20261121/README.md).
+
+21 ноября 2026. Добавлено Pascal-тело GetScrollHint с проверенными ссылками на Forms.Application и класс подсказки. [Доказательства](../decomp/experiments/synedit-scroll-hint-20261121/README.md).
+
+21 ноября 2026. Добавлен полный Pascal-помощник Graphics.DoWrite с доказанным владельцем кадра. [Доказательства](../decomp/experiments/vcl-graphic-stream-filter-20261121/README.md).
+
+21 ноября 2026. Добавлены два Pascal-тела пользовательских типов Variant с проверкой таблицы и VMT. [Доказательства](../decomp/experiments/variants-custom-type-20261121/README.md).
+
+21 ноября 2026. Добавлены два Pascal-тела обработки ошибок Variants с проверенными классами исключений. [Доказательства](../decomp/experiments/variants-error-paths-20261121/README.md).
+
+21 ноября 2026. Добавлены два виртуальных Pascal-тела формата звуковой выборки GLScene. [Доказательства](../decomp/experiments/glscene-sound-sampling-20261121/README.md).
+
+21 ноября 2026. Добавлено Pascal-тело GetAttribLocation со сверкой опубликованного ABI драйвера. [Доказательства](../decomp/experiments/opengl-shader-attribute-20261121/README.md).
+
+21 ноября 2026. Добавлены три Pascal-тела привязки текстурных координат и проверки слотов OpenGL. [Доказательства](../decomp/experiments/opengl-texcoord-modes-20261121/README.md).
+
+21 ноября 2026. Добавлено Pascal-тело CreateBitmapFromInternalList с проверенным владельцем кэша. [Доказательства](../decomp/experiments/synedit-internal-bitmap-20261121/README.md).
+
+21 ноября 2026. Добавлено Pascal-тело сохранения атрибутов подсветки с проверенными нативными строками. [Доказательства](../decomp/experiments/synedit-attribute-registry-20261121/README.md).
+
+21 ноября 2026. Добавлено Pascal-тело ExecuteMouseDown с проверенным снятием флага повторного входа. [Доказательства](../decomp/experiments/synedit-mousedown-20261121/README.md).
+
+21 ноября 2026. Добавлено проверенное тело ConvertTabs1Ex со сверкой ранее принятого сканера табуляции. [Доказательства](../decomp/experiments/synedit-width-one-tabs-20261121/README.md).
+
+21 ноября 2026. Добавлено проверенное тело Classes.InitComponent и доказательство владельца вложенного вызова. [Доказательства](../decomp/experiments/vcl-inherited-component-init-20261121/README.md).
+
+21 ноября 2026. Добавлено проверенное Pascal-тело TCustomImageList.DoDraw с двумя ветвями рисования. [Доказательства](../decomp/experiments/vcl-imagelist-draw-20261121/README.md).
+
+21 ноября 2026. Добавлено Pascal-тело регистрации подсветки с подтверждённым нативным владельцем списка. [Доказательства](../decomp/experiments/synedit-highlighter-registration-20261121/README.md).
+
+21 ноября 2026. Добавлено Pascal-тело копирования блока стены с проверенным виртуальным вызовом коллекции. [Доказательства](../decomp/experiments/castle-wall-block-assign-20261121/README.md).
+
+21 ноября 2026. Добавлено точное Pascal-тело GetRowLength с проверенным нативным ресурсом. [Доказательства](../decomp/experiments/synedit-wordwrap-length-20261121/README.md).
+
+21 ноября 2026. Добавлены проверенные тела удаления выделения и снятия отступа по Shift+Tab. [Доказательства](../decomp/experiments/synedit-shift-tab-and-delete-20261121/README.md).
+
+21 ноября 2026. Добавлены три проверенных Pascal-тела обновления переноса строк SynEdit. [Доказательства](../decomp/experiments/synedit-wordwrap-updates-20261121/README.md).
+
+21 ноября 2026. Добавлены четыре Pascal-тела чтения настроек и текста примера SynEdit с нативными строковыми литералами. [Доказательства](../decomp/experiments/synedit-native-registry-20261121/README.md).
+
+21 ноября 2026. Восстановлены конструктор, выбор атрибутов и загрузка настроек подсветчика Pascal. [Доказательства](../decomp/experiments/synedit-highlighter-construction-20261121/README.md).
+
+21 ноября 2026. Восстановлены операции ввода-вывода буфера SynEdit. [Доказательства](../decomp/experiments/synedit-buffer-io-20261121/README.md).
 
 20 ноября 2026, локально. Восемь методов редактора скриптов подключены из сохранённого SynEdit 2.0.3 после повторной проверки на DLL и MAP штатного сборщика. [Доказательства](../decomp/experiments/synedit79-restored-20261120/README.md).
 

@@ -1,0 +1,37 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          1965,
+          2092,
+          "function CreateMessageDialog(const Msg: string;"
+        ]
+      ],
+      "native_name": "Dialogs.CreateMessageDialog",
+      "native_upper": 4459160,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 1,
+        "size": 1409
+      },
+      "size": 1409,
+      "source": "pascal-vcl-142/Dialogs.pas",
+      "symbol": "dialogs.createmessagedialog",
+      "va": 4457716
+    }
+  ],
+  "carrier": "library-stock-vcl-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "dialog_tables": true,
+  "leaf_donors": [
+    "experiments/delphi-stock-rtl-properties-20261120/proof.json"
+  ],
+  "module": "library-dialog-tables-20261121",
+  "receipt": "decomp/experiments/library-dialog-tables-20261121/proof.json",
+  "vcl_assets": true,
+  "vcl_literals": true,
+  "vcl_storage": true
+}

@@ -1,0 +1,71 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TOSWPictureImage",
+        "compiled_class": "TGLPictureImage",
+        "native_sha256": "b58a9693582c904fce8d13fad1b008c9db62706c7b14daad21683afe69ac1dfe",
+        "slot": 56,
+        "style": "vmt",
+        "vmt": 5141104,
+        "width": 52
+      },
+      "native_name": "OSWTexture.sub_004EA820",
+      "native_upper": 5155028,
+      "ordinal": 0,
+      "picture_dispatch": {
+        "slot": 40,
+        "style": "vmt"
+      },
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "fc8b4028595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 178
+      },
+      "size": 178,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglpictureimage.getbitmap32",
+      "va": 5154848
+    },
+    {
+      "dispatch": {
+        "class": "TOSWPicFileImage",
+        "compiled_class": "TGLPicFileImage",
+        "native_sha256": "73a0bc6b51c1c8f737d7c7b7911b9d94edcb2ef7a5e59e187640d86166d32809",
+        "slot": 52,
+        "style": "vmt",
+        "vmt": 5141564,
+        "width": 64
+      },
+      "native_name": "OSWTexture.sub_004EAC28",
+      "native_upper": 5155996,
+      "ordinal": 0,
+      "picture_dispatch": {
+        "slot": -5,
+        "style": "dmt"
+      },
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 113
+      },
+      "size": 113,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglpicfileimage.invalidate",
+      "va": 5155880
+    }
+  ],
+  "carrier": "library-glscene-picture-callbacks-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-glscene-picture-image-methods-20261121",
+  "picture_contract": true,
+  "receipt": "decomp/experiments/library-glscene-picture-image-methods-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/bulk-glscene-mesh-20261121/proof.json"
+  ]
+}

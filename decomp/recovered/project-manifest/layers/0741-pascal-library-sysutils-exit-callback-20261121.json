@@ -1,0 +1,173 @@
+{
+  "claim": "Full exact independent Delphi Pascal body proofs.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ExitCallbackProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "f8924a2ac47d263c1745dc3e318d5fe16119544e5e6be888ed4cef0a0cd963ce",
+      "file_offset": 45236,
+      "indexed_bytes": 0,
+      "instructions": 15,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8cdd2ffc5e9326b4364a89e3c792d1c07de7ed8c432b913f18c57b8c7ca4ca55",
+        "compiled_va": 4215760,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          5,
+          6,
+          2,
+          6,
+          2,
+          3,
+          3,
+          5,
+          5,
+          6,
+          1,
+          1
+        ],
+        "native_sha256": "f8924a2ac47d263c1745dc3e318d5fe16119544e5e6be888ed4cef0a0cd963ce",
+        "native_va": 4242612,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4203768,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "bb71ffff",
+            "native_target": 4206204,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4227324,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "60288f00",
+            "native_target": 9381984,
+            "offset": 15,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4227792,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "08bb8f00",
+            "native_target": 9419528,
+            "offset": 23,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4227324,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "60288f00",
+            "native_target": 9381984,
+            "offset": 36,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4227792,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "08bb8f00",
+            "native_target": 9419528,
+            "offset": 41,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4215692,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "78bc4000",
+            "native_target": 4242552,
+            "offset": 47,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 53
+      },
+      "map_symbol": "SysUtils.AddExitProc",
+      "name": "AddExitProc",
+      "size": 53,
+      "unit": "SysUtils",
+      "va": 4242612
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "library-sysutils-exit-callback-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "ExitCallbackProbe.dll",
+  "source_directory": "pascal-library-sysutils-exit-callback-20261121",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-library-sysutils-exit-callback-20261121/ExitCallbackProbe.dpr",
+      "sha256": "52790b043cf53b5ea1ecf6668ed7aae70916e7521b4f86d99b7614519cceca49"
+    },
+    {
+      "path": "pascal-library-sysutils-exit-callback-20261121/SysUtils.pas",
+      "sha256": "a10968d6fc8f056a16dc4aa35356d093e99a22a02909793e57fdfa44d00f7274"
+    }
+  ],
+  "unit_directories": [
+    "pascal-fast-rtl-123",
+    "pascal-library-sysutils-exit-callback-20261121"
+  ]
+}

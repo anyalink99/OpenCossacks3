@@ -1,0 +1,169 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          1750,
+          1774,
+          "procedure TCustomSynEdit.WMImeComposition(var Msg: TMessage);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomSynEdit",
+        "compiled_class": "TCustomSynEdit",
+        "native_sha256": "1fb842e6f969e3bd66f879d168d936b0fc97b6433a0c335d01e229a1e46d3d93",
+        "slot": 271,
+        "style": "dmt",
+        "vmt": 9085860,
+        "width": 1080
+      },
+      "free_operand_observations": 0,
+      "native_name": "SynEdit.TCustomSynEdit.sub_008AC94C",
+      "native_upper": 9095772,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "f05b8be55dc3",
+        "frames": 2,
+        "size": 271
+      },
+      "size": 271,
+      "source": "pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.wmimecomposition",
+      "va": 9095500
+    },
+    {
+      "declarations": [
+        [
+          4779,
+          4811,
+          "procedure TCustomSynEdit.WMDropFiles(var Msg: TMessage);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomSynEdit",
+        "compiled_class": "TCustomSynEdit",
+        "native_sha256": "a6233fd5204029b33fa5770fb5e5c5994f03d23ec327022ee7983e1e10ceed6a",
+        "slot": 563,
+        "style": "dmt",
+        "vmt": 9085860,
+        "width": 1080
+      },
+      "free_operand_observations": 1,
+      "native_name": "SynEdit.TCustomSynEdit.WMDropFiles",
+      "native_upper": 9119160,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 3,
+        "size": 339
+      },
+      "size": 339,
+      "source": "pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.wmdropfiles",
+      "va": 9118820
+    },
+    {
+      "declarations": [
+        [
+          602,
+          608,
+          "constructor TheFontStock.Create(InitialFont: TFont);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TheFontStock",
+        "compiled_class": "TheFontStock",
+        "native_sha256": "7f0e22e46acb0f7132bc03dc0f1e6ebdfadd191574988d11ba37c1d686ec4deb",
+        "slot": 40,
+        "style": "vmt",
+        "vmt": 9045660,
+        "width": 92
+      },
+      "free_operand_observations": 0,
+      "native_name": "TheFontStock.vmt[10]",
+      "native_upper": 9047044,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "8bc75f5e5bc3",
+        "frames": 0,
+        "size": 66
+      },
+      "size": 66,
+      "source": "pascal-synedit78/upstream/SynTextDrawer.pas",
+      "symbol": "syntextdrawer.thefontstock.create",
+      "va": 9046976
+    },
+    {
+      "declarations": [
+        [
+          798,
+          808,
+          "constructor TheTextDrawer.Create(CalcExtentBaseStyle: TFontStyles;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TheTextDrawer",
+        "compiled_class": "TheTextDrawer",
+        "native_sha256": "a41af00d1001a81917cac2071cfa4da0e49b50af01b3075992d8bf161253d6f3",
+        "slot": 12,
+        "style": "vmt",
+        "vmt": 9045900,
+        "width": 56
+      },
+      "free_operand_observations": 2,
+      "native_name": "TheTextDrawer.vmt[12]",
+      "native_upper": 9047836,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "5f5e5b595dc20400",
+        "frames": 0,
+        "size": 115
+      },
+      "size": 115,
+      "source": "pascal-synedit78/upstream/SynTextDrawer.pas",
+      "symbol": "syntextdrawer.thetextdrawer.create",
+      "va": 9047720
+    },
+    {
+      "declarations": [
+        [
+          1003,
+          1008,
+          "constructor TSynMethodChain.Create;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TSynMethodChain",
+        "compiled_class": "TSynMethodChain",
+        "native_sha256": "bc252b45a477ed24080dd7d24386330197b54df4b8d71068da2b3f65568c9e3f",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 9060020,
+        "width": 16
+      },
+      "free_operand_observations": 1,
+      "native_name": "SynEditMiscClasses.sub_008A4BC4",
+      "native_upper": 9063432,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "frames": 0,
+        "size": 68
+      },
+      "size": 68,
+      "source": "pascal-synedit78/upstream/SynEditMiscClasses.pas",
+      "symbol": "syneditmiscclasses.tsynmethodchain.create",
+      "va": 9063364
+    }
+  ],
+  "carrier": "synedit-78",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-vmt-synedit-78-20261121",
+  "receipt": "decomp/experiments/library-vmt-synedit-78-20261121/proof.json"
+}

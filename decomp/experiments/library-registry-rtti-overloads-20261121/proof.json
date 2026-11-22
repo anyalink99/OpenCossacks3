@@ -1,0 +1,478 @@
+{
+  "accepted_count": 2,
+  "full_native_bytes": 127,
+  "functions": [
+    {
+      "bindings": {
+        "4206740": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4206828": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4268512": {
+          "kind": "fully_replayed_admitted_callee_at_current_MAP",
+          "link": {
+            "compiled_finally_handlers": [],
+            "compiled_sha256": "04cd78a96e43705ec89e69e34c826bc4d76885cd1a425f635edb17572d535abf",
+            "compiled_va": 4268512,
+            "instruction_sizes": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              2,
+              2,
+              4,
+              2,
+              1,
+              5,
+              4,
+              3,
+              2,
+              5,
+              1,
+              1,
+              1
+            ],
+            "native_sha256": "9743211bb5869505185af263a24158076eb34ec94895ce3af7adbdf5e687490b",
+            "native_va": 4497364,
+            "patches": [
+              {
+                "access_width": 0,
+                "compiled_target": 4268551,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "1a",
+                "native_target": 4497403,
+                "offset": 12,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4268541,
+                "dependency": null,
+                "evidence": "same_internal_instruction",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "0a",
+                "native_target": 4497393,
+                "offset": 18,
+                "relative": true,
+                "width": 1
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4216472,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "d7e0fbff",
+                "native_target": 4227268,
+                "offset": 21,
+                "relative": true,
+                "width": 4
+              },
+              {
+                "access_width": 0,
+                "compiled_target": 4268464,
+                "dependency": null,
+                "evidence": "pinned_symbol_binding",
+                "kind": "relative_branch",
+                "literal_read": false,
+                "native_field_hex": "a9ffffff",
+                "native_target": 4497316,
+                "offset": 35,
+                "relative": true,
+                "width": 4
+              }
+            ],
+            "schema": 1,
+            "size": 42
+          },
+          "proof": "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
+          "symbol": "Registry.TRegistry.SetRootKey"
+        }
+      },
+      "code": "535684d2740883c4f0e8820fffff8bda8bf0ba010000808bc6e8be000000c746183f000f00c6460c018bc684db740fe8b40fffff648f050000000083c40c8bc65e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "973b7178beedab71dc77c164ddff829e818163e791e9a6db6655fda104ed7346",
+      "compiled_va": 4268292,
+      "graph": {
+        "afterconstruction": 4206828,
+        "allocation_guard": 4268294,
+        "classcreate": 4206740,
+        "end": 4268359,
+        "entry": 4268292,
+        "fs_unlink": 4268344,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 67,
+      "instruction_sizes": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        5,
+        2,
+        5,
+        7,
+        4,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1
+      ],
+      "name": "TRegistry.Create",
+      "native": "535684d2740883c4f0e8e6a9fbff8bda8bf0ba010000808bc6e8be000000c746183f000f00c6460c018bc684db740fe818aafbff648f050000000083c40c8bc65e5bc3",
+      "native_chunks": [
+        {
+          "end": 4497211,
+          "start": 4497144
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 4497146,
+        "classcreate": 4212972,
+        "end": 4497211,
+        "entry": 4497144,
+        "fs_unlink": 4497196,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "5356",
+        "saved_flag": "84db"
+      },
+      "native_name": "Registry.TRegistry.Create",
+      "native_owner": {
+        "kind": "independent_native_name",
+        "map_lines": [
+          195,
+          196,
+          197,
+          198,
+          199
+        ],
+        "overload_pool": [
+          4497144,
+          4497212
+        ],
+        "signature": "constructor TRegistry.Create;"
+      },
+      "native_sha256": "4e83e289992cedab7eb0d7371e6a67caef4491a657becfe4e52a31dd1e5ba9d8",
+      "native_va": 4497144,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268306,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4497158,
+          "offset": 5,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206740,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e6a9fbff",
+          "native_target": 4212972,
+          "offset": 10,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268512,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "be000000",
+          "native_target": 4497364,
+          "offset": 26,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268354,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4497206,
+          "offset": 46,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206828,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "18aafbff",
+          "native_target": 4213060,
+          "offset": 48,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 67,
+      "source": {
+        "lines": [
+          194,
+          200
+        ],
+        "map_lines": [
+          195,
+          196,
+          197,
+          198,
+          199
+        ],
+        "nested_parent": "",
+        "path": "pascal-library-registry-rtti-overloads-20261121/Registry.pas",
+        "signature": "constructor TRegistry.Create;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Registry.TRegistry.Create",
+      "va": 4497144
+    },
+    {
+      "bindings": {
+        "4206740": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4206828": {
+          "kind": "pinned_Delphi_runtime"
+        },
+        "4268292": {
+          "kind": "complete_proved_body"
+        }
+      },
+      "code": "53565784d2740883c4f0e83d0fffff8bf18bda8bf833d28bc7e89effffff8977188bc784db740fe8780fffff648f050000000083c40c8bc75f5e5bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "f3b9a21ff96d56861a04b539085d76985cc36e44bc85cd14466150677f7c105e",
+      "compiled_va": 4268360,
+      "graph": {
+        "afterconstruction": 4206828,
+        "allocation_guard": 4268363,
+        "classcreate": 4206740,
+        "end": 4268420,
+        "entry": 4268360,
+        "fs_unlink": 4268404,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "535657",
+        "saved_flag": "84db"
+      },
+      "indexed_bytes": 60,
+      "instruction_sizes": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        5,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        3,
+        2,
+        2,
+        2,
+        5,
+        7,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "name": "TRegistry.Create",
+      "native": "53565784d2740883c4f0e8a1a9fbff8bf18bda8bf833d28bc7e89effffff8977188bc784db740fe8dca9fbff648f050000000083c40c8bc75f5e5bc3",
+      "native_chunks": [
+        {
+          "end": 4497272,
+          "start": 4497212
+        }
+      ],
+      "native_graph": {
+        "afterconstruction": 4213060,
+        "allocation_guard": 4497215,
+        "classcreate": 4212972,
+        "end": 4497272,
+        "entry": 4497212,
+        "fs_unlink": 4497256,
+        "kind": "d7_conditional_constructor_cleanup",
+        "prologue": "535657",
+        "saved_flag": "84db"
+      },
+      "native_name": "Registry.TRegistry.Create",
+      "native_owner": {
+        "kind": "independent_native_name",
+        "map_lines": [
+          202,
+          203,
+          204,
+          205
+        ],
+        "overload_pool": [
+          4497144,
+          4497212
+        ],
+        "signature": "constructor TRegistry.Create(AAccess: LongWord);"
+      },
+      "native_sha256": "d0dec24ca83fecfe868532a724afdd9dbb865178e1cddfc6911a568f69588b03",
+      "native_va": 4497212,
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4268375,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "08",
+          "native_target": 4497227,
+          "offset": 6,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206740,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a1a9fbff",
+          "native_target": 4212972,
+          "offset": 11,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268292,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9effffff",
+          "native_target": 4497144,
+          "offset": 26,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4268414,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0f",
+          "native_target": 4497266,
+          "offset": 38,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4206828,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "dca9fbff",
+          "native_target": 4213060,
+          "offset": 40,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 60,
+      "source": {
+        "lines": [
+          201,
+          206
+        ],
+        "map_lines": [
+          202,
+          203,
+          204,
+          205
+        ],
+        "nested_parent": "",
+        "path": "pascal-library-registry-rtti-overloads-20261121/Registry.pas",
+        "signature": "constructor TRegistry.Create(AAccess: LongWord);"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Registry.TRegistry.Create",
+      "va": 4497212
+    }
+  ],
+  "indexed_bytes": 127,
+  "module": "library-registry-rtti-overloads-20261121",
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false,
+  "sources": {
+    "pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "pascal-library-registry-rtti-overloads-20261121/Registry.pas": "18df26a3a71445bb8b4b6233d530a461780cdd7861ed824f33f078018bb5cd61",
+    "pascal-library-registry-rtti-overloads-20261121/RegistryRttiProbe.dpr": "08914d540290340842cb39ac0306779ec2cb72dd7028c2d7c93069fc693c5011"
+  }
+}

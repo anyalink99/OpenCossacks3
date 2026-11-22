@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TCustomSynEdit",
+        "compiled_class": "TCustomSynEdit",
+        "native_sha256": "075df4c0a1dfa5f8d119b26fa7a3b9c9c9730a7f0fff84befe9ee23c80b7dc26",
+        "slot": 204,
+        "style": "vmt",
+        "vmt": 9085860,
+        "width": 1080
+      },
+      "native_name": "SynEdit.sub_008BAD20",
+      "native_upper": 9153860,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 34
+      },
+      "size": 34,
+      "source": "pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.invalidaterect",
+      "va": 9153824
+    }
+  ],
+  "carrier": "synedit-78",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/synedit-78/proof.json",
+    "experiments/fast-synedit-126/proof.json",
+    "experiments/synedit-scroll-hint-20261121/proof.json",
+    "experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json"
+  ],
+  "gl_aliases": true,
+  "module": "library-prefix-owner-synedit-78-20261121",
+  "receipt": "decomp/experiments/library-prefix-owner-synedit-78-20261121/proof.json"
+}

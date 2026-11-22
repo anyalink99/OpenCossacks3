@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          244,
+          256,
+          "constructor TOleServer.Create(AOwner: TComponent);"
+        ]
+      ],
+      "native_name": "OleServer.TOleServer.Create",
+      "ordinal": 0,
+      "size": 83,
+      "source": "pascal-vcl-142/OleServer.pas",
+      "symbol": "oleserver.toleserver.create",
+      "va": 9334672
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          117,
+          123,
+          "constructor TServerEventDispatch.Create(Server: TOleServer);"
+        ]
+      ],
+      "native_name": "OleServer.TServerEventDispatch.Create",
+      "ordinal": 0,
+      "size": 42,
+      "source": "pascal-vcl-142/OleServer.pas",
+      "symbol": "oleserver.tservereventdispatch.create",
+      "va": 9333984
+    }
+  ],
+  "carrier": "vcl-screen-constructor-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-vcl142-20261121",
+  "receipt": "decomp/experiments/bulk-vcl142-20261121/proof.json"
+}

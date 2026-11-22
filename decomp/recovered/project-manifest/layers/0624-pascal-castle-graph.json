@@ -1,0 +1,165 @@
+{
+  "claim": "Typed wall-block virtual assignment and child-collection dispatch.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GraphProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "1869b5457f87f6d3be4d00e80aaa90a4d6f4b9eed7e2c5aa4bb0d1a2fd853167",
+      "file_offset": 3442820,
+      "indexed_bytes": 0,
+      "instructions": 25,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "184acc4f2f2868059f6ee0cb8e8045066a88a269a1dcdca54b0fbdb5f95b45b1",
+        "compiled_va": 4274464,
+        "instruction_sizes": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          6,
+          5,
+          2,
+          2,
+          3,
+          2,
+          3,
+          5,
+          3,
+          3,
+          5,
+          3,
+          3,
+          2,
+          3,
+          1,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "1869b5457f87f6d3be4d00e80aaa90a4d6f4b9eed7e2c5aa4bb0d1a2fd853167",
+        "native_va": 7640196,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4272124,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "8c877400",
+            "native_target": 7636876,
+            "offset": 11,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4206544,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "74b2cbff",
+            "native_target": 4212492,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4274523,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "23",
+            "native_target": 7640255,
+            "offset": 23,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209116,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "abbfcbff",
+            "native_target": 4215892,
+            "offset": 33,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209116,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "a0bfcbff",
+            "native_target": 4215892,
+            "offset": 44,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 63
+      },
+      "map_symbol": "C3CastleGraph.TXWallBlockItem.Assign",
+      "name": "TXWallBlockItem.Assign",
+      "size": 63,
+      "unit": "C3CastleGraph",
+      "va": 7640196
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "castle-wall-block-assign-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "GraphProbe.dll",
+  "skipped": [],
+  "source_directory": "pascal-castle-graph",
+  "sources": [
+    {
+      "path": "pascal-castle-graph/C3CastleGraph.pas",
+      "sha256": "bd344ce6333e0c884ef438db93f0a680440e782f4d9c15e14cdeb80ad21d52ea"
+    },
+    {
+      "path": "pascal-castle-graph/CastleContext.inc",
+      "sha256": "d54cb5de49c32d5e213f0e70faec112eb23948cfd3b42dc9c6ace1a353e92812"
+    },
+    {
+      "path": "pascal-castle-graph/CastleContextTypes.inc",
+      "sha256": "60a50c4d8a04273f54561be5abb9b3ebb3dfd7796b63ed7a2410ddddf4e09aae"
+    },
+    {
+      "path": "pascal-castle-graph/GraphChecks.dpr",
+      "sha256": "c9b007eab00ff283e6a1cbf22885b20b08e99f350f36b20702fb6b40e62abea7"
+    },
+    {
+      "path": "pascal-castle-graph/GraphProbe.dpr",
+      "sha256": "6f80bbf79c1d08938d3339c806d0d8303cb8492c0483447bf57bc5a56e3e6ed8"
+    },
+    {
+      "path": "pascal-map-io/C3MapNative.pas",
+      "sha256": "8b337652e13549be4ec806ac8e8c9e05740c86ee0d80e3ca20bd28256174afb9"
+    }
+  ],
+  "unit_directories": [
+    "pascal-map-io"
+  ]
+}

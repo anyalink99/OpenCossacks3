@@ -1,0 +1,176 @@
+"""Install and reproduce exact SynEdit Pascal highlighter bodies on the pinned carrier."""
+import argparse
+from copy import deepcopy
+import importlib.util
+from pathlib import Path
+import sys
+from uuid import uuid4
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+PROJECT = ROOT / 'decomp/recovered'
+OBSERVATION = HERE.parent / 'synedit-module-20261120'
+sys.path.insert(0, str(OBSERVATION))
+spec = importlib.util.spec_from_file_location('_synedit_module_observation', OBSERVATION/'verify.py')
+observation = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(observation)
+
+read = observation.read
+save = observation.save
+sha = observation.sha
+image_bytes = observation.image_bytes
+MODULE = HERE.name
+SOURCE_LAYER = 'synedit-78'
+TARGETS = {
+    0x8BDDF8: ('SynHighlighterPas.TSynPasSyn.Func33', 81),
+    0x8BE854: ('SynHighlighterPas.TSynPasSyn.Func94', 62),
+    0x8BEA08: ('SynHighlighterPas.TSynPasSyn.Func99', 27),
+    0x8BF208: ('SynHighlighterPas.TSynPasSyn.Create', 779),
+    0x8BFB20: ('SynHighlighterPas.TSynPasSyn.GetDefaultAttribute', 81),
+    0x8BFFEC: ('SynHighlighterPas.ReadDelphiSettings', 794),
+    0x8C039C: ('SynHighlighterPas.TSynPasSyn.UseUserSettings', 19),
+}
+VARIANT = 'baseline'
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def layer_seed(manifest):
+    seed, = [layer for layer in manifest['pascal_layers'] if layer.get('module') == SOURCE_LAYER]
+    settings = observation.history.settings(manifest)
+    for key in ('source_directory', 'unit_directories', 'compiler_profile', 'entry_point', 'output_image',
+                'compiler_sha256'):
+        require(seed[key] == settings[key], f'Compiler recipe differs at {key}')
+    return seed
+
+
+def input_hashes():
+    pins = observation.proof_inputs()
+    del pins['recovery/accepted.json']
+    inputs = {key.removeprefix('decomp/'): value for key, value in pins.items()}
+    for path in (Path(__file__).resolve(), OBSERVATION/'evidence.json'):
+        inputs[path.relative_to(ROOT/'decomp').as_posix()] = sha(path.read_bytes())
+    return inputs
+
+
+def verify_source(home, seed):
+    for row in seed['sources']:
+        path = row['path']
+        require(sha((home/path).read_bytes()) == row['sha256'], f'Changed source input {path}')
+
+
+def producer_files(home):
+    folder = home/observation.history.UNIT/'build'
+    return [folder/name for name in ('SynProbe.dll', 'SynProbe.map', 'compiler.log')]
+
+
+def recover(home, native, index, manifest, pins, reuse=False):
+    seed = layer_seed(manifest)
+    if reuse:
+        receipt = read(home/'comparison.json')
+        require(receipt['variant'] == VARIANT and receipt['pins'] == pins
+                and receipt['inputs'] == observation.proof_inputs(),
+                'Saved compiler context differs')
+        products = producer_files(home)
+        require(receipt['compiled_artifacts'] == {p.name:sha(p.read_bytes()) for p in products},
+                'Saved compiler artifacts changed')
+        compiled = observation.history.base.p.load_pe(products[0].read_bytes())
+        text = products[1].read_text()
+    else:
+        home.mkdir(parents=True)
+        compiled, text = observation.compile_probe(home, manifest, VARIANT)
+    verify_source(home, seed)
+
+    clean = dict(manifest, pascal_layers=[layer for layer in manifest['pascal_layers']
+                 if layer.get('module') != MODULE])
+    comparison = observation.inspect(home, compiled, text, native, index, clean, pins, VARIANT)
+    selected = {row['va']:row for row in comparison['results'] if row.get('va') in TARGETS}
+    require(selected.keys() == TARGETS.keys(), 'Fresh MAP does not contain every selected owner')
+    ledger = read(ROOT/'recovery/accepted.json')['functions']
+    witness = {row['va']:row for row in read(OBSERVATION/'evidence.json')['rows']
+               if row['status']=='local_candidate'}
+    report_path = (HERE/'proof.json').relative_to(ROOT).as_posix()
+    installed = [(r['va'], r['va']+r['size']) for layer in [clean['pascal'], *clean['pascal_layers']]
+                 for r in layer['functions']]
+    source_dir = home/seed['source_directory']/'upstream'
+    admitted = []
+    layer = deepcopy(seed)
+    layer.update(module=MODULE, claim='SynEdit Pascal highlighter construction, keyword recognition and settings.',
+                 origin='recovered_pascal', functions=[])
+    for va, (symbol, size) in sorted(TARGETS.items()):
+        row = selected[va]
+        proof = row['proof']
+        end = va+size
+        require(row['symbol']==symbol and proof['size']==size and row['owner']=='bound'
+                and row['verdict']=='strict body replay', f'Unproved compiler/native owner {symbol}')
+        raw = image_bytes(native, va, size)
+        require(sha(raw)==proof['native_sha256']==witness[va]['native_sha256'], 'Native span changed')
+        indexed = observation.overlay.indexed_owners(va, end, index)
+        require(indexed is not None and not any(a<end and va<b for a,b in installed),
+                f'Native or manifest owner overlaps {symbol}')
+        require(all(old['va']==va and old['ranges']==[[va,end]] and report_path in old['proof_sources']
+                    for old in ledger if any(a<end and va<b for a,b in old['ranges'])),
+                f'Accepted ledger overlaps {symbol}')
+        installed.append((va,end))
+        unit, name = symbol.split('.',1)
+        source = observation.overlay.declaration(source_dir, symbol)
+        ca = proof['compiled_va']
+        lines = [line for at,line in observation.history.scene.line_table(text,compiled,unit)
+                 if ca <= at < ca+size]
+        require(lines and min(lines) >= source['declaration_start'], 'Detailed MAP source span differs')
+        link = observation.link_proof(proof)
+        require(observation.overlay.ordinary_replay(compiled, dict(va=va,size=size), link)==raw,
+                f'Production linker replay differs for {symbol}')
+        # Store the original source span, the independently checked entry
+        # identity and the inputs needed to reproduce its graph and replay.
+        source.update(path=f"{seed['source_directory']}/upstream/{source['file']}", map_first_line=min(lines))
+        body = dict(proof, symbol=symbol, map_symbol=symbol, name=name,
+                    source=source, owner_evidence=witness[va]['owner_evidence'],
+                    indexed_bytes=indexed, outside_index_bytes=size-indexed,
+                    native_chunks=index['ranges'].get(str(va),{}).get('chunks',[]),
+                    status='full_pascal_exact')
+        admitted.append(body)
+        layer['functions'].append(dict(
+            unit=unit, name=name, map_symbol=symbol, va=va, size=size, indexed_bytes=indexed,
+            instructions=len(proof['instruction_sizes']), link_proof=link, baseline_sha256=sha(raw),
+            file_offset=native.get_offset_from_rva(va-manifest['image_base']),
+        ))
+        print(symbol, size, 'bytes verified', flush=True)
+    total = sum(row['size'] for row in admitted)
+    indexed = sum(row['indexed_bytes'] for row in admitted)
+    report = dict(module=MODULE, functions=admitted, accepted_count=len(admitted),
+                  full_native_bytes=total, indexed_bytes=indexed, outside_index_bytes=total-indexed,
+                  sources={row['path']:row['sha256'] for row in seed['sources']},
+                  pins={key:value for key,value in pins.items() if key!='manifest_sha256'},
+                  source_edit_completed=False, runtime_tested=False)
+    return layer, report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--install', type=Path, help='Reuse the guarded fresh comparison from this batch')
+    args = parser.parse_args()
+    archive = (args.install or ROOT/'.local'/('shc-'+uuid4().hex[:8])).resolve()
+    archive.relative_to((ROOT/'.local').resolve())
+    native, index, manifest, pins = observation.history.base.p.inputs()
+    before = input_hashes()
+    layer, report = recover(archive, native, index, manifest, pins, args.install is not None)
+    require(before == input_hashes(), 'Pinned verification inputs changed')
+    prior = [item for item in manifest['pascal_layers'] if item.get('module') == MODULE]
+    proof, receipt = HERE/'proof.json', HERE/'inputs-sha256.json'
+    if args.install:
+        require(not prior and not proof.exists() and not receipt.exists(), 'Batch already installed')
+        manifest['pascal_layers'].append(layer)
+        save(PROJECT/'project.json', manifest)
+        save(proof, report)
+        save(receipt, before)
+    else:
+        require(prior == [layer] and read(proof) == report and read(receipt) == before,
+                'Fresh installed proof differs')
+
+
+if __name__ == '__main__':
+    main()

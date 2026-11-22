@@ -1,0 +1,226 @@
+{
+  "claim": "Complete locally bounded Delphi 7 bodies with strict linker replay.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "RTLProbe129.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "4e7b612399e4e5652cbf14aae8757a040fa8b9885e983f3bff94467b5c56121b",
+      "file_offset": 536944,
+      "indexed_bytes": 39,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f6e0b3da32da748cc0694b80060ce74382473ad629b583555af5239f1d5769c3",
+        "compiled_va": 4481700,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "4e7b612399e4e5652cbf14aae8757a040fa8b9885e983f3bff94467b5c56121b",
+        "native_va": 4734320,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4481700,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "703d4800",
+            "native_target": 4734320,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4469748,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fbd0ffff",
+            "native_target": 4722304,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4480312,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "72faffff",
+            "native_target": 4732932,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 39
+      },
+      "name": "UpdateItem",
+      "size": 39,
+      "unit": "Menus",
+      "va": 4734320
+    },
+    {
+      "baseline_sha256": "239e434d34597908c24fd1c9f6dd954a218c538ba359bbd8f291c0595bf7eb5c",
+      "file_offset": 539560,
+      "indexed_bytes": 0,
+      "instructions": 17,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "fc375219655e544b3778f438b06d0d667bb7bf1462af5b2a624550db10cbf904",
+        "compiled_va": 4484272,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          5,
+          2,
+          3,
+          5,
+          2,
+          2,
+          2,
+          2,
+          5,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "239e434d34597908c24fd1c9f6dd954a218c538ba359bbd8f291c0595bf7eb5c",
+        "native_va": 4736936,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4484272,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "a8474800",
+            "native_target": 4736936,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4469748,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "c3c6ffff",
+            "native_target": 4722304,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4480312,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "3af0ffff",
+            "native_target": 4732932,
+            "offset": 30,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 39
+      },
+      "name": "UpdateItem",
+      "size": 39,
+      "unit": "Menus",
+      "va": 4736936
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-menus-variants-and-visuals-20261121-03",
+  "origin": "recovered_pascal",
+  "output_image": "RTLProbe129.dll",
+  "source_directory": "pascal-fast-vcl-129",
+  "sources": [
+    {
+      "path": "pascal-fast-vcl-129/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-vcl-129/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-vcl-129/Clipbrd.pas",
+      "sha256": "68a94b27af5f369b1a2e91774d8abd6f32e94430a3e9e30cc86242e8f49839ef"
+    },
+    {
+      "path": "pascal-fast-vcl-129/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-vcl-129/HelpIntfs.pas",
+      "sha256": "5222f9ee3b45667cef21e120cf991d4831ec6c0fd13d0968802eed2625223439"
+    },
+    {
+      "path": "pascal-fast-vcl-129/ListActns.pas",
+      "sha256": "b6bf1901790205891ceb64c63317dab4fd85d82d4cf173e8f9227b13de89916d"
+    },
+    {
+      "path": "pascal-fast-vcl-129/MaskUtils.pas",
+      "sha256": "bb3165daf857b34a81e8ce895eaa330f752c96ca7122e3e71738dfed0cdbae47"
+    },
+    {
+      "path": "pascal-fast-vcl-129/Menus.pas",
+      "sha256": "b3223008b8d57bf63516ba505598be158d925d4c11dc9ec6b2b39191fe0dcb5c"
+    },
+    {
+      "path": "pascal-fast-vcl-129/RTLProbe129.dpr",
+      "sha256": "6e0b2ad58c652395cb8ce8670dda55773ec76cf43600046096bd334e7086d8ec"
+    },
+    {
+      "path": "pascal-fast-vcl-129/Registry.pas",
+      "sha256": "2dbfddc77aa7084e194c35b4f885c4b2dda87a5bce58ffc8e3b3225208c0cc18"
+    },
+    {
+      "path": "pascal-fast-vcl-129/ToolWin.pas",
+      "sha256": "3ac159b6a91495668f2ddb1f07f54028c54d35bcf0bae7ded9bb2e43a0b46cdc"
+    }
+  ]
+}

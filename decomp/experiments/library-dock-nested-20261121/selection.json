@@ -1,0 +1,43 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          10090,
+          10147,
+          "procedure TDockTree.SaveToStream(Stream: TStream);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TDockTree",
+        "compiled_class": "TDockTree",
+        "native_sha256": "d2e8928b6f182c3fcd728fec733691c8c6c038cb15dadbca4233dcd22391a68b",
+        "slot": 28,
+        "style": "vmt",
+        "vmt": 4752624,
+        "width": 120
+      },
+      "free_operand_observations": 3,
+      "native_name": "Controls.TDockTree.SaveToStream",
+      "native_upper": 4808796,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "frames": 2,
+        "size": 327
+      },
+      "size": 327,
+      "source": "pascal-vcl-107/Controls.pas",
+      "symbol": "controls.tdocktree.savetostream",
+      "va": 4808468
+    }
+  ],
+  "carrier": "official-vcl-107",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "dock_flag": true,
+  "gl_aliases": true,
+  "module": "library-dock-nested-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-dock-nested-20261121/proof.json"
+}

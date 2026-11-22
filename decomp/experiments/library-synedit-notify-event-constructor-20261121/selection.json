@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "compiled_sha256": "768395588d91733e266e8bf7a299560e3ecdc2b75ccdb34262ed110cc87fcfa1",
+      "compiled_va": 4569116,
+      "incoming": {
+        "offset": 88,
+        "parent": 9053532,
+        "proof": "decomp/experiments/library-synedit-highlighter-ctor-20261121/proof.json"
+      },
+      "native_name": "SynEditMiscClasses.TSynNotifyEventChain.Create",
+      "native_sha256": "3a13345108925dfea48593810f9ffd6cd6d90ce4583a8d26e86e1b83254eb5e2",
+      "native_upper": 9064200,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "8bc75f5e5bc3",
+        "frames": 0,
+        "size": 60
+      },
+      "size": 60,
+      "source": "pascal-synedit78/upstream/SynEditMiscClasses.pas",
+      "symbol": "syneditmiscclasses.tsynnotifyeventchain.createex",
+      "va": 9064140
+    }
+  ],
+  "carrier": "synedit-78",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/library-vmt-synedit-78-20261121/proof.json"
+  ],
+  "module": "library-synedit-notify-event-constructor-20261121",
+  "receipt": "decomp/experiments/library-synedit-notify-event-constructor-20261121/proof.json"
+}

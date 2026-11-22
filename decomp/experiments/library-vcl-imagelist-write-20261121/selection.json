@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          1269,
+          1373,
+          "procedure TCustomImageList.WriteData(Stream: TStream);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomImageList",
+        "compiled_class": "TCustomImageList",
+        "native_sha256": "c31e6bbc8159c4faaaeb5efd6e4075c1ec0a141bf2f866a71862134128bd4cb3",
+        "slot": 60,
+        "style": "vmt",
+        "vmt": 4710416,
+        "width": 104
+      },
+      "free_operand_observations": 14,
+      "native_name": "ImgList.TCustomImageList.WriteData",
+      "native_upper": 4716980,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b595dc3",
+        "frames": 1,
+        "size": 263
+      },
+      "size": 263,
+      "source": "pascal-fast-vcl-117/ImgList.pas",
+      "symbol": "imglist.tcustomimagelist.writedata",
+      "va": 4716656
+    }
+  ],
+  "carrier": "fast-vcl-117",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "imagelist_write_data": true,
+  "module": "library-vcl-imagelist-write-20261121",
+  "receipt": "decomp/experiments/library-vcl-imagelist-write-20261121/proof.json"
+}

@@ -1,0 +1,44 @@
+{
+  "candidates": [
+    {
+      "cfg": "d7-guarded-dense-case-finally-v1",
+      "declarations": [
+        [
+          4953,
+          5045,
+          "procedure TCustomSynEdit.WMVScroll(var Msg: TWMScroll);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomSynEdit",
+        "compiled_class": "TCustomSynEdit",
+        "native_sha256": "cfb5e20f89f026af56ef5c8ce7ea397c429a97ad4f2b56663bc4c983b32c7287",
+        "slot": 277,
+        "style": "dmt",
+        "vmt": 9085860,
+        "width": 1080
+      },
+      "free_operand_observations": 22,
+      "native_name": "SynEdit.TCustomSynEdit.WMVScroll",
+      "native_upper": 9121408,
+      "ordinal": 0,
+      "size": 1160,
+      "source": "pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.wmvscroll",
+      "va": 9120248
+    }
+  ],
+  "carrier": "synedit-78",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/synedit-78/proof.json",
+    "experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json",
+    "experiments/synedit-scroll-hint-20261121/proof.json",
+    "experiments/fast-synedit-126/proof.json"
+  ],
+  "gl_aliases": true,
+  "leaf_donors": [],
+  "module": "library-synedit-scroll-closure-20261121",
+  "receipt": "decomp/experiments/library-synedit-scroll-closure-20261121/proof.json",
+  "resource_only": true
+}

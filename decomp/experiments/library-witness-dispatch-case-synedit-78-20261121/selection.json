@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "cfg": "d7-guarded-dense-case-v1",
+      "declarations": [
+        [
+          4845,
+          4886,
+          "procedure TCustomSynEdit.WMHScroll(var Msg: TWMScroll);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomSynEdit",
+        "compiled_class": "TCustomSynEdit",
+        "native_sha256": "1402150ecd11189f1eeba45815be66e963abfe5b10a75e2172822d8fcf73f537",
+        "slot": 276,
+        "style": "dmt",
+        "vmt": 9085860,
+        "width": 1080
+      },
+      "free_operand_observations": 14,
+      "native_name": "SynEdit.TCustomSynEdit.WMHScroll",
+      "native_upper": 9119824,
+      "ordinal": 0,
+      "size": 403,
+      "source": "pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.wmhscroll",
+      "va": 9119420
+    }
+  ],
+  "carrier": "synedit-78",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/synedit-78/proof.json",
+    "experiments/synedit-buffer-and-editor-callbacks-20261120/proof.json"
+  ],
+  "gl_aliases": true,
+  "leaf_donors": [],
+  "module": "library-witness-dispatch-case-synedit-78-20261121",
+  "receipt": "decomp/experiments/library-witness-dispatch-case-synedit-78-20261121/proof.json",
+  "resource_only": true
+}

@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "multimon_callback": true,
+      "multimon_slot": "GetMonitorInfo",
+      "native_name": "MultiMon.xGetMonitorInfo",
+      "native_upper": 4430748,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20800",
+        "expanded_finally": false,
+        "frames": 0,
+        "implicit_es_movsd": [
+          136,
+          137,
+          138,
+          139
+        ],
+        "size": 180
+      },
+      "size": 180,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon.xgetmonitorinfo",
+      "va": 4430536
+    },
+    {
+      "multimon_callback": true,
+      "multimon_slot": "GetMonitorInfoA",
+      "native_name": "MultiMon.xGetMonitorInfoA",
+      "native_upper": 4430960,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20800",
+        "expanded_finally": false,
+        "frames": 0,
+        "implicit_es_movsd": [
+          136,
+          137,
+          138,
+          139
+        ],
+        "size": 180
+      },
+      "size": 180,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon.xgetmonitorinfoa",
+      "va": 4430748
+    },
+    {
+      "multimon_callback": true,
+      "multimon_slot": "GetMonitorInfoW",
+      "native_name": "MultiMon.xGetMonitorInfoW",
+      "native_upper": 4431172,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20800",
+        "expanded_finally": false,
+        "frames": 0,
+        "implicit_es_movsd": [
+          136,
+          137,
+          138,
+          139
+        ],
+        "size": 180
+      },
+      "size": 180,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon.xgetmonitorinfow",
+      "va": 4430960
+    }
+  ],
+  "carrier": "library-frame-vcl-fn-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-multimon-display-20261121",
+  "multimon_display": true,
+  "receipt": "decomp/experiments/library-multimon-display-20261121/proof.json",
+  "typed_multimon": true
+}

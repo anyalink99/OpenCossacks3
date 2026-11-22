@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          3412,
+          3425,
+          "procedure AddExitProc(Proc: TProcedure);"
+        ]
+      ],
+      "exit_chain_off_index": true,
+      "native_name": "sysutils.AddExitProc",
+      "native_upper": 4242668,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 53
+      },
+      "size": 53,
+      "source": "pascal-library-sysutils-exit-callback-20261121/SysUtils.pas",
+      "symbol": "sysutils.addexitproc",
+      "va": 4242612
+    }
+  ],
+  "carrier": "fast-rtl-123",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "exit_chain_source": {
+    "original": "pascal-fast-rtl-123/SysUtils.pas",
+    "original_sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "path": "pascal-library-sysutils-exit-callback-20261121/SysUtils.pas",
+    "sha256": "a10968d6fc8f056a16dc4aa35356d093e99a22a02909793e57fdfa44d00f7274"
+  },
+  "module": "library-sysutils-exit-callback-20261121",
+  "receipt": "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json",
+  "separate_probe": {
+    "path": "pascal-library-sysutils-exit-callback-20261121/ExitCallbackProbe.dpr",
+    "sha256": "52790b043cf53b5ea1ecf6668ed7aae70916e7521b4f86d99b7614519cceca49"
+  }
+}

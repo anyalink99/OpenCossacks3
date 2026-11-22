@@ -1,0 +1,49 @@
+{
+  "candidates": [
+    {
+      "dispatch": {
+        "class": "TCustomSynEdit",
+        "compiled_class": "TCustomSynEdit",
+        "native_sha256": "eea37a208dc5c6cf9c196474e4038a8066e3d5259bd2f54e9a917bf158c72331",
+        "slot": 228,
+        "style": "vmt",
+        "vmt": 9085860,
+        "width": 1080
+      },
+      "native_name": "SynEdit.sub_008AF904",
+      "native_upper": 9108464,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5f5e5b8be55dc20c00",
+        "expanded_finally": true,
+        "frames": 2,
+        "implicit_es_movsd": [
+          25,
+          26,
+          27,
+          28,
+          289,
+          290,
+          291,
+          292,
+          526,
+          527,
+          528,
+          529
+        ],
+        "size": 735
+      },
+      "size": 735,
+      "source": "pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "synedit.tcustomsynedit.painttextlines",
+      "va": 9107716
+    }
+  ],
+  "carrier": "synedit-78",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-synedit-paint-text-20261121",
+  "receipt": "decomp/experiments/library-synedit-paint-text-20261121/proof.json",
+  "synedit_paint_text": true
+}

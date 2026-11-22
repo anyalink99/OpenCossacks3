@@ -1,0 +1,37 @@
+{
+  "candidates": [
+    {
+      "carrier": "fast-script-98ab",
+      "declarations": [
+        [
+          209,
+          221,
+          "function TIdThread.GetStopped: Boolean;"
+        ]
+      ],
+      "map_available": true,
+      "map_present": true,
+      "native_name": "IdThread.TIdThread.GetStopped",
+      "native_upper": 5973072,
+      "next": 5973072,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "45fb59595dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 117
+      },
+      "size": 117,
+      "source": "pascal-fast-script-98ab/IdThread.pas",
+      "symbol": "idthread.tidthread.getstopped",
+      "va": 5972952
+    }
+  ],
+  "carrier": "fast-script-98ab",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-expanded-finally-fast-script-98ab-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-expanded-finally-fast-script-98ab-20261121/proof.json"
+}

@@ -1,0 +1,206 @@
+{
+  "claim": "Original VCL graphical stream property decision.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "VCLProbe121.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "8a130f391f69a9a92582dc4136c0a1bd3b665870b6087d8f060d521034914fc4",
+      "file_offset": 210460,
+      "indexed_bytes": 87,
+      "instructions": 37,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d084f0063764441bbb630bf1f40aba6d45441e694a4e46d5c1a5eabb9af797cf",
+        "compiled_va": 4352304,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          3,
+          3,
+          4,
+          2,
+          3,
+          3,
+          3,
+          2,
+          6,
+          5,
+          2,
+          2,
+          3,
+          2,
+          3,
+          3,
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1,
+          3,
+          3,
+          2,
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "8a130f391f69a9a92582dc4136c0a1bd3b665870b6087d8f060d521034914fc4",
+        "native_va": 4407836,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4352375,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "37",
+            "native_target": 4407907,
+            "offset": 15,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4338332,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "7c044300",
+            "native_target": 4392060,
+            "offset": 29,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207456,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ca04fdff",
+            "native_target": 4212492,
+            "offset": 34,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4352370,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "18",
+            "native_target": 4407902,
+            "offset": 41,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4352370,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "04",
+            "native_target": 4407902,
+            "offset": 61,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4352388,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12",
+            "native_target": 4407920,
+            "offset": 65,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 87
+      },
+      "map_symbol": "Graphics.DoWrite",
+      "name": "DoWrite",
+      "size": 87,
+      "unit": "Graphics",
+      "va": 4407836
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "vcl-graphic-stream-filter-20261121",
+  "origin": "recovered_pascal",
+  "output_image": "VCLProbe121.dll",
+  "source_directory": "pascal-vcl-121",
+  "sources": [
+    {
+      "path": "pascal-vcl-121/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-vcl-121/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-vcl-121/ComCtrls.pas",
+      "sha256": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a"
+    },
+    {
+      "path": "pascal-vcl-121/Controls.pas",
+      "sha256": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97"
+    },
+    {
+      "path": "pascal-vcl-121/Dialogs.pas",
+      "sha256": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a"
+    },
+    {
+      "path": "pascal-vcl-121/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-vcl-121/Forms.pas",
+      "sha256": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b"
+    },
+    {
+      "path": "pascal-vcl-121/Graphics.pas",
+      "sha256": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38"
+    },
+    {
+      "path": "pascal-vcl-121/StdCtrls.pas",
+      "sha256": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6"
+    },
+    {
+      "path": "pascal-vcl-121/VCLProbe121.dpr",
+      "sha256": "2c61a20a1f20227147f65579aaa003314863052bee70fcc9db66f2de6b63ec89"
+    }
+  ],
+  "unit_directories": [
+    "pascal-vcl-121"
+  ]
+}

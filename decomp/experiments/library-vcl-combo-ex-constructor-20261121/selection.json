@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          22116,
+          22143,
+          "constructor TCustomComboBoxEx.Create(AOwner: TComponent);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomComboBoxEx",
+        "compiled_class": "TCustomComboBoxEx",
+        "native_sha256": "5868c69df84137b5b3f57512789a7098efa47f80b0c7224d4d961d4ae3f7ba59",
+        "slot": 44,
+        "style": "vmt",
+        "vmt": 4524596,
+        "width": 672
+      },
+      "free_operand_observations": 14,
+      "native_name": "ComCtrls.TCustomComboBoxEx.Create",
+      "native_upper": 4585500,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c35e5b595dc3",
+        "frames": 0,
+        "size": 261
+      },
+      "size": 261,
+      "source": "pascal-fast-vcl-109/ComCtrls.pas",
+      "symbol": "comctrls.tcustomcomboboxex.create",
+      "va": 4585204
+    }
+  ],
+  "carrier": "fast-vcl-109",
+  "combo_ex_constructor": true,
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": true,
+  "forms_object_instance": true,
+  "gl_aliases": true,
+  "module": "library-vcl-combo-ex-constructor-20261121",
+  "newstyle_controls": true,
+  "receipt": "decomp/experiments/library-vcl-combo-ex-constructor-20261121/proof.json",
+  "vcl_assets": true
+}

@@ -1,0 +1,1243 @@
+"""Verify and install a batch of complete, independently named Delphi routines."""
+import argparse
+from bisect import bisect_right
+from collections import defaultdict
+from datetime import datetime
+import importlib.util
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+from time import perf_counter
+from uuid import uuid4
+
+ROOT=Path.cwd()
+D=ROOT/'decomp'
+P=D/'recovered'
+HERE=Path(__file__).resolve().parent
+VERIFIER=Path(__file__).resolve().read_bytes()
+EXPERIMENTS=D/'experiments'
+RTL=EXPERIMENTS/'fast-rtl-123'
+IDR=EXPERIMENTS/'ui-synedit-20261116c/native-identities.map'
+META=D/'reference/delphi_metadata.json'
+CAT=D/'reference/library_matches.json'
+sys.path.insert(0,str(D/'toolchain/c3'))
+sys.path.insert(0,str(EXPERIMENTS/'shared-batch-proof-20261118'))
+
+def load(name,path):
+    spec=importlib.util.spec_from_file_location(name,path)
+    obj=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(obj)
+    return obj
+
+old=load('_local_delphi_bulk_rtl',RTL/'build.py')
+from address_link import (LinkFailure, address_fields, ansi_literal, closed_cfg, decode, image_bytes, load_pe, prove_body,
+                          relocation_types, replay_link, resource_string_identity, sha)
+from call_bindings import import_thunks
+from capstone.x86_const import X86_OP_IMM, X86_OP_MEM, X86_REG_FS
+from fixed_image import compile_pascal
+from graph_link import code_symbols
+from library_batch import map_entries
+from recovery_seh import runtime_bindings
+
+DISPATCH=EXPERIMENTS/'vcl-control-message-dispatch-20261118/verify.py'
+
+FINALLY=0x404D1C
+CLEAN=re.compile(r"\{.*?\}|\(\*.*?\*\)|//[^\n]*",re.S)
+DECL=re.compile(r'(?im)^([ \t]*)(?:class\s+)?(?:procedure|function|constructor|destructor)\s+([\w.]+)')
+MAP_LABEL=re.compile(r'^\s*0001:[0-9a-f]+\s+(\S+)_([0-9a-f]{8})\s*$', re.I|re.M)
+FINALLY_REGISTRATION = re.compile(rb'\x33([\xc0\xd2])\x55\x68(.{4})\x64\xff([\x30\x32])\x64\x89([\x20\x22])',re.S)
+UNLINK = bytes.fromhex('33c05a595964891068')
+CONSTRUCTOR_GUARD = bytes.fromhex('84d2740883c4f0e8')
+CONSTRUCTOR_POP = bytes.fromhex('648f0500000000')
+VCL_GLOBALS=EXPERIMENTS/'official-vcl-142/object_globals.py'
+VCL_GLOBAL_SOURCE=P/'pascal-vcl-107/Controls.pas'
+BUTTON_STATE=EXPERIMENTS/'vcl-button-and-trackbar-state-20261120/proof.json'
+VCL_PIN_DIR=VCL_GLOBALS.parent
+MODULE_PROOF=EXPERIMENTS/'fast-rtl-123/proof.json'
+GLYPH_RTTI=EXPERIMENTS/'action-dispatch-20261117/verify.py'
+CONTNRS=D/'reference/delphi7/Source/Rtl/Common/Contnrs.pas'
+LOCALE_SOURCE=P/'pascal-fast-sysutils-106/SysUtils.pas'
+LOAD_STR=EXPERIMENTS/'imagelist-construction-20261118/verify.py'
+SYSTEM_SOURCE=D/'reference/delphi7/Source/Rtl/Sys/System.pas'
+RECT=D/'experiments/classes-geometry-20261118/proof.json'
+DRAG_HOOKS=D/'experiments/vcl-drag-object-hooks-20261121/proof.json'
+WIN_CONST=D/'reference/delphi7/Source/Rtl/Win/Windows.pas'
+MENU_FLAGS=EXPERIMENTS/'vcl-menu-inherited-flags-20261119/flags.py'
+MENU_BIDI=EXPERIMENTS/'vcl-menu-bidi-20261119/overload.py'
+
+
+def scoped_body(pe,at,upper,profile,runtime,helpers):
+    """Check all Delphi cleanup envelopes, including handlers beyond an old index chunk."""
+    size=profile['size']
+    end=at+size
+    if end>upper:raise LinkFailure('complete_body_exceeds_independent_bound')
+    raw=image_bytes(pe,at,size)
+    instructions=decode(raw,at)
+    rows={i.address:i for i in instructions}
+    if not raw.endswith(bytes.fromhex(profile['epilogue'])) or instructions[-1].mnemonic!='ret':
+        raise LinkFailure('complete_body_epilogue_different')
+    rels=relocation_types(pe)
+    frames=[]
+    allowed=set()
+    prefix=lambda addr,n: raw[addr-at:addr-at+n]
+    pointer=lambda addr: int.from_bytes(prefix(addr,4),'little')
+    for m in FINALLY_REGISTRATION.finditer(raw):
+        reg=at+m.start()
+        diff=0 if m[1]==b'\xc0' else 2
+        if m[3][0]!=0x30+diff or m[4][0]!=0x20+diff or rels.get(reg+4)!=3 or reg not in rows:
+            raise LinkFailure('finally_registration_and_relocation')
+        handler=pointer(reg+4)
+        j,b=rows.get(handler),rows.get(handler+5)
+        if not j or not b or j.mnemonic!=b.mnemonic or j.mnemonic!='jmp' or j.size!=5 or b.size!=2:
+            raise LinkFailure('finally_thunk_and_backjump')
+        if j.operands[0].type!=X86_OP_IMM or j.operands[0].imm!=runtime or b.operands[0].type!=X86_OP_IMM:
+            raise LinkFailure('finally_runtime_target')
+        continuation=handler+7
+        unlink_bytes=UNLINK+continuation.to_bytes(4,'little')
+        if raw.count(unlink_bytes)!=1:raise LinkFailure('finally_unlink_is_ambiguous')
+        unlink=at+raw.index(unlink_bytes)
+        cleanup=unlink+len(unlink_bytes)
+        if not reg<unlink<cleanup<handler<continuation<end or continuation not in rows or unlink not in rows:
+            raise LinkFailure('finally_frame_boundaries')
+        if rels.get(unlink+9)!=3 or b.operands[0].imm!=cleanup or prefix(handler-1,1)!=b'\xc3' or handler-1 not in rows:
+            raise LinkFailure('finally_handler_ownership')
+        frames.append(dict(registration=reg,unlink=unlink,cleanup=cleanup,handler=handler,continuation=continuation))
+        allowed.update((reg+8,reg+11,unlink+5))
+    if len(frames)!=profile['frames']:raise LinkFailure('finally_frame_count')
+    for i,outer in enumerate(frames):
+        for inner in frames[i+1:]:
+            if not (outer['registration']<inner['registration']<inner['continuation']<=outer['unlink']
+                    or outer['continuation']<=inner['registration']):
+                raise LinkFailure('finally_crossing_registration')
+    constructor=None
+    if profile['constructor']:
+        if raw.count(CONSTRUCTOR_GUARD)!=1 or raw.count(CONSTRUCTOR_POP)!=1:
+            raise LinkFailure('constructor_envelope_count')
+        opening=at+raw.index(CONSTRUCTOR_GUARD)
+        pop=at+raw.index(CONSTRUCTOR_POP)
+        a,b,branch=rows.get(opening+7),rows.get(pop-5),rows.get(pop-7)
+        if not a or not b or not branch or opening not in rows or pop not in rows:
+            raise LinkFailure('constructor_envelope_instruction_boundary')
+        for ins,target in zip((a,b),helpers):
+            if ins.mnemonic!='call' or ins.operands[0].type!=X86_OP_IMM or ins.operands[0].imm!=target:
+                raise LinkFailure('constructor_runtime_target')
+        if prefix(pop-7,2)!=b'\x74\x0f' or branch.operands[0].imm!=pop+10 or prefix(pop+7,3)!=b'\x83\xc4\x0c':
+            raise LinkFailure('constructor_conditional_cleanup')
+        flag=next((i for i in instructions if i.address+i.size==pop-7),None)
+        grammar={b'\x84\xdb':(b'\x8b\xda',b'\x88\xd3'),bytes.fromhex('807dff00'):(bytes.fromhex('8855ff'),)}
+        if flag is None or bytes(flag.bytes) not in grammar or not any(x in raw[a.address-at+5:pop-at] for x in grammar[bytes(flag.bytes)]):
+            raise LinkFailure('constructor_saved_allocation_flag')
+        if not opening<at+34 or not pop>end-42:
+            raise LinkFailure('constructor_boundary_placement')
+        allowed.add(pop)
+        constructor=dict(allocation_guard=opening,release=pop,helpers=list(helpers),flag=flag.address)
+    actual={(i.address,o.mem.segment) for i in instructions for o in i.operands
+            if o.type==X86_OP_MEM and o.mem.segment}
+    if actual!={(a,X86_REG_FS) for a in allowed}:
+        raise LinkFailure('unowned_segment_access')
+    fields=address_fields(instructions,at,pe)
+    closed_cfg(instructions,at,fields,(runtime,) if frames else ())
+    return raw,dict(profile='scoped_D7_registered_cleanup',entry=at,end=end,upper=upper,frames=frames,
+                    constructor=constructor,instructions=[[i.address-at,i.size] for i in instructions],
+                    fields=[vars(f) for f in fields])
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def encoded(obj):
+    return (json.dumps(obj,indent=2,sort_keys=True)+'\n').encode()
+
+
+def normalize(name):
+    parts=name.lower().split('.')
+    if parts[0].startswith('osw'):parts[0]='gl'+parts[0][3:]
+    return '.'.join('tgl'+part[4:] if part.startswith('tosw') else part for part in parts)
+
+
+def inputs(path):
+    reference=RTL/'inputs-sha256.json'
+    pins=read(reference)
+    for name,digest in pins.items():
+        assert sha((D/name).read_bytes())==digest,name
+    extra=[reference,IDR,META,CAT,Path(__file__).resolve(),path,
+           EXPERIMENTS/'shared-batch-proof-20261118/call_bindings.py']
+    policy=read(path)
+    if policy.get('vcl_storage'):
+        extra.extend((VCL_GLOBALS,VCL_GLOBAL_SOURCE,BUTTON_STATE))
+    if policy.get('vcl_assets'):
+        extra.extend((MODULE_PROOF,GLYPH_RTTI,CONTNRS,LOCALE_SOURCE,LOAD_STR,LOAD_STR.with_name('inputs-sha256.json'),SYSTEM_SOURCE))
+        extra.extend(VCL_PIN_DIR/file for file in (
+            'syslocale.py','multimon_state.py','theme_state.py','native-idr-evidence.map'))
+    if policy.get('gl_aliases'):
+        extra.append(GLYPH_RTTI)
+    if policy.get('vcl_literals'):
+        extra.extend((RECT,DRAG_HOOKS,WIN_CONST))
+    if policy.get('menu_helpers'):
+        extra.extend((MENU_FLAGS,MENU_BIDI,VCL_GLOBALS,VCL_GLOBAL_SOURCE,
+                      EXPERIMENTS/'vcl-property-and-named-methods-20261118/verify.py',
+                      EXPERIMENTS/'network-sockets-20261115/verify.py',
+                      P/'pascal-fast-vcl-129/Menus.pas',P/'pascal-fast-vcl-117/Menus.pas'))
+    if any('dispatch' in row for row in policy['candidates']):
+        if any(row.get('dispatch',{}).get('style')=='dmt' for row in policy['candidates']):
+            extra.append(DISPATCH)
+    if policy.get('tnt_data'):
+        frozen=EXPERIMENTS/'tnt-application-message-20261119/inputs-sha256.json'
+        extra.extend((frozen, EXPERIMENTS/'ui-unicode-20261116c/proof.json'))
+        for name,digest in read(frozen).items():
+            assert sha((D/name).read_bytes())==digest,name
+    if policy.get('menu_data'):
+        extra.extend((LOCALE_SOURCE,RTL/'typed_locale.py',RTL/'native-identities.map',VCL_PIN_DIR/'proof.json',
+                      EXPERIMENTS/'vcl-popup-menu-and-hotkeys-20261120/popup_menu.py',
+                      EXPERIMENTS/'tnt-unicode-registration-20261119/registration.py',
+                      EXPERIMENTS/'ansi-menu-comparison-20261118/strip_hotkey.py'))
+    extra.extend(D/file for file in policy.get('donor_files',[]))
+    return {**pins, **{x.relative_to(D).as_posix():sha(x.read_bytes()) for x in extra}}
+
+
+def compile_sources(home,seed,manifest):
+    cfg=old.settings(manifest)
+    for key in ('source_directory','entry_point','output_image'):
+        cfg[key]=seed[key]
+    for key in ('unit_directories','unit_search_policy'):
+        if key in seed:cfg[key]=seed[key]
+    for key in ('compiler_sha256','compiler_profile','libraries','compiler_support'):
+        expected=seed.get(key)
+        if key=='compiler_profile' and expected is None:continue
+        if isinstance(expected,list):
+            assert all(a['sha256']==b['sha256'] and Path(a['path'])==P/b['path']
+                       for a,b in zip(cfg[key],expected)) and len(cfg[key])==len(expected)
+        else:
+            assert cfg[key]==expected
+    for row in seed['sources']:
+        dest=home/row['path']
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(P/row['path'],dest)
+        assert sha(dest.read_bytes())==row['sha256']
+    started=perf_counter()
+    compile_for_profile=(old.base.carrier_compile.compile_carrier if seed.get('compiler_profile') else compile_pascal)
+    c=compile_for_profile(home,cfg)
+    mp=home/cfg['source_directory']/'build'/Path(cfg['entry_point']).with_suffix('.map')
+    return c,mp.read_text(encoding='latin1'),perf_counter()-started
+
+
+def free_ranges(spec,manifest,ledger,claims,replay):
+    accepted=[tuple(span) for row in ledger['functions']
+              if not replay or spec['receipt'] not in row['proof_sources'] for span in row['ranges']]
+    installed=[(row['va'],row['va']+row['size']) for layer in [manifest['pascal'],*manifest['pascal_layers']]
+               if not replay or layer.get('module')!=spec['module'] for row in layer['functions']]
+    active=[tuple(span) for c in claims if c['status'] in ('active','publishing')
+            for target in c['targets'] for span in target['ranges']]
+    spans=[]
+    for lo,hi in sorted([*accepted,*installed,*active]):
+        if spans and lo<=spans[-1][1]:spans[-1]=(spans[-1][0],max(spans[-1][1],hi))
+        else:spans.append((lo,hi))
+    ends=[hi for _,hi in spans]
+    return lambda a,b:(pos:=bisect_right(ends,a))==len(spans) or b<=spans[pos][0]
+
+
+def source_ownership(path, symbol, source_lines):
+    text=CLEAN.sub(lambda m:'\n'*m[0].count('\n'),(P/path).read_text(encoding='latin1'))
+    implementation=re.search(r'^\s*implementation\b',text,re.I|re.M)
+    if not implementation:raise LinkFailure('source_without_implementation')
+    heads=list(DECL.finditer(text,implementation.end()))
+    want=symbol.partition('.')[2].lower()
+    matched,stack=[],[]
+    for i,head in enumerate(heads):
+        level=len(head[1].expandtabs(4))
+        while stack and level<=stack[-1][0]:stack.pop()
+        parent=stack[-1][1]+'.' if stack and level>0 else ''
+        name=parent+head[2]
+        stack.append((level,name))
+        if name.lower()!=want:continue
+        end=next((h.start() for h in heads[i+1:] if len(h[1].expandtabs(4))<=level),len(text))
+        lo=text.count('\n',0,head.start())+1
+        hi=text.count('\n',0,end)
+        if not source_lines or not all(lo<=line<=hi for line in source_lines):continue
+        body=text[head.end():end]
+        if re.search(r'\b(?:asm|assembler|external|forward)\b',body,re.I):continue
+        if not re.search(r'\bbegin\b',body,re.I):continue
+        if re.search(r'\bbegin\s*(?:(?:Result\s*:=\s*(?:nil|0|False|\x27\x27))\s*;\s*)?end;\s*$',body,re.I):continue
+        boundary=re.search(r'(?im)^\s*(?:var|const|type|label|begin|procedure|function)\b',body)
+        signature=head[0]+(body[:boundary.start()] if boundary else body.split(';',1)[0]+';')
+        matched.append(dict(path=path,lines=[lo,hi],map_lines=sorted(set(source_lines)),
+                            signature=' '.join(signature.split()),nested_parent=parent.rstrip('.')))
+    if len(matched)!=1:raise LinkFailure('unconfirmed_source_map_owner',repr(matched))
+    return matched[0]
+
+
+def identity_inventory(native,catalog):
+    by_name=defaultdict(set)
+    for name,va in MAP_LABEL.findall(IDR.read_text(encoding='latin1')):
+        by_name[name.lower()].add(int(va,16))
+    for row in catalog:
+        for name in row['names']:
+            if '.' in name and not re.search(r'(^|\.)sub_[0-9a-f]+$',name,re.I):
+                by_name[name.lower()].add(row['va'])
+    rtl=read(CAT)
+    assert rtl['input_sha256']==sha(native.__data__)
+    for row in rtl['matches']+rtl['identities']:
+        by_name[row['symbol'].lower()].add(int(row['address'],16))
+    return by_name
+
+
+def parent_identity(pe,table,relocs):
+    cell=old.prior.ptr(pe,table-36)
+    assert relocs.get(table-36)==relocs.get(cell)==3
+    parent=old.scene.class_identity(pe,old.prior.ptr(pe,cell))
+    assert parent
+    name=parent['name'].lower()
+    return 'tgl'+name[4:] if name.startswith('tosw') else name
+
+
+def dispatch_target(pe,table,selector,style,relocs):
+    if style=='vmt':
+        cell=table+selector
+        assert relocs.get(cell)==3
+        return old.prior.ptr(pe,cell)
+    assert style=='dmt'
+    parser=load('_bulk_native_dispatch',DISPATCH)
+    return parser.dmt(pe,table,relocs)[selector]['va']
+
+
+def native_dispatch_owner(native,row,metadata,relocs):
+    evidence=row['dispatch']
+    table=evidence['vmt']
+    meta,=[c for c in metadata['classes'] if c['name']==evidence['class']]
+    assert meta['vmt']==table and meta['size']==evidence['width']
+    identity=old.scene.class_identity(native,table)
+    assert identity and identity['name']==meta['name'] and identity['instance_size']==meta['size']
+    assert relocs.get(table-76)==3 and old.prior.ptr(native,table-76)==table
+    assert dispatch_target(native,table,evidence['slot'],evidence['style'],relocs)==row['va']
+    if evidence['style']=='vmt':
+        if evidence['slot']==-4:
+            assert row['symbol'].lower().endswith('.destroy')
+        else:
+            assert any(q['address']==row['va'] and q['offset']==evidence['slot']
+                       for q in meta['virtual_methods'])
+    assert sha(image_bytes(native,row['va'],row['size']))==evidence['native_sha256']
+    return identity
+
+
+class Boundaries:
+    def __init__(self,c,n,mapped,identities,text):
+        self.images=(c,n)
+        self.named=mapped
+        self.native=identities
+        self.native_aliases=defaultdict(list)
+        self.gl_aliases=False
+        for symbol in list(identities):
+            normalized=normalize(symbol)
+            if normalized!=symbol:self.native_aliases[normalized].append(symbol)
+        self.by_va=defaultdict(list)
+        for symbol,addresses in mapped.items():
+            if len(addresses)==1:self.by_va[next(iter(addresses))].append(symbol)
+        self.imports=tuple(import_thunks(pe) for pe in self.images)
+        self.import_cells=tuple(old.prior.imports(pe) for pe in self.images)
+        self.relocs=tuple(relocation_types(pe) for pe in self.images)
+        self.runtime=runtime_bindings(text,c,n)
+        self.classes=read(META)
+        assert self.classes['input_sha256']==sha(n.__data__)
+        self.metadata={q['vmt']:q for q in self.classes['classes']}
+        self.memo={}
+        self.owners={}
+        self.helpers=None
+        self.map_text=text
+        self.storage={}
+        self.modules={}
+        self.spans=[]
+
+    def vcl_storage(self, entries,index):
+        c,n=self.images
+        names={}
+        for e in entries:names[e['symbol']]=e['address']
+        helper=load('_bulk_storage_global_proof',VCL_GLOBALS)
+        pairs,report=helper.pin(c,n,names,index,old.prior)
+        for a,b in pairs.items():
+            evidence=[item for item in report if item['compiled_va']==a or a in item['compiled_cells']]
+            assert len(evidence)==1
+            self.storage[a,b]=dict(kind='typed_Controls_InitControls_owner',symbol=evidence[0]['symbol'],
+                                  initializer_sha256=evidence[0]['native_initializer_sha256'])
+        self.button_storage(entries)
+
+    def tnt_data(self,entries,index):
+        c,n=self.images
+        directory=EXPERIMENTS/'tnt-application-message-20261119'
+        sys.path.insert(0,str(EXPERIMENTS/'controls-paired-20261119'))
+        helper=load('_bulk_tnt_application_events',directory/'application_message.py')
+        mapped=defaultdict(set)
+        names={}
+        for entry in entries:
+            symbol=entry['symbol']
+            mapped[entry['segment'],symbol.lower()].add(entry['address'])
+            names[symbol]=entry['address']
+        cells,report=helper.TITLE.HINT.GLOBALS.pin(c,n,names,index,helper.v.s)
+        app,=[ca for ca,va in cells.items() if va==0x8FC6AC]
+        self.storage[app,0x8FC6AC]=dict(kind='TApplication allocation owner',report=[
+            row for row in report if row['symbol']=='Forms.Application'])
+        for producer in (helper.TITLE.lifecycle(c,n,mapped,app),
+                         helper.unit_lifecycle(c,n,mapped),
+                         helper.idle_and_message_dispatch(c,n,mapped,index)):
+            for ca,na,witness in producer:
+                self.storage[ca,na]=witness
+
+    def tnt_control_list(self,entries):
+        c,n=self.images
+        frozen=read(EXPERIMENTS/'ui-unicode-20261116c/proof.json')
+        assert sha(n.__data__)==frozen['pins']['binary_sha256']
+        owner,=[r for r in frozen['native_boundaries']
+                if r.get('symbol')=='TntControls.WideControlHelpers'
+                and r['kind']=='named_initializer_owned_component_list']
+        spec=(('compiled_owner','compiled_va','code'),('native_owner','native_va','native'))
+        for pe,(root,field,blob) in zip((c,n),spec):
+            raw=bytes.fromhex(owner[blob])
+            assert image_bytes(pe,owner[root],len(raw))==raw
+            targets=[operand for operand in address_fields(decode(raw,owner[root]),owner[root],pe)
+                     if operand.target==owner[field] and operand.kind=='image_memory']
+            assert len(targets)==1
+            assert relocation_types(pe).get(owner[root]+targets[0].offset)==3
+        for symbol,key in (('tntcontrols.tntcontrols','compiled_owner'),
+                           ('tntcontrols.widecontrolhelpers','compiled_va')):
+            assert {e['address'] for e in entries if e['symbol'].lower()==symbol}=={owner[key]}
+        self.storage[owner['compiled_va'],owner['native_va']]=dict(
+            kind=owner['kind'],symbol=owner['symbol'],compiled_owner=owner['compiled_owner'],
+            native_owner=owner['native_owner'],compiled_sha256=sha(bytes.fromhex(owner['code'])),
+            native_sha256=sha(bytes.fromhex(owner['native'])))
+
+    def indy_position(self,entries):
+        c,n=self.images
+        names={e['symbol']:e['address'] for e in entries}
+        source=(P/'pascal-network-indy-20261115/IdGlobal.pas').read_text(encoding='latin1')
+        assert 'IndyPos: TPosProc = nil;' in source
+        assert all(x in source for x in ('if LeadBytes = [] then begin','IndyPos := SBPos;','IndyPos := AnsiPos;'))
+        assert re.search(r'(?i)TPosProc\s*=\s*function\s*\(.*?\)\s*:\s*Integer',source,re.S)
+        slots=(names['IdGlobal.IndyPos'],0x8F78A8)
+        left,right=names['IdGlobal.SBPos'],0x5B0CC8
+        raw=[image_bytes(pe,at,6) for pe,at in zip(self.images,(left,right))]
+        pos=names['System.@LStrPos']
+        assert self.native['system.@lstrpos']=={0x405A04}
+        patches=prove_body(raw[0],left,c,raw[1],right,n,{pos:0x405A04})
+        assert [i.mnemonic for i in decode(raw[0],left)]==['call','ret']
+        pairs=(names['SysUtils.AnsiPos'],0x411B90)
+        assert self.native['sysutils.ansipos']=={pairs[1]}
+        witnesses=[]
+        for pe,slot,sb,ap,rel in zip(self.images,slots,(left,right),pairs,self.relocs):
+            sec=pe.get_section_by_rva(slot-pe.OPTIONAL_HEADER.ImageBase)
+            assert sec.Characteristics&0x80000000 and image_bytes(pe,slot,4)==bytes(4)
+            raw=b'\x75\x0c\xc7\x05'+slot.to_bytes(4,'little')+sb.to_bytes(4,'little')+b'\xeb\x0a\xb8'+ap.to_bytes(4,'little')+b'\xa3'+slot.to_bytes(4,'little')
+            found=[]
+            for sec in pe.sections:
+                if not sec.Characteristics&0x20000000:continue
+                data=sec.get_data()
+                if data.count(raw)==1:
+                    found.append(pe.OPTIONAL_HEADER.ImageBase+sec.VirtualAddress+data.index(raw))
+            at,=found
+            assert all(rel.get(at+off)==3 for off in (4,8,15,20))
+            assert image_bytes(pe,at-7,2)==b'\xb1\x20' and image_bytes(pe,at-5,1)==b'\xe8'
+            witnesses.append(dict(branch=at,single_byte=sb,multi_byte=ap,evidence=raw.hex()))
+        assert self.native['idglobal.initialization']=={0x5B0D8C} and 0x5B0D8C<witnesses[1]['branch']<0x5B0E20
+        self.storage[slots]=dict(kind='typed_IndyPos_selector_with_both_runtime_writers',
+                                 initializers=witnesses,single_byte_call=patches)
+
+    def menu_data(self,entries,index):
+        c,n=self.images
+        names={e['symbol']:e['address'] for e in entries}
+        source=(P/'pascal-fast-vcl-117/Menus.pas').read_text(encoding='latin1')
+        decl,=re.findall(r"ValidMenuHotkeys:\s*string\s*=\s*'([^']+)'",source)
+        data=decl.encode('ascii')
+        slots=(names['Menus.ValidMenuHotkeys'],0x8F3D64)
+        raw=b'\xff'*4+len(data).to_bytes(4,'little')+data+bytes(1)
+        for pe,slot,rel in zip(self.images,slots,self.relocs):
+            assert rel.get(slot)==3 and ansi_literal(pe,old.prior.ptr(pe,slot))==raw
+            assert pe.get_section_by_rva(slot-pe.OPTIONAL_HEADER.ImageBase).Characteristics&0x80000000
+        self.storage[slots]=dict(kind='initialized_AnsiString_cell',declaration=decl)
+        helper=load('_bulk_menu_popup_list',EXPERIMENTS/'vcl-popup-menu-and-hotkeys-20261120/popup_menu.py')
+        slots=(names['Menus.PopupList'],0x900060)
+        vmts=old.prior.class_identity(c,n,'TPopupList')
+        ctors=(names['System.TObject.Create'],0x404544)
+        assert self.native['system.tobject.create']=={ctors[1]}
+        records=[helper.popup_allocation(pe,slot,vmt,ctor) for pe,slot,vmt,ctor in zip(self.images,slots,vmts,ctors)]
+        self.storage[slots]=dict(kind='typed_TPopupList_initialization',writers=records)
+        locale=load('_bulk_menu_locale_initializer',RTL/'typed_locale.py')
+        spans,evidence=locale.pin(c,n,names,index,old.prior,LOCALE_SOURCE.read_text(encoding='latin1'),
+                                  (RTL/'native-identities.map').read_text(),VCL_PIN_DIR/'proof.json')
+        for row,proof in zip(spans,evidence):
+            cells=[]
+            for pe,value,rel in zip(self.images,(row['rebuilt'],row['native']),self.relocs):
+                hits=[at for at,k in rel.items() if k==3 and
+                      not pe.get_section_by_rva(at-pe.OPTIONAL_HEADER.ImageBase).Characteristics&0x20000000
+                      and old.prior.ptr(pe,at)==value]
+                cell,=hits
+                cells.append(cell)
+            self.storage[tuple(cells)]=dict(kind='typed_locale_reference_cell',initializer=proof)
+        left,right=names['Menus.StripHotkey'],0x485E80
+        strip=load('_bulk_menu_strip_hotkey',EXPERIMENTS/'ansi-menu-comparison-20261118/strip_hotkey.py')
+        report=strip.verify(image_bytes(n,right,150),right,image_bytes(c,left,148),left,
+                            {a:b for a,b in self.storage},self.relocs[1],self.relocs[0])
+        self.storage[left,right]=dict(kind='proved_retained_StripHotkey_ABI',proof=report)
+
+    def menu_helpers(self,entries,index,events,module):
+        c,n=self.images
+        assert sha((P/'pascal-fast-vcl-129/Menus.pas').read_bytes())==sha((P/'pascal-fast-vcl-117/Menus.pas').read_bytes())
+        sys.path.insert(0,str(EXPERIMENTS/'controls-paired-20261119'))
+        symbols=defaultdict(set)
+        names={}
+        for e in entries:
+            symbols[e['segment'],e['symbol'].lower()].add(e['address'])
+            names[e['symbol']]=e['address']
+        pairs=dict(self.runtime)
+        for symbol,values in self.named.items():
+            targets=self.native[symbol]
+            if len(values)==len(targets)==1:
+                pairs.setdefault(next(iter(values)), next(iter(targets)))
+        methods=load('_bulk_menu_flags',MENU_FLAGS)
+        overloads=load('_bulk_menu_bidi',MENU_BIDI)
+        globals_=load('_bulk_menu_app_owners',VCL_GLOBALS)
+        probes=(lambda: methods.bindings(c,n,symbols,self.native,self.map_text,pairs),
+                lambda: overloads.menu_bindings(c,n,self.map_text,symbols,self.native,pairs))
+        for proof in probes:
+            try:
+                for ca,va,evidence in proof():self.storage[ca,va]=evidence
+            except (ValueError,AssertionError,KeyError,StopIteration) as error:
+                timed_receipt(events,'binding_helper_refused',module=module,profile='menu_family',error=str(error))
+        try:
+            known,proof=globals_.pin(c,n,names,index,old.prior)
+            for ca,va in known.items():
+                witness,=[x for x in proof if x['compiled_va']==ca or ca in x['compiled_cells']]
+                self.storage[ca,va]=dict(kind='typed_application_reference_from_initializer',
+                                         sha256=witness['native_initializer_sha256'])
+        except (ValueError,AssertionError,KeyError,StopIteration) as error:
+            timed_receipt(events,'binding_helper_refused',module=module,profile='menu_application',error=str(error))
+
+    def button_storage(self,entries):
+        report=read(BUTTON_STATE)
+        n=self.images[1]
+        sources=(P/'pascal-vcl-142/Buttons.pas').read_text(encoding='latin1')
+        for label,target,source in (('ButtonCount',0x8F3858,'ButtonCount: Integer = 0;'),
+                                    ('GlyphCache',0x8F3854,'GlyphCache: TGlyphCache = nil;')):
+            sym='Buttons.'+label
+            if source not in sources:continue
+            values={q['address'] for q in entries if q['symbol']==sym and q['segment']==2}
+            if len(values)!=1:continue
+            at,=values
+            witness=[x for x in report['bindings'].values() if x.get('symbol')==sym and
+                     x.get('kind')=='Typed VCL initial state and constructor data flow']
+            if len(witness)!=1:continue
+            donor=next(row for row in report['functions'] if any(p['native_target']==target for p in row['patches']))
+            assert sha(image_bytes(n,donor['va'],donor['size']))==donor['native_sha256']
+            for pe,addr in zip(self.images,(at,target)):
+                s=pe.get_section_by_rva(addr-pe.OPTIONAL_HEADER.ImageBase)
+                off=addr-pe.OPTIONAL_HEADER.ImageBase-s.VirtualAddress
+                assert s.Characteristics&0x80000000 and not s.Characteristics&0x20000000 and off+4<=s.Misc_VirtualSize
+                assert off>=s.SizeOfRawData or image_bytes(pe,addr,4)==bytes(4)
+            # Confirm the original writer and the identical source-level access.
+            owner='Buttons.'+('TSpeedButton.Create' if label=='ButtonCount' else 'TButtonGlyph.Create')
+            co,=self.named[owner.lower()]
+            no,=self.native[owner.lower()]
+            offsets=(153,) if label=='ButtonCount' else (91,111)
+            for pe,start,addr,rels in zip(self.images,(co,no),(at,target),self.relocs):
+                for delta in offsets:
+                    assert rels.get(start+delta)==3 and old.prior.ptr(pe,start+delta)==addr
+                prefix=image_bytes(pe,start+offsets[0]-2,2)
+                assert prefix==(b'\xff\x05' if label=='ButtonCount' else b'\x83\x3d')
+            self.storage[at,target]=dict(kind='typed_Buttons_state_and_preserved_writer',symbol=sym,
+                                         donor=donor['va'],native_sha256=donor['native_sha256'])
+
+    def vcl_assets(self,entries,index,events,module):
+        c,n=self.images
+        names={e['symbol']:e['address'] for e in entries}
+        archived_idr=(VCL_PIN_DIR/'native-idr-evidence.map').read_text(encoding='latin1')
+        old_build=P/'pascal-vcl-142'
+        for file,args in (
+            ('syslocale.py',(old.prior,LOCALE_SOURCE.read_text(encoding='latin1'),archived_idr)),
+            ('multimon_state.py',(old.prior,entries,(old_build/'MultiMon.pas').read_text(encoding='latin1'),archived_idr)),
+            ('theme_state.py',(old.prior,entries,(old_build/'UxTheme.pas').read_text(encoding='latin1'),
+                               (old_build/'Themes.pas').read_text(encoding='latin1'),archived_idr)),
+        ):
+            helper=load('_bulk_vcl_'+file.replace('.','_'),VCL_PIN_DIR/file)
+            try:
+                result=helper.pin(c,n,names,index,*args)
+            except (ValueError,AssertionError,KeyError) as error:
+                timed_receipt(events,'binding_helper_refused',module=module,profile=file,error=str(error))
+                continue
+            for a,b in result[0].items():
+                self.storage[a,b]=dict(kind='validated_pinned_VCL_boundary',verifier=file)
+            if len(result)>2:self.spans.extend(result[2])
+        for proof,inputs_for_proof in ((self.hinstance,names),(self.glyph_getter,names),(self.resource_loader,names),
+                                       (self.contnrs_overload,index),(self.winhelp_interface,names)):
+            try:
+                proof(inputs_for_proof)
+            except (ValueError,AssertionError,KeyError,StopIteration) as error:
+                timed_receipt(events,'binding_helper_refused',module=module,profile=proof.__name__,error=str(error))
+
+    def hinstance(self,names):
+        c,n=self.images
+        a,b=names['SysInit.HInstance'],0x8FD668
+        frozen=read(MODULE_PROOF)
+        assert frozen['pins']['binary_sha256']==sha(n.__data__)
+        assert all(q['module']==b for q in frozen['retained_resource_cells'])
+        assert image_bytes(n,0x407DA2,2)==b'\x6a\x00'
+        call,store=decode(image_bytes(n,0x407DA4,10),0x407DA4)
+        assert call.mnemonic=='call' and call.operands[0].imm==0x407CD4
+        assert self.imports[1](0x407CD4)==(b'kernel32.dll',b'GetModuleHandleA')
+        assert store.bytes[0]==0xA3 and self.relocs[1][store.address+1]==3
+        assert old.prior.ptr(n,store.address+1)==b
+        for pe,at in zip(self.images,(a,b)):
+            section=pe.get_section_by_rva(at-pe.OPTIONAL_HEADER.ImageBase)
+            assert section.Name.rstrip(bytes(1))==b'BSS' and section.Characteristics&0x80000000
+        self.modules[a]=b
+        self.storage[a,b]=dict(kind='typed_SysInit_module_handle',native_initializer=store.address)
+
+    def glyph_getter(self,names):
+        c,n=self.images
+        parser=load('_bulk_published_glyph',GLYPH_RTTI)
+        cv,nv=old.prior.class_identity(c,n,'TSpeedButton')
+        props=tuple(parser.properties(pe,vmt)['Glyph'] for pe,vmt in zip(self.images,(cv,nv)))
+        a,b=names['Buttons.TSpeedButton.GetGlyph'],0x4489D4
+        for rel,prop,address in zip(self.relocs,props,(a,b)):
+            assert prop['type']=='TBitmap' and prop['get']==address and rel.get(prop['address']+4)==3
+        ca=image_bytes(c,a,10)
+        na=image_bytes(n,b,10)
+        assert ca==na and decode(ca,a)[-1].mnemonic=='ret'
+        self.storage[a,b]=dict(kind='published_TSpeedButton_Glyph_getter',properties=list(props),sha256=sha(na))
+
+    def resource_loader(self,names):
+        c,n=self.images
+        helper=load('_bulk_original_LoadStr_contract',LOAD_STR)
+        assert 'function LoadResString(ResStringRec: PResStringRec): string;' in SYSTEM_SOURCE.read_text(encoding='latin1')
+        terminals=dict(names)
+        if 'System.LoadStr' not in terminals:
+            terminals['System.LoadStr']=names['System.LoadResString']
+        value,proof=helper.runtime_boundary(n,c,self.map_text,terminals.__getitem__,0x407AE0,
+                                            'System.LoadStr',self.native)
+        self.storage[value,0x407AE0]=proof
+
+    def contnrs_overload(self,index):
+        c,n=self.images
+        symbol='contnrs.tobjectlist.create'
+        target=0x43A634
+        assert target in self.native[symbol]
+        chunks=index['ranges'][str(target)]['chunks']
+        assert chunks==[dict(start=target,end=target+67)]
+        text=CONTNRS.read_text(encoding='latin1')
+        assert 'constructor TObjectList.Create(AOwnsObjects: Boolean);' in text
+        assert 'FOwnsObjects := AOwnsObjects;' in text
+        c_terms,n_terms=self.constructor()
+        raw,ng=old.ctor.constructor_body(n,target,target+67,n_terms)
+        assert ('mov','byte ptr [esi + 0x10], bl') in [(i.mnemonic,i.op_str) for i in decode(raw,target)]
+        bounds=code_symbols(self.map_text,c,'Contnrs',allow_methods=True)
+        inherited,=self.named['system.tobject.create']
+        assert self.native['system.tobject.create']=={0x404544}
+        matches=[]
+        for at in sorted(self.named[symbol]):
+            try:
+                code,cg=old.ctor.constructor_body(c,at,bounds[at]['upper_bound'],c_terms)
+                pairs={inherited:0x404544,**dict(zip(c_terms,n_terms))}
+                patches=prove_body(code,at,c,raw,target,n,pairs)
+            except (ValueError,KeyError,AssertionError):
+                continue
+            link=dict(schema=1,native_va=target,compiled_va=at,size=len(code),compiled_sha256=sha(code),
+                      native_sha256=sha(raw),instruction_sizes=[q.size for q in decode(code,at)],
+                      patches=patches,compiled_finally_handlers=[])
+            assert replay_link(code,at,c,target,link)==raw
+            matches.append((at,link,cg,ng))
+        at,link,cg,ng=next(iter(matches))
+        assert len(matches)==1
+        self.storage[at,target]=dict(kind='exact_compiled_TObjectList_Create_Boolean_overload',
+                                     signature='constructor TObjectList.Create(AOwnsObjects: Boolean);',
+                                     link=link,compiled_graph=cg,native_graph=ng)
+
+    def winhelp_interface(self,names):
+        symbol='WinHelpViewer.HelpViewerIntf'
+        source=(P/'pascal-vcl-142/WinHelpViewer.pas').read_text(encoding='latin1')
+        assert 'HelpViewerIntf: ICustomHelpViewer;' in source and 'HelpViewerIntf := nil;' in source
+        left,right=names[symbol],0x90002C
+        start=names['WinHelpViewer.Finalization']
+        assert self.native['winhelpviewer.finalization']=={0x46EFD4}
+        sites=[]
+        for pe,base,cell,helper,rel in zip(self.images,(start,0x46EFD4),(left,right),
+                                            (names['System.@IntfClear'],0x40761C),self.relocs):
+            for offset in (0x2E,0x42):
+                mov,call=decode(image_bytes(pe,base+offset,10),base+offset)
+                assert mov.bytes[0]==0xB8 and mov.operands[1].imm==cell and rel.get(mov.address+1)==3
+                assert call.mnemonic=='call' and call.operands[0].imm==helper
+            sites.append([base+0x2e,base+0x42])
+        self.storage[left,right]=dict(kind='typed_WinHelpViewer_interface_finalization',sites=sites)
+
+    def frozen_donors(self, paths, needed, ledger):
+        c,n=self.images
+        by_va={r['va']:r for r in ledger['functions']}
+        native_digest=sha(n.__data__)
+        for name in paths:
+            path=D/name
+            report=read(path)
+            if report.get('pins',{}).get('binary_sha256')!=native_digest:continue
+            receipt=path.relative_to(ROOT).as_posix()
+            for row in report.get('functions',[]):
+                if row.get('status')!='full_pascal_exact':continue
+                relevant={ (p['compiled_target'],p['native_target']) for p in row.get('patches',[])
+                           if p.get('evidence')=='pinned_symbol_binding' and (p['compiled_target'],p['native_target']) in needed}
+                if (entry:=(row.get('compiled_va'),row.get('va'))) in needed:
+                    relevant.add(entry)
+                if not relevant:continue
+                va,at,size=row['va'],row['compiled_va'],row['size']
+                if receipt not in by_va.get(va,{}).get('proof_sources',[]):continue
+                if not isinstance(row.get('native_sha256'),str) or not isinstance(row.get('compiled_sha256'),str):continue
+                try:
+                    code=image_bytes(c,at,size)
+                    raw=image_bytes(n,va,size)
+                    if sha(code)!=row['compiled_sha256'] or sha(raw)!=row['native_sha256']:continue
+                    keys=('compiled_va','size','compiled_sha256','native_sha256','instruction_sizes',
+                          'patches','compiled_finally_handlers','cfg_profile')
+                    link=dict(schema=1,native_va=va,**{k:row[k] for k in keys if k in row})
+                    if link.get('cfg_profile'):continue
+                    assert replay_link(code,at,c,va,link)==raw
+                except (ValueError,KeyError,AssertionError):
+                    continue
+                for pair in sorted(relevant):
+                    self.storage.setdefault(pair,dict(kind='replayed_frozen_source_witness',report=receipt,
+                        caller=va,compiled_caller=at,native_sha256=row['native_sha256'],compiled_sha256=row['compiled_sha256']))
+
+    def rect_contract(self):
+        c,n=self.images
+        document=read(RECT)
+        term,= [q for q in document['functions'] if q['va']==0x4236A8]
+        assert term['map_symbol']=='Classes.Rect' and term['status']=='full_pascal_exact'
+        va,size=term['va'],term['size']
+        at,=self.named['classes.rect']
+        raw=image_bytes(n,va,size)
+        code=image_bytes(c,at,size)
+        assert sha(raw)==term['native_sha256']
+        dependency,=self.named['types.rect']
+        assert self.native['types.rect']=={0x407E40}
+        patches=prove_body(code,at,c,raw,va,n,{dependency:0x407E40})
+        assert {p['native_target'] for p in patches}=={0x407E40}
+        self.storage[at,va]=dict(kind='complete_original_Rect_body',size=size,sha256=sha(raw))
+
+    def keyboard_layout_literals(self):
+        source=(P/'pascal-vcl-142/Forms.pas').read_text(encoding='latin1')
+        text=(('KbLayoutRegkeyFmt',r'System\CurrentControlSet\Control\Keyboard Layouts\%.8x'),
+              ('KbLayoutRegSubkey','layout text'))
+        ca,=self.named['forms.tscreen.getimes']
+        na,=self.native['forms.tscreen.getimes']
+        for (sym,value),off in zip(text,(169,240)):
+            assert "  "+sym+" = '"+value+"';" in source
+            pair=[]
+            for pe,start,rel in zip(self.images,(ca,na),self.relocs):
+                assert rel.get(start+off)==3
+                target=old.prior.ptr(pe,start+off)
+                data=value.encode('ascii')+bytes(1)
+                assert image_bytes(pe,target,len(data))==data
+                assert not pe.get_section_by_rva(target-pe.OPTIONAL_HEADER.ImageBase).Characteristics&0x80000000
+                assert not any(k in rel for k in range(target,target+len(data)))
+                pair.append(target)
+            self.storage[tuple(pair)]=dict(kind='full_declared_PChar_literal',symbol=sym,contents=value)
+
+    def arrow_key_words(self):
+        source=(P/'pascal-vcl-142/Mask.pas').read_text(encoding='latin1')
+        win=WIN_CONST.read_text(encoding='latin1')
+        assert 'ArrowKey: array[Boolean] of Word = (VK_LEFT, VK_RIGHT);' in source
+        assert re.search(r'\bVK_LEFT\s*=\s*(?:\$25|37)\s*;',win)
+        assert re.search(r'\bVK_RIGHT\s*=\s*(?:\$27|39)\s*;',win)
+        ca,=self.named['mask.tcustommaskedit.setcursor']
+        na,=self.native['mask.tcustommaskedit.setcursor']
+        offsets=(300,369,414)
+        addresses=[]
+        for pe,start,rel in zip(self.images,(ca,na),self.relocs):
+            data=old.prior.ptr(pe,start+offsets[0])
+            assert image_bytes(pe,data,4)==bytes.fromhex('25002700')
+            assert [old.prior.ptr(pe,start+k) for k in offsets]==[data]*3
+            assert all(rel.get(start+k)==3 for k in offsets)
+            assert not any(k in rel for k in range(data,data+4))
+            mentions=[r for r,kind in rel.items() if kind==3 and old.prior.ptr(pe,r)==data]
+            assert mentions==[start+k for k in offsets]
+            fields=address_fields(decode(image_bytes(pe,start,621),start),start,pe)
+            uses=[f for f in fields if f.target==data]
+            assert [f.offset for f in uses]==list(offsets)
+            for f in uses:
+                operand=f.offset+start
+                assert f.kind=='image_memory'
+                ins,=decode(image_bytes(pe,operand-4,8),operand-4)
+                assert ins.mnemonic=='movzx' and ins.operands[1].type==X86_OP_MEM and ins.operands[1].size==2
+                assert image_bytes(pe,operand-4,4)==bytes.fromhex('0fb70445')
+            addresses.append(data)
+        self.storage[tuple(addresses)]=dict(kind='bounded_static_VK_key_table',signature='array[Boolean] of Word',
+                                            values=[0x25,0x27],call_sites=list(offsets))
+
+    def drag_save_slot(self):
+        c,n=self.images
+        source=(P/'pascal-vcl-142/Controls.pas').read_text(encoding='latin1')
+        assert 'DragSave: TDragObject;' in source
+        document=read(DRAG_HOOKS)
+        cv,nv=old.prior.class_identity(c,n,'TDragObject')
+        addresses=[]
+        for i,(pe,table,rels) in enumerate(zip(self.images,(cv,nv),self.relocs)):
+            vars_found=[]
+            for method,off in (('BeforeDestruction',-24),('AfterConstruction',-28)):
+                start=old.prior.ptr(pe,table+off)
+                assert rels.get(table+off)==3
+                row,=[r for r in document['functions'] if r['name']=='TDragObject.'+method]
+                if i:
+                    assert start==row['va'] and sha(image_bytes(pe,start,13))==row['native_sha256']
+                else:
+                    assert self.named['controls.tdragobject.'+method.lower()]=={start}
+                assert image_bytes(pe,start+5,3)==b'\x33\xc0\xa3' and rels.get(start+8)==3
+                vars_found.append(old.prior.ptr(pe,start+8))
+            assert len(set(vars_found))==1
+            addresses.append(vars_found[0])
+        assert addresses[1]==document['drag_save']['native']
+        self.storage[tuple(addresses)]=dict(kind='typed_drag_save_slot_from_two_verified_VMT_hooks',
+                                            writer_slots=[-24,-28])
+
+    def type_pair(self, compiled_class, native_class, native_unit):
+        key=(compiled_class.lower(),native_class.lower(),native_unit.lower())
+        if key in self.owners:return self.owners[key]
+        result=None
+        cc,nn,nu=key
+        classes=[r for r in self.metadata.values() if r['name'].lower()==nn and
+                 (r.get('unit') or nu).lower()==nu]
+        if len(classes)==1:
+            actual=classes[0]
+            c,n=self.images
+            name=re.search(r'\b'+re.escape(compiled_class)+r'\b',self.map_text,re.I)
+            if name:
+                vals=old.prior.base.meta.vmts(c,name[0])
+                vmt=actual['vmt']
+                if len(vals)==1:
+                    cv=vals[0]
+                    compiled=old.scene.class_identity(c,cv)
+                    original=old.scene.class_identity(n,vmt)
+                    if original and compiled and original['name']==actual['name'] and original['instance_size']==actual['size']:
+                        def parent(pe,table):
+                            cell=old.prior.ptr(pe,table-36)
+                            return old.scene.class_identity(pe,old.prior.ptr(pe,cell)) if cell else None
+                        cparent,nparent=parent(c,cv),parent(n,vmt)
+                        def canon(p):
+                            name=p['name'].lower()
+                            return 'tgl'+name[4:] if name.startswith('tosw') else name
+                        if cparent and nparent and canon(cparent)==canon(nparent):
+                            result=dict(compiled=compiled,native=original,compiled_parent=cparent['name'],
+                                        native_parent=nparent['name'],metadata=actual)
+        self.owners[key]=result
+        return result
+
+    def owner_pair(self,row,at):
+        if (witness:=row.get('dispatch')):
+            c,n=self.images
+            r,s=self.relocs
+            original=native_dispatch_owner(n,row,self.classes,s)
+            name=witness['class']
+            unit,decl,_=row['symbol'].split('.')
+            assert name.lower()==decl.lower()
+            cv,=old.prior.base.meta.vmts(c,name)
+            compiled=old.scene.class_identity(c,cv)
+            assert compiled and compiled['name']==name
+            assert compiled['instance_size']==original['instance_size']
+            assert r.get(cv-76)==3 and old.prior.ptr(c,cv-76)==cv
+            assert parent_identity(c,cv,r)==parent_identity(n,witness['vmt'],s)
+            assert dispatch_target(c,cv,witness['slot'],witness['style'],r)==at
+            return dict(kind='paired_Delphi_dispatch_owner',compiled=compiled,native=original,
+                        slot=witness['slot'],style=witness['style'])
+        ns=row['native_name'].lower()
+        cs=row['symbol'].lower()
+        if ns==cs:return dict(kind='independent_native_name')
+        cparts,nparts=row['symbol'].split('.'),row['native_name'].split('.')
+        if len(cparts)!=3 or len(nparts)!=3 or normalize(ns)!=cs:return None
+        pair=self.type_pair(cparts[1],nparts[1],nparts[0])
+        if not pair:return None
+        cv,nv=pair['compiled']['vmt'],pair['native']['vmt']
+        meta=pair['metadata']
+        basic={k:v for k,v in pair.items() if k!='metadata'}
+        c,n=self.images
+        offs=[item['offset'] for item in meta['virtual_methods'] if item['address']==row['va']]
+        if cparts[2].lower()=='destroy':offs.append(-4)
+        for off in offs:
+            if (self.relocs[0].get(cv+off)==self.relocs[1].get(nv+off)==3 and
+                old.prior.ptr(c,cv+off)==at and old.prior.ptr(n,nv+off)==row['va']):
+                return dict(basic,kind='paired_native_and_source_dispatch_slot',slot=off)
+        props=[p for p in (meta.get('properties') or []) if any(
+            (p.get(k) or {}).get('kind')=='Static' and p[k]['value']==row['va'] for k in ('get','set'))]
+        if props:
+            try:
+                parser=load('_bulk_GLScene_published_owner',GLYPH_RTTI)
+                cpp=parser.properties(c,cv)
+                npp=parser.properties(n,nv)
+                for prop in props:
+                    name=prop['name']
+                    for role,delta in (('get',4),('set',8)):
+                        if prop[role]!={'kind':'Static','value':row['va']}:continue
+                        if name not in cpp or name not in npp:continue
+                        cp,np=cpp[name],npp[name]
+                        if cp['kind']!=np['kind']:continue
+                        a,b=cp['type'],np['type']
+                        if a.lower()!=b.lower() and a.lower().replace('tgl','tosw',1)!=b.lower():continue
+                        ca,na=cp['address']+delta,np['address']+delta
+                        if (self.relocs[0].get(ca)==self.relocs[1].get(na)==3 and
+                            old.prior.ptr(c,ca)==at and old.prior.ptr(n,na)==row['va']):
+                            return dict(basic,kind='paired_published_property_accessor',role=role,property=name,type=[a,b])
+            except (ValueError,KeyError,AssertionError):pass
+        if pair['compiled']['instance_size']==meta['size']:
+            return dict(basic,kind='independent_native_name_and_paired_class_extent')
+        return None
+
+    def named_alias(self,a,b):
+        matches=[]
+        for cs in self.by_va[a]:
+            observed=[name for name in self.native_aliases.get(cs,[]) if self.native[name]=={b}]
+            for ns in observed:
+                row=dict(symbol=cs,native_name=ns,va=b)
+                owner=self.owner_pair(row,a)
+                if owner:matches.append(owner)
+        return matches[0] if len(matches)==1 else None
+
+    def constructor(self):
+        if self.helpers is None:
+            c,n=self.images
+            pairs=old.ctor.runtime_pairs(self.map_text,c,n,D)
+            self.helpers=tuple(zip(*(pairs['System.'+name] for name in ('@ClassCreate','@AfterConstruction'))))
+            self.runtime.update(zip(*self.helpers))
+        return self.helpers
+
+    def class_pair(self,a,b):
+        if self.relocs[0].get(a)!=3 or self.relocs[1].get(b)!=3:return None
+        try:
+            cv,nv=[old.prior.ptr(pe,at) for pe,at in zip(self.images,(a,b))]
+            cc,nc=[old.scene.class_identity(pe,at) for pe,at in zip(self.images,(cv,nv))]
+        except (ValueError,TypeError):return None
+        if not cc or not nc or nv not in self.metadata:return None
+        name=cc['name']
+        expected=(name,name.replace('TGL','TOSW',1)) if name.startswith('TGL') else (name,)
+        if nc['name'] not in expected or cc['instance_size']!=nc['instance_size']:return None
+        if self.metadata[nv]['name']!=nc['name'] or self.metadata[nv]['size']!=nc['instance_size']:return None
+        return dict(kind='relocated_typed_class_cell',compiled=cc,native=nc)
+
+    def evidence(self, left,right,proved):
+        a,b=left.target,right.target
+        if proved.get(a)==b:return dict(kind='complete_proved_body')
+        key=(a,b,left.kind)
+        if key in self.memo:return self.memo[key]
+        result=None
+        if self.runtime.get(a)==b:result=dict(kind='pinned_Delphi_runtime')
+        elif (a,b) in self.storage:result=self.storage[a,b]
+        elif left.relative or left.kind=='image_immediate' and self.by_va[a]:
+            terms=[name for name in self.by_va[a] if self.native[name]=={b}]
+            if terms:result=dict(kind='unique_named_MAP_and_native_identity',symbols=terms)
+            elif self.gl_aliases and (owner:=self.named_alias(a,b)):
+                result=dict(kind='paired_GLScene_alias_terminal',owner=owner)
+            else:
+                ca,na=[hook(at) for hook,at in zip(self.imports,(a,b))]
+                if ca is not None and ca==na:
+                    result=dict(kind='matched_relocated_import',name=[part.decode('ascii') for part in ca])
+        elif left.kind=='image_memory' and a in self.import_cells[0] and self.import_cells[0][a]==self.import_cells[1].get(b):
+            result=dict(kind='same_import_address_table_entry',identity=list(self.import_cells[0][a]))
+        else:
+            result=self.class_pair(a,b)
+            if result is None and self.modules and left.kind=='image_memory' and left.read_width==4:
+                if self.relocs[0].get(a)==3 and self.relocs[1].get(b)==3:
+                    try:
+                        x,y=[resource_string_identity(pe,old.prior.ptr(pe,at))
+                             for pe,at in zip(self.images,(a,b))]
+                    except ValueError:
+                        x=y=None
+                    if x and y and self.modules.get(x[0])==y[0] and x[1]==y[1]:
+                        result=dict(kind='resource_cell_and_module',texts={str(k):v for k,v in x[1].items()},
+                                    compiled_module=x[0],native_module=y[0])
+        self.memo[key]=result
+        return result
+
+
+def variant(native,compiled,index,row,at,bounds,lines,boundaries,proven):
+    va,size=row['va'],row['size']
+    native_owner=boundaries.owner_pair(row,at)
+    if not native_owner:raise LinkFailure('unconfirmed_native_alias_owner')
+    profile=row.get('scoped_cleanup')
+    if profile:
+        c_terms,n_terms=boundaries.constructor() if profile['constructor'] else ((),())
+        code,cgraph=scoped_body(compiled,at,bounds[at]['upper_bound'],profile,boundaries.finally_at,c_terms)
+        raw,ngraph=scoped_body(native,va,row['native_upper'],profile,FINALLY,n_terms)
+    else:
+        try:
+            code,cgraph=old.prior.managed.bounded(compiled,at,bounds[at]['upper_bound'],boundaries.finally_at)
+            raw,ngraph=old.prior.managed.bounded(native,va,va+size,FINALLY)
+        except LinkFailure:
+            if not row['symbol'].lower().endswith('.create'):raise
+            c_terms,n_terms=boundaries.constructor()
+            code,cgraph=old.ctor.constructor_body(compiled,at,bounds[at]['upper_bound'],c_terms)
+            raw,ngraph=old.ctor.constructor_body(native,va,va+size,n_terms)
+    if len(raw)!=size or len(code)!=size:
+        raise LinkFailure('body_size_differs',f'{len(code)} vs {len(raw)} expected {size}')
+    cg,ng=decode(code,at),decode(raw,va)
+    if [i.size for i in cg]!=[i.size for i in ng]:raise LinkFailure('instruction_boundaries_differ')
+    cf,nf=address_fields(cg,at,compiled),address_fields(ng,va,native)
+    if len(cf)!=len(nf):raise LinkFailure('address_operand_layout_differs')
+    actual_lines=[line for pc,line in lines if at<=pc<at+len(code)]
+    owner=source_ownership(row['source'],row['symbol'],actual_lines)
+    bindings=dict(boundaries.modules)
+    evidence={}
+    for l,r in zip(cf,nf):
+        if at<=l.target<at+size:continue
+        witness=boundaries.evidence(l,r,proven)
+        if witness:
+            assert bindings.get(l.target,r.target)==r.target
+            bindings[l.target]=r.target
+            evidence[l.target]=witness
+    patches=prove_body(code,at,compiled,raw,va,native,bindings,spans=boundaries.spans,finally_handlers=(FINALLY,))
+    link=dict(schema=1,native_va=va,compiled_va=at,size=size,compiled_sha256=sha(code),native_sha256=sha(raw),
+              instruction_sizes=[i.size for i in cg],patches=patches,
+              compiled_finally_handlers=[boundaries.finally_at] if cgraph.get('frames') else [])
+    assert replay_link(code,at,compiled,va,link)==raw
+    chunks=index['ranges'].get(str(va),{}).get('chunks',[])
+    assert chunks or row.get('dispatch')
+    indexed=sum(q['end']-q['start'] for q in chunks)
+    assert 0<=indexed<=size
+    return dict(**link,va=va,name=row['symbol'].partition('.')[2],symbol=row['symbol'],
+                code=code.hex(),native=raw.hex(),graph=cgraph,native_graph=ngraph,source=owner,
+                native_name=row['native_name'],native_owner=native_owner,native_chunks=chunks,indexed_bytes=indexed,
+                outside_index_bytes=size-indexed,
+                bindings={str(k):v for k,v in evidence.items()},status='full_pascal_exact')
+
+
+def timed_receipt(path,event,**data):
+    if path:
+        with Path(path).open('a',encoding='utf-8') as stream:
+            stream.write(json.dumps(dict(time=datetime.now().astimezone().isoformat(),event=event,**data))+'\n')
+
+
+def run(module,args):
+    directory=EXPERIMENTS/module
+    source_plan=Path(args.plan) if args.plan else directory/'selection.json'
+    spec=read(source_plan)
+    native,index,manifest,pins=old.base.p.inputs()
+    ledger=read(ROOT/'recovery/accepted.json')
+    catalog=read(D/'reference/native_index_v2.json')['rows']
+    claims=read(Path(args.claims))['claims'] if args.claims else []
+    seed,=[s for s in manifest['pascal_layers'] if s.get('module')==spec['carrier']]
+    can_install=free_ranges(spec,manifest,ledger,claims,replay=not args.plan)
+    identities=identity_inventory(native,catalog)
+    catalog_va={row['va']:row for row in catalog}
+    frozen=[(int(va),c['start'],c['end']) for va,entry in index['ranges'].items() for c in entry['chunks']]
+    native_meta=None
+    if any('dispatch' in r for r in spec['candidates']):
+        native_meta=read(META)
+        assert native_meta['input_sha256']==sha(native.__data__)
+        native_reloc=relocation_types(native)
+        native_entries={m['address'] for c in native_meta['classes']
+                        for m in c['virtual_methods']+c['dynamic_methods']}
+        native_entries.update(old.prior.ptr(native,c['vmt']-4) for c in native_meta['classes']
+                              if native_reloc.get(c['vmt']-4)==3)
+    cases=[]
+    for row in spec['candidates']:
+        e=row['va']+row['size']
+        if not can_install(row['va'],e):continue
+        owner=index['ranges'].get(str(row['va']),{}).get('chunks',[])
+        if row.get('dispatch'):
+            try:
+                native_dispatch_owner(native,row,native_meta,native_reloc)
+                assert not any(row['va']<x<e for x in native_entries)
+                assert not any(other!=row['va'] and row['va']<hi and lo<e for other,lo,hi in frozen)
+                assert not any(row['va']<q['va']<e and (q['names'] or q['ranges']) for q in catalog)
+                assert all(row['va']<=q['start'] and q['end']<=e for q in owner)
+            except (ValueError,AssertionError,KeyError) as error:
+                if not args.plan:raise
+                timed_receipt(args.events,'rejected_owner',module=module,va=row['va'],symbol=row['symbol'],error=repr(error))
+                continue
+        elif row.get('scoped_cleanup'):
+            if not owner or any(q['start']<row['va'] or q['end']>e for q in owner):continue
+            if row['native_upper'] not in catalog_va or e>row['native_upper']:continue
+            if any(row['va']<q['va']<e and (q['names'] or q['ranges']) for q in catalog):continue
+            if any(other!=row['va'] and row['va']<hi and lo<e for other,lo,hi in frozen):continue
+        elif owner!=[dict(start=row['va'],end=e)]:continue
+        native_name=row['native_name'].lower()
+        if not row.get('dispatch'):
+            if identities[native_name]!={row['va']}:continue
+            if row['symbol'].lower()!=normalize(native_name):continue
+            if row['symbol'].lower()!=native_name and len(native_name.split('.'))!=3:continue
+        if row['source'] not in {r['path'] for r in seed['sources']}:continue
+        cases.append(row)
+    assert cases,'No free, independently named source candidates'
+    timed_receipt(args.events,'compilation_started',module=module,eligible=len(cases))
+    if args.resume_archive:
+        assert args.plan and not directory.exists()
+        home=Path(args.resume_archive).resolve()
+        assert home.parent==ROOT/'.local' and home.name.startswith('bk-')
+        for source in seed['sources']:
+            assert sha((home/source['path']).read_bytes())==source['sha256']
+        artifacts=home/seed['source_directory']/'build'
+        pe_bytes=(artifacts/seed['output_image']).read_bytes()
+        map_bytes=(artifacts/Path(seed['entry_point']).with_suffix('.map')).read_bytes()
+        compiled,text,seconds=load_pe(pe_bytes),map_bytes.decode('latin1'),0
+        timed_receipt(args.events,'reused_fresh_archive',module=module,archive=str(home),
+                      dll_sha256=sha(pe_bytes),map_sha256=sha(map_bytes))
+    else:
+        home=ROOT/'.local'/('bk-'+uuid4().hex[:7])
+        compiled,text,seconds=compile_sources(home,seed,manifest)
+        timed_receipt(args.events,'compilation',module=module,seconds=seconds,archive=str(home))
+    started=perf_counter()
+    entries=map_entries(text,compiled)
+    mapped=defaultdict(set)
+    symbols={}
+    for row in entries:
+        if row['segment']==1:
+            symbol=row['symbol']
+            mapped[symbol.lower()].add(row['address'])
+            symbols[row['address'],symbol.lower()]=symbol
+    boundaries=Boundaries(compiled,native,mapped,identities,text)
+    boundaries.gl_aliases=bool(spec.get('gl_aliases'))
+    boundaries.finally_at,=mapped['system.@handlefinally']
+    assert boundaries.runtime.get(boundaries.finally_at,FINALLY)==FINALLY
+    if spec.get('vcl_storage'):
+        boundaries.vcl_storage(entries,index)
+    if spec.get('vcl_assets'):
+        boundaries.vcl_assets(entries,index,args.events,module)
+    if spec.get('menu_helpers'):
+        boundaries.menu_helpers(entries,index,args.events,module)
+    for option,method,parameters in (
+        ('tnt_data',boundaries.tnt_data,(entries,index)),
+        ('tnt_data',boundaries.tnt_control_list,(entries,)),
+        ('indy_position',boundaries.indy_position,(entries,)),
+        ('menu_data',boundaries.menu_data,(entries,index)),
+    ):
+        if spec.get(option):
+            try:
+                method(*parameters)
+            except (AssertionError,ValueError,KeyError,StopIteration) as error:
+                timed_receipt(args.events,'binding_helper_refused',module=module,profile=option,error=repr(error))
+    if spec.get('vcl_literals'):
+        for helper in (boundaries.rect_contract,boundaries.keyboard_layout_literals,
+                       boundaries.arrow_key_words,boundaries.drag_save_slot):
+            try:
+                helper()
+            except (ValueError,AssertionError,KeyError,StopIteration) as error:
+                timed_receipt(args.events,'binding_helper_refused',module=module,profile=helper.__name__,error=str(error))
+    if spec.get('donor_files'):
+        needed=set()
+        for row in cases:
+            va,size=row['va'],row['size']
+            for at in mapped[row['symbol'].lower()]:
+                try:
+                    left=address_fields(decode(image_bytes(compiled,at,size),at),at,compiled)
+                    right=address_fields(decode(image_bytes(native,va,size),va),va,native)
+                    needed.update((x.target,y.target) for x,y in zip(left,right) if x.offset==y.offset and
+                                  not va<=y.target<va+size)
+                except ValueError:continue
+        boundaries.frozen_donors(spec['donor_files'],needed,ledger)
+    tables={}
+    lines={}
+    accepted=[]
+    proven={}
+    failed=[]
+    for row in cases:
+        va,size,raw_symbol=row['va'],row['size'],row['symbol'].lower()
+        unit=raw_symbol.split('.',1)[0]
+        tries=[]
+        successes=[]
+        try:
+            if unit not in tables:
+                tables[unit]=code_symbols(text,compiled,unit,allow_methods=True)
+                lines[unit]=old.scene.line_table(text,compiled,unit)
+            ats=sorted(mapped[raw_symbol])
+            if not ats:raise LinkFailure('ambiguous_symbol_missing')
+            if len(ats)>8:raise LinkFailure('ambiguous_symbol_count')
+            for at in ats:
+                if at not in tables[unit] or (row.get('ordinal') is not None and ats.index(at)!=row['ordinal']):continue
+                candidate=dict(row,symbol=symbols[at,raw_symbol])
+                try:
+                    proof=variant(native,compiled,index,candidate,at,tables[unit],lines[unit],boundaries,proven)
+                    successes.append((at,ats.index(at),proof))
+                except (ValueError,KeyError,AssertionError) as error:
+                    tries.append(str(error) or type(error).__name__)
+            if len(successes)!=1:
+                raise LinkFailure('ambiguous_symbol' if len(successes)>1 else 'no_link', ' | '.join(tries))
+        except (ValueError,KeyError,AssertionError) as error:
+            reason=str(error) or type(error).__name__
+            failed.append(dict(va=va,size=size,symbol=raw_symbol,error=reason))
+            timed_receipt(args.events,'candidate',module=module,va=va,size=size,symbol=raw_symbol,error=reason)
+            continue
+        at,ordinal,proof=successes[0]
+        assert proven.get(at,va)==va
+        proven[at]=va
+        accepted.append((dict(row,ordinal=ordinal),proof))
+        timed_receipt(args.events,'candidate',module=module,va=va,size=size,symbol=raw_symbol,proved=True)
+        print(f'PROVED {va:08X} {size:5d} {proof["symbol"]}',flush=True)
+    elapsed=perf_counter()-started
+    stats=dict(module=module,eligible=len(cases),proved_bodies=len(accepted),proved_bytes=sum(r['size'] for _,r in accepted),
+               compile_seconds=seconds,proof_seconds=elapsed,failures=failed)
+    timed_receipt(args.events,'proofs',**stats)
+    print(json.dumps(dict(stats,failures=len(failed))),flush=True)
+    if not accepted:
+        if not args.plan:raise ValueError('Frozen proofs no longer pass')
+        return
+    selection=dict(spec,candidates=[r for r,_ in accepted])
+    rows=[r for _,r in accepted]
+    layer=dict(seed,module=module,origin='recovered_pascal',claim='Full exact independent Delphi Pascal body proofs.',functions=[])
+    for row in rows:
+        va=row['va']
+        link={k:row[k] for k in ('schema','native_va','compiled_va','size','compiled_sha256','native_sha256',
+                                 'instruction_sizes','patches','compiled_finally_handlers')}
+        item=dict(name=row['name'],unit=row['symbol'].split('.')[0],va=va,size=row['size'],
+                  indexed_bytes=row['indexed_bytes'],file_offset=native.get_offset_from_rva(va-manifest['image_base']),
+                  baseline_sha256=row['native_sha256'],instructions=len(row['instruction_sizes']),link_proof=link)
+        if len(mapped[row['symbol'].lower()])==1:item['map_symbol']=row['symbol']
+        layer['functions'].append(item)
+    doc=dict(module=module,functions=rows,accepted_count=len(rows),full_native_bytes=stats['proved_bytes'],
+             indexed_bytes=sum(r['indexed_bytes'] for r in rows),
+             outside_index_bytes=sum(r['outside_index_bytes'] for r in rows),
+             sources={r['path']:r['sha256'] for r in seed['sources']},
+             pins={k:v for k,v in pins.items() if k!='manifest_sha256'},
+             source_edit_tested=False,runtime_tested=False)
+    if args.plan and args.proof_only:
+        target=Path(args.proof_only).resolve()
+        assert target.parent.is_relative_to(ROOT/'.local')
+        target.write_bytes(encoded(dict(selection=selection,layer=layer,proof=doc)))
+        return
+    if args.plan:
+        assert not directory.exists()
+        directory.mkdir()
+        if Path(__file__).resolve().parent!=directory:
+            (directory/'verify.py').write_bytes(VERIFIER)
+        (directory/'selection.json').write_bytes(encoded(selection))
+        installed_plan=directory/'selection.json'
+        # The proof stores stable checksums of the final installed inputs.
+        inventory=inputs_after_install(directory/'verify.py',installed_plan)
+        (directory/'inputs-sha256.json').write_bytes(encoded(inventory))
+        (directory/'proof.json').write_bytes(encoded(doc))
+        (directory/'README.md').write_text(
+            '# Fresh Delphi Pascal bodies\n\n'
+            f'The {seed["source_directory"]} carrier proves {len(rows)} original bodies covering {stats["proved_bytes"]} unique bytes. '
+            'Each proof records the exact source declaration, detailed MAP, complete CFG, relocation witnesses and native replay. '
+            'Retained routines and class cells remain original dependencies.\n\n'
+            'Run verify.py with the recovery interpreter. For an edit, use the source paths in proof.json, rebuild the recovered EXE, '
+            'then exercise the owning unit through the application. Source-edit and runtime stages are pending.\n',encoding='utf-8',newline='\n')
+        existing=[s for s in manifest['pascal_layers'] if s.get('module')==module]
+        assert not existing
+        manifest['pascal_layers'].append(layer)
+        (P/'project.json').write_bytes(encoded(manifest))
+    else:
+        assert selection==spec
+        assert read(directory/'inputs-sha256.json')==inputs(source_plan)
+        assert encoded(doc)==(directory/'proof.json').read_bytes()
+        assert [s for s in manifest['pascal_layers'] if s.get('module')==module]==[layer]
+
+
+def inputs_after_install(verifier, selection):
+    inventory=inputs(selection)
+    if Path(__file__).resolve()!=verifier.resolve():
+        inventory.pop(Path(__file__).resolve().relative_to(D).as_posix(),None)
+        inventory[verifier.relative_to(D).as_posix()]=sha(verifier.read_bytes())
+    return inventory
+
+
+if __name__=='__main__':
+    if sys.flags.optimize:raise RuntimeError('Proofs require Python assertions')
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--module',default=HERE.name)
+    parser.add_argument('--plan')
+    parser.add_argument('--claims')
+    parser.add_argument('--events')
+    parser.add_argument('--resume-archive')
+    parser.add_argument('--proof-only')
+    args=parser.parse_args()
+    run(args.module,args)

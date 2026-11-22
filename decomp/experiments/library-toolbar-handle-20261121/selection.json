@@ -1,0 +1,42 @@
+{
+  "candidates": [
+    {
+      "carrier": "official-vcl-142",
+      "declarations": [
+        [
+          16963,
+          16997,
+          "procedure TToolBar.RepositionButton(Index: Integer);"
+        ]
+      ],
+      "map_available": true,
+      "map_present": false,
+      "native_name": "ComCtrls.TToolBar.RepositionButton",
+      "native_upper": 4567404,
+      "next": 4567404,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 305
+      },
+      "size": 305,
+      "source": "pascal-library-vcl-frame-profile-20261121/ComCtrls.pas",
+      "symbol": "comctrls.ttoolbar.repositionbutton",
+      "va": 4567096
+    }
+  ],
+  "carrier": "library-vcl-frame-profile-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-toolbar-handle-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-toolbar-handle-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/official-vcl-107/proof.json"
+  ],
+  "stock_platform": true,
+  "vcl_assets": true,
+  "vcl_storage": true
+}

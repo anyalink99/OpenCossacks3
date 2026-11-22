@@ -1,0 +1,28 @@
+{
+  "candidates": [
+    {
+      "multimon_callback": true,
+      "multimon_slot": "GetSystemMetrics",
+      "native_name": "MultiMon._GetSystemMetrics",
+      "native_upper": 4430088,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5b5dc20400",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 108
+      },
+      "size": 108,
+      "source": "pascal-library-frame-vcl-fn-20261121/MultiMon.pas",
+      "symbol": "multimon._getsystemmetrics",
+      "va": 4429952
+    }
+  ],
+  "carrier": "library-frame-vcl-fn-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-prefix-owner-library-frame-vcl-fn-20261121-20261121",
+  "receipt": "decomp/experiments/library-prefix-owner-library-frame-vcl-fn-20261121-20261121/proof.json",
+  "typed_multimon": true
+}

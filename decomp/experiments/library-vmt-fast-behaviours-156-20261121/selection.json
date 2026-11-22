@@ -1,0 +1,73 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          816,
+          823,
+          "constructor TGLStaticImposterBuilderCorona.Create(Collection : TCollection);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWStaticImposterBuilderCorona",
+        "compiled_class": "TGLStaticImposterBuilderCorona",
+        "native_sha256": "0b2b50c7054472f1e86b48d5ee9b605951b3413eb2c7c7bb2ed1bca0f6b3b2af",
+        "slot": 28,
+        "style": "vmt",
+        "vmt": 5619940,
+        "width": 24
+      },
+      "free_operand_observations": 0,
+      "native_name": "OSWImposter.TOSWStaticImposterBuilderCorona.Create",
+      "native_upper": 5629176,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "frames": 0,
+        "size": 60
+      },
+      "size": 60,
+      "source": "pascal-glscene-behaviours-156/GLImposter.pas",
+      "symbol": "glimposter.tglstaticimposterbuildercorona.create",
+      "va": 5629116
+    },
+    {
+      "declarations": [
+        [
+          842,
+          848,
+          "function TGLStaticImposterBuilderCorona.GetDisplayName : String;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWStaticImposterBuilderCorona",
+        "compiled_class": "TGLStaticImposterBuilderCorona",
+        "native_sha256": "9222b7f25a92cc03fcc9321ad6180682e9a5dd28bec974a1151ed7c9490afc85",
+        "slot": 12,
+        "style": "vmt",
+        "vmt": 5619940,
+        "width": 24
+      },
+      "free_operand_observations": 1,
+      "native_name": "OSWImposter.TOSWStaticImposterBuilderCorona.GetDisplayName",
+      "native_upper": 5629364,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "83c41c5e5bc3",
+        "frames": 0,
+        "size": 68
+      },
+      "size": 68,
+      "source": "pascal-glscene-behaviours-156/GLImposter.pas",
+      "symbol": "glimposter.tglstaticimposterbuildercorona.getdisplayname",
+      "va": 5629268
+    }
+  ],
+  "carrier": "fast-behaviours-156",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-vmt-fast-behaviours-156-20261121",
+  "receipt": "decomp/experiments/library-vmt-fast-behaviours-156-20261121/proof.json"
+}

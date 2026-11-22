@@ -1,0 +1,112 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          203,
+          211,
+          "destructor TVertexList.Destroy;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TVertexList",
+        "native_sha256": "a78c7200eb6046148c4cfa893bfe029351b0d7eeb574b7a6b53e42d10f34e395",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5188024,
+        "width": 44
+      },
+      "native_name": "OSWMesh.TVertexList.Destroy",
+      "ordinal": 0,
+      "size": 54,
+      "source": "pascal-fast-script-98ac/GLMesh.pas",
+      "symbol": "glmesh.tvertexlist.destroy",
+      "va": 5188540
+    },
+    {
+      "declarations": [
+        [
+          2855,
+          2866,
+          "destructor TSkeleton.Destroy;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TSkeleton",
+        "native_sha256": "76e0716675ddfd8e9afe1426b77f71e549278a05d51fd06cd51957d37fd25d2b",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5201676,
+        "width": 32
+      },
+      "native_name": "OSWVectorFileObjects.TSkeleton.Destroy",
+      "ordinal": 0,
+      "size": 76,
+      "source": "pascal-fast-script-98ac/GLVectorFileObjects.pas",
+      "symbol": "glvectorfileobjects.tskeleton.destroy",
+      "va": 5213108
+    },
+    {
+      "declarations": [
+        [
+          2128,
+          2138,
+          "destructor TSkeletonFrame.Destroy;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TSkeletonFrame",
+        "native_sha256": "9e8c0c0312bd66929e36811f4b5bb02a95133c53a3a244131c39e373fe0338d8",
+        "slot": -4,
+        "style": "vmt",
+        "vmt": 5200208,
+        "width": 36
+      },
+      "native_name": "OSWVectorFileObjects.TSkeletonFrame.Destroy",
+      "ordinal": 0,
+      "size": 68,
+      "source": "pascal-fast-script-98ac/GLVectorFileObjects.pas",
+      "symbol": "glvectorfileobjects.tskeletonframe.destroy",
+      "va": 5208964
+    },
+    {
+      "declarations": [
+        [
+          250,
+          265,
+          "procedure TGLBaseMeshConnectivity.CreateSilhouette( const silhouetteParameters : TGLSilhouetteParameters;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TOSWBaseMeshConnectivity",
+        "compiled_class": "TGLBaseMeshConnectivity",
+        "native_sha256": "78e14d3802221cedd1565756b256e832305bfc26a906223d3008979be6614af0",
+        "slot": 8,
+        "style": "vmt",
+        "vmt": 5198324,
+        "width": 16
+      },
+      "free_operand_observations": 5,
+      "native_name": "TOSWBaseMeshConnectivity.vmt[2]",
+      "native_upper": 5199480,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b8be55dc20400",
+        "frames": 0,
+        "size": 109
+      },
+      "size": 109,
+      "source": "pascal-fast-script-98ac/GLBaseMeshSilhouette.pas",
+      "symbol": "glbasemeshsilhouette.tglbasemeshconnectivity.createsilhouette",
+      "va": 5199368
+    }
+  ],
+  "carrier": "fast-script-98ac",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "gl_lifetime_terminals": true,
+  "gl_persistent_destructors": true,
+  "module": "library-glscene-lifetimes-20261121",
+  "receipt": "decomp/experiments/library-glscene-lifetimes-20261121/proof.json"
+}

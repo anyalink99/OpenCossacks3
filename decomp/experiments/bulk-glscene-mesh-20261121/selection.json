@@ -1,0 +1,40 @@
+{
+  "candidates": [
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          552,
+          565,
+          "procedure TVertexList.Assign(Source: TPersistent);"
+        ]
+      ],
+      "native_name": "OSWMesh.TVertexList.Assign",
+      "ordinal": 0,
+      "size": 91,
+      "source": "pascal-fast-script-98ac/GLMesh.pas",
+      "symbol": "glmesh.tvertexlist.assign",
+      "va": 5189224
+    },
+    {
+      "ambiguity": 1,
+      "declarations": [
+        [
+          472,
+          478,
+          "constructor TGLBitmap32.Create;"
+        ]
+      ],
+      "native_name": "OSWGraphics.TOSWBitmap32.Create",
+      "ordinal": 0,
+      "size": 53,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLGraphics.pas",
+      "symbol": "glgraphics.tglbitmap32.create",
+      "va": 4989460
+    }
+  ],
+  "carrier": "fast-script-98ad",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-glscene-mesh-20261121",
+  "receipt": "decomp/experiments/bulk-glscene-mesh-20261121/proof.json"
+}

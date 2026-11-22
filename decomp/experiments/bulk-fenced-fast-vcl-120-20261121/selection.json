@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          1600,
+          1610,
+          "constructor TServerClientThread.Create(CreateSuspended: Boolean;"
+        ]
+      ],
+      "native_name": "ScktComp.TServerClientThread.Create",
+      "native_upper": 5950684,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "c65e5b595dc20400",
+        "frames": 0,
+        "size": 117
+      },
+      "size": 117,
+      "source": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "scktcomp.tserverclientthread.create",
+      "va": 5950564
+    },
+    {
+      "declarations": [
+        [
+          1585,
+          1591,
+          "constructor TServerAcceptThread.Create(CreateSuspended: Boolean;"
+        ]
+      ],
+      "native_name": "ScktComp.TServerAcceptThread.Create",
+      "native_upper": 5950536,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "8bc65e5b5dc20400",
+        "frames": 0,
+        "size": 65
+      },
+      "size": 65,
+      "source": "pascal-fast-vcl-120/ScktComp.pas",
+      "symbol": "scktcomp.tserveracceptthread.create",
+      "va": 5950468
+    }
+  ],
+  "carrier": "scktcomp-lookup-and-error-routing-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "bulk-fenced-fast-vcl-120-20261121",
+  "receipt": "decomp/experiments/bulk-fenced-fast-vcl-120-20261121/proof.json"
+}

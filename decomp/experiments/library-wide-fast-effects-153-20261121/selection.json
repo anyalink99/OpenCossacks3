@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "native_name": "OSWTexture.TOSWLibMaterial.SetMaterial",
+      "native_upper": 5179472,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "08ff51085ec3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 13
+      },
+      "size": 13,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tgllibmaterial.setmaterial",
+      "va": 5179456
+    }
+  ],
+  "carrier": "fast-effects-153",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "donor_files": [
+    "experiments/3ds-material-50/proof.json"
+  ],
+  "gl_aliases": true,
+  "module": "library-wide-fast-effects-153-20261121",
+  "receipt": "decomp/experiments/library-wide-fast-effects-153-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/3ds-material-50/proof.json"
+  ]
+}

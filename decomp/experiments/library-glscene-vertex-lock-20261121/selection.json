@@ -1,0 +1,140 @@
+{
+  "call_tree": [
+    {
+      "bodies": [
+        {
+          "compiled_sha256": "cbfe54b9ad33c32fe8aa00fd2a5cc68e0d7e1ce11accdbc78319110613672266",
+          "native_names": [
+            "OSWMesh.TVertexList.Destroy"
+          ],
+          "native_sha256": "a78c7200eb6046148c4cfa893bfe029351b0d7eeb574b7a6b53e42d10f34e395",
+          "native_upper": 5188596,
+          "profile": {
+            "constructor": false,
+            "epilogue": "5e5bc3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 54
+          },
+          "size": 54,
+          "source": "pascal-fast-script-98ac/GLMesh.pas",
+          "symbol": "glmesh.tvertexlist.destroy",
+          "va": 5188540
+        },
+        {
+          "compiled_sha256": "c69f3c021b8068ae3dae546ad2530efa057d4f0effb6c60c7084e31efd08d940",
+          "native_names": [
+            "OSWMesh.sub_004F2C34"
+          ],
+          "native_sha256": "b243d332212cd6df37d1de59cf1a6a654c9281e12bf1d9b722c12009291feb1e",
+          "native_upper": 5188800,
+          "profile": {
+            "constructor": false,
+            "epilogue": "46285f5e5bc3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 139
+          },
+          "size": 139,
+          "source": "pascal-fast-script-98ac/GLMesh.pas",
+          "symbol": "glmesh.tvertexlist.setlocked",
+          "va": 5188660
+        },
+        {
+          "compiled_sha256": "bcfad6732547a9aeb9a52d21aba4ce0317a0b4bbf527f1b82b991480fb91bd3b",
+          "native_names": [
+            "OSWMesh.sub_004F2C2C"
+          ],
+          "native_sha256": "bcfad6732547a9aeb9a52d21aba4ce0317a0b4bbf527f1b82b991480fb91bd3b",
+          "native_upper": 5188660,
+          "profile": {
+            "constructor": false,
+            "epilogue": "28000f95c0c3",
+            "expanded_finally": true,
+            "frames": 0,
+            "size": 8
+          },
+          "size": 8,
+          "source": "pascal-fast-script-98ac/GLMesh.pas",
+          "symbol": "glmesh.tvertexlist.getlocked",
+          "va": 5188652
+        }
+      ],
+      "edges": [
+        {
+          "child": 5188660,
+          "offset": 16,
+          "parent": 5188540
+        },
+        {
+          "child": 5188652,
+          "offset": 10,
+          "parent": 5188660
+        }
+      ],
+      "root": {
+        "declarations": [
+          [
+            203,
+            211,
+            "destructor TVertexList.Destroy;"
+          ]
+        ],
+        "dispatch": {
+          "class": "TVertexList",
+          "native_sha256": "a78c7200eb6046148c4cfa893bfe029351b0d7eeb574b7a6b53e42d10f34e395",
+          "slot": -4,
+          "style": "vmt",
+          "vmt": 5188024,
+          "width": 44
+        },
+        "native_name": "OSWMesh.TVertexList.Destroy",
+        "size": 54,
+        "source": "pascal-fast-script-98ac/GLMesh.pas",
+        "symbol": "glmesh.tvertexlist.destroy",
+        "va": 5188540
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "native_name": "OSWMesh.sub_004F2C2C",
+      "native_upper": 5188660,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "28000f95c0c3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 8
+      },
+      "size": 8,
+      "source": "pascal-fast-script-98ac/GLMesh.pas",
+      "symbol": "glmesh.tvertexlist.getlocked",
+      "tree_owner": true,
+      "va": 5188652
+    },
+    {
+      "native_name": "OSWMesh.sub_004F2C34",
+      "native_upper": 5188800,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "46285f5e5bc3",
+        "expanded_finally": true,
+        "frames": 0,
+        "size": 139
+      },
+      "size": 139,
+      "source": "pascal-fast-script-98ac/GLMesh.pas",
+      "symbol": "glmesh.tvertexlist.setlocked",
+      "tree_owner": true,
+      "va": 5188660
+    }
+  ],
+  "carrier": "fast-script-98ac",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "module": "library-glscene-vertex-lock-20261121",
+  "receipt": "decomp/experiments/library-glscene-vertex-lock-20261121/proof.json",
+  "vertex_lock": true
+}

@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          22293,
+          22357,
+          "procedure TCustomComboBoxEx.CreateWnd;"
+        ]
+      ],
+      "dispatch": {
+        "class": "TCustomComboBoxEx",
+        "compiled_class": "TCustomComboBoxEx",
+        "native_sha256": "6ad358b867dd1e22dd25e0a75bb4bbea9b0eff7f48db46a0a3bba872a1d58298",
+        "slot": 160,
+        "style": "vmt",
+        "vmt": 4524596,
+        "width": 672
+      },
+      "free_operand_observations": 4,
+      "native_name": "ComCtrls.TCustomComboBoxEx.CreateWnd",
+      "native_upper": 4587236,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "5e5b59595dc3",
+        "frames": 2,
+        "size": 800
+      },
+      "size": 800,
+      "source": "pascal-fast-vcl-109/ComCtrls.pas",
+      "symbol": "comctrls.tcustomcomboboxex.createwnd",
+      "va": 4586420
+    }
+  ],
+  "carrier": "fast-vcl-109",
+  "combo_guid": true,
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "forms_globals": true,
+  "forms_object_instance": true,
+  "gl_aliases": true,
+  "module": "library-combo-guid-20261121",
+  "newstyle_controls": true,
+  "receipt": "decomp/experiments/library-combo-guid-20261121/proof.json",
+  "vcl_assets": true
+}

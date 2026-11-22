@@ -1,0 +1,43 @@
+{
+  "candidates": [
+    {
+      "declarations": [
+        [
+          18578,
+          18696,
+          "procedure TToolBar.WndProc(var Message: TMessage);"
+        ]
+      ],
+      "dispatch": {
+        "class": "TToolBar",
+        "compiled_class": "TToolBar",
+        "native_sha256": "d4f213c18037d2aae60d221a1bbd6f006505d2e45781f0e495462b450e48da7f",
+        "slot": 116,
+        "style": "vmt",
+        "vmt": 4520596,
+        "width": 756
+      },
+      "free_operand_observations": 2,
+      "native_name": "ComCtrls.TToolBar.WndProc",
+      "native_upper": 4579676,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": false,
+        "epilogue": "005b8be55dc3",
+        "expanded_finally": true,
+        "frames": 1,
+        "size": 587
+      },
+      "size": 587,
+      "source": "pascal-vcl-121/ComCtrls.pas",
+      "symbol": "comctrls.ttoolbar.wndproc",
+      "va": 4579088
+    }
+  ],
+  "carrier": "official-vcl-121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-dispatch-finally-official-vcl-121-20261121",
+  "nested_terminals": true,
+  "receipt": "decomp/experiments/library-dispatch-finally-official-vcl-121-20261121/proof.json"
+}

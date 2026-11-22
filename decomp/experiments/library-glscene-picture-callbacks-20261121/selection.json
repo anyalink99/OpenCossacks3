@@ -1,0 +1,71 @@
+{
+  "candidates": [
+    {
+      "native_name": "GLTexture.TGLColor.ReadData",
+      "native_upper": 5151648,
+      "ordinal": 0,
+      "picture_callback": {
+        "parent": 5151540
+      },
+      "size": 17,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglcolor.readdata",
+      "va": 5151628
+    },
+    {
+      "native_name": "GLTexture.TGLColor.WriteData",
+      "native_upper": 5151668,
+      "ordinal": 0,
+      "picture_callback": {
+        "parent": 5151540
+      },
+      "size": 17,
+      "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLTexture.pas",
+      "symbol": "gltexture.tglcolor.writedata",
+      "va": 5151648
+    },
+    {
+      "native_name": "GLTexture.TGLPictureImage.PictureChanged",
+      "native_upper": 5155060,
+      "ordinal": 0,
+      "picture_callback": {
+        "parent": 5155060
+      },
+      "size": 6,
+      "source": "pascal-library-glscene-picture-callbacks-20261121/NativeCallbacks.pas",
+      "symbol": "nativecallbacks.tpictureview.picturechanged",
+      "va": 5155052
+    },
+    {
+      "native_name": "GLTexture.TGLTexture.DoOnTextureNeeded",
+      "native_upper": 5167472,
+      "ordinal": 0,
+      "picture_callback": {
+        "parent": 5160736
+      },
+      "size": 18,
+      "source": "pascal-library-glscene-picture-callbacks-20261121/NativeCallbacks.pas",
+      "symbol": "nativecallbacks.ttextureview.doontextureneeded",
+      "va": 5167452
+    }
+  ],
+  "carrier": "bulk-glscene-effects-layout-20261121",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "gl_aliases": true,
+  "module": "library-glscene-picture-callbacks-20261121",
+  "picture_contract": true,
+  "receipt": "decomp/experiments/library-glscene-picture-callbacks-20261121/proof.json",
+  "retarget_donors": [
+    "experiments/bulk-glscene-mesh-20261121/proof.json"
+  ],
+  "separate_probe": {
+    "path": "pascal-library-glscene-picture-callbacks-20261121/PictureCallbackProbe.dpr",
+    "sha256": "2649be2c52a74991b213e1669b306e3788c448148a62c297da25bf4087ceeed6"
+  },
+  "standalone_sources": [
+    {
+      "path": "pascal-library-glscene-picture-callbacks-20261121/NativeCallbacks.pas",
+      "sha256": "89d2d7eaef9fba78cf8819f7182e1c53c506189e662dc068201a0b1ca2d84f2f"
+    }
+  ]
+}

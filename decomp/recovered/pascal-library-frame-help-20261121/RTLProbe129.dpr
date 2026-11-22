@@ -1,0 +1,32 @@
+library RTLProbe129;
+uses Menus, MaskUtils, Registry, ListActns, HelpIntfs, Clipbrd, ToolWin;
+var Refs:array[0..23] of Pointer;
+procedure Keep;
+begin
+  Refs[0] := Pointer(TMainMenu);
+  Refs[1] := Pointer(TPopupMenu);
+  Refs[2] := Pointer(TMenuItem);
+  Refs[3] := Pointer(TRegistry);
+  Refs[4] := Pointer(TRegIniFile);
+  Refs[5] := Pointer(TRegistryIniFile);
+  Refs[6] := Pointer(TVirtualListAction);
+  Refs[7] := Pointer(TStaticListAction);
+  Refs[8] := Pointer(TListControlItems);
+  Refs[9] := Pointer(TListControlItem);
+  Refs[10] := Pointer(TClipboard);
+  Refs[11] := Pointer(TToolWindow);
+  Refs[12] := @MaskUtils.MaskGetMaskSave;
+  Refs[13] := @MaskUtils.MaskGetMaskBlank;
+  Refs[14] := @MaskUtils.PadInputLiterals;
+  Refs[15] := @MaskUtils.MaskOffsetToOffset;
+  Refs[16] := @MaskUtils.IsLiteralChar;
+  Refs[17] := @MaskUtils.MaskGetCharType;
+  Refs[18] := @MaskUtils.MaskGetCurrentDirectives;
+  Refs[19] := @MaskUtils.MaskIntlLiteralToChar;
+  Refs[20] := @MaskUtils.OffsetToMaskOffset;
+  Refs[21] := @MaskUtils.MaskDoFormatText;
+  Refs[22] := @HelpIntfs.RegisterViewer;
+  Refs[23] := @HelpIntfs.GetHelpSystem;
+end;
+exports Keep;
+begin end.

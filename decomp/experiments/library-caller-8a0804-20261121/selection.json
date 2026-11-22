@@ -1,0 +1,36 @@
+{
+  "candidates": [
+    {
+      "carrier": "synedit-font-and-highlighter-data-20261120",
+      "compiled_sha256": "27535f4a98981ba8838f54896e93f0ab1bbcbf56d0e6598d141d6c79d09bae9d",
+      "compiled_va": 4550860,
+      "incoming": {
+        "offset": 17,
+        "parent": 9045984,
+        "proof": "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json"
+      },
+      "indexed": true,
+      "native_name": "syntextdrawer.thefontsinfomanager.create",
+      "native_sha256": "4265e00295f62f8b38511e3d67b7a69a8b0178069bed5ebd850692902906730c",
+      "native_upper": 9046088,
+      "ordinal": 0,
+      "scoped_cleanup": {
+        "constructor": true,
+        "epilogue": "0c8bc65e5bc3",
+        "expanded_finally": false,
+        "frames": 0,
+        "size": 68
+      },
+      "size": 68,
+      "source": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+      "symbol": "syntextdrawer.thefontsinfomanager.create",
+      "va": 9046020
+    }
+  ],
+  "carrier": "synedit-font-and-highlighter-data-20261120",
+  "coordination": "d7ba6c1b139d3ea6b8de6929253fbd1001e3edfb",
+  "font_carrier": true,
+  "forms_globals": true,
+  "module": "library-caller-8a0804-20261121",
+  "receipt": "decomp/experiments/library-caller-8a0804-20261121/proof.json"
+}
