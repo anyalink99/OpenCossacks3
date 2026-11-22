@@ -72,6 +72,7 @@ def main():
     sys.path.insert(0, str(binder))
     from carrier_sources import compile_layer as compile_scoped_carrier
     from install import build_function, compile_pascal as compile_fresh
+    from mixed import proof_compiler
     pe_cache_script = HERE.parent / 'canonical-pe-cache-20261120' / 'pe_cache.py'
     sys.path.insert(0, str(pe_cache_script.parent))
     from pe_cache import compiler_for_build
@@ -194,7 +195,7 @@ def main():
         return {**prior(root), **added_inputs}
 
     for name in ('install.py', 'map_binding.py', 'map_entries_indexed.py',
-                 'carrier_sources.py', 'mixed_data_image.py', 'setdown_data.py'):
+                 'carrier_sources.py', 'mixed.py', 'mixed_data_image.py', 'setdown_data.py'):
         path = binder / name
         added_inputs[path.relative_to(ROOT).as_posix()] = SHA(path.read_bytes())
     inventory_script = inventory_dir / 'compiler_inventory.py'
@@ -237,8 +238,9 @@ def main():
                 return compile_synedit(project, settings, compile_cached, compile_fresh)
             return compile_cached(project, settings)
 
-        builder = build_function(compile_layer, lambda n, s, t: backend.assemble(n, s, t, ctx))
-        return extend_builder(builder, compile_layer), None
+        compiler_with_proof_scope = proof_compiler(compile_layer)
+        builder = build_function(compiler_with_proof_scope, lambda n, s, t: backend.assemble(n, s, t, ctx))
+        return extend_builder(builder, compiler_with_proof_scope), None
 
     parser = argparse.ArgumentParser(add_help=False)
     parser.add_argument('--nonce', default='')

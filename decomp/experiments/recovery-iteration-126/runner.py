@@ -21,7 +21,12 @@ growth = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(growth)
 process = growth.tooling.process
 legacy = process.legacy
-growth.tooling.INVENTORY = HERE.parent / 'checkpoint-proof-archive-20261121' / 'reviewed-inputs.json'
+DATA_TRANSITION = HERE.parent / 'checkpoint-data-20261122'
+data_spec = importlib.util.spec_from_file_location('_checkpoint_data_transition', DATA_TRANSITION / 'transition.py')
+data_transition = importlib.util.module_from_spec(data_spec)
+data_spec.loader.exec_module(data_transition)
+growth.tooling.INVENTORY = DATA_TRANSITION / 'reviewed-inputs.json'
+process.p.metadata = data_transition.extend_metadata(process.p.metadata)
 
 
 def compare_checkpoint_inputs(previous, current):
@@ -59,7 +64,9 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                   'decomp/experiments/compiler-inventory-20261120/test_inventory.py',
                   'decomp/experiments/canonical-pe-cache-20261120/test_pe_cache.py',
                   'decomp/experiments/canonical-input-audit-20261120/test_readers.py',
-                  (PERFORMANCE / 'test_performance.py').relative_to(ROOT).as_posix())
+                  (PERFORMANCE / 'test_performance.py').relative_to(ROOT).as_posix(),
+                  (DATA_TRANSITION / 'test_transition.py').relative_to(ROOT).as_posix(),
+                  'tools/test_recovery_scan.py', 'tools/test_recovery_batch_merge.py')
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)
