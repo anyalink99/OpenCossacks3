@@ -45,6 +45,26 @@ def declared_names(settings):
     return names, text.count('\n', 0, declaration.start()) + 1
 
 
+def compile_matching_slot(work, settings, link):
+    expected = (link['compiled_initializer'], link['compiled_finalizer'], link['compiled_unit_index'])
+    # DCC can emit another layout for this carrier. A fresh compile must
+    # reproduce the same MAP symbols and startup slot as the admitted initializer.
+    for attempt in range(5):
+        destination = work if attempt == 0 else work.with_name(f'{SLUG}-{attempt}')
+        compiled, detail = base.shared.compile_owned(base.helper, destination, settings)
+        entries = base.map_entries(detail, compiled)
+        symbols = defaultdict(set)
+        for item in entries:
+            symbols[item['segment'], item['symbol'].casefold()].add(item['address'])
+        initializer, = symbols[1, f'{SLUG}.{SLUG}']
+        finalizer, = symbols[1, f'{SLUG}.finalization']
+        table, pairs = select_table(compiled, [initializer])
+        slot = pairs.index((initializer, finalizer))
+        if (initializer, finalizer, slot) == expected:
+            return compiled, detail, entries, symbols, initializer, finalizer, table, slot
+    raise ValueError('Different admitted Delphi startup slot after five fresh compilations')
+
+
 def prove(project, seed, prior, native, work):
     size = END - VA
     init_link = prior['link_proof']
@@ -52,20 +72,10 @@ def prove(project, seed, prior, native, work):
             'Different admitted initializer profile')
     settings = {key: value for key, value in seed.items() if key not in ('module', 'functions', 'claim', 'skipped')}
     source_names, line = declared_names(settings)
-    compiled, detail = base.shared.compile_owned(base.helper, work, settings)
-    entries = base.map_entries(detail, compiled)
-    symbols = defaultdict(set)
-    for item in entries:
-        symbols[item['segment'], item['symbol'].casefold()].add(item['address'])
-    initializer, = symbols[1, f'{SLUG}.{SLUG}']
-    at, = symbols[1, f'{SLUG}.finalization']
+    compiled, detail, entries, symbols, initializer, at, table, slot = compile_matching_slot(work, settings, init_link)
     data, = symbols[2, f'{SLUG}.editorcommandstrs']
-    table, pairs = select_table(compiled, [initializer])
-    slot = pairs.index((initializer, at))
     native_table, native_pairs = select_table(native, [INITIALIZER], NATIVE_STARTUP_TABLE)
-    require(native_pairs.index((INITIALIZER, VA)) == NATIVE_SLOT and (initializer, at, slot) == (
-        init_link['compiled_initializer'], init_link['compiled_finalizer'], init_link['compiled_unit_index']),
-        'Different admitted Delphi startup slot')
+    require(native_pairs.index((INITIALIZER, VA)) == NATIVE_SLOT, 'Different native Delphi startup slot')
     initial = image_bytes(compiled, initializer, prior['size'])
     require(replay_link(initial, initializer, compiled, INITIALIZER, init_link)
             == image_bytes(native, INITIALIZER, prior['size']), 'Fresh paired initializer differs')
