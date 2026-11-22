@@ -105,6 +105,7 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json": "decomp/experiments/delphi-stock-support-units-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-dialogs-20261120/verify.py",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json": "decomp/experiments/delphi-stock-vcl-drag-window-20261120/verify.py",
+    "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json": "decomp/experiments/delphi-sysutils-calendar-exception-20261122/verify.py",
     "decomp/experiments/ds-array-construction-20261117/proof.json": "decomp/experiments/ds-array-construction-20261117/verify.py",
     "decomp/experiments/ds-array-support-20261117/proof.json": "decomp/experiments/ds-array-support-20261117/verify.py",
     "decomp/experiments/ds-block-declarations-20261117/proof.json": "decomp/experiments/ds-block-declarations-20261117/verify.py",
@@ -909,6 +910,7 @@
     "decomp/experiments/delphi-stock-support-units-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-dialogs-20261120/proof.json",
     "decomp/experiments/delphi-stock-vcl-drag-window-20261120/proof.json",
+    "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
     "decomp/experiments/ds-array-construction-20261117/proof.json",
     "decomp/experiments/ds-array-support-20261117/proof.json",
     "decomp/experiments/ds-block-declarations-20261117/proof.json",
@@ -4674,6 +4676,25 @@
     {
       "indexed_ranges": [
         [
+          4254956,
+          4255013
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
+        "recovered/project.json:set955"
+      ],
+      "ranges": [
+        [
+          4254956,
+          4255013
+        ]
+      ],
+      "va": 4254956
+    },
+    {
+      "indexed_ranges": [
+        [
           4255016,
           4255222
         ]
@@ -5666,6 +5687,25 @@
         ]
       ],
       "va": 4264320
+    },
+    {
+      "indexed_ranges": [
+        [
+          4264344,
+          4264471
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
+        "recovered/project.json:set955"
+      ],
+      "ranges": [
+        [
+          4264344,
+          4264471
+        ]
+      ],
+      "va": 4264344
     },
     {
       "indexed_ranges": [
@@ -265611,11 +265651,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.09243381784284,
-    "full_proved_bytes": 1536423,
-    "indexed_bytes": 1321564,
+    "byte_percentage": 44.098572762171294,
+    "full_proved_bytes": 1536607,
+    "indexed_bytes": 1321748,
     "outside_index_bytes": 214859,
-    "unique_bodies": 14375,
-    "unique_indexed_bodies": 12490
+    "unique_bodies": 14377,
+    "unique_indexed_bodies": 12492
   }
 }

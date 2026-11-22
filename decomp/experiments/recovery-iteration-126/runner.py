@@ -25,8 +25,18 @@ DATA_TRANSITION = HERE.parent / 'checkpoint-data-20261122'
 data_spec = importlib.util.spec_from_file_location('_checkpoint_data_transition', DATA_TRANSITION / 'transition.py')
 data_transition = importlib.util.module_from_spec(data_spec)
 data_spec.loader.exec_module(data_transition)
-growth.tooling.INVENTORY = HERE.parent / 'batch-range-admission-20261122/reviewed-inputs.json'
-process.p.metadata = data_transition.extend_metadata(process.p.metadata)
+SYSUTILS_TRANSITION = HERE.parent / 'delphi-sysutils-calendar-exception-20261122'
+growth.tooling.INVENTORY = SYSUTILS_TRANSITION / 'reviewed-inputs.json'
+data_metadata = data_transition.extend_metadata(process.p.metadata)
+
+
+def checkpoint_metadata(old_project, project, old_ledger, ledger):
+    from recovery_sysutils_transition import normalize_previous
+
+    return data_metadata(normalize_previous(old_project, project), project, old_ledger, ledger)
+
+
+process.p.metadata = checkpoint_metadata
 
 
 def compare_checkpoint_inputs(previous, current):
@@ -40,6 +50,7 @@ EARLY = ('tools/test_native_catalog_cli.py',
          'decomp/experiments/validation-catalog-growth-125/test_catalog_growth.py',
          'decomp/experiments/action-family-acceptance-20261118/test_serialization.py',
          'decomp/experiments/fixed-map-bindings-127/test_map_binding.py')
+TEST_SYSUTILS_TRANSITION = (SYSUTILS_TRANSITION / 'test_transition.py').relative_to(ROOT).as_posix()
 
 
 def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True):
@@ -67,7 +78,7 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                   (PERFORMANCE / 'test_performance.py').relative_to(ROOT).as_posix(),
                   (DATA_TRANSITION / 'test_transition.py').relative_to(ROOT).as_posix(),
                  'tools/test_recovery_scan.py', 'tools/test_recovery_batch_merge.py',
-                 'tools/test_diagnostics_workflow.py')
+                  'tools/test_diagnostics_workflow.py', TEST_SYSUTILS_TRANSITION)
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)
