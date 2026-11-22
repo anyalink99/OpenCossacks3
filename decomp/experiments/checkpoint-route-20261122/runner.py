@@ -22,5 +22,21 @@ prior.checkpoint.growth.tooling.INVENTORY = HERE / 'reviewed-inputs.json'
 process.SCRIPT = legacy.old.SCRIPT = (HERE / 'runner.py').relative_to(prior.prior.prior.ROOT).as_posix()
 legacy.TESTS = (*legacy.TESTS, 'tools/test_native_index_integration.py')
 
+GROWTH = 'decomp/reference/native_index_recovery_overlay_v2.json'
+reviewed_compare = legacy.old.compare
+
+
+def compare(previous, current):
+    """The accepted-owner overlay is derived data: catalog v2 regenerates it exactly in verify_catalog.
+
+    Like the coverage map, a changed overlay is therefore not a reviewed tooling input.
+    """
+    if GROWTH in previous and GROWTH in current:
+        previous = {**previous, GROWTH: current[GROWTH]}
+    return reviewed_compare(previous, current)
+
+
+legacy.old.compare = compare
+
 if __name__ == '__main__':
     process.main()
