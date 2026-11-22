@@ -270,7 +270,7 @@ def main():
         manifest["pascal_layers"].extend(layers)
         (base.P / "project.json").write_bytes(base.encoded(manifest))
     else:
-        assert base.read(report) == doc
+        assert report.read_bytes() == base.encoded(doc)
         assert base.read(pins_file) == input_pins
         assert current_layers == layers
 
