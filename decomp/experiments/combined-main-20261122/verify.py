@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -78,26 +79,19 @@ def derive():
                 functions=sorted(added,key=lambda f:f['va']),
                 verifiers={r:local_ledger['experiment_verifiers'][r] for r in reports})
 
-def run_frozen(work, verifier):
-    args = [sys.executable, '-B', verifier]
-    if not verifier.endswith('/delphi-synedit-construction-and-input-20261121/verify.py'):
-        subprocess.run(args, cwd=work, check=True)
-        return
-    # The historical VMT witness fixes the exact linked address. DCC can emit
-    # a second layout even at a fixed path. Compile again solely for this
-    # diagnostic. Every byte, VMT and CFG assertion still runs in the verifier.
+def run_frozen(work, verifier, name):
+    args = [sys.executable, '-B', str(HERE/'frozen_trial.py'), verifier, name]
+    # Retry a measured change in the freshly emitted SynEdit image. The
+    # original verifier must pass outright in an independent fresh process.
     for trial in range(5):
-        result = subprocess.run(args, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        sys.stdout.buffer.write(result.stdout)
-        sys.stdout.flush()
+        result = subprocess.run(args, cwd=work)
         if not result.returncode:
             return
-        if (trial == 4 or not result.stdout.rstrip().endswith(
-                b'ValueError: Different ESynKeyError size, parent or class pointer')):
+        if trial == 4 or result.returncode != 79:
             result.check_returncode()
 
 
-def replay_sources(report):
+def replay_lane(items):
     # The frozen trials also test exclusion of previously installed addresses. Replay each on
     # its original committed installation, then verify the projected layer above on the merged tree.
     with tempfile.TemporaryDirectory(prefix='c3-proof-') as tmp:
@@ -109,7 +103,8 @@ def replay_sources(report):
         subprocess.run([*checkout_git,'clone','--config','core.autocrlf=true','--local',
                         '--no-checkout','--quiet',str(ROOT),str(work)],check=True)
         previous=None
-        for name,verifier in report['verifiers'].items():
+        failures = []
+        for name,verifier in items:
             # Some trials tightened a source pin after publishing the unchanged
             # report. Replay the revision containing all three final inputs.
             pins = (Path(verifier).parent/'inputs-sha256.json').as_posix()
@@ -124,8 +119,21 @@ def replay_sources(report):
             require((work/name).read_bytes()==(ROOT/name).read_bytes(),'Wrong frozen evidence '+name)
             require((work/verifier).read_bytes()==(ROOT/verifier).read_bytes(),'Wrong verifier '+verifier)
             print(verifier,revision,flush=True)
-            run_frozen(work, verifier)
+            try:
+                run_frozen(work, verifier, name)
+            except subprocess.CalledProcessError:
+                failures.append(verifier)
             subprocess.run([*checkout_git,'diff','--quiet','HEAD'],cwd=work,check=True)
+        return failures
+
+
+def replay_sources(report):
+    items = list(report['verifiers'].items())
+    # Separate clones preserve each historical source tree and compiler output.
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        failures = [script for batch in workers.map(replay_lane, (items[::2], items[1::2]))
+                    for script in batch]
+    require(not failures, 'Failed frozen proofs: '+', '.join(failures))
 
 if __name__=='__main__':
     verified=derive()
