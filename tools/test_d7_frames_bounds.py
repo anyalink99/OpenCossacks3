@@ -89,5 +89,35 @@ class FrameRecognition(unittest.TestCase):
         self.assertEqual((frames, allowed), ([], {}))
 
 
+
+class NativeImage(unittest.TestCase):
+    """Real pinned-image bodies; skipped when the materialized game image is absent."""
+
+    @classmethod
+    def setUpClass(cls):
+        image = ROOT / 'decomp/game/cossacks.exe'
+        if not image.is_file():
+            raise unittest.SkipTest('pinned game image is not materialized')
+        from recovery_compile_group import base
+        cls.native = base.engine.load_image()
+
+    def test_edx_registered_finally_with_tail_past_index(self):
+        code, _, shape = fb.bounded(self.native, 0x41F608, 0x41F674, (RUNTIME,))
+        self.assertEqual(len(code), 105)
+        self.assertEqual([f['register'] for f in shape['frames']], ['edx'])
+
+    def test_constructor_frame_removal(self):
+        code, _, shape = fb.bounded(self.native, 0x4CD008, 0x4CD008 + 73, (RUNTIME,))
+        self.assertEqual((len(code), shape['frames'], len(shape['constructor_pops'])), (73, [], 1))
+
+    def test_bound_cutting_the_handler_is_refused(self):
+        with self.assertRaises(LinkFailure):
+            fb.bounded(self.native, 0x41F608, 0x41F663, (RUNTIME,))
+
+    def test_wrong_finally_runtime_is_refused(self):
+        with self.assertRaises(LinkFailure):
+            fb.bounded(self.native, 0x41F608, 0x41F674, (0x404A68,))
+
+
 if __name__ == '__main__':
     unittest.main()

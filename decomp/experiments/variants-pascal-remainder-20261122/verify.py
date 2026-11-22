@@ -134,7 +134,8 @@ def run(install):
     assert (PROJECT / SOURCE).read_bytes() == base.STOCK.read_bytes().replace(b'unit Variants;', b'unit C3StockVariants;', 1)
     index = read(ROOT / 'decomp/reference/native_ranges.json')
     ref = (HERE / 'proof.json').relative_to(ROOT).as_posix()
-    other = [l for l in old if l.get('module') != HERE.name]
+    modules = {HERE.name, HERE.name + '-except'}
+    other = [l for l in old if l.get('module') not in modules]
     occupied = [(f['va'], f['va'] + f['size']) for l in other for f in l['functions']]
     ledger = read(ROOT / 'recovery/accepted.json')
     occupied.extend((a, b) for r in ledger['functions'] if ref not in r['proof_sources'] for a, b in r['ranges'])
@@ -262,8 +263,13 @@ def run(install):
                                       instructions=len(row['instruction_sizes']), link_proof=proof))
             occupied.append((va, top))
             print('proved', hex(va), len(raw), indexed, label, profile, flush=True)
-    layer.update(module=HERE.name, functions=installations,
+    # Exception-profile bodies need a dedicated layer (the builder's fixed-slot policy).
+    except_rows = [f for f in installations if f['link_proof'].get('cfg_profile', '').startswith('d7-except-')]
+    except_layer = dict(layer, module=HERE.name + '-except', functions=except_rows,
+                        claim='Dedicated exception-profile layer of the same editable source and fresh proofs.')
+    layer.update(module=HERE.name, functions=[f for f in installations if f not in except_rows],
                  claim='Editable source verified by native ownership, fresh Delphi MAP/CFG and strict operand replay.')
+    produced = [layer, except_layer] if except_rows else [layer]
     total = sum(r['size'] for r in results)
     report = dict(module=HERE.name, accepted_count=len(results), full_native_bytes=total,
                   indexed_bytes=sum(r['indexed_bytes'] for r in results),
@@ -278,12 +284,12 @@ def run(install):
                       ROOT / 'tools/recovery_compile_group.py', base.STOCK, *CHECKED)}
     pins.update({'decomp/recovered/' + s['path']: s['sha256'] for s in layer['sources']})
     if install:
-        project['pascal_layers'].append(layer)
+        project['pascal_layers'].extend(produced)
         (PROJECT / 'project.json').write_bytes(base.v.ENC(project))
         (HERE / 'proof.json').write_bytes(base.encode(report))
         (HERE / 'inputs-sha256.json').write_bytes(base.encode(pins))
     else:
-        assert [l for l in old if l.get('module') == HERE.name] == [layer]
+        assert [l for l in old if l.get('module') in modules] == produced
         assert report == read(HERE / 'proof.json') and pins == read(HERE / 'inputs-sha256.json')
     print('Fresh source bytes', total, flush=True)
 
