@@ -97,6 +97,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json": "decomp/experiments/delphi-registry-close-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json": "decomp/experiments/delphi-stock-clipboard-text-20261120/verify.py",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json": "decomp/experiments/delphi-stock-menu-merge-20261120/verify.py",
@@ -902,6 +903,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json",
@@ -30817,6 +30819,25 @@
     {
       "indexed_ranges": [
         [
+          4497316,
+          4497362
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
+        "recovered/project.json:set956"
+      ],
+      "ranges": [
+        [
+          4497316,
+          4497362
+        ]
+      ],
+      "va": 4497316
+    },
+    {
+      "indexed_ranges": [
+        [
           4497364,
           4497406
         ]
@@ -31098,6 +31119,34 @@
         ]
       ],
       "va": 4499028
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
+        "recovered/project.json:set957"
+      ],
+      "ranges": [
+        [
+          4499068,
+          4499137
+        ]
+      ],
+      "va": 4499068
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
+        "recovered/project.json:set957"
+      ],
+      "ranges": [
+        [
+          4499140,
+          4499148
+        ]
+      ],
+      "va": 4499140
     },
     {
       "indexed_ranges": [],
@@ -265651,11 +265700,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.098572762171294,
-    "full_proved_bytes": 1536607,
-    "indexed_bytes": 1321748,
-    "outside_index_bytes": 214859,
-    "unique_bodies": 14377,
-    "unique_indexed_bodies": 12492
+    "byte_percentage": 44.1001074982534,
+    "full_proved_bytes": 1536730,
+    "indexed_bytes": 1321794,
+    "outside_index_bytes": 214936,
+    "unique_bodies": 14380,
+    "unique_indexed_bodies": 12493
   }
 }
