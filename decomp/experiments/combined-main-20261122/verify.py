@@ -101,7 +101,7 @@ def historical_text(work, pins):
         if manifest.is_file():
             for name, expected in json.loads(manifest.read_bytes()).items():
                 relative = Path(name)
-                if relative.suffix not in {'.py', '.frag', '.vert'} or relative.parts[:1] != ('decomp',):
+                if (relative.suffix != '.py' and relative.name != 'cases.json') or relative.parts[:1] != ('decomp',):
                     continue
                 file = (work / relative).resolve()
                 current = (ROOT / relative).resolve()
