@@ -5,8 +5,9 @@ For every refused pair whose native IDR name matches the compiled MAP symbol
 
 1. ``d7_frames_bounds`` (try/finally any register, constructor frames) with the
    ordinary ``prove_body``/``replay_link`` proof; else
-2. the existing ``d7_except_link_v4`` profile (try/except, typed ``on`` tables,
-   early finally exits) with its own prove/replay and pinned runtime identities.
+2. the versioned exception profiles in order (v1-v4 and the sparse-case v6:
+   try/except, typed ``on`` tables, early finally exits, two-level case tables,
+   recursion), each with its own prove/replay and pinned runtime identities.
 
 Native bodies may extend past their indexed end up to the next indexed start
 (handler stubs and epilogues); those bytes are reported as outside-index bytes.
@@ -49,8 +50,9 @@ def main():
     from recovery_scan_inputs import names_and_bounds
     from address_link import prove_body, replay_link, sha
     import d7_frames_bounds as frames
-    import d7_except_link_v4 as except_link
-    from d7_except_emitted_tails import bounded as except_bounded
+    import importlib
+    except_links = [importlib.import_module(m) for m in ('d7_except_link', 'd7_except_link_v2', 'd7_except_link_v3',
+                                                         'd7_except_link_v4', 'd7_except_sparse_link')]
     import recovery_osw_bindings as osw
 
     native = base.engine.load_image()
@@ -133,14 +135,23 @@ def main():
                         raise
                     if set(RUNTIME_NAMES) - set(runtimes):
                         raise ValueError('carrier lacks exception runtimes') from first
-                    attempt['profile'] = except_link.PROFILE
-                    code, cshape, _, _ = except_bounded(pe, ca, upper, runtimes)
-                    raw, nshape, _, _ = except_bounded(native, va, native_upper, NATIVE_RUNTIMES)
-                    if len(code) != len(raw):
-                        raise ValueError('size differs %d/%d' % (len(code), len(raw)))
-                    proof = except_link.prove(code, ca, pe, raw, va, native, known,
-                                              compiled_runtimes=runtimes, native_runtimes=NATIVE_RUNTIMES)
-                    assert except_link.replay(code, ca, pe, va, proof) == raw
+                    failures = []
+                    for except_link in except_links:
+                        except_bounded = importlib.import_module(except_link.bounded.__module__).bounded
+                        try:
+                            code, cshape, _, _ = except_bounded(pe, ca, upper, runtimes)
+                            raw, nshape, _, _ = except_bounded(native, va, native_upper, NATIVE_RUNTIMES)
+                            if len(code) != len(raw):
+                                raise ValueError('size differs %d/%d' % (len(code), len(raw)))
+                            proof = except_link.prove(code, ca, pe, raw, va, native, known,
+                                                      compiled_runtimes=runtimes, native_runtimes=NATIVE_RUNTIMES)
+                            assert except_link.replay(code, ca, pe, va, proof) == raw
+                            attempt['profile'] = except_link.PROFILE
+                            break
+                        except Exception as error:
+                            failures.append(except_link.PROFILE + ': ' + str(error)[:80])
+                    else:
+                        raise ValueError(' | '.join(failures))
                 if va + len(raw) < last:
                     raise ValueError('body does not cover its indexed chunks')
                 attempt.update(ok=True, size=len(raw), indexed=sum(e - s for s, e in chunks),

@@ -80,6 +80,17 @@ layer/ledger/ownership/catalog и настоящий audit checkpoint в чис�
 проверки подготовленных экспериментов в отдельном клоне и объединяет упаковку,
 ledger и preflight. [Команды и воспроизводимые замеры](decomp/experiments/recovery-stream-pipeline-20261121/README.md).
 
+Носители для `scan` пересобираются командой `python tools/recovery_carriers.py --out .local/carriers --match glscene`
+(профили компилятора legacy и текущий; вложенные каталоги исходников поддерживаются). Сканер
+пробует границы с кадрами Delphi (`decomp/toolchain/c3/d7_frames_bounds.py`: try/finally с любым
+регистром, конструкторы, вызовы через процедурные переменные) и правила привязки форка OSW
+(`tools/recovery_osw_bindings.py`). Отказы с кадрами исключений пересматривает
+`python tools/recovery_frame_review.py --scan SCAN.json --out REVIEW.json`: границы с кадрами либо
+версионированные профили исключений v1–v4 и `d7-except-sparse-case-v6` (двухуровневые таблицы case,
+рекурсия). Это только обнаружение: каждое готовое тело получает свой эксперимент со свежей компиляцией.
+Слоты штатного DCU заменяются доказанным Pascal по общему правилу `tools/recovery_dcu_retirement.py`:
+то же VA, размер, смещение, хеш, имя процедуры и link proof в новом слое `recovered_pascal`.
+
 Для небольших library batches доступен [preparation preflight](decomp/experiments/batch-preparation-20261118/README.md):
 до компиляции проверяет явные пути unit-файлов, loaded helper pins и совместимость
 pin manifest с выбранным checkpoint. Отказ не разрешает запуск producer; `READY`
