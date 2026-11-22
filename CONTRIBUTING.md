@@ -370,6 +370,8 @@ python tools/recovery.py publish --claim WINDOW_UUID
 с [генератором каталога v2](decomp/experiments/native-index-integration-20261122/README.md) и метаданными
 ledger, учитывающими повторное использование. Партия, меняющая инструменты проверки, добавляет свой
 runner с собственным reviewed inventory поверх этого маршрута.
+После `ledger` с новыми владельцами обновите производный каталог:
+`python decomp/experiments/native-index-integration-20261122/generate.py` (проверка — `--check`).
 
 **Правило повторного использования принятых тел (на рецензию).** Установка тела, которое ledger уже
 засчитывает, не даёт нового зачёта. Принятая запись может измениться только добавлением меток
