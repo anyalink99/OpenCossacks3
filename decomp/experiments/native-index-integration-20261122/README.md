@@ -21,5 +21,5 @@ reproduced exactly; only the overlay's input hashes and summary
 
 `catalog.py` is the checkpoint wrapper; the
 [pilot publication runner](../pilot-publication-20261122/runner.py) installs it
-in place of the SysUtils transition wrapper and adds the tests to the early
-checks. The historical catalog and the 20261116 generator stay unchanged.
+in place of the SysUtils transition wrapper and adds the tests to the
+checkpoint suites. The historical catalog and the 20261116 generator stay unchanged.

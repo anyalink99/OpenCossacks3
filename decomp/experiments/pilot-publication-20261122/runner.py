@@ -26,8 +26,8 @@ catalog_spec = importlib.util.spec_from_file_location('_pilot_catalog_v2', CATAL
 catalog = importlib.util.module_from_spec(catalog_spec)
 catalog_spec.loader.exec_module(catalog)
 legacy.verify_catalog = catalog.extend_verify(legacy.verify_catalog, process.p)
-checkpoint.EARLY = (*checkpoint.EARLY, (CATALOG / 'test_generate.py').relative_to(prior.prior.ROOT).as_posix(),
-                    'tools/test_recovery_preflight_reuse.py')
+legacy.TESTS = (*legacy.TESTS, (CATALOG / 'test_generate.py').relative_to(prior.prior.ROOT).as_posix(),
+                'tools/test_recovery_preflight_reuse.py')
 
 if __name__ == '__main__':
     process.main()
