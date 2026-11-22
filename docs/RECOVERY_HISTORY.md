@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Подключены 486 байт инициализации и финализации девяти модулей TNT, SynEdit и Indy. [Доказательства](../decomp/experiments/paired-library-counters-20261122/README.md).
+
 22 ноября 2026. Подключены 138 уникальных байт из трёх финализаторов SynEdit и TNT с доказанным владением счётчиками парных стартовых слотов. [Доказательства](../decomp/experiments/synedit-tnt-counter-finalization-20261122/README.md).
 
 22 ноября 2026. Подключён финализатор таблицы команд SynEdit с доказанным startup slot, 69 уникальных байт Delphi. [Доказательства](../decomp/experiments/synedit-keycmds-finalization-20261122/README.md).
