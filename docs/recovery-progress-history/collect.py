@@ -154,6 +154,11 @@ class History:
         image = None
         for _, adapter in inventory.storage_adapters(project, read):
             if image is None:
+                manifest_path = path.parents[4] / "tools/project_manifest.py"
+                manifest_spec = importlib.util.spec_from_file_location("_history_manifest", manifest_path)
+                manifest = importlib.util.module_from_spec(manifest_spec)
+                manifest_spec.loader.exec_module(manifest)
+                project = manifest.load_git(path.parents[4], commit)
                 image = read("decomp/recovered/build/cossacks.exe")
                 if hashlib.sha256(image).hexdigest() != BINARY:
                     raise ValueError(f"Different native image at {commit}")

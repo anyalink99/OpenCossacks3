@@ -2,6 +2,7 @@
 from collections import Counter
 from contextlib import contextmanager, ExitStack
 from functools import wraps
+from types import FunctionType, SimpleNamespace
 import json
 from pathlib import Path
 import runpy
@@ -81,6 +82,29 @@ class OperationTimers:
             setattr(obj, attr, original)
 
 
+def _scoped_call(project, settings, compile_project, compile_fresh):
+    # A proof adapter may rebind SCOPED_CARRIERS in this function's globals.
+    scope = _original_carrier.__globals__
+    target = _original_carrier
+    if SCOPED_CARRIERS is not scope['SCOPED_CARRIERS']:
+        target = FunctionType(target.__code__, dict(scope, SCOPED_CARRIERS=SCOPED_CARRIERS))
+    return _timed_call.dispatch(target, project, settings, compile_project, compile_fresh)
+
+
+@contextmanager
+def carrier_timing(install, timers):
+    original = install.compile_layer
+    dispatch = SimpleNamespace(dispatch=lambda target, *args: target(*args))
+    with timers.wrap(dispatch, 'dispatch', 'layer_carrier'):
+        install.compile_layer = FunctionType(_scoped_call.__code__, dict(
+            _scoped_call.__globals__, _original_carrier=original, _timed_call=dispatch,
+            SCOPED_CARRIERS=original.__globals__['SCOPED_CARRIERS']))
+        try:
+            yield
+        finally:
+            install.compile_layer = original
+
+
 @contextmanager
 def builder_timers():
     sys.path.insert(0,str(HERE.parents[2]/'decomp/toolchain/c3'))
@@ -97,11 +121,12 @@ def builder_timers():
     backend = fixed_image_cached.backend
     timers = OperationTimers()
     with ExitStack() as hooks:
+        hooks.enter_context(carrier_timing(install, timers))
         for obj,attr,label in [
             (Workspace,'prepare','workspace_prepare'), (backend,'context','builder_context'),
             (input_reads.ProjectAudit,'__call__','project_inventory'), (backend.inputs,'files','file_inventory'),
             (input_reads.SourceReads,'__call__','source_inventory'),
-            (compiler_inventory,'compiler','compiler_inventory'), (install,'compile_layer','layer_carrier'),
+            (compiler_inventory,'compiler','compiler_inventory'),
             (install,'validate_ranges','pascal_range_validation'),
             (install.FallbackIndex,'__init__','fallback_index_build'), (install.FallbackIndex,'totals','fallback_query'),
             (install.MapCache,'load','map_input'),
