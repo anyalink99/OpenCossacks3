@@ -35,8 +35,10 @@ DPR = stock.SLUG + '/VariantOperationProbe.dpr'
 NATIVE_FINALIZER = 0x420A04     # Variants finalization; operand +0x4E = NullAsStringValue
 FINALIZER_SHAPE = 0x52          # through that operand, masked for relocations/branches
 DATA_PREFIX = 0x1A4             # compared initialized C3StockVariants DATA prefix
+VARCAST = 0x4192B4              # accepted Variants.VarCastError(SourceType, DestType)
+VARCAST_PROOF = EXP / 'fast-script-98af/proof.json'
 CHECKED = (STOCK_DIR / 'verify.py', STOCK_DIR / 'proof.json', ROOT / 'decomp/toolchain/c3/d7_case_link.py',
-           ROOT / 'tools/recovery_scan_anchors.py', ROOT / 'decomp/toolchain/c3/recovery_seh.py')
+           ROOT / 'tools/recovery_scan_anchors.py', ROOT / 'decomp/toolchain/c3/recovery_seh.py', VARCAST_PROOF)
 
 
 def ptr(pe, at):
@@ -72,6 +74,34 @@ def data_bindings(compiled, native, entries, symbols):
     return spans, dict(kind='variants_typed_data_anchored_by_finalizer', compiled_finalizer=cfin,
                        native_finalizer=NATIVE_FINALIZER, compiled_null_as_string=cnull, native_null_as_string=nnull,
                        compared_prefix=DATA_PREFIX, relocations=len(lrel), symbols=evidence)
+
+
+def accepted_overload(compiled, native, symbols):
+    """Select the compiled VarCastError overload whose masked body equals the accepted native body."""
+    row, = [f for f in read(VARCAST_PROOF)['functions'] if f['va'] == VARCAST]
+    assert digest(image_bytes(native, VARCAST, row['size'])) == row['native_sha256']
+    assert VARCAST in {r['va'] for r in read(ROOT / 'recovery/accepted.json')['functions']}
+    hits = []
+    for ca in symbols['c3stockvariants.varcasterror']:
+        try:
+            if mask(compiled, ca, row['size']) == mask(native, VARCAST, row['size']):
+                hits.append(ca)
+        except ValueError:
+            pass
+    ca, = hits
+    return ca, dict(kind='accepted_overload_by_masked_body', symbol='C3StockVariants.VarCastError',
+                    compiled_va=ca, native_va=VARCAST, size=row['size'], witness=VARCAST_PROOF.relative_to(ROOT).as_posix())
+
+
+def trailing_literal(compiled, ca, code_size, native, va, size):
+    """A typed constant emitted at the next aligned address after the routine in both images."""
+    left, right = (ca + code_size + 3) & ~3, (va + code_size + 3) & ~3
+    data = image_bytes(compiled, left, size)
+    assert data == image_bytes(native, right, size)
+    assert not any(left <= k < left + size for k in relocation_types(compiled))
+    assert not any(right <= k < right + size for k in relocation_types(native))
+    return dict(rebuilt=left, native=right, size=size), dict(kind='trailing_typed_literal', compiled_va=left,
+                                                             native_va=right, size=size, bytes=data.hex())
 
 
 def link_proof(row):
@@ -119,6 +149,9 @@ def run(install):
         known = dict(known)
         known[handler] = nh[0]
         spans, data_evidence = data_bindings(compiled, native, entries, symbols)
+        cast, cast_evidence = accepted_overload(compiled, native, symbols)
+        known[cast] = VARCAST
+        literal_evidence = []
         for case in read(HERE / 'cases.json'):
             va, method, profile = case['va'], case['method'], case['profile']
             label = UNIT + '.' + method
@@ -131,17 +164,23 @@ def run(install):
                            for key, owner in index['ranges'].items() for c in owner['chunks']), label
             ca, = [a for a, m in mapped.items() if m['name'].casefold() == method.casefold()]
             cap = mapped[ca]['upper_bound']
+            case_spans = spans
+            if case.get('trailing_literal'):
+                code0, _ = base.bounded_body(compiled, ca, cap, profile='recovery', finally_handlers=(handler,))
+                extra, note = trailing_literal(compiled, ca, len(code0), native, va, case['trailing_literal'])
+                case_spans = [*spans, extra]
+                literal_evidence.append(dict(note, owner=label))
             if profile == 'dense_case':
                 assert len(chunks) > 1
                 code, _, instructions, _ = cases.bounded(compiled, ca, cap, (handler,))
                 raw, _, _, _ = cases.bounded(native, va, top, nh)
-                patches, cg, ng = cases.prove(code, ca, compiled, raw, va, native, known, spans=spans, finally_handlers=nh)
+                patches, cg, ng = cases.prove(code, ca, compiled, raw, va, native, known, spans=case_spans, finally_handlers=nh)
             else:
                 assert profile == 'ordinary' and len(chunks) == 1
                 code, _ = base.bounded_body(compiled, ca, cap, profile='recovery', finally_handlers=(handler,))
                 raw, _ = base.bounded_body(native, va, top, profile='recovery', finally_handlers=nh)
                 instructions = decode(code, ca)
-                patches = prove_body(code, ca, compiled, raw, va, native, known, spans=spans, finally_handlers=nh)
+                patches = prove_body(code, ca, compiled, raw, va, native, known, spans=case_spans, finally_handlers=nh)
                 graph = lambda a, data: dict(entry=a, size=len(data), instructions=[
                     dict(offset=i.address - a, size=i.size, mnemonic=i.mnemonic, operands=i.op_str) for i in decode(data, a)])
                 cg, ng = graph(ca, code), graph(va, raw)
@@ -174,6 +213,7 @@ def run(install):
                   indexed_bytes=sum(r['indexed_bytes'] for r in results),
                   outside_index_bytes=sum(r['outside_index_bytes'] for r in results),
                   functions=results, anchors=anchors, data_bindings=data_evidence,
+                  overload_bindings=[cast_evidence], literal_bindings=literal_evidence,
                   pins=dict(binary_sha256=BASELINE, index_sha256=digest((ROOT / 'decomp/reference/native_ranges.json').read_bytes())),
                   source_edit_completed=False, runtime_tested=False)
     pins = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes())

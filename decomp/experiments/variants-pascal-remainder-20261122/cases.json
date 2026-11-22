@@ -4,5 +4,7 @@
   {"method": "NullCompare", "va": 4322388, "profile": "ordinary",
    "declaration": "function NullCompare(L, R: TBaseType; OpCode: TVarOp): TVarCompareResult;"},
   {"method": "_VarFromInt", "va": 4317136, "profile": "ordinary",
-   "declaration": "procedure _VarFromInt(var V: TVarData; const Value: Integer; const Range: ShortInt);"}
+   "declaration": "procedure _VarFromInt(var V: TVarData; const Value: Integer; const Range: ShortInt);"},
+  {"method": "_VarToIntf", "va": 4316760, "profile": "ordinary", "trailing_literal": 16,
+   "declaration": "procedure _VarToIntf(var Intf: IInterface; const V: TVarData);"}
 ]

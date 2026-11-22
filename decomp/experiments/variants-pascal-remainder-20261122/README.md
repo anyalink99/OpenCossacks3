@@ -1,13 +1,14 @@
-# Delphi Variants: `_VarNeg`, `NullCompare`, `_VarFromInt`
+# Delphi Variants: `_VarNeg`, `NullCompare`, `_VarFromInt`, `_VarToIntf`
 
-Три тела из штатного Delphi 7 `Variants.pas` дают **1 039 байт** исходного покрытия:
-871 байт индекса и 168 байт таблицы переходов `case` в `_VarNeg`. [Доказательства](proof.json) · [Входы](inputs-sha256.json) · [Цели](cases.json)
+Четыре тела из штатного Delphi 7 `Variants.pas` дают **1 224 байта** исходного покрытия:
+1 056 байт индекса и 168 байт таблицы переходов `case` в `_VarNeg`. [Доказательства](proof.json) · [Входы](inputs-sha256.json) · [Цели](cases.json)
 
 | VA | Тело | Байт | Профиль |
 |---|---|---:|---|
 | `0041FD74` | `_VarNeg(var Dest: TVarData)` | 749 (581 в индексе) | `d7-guarded-dense-case-v1` |
 | `0041F454` | `NullCompare(L, R: TBaseType; OpCode: TVarOp): TVarCompareResult` | 230 | ordinary |
 | `0041DFD0` | `_VarFromInt(var V: TVarData; const Value: Integer; const Range: ShortInt)` | 60 | ordinary |
+| `0041DE58` | `_VarToIntf(var Intf: IInterface; const V: TVarData)` | 185 | ordinary |
 
 ## Источник и API
 
@@ -38,6 +39,10 @@ ledger, полный CFG и строгий replay. Для `_VarNeg` исполь
   маскированной форме кода, затем побайтное равенство первых 420 байт инициализированного
   DATA блока unit с одинаковыми позициями релокаций. Привязка дана только символам внутри
   сравнённого префикса; данные source credit не получают.
+- `VarCastError` (две перегрузки) ↔ принятое тело `0x4192B4` из `fast-script-98af`: перегрузка выбирается
+  по совпадению маскированного тела с принятым нативным.
+- GUID `IInterface` для `_VarToIntf`: 16 одинаковых байт без релокаций на следующем выровненном
+  адресе после тела в обоих образах; source credit не получает.
 
 ```powershell
 python tools/recovery.py run --claim CLAIM -- python decomp/experiments/variants-pascal-remainder-20261122/verify.py
@@ -53,8 +58,10 @@ python tools/recovery.py run --claim CLAIM -- python decomp/experiments/variants
   `VarTo{L,W}StrCustom`, `_VarToInteger`: `case` вместе с finally-кадром строк; ни профиль dense-case,
   ни `d7-guarded-dense-case-finally-v1` не принимают их форму регистрации.
 - `VarCompareSimple` (dense-case) → `_VarToInteger`.
-- `_VarToIntf`: операнд GUID-константы за телом требует отдельного доказательства литерала.
-- `StringCompare`, `FindCustomVariantType`: finally-кадр не распознан обычным профилем.
+- `StringCompare`, `FindCustomVariantType`: finally-кадр регистрируется через `xor edx,edx`, а не
+  `xor eax,eax`; существующие профили finally его не принимают.
+- `_VarToLStr`, `_VarToWStr`: нативное тело резервирует иное число локальных строк, чем D7 `Variants.pas`
+  (другая версия исходника), так что это не только пробел профиля.
 - `VarArrayCopyForEach`, `FindVarData`: длины свежего и исходного тел различаются.
 - `VarInvalidNullOp` занят другим участником.
 

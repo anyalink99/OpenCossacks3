@@ -1,6 +1,6 @@
 # История восстановления
 
-22 ноября 2026. Delphi `Variants._VarNeg`, `NullCompare` и `_VarFromInt` подключены из Pascal: 1 039 байт исходного покрытия. [Доказательства](../decomp/experiments/variants-pascal-remainder-20261122/README.md).
+22 ноября 2026. Delphi `Variants._VarNeg`, `NullCompare`, `_VarFromInt` и `_VarToIntf` подключены из Pascal: 1 224 байта исходного покрытия. [Доказательства](../decomp/experiments/variants-pascal-remainder-20261122/README.md).
 
 22 ноября 2026. Delphi `SysUtils.IsLeapYear` и `SysUtils.MapException` подключены из Pascal. Переход с DCU добавил 184 байта исходного покрытия. [Доказательства](../decomp/experiments/delphi-sysutils-calendar-exception-20261122/README.md).
 
