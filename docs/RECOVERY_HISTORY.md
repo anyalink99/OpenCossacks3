@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Установлены 164 байта Pascal из четырёх слотов Delphi `IniFiles` и `TypInfo` вне исторического индекса. [Доказательства](../decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/README.md).
+
 22 ноября 2026. Delphi `Registry.CloseKey` и два слота жизненного цикла модуля добавили 123 уникальных байта Pascal, из них 77 вне исторического индекса. [Доказательства](../decomp/experiments/delphi-registry-close-lifecycle-20261122/README.md).
 
 22 ноября 2026. Delphi `SysUtils.IsLeapYear` и `SysUtils.MapException` подключены из Pascal. Переход с DCU добавил 184 байта исходного покрытия. [Доказательства](../decomp/experiments/delphi-sysutils-calendar-exception-20261122/README.md).

@@ -97,6 +97,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json": "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json": "decomp/experiments/delphi-registry-close-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json": "decomp/experiments/delphi-stock-clipboard-text-20261120/verify.py",
@@ -903,6 +904,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
@@ -9053,6 +9055,34 @@
         ]
       ],
       "va": 4332108
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+        "recovered/project.json:set958"
+      ],
+      "ranges": [
+        [
+          4332224,
+          4332303
+        ]
+      ],
+      "va": 4332224
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+        "recovered/project.json:set958"
+      ],
+      "ranges": [
+        [
+          4332304,
+          4332312
+        ]
+      ],
+      "va": 4332304
     },
     {
       "indexed_ranges": [
@@ -30687,6 +30717,34 @@
         ]
       ],
       "va": 4496544
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+        "recovered/project.json:set958"
+      ],
+      "ranges": [
+        [
+          4496712,
+          4496781
+        ]
+      ],
+      "va": 4496712
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/proof.json",
+        "recovered/project.json:set958"
+      ],
+      "ranges": [
+        [
+          4496784,
+          4496792
+        ]
+      ],
+      "va": 4496784
     },
     {
       "indexed_ranges": [
@@ -265701,10 +265759,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 44.1001074982534,
-    "full_proved_bytes": 1536730,
+    "full_proved_bytes": 1536894,
     "indexed_bytes": 1321794,
-    "outside_index_bytes": 214936,
-    "unique_bodies": 14380,
+    "outside_index_bytes": 215100,
+    "unique_bodies": 14384,
     "unique_indexed_bodies": 12493
   }
 }

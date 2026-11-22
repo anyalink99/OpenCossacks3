@@ -1,0 +1,519 @@
+{
+  "claim": "Fresh editable Delphi managed string bytes with startup table and typed ownership.",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "ManagedUnitsProbe.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "4c48dea03b349a1689b3708567414319b41bbecb7f8d66ff91d6c590afd79218",
+      "file_offset": 134848,
+      "indexed_bytes": 0,
+      "instructions": 26,
+      "link_proof": {
+        "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+        "compiled_finalizer": 4254212,
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_initializer": 4254292,
+        "compiled_sha256": "b3c50184bf67cb7d94472868d28d9a319c16edd23ce6d1404ebf9d17f24e8ffc",
+        "compiled_unit_index": 9,
+        "compiled_va": 4254212,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          6,
+          2,
+          5,
+          5,
+          5,
+          5,
+          6,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "4c48dea03b349a1689b3708567414319b41bbecb7f8d66ff91d6c590afd79218",
+        "native_va": 4332224,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4254282,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "061b4200",
+            "native_target": 4332294,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4278332,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "00fd8f00",
+            "native_target": 9436416,
+            "offset": 19,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4254268,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1f",
+            "native_target": 4332280,
+            "offset": 24,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4273052,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "7c318f00",
+            "native_target": 9384316,
+            "offset": 26,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209024,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1d39feff",
+            "native_target": 4215808,
+            "offset": 31,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4273044,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "74318f00",
+            "native_target": 9384308,
+            "offset": 36,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4198400,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "18114000",
+            "native_target": 4198680,
+            "offset": 47,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4211288,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7847feff",
+            "native_target": 4219504,
+            "offset": 52,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4254289,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "0d1b4200",
+            "native_target": 4332301,
+            "offset": 65,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207392,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1132feff",
+            "native_target": 4214044,
+            "offset": 71,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4254281,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "native_target": 4332293,
+            "offset": 76,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "size": 79,
+        "unit_role": "finalization"
+      },
+      "map_symbol": "TypInfo.TypInfo",
+      "name": "Finalization",
+      "size": 79,
+      "unit": "TypInfo",
+      "va": 4332224
+    },
+    {
+      "baseline_sha256": "fda8e1f90e7a288689a92b7744d47a8bc680b6237b2b2812e0445f2aee333b06",
+      "file_offset": 134928,
+      "indexed_bytes": 0,
+      "instructions": 2,
+      "link_proof": {
+        "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+        "compiled_finalizer": 4254212,
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_initializer": 4254292,
+        "compiled_sha256": "e8929730b595c1b3b05ec302d31bc65dc061347532eeaff286a25cf9c8a8a75d",
+        "compiled_unit_index": 9,
+        "compiled_va": 4254292,
+        "instruction_sizes": [
+          7,
+          1
+        ],
+        "native_sha256": "fda8e1f90e7a288689a92b7744d47a8bc680b6237b2b2812e0445f2aee333b06",
+        "native_va": 4332304,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4278332,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "00fd8f00",
+            "native_target": 9436416,
+            "offset": 2,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "size": 8,
+        "unit_role": "initialization"
+      },
+      "map_symbol": "TypInfo.TypInfo",
+      "name": "Initialization",
+      "size": 8,
+      "unit": "TypInfo",
+      "va": 4332304
+    },
+    {
+      "baseline_sha256": "774dd70bbc58f07b94b92b849663bfed65596aed699ab27f268f05774e68c7f2",
+      "file_offset": 299336,
+      "indexed_bytes": 0,
+      "instructions": 24,
+      "link_proof": {
+        "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+        "compiled_finalizer": 4267852,
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_initializer": 4267924,
+        "compiled_sha256": "88236a26a42690919fee9183f9f70fc8da1fdf1d61d21eb30539e4cc4cb6d467",
+        "compiled_unit_index": 13,
+        "compiled_va": 4267852,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          6,
+          2,
+          5,
+          5,
+          6,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "774dd70bbc58f07b94b92b849663bfed65596aed699ab27f268f05774e68c7f2",
+        "native_va": 4496712,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4267912,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "849d4400",
+            "native_target": 4496772,
+            "offset": 7,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4278396,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "b4ff8f00",
+            "native_target": 9437108,
+            "offset": 19,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267898,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "15",
+            "native_target": 4496758,
+            "offset": 24,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4273060,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "70388f00",
+            "native_target": 9386096,
+            "offset": 26,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 4,
+            "compiled_target": 4198400,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "18114000",
+            "native_target": 4198680,
+            "offset": 37,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4211288,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fac4fbff",
+            "native_target": 4219504,
+            "offset": 42,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267919,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "image_immediate",
+            "literal_read": false,
+            "native_field_hex": "8b9d4400",
+            "native_target": 4496779,
+            "offset": 55,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207392,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "93affbff",
+            "native_target": 4214044,
+            "offset": 61,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4267911,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f8",
+            "native_target": 4496771,
+            "offset": 66,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "size": 69,
+        "unit_role": "finalization"
+      },
+      "map_symbol": "IniFiles.IniFiles",
+      "name": "Finalization",
+      "size": 69,
+      "unit": "IniFiles",
+      "va": 4496712
+    },
+    {
+      "baseline_sha256": "1cfb3929f453b35f949d70654642216fc8543458d54d3d9cffcefa8074efd798",
+      "file_offset": 299408,
+      "indexed_bytes": 0,
+      "instructions": 2,
+      "link_proof": {
+        "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+        "compiled_finalizer": 4267852,
+        "compiled_finally_handlers": [
+          4207392
+        ],
+        "compiled_initializer": 4267924,
+        "compiled_sha256": "e13b0d7037e7f3fb56c596e7d0676817e32d050dcbbbb6ad0652de9c9bce33dc",
+        "compiled_unit_index": 13,
+        "compiled_va": 4267924,
+        "instruction_sizes": [
+          7,
+          1
+        ],
+        "native_sha256": "1cfb3929f453b35f949d70654642216fc8543458d54d3d9cffcefa8074efd798",
+        "native_va": 4496784,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4278396,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": false,
+            "native_field_hex": "b4ff8f00",
+            "native_target": 9437108,
+            "offset": 2,
+            "relative": false,
+            "width": 4
+          }
+        ],
+        "size": 8,
+        "unit_role": "initialization"
+      },
+      "map_symbol": "IniFiles.IniFiles",
+      "name": "Initialization",
+      "size": 8,
+      "unit": "IniFiles",
+      "va": 4496784
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "delphi-ini-typinfo-lifecycle-20261122",
+  "origin": "recovered_pascal",
+  "output_image": "ManagedUnitsProbe.dll",
+  "source_directory": "pascal-rtl-ini-typinfo-lifecycle",
+  "sources": [
+    {
+      "path": "pascal-fast-rtl-123/BUTTONS.RES",
+      "sha256": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d"
+    },
+    {
+      "path": "pascal-fast-rtl-123/CONTROLS.RES",
+      "sha256": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067"
+    },
+    {
+      "path": "pascal-fast-rtl-123/Classes.pas",
+      "sha256": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e"
+    },
+    {
+      "path": "pascal-fast-rtl-123/EXTDLGS.RES",
+      "sha256": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353"
+    },
+    {
+      "path": "pascal-fast-rtl-123/SysUtils.pas",
+      "sha256": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660"
+    },
+    {
+      "path": "pascal-fast-rtl-123/TypInfo.pas",
+      "sha256": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4"
+    },
+    {
+      "path": "pascal-rtl-ini-typinfo-lifecycle/ManagedUnitsProbe.dpr",
+      "sha256": "89632dd66398b219786344283f83ce7d29c99fa82b308f8fec160c689703fac3"
+    },
+    {
+      "path": "pascal-rtl-ini-typinfo-lifecycle/IniFiles.pas",
+      "sha256": "f03b51949aceef9fb78bc94e442291dd17f3965d604c3a307b79e9dd19e05670"
+    }
+  ],
+  "unit_directories": [
+    "pascal-fast-rtl-123"
+  ]
+}
