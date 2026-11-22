@@ -1,7 +1,10 @@
 """Ensure the reviewed migration preserves all other preflight checks."""
 from copy import deepcopy
+from hashlib import sha256
+import json
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -9,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'tools'))
 from recovery_coordination import Refusal
 from recovery_preflight import inspect_project
 import recovery_sysutils_transition as migration
+from native_catalog_overlay import CATALOG, OVERLAY, load
 
 
 class Repository:
@@ -76,6 +80,27 @@ class TransitionTests(unittest.TestCase):
         candidate['pascal_layers'][1]['source_directory'] = 'different'
         with self.assertRaisesRegex(Refusal, 'Previously installed Pascal layers changed'):
             self.inspect(candidate)
+
+    def test_catalog_overlay_protects_the_base_and_all_other_rows(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / CATALOG).parent.mkdir(parents=True)
+            unchanged = dict(va=0x402000, ownership_status='frozen_owner')
+            rows = [unchanged, *(dict(va=va, ownership_status='frozen_owner') for va in migration.SLOTS)]
+            raw = json.dumps(dict(schema=2, input_sha256={}, rows=rows)).encode()
+            (root / CATALOG).write_bytes(raw)
+            overlay = dict(schema=1, base_sha256=sha256(raw).hexdigest(), ledger_sha256='ledger',
+                           accepted_overlay={}, rows=[dict(row, ownership_status='accepted_owner') for row in rows[1:]])
+            (root / OVERLAY).write_text(json.dumps(overlay), encoding='utf-8')
+            self.assertEqual(load(root)['rows'], [unchanged, *overlay['rows']])
+            (root / CATALOG).write_bytes(raw + b' ')
+            with self.assertRaisesRegex(ValueError, 'different historical input'):
+                load(root)
+            (root / CATALOG).write_bytes(raw)
+            overlay['rows'].append(unchanged)
+            (root / OVERLAY).write_text(json.dumps(overlay), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'exactly the two SysUtils slots'):
+                load(root)
 
 
 if __name__ == '__main__':

@@ -58,7 +58,9 @@ class CatalogDispatchTest(unittest.TestCase):
               candidate(0x401030,'conditional',[])]
         def query(args):
             output=io.StringIO()
-            with patch.object(native_index,'load_index',return_value={'rows':rows}),contextlib.redirect_stdout(output):
+            with (patch.object(native_index,'load_index',return_value={'rows':rows}),
+                  patch('native_catalog_overlay.load_verified',return_value={'rows':rows}),
+                  contextlib.redirect_stdout(output)):
                 self.assertEqual(recovery.main(['catalog',*args]),0)
             return json.loads(output.getvalue())
         self.assertEqual([r['va'] for r in query([])['rows']],[0x401020])
@@ -79,8 +81,8 @@ class CatalogDispatchTest(unittest.TestCase):
                 native_index.load_index(root)
 
     def test_region_inventory_and_new_boundary_evidence(self):
-        import native_index
-        data=native_index.load_index()
+        from native_catalog_overlay import load_verified
+        data=load_verified(Path(__file__).resolve().parents[1])
         updated=next(r for r in data['rows'] if 'completion' in r['evidence'])
         self.assertFalse(updated['ranges'])
         for args in (['--regions','--limit','1'],['--va',hex(updated['va'])]):

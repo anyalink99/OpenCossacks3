@@ -13,16 +13,24 @@
       "before": "c843b8de710cef73f914a4b0156db335eac248c3"
     },
     "decomp/experiments/recovery-iteration-126/runner.py": {
-      "after": "b9c8d1939d59978766f82fecf7549bf6cc80e709",
+      "after": "5a1ab4b3def1eda95f278e69fe067204f965eae3",
       "before": "5ea1e8d8032ba42b3fddd140d6b0fed37f9b77bd"
+    },
+    "decomp/reference/native_index_sysutils_overlay_v1.json": {
+      "after": "7a7e0b0d01d1631a29613af9b07a0296854fc612",
+      "before": null
     },
     "tools/diagnostics_workflow.py": {
       "after": "003e06a00e9c1e1fd0f48dd7d78e0ccf842df19b",
       "before": "65273ed2c01d00f9f243ae288eb7cd0dca9eac2f"
     },
+    "tools/native_catalog_overlay.py": {
+      "after": "895d8b081f09380f16030a1a591e6299ed0babc6",
+      "before": null
+    },
     "tools/recovery.py": {
-      "after": "4aa92eec2c7b86663178f9a71615b927d8c3e550",
-      "before": "cbeab0a1b004e2db176bc0b1fc9ee056d5e7abdc"
+      "after": "7f9e3402e40a82c3431013f7ba1ecc0d3ee4044d",
+      "before": "4aa92eec2c7b86663178f9a71615b927d8c3e550"
     },
     "tools/recovery_accept_batches.py": {
       "after": "832512448ea12508f1516a5ec024f6bdd45060f1",
@@ -51,6 +59,10 @@
     "tools/test_diagnostics_workflow.py": {
       "after": "cb8733d44311a835b8011960dd7e3c04145c8470",
       "before": "4135cea42eeeaaa40b145683260ade9817ad2837"
+    },
+    "tools/test_native_catalog_cli.py": {
+      "after": "069df94934b55ccceb09b12dd541a29b0c622975",
+      "before": "232114a0c6e8231da4937ec8938ab91c7ad7db5a"
     },
     "tools/test_recovery_coordination.py": {
       "after": "48071d4206b57011bbd76faf16653b6694230510",

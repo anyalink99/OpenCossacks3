@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "base_sha256": "f4b3b9db4acf83e17e61879707f63ac1ee1542e292333796df55fd7b426ff3e7",
+  "ledger_sha256": "fe8805d56fcfbebf452d39201a440042e48c51e22d0c129ed3866f213630add8",
+  "accepted_overlay": {
+    "base_commit": "3fc463bd11119f7702b9653ba5735755d87dbed7",
+    "added_owners": 4055,
+    "current_accepted_owners": 14377,
+    "historical_region_inventory": true,
+    "source_credit_added_by_catalog": 0
+  },
+  "rows": [
+    {
+      "va": 4254956,
+      "ownership_status": "accepted_owner",
+      "ranges": [
+        {
+          "start": 4254956,
+          "end": 4255013
+        }
+      ],
+      "range_evidence": [
+        {
+          "start": 4254956,
+          "end": 4255013,
+          "basis": "frozen_index"
+        },
+        {
+          "start": 4254956,
+          "end": 4255013,
+          "basis": "accepted_proof"
+        }
+      ],
+      "candidate_ranges": [],
+      "names": [
+        "sysutils.IsLeapYear"
+      ],
+      "evidence": {
+        "observations": {
+          "record_ids": [],
+          "classifications": [
+            "exact_indexed_entry"
+          ]
+        },
+        "accepted": {
+          "proof_sources": [
+            "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
+            "recovered/project.json:set955"
+          ]
+        }
+      }
+    },
+    {
+      "va": 4264344,
+      "ownership_status": "accepted_owner",
+      "ranges": [
+        {
+          "start": 4264344,
+          "end": 4264471
+        }
+      ],
+      "range_evidence": [
+        {
+          "start": 4264344,
+          "end": 4264471,
+          "basis": "frozen_index"
+        },
+        {
+          "start": 4264344,
+          "end": 4264471,
+          "basis": "accepted_proof"
+        }
+      ],
+      "candidate_ranges": [],
+      "names": [
+        "sysutils.MapException"
+      ],
+      "evidence": {
+        "observations": {
+          "record_ids": [],
+          "classifications": [
+            "exact_indexed_entry"
+          ]
+        },
+        "accepted": {
+          "proof_sources": [
+            "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
+            "recovered/project.json:set955"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -126,7 +126,7 @@ def main(argv=None):
     assets=commands.add_parser('runtime-assets');assets.add_argument('--installed',type=Path,required=True);assets.add_argument('--destination',type=Path,required=True)
     args=ap.parse_args(argv);root=args.repo.resolve()
     if args.action=='catalog':
-        import native_index
+        from native_catalog_overlay import catalog_main
         options=[]
         for key in ('name','va','status','limit','format','save_evidence'):
             value=getattr(args,key)
@@ -136,8 +136,7 @@ def main(argv=None):
         if args.evidence:options.append('--evidence')
         for key in ('attempt_report','journal','attempt_archive'):
             for value in getattr(args,key):options.extend(['--'+key.replace('_','-'),value])
-        if args.evidence:return native_index.main(options,root=root,remote=args.remote,main=args.main)
-        return native_index.main(options,root=root)
+        return catalog_main(options,root,args.remote,args.main)
     if args.action=='archive-evidence':
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
         from recovery_archive_evidence import main as archive_evidence
