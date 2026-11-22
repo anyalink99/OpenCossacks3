@@ -1,9 +1,12 @@
 """Fresh Delphi SysUtils source evidence for two exact stock-slot replacements."""
 import argparse
+from functools import partial
 import importlib.util
 import json
 from pathlib import Path
 import sys
+from tempfile import mkdtemp
+from types import SimpleNamespace
 
 
 HERE = Path(__file__).resolve().parent
@@ -35,6 +38,11 @@ def verify(freeze=False):
 
     for path, digest in read(HISTORICAL / 'inputs-sha256.json').items():
         assert sha((D / path).read_bytes()) == digest, path
+    # The guarded compiler aliases only paths owned by this checkout.
+    scratch = D.parent / '.local'
+    scratch.mkdir(exist_ok=True)
+    old.build.tempfile = SimpleNamespace(mkdtemp=partial(mkdtemp, dir=scratch),
+                                         gettempdir=lambda: str(scratch))
     fresh, compiled, native, index, _, _, directory, _ = old.build.run()
     try:
         frozen = read(HISTORICAL / 'proof.json')
