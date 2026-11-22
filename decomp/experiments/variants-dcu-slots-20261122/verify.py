@@ -22,7 +22,7 @@ STOCK = 'pascal-stock-rtl'
 SCAFFOLD_PROBE = 'TCustomVariantType._AddRef'   # constant-result stub: must stay zero-credit DCU
 
 
-def run(install):
+def run(install, refresh=False):
     native = base.engine.load_image()
     project = read(PROJECT / 'project.json')
     layers = project['pascal_layers']
@@ -132,11 +132,16 @@ def run(install):
         (HERE / 'inputs-sha256.json').write_bytes(base.encode(pins))
     else:
         assert mine == [layer]
-        assert report == read(HERE / 'proof.json') and pins == read(HERE / 'inputs-sha256.json')
+        assert report == read(HERE / 'proof.json')
+        if refresh:   # inputs changed without changing the proof: record their current digests
+            (HERE / 'inputs-sha256.json').write_bytes(base.encode(pins))
+        assert pins == read(HERE / 'inputs-sha256.json')
     print('Fresh source bytes', total, flush=True)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--install', action='store_true')
-    run(parser.parse_args().install)
+    parser.add_argument('--refresh-pins', action='store_true')
+    options = parser.parse_args()
+    run(options.install, options.refresh_pins)
