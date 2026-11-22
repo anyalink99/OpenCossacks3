@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Профили `d7-frames-bounds-v1` и `d7-except-sparse-case-v6`, общее правило замены DCU, пересборка носителей и правила привязки форка OSW для сканера. 29 тел Variants, 9 слотов DCU и 3 конструктора GLScene: 12 456 байт. [Variants](../decomp/experiments/variants-pascal-remainder-20261122/README.md).
+
 22 ноября 2026. Объединены локальные партии по 36 claims RegExpr, GLScene и Delphi. Прирост установленного исходного покрытия составил 13 423 уникальных байта. [Пакет и маршрут проверки](../decomp/experiments/combined-publication-20261122/README.md).
 
 22 ноября 2026. Из проверенных Pascal-значений порождаются 42 строковых операнда PsAPI и SynEdit, 942 уникальных байта данных. [Доказательства](../decomp/experiments/pascal-string-operand-storage-20261122/README.md).
