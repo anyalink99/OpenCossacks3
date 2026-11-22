@@ -446,6 +446,7 @@
     "decomp/experiments/opengl-loader-57/proof.json": "decomp/experiments/opengl-loader-57/verify.py",
     "decomp/experiments/opengl-shader-attribute-20261121/proof.json": "decomp/experiments/opengl-shader-attribute-20261121/verify.py",
     "decomp/experiments/opengl-texcoord-modes-20261121/proof.json": "decomp/experiments/opengl-texcoord-modes-20261121/verify.py",
+    "decomp/experiments/osw-frame-constructors-20261122/proof.json": "decomp/experiments/osw-frame-constructors-20261122/verify.py",
     "decomp/experiments/paired-library-counters-20261122/proof.json": "decomp/experiments/paired-library-counters-20261122/verify.py",
     "decomp/experiments/pascal-string-operand-storage-20261122/proof.json": "decomp/experiments/pascal-string-operand-storage-20261122/verify.py",
     "decomp/experiments/project-options-66/edit-demo.json": "decomp/experiments/project-options-66/edit_demo.py",
@@ -674,7 +675,9 @@
     "decomp/experiments/validation-policy-80/proof.json": "decomp/experiments/validation-policy-80/verify.py",
     "decomp/experiments/variants-any-numeric-and-copy-20261120/proof.json": "decomp/experiments/variants-any-numeric-and-copy-20261120/verify.py",
     "decomp/experiments/variants-custom-type-20261121/proof.json": "decomp/experiments/variants-custom-type-20261121/verify.py",
+    "decomp/experiments/variants-dcu-slots-20261122/proof.json": "decomp/experiments/variants-dcu-slots-20261122/verify.py",
     "decomp/experiments/variants-error-paths-20261121/proof.json": "decomp/experiments/variants-error-paths-20261121/verify.py",
+    "decomp/experiments/variants-pascal-remainder-20261122/proof.json": "decomp/experiments/variants-pascal-remainder-20261122/verify.py",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json": "decomp/experiments/variants-stock-string-conversions-20261120/verify.py",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json": "decomp/experiments/variants-typed-conversion-paths-20261120/verify.py",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/verify.py",
@@ -1301,6 +1304,7 @@
     "decomp/experiments/opengl-loader-57/proof.json",
     "decomp/experiments/opengl-shader-attribute-20261121/proof.json",
     "decomp/experiments/opengl-texcoord-modes-20261121/proof.json",
+    "decomp/experiments/osw-frame-constructors-20261122/proof.json",
     "decomp/experiments/paired-library-counters-20261122/proof.json",
     "decomp/experiments/pascal-string-operand-storage-20261122/proof.json",
     "decomp/experiments/project-options-66/edit-demo.json",
@@ -1529,7 +1533,9 @@
     "decomp/experiments/validation-policy-80/proof.json",
     "decomp/experiments/variants-any-numeric-and-copy-20261120/proof.json",
     "decomp/experiments/variants-custom-type-20261121/proof.json",
+    "decomp/experiments/variants-dcu-slots-20261122/proof.json",
     "decomp/experiments/variants-error-paths-20261121/proof.json",
+    "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
@@ -7434,6 +7440,164 @@
     {
       "indexed_ranges": [
         [
+          4302860,
+          4302911
+        ],
+        [
+          4302995,
+          4303459
+        ],
+        [
+          4303543,
+          4303917
+        ],
+        [
+          4303947,
+          4303957
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1009"
+      ],
+      "ranges": [
+        [
+          4302860,
+          4303957
+        ]
+      ],
+      "va": 4302860
+    },
+    {
+      "indexed_ranges": [
+        [
+          4303964,
+          4304104
+        ],
+        [
+          4304131,
+          4304139
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1007"
+      ],
+      "ranges": [
+        [
+          4303964,
+          4304139
+        ]
+      ],
+      "va": 4303964
+    },
+    {
+      "indexed_ranges": [
+        [
+          4304140,
+          4304271
+        ],
+        [
+          4304298,
+          4304306
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1007"
+      ],
+      "ranges": [
+        [
+          4304140,
+          4304306
+        ]
+      ],
+      "va": 4304140
+    },
+    {
+      "indexed_ranges": [
+        [
+          4304308,
+          4304346
+        ],
+        [
+          4304392,
+          4304520
+        ],
+        [
+          4304547,
+          4304555
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1009"
+      ],
+      "ranges": [
+        [
+          4304308,
+          4304555
+        ]
+      ],
+      "va": 4304308
+    },
+    {
+      "indexed_ranges": [
+        [
+          4304556,
+          4304590
+        ],
+        [
+          4304690,
+          4304737
+        ],
+        [
+          4304764,
+          4304772
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1009"
+      ],
+      "ranges": [
+        [
+          4304556,
+          4304772
+        ]
+      ],
+      "va": 4304556
+    },
+    {
+      "indexed_ranges": [
+        [
+          4304772,
+          4304810
+        ],
+        [
+          4304858,
+          4304969
+        ],
+        [
+          4304996,
+          4305004
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1009"
+      ],
+      "ranges": [
+        [
+          4304772,
+          4305004
+        ]
+      ],
+      "va": 4304772
+    },
+    {
+      "indexed_ranges": [
+        [
           4305004,
           4305175
         ]
@@ -7510,6 +7674,37 @@
     {
       "indexed_ranges": [
         [
+          4305616,
+          4305667
+        ],
+        [
+          4305751,
+          4306215
+        ],
+        [
+          4306299,
+          4306652
+        ],
+        [
+          4306691,
+          4306704
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1009"
+      ],
+      "ranges": [
+        [
+          4305616,
+          4306704
+        ]
+      ],
+      "va": 4305616
+    },
+    {
+      "indexed_ranges": [
+        [
           4306708,
           4306891
         ]
@@ -7582,6 +7777,33 @@
         ]
       ],
       "va": 4307072
+    },
+    {
+      "indexed_ranges": [
+        [
+          4307148,
+          4307174
+        ],
+        [
+          4307258,
+          4307624
+        ],
+        [
+          4307708,
+          4307984
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1006"
+      ],
+      "ranges": [
+        [
+          4307148,
+          4307984
+        ]
+      ],
+      "va": 4307148
     },
     {
       "indexed_ranges": [
@@ -7677,6 +7899,33 @@
         ]
       ],
       "va": 4309340
+    },
+    {
+      "indexed_ranges": [
+        [
+          4309368,
+          4309402
+        ],
+        [
+          4309486,
+          4309725
+        ],
+        [
+          4309755,
+          4309765
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1008"
+      ],
+      "ranges": [
+        [
+          4309368,
+          4309765
+        ]
+      ],
+      "va": 4309368
     },
     {
       "indexed_ranges": [
@@ -8023,6 +8272,25 @@
     {
       "indexed_ranges": [
         [
+          4316760,
+          4316945
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1006"
+      ],
+      "ranges": [
+        [
+          4316760,
+          4316945
+        ]
+      ],
+      "va": 4316760
+    },
+    {
+      "indexed_ranges": [
+        [
           4316964,
           4317118
         ]
@@ -8038,6 +8306,25 @@
         ]
       ],
       "va": 4316964
+    },
+    {
+      "indexed_ranges": [
+        [
+          4317136,
+          4317196
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1006"
+      ],
+      "ranges": [
+        [
+          4317136,
+          4317196
+        ]
+      ],
+      "va": 4317136
     },
     {
       "indexed_ranges": [
@@ -8365,6 +8652,177 @@
     {
       "indexed_ranges": [
         [
+          4320660,
+          4320829
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1006"
+      ],
+      "ranges": [
+        [
+          4320660,
+          4320829
+        ]
+      ],
+      "va": 4320660
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322368,
+          4322387
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4322368,
+          4322387
+        ]
+      ],
+      "va": 4322368
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322388,
+          4322618
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1006"
+      ],
+      "ranges": [
+        [
+          4322388,
+          4322618
+        ]
+      ],
+      "va": 4322388
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322620,
+          4322638
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4322620,
+          4322638
+        ]
+      ],
+      "va": 4322620
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322640,
+          4322697
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4322640,
+          4322697
+        ]
+      ],
+      "va": 4322640
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322700,
+          4322739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4322700,
+          4322739
+        ]
+      ],
+      "va": 4322700
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322740,
+          4322779
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4322740,
+          4322779
+        ]
+      ],
+      "va": 4322740
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322780,
+          4322823
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4322780,
+          4322823
+        ]
+      ],
+      "va": 4322780
+    },
+    {
+      "indexed_ranges": [
+        [
+          4322824,
+          4322915
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1006"
+      ],
+      "ranges": [
+        [
+          4322824,
+          4322929
+        ]
+      ],
+      "va": 4322824
+    },
+    {
+      "indexed_ranges": [
+        [
           4324488,
           4324509
         ]
@@ -8494,6 +8952,33 @@
         ]
       ],
       "va": 4324680
+    },
+    {
+      "indexed_ranges": [
+        [
+          4324724,
+          4324749
+        ],
+        [
+          4324833,
+          4325096
+        ],
+        [
+          4325180,
+          4325473
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set1006"
+      ],
+      "ranges": [
+        [
+          4324724,
+          4325473
+        ]
+      ],
+      "va": 4324724
     },
     {
       "indexed_ranges": [
@@ -8754,6 +9239,44 @@
     {
       "indexed_ranges": [
         [
+          4327208,
+          4327227
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4327208,
+          4327227
+        ]
+      ],
+      "va": 4327208
+    },
+    {
+      "indexed_ranges": [
+        [
+          4327228,
+          4327236
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4327228,
+          4327236
+        ]
+      ],
+      "va": 4327228
+    },
+    {
+      "indexed_ranges": [
+        [
           4327236,
           4327242
         ]
@@ -8807,6 +9330,25 @@
         ]
       ],
       "va": 4327252
+    },
+    {
+      "indexed_ranges": [
+        [
+          4327260,
+          4327279
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-dcu-slots-20261122/proof.json",
+        "recovered/project.json:set1005"
+      ],
+      "ranges": [
+        [
+          4327260,
+          4327279
+        ]
+      ],
+      "va": 4327260
     },
     {
       "indexed_ranges": [
@@ -81655,6 +82197,25 @@
         ]
       ],
       "va": 5033168
+    },
+    {
+      "indexed_ranges": [
+        [
+          5033992,
+          5034065
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/osw-frame-constructors-20261122/proof.json",
+        "recovered/project.json:set1010"
+      ],
+      "ranges": [
+        [
+          5033992,
+          5034065
+        ]
+      ],
+      "va": 5033992
     },
     {
       "indexed_ranges": [
@@ -235935,6 +236496,25 @@
     {
       "indexed_ranges": [
         [
+          8881684,
+          8881751
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/osw-frame-constructors-20261122/proof.json",
+        "recovered/project.json:set1010"
+      ],
+      "ranges": [
+        [
+          8881684,
+          8881751
+        ]
+      ],
+      "va": 8881684
+    },
+    {
+      "indexed_ranges": [
+        [
           8881800,
           8881865
         ]
@@ -235950,6 +236530,25 @@
         ]
       ],
       "va": 8881800
+    },
+    {
+      "indexed_ranges": [
+        [
+          8881868,
+          8881983
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/osw-frame-constructors-20261122/proof.json",
+        "recovered/project.json:set1010"
+      ],
+      "ranges": [
+        [
+          8881868,
+          8881983
+        ]
+      ],
+      "va": 8881868
     },
     {
       "indexed_ranges": [],
@@ -267365,11 +267964,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.36711821271309,
-    "full_proved_bytes": 1548747,
-    "indexed_bytes": 1329797,
-    "outside_index_bytes": 218950,
-    "unique_bodies": 14473,
-    "unique_indexed_bodies": 12542
+    "byte_percentage": 44.542945585598574,
+    "full_proved_bytes": 1555215,
+    "indexed_bytes": 1335067,
+    "outside_index_bytes": 220148,
+    "unique_bodies": 14500,
+    "unique_indexed_bodies": 12569
   }
 }
