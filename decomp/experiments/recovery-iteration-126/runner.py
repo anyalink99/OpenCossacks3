@@ -25,6 +25,10 @@ DATA_TRANSITION = HERE.parent / 'checkpoint-string-operands-20261122'
 data_spec = importlib.util.spec_from_file_location('_checkpoint_data_transition', DATA_TRANSITION / 'transition.py')
 data_transition = importlib.util.module_from_spec(data_spec)
 data_spec.loader.exec_module(data_transition)
+pins_spec = importlib.util.spec_from_file_location('_string_operand_proof_pins', DATA_TRANSITION / 'proof_pins.py')
+proof_pins = importlib.util.module_from_spec(pins_spec)
+pins_spec.loader.exec_module(proof_pins)
+legacy.old.pins = proof_pins.extend(legacy.old.pins, legacy.old.safe_file, process.sha, process.require)
 SYSUTILS_TRANSITION = HERE.parent / 'delphi-sysutils-calendar-exception-20261122'
 growth.tooling.INVENTORY = DATA_TRANSITION / 'reviewed-inputs.json'
 catalog_spec = importlib.util.spec_from_file_location('_sysutils_catalog', SYSUTILS_TRANSITION / 'catalog.py')
