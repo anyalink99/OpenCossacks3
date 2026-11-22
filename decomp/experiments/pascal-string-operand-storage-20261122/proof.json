@@ -1,0 +1,1086 @@
+{
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/delphi-psapi-20261122/inputs-sha256.json": "4b923c10badb554b535f0c64f66e36ad46d4ec0fe2571e85116c6a767652a2ba",
+    "decomp/experiments/delphi-psapi-20261122/proof.json": "ee0cf4095cf5d42ba276123615ef85c0315d042fd9e8905e660418ddddada7e0",
+    "decomp/experiments/delphi-psapi-20261122/verify.py": "d7a25a135fed495ff9a0ea3bf0d051d2cfa439f620d53f7cd2877e31364b4167",
+    "decomp/experiments/fixed-map-bindings-127/map_binding.py": "8259969c733fcabc10e3ba744510509368dd27facf9e9cb2ca77904f909b136a",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/library-ansi-storage-20261122/verify.py": "986dc813b2e157d0d1602990b1944d440acafce43e6902bffbb496191b377faa",
+    "decomp/experiments/pascal-string-operand-storage-20261122/cases.json": "7306c3f32d5efbb997208919cb0afc669bd613a954757acc8b1589560e5969b4",
+    "decomp/experiments/pascal-string-operand-storage-20261122/physical.py": "07b4525d7ba48940715ebd5c20cdf89ee59bcd90b5d3b216337095b0e7dbe71b",
+    "decomp/experiments/pascal-string-operand-storage-20261122/verify.py": "cb9c20d6fff03df65f0d8d15db801f9e14d93e682f3951f249608935c8032f45",
+    "decomp/recovered/asm/00_004a1002_pascal_strings.asm": "7a18b877fb67fc201fda249c79bcfa87ec97b71969d45810e20a07d012263c40",
+    "decomp/recovered/asm/00_008a1032.asm": "59d22f9f6fb31d5a0e73e87455484c78b8df5208a4d7d60097ead9f424b2c72e",
+    "decomp/recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-glscene-scene/svn-2004-06-30-GLScene/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-library-synedit-mark-gutter-20261121/SynEdit.pas": "7b6e1bf9f807942ba6aeb875f46ef78f99df58eea6be7b6cf4b2cdb5947cac1c",
+    "decomp/recovered/pascal-library-synedit-mark-gutter-20261121/SynGutterMarkViews.pas": "152b9097f53d4dc6d8207b6e495adad6181a12a65e5c65504794356fe2b2b940",
+    "decomp/recovered/pascal-library-synedit-mark-gutter-20261121/SynGutterProbe.dpr": "003828c7aadc793510342f78db751db02db91d61f0ee98a0f3d07012b4e36fc6",
+    "decomp/recovered/pascal-psapi-20261122/PsAPI.pas": "9ff98e340f397f365a81d580167061510a0ac32062add1cf7a83ad41137205ca",
+    "decomp/recovered/pascal-psapi-20261122/PsAPIProbe.dpr": "f76ed9ed6914328ab79d81e7a117d49c05e4353c44d478eb22cf4fc1677143b5",
+    "decomp/recovered/pascal-synedit78/SynProbe.dpr": "9d8edcbe8b940ad1b1793818b9a96c3064660347a4ae36620fd99fb13c972ba3",
+    "decomp/recovered/pascal-synedit78/upstream/SynEdit.inc": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982",
+    "decomp/recovered/pascal-synedit78/upstream/SynEdit.pas": "3947ac96dbbd3e45efc952ddf3ae6ad0e6f8d0d4af807a475f96bafe2b348dd2",
+    "decomp/recovered/pascal-synedit78/upstream/SynEdit.res": "e8ebfef79fceccb19ffa0941e83bc9d983991242d152b148b4195c743683044e",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas": "598d9fbdb2b9a7223fa22380cc54b335c7d88c03eed0b666785a8c75e9f45fbf",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditKbdHandler.pas": "d24a5e89bafe7919e504e087bbd85208c0442d06c4dc65eda673fb7c8465aa40",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditKeyCmds.pas": "8b749932cfe10517b52d43df178be48e409099eee02063447f00f6a7e0954bed",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditKeyConst.pas": "c6c98c68b35b94360dfb98c569594fa8602a62fd499822560a0fbaf92b57f72e",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditMiscClasses.pas": "8d9364474ad2d6ca855fcdcd63150a8975639f3555b5cbb64c94e932cee4b8e5",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditMiscProcs.pas": "e4a9b464c7133b716c8eec68932bb5a5d9ddc3220bec3e6feec66514fe2dfc83",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditSearch.pas": "17eb5d24d1d84e00327d009c38be6c2a44d152f633c20f856f2b2efb7f48cb05",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditStrConst.pas": "b24588497541b1f17ffff48466e7736c6af19bc34c4c65f0353aeb52cf652df8",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditTextBuffer.pas": "3a93ff445f243ffd6485b11abb2bc2e59afd9d49f520d249427fd17a276df805",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditTypes.pas": "f4f5bcff0de2a62f300a0f6c85bbf0d821df4af6e9583427ff46751bd75633a3",
+    "decomp/recovered/pascal-synedit78/upstream/SynEditWordWrap.pas": "af1670da8310e72bf3184bc1fc270d2e9170d97b8df7c4097f26df8968b1f726",
+    "decomp/recovered/pascal-synedit78/upstream/SynHighlighterMulti.pas": "0ad0bc205c077b318c78e4ff86a9ee1370dc60e71f99671cdfac07a12e2ddfe3",
+    "decomp/recovered/pascal-synedit78/upstream/SynHighlighterPas.pas": "0297374bbdbbce3c1819788e0795e8def4417c8bd97cbff446e44b160144285d",
+    "decomp/recovered/pascal-synedit78/upstream/SynRegExpr.pas": "4cfa90d910096d2eae247c2737a0c0e5e03e81786d0105a42198c31a4ca5acf0",
+    "decomp/recovered/pascal-synedit78/upstream/SynTextDrawer.pas": "d32592eb80461ed989fffe3eaef1a993733b113f34459afe88115d9786978ba4",
+    "decomp/recovered/pascal-synedit79/SynLocaleProbe.dpr": "db92b8e432a2bfd3e3f441274c551f0c41ba34b0348d0379e1f219fa0843d628",
+    "decomp/recovered/pascal-synedit79/upstream/SynEdit.inc": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982",
+    "decomp/recovered/pascal-synedit79/upstream/SynEdit.pas": "71086a5a674af8b1d2319845255f055449249c793e41efdbbb912684d75aca9f",
+    "decomp/recovered/pascal-synedit79/upstream/SynEdit.res": "e8ebfef79fceccb19ffa0941e83bc9d983991242d152b148b4195c743683044e",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditHighlighter.pas": "598d9fbdb2b9a7223fa22380cc54b335c7d88c03eed0b666785a8c75e9f45fbf",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditKbdHandler.pas": "d24a5e89bafe7919e504e087bbd85208c0442d06c4dc65eda673fb7c8465aa40",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditKeyCmds.pas": "ac76c6f5e9f875c9bda43b2245e2978713d6b16cb1248a1cbb3f0dfd52dd0590",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditKeyConst.pas": "c6c98c68b35b94360dfb98c569594fa8602a62fd499822560a0fbaf92b57f72e",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditMiscClasses.pas": "cb3ae6aaaf38428e6626690a6ea1670c720e60f87495e791ffea2e847822a6ac",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditMiscProcs.pas": "e4a9b464c7133b716c8eec68932bb5a5d9ddc3220bec3e6feec66514fe2dfc83",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditSearch.pas": "17eb5d24d1d84e00327d009c38be6c2a44d152f633c20f856f2b2efb7f48cb05",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditStrConst.pas": "b24588497541b1f17ffff48466e7736c6af19bc34c4c65f0353aeb52cf652df8",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditTextBuffer.pas": "260c9f3895cd8c8058b2bfd5658771b5c7d4d3dacdb0452f8fc0dcc4bfba7919",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditTypes.pas": "f4f5bcff0de2a62f300a0f6c85bbf0d821df4af6e9583427ff46751bd75633a3",
+    "decomp/recovered/pascal-synedit79/upstream/SynEditWordWrap.pas": "0dfb92e9a02c59174a011c810485fc740acd5bf70c7b09d9eaaa2451442e38f5",
+    "decomp/recovered/pascal-synedit79/upstream/SynHighlighterMulti.pas": "0ad0bc205c077b318c78e4ff86a9ee1370dc60e71f99671cdfac07a12e2ddfe3",
+    "decomp/recovered/pascal-synedit79/upstream/SynHighlighterPas.pas": "0297374bbdbbce3c1819788e0795e8def4417c8bd97cbff446e44b160144285d",
+    "decomp/recovered/pascal-synedit79/upstream/SynRegExpr.pas": "65df43b1288041a9d69b5547bc684ff942716465c630cbc3cbbadb42a4946ee8",
+    "decomp/recovered/pascal-synedit79/upstream/SynTextDrawer.pas": "d32592eb80461ed989fffe3eaef1a993733b113f34459afe88115d9786978ba4",
+    "decomp/recovered/pascal-ui-synedit-20261116c/SynProbe.dpr": "9d8edcbe8b940ad1b1793818b9a96c3064660347a4ae36620fd99fb13c972ba3",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEdit.inc": "234d2edf3e9be0708a5e256c93479fa01ae9d2b68ee89fb138bb8fd025c44982",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEdit.pas": "7ba7b8a9bccc3d0ea76f4b22109437bce3d5970063be1a85bf42c017e74b6757",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEdit.res": "e8ebfef79fceccb19ffa0941e83bc9d983991242d152b148b4195c743683044e",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditHighlighter.pas": "598d9fbdb2b9a7223fa22380cc54b335c7d88c03eed0b666785a8c75e9f45fbf",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditKbdHandler.pas": "d24a5e89bafe7919e504e087bbd85208c0442d06c4dc65eda673fb7c8465aa40",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas": "8b749932cfe10517b52d43df178be48e409099eee02063447f00f6a7e0954bed",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditKeyConst.pas": "c6c98c68b35b94360dfb98c569594fa8602a62fd499822560a0fbaf92b57f72e",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas": "8d9364474ad2d6ca855fcdcd63150a8975639f3555b5cbb64c94e932cee4b8e5",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditMiscProcs.pas": "e4a9b464c7133b716c8eec68932bb5a5d9ddc3220bec3e6feec66514fe2dfc83",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditSearch.pas": "17eb5d24d1d84e00327d009c38be6c2a44d152f633c20f856f2b2efb7f48cb05",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditStrConst.pas": "b24588497541b1f17ffff48466e7736c6af19bc34c4c65f0353aeb52cf652df8",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditTextBuffer.pas": "3a93ff445f243ffd6485b11abb2bc2e59afd9d49f520d249427fd17a276df805",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditTypes.pas": "f4f5bcff0de2a62f300a0f6c85bbf0d821df4af6e9583427ff46751bd75633a3",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditWordWrap.pas": "af1670da8310e72bf3184bc1fc270d2e9170d97b8df7c4097f26df8968b1f726",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynHighlighterMulti.pas": "0ad0bc205c077b318c78e4ff86a9ee1370dc60e71f99671cdfac07a12e2ddfe3",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynHighlighterPas.pas": "0297374bbdbbce3c1819788e0795e8def4417c8bd97cbff446e44b160144285d",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynRegExpr.pas": "4cfa90d910096d2eae247c2737a0c0e5e03e81786d0105a42198c31a4ca5acf0",
+    "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas": "d32592eb80461ed989fffe3eaef1a993733b113f34459afe88115d9786978ba4",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/d7_except_link.py": "be0b831e2e91937a51474076f7e13c2d6c33d0222d38622b3d80685b5a5b1be8",
+    "decomp/toolchain/c3/d7_except_link_v4.py": "b5342f957e2ae9ad7a1fa96c305a2b0eee08855698bb43ab6418fe4283e07563",
+    "decomp/toolchain/c3/d7_switch_link.py": "982918ecffceb6c4f9ec8a06ee796ad179ce829cf660a23889ac7dcc724c72ba",
+    "decomp/toolchain/c3/operand_storage_fields.py": "6318d981e60afc0b55376e190b5c2cd9621af82deba8738d4bddf28ae6f0b65f",
+    "decomp/toolchain/c3/operand_storage_install.py": "6486095b87a64d494026e0f8fc2e54ffa1477dbca8cf7f45a8f8fb0792d9825c"
+  },
+  "module": "pascal-string-operand-storage-20261122",
+  "objects": [
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208292,
+      "offset": 714352,
+      "sha256": "3d52763b223e7f0ecb74bc7ad2284c0614b11c7fa2503517ed14a9d7fcba989e",
+      "size": 10,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "PSAPI.dll",
+      "type": "PAnsiChar",
+      "va": 4911728
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208304,
+      "offset": 714364,
+      "sha256": "58d95ccea8737ca1a4d7f9ac0a5835e635aee8e07ed9c03ab1d7895f7d1b2bd2",
+      "size": 14,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "EnumProcesses",
+      "type": "PAnsiChar",
+      "va": 4911740
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208320,
+      "offset": 714380,
+      "sha256": "969f1e7cc7753926347babd40ddeefd0d5a1876b2fac1f5f8aaed29729f852ae",
+      "size": 19,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "EnumProcessModules",
+      "type": "PAnsiChar",
+      "va": 4911756
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208340,
+      "offset": 714400,
+      "sha256": "75b3f3c525b064298cb1deebf81c930d4413826fbc70ca4fcf2ddec915a606dc",
+      "size": 19,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetModuleBaseNameA",
+      "type": "PAnsiChar",
+      "va": 4911776
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208360,
+      "offset": 714420,
+      "sha256": "1b42b85bd503f4489f7750486e4717a40385de214e5170e366f7a597dd7c9a53",
+      "size": 21,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetModuleFileNameExA",
+      "type": "PAnsiChar",
+      "va": 4911796
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208384,
+      "offset": 714444,
+      "sha256": "92167c1ce0d7b3f88081c06a38403281114db725f40ab94112295a08c390c91c",
+      "size": 19,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetModuleBaseNameW",
+      "type": "PAnsiChar",
+      "va": 4911820
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208404,
+      "offset": 714464,
+      "sha256": "1faf09508e9af94c1ac1e4e33cc78c459385f9a97860ae7a3a4725e65f28252a",
+      "size": 21,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetModuleFileNameExW",
+      "type": "PAnsiChar",
+      "va": 4911840
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208428,
+      "offset": 714488,
+      "sha256": "028fe269a290fdfc61e0a4338f8f33a8748f78573604cfda97f97fc359bc1e1d",
+      "size": 21,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetModuleInformation",
+      "type": "PAnsiChar",
+      "va": 4911864
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208452,
+      "offset": 714512,
+      "sha256": "f36f3e2c499d28001bd7095f984067e41b45905949f3f9211e8d73bf104e1579",
+      "size": 16,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "EmptyWorkingSet",
+      "type": "PAnsiChar",
+      "va": 4911888
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208468,
+      "offset": 714528,
+      "sha256": "0a1cc9dc11855431c4523a331dfce54d62db3bf66c387e7e2f25a1ac545bd966",
+      "size": 16,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "QueryWorkingSet",
+      "type": "PAnsiChar",
+      "va": 4911904
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208484,
+      "offset": 714544,
+      "sha256": "247f84f6d347916f1d0f30e6b6c9f522be7eb84f923f49098e78f7f2a53fe9ae",
+      "size": 28,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "InitializeProcessForWsWatch",
+      "type": "PAnsiChar",
+      "va": 4911920
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208512,
+      "offset": 714572,
+      "sha256": "6d6ba4c9e1b19d9cbc92b7731a41249f7e98ed82ca0104628343952624b4c274",
+      "size": 19,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetMappedFileNameA",
+      "type": "PAnsiChar",
+      "va": 4911948
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208532,
+      "offset": 714592,
+      "sha256": "f4bb1a40edf779dbfa9f6e6e5c5077cc01925fbb9c41616358c594d95b5e97d4",
+      "size": 25,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetDeviceDriverBaseNameA",
+      "type": "PAnsiChar",
+      "va": 4911968
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208560,
+      "offset": 714620,
+      "sha256": "b7398ae83074b95cf5130976a095b96bd938190be8489bbd5df89324843771b0",
+      "size": 25,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetDeviceDriverFileNameA",
+      "type": "PAnsiChar",
+      "va": 4911996
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208588,
+      "offset": 714648,
+      "sha256": "da4b8f4edc8db71a0cf5a3284425e2393ad63251753bfdbc5b2af0d527fde2c1",
+      "size": 19,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetMappedFileNameW",
+      "type": "PAnsiChar",
+      "va": 4912024
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208608,
+      "offset": 714668,
+      "sha256": "b33aa967a2da0c703f100320ece054be16adc8dc4148dc0124e738e7825ec2e8",
+      "size": 25,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetDeviceDriverBaseNameW",
+      "type": "PAnsiChar",
+      "va": 4912044
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208636,
+      "offset": 714696,
+      "sha256": "2d8a3a78bae6cb6b3f9fe9e743d0747d0b30ab835e27a201b1d9e78869113289",
+      "size": 25,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetDeviceDriverFileNameW",
+      "type": "PAnsiChar",
+      "va": 4912072
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208664,
+      "offset": 714724,
+      "sha256": "1d8404d8c69f0b08758e00b93b8d7d0eff0faa42d9242ff6c29c6246bf66b843",
+      "size": 18,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "EnumDeviceDrivers",
+      "type": "PAnsiChar",
+      "va": 4912100
+    },
+    {
+      "chunk": "asm/00_004a1002_pascal_strings.asm",
+      "compiled_va": 4208684,
+      "offset": 714744,
+      "sha256": "28c9c7b182cf9e7c1d989e9c967f69789ff738ef23d474d6720ff3bdeb60419e",
+      "size": 21,
+      "source": "decomp/recovered/pascal-psapi-20261122/PsAPI.pas",
+      "symbol": "PsAPI.CheckPSAPILoaded",
+      "text": "GetProcessMemoryInfo",
+      "type": "PAnsiChar",
+      "va": 4912120
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9050296,
+      "module": "synedit-78",
+      "offset": 4853000,
+      "operands": [
+        {
+          "compiled_target": 4555224,
+          "digest": "da8934876818af6dc752b40740151f09b4126ebd0a910ebc1dbccf34b409bdb3",
+          "offset": 10
+        }
+      ],
+      "sha256": "da8934876818af6dc752b40740151f09b4126ebd0a910ebc1dbccf34b409bdb3",
+      "size": 10,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.Get",
+      "text": ",",
+      "type": "AnsiString",
+      "va": 9050376
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9051116,
+      "module": "synedit-editing-20261115",
+      "offset": 4853868,
+      "operands": [
+        {
+          "compiled_target": 4556092,
+          "digest": "7ebac5f73b2bfbbb9d66ecf2055f4dfc0b78f77355817d0d1e98a80687dc9398",
+          "offset": 52
+        }
+      ],
+      "sha256": "7ebac5f73b2bfbbb9d66ecf2055f4dfc0b78f77355817d0d1e98a80687dc9398",
+      "size": 14,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.IsTrue",
+      "text": "FALSE",
+      "type": "AnsiString",
+      "va": 9051244
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9051116,
+      "module": "synedit-editing-20261115",
+      "offset": 4853884,
+      "operands": [
+        {
+          "compiled_target": 4556108,
+          "digest": "88d0134e45e18652f473f9134999aacf87bb6fc80c3a531e2d635a5dfcb002aa",
+          "offset": 67
+        }
+      ],
+      "sha256": "88d0134e45e18652f473f9134999aacf87bb6fc80c3a531e2d635a5dfcb002aa",
+      "size": 10,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.IsTrue",
+      "text": "0",
+      "type": "AnsiString",
+      "va": 9051260
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9052780,
+      "module": "synedit-editing-20261115",
+      "offset": 4855648,
+      "operands": [
+        {
+          "compiled_target": 4557868,
+          "digest": "fbce32590e7203607b04aa4dbe9fd7ab87dd46fe6aed093ea457c11554975796",
+          "offset": 57
+        },
+        {
+          "compiled_target": 4557868,
+          "digest": "fbce32590e7203607b04aa4dbe9fd7ab87dd46fe6aed093ea457c11554975796",
+          "offset": 73
+        }
+      ],
+      "sha256": "fbce32590e7203607b04aa4dbe9fd7ab87dd46fe6aed093ea457c11554975796",
+      "size": 19,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.LoadFromRegistry",
+      "text": "Background",
+      "type": "AnsiString",
+      "va": 9053024
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9052780,
+      "module": "synedit-editing-20261115",
+      "offset": 4855668,
+      "operands": [
+        {
+          "compiled_target": 4557888,
+          "digest": "1bfba381c74c0733432f5d3a1e93e5f101e125f2ad162282293d11e4ebbc9a57",
+          "offset": 94
+        },
+        {
+          "compiled_target": 4557888,
+          "digest": "1bfba381c74c0733432f5d3a1e93e5f101e125f2ad162282293d11e4ebbc9a57",
+          "offset": 110
+        }
+      ],
+      "sha256": "1bfba381c74c0733432f5d3a1e93e5f101e125f2ad162282293d11e4ebbc9a57",
+      "size": 19,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.LoadFromRegistry",
+      "text": "Foreground",
+      "type": "AnsiString",
+      "va": 9053044
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9052780,
+      "module": "synedit-editing-20261115",
+      "offset": 4855688,
+      "operands": [
+        {
+          "compiled_target": 4557908,
+          "digest": "ac66024ac245df4b6494c658b3ee91825c5c58c7ba544f6ebed41df3bb9f7545",
+          "offset": 131
+        },
+        {
+          "compiled_target": 4557908,
+          "digest": "ac66024ac245df4b6494c658b3ee91825c5c58c7ba544f6ebed41df3bb9f7545",
+          "offset": 147
+        }
+      ],
+      "sha256": "ac66024ac245df4b6494c658b3ee91825c5c58c7ba544f6ebed41df3bb9f7545",
+      "size": 14,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.LoadFromRegistry",
+      "text": "Style",
+      "type": "AnsiString",
+      "va": 9053064
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9052780,
+      "module": "synedit-editing-20261115",
+      "offset": 4855704,
+      "operands": [
+        {
+          "compiled_target": 4557924,
+          "digest": "c102330877d5a20f6004bcb5d29f9b6b56d94926de7ec7e97afc2942146efad2",
+          "offset": 174
+        }
+      ],
+      "sha256": "c102330877d5a20f6004bcb5d29f9b6b56d94926de7ec7e97afc2942146efad2",
+      "size": 10,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.LoadFromRegistry",
+      "text": "\\",
+      "type": "AnsiString",
+      "va": 9053080
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9053092,
+      "module": "synedit-attribute-registry-20261121",
+      "offset": 4855900,
+      "operands": [
+        {
+          "compiled_target": 4558120,
+          "digest": "fbce32590e7203607b04aa4dbe9fd7ab87dd46fe6aed093ea457c11554975796",
+          "offset": 58
+        }
+      ],
+      "sha256": "fbce32590e7203607b04aa4dbe9fd7ab87dd46fe6aed093ea457c11554975796",
+      "size": 19,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SaveToRegistry",
+      "text": "Background",
+      "type": "AnsiString",
+      "va": 9053276
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9053092,
+      "module": "synedit-attribute-registry-20261121",
+      "offset": 4855920,
+      "operands": [
+        {
+          "compiled_target": 4558140,
+          "digest": "1bfba381c74c0733432f5d3a1e93e5f101e125f2ad162282293d11e4ebbc9a57",
+          "offset": 73
+        }
+      ],
+      "sha256": "1bfba381c74c0733432f5d3a1e93e5f101e125f2ad162282293d11e4ebbc9a57",
+      "size": 19,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SaveToRegistry",
+      "text": "Foreground",
+      "type": "AnsiString",
+      "va": 9053296
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9053092,
+      "module": "synedit-attribute-registry-20261121",
+      "offset": 4855940,
+      "operands": [
+        {
+          "compiled_target": 4558160,
+          "digest": "ac66024ac245df4b6494c658b3ee91825c5c58c7ba544f6ebed41df3bb9f7545",
+          "offset": 94
+        }
+      ],
+      "sha256": "ac66024ac245df4b6494c658b3ee91825c5c58c7ba544f6ebed41df3bb9f7545",
+      "size": 14,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SaveToRegistry",
+      "text": "Style",
+      "type": "AnsiString",
+      "va": 9053316
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9053092,
+      "module": "synedit-attribute-registry-20261121",
+      "offset": 4855956,
+      "operands": [
+        {
+          "compiled_target": 4558176,
+          "digest": "c102330877d5a20f6004bcb5d29f9b6b56d94926de7ec7e97afc2942146efad2",
+          "offset": 112
+        }
+      ],
+      "sha256": "c102330877d5a20f6004bcb5d29f9b6b56d94926de7ec7e97afc2942146efad2",
+      "size": 10,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynHighlighterAttributes.SaveToRegistry",
+      "text": "\\",
+      "type": "AnsiString",
+      "va": 9053332
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9054852,
+      "module": "synedit-78",
+      "offset": 4857496,
+      "operands": [
+        {
+          "compiled_target": 4559716,
+          "digest": "ea58838e28bc9540634e4043b3b6c286e400bcd9c382908ffef54cdc1cd10248",
+          "offset": 6
+        }
+      ],
+      "sha256": "ea58838e28bc9540634e4043b3b6c286e400bcd9c382908ffef54cdc1cd10248",
+      "size": 18,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditHighlighter.pas",
+      "symbol": "SynEditHighlighter.TSynCustomHighlighter.GetLanguageName",
+      "text": "<Unknown>",
+      "type": "AnsiString",
+      "va": 9054872
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9060692,
+      "module": "ui-synedit-20261116c",
+      "offset": 4863544,
+      "operands": [
+        {
+          "compiled_target": 4565904,
+          "digest": "de650d5f78567e104ab9171aad5cee9d7176b1d6dacdc46980e627ba8d02f647",
+          "offset": 52
+        }
+      ],
+      "sha256": "de650d5f78567e104ab9171aad5cee9d7176b1d6dacdc46980e627ba8d02f647",
+      "size": 20,
+      "source": "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynGutter.Create",
+      "text": "Courier New",
+      "type": "AnsiString",
+      "va": 9060920
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9063188,
+      "module": "fast-synedit-126",
+      "offset": 4865924,
+      "operands": [
+        {
+          "compiled_target": 4568284,
+          "digest": "6222278625d4ddc4170a246e8c8b21cf4ef1e9f3b54e5408c1963cbd4cb355cf",
+          "offset": 56
+        }
+      ],
+      "sha256": "6222278625d4ddc4170a246e8c8b21cf4ef1e9f3b54e5408c1963cbd4cb355cf",
+      "size": 61,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynMethodChain.Add",
+      "text": "%s.Entry : the parameter `AEvent' must be specified.",
+      "type": "AnsiString",
+      "va": 9063300
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9063480,
+      "module": "delphi-except-multiframe-20261121-04",
+      "offset": 4866264,
+      "operands": [
+        {
+          "compiled_target": 4568544,
+          "digest": "ad791e7722b584e49b7987dacd42b0c935dad9c005e7ec4c5bb3bc22aebb820a",
+          "offset": 121
+        }
+      ],
+      "sha256": "ad791e7722b584e49b7987dacd42b0c935dad9c005e7ec4c5bb3bc22aebb820a",
+      "size": 88,
+      "source": "decomp/recovered/pascal-synedit79/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynMethodChain.DoHandleException",
+      "text": "%s.DoHandleException : MUST NOT occur any kind of exception in ExceptionHandler",
+      "type": "AnsiString",
+      "va": 9063640
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9063904,
+      "module": "fast-synedit-126",
+      "offset": 4866684,
+      "operands": [
+        {
+          "compiled_target": 4569044,
+          "digest": "97f430022f10715526386ef8ffa7ac8ac5277c98d1ae97ddd07db5bc1545a73d",
+          "offset": 56
+        }
+      ],
+      "sha256": "97f430022f10715526386ef8ffa7ac8ac5277c98d1ae97ddd07db5bc1545a73d",
+      "size": 61,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEditMiscClasses.pas",
+      "symbol": "SynEditMiscClasses.TSynMethodChain.Remove",
+      "text": "%s.Remove: the parameter `AEvent' must be specified.",
+      "type": "AnsiString",
+      "va": 9064060
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9075032,
+      "module": "synedit-keyboard-and-drag-events-20261120",
+      "offset": 4877840,
+      "operands": [
+        {
+          "compiled_target": 4580828,
+          "digest": "cc75904b7fa7eab4da45cba6b7a835c2f61834b398191ddb49cfa7df10712983",
+          "offset": 45
+        }
+      ],
+      "sha256": "cc75904b7fa7eab4da45cba6b7a835c2f61834b398191ddb49cfa7df10712983",
+      "size": 12,
+      "source": "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas",
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.GetDisplayName",
+      "text": " - ",
+      "type": "AnsiString",
+      "va": 9075216
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9075032,
+      "module": "synedit-keyboard-and-drag-events-20261120",
+      "offset": 4877852,
+      "operands": [
+        {
+          "compiled_target": 4580840,
+          "digest": "622021450daa86277231cfad6f42b943fa066b500e9313c0ae9fcae191df6552",
+          "offset": 94
+        }
+      ],
+      "sha256": "622021450daa86277231cfad6f42b943fa066b500e9313c0ae9fcae191df6552",
+      "size": 10,
+      "source": "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEditKeyCmds.pas",
+      "symbol": "SynEditKeyCmds.TSynEditKeyStroke.GetDisplayName",
+      "text": " ",
+      "type": "AnsiString",
+      "va": 9075228
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9090776,
+      "module": "ui-synedit-20261116c",
+      "offset": 4893792,
+      "operands": [
+        {
+          "compiled_target": 4596620,
+          "digest": "16fbae069038c6d00e66c9126d4cfbec828f117b6122d96b7f4d731daeff052a",
+          "offset": 355
+        }
+      ],
+      "sha256": "16fbae069038c6d00e66c9126d4cfbec828f117b6122d96b7f4d731daeff052a",
+      "size": 40,
+      "source": "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.DoCopyToClipboard",
+      "text": "Clipboard copy operation failed",
+      "type": "AnsiString",
+      "va": 9091168
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9094064,
+      "module": "ui-synedit-20261116c",
+      "offset": 4897932,
+      "operands": [
+        {
+          "compiled_target": 4600760,
+          "digest": "1c68c9c7a46b4a92bb60cbd56a7b0d90437b34714902a3a828b65336d175d314",
+          "offset": 433
+        },
+        {
+          "compiled_target": 4600760,
+          "digest": "1c68c9c7a46b4a92bb60cbd56a7b0d90437b34714902a3a828b65336d175d314",
+          "offset": 505
+        },
+        {
+          "compiled_target": 4600760,
+          "digest": "1c68c9c7a46b4a92bb60cbd56a7b0d90437b34714902a3a828b65336d175d314",
+          "offset": 875
+        },
+        {
+          "compiled_target": 4600760,
+          "digest": "1c68c9c7a46b4a92bb60cbd56a7b0d90437b34714902a3a828b65336d175d314",
+          "offset": 1082
+        },
+        {
+          "compiled_target": 4600760,
+          "digest": "1c68c9c7a46b4a92bb60cbd56a7b0d90437b34714902a3a828b65336d175d314",
+          "offset": 1176
+        }
+      ],
+      "sha256": "1c68c9c7a46b4a92bb60cbd56a7b0d90437b34714902a3a828b65336d175d314",
+      "size": 11,
+      "source": "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.GetSelText",
+      "text": "\r\n",
+      "type": "AnsiString",
+      "va": 9095308
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9099896,
+      "module": "library-synedit-mark-gutter-20261121",
+      "offset": 4902904,
+      "operands": [
+        {
+          "compiled_target": 4605952,
+          "digest": "536519fc1a23262cb4f1b984a170835c337ed6240da9c5500e6f38ab8798944a",
+          "offset": 233
+        }
+      ],
+      "sha256": "536519fc1a23262cb4f1b984a170835c337ed6240da9c5500e6f38ab8798944a",
+      "size": 30,
+      "source": "decomp/recovered/pascal-library-synedit-mark-gutter-20261121/SynEdit.pas",
+      "symbol": "SynEdit.DrawMark",
+      "text": "SynEditInternalImages",
+      "type": "AnsiString",
+      "va": 9100280
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9103132,
+      "module": "fast-synedit-126",
+      "offset": 4906504,
+      "operands": [
+        {
+          "compiled_target": 4609276,
+          "digest": "f83754c6afec2f876b0f1ae7fa9dce84edffa1f1886f8b89d8415ff5d3d6dccf",
+          "offset": 405
+        },
+        {
+          "compiled_target": 4609276,
+          "digest": "f83754c6afec2f876b0f1ae7fa9dce84edffa1f1886f8b89d8415ff5d3d6dccf",
+          "offset": 661
+        }
+      ],
+      "sha256": "f83754c6afec2f876b0f1ae7fa9dce84edffa1f1886f8b89d8415ff5d3d6dccf",
+      "size": 10,
+      "source": "decomp/recovered/pascal-synedit78/upstream/SynEdit.pas",
+      "symbol": "SynEdit.PaintToken",
+      "text": "\t",
+      "type": "AnsiString",
+      "va": 9103880
+    },
+    {
+      "chunk": "asm/00_008a1032.asm",
+      "consumer": 9108464,
+      "module": "synedit-clipboard-and-selection-20261120",
+      "offset": 4912424,
+      "operands": [
+        {
+          "compiled_target": 4615232,
+          "digest": "8380b5a00d9c25f70289f02c6493f4742905a0b162444645a6ca5d3d245ab6b6",
+          "offset": 709
+        }
+      ],
+      "sha256": "8380b5a00d9c25f70289f02c6493f4742905a0b162444645a6ca5d3d245ab6b6",
+      "size": 42,
+      "source": "decomp/recovered/pascal-ui-synedit-20261116c/upstream/SynEdit.pas",
+      "symbol": "SynEdit.TCustomSynEdit.PasteFromClipboard",
+      "text": "Clipboard paste operation failed.",
+      "type": "AnsiString",
+      "va": 9109800
+    }
+  ],
+  "operand_fields": {
+    "asm/00_004a1002_pascal_strings.asm": [
+      {
+        "offset": 57966,
+        "size": 10,
+        "text": "PSAPI.dll",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 57978,
+        "size": 14,
+        "text": "EnumProcesses",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 57994,
+        "size": 19,
+        "text": "EnumProcessModules",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58014,
+        "size": 19,
+        "text": "GetModuleBaseNameA",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58034,
+        "size": 21,
+        "text": "GetModuleFileNameExA",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58058,
+        "size": 19,
+        "text": "GetModuleBaseNameW",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58078,
+        "size": 21,
+        "text": "GetModuleFileNameExW",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58102,
+        "size": 21,
+        "text": "GetModuleInformation",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58126,
+        "size": 16,
+        "text": "EmptyWorkingSet",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58142,
+        "size": 16,
+        "text": "QueryWorkingSet",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58158,
+        "size": 28,
+        "text": "InitializeProcessForWsWatch",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58186,
+        "size": 19,
+        "text": "GetMappedFileNameA",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58206,
+        "size": 25,
+        "text": "GetDeviceDriverBaseNameA",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58234,
+        "size": 25,
+        "text": "GetDeviceDriverFileNameA",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58262,
+        "size": 19,
+        "text": "GetMappedFileNameW",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58282,
+        "size": 25,
+        "text": "GetDeviceDriverBaseNameW",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58310,
+        "size": 25,
+        "text": "GetDeviceDriverFileNameW",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58338,
+        "size": 18,
+        "text": "EnumDeviceDrivers",
+        "type": "PAnsiChar"
+      },
+      {
+        "offset": 58358,
+        "size": 21,
+        "text": "GetProcessMemoryInfo",
+        "type": "PAnsiChar"
+      }
+    ],
+    "asm/00_008a1032.asm": [
+      {
+        "offset": 2262,
+        "size": 10,
+        "text": ",",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 3130,
+        "size": 14,
+        "text": "FALSE",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 3146,
+        "size": 10,
+        "text": "0",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 4910,
+        "size": 19,
+        "text": "Background",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 4930,
+        "size": 19,
+        "text": "Foreground",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 4950,
+        "size": 14,
+        "text": "Style",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 4966,
+        "size": 10,
+        "text": "\\",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5162,
+        "size": 19,
+        "text": "Background",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5182,
+        "size": 19,
+        "text": "Foreground",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5202,
+        "size": 14,
+        "text": "Style",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 5218,
+        "size": 10,
+        "text": "\\",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 6758,
+        "size": 18,
+        "text": "<Unknown>",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 12806,
+        "size": 20,
+        "text": "Courier New",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 15186,
+        "size": 61,
+        "text": "%s.Entry : the parameter `AEvent' must be specified.",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 15526,
+        "size": 88,
+        "text": "%s.DoHandleException : MUST NOT occur any kind of exception in ExceptionHandler",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 15946,
+        "size": 61,
+        "text": "%s.Remove: the parameter `AEvent' must be specified.",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 27102,
+        "size": 12,
+        "text": " - ",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 27114,
+        "size": 10,
+        "text": " ",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 43054,
+        "size": 40,
+        "text": "Clipboard copy operation failed",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 47194,
+        "size": 11,
+        "text": "\r\n",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 52166,
+        "size": 30,
+        "text": "SynEditInternalImages",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 55766,
+        "size": 10,
+        "text": "\t",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 61686,
+        "size": 42,
+        "text": "Clipboard paste operation failed.",
+        "type": "AnsiString"
+      }
+    ]
+  },
+  "physical_bytes": 942,
+  "substitution": {
+    "assembled_chunks": 2,
+    "candidate_bytes": 942,
+    "changed_AnsiString_rejected": true,
+    "changed_PAnsiChar_rejected": true,
+    "complete_image_match": true,
+    "mode": "invert persisted template bytes"
+  }
+}

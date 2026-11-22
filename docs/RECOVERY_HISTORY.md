@@ -1,6 +1,24 @@
 # История восстановления
 
-22 ноября 2026. Delphi `Variants._VarNeg`, `NullCompare`, `_VarFromInt` и `_VarToIntf` подключены из Pascal: 1 224 байта исходного покрытия. [Доказательства](../decomp/experiments/variants-pascal-remainder-20261122/README.md).
+22 ноября 2026. Из проверенных Pascal-значений порождаются 42 строковых операнда PsAPI и SynEdit, 942 уникальных байта данных. [Доказательства](../decomp/experiments/pascal-string-operand-storage-20261122/README.md).
+
+22 ноября 2026. Подключены 547 байт из штатного Delphi 7 PsAPI, включая загрузчик, обёртку `GetProcessMemoryInfo` и пару стартовых слотов. [Доказательства](../decomp/experiments/delphi-psapi-20261122/README.md).
+
+22 ноября 2026. Смешанная сборка порождает из проверенных Pascal-значений 38 строк RTL, VCL, SynEdit и Indy, 548 уникальных байт данных. [Доказательства](../decomp/experiments/library-ansi-storage-20261122/README.md).
+
+22 ноября 2026. Смешанная сборка порождает 101 имя команды SynEdit из доказанных Pascal-значений, 2 056 уникальных байт данных. [Доказательства](../decomp/experiments/synedit-command-name-storage-20261122/README.md).
+
+22 ноября 2026. Подключены 486 байт инициализации и финализации девяти модулей TNT, SynEdit и Indy. [Доказательства](../decomp/experiments/paired-library-counters-20261122/README.md).
+
+22 ноября 2026. Подключены 138 уникальных байт из трёх финализаторов SynEdit и TNT с доказанным владением счётчиками парных стартовых слотов. [Доказательства](../decomp/experiments/synedit-tnt-counter-finalization-20261122/README.md).
+
+22 ноября 2026. Подключён финализатор таблицы команд SynEdit с доказанным startup slot, 69 уникальных байт Delphi. [Доказательства](../decomp/experiments/synedit-keycmds-finalization-20261122/README.md).
+
+22 ноября 2026. Delphi `ExtCtrls.Finalization` добавил 69 уникальных байт Pascal вне исторического индекса. [Доказательства](../decomp/experiments/delphi-extctrls-record-finalization-20261122/README.md).
+
+22 ноября 2026. Установлены 164 байта Pascal из четырёх слотов Delphi `IniFiles` и `TypInfo` вне исторического индекса. [Доказательства](../decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/README.md).
+
+22 ноября 2026. Delphi `Registry.CloseKey` и два слота жизненного цикла модуля добавили 123 уникальных байта Pascal, из них 77 вне исторического индекса. [Доказательства](../decomp/experiments/delphi-registry-close-lifecycle-20261122/README.md).
 
 22 ноября 2026. Delphi `SysUtils.IsLeapYear` и `SysUtils.MapException` подключены из Pascal. Переход с DCU добавил 184 байта исходного покрытия. [Доказательства](../decomp/experiments/delphi-sysutils-calendar-exception-20261122/README.md).
 

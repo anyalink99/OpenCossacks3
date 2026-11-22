@@ -56,6 +56,11 @@ def dependencies(manifest, native, workers, validate):
             mask[off:off+n]=b'\1'*n
     sys.path.insert(0,str(ROOT/'decomp/experiments/fixed-map-bindings-127'))
     from mixed_data_image import emit_source_strings, opaque_reads
+    from operand_storage_fields import KEY as operand_fields, emit as emit_operands
+
+    def source_fields(chunk):
+        return [*chunk.get('source_strings', ()), *chunk.get(operand_fields, ())]
+
     if validate:
         with tempfile.TemporaryDirectory(prefix='opaque-',dir=ROOT/'.local') as tmp:
             stage=Path(tmp);(stage/'asm').mkdir()
@@ -70,17 +75,17 @@ def dependencies(manifest, native, workers, validate):
                 expected=bytes(v^(255 if k else 0) for v,k in zip(native[off:off+n],mask[off:off+n]))
                 if built!=expected or sha(native[off:off+n])!=r['baseline_sha256']:
                     raise ValueError('Poison trace disagrees with static reads in '+r['source'])
-                if r.get('source_strings'):
-                    produced=emit_source_strings(r,built,opaque_reads(src,r))
+                if source_fields(r):
+                    produced=emit_operands(r,built,opaque_reads(src,r),emit_source_strings)
                     expected=bytearray(expected)
-                    for item in r['source_strings']:
+                    for item in source_fields(r):
                         i=item['offset'];j=i+item['size']
                         expected[i:j]=native[off+i:off+j]
                     if produced!=expected:raise ValueError('Poisoned source text mismatch')
             with ThreadPoolExecutor(max_workers=workers) as pool:list(pool.map(challenge,chunks))
     before=sum(mask)
     for r in chunks:
-        for item in r.get('source_strings',[]):
+        for item in source_fields(r):
             off=r['file_offset']+item['offset'];size=item['size']
             if not full(mask,off,size):raise ValueError('Source string overwrites generated data')
             mask[off:off+size]=bytes(size)

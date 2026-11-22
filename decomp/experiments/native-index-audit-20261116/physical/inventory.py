@@ -18,6 +18,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
@@ -42,7 +43,19 @@ def dump(path, value):
                     encoding='utf-8', newline='\n')
 
 
+def load_storage_adapter(experiment, read):
+    script = f'decomp/experiments/{experiment}/physical.py'
+    read(script)
+    spec = importlib.util.spec_from_file_location('_physical_' + experiment, ROOT / script)
+    adapter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(adapter)
+    return adapter
+
+
 def storage_adapters(manifest, read):
+    extensions = {name: load_storage_adapter(name, read)
+                  for name in ('synedit-command-name-storage-20261122', 'library-ansi-storage-20261122')
+                  if any(row.get('source_string_proof') == name for row in manifest['chunks'])}
     for suffix, experiment in (('_hdr_glsl.asm', 'hdr-glsl-storage-20261121'),
                                ('_script_decls.asm', 'script-declaration-storage-20261121'),
                                ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
@@ -54,12 +67,18 @@ def storage_adapters(manifest, read):
         if not any((row['source'].startswith(suffix) if suffix.startswith('asm/') else row['source'].endswith(suffix))
                    for row in manifest['chunks']):
             continue
-        script = f'decomp/experiments/{experiment}/physical.py'
-        read(script)
-        spec = importlib.util.spec_from_file_location('_physical_' + experiment, ROOT / script)
-        adapter = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(adapter)
+        adapter = load_storage_adapter(experiment, read)
+        if extensions and experiment == 'opaque-source-audit-20261122':
+            def previous_owners(reader, current, blob, previous=adapter.owners):
+                for extension in extensions.values():
+                    current = extension.prior_manifest(reader, current)
+                return previous(reader, current, blob)
+            adapter = SimpleNamespace(owners=previous_owners)
         yield experiment, adapter
+    yield from extensions.items()
+    operand_names = 'pascal-string-operand-storage-20261122'
+    if any(row.get('source_operand_proof') == operand_names for row in manifest['chunks']):
+        yield operand_names, load_storage_adapter(operand_names, read)
 
 
 def main():
