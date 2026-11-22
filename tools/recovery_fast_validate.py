@@ -31,7 +31,10 @@ def main():
     spec.loader.exec_module(route)
     migration = any(repo.tree_object(base, path) != repo.tree_object('HEAD', path)
                     for path in route.MIGRATION)
-    runner = ('recovery-iteration-126' if (root / 'decomp/recovered/project-manifest.json').exists()
+    # The standing route adds catalog generator v2 and reuse-aware ledger metadata to iteration 126.
+    route = 'checkpoint-route-20261122'
+    runner = (route if (root / 'decomp/experiments' / route / 'runner.py').exists()
+              else 'recovery-iteration-126' if (root / 'decomp/recovered/project-manifest.json').exists()
               else 'validation-fast-120' if migration else 'validation-fast-119')
     command = [sys.executable, f'decomp/experiments/{runner}/runner.py',
                'validate', '--claim', args.claim, '--cache', args.cache,

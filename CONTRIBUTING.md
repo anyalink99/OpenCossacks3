@@ -365,6 +365,21 @@ python tools/recovery_fast_validate.py --claim WINDOW_UUID --cache SHORT_OWNED_C
 python tools/recovery.py publish --claim WINDOW_UUID
 ```
 
+`recovery_fast_validate.py` запускает постоянный маршрут
+[checkpoint-route-20261122](decomp/experiments/checkpoint-route-20261122/runner.py): это iteration 126
+с [генератором каталога v2](decomp/experiments/native-index-integration-20261122/README.md) и метаданными
+ledger, учитывающими повторное использование. Партия, меняющая инструменты проверки, добавляет свой
+runner с собственным reviewed inventory поверх этого маршрута.
+
+**Правило повторного использования принятых тел (на рецензию).** Установка тела, которое ledger уже
+засчитывает, не даёт нового зачёта. Принятая запись может измениться только добавлением меток
+`recovered/project.json:setN` для слоёв, которые добавляет этот checkpoint, и отчёта нового эксперимента
+с собственным verifier. VA, ranges и indexed ranges не меняются, прежние источники не удаляются.
+Правило одинаково проверяют `tools/recovery_preflight.py`, генератор каталога v2 и адаптер метаданных в
+[pilot-publication-20261122](decomp/experiments/pilot-publication-20261122/runner.py); тесты —
+`tools/test_recovery_preflight_reuse.py` и `native-index-integration-20261122/test_generate.py`.
+Первое применение — [80 тел пилотов](decomp/experiments/pilot-bodies-20261122/README.md).
+
 После принятия каждого диапазона его владелец выполняет
 `python tools/recovery.py finish --claim VA_UUID --reason "accepted in main"`.
 Если требуется перенести точный checkpoint между окнами или закрыть несколько
