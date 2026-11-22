@@ -8,6 +8,7 @@ validation tooling adds its own reviewed inventory (see CONTRIBUTING.md).
     python tools/recovery_fast_validate.py --claim WINDOW_UUID --cache SHORT_OWNED_CACHE --workers 4
 """
 import importlib.util
+import json
 from pathlib import Path
 import sys
 
@@ -37,6 +38,30 @@ def compare(previous, current):
 
 
 legacy.old.compare = compare
+decomp_pins = legacy.old.pins
+
+
+def pins(root, script, tracked, checked=None):
+    """Verifier pins keyed from the repository root may also pin tools/ checker modules.
+
+    The historical convention keys pins relative to decomp/. A manifest that lists its own
+    verifier under its repository path is checked root-relative with the same rules:
+    committed, unlinked, hash-equal.
+    """
+    manifest = str(Path(script).parent / 'inputs-sha256.json').replace('\\', '/')
+    if manifest in tracked:
+        raw = legacy.old.safe_file(root, manifest, checked).read_bytes()
+        entries = json.loads(raw)
+        if isinstance(entries, dict) and script in entries and script.removeprefix('decomp/') not in entries:
+            for name, digest in entries.items():
+                process.require(name in tracked, 'Uncommitted pinned input: ' + name)
+                process.require(process.sha(legacy.old.safe_file(root, name, checked).read_bytes()) == digest,
+                                'Proof pin mismatch: ' + name)
+            return dict(manifest=manifest, sha256=process.sha(raw), count=len(entries), keys='repository')
+    return decomp_pins(root, script, tracked, checked)
+
+
+legacy.old.pins = pins
 
 if __name__ == '__main__':
     process.main()
