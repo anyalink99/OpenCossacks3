@@ -42,6 +42,26 @@ def dump(path, value):
                     encoding='utf-8', newline='\n')
 
 
+def storage_adapters(manifest, read):
+    for suffix, experiment in (('_hdr_glsl.asm', 'hdr-glsl-storage-20261121'),
+                               ('_script_decls.asm', 'script-declaration-storage-20261121'),
+                               ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
+                               ('asm/owned_opaque_audit_', 'opaque-source-audit-20261122'),
+                               ('asm/resource_fields_', 'resource-section-20261122'),
+                               ('asm/initialized_data_', 'data-section-20261122'),
+                               ('asm/rsrc_', 'editor-resource-sources-20261121'),
+                               ('asm/form_part_', 'editor-form-layout-20261121')):
+        if not any((row['source'].startswith(suffix) if suffix.startswith('asm/') else row['source'].endswith(suffix))
+                   for row in manifest['chunks']):
+            continue
+        script = f'decomp/experiments/{experiment}/physical.py'
+        read(script)
+        spec = importlib.util.spec_from_file_location('_physical_' + experiment, ROOT / script)
+        adapter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(adapter)
+        yield experiment, adapter
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=HERE / 'report')
@@ -174,22 +194,7 @@ def main():
     origin[lo:hi], available[lo:hi] = bytes([5])*4, bytes([3])*4
 
     source_storage = {}
-    for suffix, experiment in (('_hdr_glsl.asm', 'hdr-glsl-storage-20261121'),
-                               ('_script_decls.asm', 'script-declaration-storage-20261121'),
-                               ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
-                               ('asm/owned_opaque_audit_', 'opaque-source-audit-20261122'),
-                               ('asm/resource_fields_', 'resource-section-20261122'),
-                               ('asm/initialized_data_', 'data-section-20261122'),
-                               ('asm/rsrc_', 'editor-resource-sources-20261121'),
-                               ('asm/form_part_', 'editor-form-layout-20261121')):
-        if not any((row['source'].startswith(suffix) if suffix.startswith('asm/') else row['source'].endswith(suffix))
-                   for row in manifest['chunks']):
-            continue
-        script = f'decomp/experiments/{experiment}/physical.py'
-        read(script)
-        spec = importlib.util.spec_from_file_location('_physical_' + experiment, ROOT / script)
-        adapter = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(adapter)
+    for experiment, adapter in storage_adapters(manifest, read):
         emitted = 0
         for item in adapter.owners(read, manifest, blob):
             lo, hi = offsets(item['va'], item['va'] + item['size'])

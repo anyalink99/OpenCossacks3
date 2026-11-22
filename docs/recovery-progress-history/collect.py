@@ -2,12 +2,14 @@
 import argparse
 import csv
 import hashlib
+import importlib.util
 import json
 import subprocess
 from bisect import bisect_right
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
 from io import StringIO
+from functools import lru_cache
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -20,7 +22,7 @@ RECOVERED = "decomp/recovered/"
 SOURCE_DATA = RECOVERED + "source-data.json"
 REPORT = "docs/recovery-progress-history/"
 # Bump when the snapshot calculation or CSV columns change.
-SNAPSHOT_SCHEMA = 1
+SNAPSHOT_SCHEMA = 2
 FIRST_COLLECTOR = "d9559869f1eb304d71eff923431dd7ef76782aa2"
 DAY_COLUMNS = {"date", "snapshot_commit", "snapshot_on_date", "daily_delta_bytes", "daily_delta_pp"}
 COVERAGE_INPUTS = (
@@ -137,6 +139,29 @@ class History:
             size += min(end, hi) - max(start, lo)
         return size
 
+    def storage_intervals(self, commit, project):
+        """Run the physical inventory's ownership checks against this exact Git snapshot."""
+        if not project or not project.get("chunks"):
+            return []
+        path = Path(__file__).resolve().parents[2] / "decomp/experiments/native-index-audit-20261116/physical/inventory.py"
+        spec = importlib.util.spec_from_file_location("_coverage_inventory", path)
+        inventory = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(inventory)
+        @lru_cache(maxsize=256)
+        def read(name):
+            return git("show", f"{commit}:{name}")
+        result = []
+        image = None
+        for _, adapter in inventory.storage_adapters(project, read):
+            if image is None:
+                image = read("decomp/recovered/build/cossacks.exe")
+                if hashlib.sha256(image).hexdigest() != BINARY:
+                    raise ValueError(f"Different native image at {commit}")
+            for owner in adapter.owners(read, project, image):
+                offset = owner["file_offset"]
+                result.append((offset, offset + owner["size"]))
+        return result
+
     def part(self, commit, ref):
         path, digest = ref["path"], ref["sha256"]
         key = path, digest
@@ -198,7 +223,7 @@ class History:
                 continue
             code_intervals.append((offset, offset + size))
 
-        data_intervals = []
+        data_intervals = self.storage_intervals(commit, project)
         source_data = git_json(commit, SOURCE_DATA, optional=True)
         if source_data is not None:
             if source_data["kind"] != "source-data-single-v1" or source_data["symbol"] != "EPSILON2":
