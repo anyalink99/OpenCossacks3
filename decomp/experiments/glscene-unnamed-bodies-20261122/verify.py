@@ -86,7 +86,11 @@ def main():
     after = inputs()   # the build imports more checker modules lazily
     assert all(after[k] == v for k, v in before.items())
     if not args.freeze:
-        assert json.loads((EXP / 'inputs-sha256.json').read_bytes()) == after
+        # Every pin must still hold, and every loaded checker/experiment module must be pinned.
+        # The checkpoint pipeline may have imported its own unrelated modules into this process.
+        pinned = json.loads((EXP / 'inputs-sha256.json').read_bytes())
+        assert all(sha((D / k).read_bytes()) == v for k, v in pinned.items())
+        assert {k for k in after if k.startswith(('toolchain/', 'experiments/glscene-unnamed-bodies-20261122/'))} <= set(pinned)
     report.update(accepted_count=COUNT, full_native_bytes=BYTES, indexed_bytes=INDEXED, outside_index_bytes=BYTES - INDEXED,
                   source_edit_completed=False, behavior_tested=False, full_image_tested=False)
     report = json.loads(ENC(report))
