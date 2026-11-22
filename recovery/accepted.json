@@ -7593,6 +7593,33 @@
     {
       "indexed_ranges": [
         [
+          4307148,
+          4307174
+        ],
+        [
+          4307258,
+          4307624
+        ],
+        [
+          4307708,
+          4307984
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set971"
+      ],
+      "ranges": [
+        [
+          4307148,
+          4307984
+        ]
+      ],
+      "va": 4307148
+    },
+    {
+      "indexed_ranges": [
+        [
           4308000,
           4308181
         ]
@@ -8433,6 +8460,25 @@
         ]
       ],
       "va": 4319436
+    },
+    {
+      "indexed_ranges": [
+        [
+          4320660,
+          4320829
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set971"
+      ],
+      "ranges": [
+        [
+          4320660,
+          4320829
+        ]
+      ],
+      "va": 4320660
     },
     {
       "indexed_ranges": [
@@ -266755,11 +266801,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.276735603007815,
-    "full_proved_bytes": 1543666,
-    "indexed_bytes": 1327088,
-    "outside_index_bytes": 216578,
-    "unique_bodies": 14436,
-    "unique_indexed_bodies": 12528
+    "byte_percentage": 44.304661126936686,
+    "full_proved_bytes": 1544671,
+    "indexed_bytes": 1327925,
+    "outside_index_bytes": 216746,
+    "unique_bodies": 14438,
+    "unique_indexed_bodies": 12530
   }
 }

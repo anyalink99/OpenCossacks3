@@ -85,5 +85,17 @@
   "profile": "except",
   "except_profile": "d7-except-sparse-case-v6",
   "declaration": "function _VarToLongWord(const V: TVarData): LongWord;"
+ },
+ {
+  "method": "_VarToBoolean",
+  "va": 4307148,
+  "profile": "dense_case",
+  "declaration": "function _VarToBoolean(const V: TVarData): Boolean;"
+ },
+ {
+  "method": "NullOp",
+  "va": 4320660,
+  "profile": "ordinary",
+  "declaration": "procedure NullOp(var Left: TVarData; const Right: TVarData; const OpCode: TVarOp);"
  }
 ]
