@@ -15329,6 +15329,123 @@
       "reassembled_instructions": 18086,
       "size": 65539,
       "source": "asm/00_004a1002_pascal_strings.asm",
+      "source_operand_fields": [
+        {
+          "offset": 57966,
+          "size": 10,
+          "text": "PSAPI.dll",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 57978,
+          "size": 14,
+          "text": "EnumProcesses",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 57994,
+          "size": 19,
+          "text": "EnumProcessModules",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58014,
+          "size": 19,
+          "text": "GetModuleBaseNameA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58034,
+          "size": 21,
+          "text": "GetModuleFileNameExA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58058,
+          "size": 19,
+          "text": "GetModuleBaseNameW",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58078,
+          "size": 21,
+          "text": "GetModuleFileNameExW",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58102,
+          "size": 21,
+          "text": "GetModuleInformation",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58126,
+          "size": 16,
+          "text": "EmptyWorkingSet",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58142,
+          "size": 16,
+          "text": "QueryWorkingSet",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58158,
+          "size": 28,
+          "text": "InitializeProcessForWsWatch",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58186,
+          "size": 19,
+          "text": "GetMappedFileNameA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58206,
+          "size": 25,
+          "text": "GetDeviceDriverBaseNameA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58234,
+          "size": 25,
+          "text": "GetDeviceDriverFileNameA",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58262,
+          "size": 19,
+          "text": "GetMappedFileNameW",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58282,
+          "size": 25,
+          "text": "GetDeviceDriverBaseNameW",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58310,
+          "size": 25,
+          "text": "GetDeviceDriverFileNameW",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58338,
+          "size": 18,
+          "text": "EnumDeviceDrivers",
+          "type": "PAnsiChar"
+        },
+        {
+          "offset": 58358,
+          "size": 21,
+          "text": "GetProcessMemoryInfo",
+          "type": "PAnsiChar"
+        }
+      ],
+      "source_operand_proof": "pascal-string-operand-storage-20261122",
       "source_sha256": "7a18b877fb67fc201fda249c79bcfa87ec97b71969d45810e20a07d012263c40",
       "source_strings": [
         {
@@ -51891,6 +52008,147 @@
       "reassembled_instructions": 12353,
       "size": 65537,
       "source": "asm/00_008a1032.asm",
+      "source_operand_fields": [
+        {
+          "offset": 2262,
+          "size": 10,
+          "text": ",",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 3130,
+          "size": 14,
+          "text": "FALSE",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 3146,
+          "size": 10,
+          "text": "0",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 4910,
+          "size": 19,
+          "text": "Background",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 4930,
+          "size": 19,
+          "text": "Foreground",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 4950,
+          "size": 14,
+          "text": "Style",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 4966,
+          "size": 10,
+          "text": "\\",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 5162,
+          "size": 19,
+          "text": "Background",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 5182,
+          "size": 19,
+          "text": "Foreground",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 5202,
+          "size": 14,
+          "text": "Style",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 5218,
+          "size": 10,
+          "text": "\\",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 6758,
+          "size": 18,
+          "text": "<Unknown>",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 12806,
+          "size": 20,
+          "text": "Courier New",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15186,
+          "size": 61,
+          "text": "%s.Entry : the parameter `AEvent' must be specified.",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15526,
+          "size": 88,
+          "text": "%s.DoHandleException : MUST NOT occur any kind of exception in ExceptionHandler",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15946,
+          "size": 61,
+          "text": "%s.Remove: the parameter `AEvent' must be specified.",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 27102,
+          "size": 12,
+          "text": " - ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 27114,
+          "size": 10,
+          "text": " ",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 43054,
+          "size": 40,
+          "text": "Clipboard copy operation failed",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 47194,
+          "size": 11,
+          "text": "\r\n",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 52166,
+          "size": 30,
+          "text": "SynEditInternalImages",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 55766,
+          "size": 10,
+          "text": "\t",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 61686,
+          "size": 42,
+          "text": "Clipboard paste operation failed.",
+          "type": "AnsiString"
+        }
+      ],
+      "source_operand_proof": "pascal-string-operand-storage-20261122",
       "source_sha256": "59d22f9f6fb31d5a0e73e87455484c78b8df5208a4d7d60097ead9f424b2c72e",
       "source_string_proof": "synedit-command-name-storage-20261122",
       "source_strings": [

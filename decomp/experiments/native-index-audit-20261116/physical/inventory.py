@@ -76,6 +76,9 @@ def storage_adapters(manifest, read):
             adapter = SimpleNamespace(owners=previous_owners)
         yield experiment, adapter
     yield from extensions.items()
+    operand_names = 'pascal-string-operand-storage-20261122'
+    if any(row.get('source_operand_proof') == operand_names for row in manifest['chunks']):
+        yield operand_names, load_storage_adapter(operand_names, read)
 
 
 def main():

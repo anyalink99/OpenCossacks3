@@ -6,6 +6,7 @@ from pathlib import Path
 
 CATALOG = Path('decomp/reference/native_index_v2.json')
 OVERLAY = Path('decomp/reference/native_index_sysutils_overlay_v1.json')
+GROWTH = Path('decomp/reference/native_index_recovery_overlay_v2.json')
 
 
 def require(condition, message):
@@ -16,6 +17,19 @@ def require(condition, message):
 def load(root):
     raw = (root / CATALOG).read_bytes()
     base = json.loads(raw)
+    growth = root / GROWTH
+    if growth.is_file():
+        delta = json.loads(growth.read_bytes())
+        require(delta['schema'] == 2 and delta['base_sha256'] == sha256(raw).hexdigest(),
+                'Catalog growth targets a different historical input')
+        rows = {row['va']: row for row in base['rows']}
+        changes = {row['va']: row for row in delta['rows']}
+        require(len(changes) == len(delta['rows']) and
+                all(row['ownership_status'] == 'accepted_owner' for row in changes.values()),
+                'Invalid accepted catalog growth')
+        rows.update(changes)
+        return dict(base, input_sha256=delta['input_sha256'],
+                    rows=[rows[va] for va in sorted(rows)], accepted_overlay=delta['accepted_overlay'])
     path = root / OVERLAY
     if not path.is_file():
         return base

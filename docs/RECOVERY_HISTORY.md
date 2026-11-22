@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Из проверенных Pascal-значений порождаются 42 строковых операнда PsAPI и SynEdit, 942 уникальных байта данных. [Доказательства](../decomp/experiments/pascal-string-operand-storage-20261122/README.md).
+
 22 ноября 2026. Подключены 547 байт из штатного Delphi 7 PsAPI, включая загрузчик, обёртку `GetProcessMemoryInfo` и пару стартовых слотов. [Доказательства](../decomp/experiments/delphi-psapi-20261122/README.md).
 
 22 ноября 2026. Смешанная сборка порождает из проверенных Pascal-значений 38 строк RTL, VCL, SynEdit и Indy, 548 уникальных байт данных. [Доказательства](../decomp/experiments/library-ansi-storage-20261122/README.md).
