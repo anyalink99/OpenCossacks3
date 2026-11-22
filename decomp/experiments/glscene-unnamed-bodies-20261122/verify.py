@@ -20,9 +20,10 @@ def inputs():
         value = getattr(module, '__file__', None)
         if value:
             p = Path(value).resolve()
-            if p.suffix == '.py' and (p.is_relative_to(D.resolve()) or p.is_relative_to((ROOT / 'tools').resolve())):
+            if p.suffix == '.py' and p.is_relative_to(D.resolve()):
                 paths.add(p)
-    return {p.resolve().relative_to(ROOT.resolve()).as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
+    # decomp-relative keys (checkpoint convention); tools/ checkers are covered by the tooling review.
+    return {p.resolve().relative_to(D.resolve()).as_posix(): sha(p.read_bytes()) for p in sorted(paths)}
 
 
 def ownership(report):
