@@ -4,6 +4,7 @@ Run from the repository root in the configured recovery environment:
     python decomp/experiments/variants-pascal-remainder-20261122/verify.py [--install]
 """
 import argparse
+import bisect
 import importlib.util
 import struct
 import sys
@@ -18,6 +19,14 @@ from address_link import image_bytes, decode, prove_body, replay_link, relocatio
 from recovery_scan_anchors import mask  # noqa: E402
 from recovery_seh import native_finally_handlers  # noqa: E402
 import d7_case_link as cases  # noqa: E402
+import d7_frames_bounds as frames  # noqa: E402
+import importlib as _importlib  # noqa: E402
+EXCEPT_LINKS = [_importlib.import_module(m) for m in ('d7_except_link', 'd7_except_link_v2', 'd7_except_link_v3', 'd7_except_link_v4')]
+NATIVE_RUNTIMES = {'finally': 0x404D1C, 'any': 0x404A68, 'typed': 0x404B94, 'done': 0x404DD0,
+                   'raise': 0x404D7C, 'exit_finally': 0x404E00}
+RUNTIME_NAMES = {'finally': 'system.@handlefinally', 'any': 'system.@handleanyexception',
+                 'typed': 'system.@handleonexception', 'done': 'system.@doneexcept',
+                 'raise': 'system.@raiseagain', 'exit_finally': 'system.@tryfinallyexit'}
 
 
 def load(name, path):
@@ -151,6 +160,17 @@ def run(install):
         spans, data_evidence = data_bindings(compiled, native, entries, symbols)
         cast, cast_evidence = accepted_overload(compiled, native, symbols)
         known[cast] = VARCAST
+        # Compiler helpers: MAP spells C3StockVariants._X, IDR spells Variants.@X; both unique.
+        native_names = names_and_bounds()[0]
+        helper_evidence = []
+        for name, addresses in symbols.items():
+            if name.startswith('c3stockvariants._') and len(addresses) == 1:
+                targets = native_names.get('variants.@' + name.split('._', 1)[1], set())
+                if len(targets) == 1:
+                    ca0, = addresses
+                    known.setdefault(ca0, next(iter(targets)))
+                    helper_evidence.append(dict(compiled=name, compiled_va=ca0, native_va=next(iter(targets))))
+        starts = sorted(c['start'] for owner in index['ranges'].values() for c in owner['chunks'])
         literal_evidence = []
         for case in read(HERE / 'cases.json'):
             va, method, profile = case['va'], case['method'], case['profile']
@@ -170,7 +190,41 @@ def run(install):
                 extra, note = trailing_literal(compiled, ca, len(code0), native, va, case['trailing_literal'])
                 case_spans = [*spans, extra]
                 literal_evidence.append(dict(note, owner=label))
-            if profile == 'dense_case':
+            except_proof = None
+            if profile == 'except':
+                native_upper = starts[bisect.bisect_right(starts, top - 1)]
+                runtimes = {role: next(iter(symbols[name])) for role, name in RUNTIME_NAMES.items()}
+                assert all(len(symbols[name]) == 1 for name in RUNTIME_NAMES.values())
+                bindings = dict(known)
+                for item in case_spans:          # evidenced typed-data anchors, exact symbol starts
+                    bindings.setdefault(item['rebuilt'], item['native'])
+                link = next(m for m in EXCEPT_LINKS if m.PROFILE == case['except_profile'])
+                bound = __import__(link.bounded.__module__).bounded
+                code, cg, instructions, _ = bound(compiled, ca, cap, runtimes)
+                raw, ng, _, _ = bound(native, va, native_upper, NATIVE_RUNTIMES)
+                top = va + len(raw)
+                assert top >= max(end for _, end in chunks), label
+                assert not any(a < top and va < b for a, b in occupied), label
+                assert not any(a < top and va < b and owner != va for a, b, owner in spans_index), label
+                assert not any(int(key) != va and c['start'] < top and va < c['end']
+                               for key, owner in index['ranges'].items() for c in owner['chunks']), label
+                except_proof = link.prove(code, ca, compiled, raw, va, native, bindings,
+                                          compiled_runtimes=runtimes, native_runtimes=NATIVE_RUNTIMES)
+                patches = except_proof['patches']
+            elif profile == 'frames':
+                # Handler stubs/epilogue may follow the indexed chunk up to the next indexed start.
+                native_upper = starts[bisect.bisect_right(starts, top - 1)]
+                code, _, cg = frames.bounded(compiled, ca, cap, (handler,))
+                raw, _, ng = frames.bounded(native, va, native_upper, nh)
+                top = va + len(raw)
+                assert top >= max(end for _, end in chunks) and len(cg['frames']) == len(ng['frames']), label
+                assert not any(a < top and va < b for a, b in occupied), label
+                assert not any(a < top and va < b and owner != va for a, b, owner in spans_index), label
+                assert not any(int(key) != va and c['start'] < top and va < c['end']
+                               for key, owner in index['ranges'].items() for c in owner['chunks']), label
+                instructions = decode(code, ca)
+                patches = prove_body(code, ca, compiled, raw, va, native, known, spans=case_spans, finally_handlers=nh)
+            elif profile == 'dense_case':
                 assert len(chunks) > 1
                 code, _, instructions, _ = cases.bounded(compiled, ca, cap, (handler,))
                 raw, _, _, _ = cases.bounded(native, va, top, nh)
@@ -197,8 +251,10 @@ def run(install):
                        compiled_finally_handlers=[handler] if any(p['native_target'] == nh[0] for p in patches) else [],
                        source=dict(source, path=SOURCE), status='full_pascal_exact',
                        bindings=sorted(used))
-            proof = link_proof(row)
-            replay = cases.replay if profile == 'dense_case' else replay_link
+            proof = except_proof if except_proof is not None else link_proof(row)
+            replay = (cases.replay if profile == 'dense_case' else
+                      next(m for m in EXCEPT_LINKS if m.PROFILE == case['except_profile']).replay if profile == 'except'
+                      else replay_link)
             assert replay(code, ca, compiled, va, proof) == raw
             results.append(row)
             installations.append(dict(unit=UNIT, name=method, map_symbol=label, va=va, size=len(raw), indexed_bytes=indexed,
@@ -214,6 +270,7 @@ def run(install):
                   outside_index_bytes=sum(r['outside_index_bytes'] for r in results),
                   functions=results, anchors=anchors, data_bindings=data_evidence,
                   overload_bindings=[cast_evidence], literal_bindings=literal_evidence,
+                  helper_name_bindings=helper_evidence, bounds_profile=frames.PROFILE,
                   pins=dict(binary_sha256=BASELINE, index_sha256=digest((ROOT / 'decomp/reference/native_ranges.json').read_bytes())),
                   source_edit_completed=False, runtime_tested=False)
     pins = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes())

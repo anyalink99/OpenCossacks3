@@ -1,7 +1,7 @@
 # Delphi Variants: `_VarNeg`, `NullCompare`, `_VarFromInt`, `_VarToIntf`
 
-Четыре тела из штатного Delphi 7 `Variants.pas` дают **1 224 байта** исходного покрытия:
-1 056 байт индекса и 168 байт таблицы переходов `case` в `_VarNeg`. [Доказательства](proof.json) · [Входы](inputs-sha256.json) · [Цели](cases.json)
+Шесть тел из штатного Delphi 7 `Variants.pas` дают **1 726 байт** исходного покрытия:
+1 430 байт индекса и 168 байт таблицы переходов `case` в `_VarNeg`. [Доказательства](proof.json) · [Входы](inputs-sha256.json) · [Цели](cases.json)
 
 | VA | Тело | Байт | Профиль |
 |---|---|---:|---|
@@ -9,10 +9,12 @@
 | `0041F454` | `NullCompare(L, R: TBaseType; OpCode: TVarOp): TVarCompareResult` | 230 | ordinary |
 | `0041DFD0` | `_VarFromInt(var V: TVarData; const Value: Integer; const Range: ShortInt)` | 60 | ordinary |
 | `0041DE58` | `_VarToIntf(var Intf: IInterface; const V: TVarData)` | 185 | ordinary |
+| `0041F608` | `StringCompare(const L, R: TVarData): TVarCompareResult` | 105 (91 в индексе) | `d7-frames-bounds-v1` (finally через edx), ordinary link |
+| `0041C178` | `_VarToSingle(const V: TVarData): Single` | 397 (283 в индексе) | `d7-except-multiframe-stack-v2` |
 
 ## Источник и API
 
-Исходник — уже установленный [C3StockVariants.pas](../../recovered/pascal-stock-variant-operators/C3StockVariants.pas):
+Исходник — уже установленный [C3StockVariants.pas](../../recovered/pascal-variant-source-probe-20261121/C3StockVariants.pas):
 закреплённый Delphi 7 `Variants.pas` с одной заменой имени unit. Слой использует тот же
 носитель `VariantOperationProbe.dpr`, что и [stock-variant-operators](../stock-variant-operators-20261121/README.md);
 DPR уже удерживает `_VarNeg` и `_VarFromInt`, `NullCompare` попадает в DLL через `VarCompareValue`.

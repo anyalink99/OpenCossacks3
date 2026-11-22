@@ -2,7 +2,7 @@
 
 Nine Delphi 7 `Variants` routines that were linked from Borland's stock DCU
 (`pascal-stock-rtl`, zero credit) are now built from the editable
-[C3StockVariants.pas](../../recovered/pascal-stock-variant-operators/C3StockVariants.pas):
+[C3StockVariants.pas](../../recovered/pascal-variant-source-probe-20261121/C3StockVariants.pas):
 **261 bytes** of source coverage. [Proof](proof.json) · [Cases](cases.json) · [Retired DCU rows](retired.json)
 
 | Routine | Bytes |
