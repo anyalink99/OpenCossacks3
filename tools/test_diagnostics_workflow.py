@@ -13,9 +13,9 @@ from recovery_coordination import Refusal
 CLI = Path(__file__).with_name('diagnostics_workflow.py')
 
 
-class DiagnosticsWorkflow(unittest.TestCase):
+class DiagnosticsWorkflow(fixture.TwoCloneFixture):
     def setUp(self):
-        fixture.Coordination.setUp(self)
+        super().setUp()
         for name in (PLAN, GUIDE):
             path = self.a / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -26,9 +26,6 @@ class DiagnosticsWorkflow(unittest.TestCase):
         fixture.git(self.b, 'pull', '--ff-only')
         self.wa, self.wb = Workflow(self.ra), Workflow(self.rb)
         self.wa.init('integrator')
-
-    def tearDown(self):
-        fixture.Coordination.tearDown(self)
 
     def refusal(self, code, function, *args, **kwargs):
         with self.assertRaises(Refusal) as failure:

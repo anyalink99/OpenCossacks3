@@ -76,6 +76,7 @@ def main(argv=None):
     first.add_argument('--accepted-witnesses', metavar='REV',
                        help='Replay missing bindings from accepted proofs in this local Git revision')
     first.add_argument('--receipt',required=True)
+    first.add_argument('--claim',help='Owned claim for strict trials on unpublished bodies')
     first.add_argument('--rank',type=int,action='append',metavar='N',
                        help='Select a forecast family. Repeat --rank for multiple families on one verified carrier')
     first.add_argument('--verify',action='store_true')
@@ -151,7 +152,22 @@ def main(argv=None):
         return 0
     if args.action=='prepare-bindings':
         if root!=Path(__file__).resolve().parents[1]:raise ValueError('Use the entry point of the selected checkout')
-        from recovery_prebind import run as prepare_bindings
+        from recovery_prebind import bodies_of,run as prepare_bindings
+        if args.verify or args.last_dependency:
+            import tempfile
+            from recovery_batch_targets import admit_unpublished
+            raw=args.forecast.read_bytes()
+            families=json.loads(raw)['families']
+            selected=[f for f in families if not args.rank or f['rank'] in args.rank]
+            if args.rank and {f['rank'] for f in selected}!=set(args.rank):
+                raise ValueError('Unknown family rank')
+            admit_unpublished(Repository(root,args.remote,args.main),
+                              args.claim or os.environ.get('C3_RECOVERY_CLAIM'),bodies_of(selected))
+            # The strict producer must consume the same selection that was admitted.
+            with tempfile.TemporaryDirectory() as tmp:
+                args.forecast=Path(tmp)/'forecast.json'
+                args.forecast.write_bytes(raw)
+                return prepare_bindings(args)
         return prepare_bindings(args)
     from recovery_setup import load_config
     core=load_config(root).get('core_python')
@@ -208,8 +224,8 @@ def main(argv=None):
             result=repo.claim(args.actor,args.task,repo.targets(args.va,args.range),args.resource,args.ownership,args.upstream_input)
         elif args.action=='renew':result=repo.change(args.claim)
         elif args.action=='reserve':
-            from recovery_batch_targets import read_batch
-            result=repo.admit([args.claim],read_batch(repo,root/args.batch))
+            from recovery_batch_targets import producer_targets
+            result=repo.admit([args.claim],producer_targets(repo,[],args.batch))
         elif args.action=='release':result=repo.change(args.claim,'released',args.reason)
         elif args.action=='finish':result=repo.change(args.claim,'completed',args.reason)
         elif args.action=='recover':result=repo.recover(args.claim)

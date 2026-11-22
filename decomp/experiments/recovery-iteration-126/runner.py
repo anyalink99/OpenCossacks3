@@ -66,7 +66,8 @@ def execute(base, head, storage, cache, workers, nonce, mode='pool', resume=True
                   'decomp/experiments/canonical-input-audit-20261120/test_readers.py',
                   (PERFORMANCE / 'test_performance.py').relative_to(ROOT).as_posix(),
                   (DATA_TRANSITION / 'test_transition.py').relative_to(ROOT).as_posix(),
-                  'tools/test_recovery_scan.py', 'tools/test_recovery_batch_merge.py')
+                 'tools/test_recovery_scan.py', 'tools/test_recovery_batch_merge.py',
+                 'tools/test_diagnostics_workflow.py')
         process.require(set(EARLY) <= set(suites) and len(set(suites)) == len(suites), 'Suite assignment')
         tests = [test(script) for script in EARLY]
         before = process.preflight.run(ROOT, base, head, state, timings)

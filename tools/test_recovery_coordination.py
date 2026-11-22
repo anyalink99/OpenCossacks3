@@ -9,7 +9,7 @@ def git(root,*args):
     if result.returncode:raise AssertionError(result.stderr)
     return result.stdout.strip()
 
-class Coordination(unittest.TestCase):
+class TwoCloneFixture(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         template = tempfile.TemporaryDirectory()
@@ -55,6 +55,9 @@ class Coordination(unittest.TestCase):
                 if row.startswith('worktree ')and Path(row[9:]).resolve()!=repo.root:
                     Path(row[9:]).resolve().relative_to(self.root.resolve())
                     repo.git('worktree','remove','--force',row[9:])
+
+
+class Coordination(TwoCloneFixture):
     def claim(self,repo,va='00401000',resource=None):
         return repo.claim(repo.root.name,'fixture task',[]if resource else repo.targets([va]),[resource]if resource else[])
     def processes(self,arguments):
@@ -163,6 +166,22 @@ class Coordination(unittest.TestCase):
             batches.run(args,self.rb)
         self.assertEqual(failure.exception.code,'claim_conflict')
         self.assertFalse(workspace.exists())
+
+    def test_prebinding_reserves_fresh_trials_and_permits_exact_published_replays(self):
+        from recovery_batch_targets import admit_unpublished
+        self.ledger['functions']=[dict(va=0x401000,ranges=[[0x401000,0x401020]])]
+        (self.seed/'recovery/accepted.json').write_bytes(encoded(self.ledger))
+        git(self.seed,'add','.');git(self.seed,'commit','-m','published trial');git(self.seed,'push','origin','main')
+        replay=dict(va=0x401000,size=32)
+        fresh=dict(va=0x402000,size=32)
+        admit_unpublished(self.ra,None,[replay])
+        with self.assertRaises(Refusal) as missing:
+            admit_unpublished(self.ra,None,[replay,fresh])
+        self.assertEqual(missing.exception.code,'claim_required')
+        self.ra.sync();git(self.a,'merge','--ff-only','origin/main')
+        owner=self.claim(self.ra,resource='prebind')
+        admit_unpublished(self.ra,owner['id'],[replay,fresh])
+        self.assertEqual(self.ra.current(owner['id'])[0]['targets'],self.ra.targets(['00402000']))
     def test_alias_interval_conflicts_and_release_allows_new_owner(self):
         row=self.claim(self.ra)
         with self.assertRaisesRegex(Refusal,'owned by'):self.claim(self.rb,'00401010')

@@ -105,3 +105,15 @@ def producer_targets(repo, command, manifest=None, *, input_hashes=None):
         return normalize(row for path in sorted(paths) for row in read_batch(repo,path,input_hashes=input_hashes)) if paths else None
     except (KeyError, TypeError, ValueError) as error:
         raise Refusal('invalid_batch', f'Invalid native target manifest: {error}') from error
+
+
+def admit_unpublished(repo, claim, bodies):
+    """Allow exact historical replays; reserve every fresh strict trial."""
+    base, _ = repo.fetch()
+    historical = {t['va']:t['ranges'] for t in repo.accepted(base)['functions']}
+    missing = [dict(va=r['va'],ranges=[[r['va'],r['va']+r['size']]]) for r in bodies
+               if historical.get(r['va']) != [[r['va'],r['va']+r['size']]]]
+    if missing:
+        if not claim:
+            raise Refusal('claim_required','Strict trials on unpublished functions require --claim')
+        repo.admit([claim],missing)
