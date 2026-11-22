@@ -1,0 +1,8 @@
+[
+  {"method": "_VarNeg", "va": 4324724, "profile": "dense_case",
+   "declaration": "procedure _VarNeg(var Dest: TVarData);"},
+  {"method": "NullCompare", "va": 4322388, "profile": "ordinary",
+   "declaration": "function NullCompare(L, R: TBaseType; OpCode: TVarOp): TVarCompareResult;"},
+  {"method": "_VarFromInt", "va": 4317136, "profile": "ordinary",
+   "declaration": "procedure _VarFromInt(var V: TVarData; const Value: Integer; const Range: ShortInt);"}
+]

@@ -625,6 +625,7 @@
     "decomp/experiments/variants-any-numeric-and-copy-20261120/proof.json": "decomp/experiments/variants-any-numeric-and-copy-20261120/verify.py",
     "decomp/experiments/variants-custom-type-20261121/proof.json": "decomp/experiments/variants-custom-type-20261121/verify.py",
     "decomp/experiments/variants-error-paths-20261121/proof.json": "decomp/experiments/variants-error-paths-20261121/verify.py",
+    "decomp/experiments/variants-pascal-remainder-20261122/proof.json": "decomp/experiments/variants-pascal-remainder-20261122/verify.py",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json": "decomp/experiments/variants-stock-string-conversions-20261120/verify.py",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json": "decomp/experiments/variants-typed-conversion-paths-20261120/verify.py",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json": "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/verify.py",
@@ -1430,6 +1431,7 @@
     "decomp/experiments/variants-any-numeric-and-copy-20261120/proof.json",
     "decomp/experiments/variants-custom-type-20261121/proof.json",
     "decomp/experiments/variants-error-paths-20261121/proof.json",
+    "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json",
     "decomp/experiments/vcl-actions-toolbar-dispatch-20261118/proof.json",
@@ -7834,6 +7836,25 @@
     {
       "indexed_ranges": [
         [
+          4317136,
+          4317196
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set956"
+      ],
+      "ranges": [
+        [
+          4317136,
+          4317196
+        ]
+      ],
+      "va": 4317136
+    },
+    {
+      "indexed_ranges": [
+        [
           4317196,
           4317227
         ]
@@ -8157,6 +8178,25 @@
     {
       "indexed_ranges": [
         [
+          4322388,
+          4322618
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set956"
+      ],
+      "ranges": [
+        [
+          4322388,
+          4322618
+        ]
+      ],
+      "va": 4322388
+    },
+    {
+      "indexed_ranges": [
+        [
           4324488,
           4324509
         ]
@@ -8286,6 +8326,33 @@
         ]
       ],
       "va": 4324680
+    },
+    {
+      "indexed_ranges": [
+        [
+          4324724,
+          4324749
+        ],
+        [
+          4324833,
+          4325096
+        ],
+        [
+          4325180,
+          4325473
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
+        "recovered/project.json:set956"
+      ],
+      "ranges": [
+        [
+          4324724,
+          4325473
+        ]
+      ],
+      "va": 4324724
     },
     {
       "indexed_ranges": [
@@ -265651,11 +265718,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 44.098572762171294,
-    "full_proved_bytes": 1536607,
-    "indexed_bytes": 1321748,
-    "outside_index_bytes": 214859,
-    "unique_bodies": 14377,
-    "unique_indexed_bodies": 12492
+    "byte_percentage": 44.12763265624781,
+    "full_proved_bytes": 1537646,
+    "indexed_bytes": 1322619,
+    "outside_index_bytes": 215027,
+    "unique_bodies": 14380,
+    "unique_indexed_bodies": 12495
   }
 }

@@ -1,0 +1,197 @@
+"""Fresh proof for three stock Delphi Variants bodies from the editable C3StockVariants source.
+
+Run from the repository root in the configured recovery environment:
+    python decomp/experiments/variants-pascal-remainder-20261122/verify.py [--install]
+"""
+import argparse
+import importlib.util
+import struct
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+EXP = HERE.parent
+sys.path.insert(0, str(EXP / 'cadencer-subscriber-properties-20261121'))
+from pascal_batch import ROOT, PROJECT, BASELINE, base, read, digest, recipe, names_and_bounds  # noqa: E402
+from address_link import image_bytes, decode, prove_body, replay_link, relocation_types  # noqa: E402
+from recovery_scan_anchors import mask  # noqa: E402
+from recovery_seh import native_finally_handlers  # noqa: E402
+import d7_case_link as cases  # noqa: E402
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+STOCK_DIR = EXP / 'stock-variant-operators-20261121'
+stock = load('_stock_variant_operators', STOCK_DIR / 'verify.py')
+UNIT = 'C3StockVariants'
+SOURCE = stock.SOURCE
+DPR = stock.SLUG + '/VariantOperationProbe.dpr'
+NATIVE_FINALIZER = 0x420A04     # Variants finalization; operand +0x4E = NullAsStringValue
+FINALIZER_SHAPE = 0x52          # through that operand, masked for relocations/branches
+DATA_PREFIX = 0x1A4             # compared initialized C3StockVariants DATA prefix
+CHECKED = (STOCK_DIR / 'verify.py', STOCK_DIR / 'proof.json', ROOT / 'decomp/toolchain/c3/d7_case_link.py',
+           ROOT / 'tools/recovery_scan_anchors.py', ROOT / 'decomp/toolchain/c3/recovery_seh.py')
+
+
+def ptr(pe, at):
+    return struct.unpack('<I', image_bytes(pe, at, 4))[0]
+
+
+def data_bindings(compiled, native, entries, symbols):
+    """Bind typed Variants DATA by the original finalizer operand and equal initialized bytes."""
+    cfin, = symbols['c3stockvariants.finalization']
+    assert mask(compiled, cfin, FINALIZER_SHAPE) == mask(native, NATIVE_FINALIZER, FINALIZER_SHAPE)
+    assert image_bytes(compiled, cfin + 0x4D, 1) == image_bytes(native, NATIVE_FINALIZER + 0x4D, 1) == b'\xb8'
+    cnull, = symbols['c3stockvariants.nullasstringvalue']
+    assert ptr(compiled, cfin + 0x4E) == cnull
+    nnull = ptr(native, NATIVE_FINALIZER + 0x4E)
+    rows = sorted((r['address'], r['symbol']) for r in entries
+                  if r['segment'] == 2 and r['symbol'].lower().startswith('c3stockvariants.'))
+    start = rows[0][0]
+    delta = nnull - cnull
+    left, right = image_bytes(compiled, start, DATA_PREFIX), image_bytes(native, start + delta, DATA_PREFIX)
+    lrel = sorted(k - start for k, t in relocation_types(compiled).items() if t == 3 and start <= k < start + DATA_PREFIX)
+    rrel = sorted(k - start - delta for k, t in relocation_types(native).items()
+                  if t == 3 and start + delta <= k < start + delta + DATA_PREFIX)
+    assert lrel == rrel
+    skip = {k + i for k in lrel for i in range(4)}
+    assert all(left[i] == right[i] for i in range(DATA_PREFIX) if i not in skip)
+    spans, evidence = [], []
+    for i, (ca, name) in enumerate(rows):
+        end = rows[i + 1][0] if i + 1 < len(rows) else start + DATA_PREFIX
+        if end > start + DATA_PREFIX:
+            continue
+        spans.append(dict(rebuilt=ca, native=ca + delta, size=end - ca))
+        evidence.append(dict(symbol=name, compiled_va=ca, native_va=ca + delta, size=end - ca))
+    return spans, dict(kind='variants_typed_data_anchored_by_finalizer', compiled_finalizer=cfin,
+                       native_finalizer=NATIVE_FINALIZER, compiled_null_as_string=cnull, native_null_as_string=nnull,
+                       compared_prefix=DATA_PREFIX, relocations=len(lrel), symbols=evidence)
+
+
+def link_proof(row):
+    value = dict(schema=1, compiled_va=row['compiled_va'], native_va=row['va'], size=row['size'],
+                 compiled_sha256=row['compiled_sha256'], native_sha256=row['native_sha256'],
+                 instruction_sizes=row['instruction_sizes'], patches=row['patches'],
+                 compiled_finally_handlers=row['compiled_finally_handlers'])
+    if row['profile'] == 'dense_case':
+        value.update(cfg_profile=cases.PROFILE, compiled_case_shape=row['graph'], native_case_shape=row['native_graph'])
+    return value
+
+
+def run(install):
+    native = base.engine.load_image()
+    project = read(PROJECT / 'project.json')
+    old = [project['pascal'], *project['pascal_layers']]
+    template, = [l for l in project['pascal_layers'] if l.get('module') == STOCK_DIR.name]
+    seed, = [l for l in project['pascal_layers'] if l.get('module') == 'remainder-seven-20261121']
+    layer = recipe(seed, stock.SLUG, 'VariantOperationProbe.dpr', [DPR])
+    assert layer == {k: v for k, v in template.items() if k not in ('module', 'functions', 'claim')}
+    assert (PROJECT / SOURCE).read_bytes() == base.STOCK.read_bytes().replace(b'unit Variants;', b'unit C3StockVariants;', 1)
+    index = read(ROOT / 'decomp/reference/native_ranges.json')
+    ref = (HERE / 'proof.json').relative_to(ROOT).as_posix()
+    other = [l for l in old if l.get('module') != HERE.name]
+    occupied = [(f['va'], f['va'] + f['size']) for l in other for f in l['functions']]
+    ledger = read(ROOT / 'recovery/accepted.json')
+    occupied.extend((a, b) for r in ledger['functions'] if ref not in r['proof_sources'] for a, b in r['ranges'])
+    _, _, spans_index, _ = names_and_bounds()
+    nh = tuple(native_finally_handlers(native))
+    assert nh == (0x404D1C,)
+    assert not install or (not (HERE / 'proof.json').exists() and other == old)
+    results, installations = [], []
+    with tempfile.TemporaryDirectory(prefix='vr', dir=ROOT / '.local') as temp:
+        work = Path(temp) / 'p'
+        compiled, text = base.shared.compile_owned(base.helper, work, layer)
+        entries = base.map_entries(text, compiled)
+        mapped = base.MapBounds(text, compiled, entries).for_unit(UNIT.lower())
+        lines = base.engine.line_tables(text, compiled)[UNIT.lower()]
+        syntax = base.engine.declarations.source_index(work / SOURCE)
+        symbols = {}
+        for r in entries:
+            symbols.setdefault(r['symbol'].lower(), set()).add(r['address'])
+        handler, = symbols['system.@handlefinally']
+        _, known, anchors = stock.setup(compiled, native, entries)
+        known = dict(known)
+        known[handler] = nh[0]
+        spans, data_evidence = data_bindings(compiled, native, entries, symbols)
+        for case in read(HERE / 'cases.json'):
+            va, method, profile = case['va'], case['method'], case['profile']
+            label = UNIT + '.' + method
+            chunks = [(c['start'], c['end']) for c in index['ranges'][str(va)]['chunks']]
+            assert chunks[0][0] == va
+            top = max(end for _, end in chunks)
+            assert not any(a < top and va < b for a, b in occupied), label
+            assert not any(a < top and va < b and owner != va for a, b, owner in spans_index), label
+            assert not any(int(key) != va and c['start'] < top and va < c['end']
+                           for key, owner in index['ranges'].items() for c in owner['chunks']), label
+            ca, = [a for a, m in mapped.items() if m['name'].casefold() == method.casefold()]
+            cap = mapped[ca]['upper_bound']
+            if profile == 'dense_case':
+                assert len(chunks) > 1
+                code, _, instructions, _ = cases.bounded(compiled, ca, cap, (handler,))
+                raw, _, _, _ = cases.bounded(native, va, top, nh)
+                patches, cg, ng = cases.prove(code, ca, compiled, raw, va, native, known, spans=spans, finally_handlers=nh)
+            else:
+                assert profile == 'ordinary' and len(chunks) == 1
+                code, _ = base.bounded_body(compiled, ca, cap, profile='recovery', finally_handlers=(handler,))
+                raw, _ = base.bounded_body(native, va, top, profile='recovery', finally_handlers=nh)
+                instructions = decode(code, ca)
+                patches = prove_body(code, ca, compiled, raw, va, native, known, spans=spans, finally_handlers=nh)
+                graph = lambda a, data: dict(entry=a, size=len(data), instructions=[
+                    dict(offset=i.address - a, size=i.size, mnemonic=i.mnemonic, operands=i.op_str) for i in decode(data, a)])
+                cg, ng = graph(ca, code), graph(va, raw)
+            assert len(code) == len(raw) == top - va, (label, len(code), len(raw), top - va)
+            source = base.engine.declarations.source_owner(syntax, lines, label.lower(), ca, len(code))
+            assert source['declaration'] == case['declaration'] and source['parent'] is None, source
+            indexed = sum(b - a for a, b in chunks)
+            used = {p['compiled_target'] for p in patches if p['evidence'] == 'pinned_symbol_binding'}
+            row = dict(va=va, compiled_va=ca, size=len(raw), symbol=label, map_symbol=label, name=method,
+                       profile=profile, native_chunks=[dict(start=a, end=b) for a, b in chunks],
+                       indexed_bytes=indexed, outside_index_bytes=len(raw) - indexed,
+                       code=code.hex(), native=raw.hex(), compiled_sha256=digest(code), native_sha256=digest(raw),
+                       instruction_sizes=[i.size for i in instructions], patches=patches, graph=cg, native_graph=ng,
+                       compiled_finally_handlers=[handler] if any(p['native_target'] == nh[0] for p in patches) else [],
+                       source=dict(source, path=SOURCE), status='full_pascal_exact',
+                       bindings=sorted(used))
+            proof = link_proof(row)
+            replay = cases.replay if profile == 'dense_case' else replay_link
+            assert replay(code, ca, compiled, va, proof) == raw
+            results.append(row)
+            installations.append(dict(unit=UNIT, name=method, map_symbol=label, va=va, size=len(raw), indexed_bytes=indexed,
+                                      baseline_sha256=digest(raw), file_offset=native.get_offset_from_rva(va - project['image_base']),
+                                      instructions=len(row['instruction_sizes']), link_proof=proof))
+            occupied.append((va, top))
+            print('proved', hex(va), len(raw), indexed, label, profile, flush=True)
+    layer.update(module=HERE.name, functions=installations,
+                 claim='Editable source verified by native ownership, fresh Delphi MAP/CFG and strict operand replay.')
+    total = sum(r['size'] for r in results)
+    report = dict(module=HERE.name, accepted_count=len(results), full_native_bytes=total,
+                  indexed_bytes=sum(r['indexed_bytes'] for r in results),
+                  outside_index_bytes=sum(r['outside_index_bytes'] for r in results),
+                  functions=results, anchors=anchors, data_bindings=data_evidence,
+                  pins=dict(binary_sha256=BASELINE, index_sha256=digest((ROOT / 'decomp/reference/native_ranges.json').read_bytes())),
+                  source_edit_completed=False, runtime_tested=False)
+    pins = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes())
+            for p in (Path(__file__), HERE / 'cases.json', EXP / 'cadencer-subscriber-properties-20261121/pascal_batch.py',
+                      ROOT / 'tools/recovery_compile_group.py', base.STOCK, *CHECKED)}
+    pins.update({'decomp/recovered/' + s['path']: s['sha256'] for s in layer['sources']})
+    if install:
+        project['pascal_layers'].append(layer)
+        (PROJECT / 'project.json').write_bytes(base.v.ENC(project))
+        (HERE / 'proof.json').write_bytes(base.encode(report))
+        (HERE / 'inputs-sha256.json').write_bytes(base.encode(pins))
+    else:
+        assert [l for l in old if l.get('module') == HERE.name] == [layer]
+        assert report == read(HERE / 'proof.json') and pins == read(HERE / 'inputs-sha256.json')
+    print('Fresh source bytes', total, flush=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--install', action='store_true')
+    run(parser.parse_args().install)
