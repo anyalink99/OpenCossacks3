@@ -21,7 +21,7 @@ from recovery_seh import native_finally_handlers  # noqa: E402
 import d7_case_link as cases  # noqa: E402
 import d7_frames_bounds as frames  # noqa: E402
 import importlib as _importlib  # noqa: E402
-EXCEPT_LINKS = [_importlib.import_module(m) for m in ('d7_except_link', 'd7_except_link_v2', 'd7_except_link_v3', 'd7_except_link_v4')]
+EXCEPT_LINKS = [_importlib.import_module(m) for m in ('d7_except_link', 'd7_except_link_v2', 'd7_except_link_v3', 'd7_except_link_v4', 'd7_except_sparse_link')]
 NATIVE_RUNTIMES = {'finally': 0x404D1C, 'any': 0x404A68, 'typed': 0x404B94, 'done': 0x404DD0,
                    'raise': 0x404D7C, 'exit_finally': 0x404E00}
 RUNTIME_NAMES = {'finally': 'system.@handlefinally', 'any': 'system.@handleanyexception',
@@ -47,7 +47,9 @@ DATA_PREFIX = 0x1A4             # compared initialized C3StockVariants DATA pref
 VARCAST = 0x4192B4              # accepted Variants.VarCastError(SourceType, DestType)
 VARCAST_PROOF = EXP / 'fast-script-98af/proof.json'
 CHECKED = (STOCK_DIR / 'verify.py', STOCK_DIR / 'proof.json', ROOT / 'decomp/toolchain/c3/d7_case_link.py',
-           ROOT / 'tools/recovery_scan_anchors.py', ROOT / 'decomp/toolchain/c3/recovery_seh.py', VARCAST_PROOF)
+           ROOT / 'tools/recovery_scan_anchors.py', ROOT / 'decomp/toolchain/c3/recovery_seh.py', VARCAST_PROOF,
+           ROOT / 'decomp/toolchain/c3/d7_except_sparse_cfg.py', ROOT / 'decomp/toolchain/c3/d7_except_sparse_link.py',
+           ROOT / 'decomp/toolchain/c3/d7_frames_bounds.py')
 
 
 def ptr(pe, at):
@@ -134,7 +136,7 @@ def run(install):
     assert (PROJECT / SOURCE).read_bytes() == base.STOCK.read_bytes().replace(b'unit Variants;', b'unit C3StockVariants;', 1)
     index = read(ROOT / 'decomp/reference/native_ranges.json')
     ref = (HERE / 'proof.json').relative_to(ROOT).as_posix()
-    modules = {HERE.name, HERE.name + '-except'}
+    modules = {HERE.name, *(HERE.name + '-except-' + m.PROFILE for m in EXCEPT_LINKS)}
     other = [l for l in old if l.get('module') not in modules]
     occupied = [(f['va'], f['va'] + f['size']) for l in other for f in l['functions']]
     ledger = read(ROOT / 'recovery/accepted.json')
@@ -262,14 +264,19 @@ def run(install):
                                       baseline_sha256=digest(raw), file_offset=native.get_offset_from_rva(va - project['image_base']),
                                       instructions=len(row['instruction_sizes']), link_proof=proof))
             occupied.append((va, top))
+            known[ca] = va   # a body proved earlier in this batch identifies its own entry
             print('proved', hex(va), len(raw), indexed, label, profile, flush=True)
     # Exception-profile bodies need a dedicated layer (the builder's fixed-slot policy).
     except_rows = [f for f in installations if f['link_proof'].get('cfg_profile', '').startswith('d7-except-')]
-    except_layer = dict(layer, module=HERE.name + '-except', functions=except_rows,
-                        claim='Dedicated exception-profile layer of the same editable source and fresh proofs.')
+    dedicated = []
+    for link in EXCEPT_LINKS:
+        rows = [f for f in except_rows if f['link_proof']['cfg_profile'] == link.PROFILE]
+        if rows:
+            dedicated.append(dict(layer, module=HERE.name + '-except-' + link.PROFILE, functions=rows,
+                                  claim='Dedicated ' + link.PROFILE + ' layer of the same editable source and fresh proofs.'))
     layer.update(module=HERE.name, functions=[f for f in installations if f not in except_rows],
                  claim='Editable source verified by native ownership, fresh Delphi MAP/CFG and strict operand replay.')
-    produced = [layer, except_layer] if except_rows else [layer]
+    produced = [layer, *dedicated]
     total = sum(r['size'] for r in results)
     report = dict(module=HERE.name, accepted_count=len(results), full_native_bytes=total,
                   indexed_bytes=sum(r['indexed_bytes'] for r in results),

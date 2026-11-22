@@ -102,11 +102,15 @@ def proof_compiler(default, *, exact=True):
 
 def main(args=None, *, legacy_without_owner=False):
     from d7_system_install import extend_builder
+    from d7_except_sparse_install import extend_builder as extend_sparse
 
     exact = '--allow-changes' not in (sys.argv[1:] if args is None else args)
     with baseline_compilers(exact):
         compile = proof_compiler(legacy.compile_pascal, exact=exact)
         builder = extend_builder(build_function(compile, legacy_without_owner=legacy_without_owner), compile)
+        # Dedicated layers of the versioned sparse-case exception profile; all other rows
+        # are delegated unchanged to the existing chain.
+        builder = extend_sparse(builder, compile, chained=True)
         run = FunctionType(legacy.main.__code__, dict(vars(legacy), build_project=builder),
                            argdefs=legacy.main.__defaults__)
         return run(args)

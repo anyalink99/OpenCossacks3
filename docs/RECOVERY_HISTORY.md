@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Профиль `d7-except-sparse-case-v6` (двухуровневый разреженный case в try/except, рекурсия) и семь преобразований `Variants` — 3 221 байт; полная локальная сборка совпала с эталоном. [Доказательства](../decomp/experiments/variants-pascal-remainder-20261122/README.md).
+
 22 ноября 2026. `Variants.StringCompare` и `_VarToSingle` добавили 502 байта через профиль кадров finally и существующий профиль try/except. [Доказательства](../decomp/experiments/variants-pascal-remainder-20261122/README.md).
 
 22 ноября 2026. Профиль границ с кадрами Delphi 7 и правила привязки форка OSW дали первые три конструктора GLScene, 255 байт. [Доказательства](../decomp/experiments/osw-frame-constructors-20261122/README.md).

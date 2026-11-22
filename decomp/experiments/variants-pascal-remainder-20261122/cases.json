@@ -36,5 +36,54 @@
   "profile": "except",
   "except_profile": "d7-except-multiframe-stack-v2",
   "declaration": "function _VarToSingle(const V: TVarData): Single;"
+ },
+ {
+  "method": "_VarToInt64",
+  "va": 4305616,
+  "profile": "except",
+  "except_profile": "d7-except-sparse-case-v6",
+  "declaration": "function _VarToInt64(const V: TVarData): Int64;"
+ },
+ {
+  "method": "_VarToInteger",
+  "va": 4302860,
+  "profile": "except",
+  "except_profile": "d7-except-sparse-case-v6",
+  "declaration": "function _VarToInteger(const V: TVarData): Integer;"
+ },
+ {
+  "method": "_VarToShortInt",
+  "va": 4303964,
+  "profile": "except",
+  "except_profile": "d7-except-complete-multiframe-v1",
+  "declaration": "function _VarToShortInt(const V: TVarData): ShortInt;"
+ },
+ {
+  "method": "_VarToByte",
+  "va": 4304140,
+  "profile": "except",
+  "except_profile": "d7-except-complete-multiframe-v1",
+  "declaration": "function _VarToByte(const V: TVarData): Byte;"
+ },
+ {
+  "method": "_VarToSmallInt",
+  "va": 4304308,
+  "profile": "except",
+  "except_profile": "d7-except-sparse-case-v6",
+  "declaration": "function _VarToSmallInt(const V: TVarData): SmallInt;"
+ },
+ {
+  "method": "_VarToWord",
+  "va": 4304556,
+  "profile": "except",
+  "except_profile": "d7-except-sparse-case-v6",
+  "declaration": "function _VarToWord(const V: TVarData): Word;"
+ },
+ {
+  "method": "_VarToLongWord",
+  "va": 4304772,
+  "profile": "except",
+  "except_profile": "d7-except-sparse-case-v6",
+  "declaration": "function _VarToLongWord(const V: TVarData): LongWord;"
  }
 ]

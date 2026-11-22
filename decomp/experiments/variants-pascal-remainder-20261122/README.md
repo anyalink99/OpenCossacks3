@@ -1,7 +1,7 @@
 # Delphi Variants: `_VarNeg`, `NullCompare`, `_VarFromInt`, `_VarToIntf`
 
-Шесть тел из штатного Delphi 7 `Variants.pas` дают **1 726 байт** исходного покрытия:
-1 430 байт индекса и 168 байт таблицы переходов `case` в `_VarNeg`. [Доказательства](proof.json) · [Входы](inputs-sha256.json) · [Цели](cases.json)
+Тринадцать тел из штатного Delphi 7 `Variants.pas` дают **4 947 байт** исходного покрытия:
+3 997 байт индекса и 168 байт таблицы переходов `case` в `_VarNeg`. [Доказательства](proof.json) · [Входы](inputs-sha256.json) · [Цели](cases.json)
 
 | VA | Тело | Байт | Профиль |
 |---|---|---:|---|
@@ -11,6 +11,24 @@
 | `0041DE58` | `_VarToIntf(var Intf: IInterface; const V: TVarData)` | 185 | ordinary |
 | `0041F608` | `StringCompare(const L, R: TVarData): TVarCompareResult` | 105 (91 в индексе) | `d7-frames-bounds-v1` (finally через edx), ordinary link |
 | `0041C178` | `_VarToSingle(const V: TVarData): Single` | 397 (283 в индексе) | `d7-except-multiframe-stack-v2` |
+| `0041B2D0` | `_VarToInt64(const V: TVarData): Int64` | 1 088 (881) | `d7-except-sparse-case-v6` |
+| `0041A80C` | `_VarToInteger(const V: TVarData): Integer` | 1 097 (899) | `d7-except-sparse-case-v6` |
+| `0041AF84` | `_VarToLongWord(const V: TVarData): LongWord` | 232 (157) | `d7-except-sparse-case-v6` |
+| `0041ADB4` | `_VarToSmallInt(const V: TVarData): SmallInt` | 247 (174) | `d7-except-sparse-case-v6` |
+| `0041AEAC` | `_VarToWord(const V: TVarData): Word` | 216 (89) | `d7-except-sparse-case-v6` |
+| `0041AC5C` | `_VarToShortInt(const V: TVarData): ShortInt` | 175 (148) | `d7-except-complete-multiframe-v1` |
+| `0041AD0C` | `_VarToByte(const V: TVarData): Byte` | 166 (139) | `d7-except-complete-multiframe-v1` |
+
+Тела с профилями исключений установлены в отдельных слоях по профилю
+(`…-except-<profile>`), как требует политика фиксированных слотов сборщика.
+Профиль `d7-except-sparse-case-v6` ([cfg](../../toolchain/c3/d7_except_sparse_cfg.py),
+[link](../../toolchain/c3/d7_except_sparse_link.py), [install](../../toolchain/c3/d7_except_sparse_install.py),
+тесты `tools/test_d7_except_sparse.py`) — копия замороженного v2 с двумя
+расширениями: двухуровневый разреженный `case` (байтовая таблица селекторов и
+таблица адресов, каждая ячейка проверена) и прямой рекурсивный вызов собственного
+входа как новая активация. Сборщик `fixed-map-bindings-127/mixed.py` добавляет
+этот профиль поверх существующей цепочки; прочие строки делегируются без изменений.
+Полная локальная сборка дерева совпала с эталоном побайтно.
 
 ## Источник и API
 
@@ -56,10 +74,8 @@ python tools/recovery.py run --claim CLAIM -- python decomp/experiments/variants
 
 - `NullOp` → `_VarToBoolean`, `SimpleVarOp` → `NullOp`, `_VarOp` → `SimpleVarOp`, `_VarAdd/_VarSub/_VarMul/_VarRDiv` → `_VarOp`:
   цепочка закрывается после доказательства `_VarToBoolean` (несколько фрагментов, finally).
-- `_VarToLStr`, `_VarToWStr`, `VarCompareRare`, `VarCompareAny`, `_VarToSingle`, `_VarTo{Byte,ShortInt,SmallInt,Word,LongWord}`,
-  `VarTo{L,W}StrCustom`, `_VarToInteger`: `case` вместе с finally-кадром строк; ни профиль dense-case,
-  ни `d7-guarded-dense-case-finally-v1` не принимают их форму регистрации.
-- `VarCompareSimple` (dense-case) → `_VarToInteger`.
+- `_VarToLStr`, `_VarToWStr`, `VarCompareRare`, `VarCompareAny`, `VarTo{L,W}StrCustom`: другая версия исходника.
+- `VarCompareSimple` (dense-case): `_VarToInteger` теперь доказан — кандидат на следующую партию.
 - `StringCompare`, `FindCustomVariantType`: finally-кадр регистрируется через `xor edx,edx`, а не
   `xor eax,eax`; существующие профили finally его не принимают.
 - `_VarToLStr`, `_VarToWStr`: нативное тело резервирует иное число локальных строк, чем D7 `Variants.pas`
