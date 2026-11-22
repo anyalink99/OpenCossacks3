@@ -1,5 +1,7 @@
 # История восстановления
 
+22 ноября 2026. Подключён финализатор таблицы команд SynEdit с доказанным startup slot, 69 уникальных байт Delphi. [Доказательства](../decomp/experiments/synedit-keycmds-finalization-20261122/README.md).
+
 22 ноября 2026. Delphi `ExtCtrls.Finalization` добавил 69 уникальных байт Pascal вне исторического индекса. [Доказательства](../decomp/experiments/delphi-extctrls-record-finalization-20261122/README.md).
 
 22 ноября 2026. Установлены 164 байта Pascal из четырёх слотов Delphi `IniFiles` и `TypInfo` вне исторического индекса. [Доказательства](../decomp/experiments/delphi-ini-typinfo-lifecycle-20261122/README.md).

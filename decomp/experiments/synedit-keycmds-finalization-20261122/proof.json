@@ -1,0 +1,1100 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 69,
+  "functions": [
+    {
+      "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+      "code": "558bec33c05568ccee450064ff30648920ff05049c47007515b8447e4700b9650000008b15bc734100e86e5bfaff33c05a595964891068d3ee4500c3e92f4afaffebf85dc3",
+      "compiled_finalizer": 4583056,
+      "compiled_finally_handlers": [
+        4208896
+      ],
+      "compiled_initializer": 4583128,
+      "compiled_sha256": "62cec3f32b98dfe96827cf1ab2469b202d11a1e9ebf0d358d8afb34a2d35e6da",
+      "compiled_unit_index": 67,
+      "compiled_va": 4583056,
+      "graph": {
+        "address_fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": false,
+            "target": 4583116,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 4,
+            "relative": false,
+            "target": 4692996,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 4583102,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": false,
+            "target": 4685380,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 37,
+            "read_width": 4,
+            "relative": false,
+            "target": 4289468,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4213292,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 55,
+            "read_width": 0,
+            "relative": false,
+            "target": 4583123,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 66,
+            "read_width": 0,
+            "relative": true,
+            "target": 4583115,
+            "width": 1
+          }
+        ],
+        "entry": 4583056,
+        "independent_upper": 4583128,
+        "instructions": [
+          [
+            0,
+            1,
+            "push",
+            "ebp"
+          ],
+          [
+            1,
+            2,
+            "mov",
+            "ebp, esp"
+          ],
+          [
+            3,
+            2,
+            "xor",
+            "eax, eax"
+          ],
+          [
+            5,
+            1,
+            "push",
+            "ebp"
+          ],
+          [
+            6,
+            5,
+            "push",
+            "0x45eecc"
+          ],
+          [
+            11,
+            3,
+            "push",
+            "dword ptr fs:[eax]"
+          ],
+          [
+            14,
+            3,
+            "mov",
+            "dword ptr fs:[eax], esp"
+          ],
+          [
+            17,
+            6,
+            "inc",
+            "dword ptr [0x479c04]"
+          ],
+          [
+            23,
+            2,
+            "jne",
+            "0x45eebe"
+          ],
+          [
+            25,
+            5,
+            "mov",
+            "eax, 0x477e44"
+          ],
+          [
+            30,
+            5,
+            "mov",
+            "ecx, 0x65"
+          ],
+          [
+            35,
+            6,
+            "mov",
+            "edx, dword ptr [0x4173bc]"
+          ],
+          [
+            41,
+            5,
+            "call",
+            "0x404a2c"
+          ],
+          [
+            46,
+            2,
+            "xor",
+            "eax, eax"
+          ],
+          [
+            48,
+            1,
+            "pop",
+            "edx"
+          ],
+          [
+            49,
+            1,
+            "pop",
+            "ecx"
+          ],
+          [
+            50,
+            1,
+            "pop",
+            "ecx"
+          ],
+          [
+            51,
+            3,
+            "mov",
+            "dword ptr fs:[eax], edx"
+          ],
+          [
+            54,
+            5,
+            "push",
+            "0x45eed3"
+          ],
+          [
+            59,
+            1,
+            "ret",
+            ""
+          ],
+          [
+            60,
+            5,
+            "jmp",
+            "0x403900"
+          ],
+          [
+            65,
+            2,
+            "jmp",
+            "0x45eecb"
+          ],
+          [
+            67,
+            1,
+            "pop",
+            "ebp"
+          ],
+          [
+            68,
+            1,
+            "ret",
+            ""
+          ]
+        ]
+      },
+      "indexed_bytes": 0,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        1,
+        5,
+        3,
+        3,
+        6,
+        2,
+        5,
+        5,
+        6,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        1,
+        5,
+        2,
+        1,
+        1
+      ],
+      "native": "558bec33c05568cc858a0064ff30648920ff05805490007515b8bcb48f00b9650000008b155c364200e8b2dcb5ff33c05a595964891068d3858a00c3e94bc7b5ffebf85dc3",
+      "native_chunks": [
+        {
+          "end": 9078229,
+          "start": 9078160
+        }
+      ],
+      "native_graph": {
+        "address_fields": [
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 7,
+            "read_width": 0,
+            "relative": false,
+            "target": 9078220,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": false,
+            "offset": 19,
+            "read_width": 4,
+            "relative": false,
+            "target": 9458816,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 24,
+            "read_width": 0,
+            "relative": true,
+            "target": 9078206,
+            "width": 1
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 26,
+            "read_width": 0,
+            "relative": false,
+            "target": 9417916,
+            "width": 4
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 37,
+            "read_width": 4,
+            "relative": false,
+            "target": 4339292,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 42,
+            "read_width": 0,
+            "relative": true,
+            "target": 4219504,
+            "width": 4
+          },
+          {
+            "kind": "image_immediate",
+            "literal_read": false,
+            "offset": 55,
+            "read_width": 0,
+            "relative": false,
+            "target": 9078227,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 61,
+            "read_width": 0,
+            "relative": true,
+            "target": 4214044,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 66,
+            "read_width": 0,
+            "relative": true,
+            "target": 9078219,
+            "width": 1
+          }
+        ],
+        "entry": 9078160,
+        "independent_upper": 9078229,
+        "instructions": [
+          [
+            0,
+            1,
+            "push",
+            "ebp"
+          ],
+          [
+            1,
+            2,
+            "mov",
+            "ebp, esp"
+          ],
+          [
+            3,
+            2,
+            "xor",
+            "eax, eax"
+          ],
+          [
+            5,
+            1,
+            "push",
+            "ebp"
+          ],
+          [
+            6,
+            5,
+            "push",
+            "0x8a85cc"
+          ],
+          [
+            11,
+            3,
+            "push",
+            "dword ptr fs:[eax]"
+          ],
+          [
+            14,
+            3,
+            "mov",
+            "dword ptr fs:[eax], esp"
+          ],
+          [
+            17,
+            6,
+            "inc",
+            "dword ptr [0x905480]"
+          ],
+          [
+            23,
+            2,
+            "jne",
+            "0x8a85be"
+          ],
+          [
+            25,
+            5,
+            "mov",
+            "eax, 0x8fb4bc"
+          ],
+          [
+            30,
+            5,
+            "mov",
+            "ecx, 0x65"
+          ],
+          [
+            35,
+            6,
+            "mov",
+            "edx, dword ptr [0x42365c]"
+          ],
+          [
+            41,
+            5,
+            "call",
+            "0x406270"
+          ],
+          [
+            46,
+            2,
+            "xor",
+            "eax, eax"
+          ],
+          [
+            48,
+            1,
+            "pop",
+            "edx"
+          ],
+          [
+            49,
+            1,
+            "pop",
+            "ecx"
+          ],
+          [
+            50,
+            1,
+            "pop",
+            "ecx"
+          ],
+          [
+            51,
+            3,
+            "mov",
+            "dword ptr fs:[eax], edx"
+          ],
+          [
+            54,
+            5,
+            "push",
+            "0x8a85d3"
+          ],
+          [
+            59,
+            1,
+            "ret",
+            ""
+          ],
+          [
+            60,
+            5,
+            "jmp",
+            "0x404d1c"
+          ],
+          [
+            65,
+            2,
+            "jmp",
+            "0x8a85cb"
+          ],
+          [
+            67,
+            1,
+            "pop",
+            "ebp"
+          ],
+          [
+            68,
+            1,
+            "ret",
+            ""
+          ]
+        ]
+      },
+      "native_sha256": "0c7928133d33f30bb85f243e96b37039cd9b5f2e0b158c612df28b59f917ca1c",
+      "native_va": 9078160,
+      "outside_index_bytes": 69,
+      "ownership": {
+        "carrier": "delphi-wide-unit-lifecycle-20261121-02",
+        "compiled_startup_references": [
+          4681444,
+          4681448
+        ],
+        "compiled_storage": {
+          "counter": 4692996,
+          "data": 4685380,
+          "descriptor": {
+            "cell": 4289468,
+            "member_cell": 4198548,
+            "member_type": 4198552,
+            "record_type": 4289472
+          }
+        },
+        "compiled_table": 4680900,
+        "compiled_unit_index": 67,
+        "entries": [
+          [
+            0,
+            "ecNone"
+          ],
+          [
+            1,
+            "ecLeft"
+          ],
+          [
+            2,
+            "ecRight"
+          ],
+          [
+            3,
+            "ecUp"
+          ],
+          [
+            4,
+            "ecDown"
+          ],
+          [
+            5,
+            "ecWordLeft"
+          ],
+          [
+            6,
+            "ecWordRight"
+          ],
+          [
+            7,
+            "ecLineStart"
+          ],
+          [
+            8,
+            "ecLineEnd"
+          ],
+          [
+            9,
+            "ecPageUp"
+          ],
+          [
+            10,
+            "ecPageDown"
+          ],
+          [
+            11,
+            "ecPageLeft"
+          ],
+          [
+            12,
+            "ecPageRight"
+          ],
+          [
+            13,
+            "ecPageTop"
+          ],
+          [
+            14,
+            "ecPageBottom"
+          ],
+          [
+            15,
+            "ecEditorTop"
+          ],
+          [
+            16,
+            "ecEditorBottom"
+          ],
+          [
+            17,
+            "ecGotoXY"
+          ],
+          [
+            101,
+            "ecSelLeft"
+          ],
+          [
+            102,
+            "ecSelRight"
+          ],
+          [
+            103,
+            "ecSelUp"
+          ],
+          [
+            104,
+            "ecSelDown"
+          ],
+          [
+            105,
+            "ecSelWordLeft"
+          ],
+          [
+            106,
+            "ecSelWordRight"
+          ],
+          [
+            107,
+            "ecSelLineStart"
+          ],
+          [
+            108,
+            "ecSelLineEnd"
+          ],
+          [
+            109,
+            "ecSelPageUp"
+          ],
+          [
+            110,
+            "ecSelPageDown"
+          ],
+          [
+            111,
+            "ecSelPageLeft"
+          ],
+          [
+            112,
+            "ecSelPageRight"
+          ],
+          [
+            113,
+            "ecSelPageTop"
+          ],
+          [
+            114,
+            "ecSelPageBottom"
+          ],
+          [
+            115,
+            "ecSelEditorTop"
+          ],
+          [
+            116,
+            "ecSelEditorBottom"
+          ],
+          [
+            117,
+            "ecSelGotoXY"
+          ],
+          [
+            198,
+            "ecSelWord"
+          ],
+          [
+            199,
+            "ecSelectAll"
+          ],
+          [
+            501,
+            "ecDeleteLastChar"
+          ],
+          [
+            502,
+            "ecDeleteChar"
+          ],
+          [
+            503,
+            "ecDeleteWord"
+          ],
+          [
+            504,
+            "ecDeleteLastWord"
+          ],
+          [
+            505,
+            "ecDeleteBOL"
+          ],
+          [
+            506,
+            "ecDeleteEOL"
+          ],
+          [
+            507,
+            "ecDeleteLine"
+          ],
+          [
+            508,
+            "ecClearAll"
+          ],
+          [
+            509,
+            "ecLineBreak"
+          ],
+          [
+            510,
+            "ecInsertLine"
+          ],
+          [
+            511,
+            "ecChar"
+          ],
+          [
+            550,
+            "ecImeStr"
+          ],
+          [
+            601,
+            "ecUndo"
+          ],
+          [
+            602,
+            "ecRedo"
+          ],
+          [
+            603,
+            "ecCut"
+          ],
+          [
+            201,
+            "ecCopy"
+          ],
+          [
+            604,
+            "ecPaste"
+          ],
+          [
+            211,
+            "ecScrollUp"
+          ],
+          [
+            212,
+            "ecScrollDown"
+          ],
+          [
+            213,
+            "ecScrollLeft"
+          ],
+          [
+            214,
+            "ecScrollRight"
+          ],
+          [
+            221,
+            "ecInsertMode"
+          ],
+          [
+            222,
+            "ecOverwriteMode"
+          ],
+          [
+            223,
+            "ecToggleMode"
+          ],
+          [
+            610,
+            "ecBlockIndent"
+          ],
+          [
+            611,
+            "ecBlockUnindent"
+          ],
+          [
+            612,
+            "ecTab"
+          ],
+          [
+            613,
+            "ecShiftTab"
+          ],
+          [
+            250,
+            "ecMatchBracket"
+          ],
+          [
+            251,
+            "ecCommentBlock"
+          ],
+          [
+            231,
+            "ecNormalSelect"
+          ],
+          [
+            232,
+            "ecColumnSelect"
+          ],
+          [
+            233,
+            "ecLineSelect"
+          ],
+          [
+            650,
+            "ecAutoCompletion"
+          ],
+          [
+            1001,
+            "ecUserFirst"
+          ],
+          [
+            490,
+            "ecContextHelp"
+          ],
+          [
+            301,
+            "ecGotoMarker0"
+          ],
+          [
+            302,
+            "ecGotoMarker1"
+          ],
+          [
+            303,
+            "ecGotoMarker2"
+          ],
+          [
+            304,
+            "ecGotoMarker3"
+          ],
+          [
+            305,
+            "ecGotoMarker4"
+          ],
+          [
+            306,
+            "ecGotoMarker5"
+          ],
+          [
+            307,
+            "ecGotoMarker6"
+          ],
+          [
+            308,
+            "ecGotoMarker7"
+          ],
+          [
+            309,
+            "ecGotoMarker8"
+          ],
+          [
+            310,
+            "ecGotoMarker9"
+          ],
+          [
+            351,
+            "ecSetMarker0"
+          ],
+          [
+            352,
+            "ecSetMarker1"
+          ],
+          [
+            353,
+            "ecSetMarker2"
+          ],
+          [
+            354,
+            "ecSetMarker3"
+          ],
+          [
+            355,
+            "ecSetMarker4"
+          ],
+          [
+            356,
+            "ecSetMarker5"
+          ],
+          [
+            357,
+            "ecSetMarker6"
+          ],
+          [
+            358,
+            "ecSetMarker7"
+          ],
+          [
+            359,
+            "ecSetMarker8"
+          ],
+          [
+            360,
+            "ecSetMarker9"
+          ],
+          [
+            620,
+            "ecUpperCase"
+          ],
+          [
+            621,
+            "ecLowerCase"
+          ],
+          [
+            622,
+            "ecToggleCase"
+          ],
+          [
+            623,
+            "ecTitleCase"
+          ],
+          [
+            625,
+            "ecUpperCaseBlock"
+          ],
+          [
+            626,
+            "ecLowerCaseBlock"
+          ],
+          [
+            627,
+            "ecToggleCaseBlock"
+          ],
+          [
+            630,
+            "ecString"
+          ]
+        ],
+        "native_startup_references": [
+          9377896,
+          9377900
+        ],
+        "native_storage": {
+          "counter": 9458816,
+          "data": 9417916,
+          "descriptor": {
+            "cell": 4339292,
+            "member_cell": 4198680,
+            "member_type": 4198684,
+            "record_type": 4339296
+          }
+        },
+        "native_table": 9374536,
+        "native_unit_index": 419
+      },
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4583116,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "cc858a00",
+          "native_target": 9078220,
+          "offset": 7,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4692996,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "80549000",
+          "native_target": 9458816,
+          "offset": 19,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4583102,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 9078206,
+          "offset": 24,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4685380,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "bcb48f00",
+          "native_target": 9417916,
+          "offset": 26,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4289468,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "5c364200",
+          "native_target": 4339292,
+          "offset": 37,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4213292,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "b2dcb5ff",
+          "native_target": 4219504,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4583123,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "d3858a00",
+          "native_target": 9078227,
+          "offset": 55,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208896,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "4bc7b5ff",
+          "native_target": 4214044,
+          "offset": 61,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4583115,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f8",
+          "native_target": 9078219,
+          "offset": 66,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 69,
+      "source": {
+        "declaration_line": 320,
+        "path": "pascal-synedit79/upstream/SynEditKeyCmds.pas",
+        "scope": "EditorCommandStrs"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SynEditKeyCmds.Finalization",
+      "unit_role": "finalization",
+      "va": 9078160
+    }
+  ],
+  "indexed_bytes": 0,
+  "module": "synedit-keycmds-finalization-20261122",
+  "outside_index_bytes": 69,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_completed": false
+}
