@@ -11,12 +11,19 @@ from map_binding import MapBindings
 
 SYNEDIT_CARRIERS = {('pascal-synedit78', 'SynProbe.dpr'), ('pascal-synedit79', 'SynLocaleProbe.dpr'),
                     ('pascal-synfind', 'SynLocaleProbe.dpr')}
+SYNEDIT_SCOPED_MODULES = {
+    'synedit79-restored-20261120',
+    'synedit-keycmds-finalization-20261122',
+    'synedit-tnt-counter-finalization-20261122-synedit',
+    'synedit-tnt-counter-finalization-20261122-synhighlighterpas',
+    'paired-library-counters-20261122-synedit-78',
+}
 
 
 def needs_synedit_scope(settings):
     return ((settings.get('source_directory'), settings.get('entry_point')) in SYNEDIT_CARRIERS
             and (settings.get('module', '').startswith('delphi-')
-                 or settings.get('module') == 'synedit79-restored-20261120'))
+                 or settings.get('module') in SYNEDIT_SCOPED_MODULES))
 
 
 def synedit_artifact(compile):
