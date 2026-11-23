@@ -9,9 +9,9 @@ Gates (seconds, no build) catch what refused earlier checkpoints:
   its `before` or `after`; every pre-existing file changed since origin/main that is not a known
   generated output, and every new file under tools/, is listed. `--refresh-inventory` writes the
   missing or stale rows (before = origin/main blob or null, after = HEAD blob) for review and commit;
-- layer purity: a Pascal layer whose rows carry a proof profile (`link_proof.cfg_profile`, the
-  exception and switch receipts) holds rows of that one profile only (the production installers
-  replay such receipts only from a dedicated layer);
+- layer purity: a Pascal layer with rows of a switch or exception receipt profile (the ones replayed
+  through the switch-installer chain) holds rows of that one profile only (those installers replay
+  them only from a dedicated layer);
 - validator worker markers whose worktree no longer exists (`--fix-markers` renames them aside);
 - free disk space.
 
@@ -38,7 +38,20 @@ GENERATED = {
     'decomp/experiments/semantic-coverage-map/preview.svg',
 }
 GENERATED_PREFIXES = ('decomp/recovered/project-manifest/',)
-PROFILED = ('cfg_profile',)
+# Profiles replayed through the switch-installer chain (d7_switch_install and the d7_except*/ctor
+# installers rebound onto it): it accepts their receipts only from a layer of that profile alone.
+DEDICATED_MODULES = ('d7_switch_link', 'd7_except_link', 'd7_except_link_v2', 'd7_except_link_v3',
+                     'd7_except_link_v4', 'd7_except_sparse_link', 'd7_ctor_catch_link', 'd7_except_near_finally')
+
+
+def dedicated_profiles():
+    import re
+    names = set()
+    for module in DEDICATED_MODULES:
+        path = ROOT / 'decomp/toolchain/c3' / (module + '.py')
+        if path.is_file():
+            names.update(re.findall(r"^PROFILE\s*=\s*'([^']+)'", path.read_text(encoding='utf-8'), re.M))
+    return names
 
 
 def git(*args, check=True):
@@ -78,10 +91,10 @@ def inventory_gate(runner, base, refresh):
 def layer_gate():
     subprocess.run([sys.executable, 'tools/project_manifest.py', 'materialize'], cwd=ROOT, capture_output=True, check=True)
     manifest = json.loads((ROOT / 'decomp/recovered/project.json').read_bytes())
-    bad = []
+    bad, dedicated = [], dedicated_profiles()
     for layer in manifest.get('pascal_layers', []):
         profiles = {(row.get('link_proof') or {}).get('cfg_profile') for row in layer['functions']}
-        if len(profiles) > 1 and profiles != {None}:
+        if len(profiles) > 1 and profiles & dedicated:
             bad.append((layer.get('module'), sorted(str(p) for p in profiles)))
     return bad
 

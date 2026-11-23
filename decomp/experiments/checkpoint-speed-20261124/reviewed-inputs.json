@@ -1,5 +1,9 @@
 {
   "files": {
+    "CONTRIBUTING.md": {
+      "after": "e6639e5a1df53295b56ff08065177b3fb7a95246",
+      "before": "54748a852e50379cad407e36ceba490bb1288dfb"
+    },
     "decomp/experiments/native-index-integration-20261122/catalog.py": {
       "after": "5bfe508117b1ef6e7e4c37519000961336c9e802",
       "before": "5bfe508117b1ef6e7e4c37519000961336c9e802"
@@ -44,9 +48,13 @@
       "after": "e6309fc910341c59676e1bec80303beacc1b4c46",
       "before": "b120ab3db742e4ca9c1a464377825d5a1b425730"
     },
-    "tools/d7_lifter/README.md": {
-      "after": "ac549cf64883d87082d88529ee700c65ab5f18a3",
+    "tools/checkpoint_prepare.py": {
+      "after": "afa14143986e4ec92ba24341ba051e5620870729",
       "before": null
+    },
+    "tools/d7_lifter/README.md": {
+      "after": "7d959d81df3abee3e7b6ceeb3c68d4766199c8b7",
+      "before": "ac549cf64883d87082d88529ee700c65ab5f18a3"
     },
     "tools/d7_lifter/accepted.py": {
       "after": "7286ee286b469d74d3577bc3bea182f9941d420e",
@@ -73,8 +81,8 @@
       "before": null
     },
     "tools/d7_lifter/finalize.sh": {
-      "after": "4a063e2442ecc9889f7190b93f3fc058bc87ba0c",
-      "before": null
+      "after": "bc9bfb0fd3ac91d161864818d400d627b8f24f85",
+      "before": "4a063e2442ecc9889f7190b93f3fc058bc87ba0c"
     },
     "tools/d7_lifter/fpu.py": {
       "after": "90dea43a5060fef07f4863ae6d1654592f909710",
@@ -105,8 +113,8 @@
       "before": null
     },
     "tools/d7_lifter/pack.py": {
-      "after": "6397d1f37488c6af1732bfd911f5324622e2addf",
-      "before": null
+      "after": "e8f33881da8e3b63c116f959d4a89950134b7676",
+      "before": "6397d1f37488c6af1732bfd911f5324622e2addf"
     },
     "tools/d7_lifter/pool.py": {
       "after": "5e6c4ec18ef423537fe247a4b8cb95b2138a8b12",
