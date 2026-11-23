@@ -375,13 +375,23 @@ class Lifter(fpu.FPU):
                     continue
                 ti = self.idx_of(t)
                 if ti > stop:
+                    self.fail_at = (addr, t, ins[stop - 1][0] if stop else None)
                     raise Fail('branch past block')
                 # and-chain: following tests jumping to the same target
                 conds = [cond]
                 k = after
-                while k + 1 < ti and ins[k][1] in ('cmp', 'test', 'fcmp') and ins[k + 1][1].startswith('j') and ins[k + 1][1] != 'jmp' \
-                        and re.fullmatch(r'0x[0-9a-f]+', ins[k + 1][2]) and N(ins[k + 1][2]) == t:
-                    conds.append(self.cond_of((ins[k][1], ins[k][2]), ins[k + 1][1], regs)); k += 2
+                while True:
+                    # pure loads into eax/edx/ecx may prepare the next test: (A) and (B.F > C)
+                    k2 = k
+                    while ANDLOADS and k2 < ti and ins[k2][1] == 'mov' and re.fullmatch(r'(eax|edx|ecx), dword ptr \[[^\]]+\]', ins[k2][2]):
+                        k2 += 1
+                    if not (k2 + 1 < ti and ins[k2][1] in ('cmp', 'test', 'fcmp') and ins[k2 + 1][1].startswith('j') and ins[k2 + 1][1] != 'jmp'
+                            and re.fullmatch(r'0x[0-9a-f]+', ins[k2 + 1][2]) and N(ins[k2 + 1][2]) == t):
+                        break
+                    for q in range(k, k2):
+                        dst_, src_ = [o.strip() for o in ins[q][2].split(',', 1)]
+                        regs[dst_] = self.val(src_, regs)
+                    conds.append(self.cond_of((ins[k2][1], ins[k2][2]), ins[k2 + 1][1], regs)); k = k2 + 2
                 # else part?
                 then_end = ti
                 else_part = None
@@ -463,7 +473,8 @@ class Lifter(fpu.FPU):
                         regs['eax'] = E('ret', ci); self.calls[ci]['ret_e'] = regs['eax']; loaded = set()
                         continue
                     v = self.val(src, regs)
-                    if r32 in ('ebx', 'esi', 'edi', 'ebp') and v.k in ('field', 'glob', 'ret') :
+                    copy_ = REGCOPY and r32 in ('ebx', 'esi', 'edi', 'ebp') and src in ('ebx', 'esi', 'edi', 'ebp') and v.k in ('param', 'local')
+                    if r32 in ('ebx', 'esi', 'edi', 'ebp') and (v.k in ('field', 'glob', 'ret') or copy_):
                         self.consume(v)
                         if REUSE and r32 in getattr(self, 'reglocals', {}):
                             loc = self.reglocals[r32]; loc.reused = True
@@ -709,6 +720,9 @@ TEMPS = __import__('os').environ.get('TEMPS', '0') == '1'
 ESPLOC = __import__('os').environ.get('ESPLOC', '1') == '1'
 INLINE_EPI = __import__('os').environ.get('INLINE_EPI', '1') == '1'
 ORCOND = __import__('os').environ.get('ORCOND', '1') == '1'
+ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
+# a copy between callee-saved registers is a second local in the source (S := TFoo(Source))
+REGCOPY = __import__('os').environ.get('REGCOPY', '0') == '1'
 HOME = __import__('os').environ.get('HOME_SLOTS', '1') == '1'
 STOREFIX = __import__('os').environ.get('STOREFIX', '1') == '1'
 REUSE = __import__('os').environ.get('REUSE', '0') == '1'

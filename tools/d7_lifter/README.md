@@ -105,12 +105,18 @@ discovery passes over the 5,633 unaccepted single-chunk routines then proved 194
 float-constant binding to round 30's build. Branchy lifts went from 604 to 986 routines on the same
 pool. Package later winners from base round 31.
 
+A later pass added loads inside `and` chains (`ANDLOADS=1`) and found 2 more bodies (113 bytes,
+[round 32](../../decomp/experiments/game-template-bodies-32-20261123/README.md)). A trial that made a copy
+between callee-saved registers a separate local (`REGCOPY`, off by default) proved nothing new.
+
 ## Known gaps, largest first
 
 - **Unstructured branches.** Jumps past the current block (nested `if` joins, 227) and stray
   `jmp` (102).
-- **`is` and other RTL helpers** (`runtime call`, 80): the class operand of `is` would need the
-  compiled VMT bound to the native one.
+- **`is` and other RTL helpers** (`runtime call`, 80). Written as a call to a `dep_0040470C`
+  stub, `is` loads its operands in the other order. A real `is` against a class declared in the
+  unit reads the class through a DATA cell that is zero in the file, while the native code reads
+  the VMT self-pointer in CODE; binding the two needs a new, checked proof rule.
 - **Register allocation.** The commonest mismatch among bodies that lift: Delphi keeps a value in
   a callee-saved register (`push esi` or not), so the source had a different number of locals.
 - **Unsupported shapes.**
