@@ -1,0 +1,114 @@
+"""Round 19: constructors whose bodies need the branch-aware lifter (frame from gen_ctor, body from gen_br)."""
+import json, re, sys
+from pathlib import Path
+HERE = Path(__file__).parent
+R = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+SRC = sys.argv[2] if len(sys.argv) > 2 else 'C:/cossacks-deep/.local/run-8h/ctors2h.json'
+sys.argv = [sys.argv[0], str(R), SRC]
+import gen_br as gb
+from gen_br import Lifter, E, Fail, N
+import gen_meth as gm
+
+FRAMES = [
+    (r'push ebx ; push esi ; test dl, dl ; je 0x[0-9a-f]+ ; add esp, -0x10 ; call 0x4048ec ; mov ebx, edx ; mov esi, eax',
+     r'mov eax, esi ; test bl, bl ; je 0x[0-9a-f]+ ; call 0x404944 ; pop dword ptr fs:\[0\] ; add esp, 0xc ; mov eax, esi ; pop esi ; pop ebx ; ret',
+     dict(esi='self', ecx='param'), 8, 10),
+    (r'push ebx ; push esi ; push edi ; test dl, dl ; je 0x[0-9a-f]+ ; add esp, -0x10 ; call 0x4048ec ; mov esi, ecx ; mov ebx, edx ; mov edi, eax',
+     r'mov eax, edi ; test bl, bl ; je 0x[0-9a-f]+ ; call 0x404944 ; pop dword ptr fs:\[0\] ; add esp, 0xc ; mov eax, edi ; pop edi ; pop esi ; pop ebx ; ret',
+     dict(edi='self', esi='param'), 10, 11),
+    (r'push ebx ; push esi ; push edi ; test dl, dl ; je 0x[0-9a-f]+ ; add esp, -0x10 ; call 0x4048ec ; mov ebx, edx ; mov esi, eax',
+     r'mov eax, esi ; test bl, bl ; je 0x[0-9a-f]+ ; call 0x404944 ; pop dword ptr fs:\[0\] ; add esp, 0xc ; mov eax, esi ; pop edi ; pop esi ; pop ebx ; ret',
+     dict(esi='self', ecx='param'), 9, 11),
+    (r'push ebx ; push esi ; push edi ; test dl, dl ; je 0x[0-9a-f]+ ; add esp, -0x10 ; call 0x4048ec ; mov ebx, edx ; mov edi, eax',
+     r'mov eax, edi ; test bl, bl ; je 0x[0-9a-f]+ ; call 0x404944 ; pop dword ptr fs:\[0\] ; add esp, 0xc ; mov eax, edi ; pop edi ; pop esi ; pop ebx ; ret',
+     dict(edi='self', ecx='param'), 9, 11),
+]
+
+
+class CtorLifter(Lifter):
+    def run(self):
+        txt = [f'{m} {o}'.strip() for _, m, o in self.ins]
+        s = ' ; '.join(txt)
+        for pro, epi, roles, npro, nepi in FRAMES:
+            if re.match(pro + ' ;', s) and re.search(' ; ' + epi + '$', s):
+                break
+        else:
+            raise Fail('frame')
+        self.exit_addr = self.ins[len(self.ins) - nepi][0]
+        self.end = self.ins[-1][0] + 1
+        self.frame = False; self.nstack = 0; self.stdcall = False
+        self.param = 'param' in roles.values()
+        regs = {}
+        for r_, role in roles.items():
+            regs[r_] = E('self') if role == 'self' else E('param', 0)
+        body, _ = self.block(npro, len(self.ins) - nepi, regs, set())
+        # first call on Self with edx = 0 -> inherited Create
+        parent = None
+        for n_, st in enumerate(body):
+            if st[0] == 'call':
+                c = self.calls[st[1]]
+                if c['kind'] == 'static' and c['obj'].k == 'self' and c['args'] and c['args'][0].k == 'imm' and c['args'][0].a[0] == 0:
+                    parent = c['target']
+                    body[n_] = ('inherited', c['args'][1:])
+                    if st[1] in self.pending:
+                        self.pending.remove(st[1])
+                    break
+            if st[0] in ('if', 'exit_if'):
+                break
+        self.parent = parent
+        return body, self.calls, self.pending, [], None
+
+
+def emit(x, L, lifted):
+    body, calls, pending, saved, _ = lifted
+    flat = []
+
+    def walk(t):
+        for s_ in t:
+            if s_[0] == 'if':
+                walk(s_[2]); walk(s_[3] or [])
+            elif s_[0] not in ('exit_if', 'inherited'):
+                flat.append(s_)
+    walk(body)
+    inh = next((s_ for s_ in body if s_[0] == 'inherited'), ('inherited', []))
+    k = gb.H(x['va']); TV, TP = 'TV' + k, 'TP' + k
+    unit = gm.emit(x, (flat, calls, pending, saved), 0, structured=(body, gb.cond_text), frame=None, inherited=inh)
+    if unit is None:
+        return None
+    t = unit['text']
+    args = inh[1]
+    psig = '(' + '; '.join(f'P{i}: Integer' for i in range(len(args))) + ')' if args else ''
+    if L.parent is not None:
+        t = t.replace(f'{TV} = class(TObject)', f'{TP} = class(TObject) constructor Create{psig}; end;' + chr(10) + f'{TV} = class({TP})', 1)
+        if f'{TV} = class({TP})' not in t:
+            raise Fail('no self class')
+    elif f'{TV} = class(TObject)' not in t:
+        raise Fail('no self class')
+    head_m = re.search(rf'procedure sub_{k}(\([^)]*\))?;', t)
+    sig = head_m[1] or ''
+    t = t.replace(head_m[0], f'constructor Create{sig};')
+    if L.parent is not None:
+        t = t.replace(f'procedure {TV}.sub_{k}{sig};', f'constructor {TP}.Create{psig};' + chr(10) + 'begin end;' + chr(10) + f'constructor {TV}.Create{sig};')
+        unit.update(text=t, symbol=f'GB{k}.{TV}.Create', keep=f'@{TV}.Create', binds={f'GB{k}.{TP}.Create': L.parent})
+    else:
+        t = t.replace(f'procedure {TV}.sub_{k}{sig};', f'constructor {TV}.Create{sig};')
+        unit.update(text=t, symbol=f'GB{k}.{TV}.Create', keep=f'@{TV}.Create')
+    return unit
+
+
+if __name__ == '__main__':
+    import collections
+    src = json.loads(Path(SRC).read_bytes())
+    out, why = [], collections.Counter()
+    for x in src:
+        try:
+            L = CtorLifter(x)
+            u = emit(x, L, L.run())
+            if u:
+                out.append(u)
+        except gb.Fail as e:
+            why[str(e)[:26]] += 1
+        except (AssertionError, KeyError, StopIteration, TypeError) as e:
+            why['err ' + type(e).__name__] += 1
+    (HERE / f'ctor{R}.json').write_text(json.dumps(out, indent=0))
+    print(len(out), sum(o['size'] for o in out), why.most_common(10))

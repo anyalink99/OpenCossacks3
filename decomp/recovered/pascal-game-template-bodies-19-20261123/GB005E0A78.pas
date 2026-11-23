@@ -1,0 +1,76 @@
+unit GB005E0A78;
+interface
+type TD008958C4 = class(TObject) constructor dep_008958C4(P0: Integer); end; TD008958C4C = class of TD008958C4;
+type
+TV005E0A78 = class;
+TV005E0A78 = class(TObject)
+  F4: Integer;
+  F8: AnsiString;
+  FC: AnsiString;
+  F10: AnsiString;
+  F14: Byte;
+  F15: Byte;
+  Pad0: array[0..1] of Byte;
+  F18: AnsiString;
+  F1C: AnsiString;
+  F20: AnsiString;
+  F24: AnsiString;
+  F28: AnsiString;
+  F2C: AnsiString;
+  F30: Integer;
+  F34: AnsiString;
+  F38: Integer;
+  F3C: AnsiString;
+  F40: Integer;
+  F44: AnsiString;
+  F48: AnsiString;
+  F4C: AnsiString;
+  F50: Integer;
+  F54: Byte;
+  F55: Byte;
+  Pad1: array[0..1] of Byte;
+  F58: AnsiString;
+  F5C: AnsiString;
+  F60: AnsiString;
+  F64: AnsiString;
+  F68: AnsiString;
+  F6C: TD008958C4;
+  constructor Create(A: Integer);
+end;
+var dep_00894DBC: TD008958C4C;
+implementation
+constructor TD008958C4.dep_008958C4(P0: Integer);
+begin end;
+constructor TV005E0A78.Create(A: Integer);
+begin
+  F4 := A;
+  F8 := '';
+  FC := '';
+  F10 := '';
+  F14 := 1;
+  F15 := 1;
+  F18 := '';
+  F1C := '';
+  F20 := '';
+  F24 := '';
+  F28 := '';
+  F2C := '';
+  F30 := 0;
+  F34 := '';
+  F38 := 0;
+  F3C := '';
+  F40 := 0;
+  F44 := '';
+  F48 := '';
+  F4C := '';
+  F50 := 0;
+  F54 := 0;
+  F55 := 0;
+  F58 := '';
+  F5C := '';
+  F60 := '';
+  F64 := '';
+  F68 := '';
+  F6C := dep_00894DBC.dep_008958C4(0);
+end;
+end.
