@@ -16,7 +16,9 @@ idx=json.load(open('decomp/reference/native_ranges.json'))['ranges']
 out=[]
 for g in json.load(open(r'$F')):
     out.append('--va 0x%X'%g['va'] if str(g['va']) in idx else '--range %X:%X'%(g['va'],g['va']+g['size']))
-if any(o.startswith('--range') for o in out): out+=['--ownership','\"Compiler-generated unit routines outside the fixed index; boundaries from IDR unit names and exact decode\"']
+    end=idx[str(g['va'])]['chunks'][-1]['end'] if str(g['va']) in idx else None
+    if end is not None and end<g['va']+g['size']: out.append('--range %X:%X'%(end,g['va']+g['size']))  # try handler tail past the entry
+if any(o.startswith('--range') for o in out): out+=['--ownership','\"Compiler-generated unit routines outside the fixed index and try/finally handler tails past their index entry; boundaries from IDR unit names and exact decode\"']
 print(' '.join(out))")
 if ! python -c "import json,sys;d=json.load(open('$STATE/claim-$R.json'));sys.exit(d.get('status')!='active')" 2>/dev/null; then
   eval python tools/recovery.py claim --actor \"$ACTOR\" --task \"$TASK\" $ARGS > $STATE/claim-$R.json 2>&1
