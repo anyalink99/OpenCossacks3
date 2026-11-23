@@ -74,6 +74,20 @@
       "observation": "Single arguments are pushed straight from memory (push dword ptr [ebp+8]) and use stack slots even in register calling convention; a Pointer argument goes through eax first. A ret N with eax unused usually means Single parameters, not stdcall.",
       "inspect": "Match push [ebp+N] against Single parameters and mov eax,[ebp+N]; push eax against Pointer/Integer stdcall parameters.",
       "evidence": "decomp/experiments/game-template-bodies-3-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "parameter copied to ecx",
+      "observation": "Setters that start with mov ecx, edx assign the parameter to a field and then use the FIELD, not the parameter: FClipCursor := Value; Update(FClipCursor). The compiler keeps the stored value in a scratch register; using Value, a const parameter or a local copy all compile without the copy. TXProject.SetClipCursor, TXDecalManager.SetDecalCollection.",
+      "inspect": "When the native copies an argument register before storing it, read the field back in the source after the assignment.",
+      "evidence": "decomp/experiments/game-template-bodies-7-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "field types unknown",
+      "observation": "Class VMTs carry the managed-field init table (vmtInitTable) and property RTTI (field offsets, getter/setter addresses, property types). They give the receiver class, field types and real property names for accessors before any source variant is tried.",
+      "inspect": "Look the routine up as a property getter/setter and the receiver's fields in the class-layout oracle before choosing field types.",
+      "evidence": "decomp/experiments/game-template-bodies-7-20261123/README.md"
     }
   ]
 }
