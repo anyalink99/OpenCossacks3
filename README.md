@@ -19,6 +19,8 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 [![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg)](decomp/experiments/semantic-coverage-map/README.md)
 
+[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg)](docs/recovery-progress-history/README.md)
+
 ### Этапы к цели
 
 | № | Этап | Критерий завершения | Состояние |
@@ -33,8 +35,6 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 | 8 | Независимая сборка | Воспроизводимая сборка без фрагментов оригинала и обращений к нему; внешними остаются только ОС, сторонние библиотеки и assets | Цель, не достигнута |
 
 Этапы 3–5 идут параллельно, и процент выше отражает их вместе; этапы 6–8 отслеживаются по модулям в [PROGRESS.md](PROGRESS.md).
-
-[![Ежедневный прогресс восстановления исходников](docs/recovery-progress-history/progress.svg)](docs/recovery-progress-history/README.md)
 
 Этап ds/TDS и TX64 добавил **55 уникальных тел /4166 байт** в основной сборке.
 Результат общего checkpoint сохраняется в локальном guarded receipt.
