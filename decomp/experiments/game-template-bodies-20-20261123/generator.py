@@ -1,0 +1,237 @@
+"""Round 18: routines with string locals finalized by an implicit try/finally (gen_br lifter inside).
+
+Frame:  push ebp; mov ebp,esp; [push 0]*k | push ecx | add esp,-N; push saved; <setup>;
+        xor eax,eax; push ebp; push H; push fs:[eax]; mov fs:[eax],esp; <body>;
+        xor eax,eax; pop edx; pop ecx; pop ecx; mov fs:[eax],edx; push L; <string clears>; ret;
+        jmp @HandleFinally; jmp F; L: <pops>; ret
+"""
+import json, re, sys
+from pathlib import Path
+HERE = Path(__file__).parent
+R = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+SRCFILE = sys.argv[2] if len(sys.argv) > 2 else 'C:/cossacks-deep/.local/run-8h/tryloc.json'
+sys.argv = [sys.argv[0], str(R), SRCFILE]
+import gen_br as gb
+from gen_br import Lifter, E, Fail, N
+import gen_meth as gm
+
+
+class TryLifter(Lifter):
+    def slot(self, off, width=4):
+        if off not in self.slots:
+            if off > self.frame_size or off <= 0:
+                raise Fail('unknown slot')
+            self.slots[off] = E('local', f'L{off:X}')
+        e = self.slots[off]
+        if width == 1 and e.k == 'local':
+            e.byteparam = True
+        return e
+
+    def val(self, op, regs):
+        m = re.fullmatch(r'(dword|byte|word) ptr \[ebp - (0x[0-9a-f]+|\d+)\]', op.strip())
+        if m:
+            return self.slot(N(m[2]), 1 if m[1] == 'byte' else 4)
+        return super().val(op, regs)
+
+    def run(self):
+        ins = self.ins
+        txt = [f'{m} {o}'.strip() for _, m, o in ins]
+        if txt[:2] != ['push ebp', 'mov ebp, esp']:
+            raise Fail('frame')
+        i = 2
+        self.slots, self.stringslots, order = {}, set(), []
+        nslot = 0
+        mloop = re.fullmatch(r'mov ecx, (\d+|0x[0-9a-f]+)', txt[i])
+        if mloop:
+            j = i + 1; m_ = 0
+            while txt[j] == 'push 0':
+                m_ += 1; j += 1
+            if m_ and txt[j] == 'dec ecx' and txt[j + 1].startswith('jne ') and N(txt[j + 1].split()[1]) == ins[i + 1][0]:
+                for k_ in range(N(mloop[1]) * m_):
+                    nslot += 1; self.slots[4 * nslot] = E('local', f'L{4 * nslot:X}'); self.stringslots.add(4 * nslot)
+                i = j + 2
+                if txt[i] == 'push ecx':
+                    nslot += 1; self.slots[4 * nslot] = E('local', f'L{4 * nslot:X}'); self.stringslots.add(4 * nslot); i += 1
+        if txt[i] == 'xor ecx, ecx' and txt[i + 1] == 'push ecx':
+            i += 1
+            while txt[i] == 'push ecx':
+                nslot += 1; self.slots[4 * nslot] = E('local', f'L{4 * nslot:X}'); self.stringslots.add(4 * nslot); i += 1
+        while i < len(ins) and txt[i] in ('push 0', 'push ecx'):
+            nslot += 1
+            off = 4 * nslot
+            self.slots[off] = E('local', f'L{off:X}')
+            if txt[i] == 'push 0':
+                self.stringslots.add(off)
+            i += 1
+        m = re.fullmatch(r'add esp, (-?)(0x[0-9a-f]+|\d+)', txt[i]) if i < len(ins) else None
+        if m:
+            amount = N(m[2]) if m[1] else (1 << 32) - N(m[2])
+            if amount <= 0 or amount > 0x10000:
+                raise Fail('stack size')
+            for k in range(amount // 4):
+                nslot += 1; self.slots[4 * nslot] = E('local', f'L{4 * nslot:X}')
+            i += 1
+        self.frame_size = 4 * nslot
+        saved = []
+        while ins[i][1] == 'push' and ins[i][2] in ('ebx', 'esi', 'edi'):
+            saved.append(ins[i][2]); i += 1
+        try_at = next((n for n in range(i, len(ins) - 4) if txt[n:n + 5] == ['xor eax, eax', 'push ebp', txt[n + 2], 'push dword ptr fs:[eax]', 'mov dword ptr fs:[eax], esp']
+                       and txt[n + 2].startswith('push 0x')), None)
+        if try_at is None:
+            raise Fail('no try')
+        fin_at = next((n for n in range(try_at + 5, len(ins) - 5) if txt[n:n + 5] == ['xor eax, eax', 'pop edx', 'pop ecx', 'pop ecx', 'mov dword ptr fs:[eax], edx']
+                       and txt[n + 5].startswith('push 0x')), None)
+        if fin_at is None:
+            raise Fail('no finally')
+        ret_at = next(n for n in range(fin_at + 6, len(ins)) if txt[n] == 'ret')
+        if ret_at + 3 >= len(txt):
+            raise Fail('handler tail outside the entry')
+        if not (txt[ret_at + 1] == 'jmp 0x404d1c' and txt[ret_at + 2].startswith('jmp 0x')):
+            raise Fail('handler tail')
+        fin = ' ; '.join(txt[fin_at + 6:ret_at])
+        cleared = set()
+        for mm in re.finditer(r'lea eax, \[ebp - (0x[0-9a-f]+|\d+)\] ; (?:mov edx, (\d+) ; )?call 0x4054(00|24)', fin):
+            off, cnt = N(mm[1]), int(mm[2] or 1)
+            for k in range(cnt):
+                cleared.add(off - 4 * k)
+        rest = re.sub(r'lea eax, \[ebp - (0x[0-9a-f]+|\d+)\] ; (?:mov edx, \d+ ; )?call 0x4054(00|24)( ; )?', '', fin).strip(' ;')
+        if not cleared <= set(self.slots):
+            raise Fail('cleared slots unknown')
+        self.stringslots = cleared
+        # explicit finally statements = finally instructions before the first automatic string clear
+        fin_stmt_end = ret_at
+        for n_ in range(fin_at + 6, ret_at):
+            if re.fullmatch(r'lea eax, \[ebp - (0x[0-9a-f]+|\d+)\]', txt[n_]) and any(txt[n2].startswith('call 0x4054') for n2 in range(n_ + 1, min(n_ + 3, ret_at))):
+                fin_stmt_end = n_; break
+        explicit = fin_stmt_end > fin_at + 6
+        # epilogue after handler tail: pops (saved), pop ecx*, pop ebp, ret
+        epi = txt[ret_at + 3:]
+        if not epi or not epi[-1].startswith('ret'):
+            raise Fail('epilogue')
+        resreg = next((e_.split(', ')[1] for e_ in epi if e_.startswith('mov eax, ')), None)
+        if any(e_ == 'mov esp, ebp' for e_ in epi) and not any(re.fullmatch(r'add esp, -.*', t_) for t_ in txt[:12]):
+            pass
+        self.frame = True
+        self.nstack = N(epi[-1].split()[1]) // 4 if epi[-1] != 'ret' else 0
+        self.stdcall = R in (4, 5)
+        self.exit_addr = ins[fin_at][0]
+        self.end = ins[-1][0] + 1
+        self.saved = saved
+        self.plainfn = R in (8, 9)
+        if self.stdcall:
+            regs = {}
+        elif self.plainfn:
+            regs = {'eax': E('param', 0), 'edx': E('param', 1), 'ecx': E('param', 2)}
+        else:
+            regs = {'eax': E('self'), 'edx': E('param', 0), 'ecx': E('param', 1)}
+        # setup between saved pushes and try: register copies and string-param spills/addrefs
+        setup = txt[i:try_at]
+        pre = []
+        n = i
+        while n < try_at:
+            t = txt[n]
+            mm = re.fullmatch(r'mov dword ptr \[ebp - (0x[0-9a-f]+|\d+)\], (e[a-z]{2})', t)
+            if mm and regs.get(mm[2]) is not None and regs[mm[2]].k in ('param', 'self'):
+                p = regs[mm[2]]
+                self.slots[N(mm[1])] = p
+                n += 1; continue
+            mm = re.fullmatch(r'mov eax, dword ptr \[ebp - (0x[0-9a-f]+|\d+)\]', t)
+            if mm and n + 1 < try_at and txt[n + 1] == 'call 0x4058b0' and N(mm[1]) in self.slots and self.slots[N(mm[1])].k == 'param':
+                p = self.slots[N(mm[1])]; p.string = True; p.valuestring = True; n += 2; continue
+            mm = re.fullmatch(r'xor (e[a-z]{2}), (e[a-z]{2})', t)
+            mm = mm if mm and mm[1] == mm[2] else None
+            if mm and n + 1 < try_at and re.fullmatch(r'mov dword ptr \[ebp - (0x[0-9a-f]+|\d+)\], ' + mm[1], txt[n + 1]):
+                n += 1
+                while n < try_at and re.fullmatch(r'mov dword ptr \[ebp - (0x[0-9a-f]+|\d+)\], ' + mm[1], txt[n]):
+                    n += 1
+                continue
+            mm = re.fullmatch(r'mov (ebx|esi|edi), (eax|edx|ecx)', t)
+            if mm and regs.get(mm[2]) is not None:
+                regs[mm[1]] = regs[mm[2]]; n += 1; continue
+            mm = re.fullmatch(r'xor eax, eax', t)
+            mz = re.fullmatch(r'mov dword ptr \[ebp - (0x[0-9a-f]+|\d+)\], eax', txt[n + 1]) if n + 1 < try_at else None
+            if mm and mz and (not explicit or N(mz[1]) in cleared):
+                n += 2; continue
+            break
+        pre = []
+        if n < try_at:
+            if not explicit:
+                raise Fail('setup ' + txt[n])
+            pre, regs = self.block(n, try_at, regs, set())
+        for off in self.stringslots:
+            self.slots[off].string = True
+        body, regs2 = self.block(try_at + 5, fin_at, regs, set())
+        body = self.fold_string_results(body)
+        if explicit:
+            keep = {r_: v_ for r_, v_ in regs.items() if r_ in ('ebx', 'esi', 'edi')}
+            fin_body, _ = self.block(fin_at + 6, fin_stmt_end, dict(keep), set())
+            body = self.fold_string_results(pre) + [('try', body, self.fold_string_results(fin_body))]
+            regs2 = keep
+        res = False
+        if resreg:
+            v = self.val(resreg, regs2) if resreg.startswith('dword ptr [ebp') else regs2.get(resreg)
+            if v is None:
+                raise Fail('result register undefined')
+            self.consume(v)
+            body.append(('result', v)); res = True
+        return body, self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall, plain=self.plainfn, result=res)
+
+    def fold_string_results(self, body):
+        """`F(args, @L)` where L is a string local -> `L := F(args)` (string function result)."""
+        out = []
+        for st in body:
+            if st[0] == 'call':
+                c = self.calls[st[1]]
+                if c['args'] and c['args'][-1].k == 'addr' and c['args'][-1].a[0].k == 'local' and getattr(c['args'][-1].a[0], 'string', False):
+                    slot = c['args'][-1].a[0]
+                    c['args'] = c['args'][:-1]
+                    ret = c.get('ret_e') or E('ret', st[1])
+                    ret.string = True
+                    c['ret_e'] = ret
+                    c['strres'] = True
+                    if st[1] in self.pending:
+                        self.pending.remove(st[1])
+                    out.append(('store_local', slot, ret))
+                    continue
+            if st[0] == 'if':
+                out.append(('if', st[1], self.fold_string_results(st[2]), self.fold_string_results(st[3]) if st[3] is not None else None))
+                continue
+            if st[0] == 'for':
+                out.append(('for', st[1], st[2], self.fold_string_results(st[3])))
+                continue
+            out.append(st)
+        return out
+
+
+def emit(x, lifted):
+    body_tree, calls, pending, saved, fr = lifted
+    flat = []
+
+    def walk(t):
+        for s in t:
+            if s[0] == 'if':
+                walk(s[2]); walk(s[3] or [])
+            elif s[0] == 'try':
+                walk(s[1]); walk(s[2])
+            elif s[0] == 'for':
+                walk(s[3])
+            elif s[0] not in ('exit_if', 'break'):
+                flat.append(s)
+    walk(body_tree)
+    return gm.emit(x, (flat, calls, pending, saved), 0, structured=(body_tree, gb.cond_text), frame=fr)
+
+
+if __name__ == '__main__':
+    import collections
+    src = json.loads(Path(SRCFILE).read_bytes())
+    out, why = [], collections.Counter()
+    for x in src:
+        try:
+            L = TryLifter(x)
+            out.append(emit(x, L.run()))
+        except gb.Fail as e:
+            why[str(e)[:26]] += 1
+        except (AssertionError, KeyError, IndexError, StopIteration) as e:
+            why['err ' + type(e).__name__] += 1
+    (HERE / f'try{R}.json').write_text(json.dumps([o for o in out if o], indent=0))
+    print(len(out), sum(o['size'] for o in out if o), why.most_common(10))
