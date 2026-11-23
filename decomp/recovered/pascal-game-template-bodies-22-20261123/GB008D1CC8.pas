@@ -1,0 +1,72 @@
+unit GB008D1CC8;
+interface
+type
+TV008D1CC8 = class;
+TV008D1CC8 = class(TObject)
+  Pad0: array[0..55] of Byte;
+  F3C: Integer;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18(P0: Integer; P1: Integer); virtual;
+  procedure sub_008D1CC8(A: Integer);
+end;
+implementation
+procedure TV008D1CC8.V0;
+begin end;
+procedure TV008D1CC8.V1;
+begin end;
+procedure TV008D1CC8.V2;
+begin end;
+procedure TV008D1CC8.V3;
+begin end;
+procedure TV008D1CC8.V4;
+begin end;
+procedure TV008D1CC8.V5;
+begin end;
+procedure TV008D1CC8.V6;
+begin end;
+procedure TV008D1CC8.V7;
+begin end;
+procedure TV008D1CC8.V8;
+begin end;
+procedure TV008D1CC8.V9;
+begin end;
+procedure TV008D1CC8.V10;
+begin end;
+procedure TV008D1CC8.V11;
+begin end;
+procedure TV008D1CC8.V12;
+begin end;
+procedure TV008D1CC8.V13;
+begin end;
+procedure TV008D1CC8.V14;
+begin end;
+procedure TV008D1CC8.V15;
+begin end;
+procedure TV008D1CC8.V16;
+begin end;
+procedure TV008D1CC8.V17;
+begin end;
+procedure TV008D1CC8.V18(P0: Integer; P1: Integer);
+begin end;
+procedure TV008D1CC8.sub_008D1CC8(A: Integer);
+begin
+  V18(A, F3C);
+end;
+end.
