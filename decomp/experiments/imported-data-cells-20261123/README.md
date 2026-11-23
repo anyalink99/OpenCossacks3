@@ -34,4 +34,5 @@ Proving such a body needs two things, both already used by accepted work:
   of the variable bound for it. See `scalar_bindings` in
   [tnt-file-primitives-20261119](../tnt-file-primitives-20261119/file_primitives.py).
 
-The template lifter now does both (`CELLS=1`; see [its README](../../../tools/d7_lifter/README.md#imported-data-cells)). Its first discovery pass proved 36 of the 549 unaccepted routines with foldable cells.
+The template lifter now does both (`CELLS=1`; see [its README](../../../tools/d7_lifter/README.md#imported-data-cells)). Its first discovery pass proved 36 of the 549 unaccepted routines with foldable cells; they are
+credited in [round 30](../game-template-bodies-30-20261123/README.md).

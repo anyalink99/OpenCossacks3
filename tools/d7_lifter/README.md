@@ -75,8 +75,9 @@ The route has three parts:
 On 2026-11-23, 549 unaccepted routines (222,713 bytes) had foldable cells. 36 of them proved
 (1,684 bytes), and comparing against the previous lifter showed no change for routines without
 cells. Global reads and stores now also keep their byte width, which proved 5 more bodies
-(150 bytes). None of these is packaged or credited yet: `pack.py` writes the companion units, but the
-round `build.py`/`verify.py` it copies has no cell binding, so a cell round needs one first. Most of the remaining cell routines
+(150 bytes). All 41 were credited as [round 30](../../decomp/experiments/game-template-bodies-30-20261123/README.md).
+Its `build.py` adds the strict cell binding, so package later cell winners from base round 30
+(`pack.py final.json 31 30 ...`). Most of the remaining cell routines
 stop on the same gaps as the rest (below): `add` forms (164) and frames (101).
 
 ## Known gaps, largest first
