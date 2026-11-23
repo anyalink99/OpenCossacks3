@@ -1,7 +1,8 @@
 """Checkpoint for template rounds 30-37 and the extended Delphi 7 lifter: the 2026-11-23 run route.
 
 Same route and checks as run-20261123-publication. Reviewed transitions since that publish: the
-coverage map page (milestone note, title) and new knowledge-bank lessons; listed with their
+coverage map page and README (milestone note, title), the README chart generators
+(preview.py, plot.py: titles without the game name) and new knowledge-bank lessons; listed with their
 before/after blobs in reviewed-inputs.json.
     python decomp/experiments/run-20261123b-publication/runner.py validate --claim UUID --storage PATH --cache PATH --workers 4
 """
