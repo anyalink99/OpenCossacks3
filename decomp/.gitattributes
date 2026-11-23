@@ -24,6 +24,3 @@ reference/native_ranges.json binary
 # empty generated bodies contain indentation; do not silently reformat them.
 recovered/pascal-primitives/C3NativePrimitives.pas whitespace=-blank-at-eol
 recovered/pascal-primitives-access/C3NativePrimitives.pas whitespace=-blank-at-eol
-# IJG JPEG 6b sources as shipped with Delphi 7 (CRLF); the C layer pins their exact bytes.
-recovered/c-jpeg6b-core/*.c -text
-recovered/c-jpeg6b-core/*.h -text
