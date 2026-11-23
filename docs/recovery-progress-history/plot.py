@@ -84,11 +84,11 @@ def render(rows):
     elements = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title">',
-        '<title id="title">Ежедневное покрытие исходниками Cossacks 3</title>',
+        '<title id="title">Ежедневное покрытие исходниками</title>',
         f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#f2f6f7"/>',
         f'<g font-family="Segoe UI, Arial, sans-serif">',
-        label(48, 63, "Восстановление исходников Cossacks 3", 39, INK, 700),
-        label(50, 103, f"{period}  ·  доля всего EXE ({size} байт)", 18, MUTED),
+        label(48, 63, "Восстановление исходников", 39, INK, 700),
+        label(50, 103, f"{period}  ·  доля всего EXE ({size} байт)  ·  только этапы 3–5", 18, MUTED),
         label(1227, 65, f"{number(last['value'])}%", 42, GROWTH, 700, "end"),
         label(1227, 96, f"на {short_date(end)}", 16, MUTED, align="end"),
         '<rect x="34" y="126" width="1212" height="434" rx="16" fill="#fff" stroke="#dce5e8"/>',

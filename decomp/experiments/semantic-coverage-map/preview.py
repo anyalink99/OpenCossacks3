@@ -50,7 +50,7 @@ def preview(report):
     svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', viewBox='0 0 960 446',
                      width='960', height='446', attrib={'font-family': 'Arial, sans-serif'})
     ET.SubElement(svg, 'title').text = 'Карта покрытия cossacks.exe'
-    legend = 'Площадь — доля категории в EXE. Затемнение снизу — восстановленные байты.'
+    legend = 'Площадь — доля категории в EXE. Затемнение снизу — восстановленные байты (только этапы 3–5).'
     ET.SubElement(svg, 'desc').text = legend
 
     def rect(parent, x, y, w, h, fill, **attrs):
@@ -65,7 +65,7 @@ def preview(report):
         return f'{100 * part / report["file"]:.2f}'.replace('.', ',') + '%'
 
     rect(svg, 0, 0, 960, 446, '#ffffff')
-    label(svg, 14, 27, 'Восстановление исходников Cossacks 3 · карта покрытия EXE', 22, '#17202a', **{'font-weight': 'bold'})
+    label(svg, 14, 27, 'Восстановление исходников · карта покрытия EXE', 22, '#17202a', **{'font-weight': 'bold'})
     label(svg, 946, 27, 'Восстановлено ' + percent(report['source']), 17, '#26384a',
           **{'text-anchor': 'end'})
     label(svg, 14, 53, legend, 16, '#334155')
