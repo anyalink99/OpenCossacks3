@@ -1,0 +1,576 @@
+"""Round 14: symbolic lifter for straight-line methods (no branches): calls, virtual calls, field stores.
+
+Registers hold symbolic values (Self, parameters A/B, field chains, globals, constants, call results).
+Calls become statements or nested expressions; stores become assignments. Types are inferred from use.
+"""
+import json, re, sys
+from pathlib import Path
+HERE = Path(__file__).parent
+R = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+SRC = json.loads(Path(sys.argv[2] if len(sys.argv) > 2 else 'C:/cossacks-deep/.local/run-8h/straight.json').read_bytes())
+sys.argv = sys.argv[:2]
+from gen10 import kind
+from lits import lit, pas
+H = lambda v: '%08X' % v
+N = lambda t: int(t, 16) if t.startswith('0x') else int(t)
+REG32 = {'eax', 'ebx', 'ecx', 'edx', 'esi', 'edi'}
+LOW = {'al': 'eax', 'bl': 'ebx', 'cl': 'ecx', 'dl': 'edx'}
+
+
+class Fail(Exception):
+    pass
+
+
+class E:
+    """Symbolic value."""
+    def __init__(self, kind_, *a):
+        self.k, self.a = kind_, a
+        self.used_as_obj = False
+
+    def key(self):
+        if self.k == 'field':
+            return ('field', self.a[0].key(), self.a[1])
+        return (self.k,) + tuple(x.key() if isinstance(x, E) else x for x in self.a)
+
+
+def lift(x, variant):
+    asm = [a.strip() for a in x['asm']]
+    regs = {'eax': E('self'), 'edx': E('param', 0), 'ecx': E('param', 1)}
+    stmts, calls, objs = [], [], {}
+    events = []
+    saved = []
+    i = 0
+    # prologue pushes
+    while i < len(asm) and re.fullmatch(r'push (ebx|esi|edi|ebp)', asm[i]):
+        saved.append(asm[i].split()[1]); i += 1
+    if 'ebp' in saved:
+        raise Fail('frame')
+    loaded = set()
+    pushes = []
+    pending = []  # call results not yet consumed: index into calls
+
+    def val(op):
+        op = op.strip()
+        if op in REG32:
+            v = regs.get(op)
+            if v is None:
+                raise Fail('undefined ' + op)
+            return v
+        if op in LOW:
+            v = regs.get(LOW[op])
+            if v is None:
+                raise Fail('undefined ' + op)
+            return v
+        m = re.fullmatch(r'(?:dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', op)
+        if m:
+            base = regs.get(m[1])
+            if base is None:
+                raise Fail('undefined base')
+            base.used_as_obj = True
+            w = 1 if op.startswith('byte') else 2 if op.startswith('word') else 4
+            return E('field', base, N(m[2]) if m[2] else 0, w)
+        m = re.fullmatch(r'dword ptr \[(0x[0-9a-f]+)\]', op)
+        if m and kind(N(m[1])) == 'G':
+            return E('glob', N(m[1]))
+        m = re.fullmatch(r'(0x[0-9a-f]+|-?\d+)', op)
+        if m:
+            v = N(m[1]) if not m[1].startswith('-') else int(m[1])
+            if v > 0x400000 and kind(v) == 'LIT':
+                return E('lit', v)
+            if v > 0x400000 and kind(v) in ('CLS', 'CODE'):
+                raise Fail('address immediate')
+            return E('imm', v)
+        raise Fail('operand ' + op)
+
+    def consume(v):
+        if v.k == 'ret' and v.a[0] in pending:
+            pending.remove(v.a[0])
+        if v.k == 'field':
+            consume(v.a[0])
+        if v.k == 'addr':
+            consume(v.a[0])
+
+    end = len(asm)
+    # epilogue pops then ret
+    j = end - 1
+    if asm[j] != 'ret':
+        raise Fail('ret')
+    j -= 1
+    pops = []
+    while j >= i and re.fullmatch(r'pop (ebx|esi|edi)', asm[j]):
+        pops.append(asm[j].split()[1]); j -= 1
+    if list(reversed(pops)) != saved[::-1][::-1][::-1] and pops != saved[::-1] and sorted(pops) != sorted(saved):
+        raise Fail('pops')
+    result = None
+    while i <= j:
+        ins = asm[i]; i += 1
+        mn, _, ops = ins.partition(' ')
+        if mn == 'mov':
+            dst, src = [o.strip() for o in ops.split(',', 1)]
+            if dst in REG32 or dst in LOW:
+                r32 = LOW.get(dst, dst)
+                # virtual call: mov edx,[eax] ; call dword ptr [edx + N]
+                if src == 'dword ptr [eax]' and i <= j and re.fullmatch(r'call dword ptr \[' + dst + r'(?: \+ (0x[0-9a-f]+|\d+))?\]', asm[i]):
+                    mm = re.fullmatch(r'call dword ptr \[' + dst + r'(?: \+ (0x[0-9a-f]+|\d+))?\]', asm[i]); i += 1
+                    slot = N(mm[1]) if mm[1] else 0
+                    obj = regs['eax']; obj.used_as_obj = True
+                    args = [regs.get(r) for r in ('edx', 'ecx') if r in loaded and r != r32]
+                    for a in [obj] + args:
+                        consume(a)
+                    calls.append(dict(kind='virtual', obj=obj, slot=slot, args=args)); events.append(('call', len(calls) - 1))
+                    pending.append(len(calls) - 1)
+                    regs = {k: v for k, v in regs.items() if k not in ('eax', 'ecx', 'edx')}
+                    regs['eax'] = E('ret', len(calls) - 1); loaded = set()
+                    continue
+                v = val(src)
+                regs[r32] = v
+                if r32 in ('eax', 'edx', 'ecx'):
+                    loaded.add(r32)
+                if dst in LOW and v.k == 'imm':
+                    v.byte = True
+                continue
+            m = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', dst)
+            if m:
+                base = regs.get(m[2])
+                if base is None:
+                    raise Fail('store base')
+                base.used_as_obj = True
+                v = val(src)
+                consume(v)
+                w = {'dword': 4, 'byte': 1, 'word': 2}[m[1]]
+                stmts.append(('store', E('field', base, N(m[3]) if m[3] else 0, w), v)); events.append(stmts[-1])
+                continue
+            m = re.fullmatch(r'(dword|byte) ptr \[(0x[0-9a-f]+)\]', dst)
+            if m and kind(N(m[2])) == 'G':
+                v = val(src); consume(v)
+                stmts.append(('gstore', N(m[2]), v, {'dword': 4, 'byte': 1}[m[1]])); events.append(stmts[-1])
+                continue
+            raise Fail('mov ' + ins)
+        if mn == 'xor':
+            a, b = [o.strip() for o in ops.split(',')]
+            if a == b and a in REG32:
+                regs[a] = E('imm', 0)
+                if a in ('eax', 'edx', 'ecx'):
+                    loaded.add(a)
+                continue
+            if a == b and a in LOW:
+                regs[LOW[a]] = E('imm', 0); loaded.add(LOW[a]); continue
+            raise Fail('xor')
+        if mn == 'lea':
+            dst, src = [o.strip() for o in ops.split(',', 1)]
+            m = re.fullmatch(r'\[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', src)
+            if not m or dst not in REG32 or regs.get(m[1]) is None:
+                raise Fail('lea')
+            base = regs[m[1]]; base.used_as_obj = True
+            regs[dst] = E('addr', E('field', base, N(m[2]) if m[2] else 0, 4))
+            if dst in ('eax', 'edx', 'ecx'):
+                loaded.add(dst)
+            continue
+        if mn == 'add':
+            dst, src = [o.strip() for o in ops.split(',', 1)]
+            v0 = regs.get(dst)
+            if dst in REG32 and v0 is not None and v0.k in ('self', 'field', 'param') and re.fullmatch(r'0x[0-9a-f]+|\d+', src):
+                v0.used_as_obj = True
+                regs[dst] = E('addr', E('field', v0, N(src), 4))
+                continue
+            raise Fail('add')
+        if mn == 'push':
+            pushes.append(val(ops.strip()))
+            continue
+        if mn == 'call' and ops in ('0x405454', '0x405400'):
+            a = regs.get('eax')
+            if a is None or a.k != 'addr' or a.a[0].k != 'field':
+                raise Fail('string target')
+            f = a.a[0]; f.string = True
+            if ops == '0x405454':
+                v = regs.get('edx')
+                if v is None or 'edx' not in loaded:
+                    raise Fail('string value')
+                v.string = True; consume(v)
+            else:
+                v = E('empty')
+            consume(a.a[0].a[0])
+            stmts.append(('store', f, v)); events.append(stmts[-1])
+            regs = {k: v for k, v in regs.items() if k not in ('eax', 'ecx', 'edx')}; loaded = set()
+            continue
+        if mn == 'call':
+            m = re.fullmatch(r'0x[0-9a-f]+', ops)
+            if not m:
+                raise Fail('indirect call')
+            t = N(ops)
+            if t in (0x405454, 0x405400, 0x404574, 0x40493c, 0x404954, 0x4048ec, 0x404944):
+                raise Fail('runtime call')
+            if pushes and not loaded:
+                args = list(reversed(pushes))
+                for a in args:
+                    consume(a)
+                calls.append(dict(kind='stdcall', target=t, obj=None, args=args)); events.append(('call', len(calls) - 1))
+                pending.append(len(calls) - 1)
+                regs = {k: v for k, v in regs.items() if k not in ('eax', 'ecx', 'edx')}
+                regs['eax'] = E('ret', len(calls) - 1); loaded = set(); pushes.clear()
+                continue
+            obj = regs.get('eax') if 'eax' in loaded or regs.get('eax') is not None else None
+            if obj is None:
+                raise Fail('no eax')
+            args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None]
+            if pushes:
+                if len(args) != 2:
+                    raise Fail('push without register args')
+                args = args + pushes
+            for a in [obj] + args:
+                consume(a)
+            calls.append(dict(kind='static', target=t, obj=obj, args=args)); events.append(('call', len(calls) - 1))
+            pending.append(len(calls) - 1)
+            regs = {k: v for k, v in regs.items() if k not in ('eax', 'ecx', 'edx')}
+            regs['eax'] = E('ret', len(calls) - 1); loaded = set(); pushes.clear()
+            continue
+        raise Fail('insn ' + mn)
+    return events, calls, pending, saved
+
+
+def stubbody(d):
+    d = d.replace(' stdcall;', '').rstrip().rstrip(';')
+    if d.startswith('procedure'):
+        return 'begin end;'
+    rt = d.rsplit(':', 1)[1].strip()
+    return {'Boolean': 'begin Result := False; end;', 'AnsiString': "begin Result := ''; end;"}.get(rt, 'begin Result := 0; end;')
+
+
+def emit(x, lifted, variant, structured=None, frame=None):
+    stmts, calls, pending, saved = lifted
+    k = H(x['va']); TV = 'TV' + k
+    # classes: one view per object path
+    classes = {}   # key -> dict(name, fields{off:(name,type)}, meths{name:decl}, slots)
+    plain = {}
+
+    def cls_of(e):
+        key = e.key()
+        if key not in classes:
+            classes[key] = dict(name=TV if e.k == 'self' else f'TW{k}_{len(classes)}', fields={}, meths={}, slots=0)
+        return classes[key]
+
+    def typ_of(e):
+        if e.used_as_obj or any(c['obj'] is not None and c['obj'].key() == e.key() for c in calls):
+            return cls_of(e)['name']
+        w = getattr(e, 'a', (None, None, 4))
+        return {1: 'Byte', 2: 'Word'}.get(w[2] if e.k == 'field' else 4, 'Integer')
+
+    params = {}
+    strings = [ev[1] for ev in stmts if ev[0] == 'store' and getattr(ev[1], 'string', False)]
+
+    def expr(e):
+        if e.k == 'self':
+            cls_of(e); return 'Self'
+        if e.k == 'param':
+            params[e.a[0]] = e
+            return 'AB'[e.a[0]]
+        if e.k == 'imm':
+            return str(e.a[0] - (1 << 32) if e.a[0] & 0x80000000 else e.a[0])
+        if e.k == 'glob':
+            plain[f'var dep_{H(e.a[0])}: Integer;'] = 1
+            return f'dep_{H(e.a[0])}'
+        if e.k == 'field':
+            base, off, w = e.a
+            c = cls_of(base)
+            t = typ_of(e) if (e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)) else {1: 'Byte', 2: 'Word'}.get(w, 'Integer')
+            if getattr(e, 'string', False) or any(getattr(f2, 'string', False) and f2.key() == e.key() for f2 in strings):
+                t = 'AnsiString'
+            if e.key() in boolkeys:
+                t = 'Boolean'
+            old = c['fields'].get(off)
+            if old and old[1] != t:
+                if {old[1], t} <= {'Integer', 'Pointer'} or old[1].startswith('TW') or t.startswith('TW'):
+                    t = old[1] if old[1].startswith('TW') else t
+                else:
+                    raise Fail('field type')
+            c['fields'][off] = (f'F{off:X}', t)
+            b = expr(base)
+            return f'F{off:X}' if b == 'Self' else f'{b}.F{off:X}'
+        if e.k == 'ret':
+            return call_expr(e.a[0], True)
+        if e.k == 'sparam':
+            sparams[e.a[0]] = e
+            return f'S{e.a[0]}'
+        if e.k == 'bin':
+            return f'({expr(e.a[1])} {e.a[0]} {expr(e.a[2])})'
+        if e.k == 'un':
+            return f'(-{expr(e.a[1])})' if e.a[0] == 'neg' else f'(not {expr(e.a[1])})'
+        if e.k == 'local':
+            locs[e.a[0]] = e
+            return e.a[0]
+        if e.k == 'lit':
+            return pas(lit(e.a[0]))
+        if e.k == 'empty':
+            return "''"
+        if e.k == 'addr':
+            return expr(e.a[0])
+        raise Fail('expr')
+
+    def argtype(a):
+        if a.k == 'addr':
+            return None
+        if a.k == 'lit' or getattr(a, 'string', False):
+            return 'AnsiString'
+        if a.k == 'imm' and getattr(a, 'byte', False):
+            return 'Byte'
+        if a.k in ('self',) or a.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == a.key() for cc in calls):
+            return 'TObject'
+        return 'Integer'
+
+    def pdecl(i, a):
+        t = argtype(a)
+        if t is None:
+            return f'var P{i}'
+        return f'const P{i}: {t}' if t == 'AnsiString' else f'P{i}: {t}'
+
+    def call_expr(ci, as_value):
+        c = calls[ci]
+        args = c['args']
+        argtxt = ', '.join(expr(a) if a.k != 'self' else 'Self' for a in args)
+        sig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(args)) + ')' if args else ''
+        re_ = c.get('ret_e')
+        rt = (': AnsiString' if c.get('strres') else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else ': Integer') if as_value else ''
+        kw = 'function' if as_value else 'procedure'
+        obj = c['obj']
+        call_args = f'({argtxt})' if args else ''
+        if c['kind'] == 'stdcall':
+            t = H(c['target'])
+            plain[f'{kw} dep_{t}{sig}{rt}; stdcall;'] = 1
+            return f'dep_{t}{call_args}'
+        if c['kind'] == 'plain0':
+            t = H(c['target'])
+            plain[f'{kw} dep_{t}{sig}{rt};'] = 1
+            return f'dep_{t}{call_args}'
+        if c['kind'] == 'virtual':
+            cl = cls_of(obj)
+            n = c['slot'] // 4
+            cl['slots'] = max(cl['slots'], n + 1)
+            nm = f'V{n}'
+            cl['meths'][nm] = (f'{kw} {nm}{sig}{rt}; virtual;', n)
+            base = expr(obj)
+            return (f'{nm}{call_args}' if base == 'Self' else f'{base}.{nm}{call_args}')
+        t = H(c['target'])
+        if obj.k in ('self', 'field', 'param', 'ret') and (obj.k != 'param' or obj.used_as_obj or True):
+            if obj.k == 'self' or obj.k == 'field' or (obj.k == 'param' and variant == 0):
+                cl = cls_of(obj)
+                cl['meths'][f'dep_{t}'] = (f'{kw} dep_{t}{sig}{rt};', None)
+                base = expr(obj)
+                return f'dep_{t}{call_args}' if base == 'Self' else f'{base}.dep_{t}{call_args}'
+        # plain routine taking eax value as first argument
+        a0 = expr(obj)
+        allargs = [obj] + list(args)
+        psig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(allargs)) + ')'
+        plain[f'{kw} dep_{t}{psig}{rt};'] = 1
+        return f'dep_{t}(' + ', '.join([a0] + [expr(a) for a in args]) + ')'
+
+    INV = {'=': '<>', '<>': '=', '<': '>=', '>=': '<', '>': '<=', '<=': '>'}
+
+    boolkeys = set()
+    locs, srcs = {}, {}
+    sparams = {}
+
+    def ctext(c, ex):
+        if c[0] == 'cmp':
+            _, l, op, r, uns = c
+            if isobj(l) or isobj(r):
+                lt = 'nil' if l.k == 'imm' and l.a[0] == 0 else f'Pointer({ex(l)})'
+                rt_ = 'nil' if r.k == 'imm' and r.a[0] == 0 else f'Pointer({ex(r)})'
+                return f'{lt} {op} {rt_}'
+            return f'{ex(l)} {op} {ex(r)}'
+        if c[0] == 'bool':
+            return f'not {ex(c[1])}' if c[2] else ex(c[1])
+        if c[0] == 'bit':
+            _, v, bit, jz = c
+            return f'({ex(v)} and {1 << bit}) <> 0' if jz else f'({ex(v)} and {1 << bit}) = 0'
+        raise Fail('cond')
+
+    def mark(tree):
+        for st in tree:
+            if st[0] == 'try':
+                mark(st[1]); mark(st[2]); continue
+            if st[0] in ('if',):
+                for c in st[1]:
+                    if c[0] == 'bool' and c[1].k == 'field':
+                        boolkeys.add(c[1].key())
+                mark(st[2]); mark(st[3] or [])
+            elif st[0] == 'exit_if' and st[1][0] == 'bool' and st[1][1].k == 'field':
+                boolkeys.add(st[1][1].key())
+
+    def isobj(e):
+        return e.k in ('self',) or e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)
+
+    def render(tree, cond_text):
+        lines = []
+        for st in tree:
+            if st[0] == 'call':
+                if st[1] in pending:
+                    lines.append(call_expr(st[1], False) + ';')
+            elif st[0] == 'store':
+                lhs = expr(st[1]); v = st[2]
+                if st[1].key() in boolkeys and v.k == 'imm':
+                    rhs = 'True' if v.a[0] else 'False'
+                elif isobj(st[1]) and v.k == 'imm' and v.a[0] == 0:
+                    rhs = 'nil'
+                elif isobj(st[1]) and isobj(v) and typ_of(st[1]) != typ_of(v):
+                    rhs = f'{typ_of(st[1])}({expr(v)})'
+                else:
+                    rhs = expr(v)
+                    isstr = getattr(v, 'string', False) or v.k == 'lit' or (v.k == 'ret' and calls[v.a[0]].get('strres'))
+                    if st[1].k == 'field':
+                        fc = cls_of(st[1].a[0])['fields']; nm_, t_ = fc[st[1].a[1]]
+                        if isstr and t_ != 'AnsiString':
+                            fc[st[1].a[1]] = (nm_, 'AnsiString')
+                        elif isobj(v) and not t_.startswith('TW') and not t_.startswith('TV'):
+                            fc[st[1].a[1]] = (nm_, typ_of(v))
+                lines.append(f'{lhs} := {rhs};')
+            elif st[0] == 'gstore':
+                plain[f'var dep_{H(st[1])}: Integer;'] = 1
+                lines.append(f'dep_{H(st[1])} := {expr(st[2])};')
+            elif st[0] == 'try':
+                lines.append('try' + chr(10) + chr(10).join(render(st[1], cond_text)) + chr(10) + 'finally' + chr(10) + chr(10).join(render(st[2], cond_text)) + chr(10) + 'end;')
+            elif st[0] == 'result':
+                v = st[1]
+                lines.append(f'Result := {"Integer(" + expr(v) + ")" if isobj(v) else expr(v)};')
+            elif st[0] == 'store_local':
+                lines.append(f'{expr(st[1])} := {expr(st[2])};')
+                srcs[st[1].a[0]] = st[2]
+            elif st[0] == 'exit_if':
+                c = st[1]
+                if c[0] == 'cmp':
+                    c = ('cmp', c[1], INV[c[2]], c[3], c[4])
+                elif c[0] == 'bool':
+                    c = ('bool', c[1], not c[2])
+                elif c[0] == 'bit':
+                    c = ('bit', c[1], c[2], not c[3])
+                lines.append(f'if {cond_text(c, expr)} then Exit;')
+            elif st[0] == 'if':
+                cond = ' and '.join((f'({cond_text(c, expr)})' if len(st[1]) > 1 else cond_text(c, expr)) for c in st[1])
+                th = render(st[2], cond_text)
+                el = render(st[3], cond_text) if st[3] is not None else None
+                if not th:
+                    raise Fail('empty then')
+                txt = f'if {cond} then begin' + chr(10) + chr(10).join(th) + chr(10) + 'end'
+                if el:
+                    txt += ' else begin' + chr(10) + chr(10).join(el) + chr(10) + 'end'
+                lines.append(txt + ';')
+        return lines
+
+    body = []
+    if structured is not None:
+        mark(structured[0])
+        body = render(structured[0], lambda c, ex: ctext(c, ex))
+        stmts = []
+    for ev in stmts:
+        if ev[0] == 'call':
+            if ev[1] in pending:
+                body.append(call_expr(ev[1], False) + ';')
+        elif ev[0] == 'store':
+            lhs = expr(ev[1]); rhs = expr(ev[2])
+            body.append(f'{lhs} := {rhs};')
+        else:
+            plain[f'var dep_{H(ev[1])}: Integer;'] = 1
+            body.append(f'dep_{H(ev[1])} := {expr(ev[2])};')
+    if not body:
+        raise Fail('empty')
+    ps = []
+    for i_ in range(max(params) + 1 if params else 0):
+        e = params.get(i_)
+        if e is not None and getattr(e, 'valuestring', False):
+            ps.append(f"{'AB'[i_]}: AnsiString")
+        elif e is not None and getattr(e, 'string', False):
+            ps.append(f"const {'AB'[i_]}: AnsiString")
+        elif e is not None and getattr(e, 'byteparam', False) and not isobj(e):
+            ps.append(f"{'AB'[i_]}: Byte")
+        else:
+            ps.append(f"{'AB'[i_]}: {typ_of(e) if e is not None else 'Integer'}")
+    if frame and frame.get('frame'):
+        n = frame['nstack']
+        if frame.get('stdcall'):
+            ps = []
+        else:
+            while len(ps) < 2:
+                ps.append(f"{'AB'[len(ps)]}: Integer")
+        for j_ in range(n):
+            e = sparams.get(j_)
+            t = typ_of(e) if e is not None and isobj(e) else ('Byte' if e is not None and getattr(e, 'byteparam', False) else 'Integer')
+            ps.append(f'S{j_}: {t}')
+    head = f'procedure sub_{k}' + (f"({'; '.join(ps)})" if ps else '') + ';'
+    if frame and frame.get('result'):
+        head = 'function' + head[len('procedure'):-1] + ': Integer;'
+    if frame and frame.get('stdcall'):
+        head = head[:-1] + '; stdcall;'
+    names = [c['name'] for c in classes.values()]
+    decl = ['type'] + [f'{n} = class;' for n in names]
+    impl = []
+    for key, c in classes.items():
+        parts, pos, pi = [], 4, 0
+        for off in sorted(c['fields']):
+            nm, t = c['fields'][off]
+            if off < pos:
+                raise Fail('field overlap')
+            if off > pos:
+                parts.append(f'Pad{pi}: array[0..{off - pos - 1}] of Byte;'); pi += 1
+            parts.append(f'{nm}: {t};'); pos = off + {'Byte': 1, 'Word': 2}.get(t, 4)
+        meths = []
+        for i_ in range(c['slots']):
+            found = [d for d, sl in c['meths'].values() if sl == i_]
+            meths.append(found[0] if found else f'procedure V{i_}; virtual;')
+        meths += [d for d, sl in c['meths'].values() if sl is None]
+        if c['name'] == TV and not (frame and frame.get('stdcall')):
+            meths.append(head)
+        decl.append(f"{c['name']} = class(TObject)" + chr(10) + chr(10).join('  ' + p for p in parts + meths) + chr(10) + 'end;')
+        for d in meths:
+            if d == head:
+                continue
+            dd = d.replace(' virtual;', '')
+            impl += [re.sub(r'^(procedure|function) ', lambda mm: mm[1] + ' ' + c['name'] + '.', dd), stubbody(dd)]
+    stdc = bool(frame and frame.get('stdcall'))
+    if TV not in names and not stdc:
+        decl += [f'{TV} = class(TObject) {head} end;']
+    pl = [p for p in plain if not p.startswith('var ')]
+    vs = [p for p in plain if p.startswith('var ')]
+    for p in pl:
+        impl += [p, stubbody(p)]
+    pl = [p for p in pl]
+    lv = []
+    for nm, e in locs.items():
+        sv = srcs.get(nm)
+        if sv is not None and (getattr(sv, 'string', False) or sv.k == 'lit' or (sv.k == 'ret' and calls[sv.a[0]].get('strres'))):
+            e.string = True
+        if sv is not None and isobj(sv) and not isobj(e):
+            e.used_as_obj = True
+            classes[e.key()] = cls_of(sv)
+        t = 'AnsiString' if getattr(e, 'string', False) else (typ_of(e) if isobj(e) else ('Byte' if getattr(e, 'byteparam', False) else ('Boolean' if getattr(e, 'boolean', False) else 'Integer')))
+        lv.append(f'{nm}: {t};')
+    impl += [head if stdc else re.sub(r'^(procedure|function) ', lambda mm: mm[1] + ' ' + TV + '.', head)] + (['var ' + ' '.join(lv)] if lv else []) + ['begin', *('  ' + b for b in body), 'end;']
+    if len(decl) == 1:
+        decl = []
+    text = chr(10).join([f'unit GB{k};', 'interface', *decl, *vs, *pl, *([head] if stdc else []), 'implementation', *impl, 'end.', ''])
+    if stdc:
+        return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, symbol=f'GB{k}.sub_{k}', keep=f'@sub_{k}')
+    return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, symbol=f'GB{k}.{TV}.sub_{k}', keep=f'@{TV}.sub_{k}')
+
+
+if __name__ == '__main__':
+    out = []
+    import collections
+    why = collections.Counter()
+    for x in SRC:
+        try:
+            out.append(emit(x, lift(x, R), R))
+        except AssertionError:
+            why['literal'] += 1
+        except Fail as e:
+            why[str(e)[:30]] += 1
+    (HERE / f'meth{R}.json').write_text(json.dumps(out, indent=0))
+    print(len(out), sum(o['size'] for o in out), why.most_common(8))
+    raise SystemExit
+    ok = fail = 0
+    import collections
+    why = collections.Counter()
+    for x in SRC:
+        try:
+            lift(x, 0); ok += 1
+        except Fail as e:
+            fail += 1; why[str(e)[:30]] += 1
+    print(ok, fail, why.most_common(12))
