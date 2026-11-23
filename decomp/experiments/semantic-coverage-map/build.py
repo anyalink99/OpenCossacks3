@@ -305,6 +305,28 @@ def residual_records(blob, summary, filename):
     return bodies, owners, data
 
 
+def progress_metrics(source):
+    """Metrics 1-4 of the progress page from the committed manifest and ledger at HEAD.
+
+    Uses the same collector as docs/recovery-progress-history/daily.csv, so the page and
+    the daily history cannot disagree; the installed total must equal this map's source.
+    """
+    spec = importlib.util.spec_from_file_location('_coverage_history_collect',
+                                                  ROOT / 'docs/recovery-progress-history/collect.py')
+    collect = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(collect)
+    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    snap = collect.History(head).snapshot(head)
+    if snap['source_bytes'] != source:
+        raise ValueError('Progress metrics differ from the coverage map source bytes')
+    ledger = collect.git_json(head, collect.LEDGER)['source']
+    return dict(exe=snap['exe_bytes'], source=snap['source_bytes'], code=snap['code_bytes'], data=snap['source_data_bytes'],
+                ledger_bodies=ledger['unique_bodies'], ledger_bytes=ledger['full_proved_bytes'],
+                ledger_indexed=ledger['indexed_bytes'], ledger_outside=ledger['outside_index_bytes'],
+                template=snap['exe_bytes'] - snap['source_bytes'], index=snap['historical_index_bytes'],
+                installed_indexed=snap['installed_indexed_bytes'])
+
+
 def produce(physical, output, snapshot=None, *, include_batch=True, include_residual=True,
             include_followup=True, include_bounded=True, include_open=True,
             include_refinement=True, include_open_refinement=True):
@@ -462,7 +484,8 @@ def produce(physical, output, snapshot=None, *, include_batch=True, include_resi
                   entry_points=len(bounded),bin_source=bin_source,
                   bin_details=[{k:dict(source=recovered_by_category[b][k], kinds=sorted(kinds_by_category[b][k]))
                                 for k in bins[b]} for b in bins],
-                  unbounded=len(api.keys()-bounded),scan_sites=sum(map(len,sites.values())))
+                  unbounded=len(api.keys()-bounded),scan_sites=sum(map(len,sites.values())),
+                  metrics=progress_metrics(summary['primary_metric']['numerator']))
     (output/'summary.json').write_text(json.dumps(report,ensure_ascii=False),encoding='utf-8')
     template = (HERE/'map.html').read_text(encoding='utf-8')
     template = template.replace('/*CATEGORY_NAMES*/null', json.dumps(CATEGORY_NAMES).replace('<', r'\u003c'))
