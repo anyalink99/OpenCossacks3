@@ -12,34 +12,35 @@ attempts came before it. Its `timings.json` showed where the time went:
 
 ## What changes
 
-**Cache context (`cache_context.py`).** The canonical cache keys every compile and assembly by a
-context that hashes every file under `decomp/reference`. Each accepted batch regenerates the
-derived catalog overlay `native_index_recovery_overlay_v2.json` there. Between the two published
-heads it was the only changed file in that directory, and no builder reads it. Only the catalog
-generator, `tools/native_catalog_overlay.py` and the route's catalog check do. So every
-checkpoint missed the whole cache. The route already leaves `native_index_v2.json` out of its leaf
-key for the same reason. The wrapper leaves the overlay out of the context, adds a context version
-so old and new entries never mix, and runs the unchanged `profile_baseline.py`. The whole-image
-byte and SHA-256 comparison with the pinned original still decides the result, and the cache store
-stays authenticated.
-
 **Prepared HEAD (`tools/checkpoint_prepare.py`).** Before a checkpoint it runs the gates that
 refused earlier attempts:
 - reviewed-inventory rows and unreviewed changed files, refreshed with `--refresh-inventory`;
 - new files under `tools/`;
-- layers that mix proof profiles;
+- layers that mix switch or exception receipt profiles with other rows;
 - worker markers without a worktree;
 - free disk space.
 
-Then it builds the canonical EXE at the exact HEAD through the cache context, which fills the
-cache, and builds the physical inventory. Nothing it does counts as a check.
+Then, in a worktree at the exact HEAD, checked out with `core.autocrlf=false` so its files are the
+same blobs as the validator's, it runs the route's canonical baseline and builds the physical
+inventory. Nothing it does counts as a check.
 
-**Runner (`runner.py`).** This is the run-20261123b route with two changes:
-- the EXE stage runs `cache_context.py`;
-- the map stage gets `--physical` only when the prepared inventory's recorded input hashes all match
-  the checkpoint worktree. `build.py` checks the hashes again and refuses a stale inventory.
+**Runner (`runner.py`).** The run-20261123b route. The map stage gets `--physical` only when the
+prepared inventory's recorded input hashes all match the checkpoint worktree. `build.py` checks the
+hashes again and refuses a stale inventory. Every gate, proof and comparison of the route is
+unchanged.
 
-Every gate, proof and comparison of the route is unchanged.
+## The cache misses are not an invalidation
+
+The first version also left the derived catalog overlay out of the cache context, on the guess
+that its change in every batch invalidated the cache. Measurement disproved it. A warm-up build of
+the exact HEAD, followed by the checkpoint, gave the same 423 compile and 250 assembly misses in
+both runs. Only tasks in the pinned admitted cohort get the portable leaf key
+(`recovery-iteration-126/admitted-tasks.json` and the `admitted-compiler-recipes.json` extension).
+Every other task keys on the full context, including the process environment, which by design is
+never trimmed to manufacture a hit. Every layer added after that cohort, such as all template rounds,
+is compiled on every checkpoint. The context change was removed. The real fix is a reviewed
+extension of the admitted cohort for tasks whose artifacts two independent checkpoints reproduced
+identically. That is a migration of its own.
 
 ## Process
 
@@ -58,5 +59,14 @@ Every gate, proof and comparison of the route is unchanged.
     python decomp/experiments/BATCH/runner.py validate --claim UUID --cache .local/cache310 --workers 4
     python tools/recovery.py publish --claim UUID
 
-The measured effect is recorded in [RESULTS.md](RESULTS.md) after the first checkpoint through this
-runner.
+## Measured
+
+The baseline is the 2026-11-23 publication: 15m20s, including 199 s of nine round verifiers.
+
+The first run through this runner (`df119fc8`) took 11m06s:
+- EXE 487 s, still with 423 + 250 misses, as explained above;
+- no new round proofs;
+- map 84 s, without the prepared inventory: the CRLF checkout of the prepare worktree changed the
+  hash of `derived/cossacks_idr.map`, now fixed.
+
+Results of later runs are added here.

@@ -16,10 +16,9 @@ Gates (seconds, no build) catch what refused earlier checkpoints:
 - free disk space.
 
 Warm-up (skipped with --gates-only): a detached worktree at HEAD under
-.local/checkpoint-prepare/HEAD, the validator's setup, the canonical baseline through
-checkpoint-speed-20261124/cache_context.py (fills the authenticated cache for exactly these inputs),
-and the physical inventory that the checkpoint-speed runner passes to the coverage map when its input
-hashes match. The worktree is removed afterwards; the cache and the inventory stay. Nothing here
+.local/checkpoint-prepare/HEAD (exact blobs, no CRLF conversion), the validator's setup, the route's
+canonical baseline (fills the authenticated cache for the admitted task cohort), and the physical
+inventory that the checkpoint-speed runner passes to the coverage map when its input hashes match. The worktree is removed afterwards; the cache and the inventory stay. Nothing here
 certifies the checkpoint: the guarded run still builds, compares and checks everything itself.
 """
 import argparse
@@ -117,11 +116,12 @@ def warm(head, cache, workers):
     if tree.exists():
         subprocess.run(['git', 'worktree', 'remove', '--force', str(tree)], cwd=ROOT)
     work.mkdir(parents=True, exist_ok=True)
-    git('worktree', 'add', '--detach', str(tree), head)
+    # exact blobs, as in the validator's worktree (a CRLF checkout changes recorded input hashes)
+    git('-c', 'core.autocrlf=false', 'worktree', 'add', '--detach', str(tree), head)
     try:
         run = lambda args, log: subprocess.run(args, cwd=tree, stdout=open(work / log, 'w'), stderr=subprocess.STDOUT, check=True)
         run([sys.executable, str(ROOT / 'tools/recovery.py'), '--repo', str(tree), 'setup', '--skip-venv'], 'setup.log')
-        run([sys.executable, 'decomp/experiments/checkpoint-speed-20261124/cache_context.py', '--cache', str(Path(cache).resolve()),
+        run([sys.executable, 'decomp/experiments/recovery-iteration-126/profile_baseline.py', '--cache', str(Path(cache).resolve()),
              '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
         physical = work / 'physical'
         shutil.rmtree(physical, ignore_errors=True)

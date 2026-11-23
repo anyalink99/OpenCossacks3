@@ -1,10 +1,6 @@
-"""Faster standing checkpoint: the run-20261123b route with a versioned cache context and a
-prepared physical inventory.
+"""Faster standing checkpoint: the run-20261123b route with a prepared physical inventory.
 
-Two stages change how they run, not what they check:
-- canonical_whole_exe runs cache_context.py, which runs the same profile_baseline.py with the
-  derived catalog overlay left out of the cache context (see cache_context.py). The whole-image
-  byte/SHA-256 comparison and every evidence check after it are unchanged.
+One stage changes how it runs, not what it checks:
 - coverage_map_build gets `--physical DIR` when tools/checkpoint_prepare.py built the physical
   inventory for exactly this HEAD and every input hash it recorded matches this worktree (build.py
   checks the hashes again and refuses a stale inventory). Otherwise the map builds its own.
@@ -29,8 +25,6 @@ route, process, legacy = base.route, base.process, base.legacy
 route.prior.checkpoint.growth.tooling.INVENTORY = HERE / 'reviewed-inputs.json'
 ROOT = Path(route.prior.prior.prior.ROOT)
 process.SCRIPT = legacy.old.SCRIPT = (HERE / 'runner.py').relative_to(ROOT).as_posix()
-CACHE_CONTEXT = HERE / 'cache_context.py'
-PROFILE = 'decomp/experiments/recovery-iteration-126/profile_baseline.py'
 
 
 def common_root(root):
@@ -59,9 +53,7 @@ original_command = process.command
 
 def command(args, root, log, timings, phase):
     args = list(args)
-    if phase == 'canonical_whole_exe' and len(args) > 1 and Path(args[1]).as_posix().endswith(PROFILE):
-        args[1] = str(CACHE_CONTEXT)
-    elif phase == 'coverage_map_build' and '--physical' not in args:
+    if phase == 'coverage_map_build' and '--physical' not in args:
         physical = prepared_physical(root)
         if physical is not None:
             args += ['--physical', str(physical)]
