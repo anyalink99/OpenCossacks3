@@ -2,7 +2,8 @@
 
 Same route and checks as run-20261123-publication. Reviewed transitions since that publish: the
 coverage map page and README (milestone note, title), the README chart generators
-(preview.py, plot.py: titles without the game name) and new knowledge-bank lessons; listed with their
+(preview.py, plot.py: titles without the game name), new knowledge-bank lessons, and the new
+Delphi 7 lifter in tools/d7_lifter (discovery only; credit comes from each round's build/verify); listed with their
 before/after blobs in reviewed-inputs.json.
     python decomp/experiments/run-20261123b-publication/runner.py validate --claim UUID --storage PATH --cache PATH --workers 4
 """
