@@ -8,7 +8,17 @@ build. This wrapper answers `git show REV:PATH` from one `git cat-file --batch` 
 is a blob: the same bytes `git show` prints for a blob, since no textconv applies without --textconv.
 Anything else (trees, missing objects, other commands) runs the original subprocess, so output and
 errors are unchanged.
+
+Snapshot cache. `collect.History.snapshot(commit)` is a pure function of the commit's objects and the
+collector code. Its result (a flat dict of counts and formatted percentages) is stored under the
+commit hash and the SHA-256 of collect.py and tools/project_manifest.py in the main checkout's
+.local/map-snapshots, so the prepare step computes the HEAD snapshot once and the checkpoint reads it.
+Past days already come from the committed daily.csv rows, which the collector reuses by commit.
 """
+import hashlib
+import importlib.util
+import json
+import os
 import runpy
 import subprocess
 import sys
@@ -18,7 +28,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BUILD = ROOT / 'decomp/experiments/semantic-coverage-map/build.py'
-STATS = dict(batched=0, fallback=0)
+STATS = dict(batched=0, fallback=0, snapshot_hits=0, snapshot_misses=0)
+VERSION = 'map-snapshot-cache-v1'
 
 
 class CatFile:
@@ -59,8 +70,60 @@ def check_output(args, *a, **k):
     return _original(args, *a, **k)
 
 
+def snapshot_store():
+    common = _original(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=str(ROOT)).decode().strip()
+    folder = Path(common).parent / '.local/map-snapshots'
+    folder.mkdir(parents=True, exist_ok=True)
+    code = hashlib.sha256(b''.join((ROOT / p).read_bytes() for p in (
+        'docs/recovery-progress-history/collect.py', 'tools/project_manifest.py'))).hexdigest()
+    return folder, code
+
+
+def cache_snapshots(module):
+    folder, code = snapshot_store()
+    original = module.History.snapshot
+    if getattr(original, 'map_speed', None):
+        return
+
+    def snapshot(self, commit):
+        commit = str(commit)
+        if len(commit) != 40 or not all(c in '0123456789abcdef' for c in commit):
+            return original(self, commit)  # only full commit hashes name an immutable input
+        path = folder / f'{commit}-{code[:16]}.json'
+        if path.is_file():
+            stored = json.loads(path.read_text(encoding='utf-8'))
+            if stored.get('version') == VERSION and stored.get('commit') == commit and stored.get('code') == code:
+                STATS['snapshot_hits'] += 1
+                return stored['snapshot']
+        value = original(self, commit)
+        STATS['snapshot_misses'] += 1
+        tmp = path.with_suffix('.tmp%d' % os.getpid())
+        tmp.write_text(json.dumps(dict(version=VERSION, commit=commit, code=code, snapshot=value)), encoding='utf-8')
+        os.replace(tmp, path)
+        return value
+    snapshot.map_speed = True
+    module.History.snapshot = snapshot
+
+
+_spec_from_file_location = importlib.util.spec_from_file_location
+
+
+def spec_from_file_location(name, location, *a, **k):
+    spec = _spec_from_file_location(name, location, *a, **k)
+    if spec is not None and Path(str(location)).resolve() == (ROOT / 'docs/recovery-progress-history/collect.py').resolve():
+        loader = spec.loader
+        exec_module = loader.exec_module
+
+        def exec_and_cache(module):
+            exec_module(module)
+            cache_snapshots(module)
+        loader.exec_module = exec_and_cache
+    return spec
+
+
 def main():
     subprocess.check_output = check_output
+    importlib.util.spec_from_file_location = spec_from_file_location
     sys.argv = [str(BUILD), *sys.argv[1:]]
     sys.path.insert(0, str(BUILD.parent))  # as when Python runs build.py directly
     try:

@@ -130,6 +130,8 @@ def warm(head, cache, workers, fast=False):
         script = 'checkpoint-speed-20261124/build_speed.py' if fast else 'recovery-iteration-126/profile_baseline.py'
         run([sys.executable, 'decomp/experiments/' + script, '--cache', str(Path(cache).resolve()),
              '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
+        # fill the commit-keyed map snapshot cache that the checkpoint's map build reads
+        run([sys.executable, 'decomp/experiments/checkpoint-speed-20261124/map_speed.py', str(work / 'map')], 'map.log')
         physical = work / 'physical'
         shutil.rmtree(physical, ignore_errors=True)
         run([sys.executable, 'decomp/experiments/native-index-audit-20261116/physical/inventory.py', '--output', str(physical)],

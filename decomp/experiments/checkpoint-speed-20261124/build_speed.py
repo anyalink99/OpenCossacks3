@@ -5,7 +5,7 @@
 1. Content memo. The input readers hash the same files thousands of times per build
    (cache54 `inputs.files`, the route's `SourceReads`, the compiler inventory built on both). A file's
    SHA-256, and the include directives parsed from it, are reused within this one process while the
-   file's identity (path, size, mtime_ns, ctime_ns, inode/file index) is unchanged; any change makes
+   file's identity (path, size, mtime_ns, ctime_ns) is unchanged; any change makes
    the reader read and hash the bytes again. The backend's own "inputs changed during compilation"
    rechecks run through the same readers and still compare whole inventories. Nothing is reused across
    processes.
@@ -41,8 +41,9 @@ REPARSE = 0x400  # FILE_ATTRIBUTE_REPARSE_POINT: symlinks and junctions
 
 
 def identity(path, st=None):
+    # size, modification and creation/change time: os.scandir's cached stat reports no inode on Windows
     st = os.stat(path) if st is None else st
-    return (st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_ino)
+    return (st.st_size, st.st_mtime_ns, st.st_ctime_ns)
 
 
 def linked(entry):
