@@ -1,0 +1,471 @@
+{
+ "schema": 1,
+ "compiler": "bcc32 5.6 (C++Builder 6)",
+ "source_credit": 0,
+ "profiles": [
+  {
+   "flags": [
+    "-3",
+    "-a4",
+    "-pr",
+    "-O2",
+    "-k-",
+    "-d"
+   ],
+   "objects": {
+    "adler32": {
+     "reference_size": 567,
+     "compiled_size": 297,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "deflate": {
+     "reference_size": 7032,
+     "compiled_size": 4430,
+     "segment_equal": false,
+     "publics": 8,
+     "exact_publics": []
+    },
+    "infblock": {
+     "reference_size": 5310,
+     "compiled_size": 3658,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    },
+    "infcodes": {
+     "reference_size": 3418,
+     "compiled_size": 2292,
+     "segment_equal": false,
+     "publics": 3,
+     "exact_publics": []
+    },
+    "inffast": {
+     "reference_size": 1174,
+     "compiled_size": 1000,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "inflate": {
+     "reference_size": 2412,
+     "compiled_size": 1691,
+     "segment_equal": false,
+     "publics": 7,
+     "exact_publics": []
+    },
+    "inftrees": {
+     "reference_size": 2441,
+     "compiled_size": 2046,
+     "segment_equal": false,
+     "publics": 4,
+     "exact_publics": []
+    },
+    "infutil": {
+     "reference_size": 460,
+     "compiled_size": 270,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "trees": {
+     "reference_size": 12256,
+     "compiled_size": 8472,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    }
+   }
+  },
+  {
+   "flags": [
+    "-3",
+    "-a4",
+    "-pr",
+    "-O",
+    "-k-",
+    "-d"
+   ],
+   "objects": {
+    "adler32": {
+     "reference_size": 567,
+     "compiled_size": 297,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "deflate": {
+     "reference_size": 7032,
+     "compiled_size": 4474,
+     "segment_equal": false,
+     "publics": 8,
+     "exact_publics": []
+    },
+    "infblock": {
+     "reference_size": 5310,
+     "compiled_size": 3666,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    },
+    "infcodes": {
+     "reference_size": 3418,
+     "compiled_size": 2287,
+     "segment_equal": false,
+     "publics": 3,
+     "exact_publics": []
+    },
+    "inffast": {
+     "reference_size": 1174,
+     "compiled_size": 1001,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "inflate": {
+     "reference_size": 2412,
+     "compiled_size": 1726,
+     "segment_equal": false,
+     "publics": 7,
+     "exact_publics": []
+    },
+    "inftrees": {
+     "reference_size": 2441,
+     "compiled_size": 1910,
+     "segment_equal": false,
+     "publics": 4,
+     "exact_publics": []
+    },
+    "infutil": {
+     "reference_size": 460,
+     "compiled_size": 270,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "trees": {
+     "reference_size": 12256,
+     "compiled_size": 8166,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    }
+   }
+  },
+  {
+   "flags": [
+    "-3",
+    "-a4",
+    "-pr",
+    "-O1",
+    "-k-",
+    "-d"
+   ],
+   "objects": {
+    "adler32": {
+     "reference_size": 567,
+     "compiled_size": 297,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "deflate": {
+     "reference_size": 7032,
+     "compiled_size": 4404,
+     "segment_equal": false,
+     "publics": 8,
+     "exact_publics": []
+    },
+    "infblock": {
+     "reference_size": 5310,
+     "compiled_size": 3645,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    },
+    "infcodes": {
+     "reference_size": 3418,
+     "compiled_size": 2289,
+     "segment_equal": false,
+     "publics": 3,
+     "exact_publics": []
+    },
+    "inffast": {
+     "reference_size": 1174,
+     "compiled_size": 1000,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "inflate": {
+     "reference_size": 2412,
+     "compiled_size": 1679,
+     "segment_equal": false,
+     "publics": 7,
+     "exact_publics": []
+    },
+    "inftrees": {
+     "reference_size": 2441,
+     "compiled_size": 1899,
+     "segment_equal": false,
+     "publics": 4,
+     "exact_publics": []
+    },
+    "infutil": {
+     "reference_size": 460,
+     "compiled_size": 268,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "trees": {
+     "reference_size": 12256,
+     "compiled_size": 8158,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    }
+   }
+  },
+  {
+   "flags": [
+    "-3",
+    "-a4",
+    "-pr",
+    "-Od",
+    "-k-"
+   ],
+   "objects": {
+    "adler32": {
+     "reference_size": 567,
+     "compiled_size": 477,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "deflate": {
+     "reference_size": 7032,
+     "compiled_size": 6699,
+     "segment_equal": false,
+     "publics": 8,
+     "exact_publics": []
+    },
+    "infblock": {
+     "reference_size": 5310,
+     "compiled_size": 4658,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    },
+    "infcodes": {
+     "reference_size": 3418,
+     "compiled_size": 2978,
+     "segment_equal": false,
+     "publics": 3,
+     "exact_publics": []
+    },
+    "inffast": {
+     "reference_size": 1174,
+     "compiled_size": 1174,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "inflate": {
+     "reference_size": 2412,
+     "compiled_size": 2395,
+     "segment_equal": false,
+     "publics": 7,
+     "exact_publics": []
+    },
+    "inftrees": {
+     "reference_size": 2441,
+     "compiled_size": 2292,
+     "segment_equal": false,
+     "publics": 4,
+     "exact_publics": []
+    },
+    "infutil": {
+     "reference_size": 460,
+     "compiled_size": 399,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "trees": {
+     "reference_size": 12256,
+     "compiled_size": 11222,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    }
+   }
+  },
+  {
+   "flags": [
+    "-3",
+    "-a4",
+    "-pr",
+    "-O",
+    "-r-",
+    "-k-"
+   ],
+   "objects": {
+    "adler32": {
+     "reference_size": 567,
+     "compiled_size": 567,
+     "segment_equal": true,
+     "publics": 1,
+     "exact_publics": [
+      "@adler32"
+     ]
+    },
+    "deflate": {
+     "reference_size": 7032,
+     "compiled_size": 7058,
+     "segment_equal": false,
+     "publics": 8,
+     "exact_publics": []
+    },
+    "infblock": {
+     "reference_size": 5310,
+     "compiled_size": 5296,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    },
+    "infcodes": {
+     "reference_size": 3418,
+     "compiled_size": 3415,
+     "segment_equal": false,
+     "publics": 3,
+     "exact_publics": []
+    },
+    "inffast": {
+     "reference_size": 1174,
+     "compiled_size": 1174,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "inflate": {
+     "reference_size": 2412,
+     "compiled_size": 2448,
+     "segment_equal": false,
+     "publics": 7,
+     "exact_publics": []
+    },
+    "inftrees": {
+     "reference_size": 2441,
+     "compiled_size": 2310,
+     "segment_equal": false,
+     "publics": 4,
+     "exact_publics": []
+    },
+    "infutil": {
+     "reference_size": 460,
+     "compiled_size": 454,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "trees": {
+     "reference_size": 12256,
+     "compiled_size": 11795,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    }
+   }
+  },
+  {
+   "flags": [
+    "-5",
+    "-a4",
+    "-pr",
+    "-O2",
+    "-k-",
+    "-d"
+   ],
+   "objects": {
+    "adler32": {
+     "reference_size": 567,
+     "compiled_size": 297,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "deflate": {
+     "reference_size": 7032,
+     "compiled_size": 4665,
+     "segment_equal": false,
+     "publics": 8,
+     "exact_publics": []
+    },
+    "infblock": {
+     "reference_size": 5310,
+     "compiled_size": 3794,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    },
+    "infcodes": {
+     "reference_size": 3418,
+     "compiled_size": 2396,
+     "segment_equal": false,
+     "publics": 3,
+     "exact_publics": []
+    },
+    "inffast": {
+     "reference_size": 1174,
+     "compiled_size": 1026,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "inflate": {
+     "reference_size": 2412,
+     "compiled_size": 1725,
+     "segment_equal": false,
+     "publics": 7,
+     "exact_publics": []
+    },
+    "inftrees": {
+     "reference_size": 2441,
+     "compiled_size": 2098,
+     "segment_equal": false,
+     "publics": 4,
+     "exact_publics": []
+    },
+    "infutil": {
+     "reference_size": 460,
+     "compiled_size": 280,
+     "segment_equal": false,
+     "publics": 1,
+     "exact_publics": []
+    },
+    "trees": {
+     "reference_size": 12256,
+     "compiled_size": 8669,
+     "segment_equal": false,
+     "publics": 5,
+     "exact_publics": []
+    }
+   }
+  }
+ ],
+ "reference_objects_sha256": {
+  "adler32.obj": "bb6b1dd3ea51f5e7616c2e39f8a39a79d6f1c6c53240839ff57f5034f06880be",
+  "deflate.obj": "25ecd927ec22dd25c99ba45a56d623dab97db15ff3d4ced50fa8f3a54871f818",
+  "infblock.obj": "02486ac9fec9a5d3dbfcf2616df1e43924538612352c5c818bf8ae8167fa6505",
+  "infcodes.obj": "b7dd9ba77d6dcead5fa3957b1e3e9d474dab2000b5354a03b6ee19227d825e07",
+  "inffast.obj": "d8dc9e7d2d9eeec21a40e4097fad7ba041bd1e401a8e17d7544b5f71a33e642c",
+  "inflate.obj": "3e6e684684963c0a9d07c1a3d46e7bcec207b7bb0e9f402023fe904bbb842036",
+  "inftrees.obj": "a11a43462d4cb6fd49bfb702599f34f969fad78f0971ae42bb3ed1fbd912fc36",
+  "infutil.obj": "73b31323905579ff09f2509d6d0d67932f321e4fb71391fabb699d68d0e39cd5",
+  "trees.obj": "57ef2f2728a614e83eb0afdcfe71bbee8d9e5f10652cc27269daeb045e195171"
+ },
+ "source_archive_sha256": "95e6698cb801f5417ef63678720bf743da7595c564a8f5d79231c11bf582c446",
+ "compiler_sha256": "b6132ef6214568dcd22370979ee87b127c369de79602e75cad027243d927cac0"
+}

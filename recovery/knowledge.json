@@ -88,6 +88,27 @@
       "observation": "Class VMTs carry the managed-field init table (vmtInitTable) and property RTTI (field offsets, getter/setter addresses, property types). They give the receiver class, field types and real property names for accessors before any source variant is tried.",
       "inspect": "Look the routine up as a property getter/setter and the receiver's fields in the class-layout oracle before choosing field types.",
       "evidence": "decomp/experiments/game-template-bodies-7-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "value reused from a scratch register",
+      "observation": "Delphi 7 does not reuse memory loads or call results by itself. When native code keeps a loaded field or call result in eax/ecx/edx and uses it more than once, the source had a local variable (T := F4; if (T <> nil) and (T.F4 <> nil) ...). The compiler allocates such a short-lived local to a scratch register when no call intervenes.",
+      "inspect": "Count uses of each loaded value; introduce a local for any value used twice, assigned at the load (or replacing the call statement), typed with the class view of the value.",
+      "evidence": "decomp/experiments/game-template-bodies-20-20261123/README.md"
+    },
+    {
+      "reason": "instruction_boundaries_differ",
+      "difference": "push/pop around an argument",
+      "observation": "`push eax ... pop edx` around a nested call saves an argument that was evaluated before another argument which needs a call; it is not a stack argument. Pairing the push with the next pop at the same depth gives the argument value.",
+      "inspect": "Before treating pushes as stack arguments, look for a matching pop with no other push in between.",
+      "evidence": "decomp/experiments/game-template-bodies-20-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "C objects from another compiler version",
+      "observation": "zlib 1.0.4 objects in Delphi 7 (OMF vendor comment: Borland C++ 5.0) recompiled with BCC32 5.6 at -3 -a4 -pr -O -r- -k-: adler32 is exact, inffast has the same size (1,174 B), infcodes and infblock are within 3-14 bytes. The remaining differences are instruction scheduling only (independent loads swapped), which no source change controls. BCC 5.6 with the JPEG profile (-O2) is much further off.",
+      "inspect": "Do not search source variants for zlib with BCC 5.5/5.6; obtain Borland C++ 5.0 first.",
+      "evidence": "decomp/experiments/zlib-104-bcc56-20261123/README.md"
     }
   ]
 }
