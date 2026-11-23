@@ -217,6 +217,12 @@ lifter does not yet produce (`with`, `Include`, repeated expressions instead of 
   [round 36](../../decomp/experiments/game-template-bodies-36-20261123/README.md); package later
   winners from base round 36. The `try`/`except` rows are replayed by `d7_except_install` in the
   production builder; that path runs at the next full checkpoint.
+- **Deferred out-of-index routines.** A third pass over the working index's deferred candidates
+  that IDR names as game routines (1,229 routines, 107,538 bytes) proved 159 bodies (6,697 bytes),
+  credited as [round 37](../../decomp/experiments/game-template-bodies-37-20261123/README.md). Its
+  `build.py` skips declared targets that the linker eliminated (an overload no call resolves to)
+  and lists them as `eliminated_declarations`; every native target used by a patch must still be
+  bound. Package later winners from base round 37.
 - **Library units** are not lifted: about 30 KB of unaccepted indexed Pascal RTL/VCL routines have
   real Delphi 7 sources (`decomp/reference/delphi7`), which the scan route should use instead.
 
