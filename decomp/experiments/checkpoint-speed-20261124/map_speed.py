@@ -74,7 +74,8 @@ def snapshot_store():
     common = _original(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=str(ROOT)).decode().strip()
     folder = Path(common).parent / '.local/map-snapshots'
     folder.mkdir(parents=True, exist_ok=True)
-    code = hashlib.sha256(b''.join((ROOT / p).read_bytes() for p in (
+    # line endings normalized: checkouts differ in CRLF/LF, the code does not
+    code = hashlib.sha256(b''.join((ROOT / p).read_bytes().replace(b'\r\n', b'\n') for p in (
         'docs/recovery-progress-history/collect.py', 'tools/project_manifest.py'))).hexdigest()
     return folder, code
 

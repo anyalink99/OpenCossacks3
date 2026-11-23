@@ -56,9 +56,9 @@ import time
 import threading
 import concurrent.futures
 
-TIMELINE = os.environ.setdefault('CHECKPOINT_TIMELINE', str(
-    common_root(ROOT) / '.local/checkpoint-timeline' / (time.strftime('%Y%m%d-%H%M%S-') + str(os.getpid()) + '.jsonl')))
-Path(TIMELINE).parent.mkdir(parents=True, exist_ok=True)
+# One file per process, never an environment variable: the cache keys hash the whole environment.
+TIMELINE = common_root(ROOT) / '.local/checkpoint-timeline' / (time.strftime('%Y%m%d-%H%M%S-') + str(os.getpid()) + '.jsonl')
+TIMELINE.parent.mkdir(parents=True, exist_ok=True)
 _timeline_lock = threading.Lock()
 
 
