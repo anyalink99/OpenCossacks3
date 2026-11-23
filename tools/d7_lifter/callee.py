@@ -38,6 +38,35 @@ def _rw(i):
 
 
 @functools.lru_cache(maxsize=None)
+def stack_bytes(va):
+    """Bytes of stack arguments the routine at va pops (`ret N`), or None when its rets disagree
+    or cannot be found within the walk limit."""
+    if not (CLO <= va < CHI):
+        return None
+    seen, stack, rets = set(), [va], set()
+    while stack and len(seen) < LIMIT:
+        a = stack.pop()
+        while a not in seen and len(seen) < LIMIT:
+            seen.add(a)
+            i = _insn(a)
+            if i is None:
+                return None
+            if i.mnemonic == 'ret':
+                rets.add(i.operands[0].imm if i.operands else 0); break
+            if i.mnemonic == 'jmp':
+                if i.operands[0].type != x86.X86_OP_IMM:
+                    return None
+                t = i.operands[0].imm
+                if t < va or t > va + 0x10000:
+                    return None
+                a = t; continue
+            if (i.mnemonic.startswith('j') or i.mnemonic.startswith('loop')) and i.operands[0].type == x86.X86_OP_IMM:
+                stack.append(i.operands[0].imm)
+            a += i.size
+    return rets.pop() if len(rets) == 1 else None
+
+
+@functools.lru_cache(maxsize=None)
 def regargs(va, depth=0):
     """Upper bound (0..3) on the number of register arguments read by the routine at va."""
     if not (CLO <= va < CHI) or depth > 3:

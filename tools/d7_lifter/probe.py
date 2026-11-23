@@ -168,6 +168,27 @@ def bound2(pe,at,up,h):
     except Exception as e:
         if 'unreachable' not in str(e) and 'segment' not in str(e) and 'seh' not in str(e).lower() and 'frame' not in str(e):raise
         return frames.bounded(pe,at,up,(h,))[0]
+NATIVE_RT={'finally':0x404D1C,'any':0x404A68,'typed':0x404B94,'done':0x404DD0,'raise':0x404D7C,'exit_finally':0x404E00}
+RT_NAMES={'finally':'System.@HandleFinally','any':'System.@HandleAnyException','typed':'System.@HandleOnException','done':'System.@DoneExcept','raise':'System.@RaiseAgain','exit_finally':'System.@TryFinallyExit'}
+def except_prove(g,at,va,up):
+    """Discovery: prove a body with try/except frames by the accepted d7_except_link profiles."""
+    import importlib
+    crt={k:names[v] for k,v in RT_NAMES.items() if v in names}
+    for k,v in crt.items():bind.setdefault(v,NATIVE_RT[k])
+    for m in ('d7_except_link','d7_except_link_v2','d7_except_link_v3','d7_except_link_v4'):
+        L=importlib.import_module(m)
+        try:
+            sy=code_symbols(text,cc,g['unit'],allow_methods=True);cend=sy[at]['upper_bound'] if at in sy else at+(up-va)
+            for cup in sorted({cend,at+(up-va)}):
+                try:
+                    code=_ib(cc,at,cup-at);raw=_ib(n,va,up-va)
+                    rc=L.prove(code,at,cc,raw,va,n,bind,compiled_runtimes=crt,native_runtimes=NATIVE_RT)
+                    L.replay(code,at,cc,va,rc);return L.PROFILE
+                except Exception as ee:
+                    if os.environ.get('DBGEX'):print('  ',m,hex(cup-at),repr(ee)[:160])
+        except Exception as ee:
+            if os.environ.get('DBGEX'):print('  import',m,repr(ee)[:160])
+    return None
 import os
 DBG=set(os.environ.get('DBG','').split(','))
 res=[]
@@ -178,9 +199,19 @@ for g in items:
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
         raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
         if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind)
-        p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
-        r.update(ok=True,size=len(raw))
+        try:
+            p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+            r.update(ok=True,size=len(raw))
+        except Exception as e0:
+            # try/except frames: the accepted exception link profiles (strict, with their own replay)
+            if 'regex62' not in str(e0) and 'frames_' not in str(e0) and 'size' not in str(e0):raise
+            prof=except_prove(g,at,va,up)
+            if not prof:raise
+            r.update(ok=True,size=up-va,profile=prof)
     except Exception as e:
+        prof=except_prove(g,at,va,up) if ('regex62' in str(e) or 'frames_' in str(e)) else None
+        if prof:
+            r.update(ok=True,size=up-va,profile=prof);res.append(r);continue
         r.update(ok=False,error=repr(e)[:200])
         if g['key'] in DBG or 'ALL' in DBG:
             from address_link import image_bytes,decode

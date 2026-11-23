@@ -37,7 +37,8 @@ class FrameLifter(gt.TryLifter):
         self.isfunc = FUNC
         if txt[:2] != ['push ebp', 'mov ebp, esp']:
             raise Fail('no frame')
-        if any('fs:' in t for t in txt):
+        if any('fs:' in t for t in txt) and not (gb.TRYEXC and txt.count('mov dword ptr fs:[eax], esp') == txt.count('jmp 0x404a68')
+                                                 and 'jmp 0x404d1c' not in txt):
             raise Fail('try frame')
         i, nslot = 2, 0
         self.slots, self.stringslots = {}, set()

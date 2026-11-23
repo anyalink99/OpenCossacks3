@@ -107,13 +107,17 @@ class TryLifter(Lifter):
             for k in range(cnt):
                 cleared.add(off - 4 * k)
         rest = re.sub(r'lea eax, \[ebp - (0x[0-9a-f]+|\d+)\] ; (?:mov edx, \d+ ; )?call 0x4054(00|24)( ; )?', '', fin).strip(' ;')
+        # by-value AnsiString stack parameters: AddRef at entry, cleared in the finally
+        self.sclear = {N(mm[1]) for mm in re.finditer(r'lea eax, \[ebp \+ (0x[0-9a-f]+|\d+)\] ; call 0x405400', fin)} if SPSTR else set()
+        if self.sclear:
+            rest = re.sub(r'lea eax, \[ebp \+ (0x[0-9a-f]+|\d+)\] ; call 0x405400( ; )?', '', rest).strip(' ;')
         if not cleared <= set(self.slots):
             raise Fail('cleared slots unknown')
         self.stringslots = cleared
         # explicit finally statements = finally instructions before the first automatic string clear
         fin_stmt_end = ret_at
         for n_ in range(fin_at + 6, ret_at):
-            if re.fullmatch(r'lea eax, \[ebp - (0x[0-9a-f]+|\d+)\]', txt[n_]) and any(txt[n2].startswith('call 0x4054') for n2 in range(n_ + 1, min(n_ + 3, ret_at))):
+            if re.fullmatch(r'lea eax, \[ebp [-+] (0x[0-9a-f]+|\d+)\]', txt[n_]) and any(txt[n2].startswith('call 0x4054') for n2 in range(n_ + 1, min(n_ + 3, ret_at))):
                 fin_stmt_end = n_; break
         explicit = fin_stmt_end > fin_at + 6
         # epilogue after handler tail: pops (saved), pop ecx*, pop ebp, ret
@@ -127,6 +131,8 @@ class TryLifter(Lifter):
         self.nstack = N(epi[-1].split()[1]) // 4 if epi[-1] != 'ret' else 0
         self.stdcall = R in (4, 5)
         self.exit_addr = ins[fin_at][0]
+        # an Exit before the try jumps straight to the epilogue after the handler tail
+        self.exit_addrs = {ins[ret_at + 3][0]} if ret_at + 3 < len(ins) else set()
         self.end = ins[-1][0] + 1
         self.saved = saved
         self.plainfn = R in (8, 9)
@@ -147,6 +153,9 @@ class TryLifter(Lifter):
                 p = regs[mm[2]]
                 self.slots[N(mm[1])] = p
                 n += 1; continue
+            mm = re.fullmatch(r'mov eax, dword ptr \[ebp \+ (0x[0-9a-f]+|\d+)\]', t)
+            if mm and SPSTR and n + 1 < try_at and txt[n + 1] == 'call 0x4058b0' and N(mm[1]) in self.sclear:
+                p = self.val(f'dword ptr [ebp + {mm[1]}]', regs); p.string = True; p.valuestring = True; n += 2; continue
             mm = re.fullmatch(r'mov eax, dword ptr \[ebp - (0x[0-9a-f]+|\d+)\]', t)
             if mm and n + 1 < try_at and txt[n + 1] == 'call 0x4058b0' and N(mm[1]) in self.slots and self.slots[N(mm[1])].k == 'param':
                 p = self.slots[N(mm[1])]; p.string = True; p.valuestring = True; n += 2; continue
@@ -302,6 +311,7 @@ def emit(x, lifted):
     return gm.emit(x, (flat, calls, pending, saved), 0, structured=(body_tree, gb.cond_text), frame=fr)
 
 
+SPSTR = os.environ.get('SPSTR', '1') == '1'
 TRYTAIL = os.environ.get('TRYTAIL', '1') == '1'
 
 

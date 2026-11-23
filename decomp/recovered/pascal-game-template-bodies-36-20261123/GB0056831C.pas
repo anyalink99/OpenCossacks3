@@ -1,0 +1,96 @@
+unit GB0056831C;
+interface
+type
+TV0056831C = class;
+TW0056831C_1 = class;
+TV0056831C = class(TObject)
+  Pad0: array[0..31] of Byte;
+  F24: TW0056831C_1;
+  F28: Byte;
+  function dep_00425DDC: Integer;
+  function dep_00567E34(P0: Integer): Integer;
+  procedure sub_0056831C(A: Integer; B: Integer);
+end;
+TW0056831C_1 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15(const P0: AnsiString; P1: Integer); virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure dep_00426354;
+  procedure dep_00426410;
+end;
+function dep_00567B8C(P0: Integer): AnsiString;
+implementation
+function TV0056831C.dep_00425DDC: Integer;
+begin Result := 0; end;
+function TV0056831C.dep_00567E34(P0: Integer): Integer;
+begin Result := 0; end;
+procedure TW0056831C_1.V0;
+begin end;
+procedure TW0056831C_1.V1;
+begin end;
+procedure TW0056831C_1.V2;
+begin end;
+procedure TW0056831C_1.V3;
+begin end;
+procedure TW0056831C_1.V4;
+begin end;
+procedure TW0056831C_1.V5;
+begin end;
+procedure TW0056831C_1.V6;
+begin end;
+procedure TW0056831C_1.V7;
+begin end;
+procedure TW0056831C_1.V8;
+begin end;
+procedure TW0056831C_1.V9;
+begin end;
+procedure TW0056831C_1.V10;
+begin end;
+procedure TW0056831C_1.V11;
+begin end;
+procedure TW0056831C_1.V12;
+begin end;
+procedure TW0056831C_1.V13;
+begin end;
+procedure TW0056831C_1.V14;
+begin end;
+procedure TW0056831C_1.V15(const P0: AnsiString; P1: Integer);
+begin end;
+procedure TW0056831C_1.V16;
+begin end;
+procedure TW0056831C_1.V17;
+begin end;
+procedure TW0056831C_1.dep_00426354;
+begin end;
+procedure TW0056831C_1.dep_00426410;
+begin end;
+function dep_00567B8C(P0: Integer): AnsiString;
+begin Result := ''; end;
+procedure TV0056831C.sub_0056831C(A: Integer; B: Integer);
+var L0: Integer; I1: Integer;
+begin
+  F24.dep_00426354;
+  F24.V17;
+  L0 := dep_00425DDC;
+  for I1 := (L0 - 1) downto 0 do begin
+F24.V15(dep_00567B8C(dep_00567E34(I1)), I1);
+end;
+  F24.dep_00426410;
+  F28 := 0;
+end;
+end.

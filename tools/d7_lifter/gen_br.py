@@ -250,6 +250,19 @@ class Lifter(fpu.FPU):
         ins = self.ins
         t = lambda k: f'{ins[k][1]} {ins[k][2]}'.strip() if k < len(ins) else ''
         k = i
+        md = re.fullmatch(r'dec (ebx|esi|edi)', t(k))
+        if DOWNTO and md and t(k + 1) == f'cmp {md[1]}, 0' and t(k + 2).startswith('jl '):
+            # for I := X - 1 downto 0 do: the index is its own counter
+            r_ = md[1]; body_from = k + 3; loop_addr = ins[body_from][0]
+            j = next((q for q in range(body_from, stop) if t(q) == f'dec {r_}' and t(q + 1) == f'cmp {r_}, -1'
+                      and t(q + 2) == f'jne {hex(loop_addr)}'), None)
+            if j is not None and (ins[j + 3][0] if j + 3 < len(ins) else self.end) == N(t(k + 2).split()[1]):
+                v = regs.get(r_)
+                if v is None:
+                    raise Fail('loop bound')
+                self.consume(v)
+                ivar = E('local', f'I{len(self.locals)}'); self.locals.append(ivar); ivar.loopvar = True; ivar.downto = True
+                return ivar, E('bin', '-', v, E('imm', 1)), body_from, j, j + 3, r_, r_
         m = re.fullmatch(r'dec (ebx|esi|edi)', t(k))
         dec = bool(m)
         if dec:
@@ -287,6 +300,29 @@ class Lifter(fpu.FPU):
             if a == addr:
                 return n
         raise Fail('target not an instruction')
+
+    def try_except_at(self, i, stop):
+        """try BODY except EXC end: `xor eax,eax; push ebp; push H; push fs:[eax]; mov fs:[eax],esp;
+        BODY; xor eax,eax; pop edx; pop ecx; pop ecx; mov fs:[eax],edx; jmp AFTER;
+        H: jmp @HandleAnyException; EXC; call @DoneExcept; AFTER:`. Returns indexes or None."""
+        ins = self.ins
+        t = lambda k: f'{ins[k][1]} {ins[k][2]}'.strip() if k < len(ins) else ''
+        if t(i) != 'xor eax, eax' or t(i + 1) != 'push ebp' or not re.fullmatch(r'push 0x[0-9a-f]+', t(i + 2)) \
+                or t(i + 3) != 'push dword ptr fs:[eax]' or t(i + 4) != 'mov dword ptr fs:[eax], esp':
+            return None
+        h = N(t(i + 2).split()[1])
+        hi = next((q for q in range(i + 5, len(ins)) if ins[q][0] == h), None)
+        if hi is None or t(hi) != 'jmp 0x404a68':
+            return None
+        lv = hi - 6
+        if [t(q) for q in range(lv, lv + 5)] != ['xor eax, eax', 'pop edx', 'pop ecx', 'pop ecx', 'mov dword ptr fs:[eax], edx'] \
+                or not t(lv + 5).startswith('jmp 0x'):
+            raise Fail('try leave')
+        after = N(t(lv + 5).split()[1])
+        done = next((q for q in range(hi + 1, len(ins)) if t(q) == 'call 0x404dd0'), None)
+        if done is None or done + 1 >= len(ins) or ins[done + 1][0] != after or done + 1 > stop:
+            raise Fail('try except end')
+        return lv, hi, done, done + 1
 
     def seg_end(self, q, stop):
         """End of the straight-line code at q that only loads registers or calls: the operands of
@@ -391,6 +427,21 @@ class Lifter(fpu.FPU):
                 loaded = set()
                 i = nxt
                 continue
+            te = self.try_except_at(i, stop) if TRYEXC else None
+            if te:
+                body_to, h_at, done_at, after_at = te
+                saved_regs = {r: regs[r] for r in ('ebx', 'esi', 'edi') if r in regs}
+                outer_ends = getattr(self, '_ends', frozenset()); self._ends = frozenset()
+                tbody, r1 = self.block(i + 5, body_to, dict(regs), set())
+                ebody, r2 = self.block(h_at + 1, done_at, dict(saved_regs), set())
+                self._ends = outer_ends
+                for r in saved_regs:
+                    if r1.get(r) is not saved_regs[r] or r2.get(r) is not saved_regs[r]:
+                        raise Fail('callee-saved changed in try')
+                out.append(('try', tbody, ebody, 'except'))
+                regs = dict(saved_regs); loaded = set(); pushes = []
+                i = after_at
+                continue
             if mn == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ops) and getattr(self, 'loop_exit', None) == N(ops):
                 out.append(('break',)); i += 1
                 continue
@@ -422,7 +473,7 @@ class Lifter(fpu.FPU):
                     continue
                 if t <= addr:
                     raise Fail('backward')
-                if t == self.exit_addr or t >= self.end - 1 and t not in [a for a, _, _ in ins[:stop]]:
+                if t == self.exit_addr or t in getattr(self, 'exit_addrs', ()) or t >= self.end - 1 and t not in [a for a, _, _ in ins[:stop]]:
                     # if <cond> then Exit
                     out.append(('exit_if', cond))
                     i = after
@@ -511,6 +562,12 @@ class Lifter(fpu.FPU):
                 if ni is not None:
                     i = ni
                     continue
+            if mn == 'mov' and WORDARG and re.fullmatch(r'(ax|cx|dx), (0x[0-9a-f]+|\d+)', ops):
+                # a Word argument: mov dx, imm
+                r16, imm_ = [o.strip() for o in ops.split(',', 1)]
+                v = E('imm', N(imm_)); v.word = True
+                regs['e' + r16] = v; loaded.add('e' + r16)
+                continue
             if mn == 'mov':
                 dst, src = [o.strip() for o in ops.split(',', 1)]
                 if dst in REG32 or dst in LOW:
@@ -629,6 +686,11 @@ class Lifter(fpu.FPU):
                     cur = regs.get(r32)
                     if cur is None:
                         raise Fail('arith undefined')
+                    if STRADDR and mn == 'add' and rhs.k == 'imm' and 0 < rhs.a[0] < 0x10000 and r32 == 'eax'                             and any(ins[q][1] == 'call' and ins[q][2] in ('0x405454', '0x405400') for q in range(i, min(i + 3, stop))):
+                        # `add eax, N` before a string assign/clear: the address of the AnsiString field N
+                        cur.used_as_obj = True
+                        regs['eax'] = E('addr', E('field', cur, rhs.a[0], 4)); loaded.add('eax')
+                        continue
                     if cur.k in ('self',) or cur.used_as_obj:
                         raise Fail('pointer arithmetic')
                     self.consume(cur)
@@ -685,6 +747,10 @@ class Lifter(fpu.FPU):
                 regs[dst] = E('addr', self.slots[off])
                 if dst in ('eax', 'edx', 'ecx'):
                     loaded.add(dst)
+                continue
+            if mn == 'lea' and re.fullmatch(r'e[a-d]x, \[ebp \+ (0x[0-9a-f]+|\d+)\]', ops) and getattr(self, 'frame', False):
+                dst_, src_ = [o.strip() for o in ops.split(',', 1)]
+                regs[dst_] = E('addr', self.val('dword ptr ' + src_, regs)); loaded.add(dst_)
                 continue
             if mn == 'lea':
                 dst, src = [o.strip() for o in ops.split(',', 1)]
@@ -743,15 +809,30 @@ class Lifter(fpu.FPU):
                     out.append(('store', f, v))
                     regs = {k2: v2 for k2, v2 in regs.items() if k2 not in ('eax', 'ecx', 'edx')}; loaded = set()
                     continue
+                if t == 0x404574 and FREE and regs.get('eax') is not None and 'eax' in loaded:
+                    # TObject.Free
+                    obj = regs['eax']; obj.used_as_obj = True; self.consume(obj)
+                    self.calls.append(dict(kind='free', target=t, obj=obj, args=[]))
+                    ci = len(self.calls) - 1; out.append(('call', ci)); self.pending.append(ci)
+                    regs = {k2: v for k2, v in regs.items() if k2 not in ('eax', 'ecx', 'edx')}; loaded = set(); pushes = []
+                    continue
                 if t in (0x404574, 0x40493c, 0x404954, 0x4048ec, 0x404944):
                     raise Fail('runtime call')
                 nreg = callee.regargs(t) if CALLEE else 3
-                if nreg == 0 and not (pushes and not loaded):
-                    # the callee reads no register argument: whatever eax/edx/ecx hold is left over
-                    args = list(reversed(pushes))
+                # a method whose Self is unused still gets Self loaded by the caller: only a value that
+                # the caller did not load for this call is left over
+                if nreg == 0 and 'eax' not in loaded and not (pushes and not loaded):
+                    # the callee reads no register argument: whatever eax/edx/ecx hold is left over;
+                    # pushes are its arguments only if it pops them (ret N)
+                    sb = callee.stack_bytes(t) if CALLEE else None
+                    args = list(reversed(pushes)) if sb != 0 else []
+                    if sb is not None and sb != 4 * len(args):
+                        raise Fail('stack argument count')
                     for a in args:
                         self.consume(a)
                     self.calls.append(dict(kind='stdcall' if args else 'plain0', target=t, obj=None, args=args))
+                    if not args and pushes:
+                        keep_pushes = pushes  # pushed for a later call
                 elif pushes and not loaded:
                     args = list(reversed(pushes))
                     for a in args:
@@ -766,7 +847,7 @@ class Lifter(fpu.FPU):
                     obj = regs.get('eax')
                     if obj is None:
                         raise Fail('no eax')
-                    args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None][:max(0, nreg - 1)]
+                    args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None]
                     keep_pushes = None
                     if DEFER and pushes and len(args) >= 1 and args[-1].k == 'addr' and args[-1].a[0].k == 'local' and getattr(args[-1].a[0], 'string', False):
                         keep_pushes, pushes = pushes, []
@@ -815,6 +896,11 @@ def _bytefield(v):
 RETTEMPS = __import__('os').environ.get('RETTEMPS', '1') == '1'
 ESPLOC = __import__('os').environ.get('ESPLOC', '1') == '1'
 INLINE_EPI = __import__('os').environ.get('INLINE_EPI', '1') == '1'
+WORDARG = __import__('os').environ.get('WORDARG', '1') == '1'
+FREE = __import__('os').environ.get('FREE', '1') == '1'
+TRYEXC = __import__('os').environ.get('TRYEXC', '1') == '1'
+STRADDR = __import__('os').environ.get('STRADDR', '1') == '1'
+DOWNTO = __import__('os').environ.get('DOWNTO', '1') == '1'
 ORCOND = __import__('os').environ.get('ORCOND', '1') == '1'
 THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
@@ -1108,6 +1194,8 @@ def emit(x, lifted):
                     walk(s[3])
             elif s[0] == 'for':
                 walk(s[3])
+            elif s[0] == 'try':
+                walk(s[1]); walk(s[2])
             elif s[0] not in ('exit_if', 'break', 'exit'):
                 flat.append(s)
     walk(body_tree)

@@ -40,7 +40,7 @@ def main():
                 (work / f'{k}-{pre}{r}.json').write_bytes((work / f'{k}-{tmp.name}').read_bytes())
         for x in res:
             if x['ok'] and x['key'] not in win:
-                win[x['key']] = by[x['key']]; n += 1
+                win[x['key']] = dict(by[x['key']], **({'profile': x['profile']} if x.get('profile') else {})); n += 1
         W.write_text(json.dumps(win))
         print(r, 'tried', len(items), 'new', n, 'total', len(win), sum(g['size'] for g in win.values()), flush=True)
 
