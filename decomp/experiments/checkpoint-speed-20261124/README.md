@@ -91,3 +91,39 @@ With a prepared HEAD laid out like the validator's (`e0103c33`), the checkpoint 
 - preflight 34 s, then the EXE 247 s (all cache hits) in parallel with the tooling tests 215 s;
 - ledger 10 s, map 80 s (with the prepared inventory), final audit 23 s;
 - about 75 s of worktree, setup and receipt outside the timed phases.
+
+### Later measurements (2026-11-24)
+
+| Run | Checkpoint | EXE | Map | Note |
+| --- | ---: | ---: | ---: | --- |
+| baseline publication | 15m20s | 420 s | 165 s | nine new rounds |
+| prepared HEAD (`e0103c33`) | 7m55s | 247 s | 80 s | all cache hits |
+| + batched Git reads, snapshot cache, scandir walks (`1ab43c94`) | **5m40s** | 247 s | **3.3 s** | all cache hits |
+| + test lanes (`1a98ee50`) | 7m42s | 310 s | 4.5 s | lanes compete with the build for CPU |
+
+**Map build (`map_speed.py`).** The daily history read every manifest part of the HEAD snapshot
+with its own `git show`: about 1,900 processes. One `git cat-file --batch` process answers them
+with the same blob bytes, which took the map build from 118 s to 15 s. The HEAD snapshot is then
+cached under the commit hash and the collector code (line endings normalized), and the prepare step
+fills it, so the checkpoint's map stage takes 3–4 s. Cold and warm outputs (summary, ranges, map,
+API table, daily CSV, chart) are byte-identical.
+
+**Input walks (`build_speed.py`).** `os.scandir` walks plus a per-process memo keyed by size,
+mtime and ctime are 50 times faster on a repeated walk of the 12,110-file recovered tree
+(1.13 s → 0.02 s), with identical results. The build did not get faster: 247 s with all cache hits
+either way. The time is elsewhere: about 45 s unattributed, the carrier loop, and the compiler
+inventory. A profile of the build itself is the next step. The MAP index missed every entry on
+every run, so it is off.
+
+**Test lanes.** Running the two long suites in parallel made the checkpoint slower: the build is
+CPU-bound and already runs alongside the tests. They are off (`CHECKPOINT_LANES=1` turns them on).
+
+**Timeline (`.local/checkpoint-timeline/*.jsonl`).** Every subprocess of the parent and of the
+validator child, one file per process. Environment variables are not used: the cache keys hash the
+whole environment, and a timeline variable once turned every compile into a miss. The formerly
+untimed ~75 s:
+- `git worktree add` of the validator worktree, 19.5 s;
+- setup, 5.5 s;
+- two fetches, 4 s;
+- about 17 s in the child after its last timed phase (receipt and archive).
+

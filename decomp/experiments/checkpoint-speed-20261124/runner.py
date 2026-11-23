@@ -86,7 +86,7 @@ subprocess.run = timed_run
 import atexit
 atexit.register(lambda: mark('process_exit'))
 
-# --- test lanes: two long suites with their own log names run on their own threads ---------------
+# --- test lanes (off by default: measured slower, they compete with the EXE build for CPU) -------
 # The route runs its late suites one after another on one thread. These two (about 65 s each) start
 # with the late batch on their own threads; when the sequential lane reaches them it waits for and
 # returns their result (same command, log file, timings span and return value or exception).
@@ -132,7 +132,7 @@ def command(args, root, log, timings, phase):
     args = list(args)
     start = time.time()
     try:
-        lane = lane_command(args, root, log, timings, phase) if os.environ.get('CHECKPOINT_LANES', '1') == '1' else None
+        lane = lane_command(args, root, log, timings, phase) if os.environ.get('CHECKPOINT_LANES', '0') == '1' else None
         if lane is not None:
             return lane.result()
         return _command(args, root, log, timings, phase)
