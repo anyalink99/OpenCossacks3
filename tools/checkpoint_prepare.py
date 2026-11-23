@@ -16,7 +16,8 @@ Gates (seconds, no build) catch what refused earlier checkpoints:
 - free disk space.
 
 Warm-up (skipped with --gates-only): a detached worktree at HEAD under
-.local/checkpoint-prepare/HEAD (exact blobs, no CRLF conversion), the validator's setup, the route's
+.local/checkpoint-prepare/HEAD laid out like the validator's (ordinary checkout, IDR map as its exact
+blob), the validator's setup, the route's
 canonical baseline (fills the authenticated cache for the admitted task cohort), and the physical
 inventory that the checkpoint-speed runner passes to the coverage map when its input hashes match. The worktree is removed afterwards; the cache and the inventory stay. Nothing here
 certifies the checkpoint: the guarded run still builds, compares and checks everything itself.
@@ -37,6 +38,7 @@ GENERATED = {
     'decomp/experiments/semantic-coverage-map/preview.svg',
 }
 GENERATED_PREFIXES = ('decomp/recovered/project-manifest/',)
+EXACT_BLOBS = ('derived/cossacks_idr.map',)
 # Profiles replayed through the switch-installer chain (d7_switch_install and the d7_except*/ctor
 # installers rebound onto it): it accepts their receipts only from a layer of that profile alone.
 DEDICATED_MODULES = ('d7_switch_link', 'd7_except_link', 'd7_except_link_v2', 'd7_except_link_v3',
@@ -116,8 +118,12 @@ def warm(head, cache, workers):
     if tree.exists():
         subprocess.run(['git', 'worktree', 'remove', '--force', str(tree)], cwd=ROOT)
     work.mkdir(parents=True, exist_ok=True)
-    # exact blobs, as in the validator's worktree (a CRLF checkout changes recorded input hashes)
-    git('-c', 'core.autocrlf=false', 'worktree', 'add', '--detach', str(tree), head)
+    # The validator's worktree: an ordinary checkout (the build depends on it), except files the
+    # route rewrites from their exact blob; the IDR map is one, and the physical inventory hashes it.
+    git('worktree', 'add', '--detach', str(tree), head)
+    for name in EXACT_BLOBS:
+        (tree / name).write_bytes(subprocess.run(['git', 'cat-file', 'blob', f'{head}:{name}'], cwd=ROOT,
+                                                 capture_output=True, check=True).stdout)
     try:
         run = lambda args, log: subprocess.run(args, cwd=tree, stdout=open(work / log, 'w'), stderr=subprocess.STDOUT, check=True)
         run([sys.executable, str(ROOT / 'tools/recovery.py'), '--repo', str(tree), 'setup', '--skip-venv'], 'setup.log')
