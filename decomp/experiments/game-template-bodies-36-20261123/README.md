@@ -1,6 +1,6 @@
 # Loops, try shapes, multi-chunk and out-of-index routines, round 36
 
-362 game routines (29,225 bytes), found by two discovery passes of the extended lifters on
+347 game routines (27,714 bytes), found by two discovery passes of the extended lifters on
 2026-11-23 over three pools: unaccepted single-chunk routines of the frozen index, multi-chunk
 index entries (`pool.py --multi`), and VMT-slot candidates outside the fixed index from the working
 index (`native_index_v2.json`, `conditional_vmt_cfg_candidate` / `proposed_vmt_cfg_owner`). The
@@ -9,12 +9,14 @@ lifters are `tools/d7_lifter`; their copies here are the frozen generator inputs
 - `for I := X - 1 downto 0` loops; methods whose Self is unused keep Self loaded by the caller;
   pushes count as stack arguments only when the callee pops them (`ret N`).
 - `try` shapes: AnsiString field addresses by `add eax, N`, by-value AnsiString stack parameters,
-  `TObject.Free`, Word immediates, `try ... except ... end`.
+  `TObject.Free`, Word immediates. Routines with `try ... except ... end` proved in the same
+  passes are credited in their own layer as [round 38](../game-template-bodies-38-20261123/README.md):
+  the production builder replays exception receipts only from a dedicated layer.
 - Multi-chunk routines: an index entry whose chunks are separated by exception handlers the index
   left out is taken from its first to its last chunk.
 - Out-of-index routines entered from a validated VMT slot with a closed CFG.
 
-`build.py` is round 35's plus two rules:
+`build.py` is round 35's plus two rules (the second is used by round 38):
 - `handler_gaps`: a row may span several chunks of its index entry only when every gap decodes to
   exactly `jmp @HandleFinally; jmp <inside the row>` and belongs to no other index entry.
 - `try`/`except` rows (selection `profile`) are proved and replayed by the accepted

@@ -213,10 +213,12 @@ lifter does not yet produce (`with`, `Include`, repeated expressions instead of 
   CFG; a proved body establishes the extent up to its terminal `ret`.
 - **Result.** Two passes (27.5 and 6 minutes) proved 362 bodies (29,225 bytes): 45 branch, 27 `try`,
   14 frame, 54 multi-chunk (39 finally, 15 except) and 225 out-of-index VMT routines (17,274 bytes
-  outside the index). All were credited as
-  [round 36](../../decomp/experiments/game-template-bodies-36-20261123/README.md); package later
-  winners from base round 36. The `try`/`except` rows are replayed by `d7_except_install` in the
-  production builder; that path runs at the next full checkpoint.
+  outside the index). 347 were credited as
+  [round 36](../../decomp/experiments/game-template-bodies-36-20261123/README.md) and the 15
+  `try`/`except` rows as [round 38](../../decomp/experiments/game-template-bodies-38-20261123/README.md):
+  the production builder replays exception receipts (`d7_except_install`) only from a layer of
+  exception rows alone, so `finalize` such rows as their own round. Package later winners from
+  base round 36.
 - **Deferred out-of-index routines.** A third pass over the working index's deferred candidates
   that IDR names as game routines (1,229 routines, 107,538 bytes) proved 159 bodies (6,697 bytes),
   credited as [round 37](../../decomp/experiments/game-template-bodies-37-20261123/README.md). Its
