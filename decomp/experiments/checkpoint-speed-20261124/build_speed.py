@@ -33,13 +33,42 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 EXP = ROOT / 'decomp/experiments'
 PROFILE = EXP / 'recovery-iteration-126/profile_baseline.py'
-VERSION = 'checkpoint-speed-build-v1'
+VERSION = 'checkpoint-speed-build-v2'
 STATS = dict(memo_hits=0, memo_misses=0, map_hits=0, map_misses=0, prefetched=0, prefetch_failed=0)
 
 
-def identity(path):
-    st = os.stat(path)
+REPARSE = 0x400  # FILE_ATTRIBUTE_REPARSE_POINT: symlinks and junctions
+
+
+def identity(path, st=None):
+    st = os.stat(path) if st is None else st
     return (st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_ino)
+
+
+def linked(entry):
+    if entry.is_symlink():
+        return True
+    st = entry.stat(follow_symlinks=False)
+    return bool(getattr(st, 'st_file_attributes', 0) & REPARSE)
+
+
+def scan(folder, ignore, unsupported, dir_message='Linked input directory', file_message='Symlink input: '):
+    """os.walk order and checks with os.scandir: entry attributes come with the listing on Windows,
+    so each file costs no extra system call. Yields (path, stat) for files."""
+    with os.scandir(folder) as it:
+        entries = sorted(it, key=lambda e: e.name)
+    dirs = [e for e in entries if e.is_dir(follow_symlinks=False) and e.name not in ignore]
+    for e in dirs:
+        if linked(e):
+            raise unsupported(dir_message)
+    for e in entries:
+        if e.is_dir(follow_symlinks=False):
+            continue
+        if linked(e):
+            raise unsupported(file_message + str(Path(folder) / e.name))
+        yield Path(e.path), e.stat(follow_symlinks=False)
+    for e in dirs:
+        yield from scan(e.path, ignore, unsupported, dir_message, file_message)
 
 
 class ContentMemo:
@@ -48,9 +77,9 @@ class ContentMemo:
         self.entries = {}
         self.lock = threading.Lock()
 
-    def digest(self, path, sha):
+    def digest(self, path, sha, st=None):
         key = str(path)
-        ident = identity(path)
+        ident = identity(path, st)
         with self.lock:
             hit = self.entries.get(key)
         if hit is not None and hit[0] == ident:
@@ -78,16 +107,8 @@ def patch_files(inputs):
         result = {}
         if not root.is_dir():
             raise inputs.Unsupported('Missing input directory: ' + str(root))
-        for base, dirs, names in _os.walk(root, followlinks=False):
-            if any((Path(base) / d).is_symlink() or (Path(base) / d).resolve() != (Path(base) / d).absolute()
-                   for d in dirs if d not in ignore):
-                raise inputs.Unsupported('Linked input directory')
-            dirs[:] = sorted(d for d in dirs if d not in ignore)
-            for name in sorted(names):
-                path = Path(base) / name
-                if path.is_symlink():
-                    raise inputs.Unsupported('Symlink input: ' + str(path))
-                result[path.relative_to(root).as_posix()] = MEMO.digest(path, inputs.SHA)[0]
+        for path, st in scan(root, set(ignore), inputs.Unsupported):
+            result[path.relative_to(root).as_posix()] = MEMO.digest(path, inputs.SHA, st)[0]
         return result
     files.checkpoint_speed = VERSION
     files.original = original
@@ -106,18 +127,8 @@ def patch_source_reads():
         folder = folder.resolve()
         if not folder.is_dir():
             raise self.inputs.Unsupported('Missing input directory: ' + str(folder))
-        for base, dirs, files in os.walk(folder, followlinks=False):
-            parent = Path(base)
-            dirs[:] = sorted(d for d in dirs if d not in input_reads.IGNORED)
-            for name in dirs:
-                path = parent / name
-                if path.is_symlink() or path.resolve() != path.absolute():
-                    raise self.inputs.Unsupported('Linked input directory')
-            for name in sorted(files):
-                path = parent / name
-                if path.is_symlink():
-                    raise self.inputs.Unsupported('Symlink input: ' + str(path))
-                yield path.relative_to(folder), path
+        for path, st in scan(folder, input_reads.IGNORED, self.inputs.Unsupported):
+            yield path, st
 
     def call(self, project, settings):
         resolve = self.inputs.resolve
@@ -133,8 +144,8 @@ def patch_source_reads():
             visited.add(folder)
             if not folder.is_relative_to(project):
                 raise self.inputs.Unsupported('External compiler source root')
-            for rel, path in walk(self, folder):
-                digest, raw = MEMO.digest(path, self.inputs.SHA)
+            for path, st in walk(self, folder):
+                digest, raw = MEMO.digest(path, self.inputs.SHA, st)
                 source[path.relative_to(project).as_posix()] = digest
                 suffix = path.suffix.lower()
                 if suffix == '.pas':

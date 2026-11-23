@@ -50,13 +50,105 @@ def prepared_physical(root):
 
 original_command = process.command
 
+# --- timeline: every subprocess.run of the parent and the validator child, with durations -------
+import os
+import time
+import threading
+import concurrent.futures
+
+TIMELINE = os.environ.setdefault('CHECKPOINT_TIMELINE', str(
+    common_root(ROOT) / '.local/checkpoint-timeline' / (time.strftime('%Y%m%d-%H%M%S-') + str(os.getpid()) + '.jsonl')))
+Path(TIMELINE).parent.mkdir(parents=True, exist_ok=True)
+_timeline_lock = threading.Lock()
+
+
+def mark(event, **fields):
+    row = dict(t=time.time(), pid=os.getpid(), event=event, **fields)
+    with _timeline_lock, open(TIMELINE, 'a', encoding='utf-8') as out:
+        out.write(json.dumps(row) + chr(10))
+
+
+mark('process_start', argv=sys.argv[1:4], cwd=str(Path.cwd()))
+_run = subprocess.run
+
+
+def timed_run(args, *a, **k):
+    head = [str(x) for x in (args if isinstance(args, (list, tuple)) else [args])]
+    label = ' '.join(Path(x).name if i == 0 else x for i, x in enumerate(head[:4]))[:160]
+    start = time.time()
+    try:
+        return _run(args, *a, **k)
+    finally:
+        mark('run', label=label, seconds=round(time.time() - start, 3))
+
+
+subprocess.run = timed_run
+import atexit
+atexit.register(lambda: mark('process_exit'))
+
+# --- test lanes: two long suites with their own log names run on their own threads ---------------
+# The route runs its late suites one after another on one thread. These two (about 65 s each) start
+# with the late batch on their own threads; when the sequential lane reaches them it waits for and
+# returns their result (same command, log file, timings span and return value or exception).
+# Suites sharing a log name (two test_transition.py) stay in the lane.
+HEAVY = ('tools/test_diagnostics_workflow.py', 'tools/test_recovery_coordination.py')
+_lanes = {}
+_lanes_lock = threading.Lock()
+
+
+def _early():
+    for module in list(sys.modules.values()):
+        f = (getattr(module, '__file__', '') or '').replace(chr(92), '/')
+        if f.endswith('recovery-iteration-126/runner.py') and hasattr(module, 'EARLY'):
+            return set(module.EARLY)
+    return None
+
+
+def lane_command(args, root, log, timings, phase):
+    script = str(args[-1]).replace(chr(92), '/')
+    early = _early()
+    if phase != 'tooling_test' or early is None or script in early:
+        return None
+    with _lanes_lock:
+        if not _lanes:
+            pool = concurrent.futures.ThreadPoolExecutor(max_workers=len(HEAVY))
+            _lanes['pool'] = pool
+            for heavy in HEAVY:
+                heavy_args = [*args[:-1], heavy]
+                _lanes[heavy] = pool.submit(original_command, heavy_args, root, Path(log).with_name(Path(heavy).stem + '.log'),
+                                            timings, phase)
+        return _lanes.get(script)
+
 
 def command(args, root, log, timings, phase):
     args = list(args)
-    if phase == 'coverage_map_build' and '--physical' not in args:
-        physical = prepared_physical(root)
-        if physical is not None:
-            args += ['--physical', str(physical)]
+    start = time.time()
+    try:
+        lane = lane_command(args, root, log, timings, phase) if os.environ.get('CHECKPOINT_LANES', '1') == '1' else None
+        if lane is not None:
+            return lane.result()
+        return _command(args, root, log, timings, phase)
+    finally:
+        mark('phase', phase=phase, label=Path(str(args[-1])).name if phase == 'tooling_test' else phase,
+             seconds=round(time.time() - start, 3))
+
+
+BUILD_SPEED = HERE / 'build_speed.py'
+MAP_SPEED = HERE / 'map_speed.py'
+PROFILE = 'decomp/experiments/recovery-iteration-126/profile_baseline.py'
+
+
+def _command(args, root, log, timings, phase):
+    if (phase == 'canonical_whole_exe' and os.environ.get('CHECKPOINT_FAST_BUILD', '1') == '1' and len(args) > 1
+            and Path(str(args[1])).as_posix().endswith(PROFILE)):
+        args[1] = str(BUILD_SPEED)  # same profile_baseline.py, with cheaper input walks (build_speed.py)
+    elif phase == 'coverage_map_build':
+        if os.environ.get('CHECKPOINT_FAST_MAP', '1') == '1' and len(args) > 1 and Path(str(args[1])).name == 'build.py':
+            args[1] = str(MAP_SPEED)  # same build.py, Git blob reads batched (map_speed.py)
+        if '--physical' not in args:
+            physical = prepared_physical(root)
+            if physical is not None:
+                args += ['--physical', str(physical)]
     return original_command(args, root, log, timings, phase)
 
 
