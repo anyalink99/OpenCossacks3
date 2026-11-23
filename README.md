@@ -17,7 +17,7 @@ ASM и бинарные остатки. `decomp/recovered/` — основной
 
 [Карта покрытия EXE](decomp/experiments/semantic-coverage-map/index.html)
 
-[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg)](decomp/experiments/semantic-coverage-map/index.html)
+[![Карта покрытия EXE по категориям. Затемнение показывает восстановленные байты.](decomp/experiments/semantic-coverage-map/preview.svg)](decomp/experiments/semantic-coverage-map/README.md)
 
 ### Этапы к цели
 

@@ -65,7 +65,7 @@ def preview(report):
         return f'{100 * part / report["file"]:.2f}'.replace('.', ',') + '%'
 
     rect(svg, 0, 0, 960, 446, '#ffffff')
-    label(svg, 14, 27, 'Карта покрытия EXE', 22, '#17202a', **{'font-weight': 'bold'})
+    label(svg, 14, 27, 'Восстановление исходников Cossacks 3 · карта покрытия EXE', 22, '#17202a', **{'font-weight': 'bold'})
     label(svg, 946, 27, 'Восстановлено ' + percent(report['source']), 17, '#26384a',
           **{'text-anchor': 'end'})
     label(svg, 14, 53, legend, 16, '#334155')
