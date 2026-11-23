@@ -20,9 +20,9 @@ refused earlier attempts:
 - worker markers without a worktree;
 - free disk space.
 
-Then, in a worktree at the exact HEAD laid out like the validator's, it runs. That layout is an
-ordinary checkout, with `derived/cossacks_idr.map` as its exact blob. An all-LF checkout breaks a
-SynEdit MAP binding, and a CRLF map changes the inventory's input hash. It runs the route's canonical baseline and builds the physical
+Then it prepares a worktree at the exact HEAD, laid out like the validator's: an ordinary checkout,
+with `derived/cossacks_idr.map` as its exact blob. An all-LF checkout breaks a SynEdit MAP binding,
+and a CRLF map changes the inventory's input hash. In that worktree it runs the route's canonical baseline and builds the physical
 inventory. Nothing it does counts as a check.
 
 **Runner (`runner.py`).** The run-20261123b route. The map stage gets `--physical` only when the
