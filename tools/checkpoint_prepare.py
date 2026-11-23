@@ -112,7 +112,7 @@ def marker_gate(fix):
     return stale
 
 
-def warm(head, cache, workers):
+def warm(head, cache, workers, fast=False):
     work = ROOT / '.local/checkpoint-prepare' / head
     tree = work / 'wt'
     if tree.exists():
@@ -127,7 +127,8 @@ def warm(head, cache, workers):
     try:
         run = lambda args, log: subprocess.run(args, cwd=tree, stdout=open(work / log, 'w'), stderr=subprocess.STDOUT, check=True)
         run([sys.executable, str(ROOT / 'tools/recovery.py'), '--repo', str(tree), 'setup', '--skip-venv'], 'setup.log')
-        run([sys.executable, 'decomp/experiments/recovery-iteration-126/profile_baseline.py', '--cache', str(Path(cache).resolve()),
+        script = 'checkpoint-speed-20261124/build_speed.py' if fast else 'recovery-iteration-126/profile_baseline.py'
+        run([sys.executable, 'decomp/experiments/' + script, '--cache', str(Path(cache).resolve()),
              '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
         physical = work / 'physical'
         shutil.rmtree(physical, ignore_errors=True)
@@ -146,6 +147,7 @@ def main():
     ap.add_argument('--refresh-inventory', action='store_true')
     ap.add_argument('--fix-markers', action='store_true')
     ap.add_argument('--gates-only', action='store_true')
+    ap.add_argument('--fast-build', action='store_true', help='warm through checkpoint-speed-20261124/build_speed.py')
     ap.add_argument('--min-free-gb', type=float, default=20)
     a = ap.parse_args()
     failures = []
@@ -175,7 +177,7 @@ def main():
     if a.gates_only:
         return 0
     head = git('rev-parse', 'HEAD').strip()
-    work = warm(head, a.cache, a.workers)
+    work = warm(head, a.cache, a.workers, a.fast_build)
     print('warmed', head, '->', work)
     return 0
 
