@@ -53,6 +53,27 @@
       "observation": "The TX64 setter ABI correction gave the right length (368), while the pointer/counter allocation still differed.",
       "inspect": "Inspect the live pointer and counter at the first differing block. Resume the draft only with a new concrete fact.",
       "evidence": "decomp/experiments/tx64-resolver-20261117/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "field re-read",
+      "observation": "The original compares a field in memory (cmp dword ptr [reg+N],0) and loads it again for the call; every Pointer or class field form compiled to one load reused from a register. The fields are AnsiString: Delphi 7 never caches managed fields in registers, so FS <> '' reproduces the code. Confirmed for all 17 XGui offsets by the TXBaseControl init table.",
+      "inspect": "Read the receiver class's VMT init table (vmtInitTable) for managed fields at the offset before trying source variants; use AnsiString for string entries.",
+      "evidence": "decomp/experiments/game-template-bodies-5-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "saved registers",
+      "observation": "A method that keeps Self and its argument in ebx/esi around a single static call only reproduces when it returns a class type through a cast: Result := TObject(M(B)). Procedures and plain Pointer results compile to a direct tail call.",
+      "inspect": "If the native saves Self/arguments that are used once, try a class-typed result with an explicit cast of a Pointer-returning callee.",
+      "evidence": "decomp/experiments/game-template-bodies-2-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "stack argument form",
+      "observation": "Single arguments are pushed straight from memory (push dword ptr [ebp+8]) and use stack slots even in register calling convention; a Pointer argument goes through eax first. A ret N with eax unused usually means Single parameters, not stdcall.",
+      "inspect": "Match push [ebp+N] against Single parameters and mov eax,[ebp+N]; push eax against Pointer/Integer stdcall parameters.",
+      "evidence": "decomp/experiments/game-template-bodies-3-20261123/README.md"
     }
   ]
 }
