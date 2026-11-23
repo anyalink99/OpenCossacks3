@@ -109,6 +109,41 @@
       "observation": "zlib 1.0.4 objects in Delphi 7 (OMF vendor comment: Borland C++ 5.0) recompiled with BCC32 5.6 at -3 -a4 -pr -O -r- -k-: adler32 is exact, inffast has the same size (1,174 B), infcodes and infblock are within 3-14 bytes. The remaining differences are instruction scheduling only (independent loads swapped), which no source change controls. BCC 5.6 with the JPEG profile (-O2) is much further off.",
       "inspect": "Do not search source variants for zlib with BCC 5.5/5.6; obtain Borland C++ 5.0 first.",
       "evidence": "decomp/experiments/zlib-104-bcc56-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "Pointer casts in object comparisons",
+      "observation": "`Pointer(A) = Pointer(T)` makes Delphi 7 copy both operands into fresh registers (mov edx, eax; mov edi, esi; cmp edx, edi) and can cost a callee-saved register. Comparing two class-typed values without a cast, or through TObject(...) casts, compiles to a single cmp. For `=`/`<>` between two register values Delphi puts the right operand first in the cmp.",
+      "inspect": "Give both operands class types (merge their class views) and compare them without Pointer casts; mirror the lifted operands.",
+      "evidence": "decomp/experiments/game-template-bodies-21-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "string temporaries of nested calls",
+      "observation": "A string slot written once by a call result and read once is a compiler temporary of a nested call such as F(G(a), G(b)), not a source variable. The stack argument of a call is evaluated before its register arguments, so a value pushed before an intervening string-result call belongs to the later call.",
+      "inspect": "Inline single-use string slots back into the calling expression; keep pushes for the call after a string-result call.",
+      "evidence": "decomp/experiments/game-template-bodies-25-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "object local cleared before try",
+      "observation": "In a try/finally routine, `xor eax, eax; mov [ebp-4], eax` before the try entry clears an object local that the finally part frees (L := nil; try ... finally L.Free end) and is a source statement, unlike the automatic clearing of string locals. eax is zero after the try entry, so the first call in the block takes no Self unless the body loads one.",
+      "inspect": "Emit L := nil before try for non-string slots and treat eax as undefined at the start of the try body.",
+      "evidence": "decomp/experiments/game-template-bodies-26-20261123/README.md"
+    },
+    {
+      "reason": "non_address_bytes_differ",
+      "difference": "Boolean field size in class views",
+      "observation": "Field offsets of a reconstructed class view drift by three bytes after a Boolean field when padding counts Boolean as four bytes; Delphi 7 stores Boolean in one byte.",
+      "inspect": "Size Boolean, Byte and Char fields as one byte when computing padding between known offsets.",
+      "evidence": "decomp/experiments/game-template-bodies-24-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "Single stack parameter declared Integer",
+      "observation": "A stack parameter forwarded unchanged as a Single argument was a Single parameter: declared Integer, Delphi converts it with fild before pushing; the native code pushes it as is.",
+      "inspect": "Type a stack parameter Single when it is passed on in a Single argument position.",
+      "evidence": "decomp/experiments/game-template-bodies-27-20261123/README.md"
     }
   ]
 }
