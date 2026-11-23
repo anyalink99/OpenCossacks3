@@ -1,0 +1,56 @@
+unit GB008D20BC;
+interface
+type
+TV008D20BC = class;
+TV008D20BC = class(TObject) Pad0: array[0..67] of Byte; F48: Integer; procedure V0; virtual; procedure V1; virtual; procedure V2; virtual; procedure V3; virtual; procedure V4; virtual; procedure V5; virtual; procedure V6; virtual; procedure V7; virtual; procedure V8; virtual; procedure V9; virtual; procedure V10; virtual; procedure V11; virtual; procedure V12; virtual; procedure V13; virtual; procedure V14; virtual; procedure V15; virtual; procedure V16; virtual; procedure V17; virtual; procedure V18; virtual; procedure V19; virtual; procedure V20; virtual; procedure V21; virtual; procedure sub_008D20BC; end;
+procedure dep_00405B48(var P0);
+implementation
+procedure TV008D20BC.V0;
+begin end;
+procedure TV008D20BC.V1;
+begin end;
+procedure TV008D20BC.V2;
+begin end;
+procedure TV008D20BC.V3;
+begin end;
+procedure TV008D20BC.V4;
+begin end;
+procedure TV008D20BC.V5;
+begin end;
+procedure TV008D20BC.V6;
+begin end;
+procedure TV008D20BC.V7;
+begin end;
+procedure TV008D20BC.V8;
+begin end;
+procedure TV008D20BC.V9;
+begin end;
+procedure TV008D20BC.V10;
+begin end;
+procedure TV008D20BC.V11;
+begin end;
+procedure TV008D20BC.V12;
+begin end;
+procedure TV008D20BC.V13;
+begin end;
+procedure TV008D20BC.V14;
+begin end;
+procedure TV008D20BC.V15;
+begin end;
+procedure TV008D20BC.V16;
+begin end;
+procedure TV008D20BC.V17;
+begin end;
+procedure TV008D20BC.V18;
+begin end;
+procedure TV008D20BC.V19;
+begin end;
+procedure TV008D20BC.V20;
+begin end;
+procedure TV008D20BC.V21;
+begin end;
+procedure dep_00405B48(var P0);
+begin end;
+procedure TV008D20BC.sub_008D20BC;
+begin V21; dep_00405B48(F48); end;
+end.
