@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "source_credit": 0,
+ "census": {
+  "cells": 520,
+  "cell_loads": 2290,
+  "cell_calls": 850,
+  "index_routines": 1005,
+  "index_routine_bytes": 461855
+ },
+ "compile": {
+  "default": {
+   "CallOther": "push 2 ; push 1 ; push eax ; push eax ; mov eax, dword ptr [A] ; mov eax, dword ptr [eax] ; call eax ; add esp, 0x10 ; ret",
+   "ReadInt": "mov eax, dword ptr [A] ; mov eax, dword ptr [eax] ; ret"
+  },
+  "-$G-": {
+   "CallOther": "push 2 ; push 1 ; push eax ; push eax ; call dword ptr [A] ; add esp, 0x10 ; ret",
+   "ReadInt": "mov eax, dword ptr [A] ; ret"
+  },
+  "-$G- with {$G+} in User": {
+   "CallOther": "push 2 ; push 1 ; push eax ; push eax ; mov eax, dword ptr [A] ; mov eax, dword ptr [eax] ; call eax ; add esp, 0x10 ; ret",
+   "ReadInt": "mov eax, dword ptr [A] ; mov eax, dword ptr [eax] ; ret"
+  }
+ }
+}

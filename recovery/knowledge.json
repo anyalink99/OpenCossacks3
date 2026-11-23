@@ -144,6 +144,13 @@
       "observation": "A stack parameter forwarded unchanged as a Single argument was a Single parameter: declared Integer, Delphi converts it with fild before pushing; the native code pushes it as is.",
       "inspect": "Type a stack parameter Single when it is passed on in a Single argument position.",
       "evidence": "decomp/experiments/game-template-bodies-27-20261123/README.md"
+    },
+    {
+      "reason": "body_size_differs",
+      "difference": "Variable of another unit read through an imported-data cell",
+      "observation": "Native code that loads a DATA cell holding a variable's address and then dereferences it (mov eax, [C]; mov eax, [eax], and call eax for a procedure variable) reads a variable of another unit under {$G+}, the Delphi 7 default. A unit reads its own variables directly, and -$G- reads all variables directly; neither a cast nor P^() gives the cell.",
+      "inspect": "Declare the variable in a separate unit, compile the body's unit with {$G+}, and bind the compiled cell to the native cell after checking that both hold the bound variable's address.",
+      "evidence": "decomp/experiments/imported-data-cells-20261123/README.md"
     }
   ]
 }

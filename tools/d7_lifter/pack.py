@@ -1,0 +1,60 @@
+"""Package proved winners as a template round: units, dpr, selection/targets, build/verify from a base round.
+
+    python tools/d7_lifter/pack.py FINAL.json ROUND BASE_ROUND README.md GENERATOR.py [EXTRA.py ...]
+
+FINAL.json is a list of winners (drive.py's winners.json values). The experiment is
+decomp/experiments/game-template-bodies-ROUND-DATE and the units go to
+decomp/recovered/pascal-game-template-bodies-ROUND-DATE; build.py and verify.py are copied from
+the BASE_ROUND experiment (DATE and BASE_DATE env, default 20261123). The generator files are
+stored in the experiment as its frozen inputs. Claim, build, freeze and ledger follow in finalize.sh.
+"""
+import json, os, re, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+DATE = os.environ.get('DATE', '20261123'); BASE_DATE = os.environ.get('BASE_DATE', '20261123')
+final, rnd, base, readme, *gens = sys.argv[1:]
+items = json.loads(Path(final).read_bytes())
+E = ROOT / f'decomp/experiments/game-template-bodies-{rnd}-{DATE}'
+U = ROOT / f'decomp/recovered/pascal-game-template-bodies-{rnd}-{DATE}'
+E.mkdir(parents=True, exist_ok=True); U.mkdir(parents=True, exist_ok=True)
+sel, targets = [], {}
+DECL = re.compile(r'\s*(function|procedure|constructor) ')
+for g in items:
+    (U / (g['unit'] + '.pas')).write_bytes(g['text'].replace('\r\n', '\n').encode('latin-1'))
+    sel.append(dict(idr_name=g['name'], symbol=g['symbol'], unit=g['unit'], va=g['va'], size=g['size']))
+    iface, impl = g['text'].split('\nimplementation\n', 1)
+    calls_text = '\n'.join(l for l in impl.split('\n') if not DECL.match(l))
+    for m in re.finditer(r'^(?:function|procedure|constructor) (?:(T[VWDP][0-9A-F]{8}(?:_\d+)?)\.)?(dep_([0-9A-F]{8}))', impl, re.M):
+        # a stub method left on a class view that nothing calls is dropped by the linker
+        if m[1] and m[1].startswith('TW') and not re.search(r'\b' + m[2] + r'\b', calls_text):
+            continue
+        targets[g['unit'] + '.' + (m[1] + '.' if m[1] else '') + m[2]] = int(m[3], 16)
+    for line in re.findall(r'^var ([^:\n]*):', iface, re.M):
+        for nm in re.findall(r'dep_([0-9A-F]{8})', line):
+            targets[g['unit'] + '.dep_' + nm] = int(nm, 16)
+    for k, v in g.get('binds', {}).items():
+        targets[k] = v
+name = f'GameTemplateBodies{rnd}'
+dpr = f'library {name};\nuses\n' + ',\n'.join('  ' + g['unit'] for g in items) + ';\n' + \
+      f'var Keep: array[0..{len(items) - 1}] of Pointer;\nbegin\n' + \
+      '\n'.join(f"  Keep[{i}] := @{g['unit']}.{g['keep'][1:]};" for i, g in enumerate(items)) + '\nend.\n'
+(U / f'{name}.dpr').write_bytes(dpr.encode())
+(U / 'README.md').write_bytes((ROOT / 'decomp/recovered/pascal-game-template-bodies-8-20261123/README.md').read_bytes()
+                              .replace(b'round 8', f'round {rnd}'.encode()).replace(b'bodies-8-20261123', f'bodies-{rnd}-{DATE}'.encode()))
+enc = lambda v: (json.dumps(v, indent=2, sort_keys=True) + '\n').encode()
+(E / 'selection.json').write_bytes(enc(sel))
+(E / 'targets.json').write_bytes(enc(dict(targets=dict(sorted(targets.items())))))
+(E / 'README.md').write_bytes(Path(readme).read_bytes())
+for i, gpath in enumerate(gens):
+    dest = 'generator.py' if i == 0 else Path(gpath).name
+    (E / dest).write_bytes(Path(gpath).read_bytes().replace(b'\r\n', b'\n'))
+B = ROOT / f'decomp/experiments/game-template-bodies-{base}-{BASE_DATE}'
+count, size = len(items), sum(g['size'] for g in items)
+b = (B / 'build.py').read_text(encoding='utf-8')
+b = b.replace(f'bodies-{base}-{BASE_DATE}', f'bodies-{rnd}-{DATE}').replace(f'GameTemplateBodies{base}', name) \
+     .replace(f".local/game-template-bodies-{base}'", f".local/game-template-bodies-{rnd}'").replace(f'_game_template{base}_base65', f'_game_template{rnd}_base65')
+(E / 'build.py').write_text(b, encoding='utf-8', newline='\n')
+v = (B / 'verify.py').read_text(encoding='utf-8')
+v = re.sub(r'^COUNT, BYTES = \d+, \d+', f'COUNT, BYTES = {count}, {size}', v.replace(f'bodies-{base}-{BASE_DATE}', f'bodies-{rnd}-{DATE}'), flags=re.M)
+(E / 'verify.py').write_text(v, encoding='utf-8', newline='\n')
+print(count, size, len(targets))
