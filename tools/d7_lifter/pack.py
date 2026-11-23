@@ -23,7 +23,7 @@ sel, targets = [], {}
 DECL = re.compile(r'\s*(function|procedure|constructor) ')
 for g in items:
     (U / (g['unit'] + '.pas')).write_bytes(g['text'].replace('\r\n', '\n').encode('latin-1'))
-    sel.append(dict(idr_name=g['name'], symbol=g['symbol'], unit=g['unit'], va=g['va'], size=g['size']))
+    sel.append(dict(idr_name=g['name'], symbol=g['symbol'], unit=g['unit'], va=g['va'], size=g['size'], **({'profile': g['profile']} if g.get('profile') else {})))
     iface, impl = g['text'].split('\nimplementation\n', 1)
     calls_text = '\n'.join(l for l in impl.split('\n') if not DECL.match(l))
     for m in re.finditer(r'^(?:function|procedure|constructor) (?:(T[VWDP][0-9A-F]{8}(?:_\d+)?)\.)?(dep_([0-9A-F]{8}))', impl, re.M):

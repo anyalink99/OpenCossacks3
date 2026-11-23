@@ -37,7 +37,7 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 | `fpu.py` | x87 floating point for every lifter built on `gen_br.Lifter`: a symbolic FPU stack (`fld`, arithmetic, `fchs`, `fsqrt`, `fmul st(0)` as `Sqr`, `fstp`), Single arguments pushed with `add esp, -4; fstp [esp]`, comparisons `fcomp; fnstsw ax; sahf; jcc`, and Single function results. Constants are written as exact decimals; `probe.py` binds a compiled constant to the native one only when both are in a code section and hold the same bytes. |
 | `cells.py` | Imported-data cells (`{$G+}`). It folds `mov r, [C]; op [r]` into an access to the variable that the cell `C` points to, and marks the variable imported. The emitter then declares it in a companion unit `GC<key>`. |
 | `class_resolver.py` | Class resolver. It combines the VMT metadata (`decomp/reference/delphi_metadata.json`) with the class-layout oracle. `routine_class` gives a routine's class (from its IDR name, or the class whose VMT slot, published method or property accessor introduces its address). `field_type` gives a field's type, `slot_target` the address in a virtual slot, `class_size` the instance size. |
-| `callee.py` | Callee register arity. `regargs(va)` walks a native routine's paths and returns how many of eax, edx, ecx it can read before writing them; a call passes only that many register arguments, so values left over in registers are not taken for arguments. |
+| `callee.py` | Callee register arity and stack bytes (`stack_bytes`, from `ret N`). `regargs(va)` walks a native routine's paths and returns how many of eax, edx, ecx it can read before writing them; a call passes only that many register arguments, so values left over in registers are not taken for arguments. |
 | `image.py` | Native image helpers: operand kinds (literal, class, code, global) and AnsiString literals. |
 | `accepted.py` | VAs to skip: accepted experiments, earlier template selections, active claims. |
 | `probe.py` | Discovery prover. It compiles all units into one probe library and runs the strict `prove_body` on each. `DBG=KEY,...` dumps compiled and native disassembly, and `PRECHECK_ONLY=1` only compiles. |
@@ -182,6 +182,43 @@ claims such a tail as an explicit range next to the entry's VA.
 
 The copy-merge shape found nothing; most remaining register mismatches need source shapes the
 lifter does not yet produce (`with`, `Include`, repeated expressions instead of locals).
+
+## Night run of 2026-11-23: loops, try shapes, multi-chunk and outside-index pools
+
+- **Register allocation.** Two more probes ruled out simple source causes: a `P := Self` local is
+  copy-propagated away by dcc32 (the compiled code is identical), and a compiled-out `Assert`
+  does not hold a register either. The native keeps parameters in ebx/esi with no visible later
+  use; the cause is still open.
+- **Callee arity** (`callee.py`). The walk was right, but a method whose Self is unused still gets
+  Self loaded by its caller, so eax is dropped only when the caller did not load it. Pushes count
+  as stack arguments only when the callee pops them (`stack_bytes`, from its `ret N`).
+- **Compile errors.** A call that drops a method's result no longer turns its function declaration
+  into a procedure; a local assigned a class cast takes that class.
+- **Loops.** `for I := X - 1 downto 0` (the index is its own counter, `DOWNTO=1`).
+- **`try` shapes.** `add eax, N` before a string assign is the address of an AnsiString field
+  (`STRADDR=1`); by-value AnsiString stack parameters (AddRef at entry, cleared in the finally,
+  `SPSTR=1`); `lea r, [ebp + N]`; `TObject.Free` (`FREE=1`); Word immediates (`mov dx, imm`,
+  `WORDARG=1`); an `Exit` before the try that jumps to the epilogue after the handler tail.
+- **`try`/`except`** (`TRYEXC=1`): `try ... except ... end` in the branch lifter; the frame lifter
+  takes routines whose only frames are except frames. `probe.py` proves them with the accepted
+  `d7_except_link` profiles when the ordinary bounding refuses an exception handler.
+- **Multi-chunk routines.** `pool.py --multi` takes index entries with several chunks whose gaps
+  (exception handlers the index left out) belong to no other entry, spanning first to last chunk.
+  Round 36's `build.py` accepts a finally gap only when it decodes to exactly
+  `jmp @HandleFinally; jmp <inside>`, and proves `try`/`except` rows with `d7_except_link`, whose
+  receipt is the row's link proof (replayed by `d7_except_install`). `finalize.sh` claims every
+  byte of a row that its index entry leaves out as an explicit range.
+- **Outside the index.** A pool of the working index's VMT-slot candidates
+  (`conditional_vmt_cfg_candidate`, `proposed_vmt_cfg_owner`): validated VMT entry and a closed
+  CFG; a proved body establishes the extent up to its terminal `ret`.
+- **Result.** Two passes (27.5 and 6 minutes) proved 362 bodies (29,225 bytes): 45 branch, 27 `try`,
+  14 frame, 54 multi-chunk (39 finally, 15 except) and 225 out-of-index VMT routines (17,274 bytes
+  outside the index). All were credited as
+  [round 36](../../decomp/experiments/game-template-bodies-36-20261123/README.md); package later
+  winners from base round 36. The `try`/`except` rows are replayed by `d7_except_install` in the
+  production builder; that path runs at the next full checkpoint.
+- **Library units** are not lifted: about 30 KB of unaccepted indexed Pascal RTL/VCL routines have
+  real Delphi 7 sources (`decomp/reference/delphi7`), which the scan route should use instead.
 
 ## Known gaps, largest first
 

@@ -16,9 +16,13 @@ idx=json.load(open('decomp/reference/native_ranges.json'))['ranges']
 out=[]
 for g in json.load(open(r'$F')):
     out.append('--va 0x%X'%g['va'] if str(g['va']) in idx else '--range %X:%X'%(g['va'],g['va']+g['size']))
-    end=idx[str(g['va'])]['chunks'][-1]['end'] if str(g['va']) in idx else None
-    if end is not None and end<g['va']+g['size']: out.append('--range %X:%X'%(end,g['va']+g['size']))  # try handler tail past the entry
-if any(o.startswith('--range') for o in out): out+=['--ownership','\"Compiler-generated unit routines outside the fixed index and try/finally handler tails past their index entry; boundaries from IDR unit names and exact decode\"']
+    if str(g['va']) in idx:
+        # bytes of the row that its index entry leaves out: finally handlers between chunks, or a tail
+        cur=g['va']
+        for c in idx[str(g['va'])]['chunks']+[dict(start=g['va']+g['size'],end=g['va']+g['size'])]:
+            if c['start']>cur: out.append('--range %X:%X'%(cur,c['start']))
+            cur=max(cur,c['end'])
+if any(o.startswith('--range') for o in out): out+=['--ownership','\"Compiler-generated unit routines outside the fixed index (IDR names; working-index VMT-slot candidates with a validated VMT entry and closed CFG) and exception handlers outside their index entry; extent fixed by the exact compiled body to its terminal ret\"']
 print(' '.join(out))")
 if ! python -c "import json,sys;d=json.load(open('$STATE/claim-$R.json'));sys.exit(d.get('status')!='active')" 2>/dev/null; then
   eval python tools/recovery.py claim --actor \"$ACTOR\" --task \"$TASK\" $ARGS > $STATE/claim-$R.json 2>&1

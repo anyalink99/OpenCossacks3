@@ -483,6 +483,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return 'AnsiString'
         if a.k == 'imm' and getattr(a, 'byte', False):
             return 'Byte'
+        if a.k == 'imm' and getattr(a, 'word', False):
+            return 'Word'
         if CMPFIX and a.k in ('param', 'sparam') and getattr(a, 'byteparam', False) and not isobj(a):
             return 'Byte'
         if a.k in ('bin', 'un', 'imm'):
@@ -591,6 +593,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = H(c['target'])
             plain[f'{kw} dep_{t}{sig}{rt};'] = 1
             return f'dep_{t}{call_args}'
+        if c['kind'] == 'free':
+            cls_of(obj)
+            return f'{expr(obj)}.Free'
         if c['kind'] == 'destroy':
             cls_of(obj)
             return f'{expr(obj)}.Destroy'
@@ -607,7 +612,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if not stringy and obj.k in ('self', 'field', 'param', 'ret') and (obj.k != 'param' or obj.used_as_obj or True):
             if obj.k == 'self' or obj.k == 'field' or (obj.k == 'param' and variant == 0):
                 cl = cls_of(obj)
-                cl['meths'][f'dep_{t}'] = (f'{kw} dep_{t}{sig}{rt};', None)
+                old_ = cl['meths'].get(f'dep_{t}')
+                # a call that drops the result must not turn a function into a procedure
+                if not (old_ and old_[0].startswith('function') and kw == 'procedure'):
+                    cl['meths'][f'dep_{t}'] = (f'{kw} dep_{t}{sig}{rt};', None)
                 base = expr(obj)
                 return f'dep_{t}{call_args}' if base == 'Self' else f'{base}.dep_{t}{call_args}'
         # plain routine taking eax value as first argument
@@ -784,6 +792,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 lines.append(f'dep_{H(st[1])} := {gv_};')
             elif st[0] == 'inherited' and inherited is not None and inherited is st:
                 lines.append('inherited Create' + ('(' + ', '.join(expr(a) for a in st[1]) + ')' if st[1] else '') + ';')
+            elif st[0] == 'try' and len(st) > 3 and st[3] == 'except':
+                lines.append('try' + chr(10) + chr(10).join(render(st[1], cond_text)) + chr(10) + 'except' + chr(10) + chr(10).join(render(st[2], cond_text)) + chr(10) + 'end;')
             elif st[0] == 'try':
                 lines.append('try' + chr(10) + chr(10).join(render(st[1], cond_text)) + chr(10) + 'finally' + chr(10) + chr(10).join(render(st[2], cond_text)) + chr(10) + 'end;')
             elif st[0] == 'result':
@@ -808,7 +818,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     lines.append(f'{expr(st[1])} := {expr(st[2])};')
                 srcs[st[1].a[0]] = st[2]
             elif st[0] == 'for':
-                lines.append(f'for {expr(st[1])} := 0 to {expr(st[2])} do begin' + chr(10) + chr(10).join(render(st[3], cond_text)) + chr(10) + 'end;')
+                if getattr(st[1], 'downto', False):
+                    lines.append(f'for {expr(st[1])} := {expr(st[2])} downto 0 do begin' + chr(10) + chr(10).join(render(st[3], cond_text)) + chr(10) + 'end;')
+                else:
+                    lines.append(f'for {expr(st[1])} := 0 to {expr(st[2])} do begin' + chr(10) + chr(10).join(render(st[3], cond_text)) + chr(10) + 'end;')
             elif st[0] == 'break':
                 lines.append('Break;')
             elif st[0] == 'exit':
@@ -867,6 +880,15 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             continue
         t = 'AnsiString' if getattr(e, 'string', False) else (typ_of(e) if isobj(e) else ('Byte' if getattr(e, 'byteparam', False) else ('Boolean' if getattr(e, 'boolean', False) else ('Single' if getattr(e, 'single', False) else 'Integer'))))
         lv.append(f'{nm}: {t};')
+    if STORETYPE:
+        # a local declared ordinal but assigned a class cast in the body takes that class
+        btxt = chr(10).join(body)
+        for j_, d_ in enumerate(lv):
+            nm_, _, t_ = d_[:-1].partition(': ')
+            if t_ in ('Integer', 'Pointer'):
+                casts = set(re.findall(r'(?m)^\s*' + re.escape(nm_) + r' := (T[WVD][0-9A-F]{8}(?:_\d+)?)\(', btxt))
+                if len(casts) == 1:
+                    lv[j_] = f'{nm_}: {casts.pop()};'
     ps = []
     for i_ in range(max(params) + 1 if params else 0):
         if i_ > 2:
@@ -896,6 +918,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = typ_of(e) if e is not None and isobj(e) else ('Byte' if e is not None and getattr(e, 'byteparam', False) else 'Integer')
             if CMPFIX and e is not None and getattr(e, 'single', False) and t == 'Integer':
                 t = 'Single'
+            if e is not None and getattr(e, 'valuestring', False):
+                t = 'AnsiString'
+            elif e is not None and getattr(e, 'string', False) and t == 'Integer':
+                ps.append(f'const S{j_}: AnsiString'); continue
             ps.append(f'S{j_}: {t}')
     head = f'procedure sub_{k}' + (f"({'; '.join(ps)})" if ps else '') + ';'
     if frame and frame.get('result'):

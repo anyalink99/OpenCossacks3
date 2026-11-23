@@ -20,6 +20,7 @@ LIB = re.compile(r'^(system|sysutils|classes|controls|forms|graphics|windows|mes
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out'); ap.add_argument('--max-size', type=int, default=512); ap.add_argument('--no-sync', action='store_true')
+    ap.add_argument('--multi', action='store_true', help='multi-chunk routines spanning first to last chunk (gaps unowned)')
     a = ap.parse_args()
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     pe = load_pe((ROOT / 'decomp/game/cossacks.exe').read_bytes())
@@ -33,11 +34,28 @@ def main():
     for _, label, addr in re.findall(r'^\s*0001:([0-9a-f]+)\s+(\S+)_([0-9a-f]{8})\s*$', (ROOT / 'derived/cossacks_idr.map').read_text(encoding='latin1'), re.I | re.M):
         names.setdefault(int(addr, 16), label)
     out = []
+    owned = sorted((c['start'], c['end']) for r in idx.values() for c in r['chunks'])
+    ostarts = [x for x, _ in owned]
+
+    def foreign(lo, hi, mine):
+        i = bisect.bisect_right(ostarts, hi)
+        return any(x < hi and lo < y and (x, y) not in mine for x, y in owned[max(0, i - 50):i])
     for k, r in idx.items():
         va = int(k)
-        if len(r['chunks']) != 1 or r['chunks'][0]['start'] != va or va in done:
-            continue
-        end = r['chunks'][0]['end']; n = end - va
+        ch = r['chunks']
+        if a.multi:
+            # the gaps between chunks are exception handlers of the same routine that the index
+            # left out; take the whole span when nobody else owns a gap
+            if len(ch) < 2 or ch[0]['start'] != va or va in done:
+                continue
+            mine = {(c['start'], c['end']) for c in ch}
+            if any(ch[q]['end'] > ch[q + 1]['start'] for q in range(len(ch) - 1)) or foreign(va, ch[-1]['end'], mine):
+                continue
+            end = ch[-1]['end']; n = end - va
+        else:
+            if len(ch) != 1 or ch[0]['start'] != va or va in done:
+                continue
+            end = ch[0]['end']; n = end - va
         if not 0 < n <= a.max_size or busy(va, end):
             continue
         nm = names.get(va, '')
@@ -46,7 +64,10 @@ def main():
         code = image_bytes(pe, va, n); ins = list(md.disasm(code, va))
         if sum(i.size for i in ins) != n:
             continue
-        out.append(dict(va=va, size=n, name=nm or 'sub_%08X' % va, asm=[f'{i.mnemonic} {i.op_str}' for i in ins], hex=code.hex()))
+        item = dict(va=va, size=n, name=nm or 'sub_%08X' % va, asm=[f'{i.mnemonic} {i.op_str}' for i in ins], hex=code.hex())
+        if a.multi:
+            item['chunks'] = [[c['start'], c['end']] for c in ch]
+        out.append(item)
     Path(a.out).write_text(json.dumps(out))
     print(len(out), sum(o['size'] for o in out))
 
