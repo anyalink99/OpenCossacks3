@@ -175,7 +175,7 @@ trimming off (`CALLEE=0`: a few callees read a register on a path the walk treat
 [round 34](../../decomp/experiments/game-template-bodies-34-20261123/README.md), whose `build.py`
 adds the checked `vmt_bindings`. Package later winners from base round 34. Twelve `try` routines
 proved with a handler tail outside their fixed-index entry. They were credited separately as
-[round 35](../../decomp/experiments/game-template-bodies-35-20261123/README.md) (1,153 bytes, 172 of
+[round 35](../../decomp/experiments/game-template-bodies-35-20261123/README.md) (1,153 bytes, 167 of
 them outside the index): its `build.py` adds `handler_tail`, which accepts a row past its index
 entry only over an exactly decoded handler tail that no other entry overlaps, and `finalize.sh`
 claims such a tail as an explicit range next to the entry's VA.
