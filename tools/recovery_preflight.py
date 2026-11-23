@@ -66,8 +66,11 @@ def inspect_project(repo, base, project):
     fresh = []
     symbols = {}
     for layer in additions:
-        if layer.get('origin') != 'recovered_pascal':
-            raise Refusal('source_credit', 'New layer must declare recovered_pascal, not stock DCU or ASM')
+        # C source layers (Borland C++ 5.6 objects linked by OMF fixup replay) are fresh source
+        # compiles too; stock DCU, ASM and byte containers stay refused.
+        if layer.get('origin') != 'recovered_pascal' and not (
+                layer.get('origin') == 'recovered_c' and layer.get('compiler_profile') == 'bcc56-omf-replay-v1'):
+            raise Refusal('source_credit', 'New layer must declare recovered_pascal or a recovered_c source profile, not stock DCU or ASM')
         for f in layer.get('functions', []):
             bounds = interval(f)
             for previous, origin, module in [*installed, *fresh]:

@@ -1,0 +1,1428 @@
+{
+  "absolute_fields": 275,
+  "accepted_count": 45,
+  "behavior_tested": false,
+  "bridges": {
+    "__ftol": 5058476,
+    "_fflush": 5058468,
+    "_fread": 5058412,
+    "_free": 5058352,
+    "_fwrite": 5058440,
+    "_malloc": 5058336,
+    "_memcpy": 5058392,
+    "_memset": 5058368
+  },
+  "earlier_edit_demonstration": "decomp/experiments/jpeg-6b/README.md",
+  "excluded_owned": [
+    [
+      5068128,
+      5068131
+    ],
+    [
+      5068132,
+      5068133
+    ],
+    [
+      5115732,
+      5115733
+    ],
+    [
+      5116324,
+      5116495
+    ]
+  ],
+  "full_image_tested": false,
+  "full_native_bytes": 72740,
+  "functions": [
+    {
+      "baseline_sha256": "b2c632a0b14d27ba1f5b53de3afc7d725dca48eb558b07fac8f84f3065b43308",
+      "file_offset": 866316,
+      "indexed_bytes": 1220,
+      "instructions": 414,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 0,
+        "native_sha256": "b2c632a0b14d27ba1f5b53de3afc7d725dca48eb558b07fac8f84f3065b43308",
+        "native_va": 5063692,
+        "schema": 1,
+        "size": 1272
+      },
+      "map_symbol": "c-jpeg6b-core.jdapimin_text",
+      "name": "jdapimin_text",
+      "section": "_TEXT",
+      "size": 1272,
+      "status": "full_c_exact",
+      "unit": "jdapimin",
+      "va": 5063692
+    },
+    {
+      "baseline_sha256": "14947e9ffe65e6c2afd5d1cf315345849dcc969c26d643f61c967ced0271380c",
+      "file_offset": 867588,
+      "indexed_bytes": 3066,
+      "instructions": 1172,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 1272,
+        "native_sha256": "14947e9ffe65e6c2afd5d1cf315345849dcc969c26d643f61c967ced0271380c",
+        "native_va": 5064964,
+        "schema": 1,
+        "size": 3104
+      },
+      "map_symbol": "c-jpeg6b-core.jmemmgr_text",
+      "name": "jmemmgr_text",
+      "section": "_TEXT",
+      "size": 3104,
+      "status": "full_c_exact",
+      "unit": "jmemmgr",
+      "va": 5064964
+    },
+    {
+      "baseline_sha256": "c6c5207df628541b00e6277dc6d24f0cca9ed862a86ef377451a9e6965f96158",
+      "file_offset": 870692,
+      "indexed_bytes": 55,
+      "instructions": 31,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 4376,
+        "native_sha256": "c6c5207df628541b00e6277dc6d24f0cca9ed862a86ef377451a9e6965f96158",
+        "native_va": 5068068,
+        "schema": 1,
+        "size": 60
+      },
+      "map_symbol": "c-jpeg6b-core.jmemnobs_text#0",
+      "name": "jmemnobs_text",
+      "section": "_TEXT",
+      "size": 60,
+      "status": "full_c_exact",
+      "unit": "jmemnobs",
+      "va": 5068068
+    },
+    {
+      "baseline_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+      "file_offset": 870755,
+      "indexed_bytes": 0,
+      "instructions": 1,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 4439,
+        "native_sha256": "9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd",
+        "native_va": 5068131,
+        "schema": 1,
+        "size": 1
+      },
+      "map_symbol": "c-jpeg6b-core.jmemnobs_text#1",
+      "name": "jmemnobs_text",
+      "section": "_TEXT",
+      "size": 1,
+      "status": "full_c_exact",
+      "unit": "jmemnobs",
+      "va": 5068131
+    },
+    {
+      "baseline_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+      "file_offset": 870757,
+      "indexed_bytes": 0,
+      "instructions": 1,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 4441,
+        "native_sha256": "ed51999e39283a63977129e63fae426b119462e4b33fc69c9d57ad4313a88926",
+        "native_va": 5068133,
+        "schema": 1,
+        "size": 3
+      },
+      "map_symbol": "c-jpeg6b-core.jmemnobs_text#2",
+      "name": "jmemnobs_text",
+      "section": "_TEXT",
+      "size": 3,
+      "status": "full_c_exact",
+      "unit": "jmemnobs",
+      "va": 5068133
+    },
+    {
+      "baseline_sha256": "ebe36a5e8cfe69379e7dfc7811e09ca58e0b28c435f38410f8a8206814e8f791",
+      "file_offset": 870760,
+      "indexed_bytes": 1355,
+      "instructions": 425,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 4444,
+        "native_sha256": "ebe36a5e8cfe69379e7dfc7811e09ca58e0b28c435f38410f8a8206814e8f791",
+        "native_va": 5068136,
+        "schema": 1,
+        "size": 1380
+      },
+      "map_symbol": "c-jpeg6b-core.jdinput_text",
+      "name": "jdinput_text",
+      "section": "_TEXT",
+      "size": 1380,
+      "status": "full_c_exact",
+      "unit": "jdinput",
+      "va": 5068136
+    },
+    {
+      "baseline_sha256": "c73bc6f7cd97931cfb2a6158794ecf7a013a9924bcc091505786469c5f185a40",
+      "file_offset": 872140,
+      "indexed_bytes": 257,
+      "instructions": 112,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 5824,
+        "native_sha256": "c73bc6f7cd97931cfb2a6158794ecf7a013a9924bcc091505786469c5f185a40",
+        "native_va": 5069516,
+        "schema": 1,
+        "size": 280
+      },
+      "map_symbol": "c-jpeg6b-core.jdatasrc_text",
+      "name": "jdatasrc_text",
+      "section": "_TEXT",
+      "size": 280,
+      "status": "full_c_exact",
+      "unit": "jdatasrc",
+      "va": 5069516
+    },
+    {
+      "baseline_sha256": "afcb9a17ece0a0e3d812ec04fa7643266f10a81f42dad339b6090be2c4bb35ba",
+      "file_offset": 872420,
+      "indexed_bytes": 930,
+      "instructions": 318,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 6104,
+        "native_sha256": "afcb9a17ece0a0e3d812ec04fa7643266f10a81f42dad339b6090be2c4bb35ba",
+        "native_va": 5069796,
+        "schema": 1,
+        "size": 940
+      },
+      "map_symbol": "c-jpeg6b-core.jdapistd_text",
+      "name": "jdapistd_text",
+      "section": "_TEXT",
+      "size": 940,
+      "status": "full_c_exact",
+      "unit": "jdapistd",
+      "va": 5069796
+    },
+    {
+      "baseline_sha256": "158b3038a91aac5f7e714b03ffbf9afd720d205c68848a9f80a23a9a4009be71",
+      "file_offset": 873360,
+      "indexed_bytes": 1821,
+      "instructions": 583,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 7044,
+        "native_sha256": "158b3038a91aac5f7e714b03ffbf9afd720d205c68848a9f80a23a9a4009be71",
+        "native_va": 5070736,
+        "schema": 1,
+        "size": 1856
+      },
+      "map_symbol": "c-jpeg6b-core.jdmaster_text",
+      "name": "jdmaster_text",
+      "section": "_TEXT",
+      "size": 1856,
+      "status": "full_c_exact",
+      "unit": "jdmaster",
+      "va": 5070736
+    },
+    {
+      "baseline_sha256": "741e006aefd4564266b74b4ce2af43bb40d9799551d53c36305e52265b8ffd2c",
+      "file_offset": 875216,
+      "indexed_bytes": 3358,
+      "instructions": 1062,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 8900,
+        "native_sha256": "741e006aefd4564266b74b4ce2af43bb40d9799551d53c36305e52265b8ffd2c",
+        "native_va": 5072592,
+        "schema": 1,
+        "size": 3368
+      },
+      "map_symbol": "c-jpeg6b-core.jdphuff_text",
+      "name": "jdphuff_text",
+      "section": "_TEXT",
+      "size": 3368,
+      "status": "full_c_exact",
+      "unit": "jdphuff",
+      "va": 5072592
+    },
+    {
+      "baseline_sha256": "6f9cb6b3c89e8e2a0997d9ace688ad0ae48c96830c74b1420b74931af40a0b38",
+      "file_offset": 878584,
+      "indexed_bytes": 2950,
+      "instructions": 976,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 12268,
+        "native_sha256": "6f9cb6b3c89e8e2a0997d9ace688ad0ae48c96830c74b1420b74931af40a0b38",
+        "native_va": 5075960,
+        "schema": 1,
+        "size": 2956
+      },
+      "map_symbol": "c-jpeg6b-core.jdhuff_text",
+      "name": "jdhuff_text",
+      "section": "_TEXT",
+      "size": 2956,
+      "status": "full_c_exact",
+      "unit": "jdhuff",
+      "va": 5075960
+    },
+    {
+      "baseline_sha256": "7d9e6955bd4f922fa4ba37a870364b48f5307275c39e57474cfa55d8f682e917",
+      "file_offset": 881540,
+      "indexed_bytes": 1433,
+      "instructions": 525,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 15224,
+        "native_sha256": "7d9e6955bd4f922fa4ba37a870364b48f5307275c39e57474cfa55d8f682e917",
+        "native_va": 5078916,
+        "schema": 1,
+        "size": 1516
+      },
+      "map_symbol": "c-jpeg6b-core.jdmerge_text",
+      "name": "jdmerge_text",
+      "section": "_TEXT",
+      "size": 1516,
+      "status": "full_c_exact",
+      "unit": "jdmerge",
+      "va": 5078916
+    },
+    {
+      "baseline_sha256": "31e47dc0322eeccd5316a6e586f20b784fb3e68a2ba1bc29b3a653e9bcc412e2",
+      "file_offset": 883056,
+      "indexed_bytes": 1435,
+      "instructions": 513,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 16740,
+        "native_sha256": "31e47dc0322eeccd5316a6e586f20b784fb3e68a2ba1bc29b3a653e9bcc412e2",
+        "native_va": 5080432,
+        "schema": 1,
+        "size": 1448
+      },
+      "map_symbol": "c-jpeg6b-core.jdcolor_text",
+      "name": "jdcolor_text",
+      "section": "_TEXT",
+      "size": 1448,
+      "status": "full_c_exact",
+      "unit": "jdcolor",
+      "va": 5080432
+    },
+    {
+      "baseline_sha256": "d4a845bb2d5f6a8d41963c1170d5b6579acbab946c8d8b2170fe052cc7328319",
+      "file_offset": 884504,
+      "indexed_bytes": 3104,
+      "instructions": 1144,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 18188,
+        "native_sha256": "d4a845bb2d5f6a8d41963c1170d5b6579acbab946c8d8b2170fe052cc7328319",
+        "native_va": 5081880,
+        "schema": 1,
+        "size": 3144
+      },
+      "map_symbol": "c-jpeg6b-core.jquant1_text",
+      "name": "jquant1_text",
+      "section": "_TEXT",
+      "size": 3144,
+      "status": "full_c_exact",
+      "unit": "jquant1",
+      "va": 5081880
+    },
+    {
+      "baseline_sha256": "b1f827f602076a2cd3a2c3aceb20a2c3c16e6067c0c6fff063a5c8e7ae718768",
+      "file_offset": 887648,
+      "indexed_bytes": 4665,
+      "instructions": 1748,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 21332,
+        "native_sha256": "b1f827f602076a2cd3a2c3aceb20a2c3c16e6067c0c6fff063a5c8e7ae718768",
+        "native_va": 5085024,
+        "schema": 1,
+        "size": 4864
+      },
+      "map_symbol": "c-jpeg6b-core.jquant2_text",
+      "name": "jquant2_text",
+      "section": "_TEXT",
+      "size": 4864,
+      "status": "full_c_exact",
+      "unit": "jquant2",
+      "va": 5085024
+    },
+    {
+      "baseline_sha256": "3f0ea6f64d43c412ca742214a4ff7a9a3f32efbc3dc0717bd1c3c99897a479b3",
+      "file_offset": 892512,
+      "indexed_bytes": 1639,
+      "instructions": 614,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 26196,
+        "native_sha256": "3f0ea6f64d43c412ca742214a4ff7a9a3f32efbc3dc0717bd1c3c99897a479b3",
+        "native_va": 5089888,
+        "schema": 1,
+        "size": 1752
+      },
+      "map_symbol": "c-jpeg6b-core.jdmainct_text",
+      "name": "jdmainct_text",
+      "section": "_TEXT",
+      "size": 1752,
+      "status": "full_c_exact",
+      "unit": "jdmainct",
+      "va": 5089888
+    },
+    {
+      "baseline_sha256": "abade786ac31ccb325ec3d799b3f6233f910e2d900a2d5613fa6656c8336e440",
+      "file_offset": 894264,
+      "indexed_bytes": 2211,
+      "instructions": 1247,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 27948,
+        "native_sha256": "abade786ac31ccb325ec3d799b3f6233f910e2d900a2d5613fa6656c8336e440",
+        "native_va": 5091640,
+        "schema": 1,
+        "size": 4240
+      },
+      "map_symbol": "c-jpeg6b-core.jdcoefct_text",
+      "name": "jdcoefct_text",
+      "section": "_TEXT",
+      "size": 4240,
+      "status": "full_c_exact",
+      "unit": "jdcoefct",
+      "va": 5091640
+    },
+    {
+      "baseline_sha256": "af94ecd446c711551d9b8668f4086178114d72b9742542f47168129996e4e7c5",
+      "file_offset": 898504,
+      "indexed_bytes": 582,
+      "instructions": 295,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 32188,
+        "native_sha256": "af94ecd446c711551d9b8668f4086178114d72b9742542f47168129996e4e7c5",
+        "native_va": 5095880,
+        "schema": 1,
+        "size": 756
+      },
+      "map_symbol": "c-jpeg6b-core.jdpostct_text",
+      "name": "jdpostct_text",
+      "section": "_TEXT",
+      "size": 756,
+      "status": "full_c_exact",
+      "unit": "jdpostct",
+      "va": 5095880
+    },
+    {
+      "baseline_sha256": "d692e6823423d487ce57b129fb964aaa1309cd0923953a79cf6c1f61113db564",
+      "file_offset": 899260,
+      "indexed_bytes": 121,
+      "instructions": 227,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 32944,
+        "native_sha256": "d692e6823423d487ce57b129fb964aaa1309cd0923953a79cf6c1f61113db564",
+        "native_va": 5096636,
+        "schema": 1,
+        "size": 720
+      },
+      "map_symbol": "c-jpeg6b-core.jddctmgr_text",
+      "name": "jddctmgr_text",
+      "section": "_TEXT",
+      "size": 720,
+      "status": "full_c_exact",
+      "unit": "jddctmgr",
+      "va": 5096636
+    },
+    {
+      "baseline_sha256": "9d9c9b8924909a190cd602604a60b3da77adec4e0d44d749a059c67181aa6d9a",
+      "file_offset": 899980,
+      "indexed_bytes": 1754,
+      "instructions": 662,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 33664,
+        "native_sha256": "9d9c9b8924909a190cd602604a60b3da77adec4e0d44d749a059c67181aa6d9a",
+        "native_va": 5097356,
+        "schema": 1,
+        "size": 1788
+      },
+      "map_symbol": "c-jpeg6b-core.jdsample_text",
+      "name": "jdsample_text",
+      "section": "_TEXT",
+      "size": 1788,
+      "status": "full_c_exact",
+      "unit": "jdsample",
+      "va": 5097356
+    },
+    {
+      "baseline_sha256": "c3c386d2962015aff8c1eda2c59df8db8c18e771b218ea30a2ae10b70ac87d84",
+      "file_offset": 901768,
+      "indexed_bytes": 1075,
+      "instructions": 336,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 35452,
+        "native_sha256": "c3c386d2962015aff8c1eda2c59df8db8c18e771b218ea30a2ae10b70ac87d84",
+        "native_va": 5099144,
+        "schema": 1,
+        "size": 1092
+      },
+      "map_symbol": "c-jpeg6b-core.jidctflt_text",
+      "name": "jidctflt_text",
+      "section": "_TEXT",
+      "size": 1092,
+      "status": "full_c_exact",
+      "unit": "jidctflt",
+      "va": 5099144
+    },
+    {
+      "baseline_sha256": "3b4af2e448daeaa756efa06f9468938e979cda4df4cc20a228fbf67295f56b46",
+      "file_offset": 902860,
+      "indexed_bytes": 0,
+      "instructions": 334,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 36544,
+        "native_sha256": "3b4af2e448daeaa756efa06f9468938e979cda4df4cc20a228fbf67295f56b46",
+        "native_va": 5100236,
+        "schema": 1,
+        "size": 1076
+      },
+      "map_symbol": "c-jpeg6b-core.jidctfst_text",
+      "name": "jidctfst_text",
+      "section": "_TEXT",
+      "size": 1076,
+      "status": "full_c_exact",
+      "unit": "jidctfst",
+      "va": 5100236
+    },
+    {
+      "baseline_sha256": "fcde0f44c31c5a6434b5d039ef19bcceb732afd688481f4cc9faba12767b5560",
+      "file_offset": 903936,
+      "indexed_bytes": 551,
+      "instructions": 479,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 37620,
+        "native_sha256": "fcde0f44c31c5a6434b5d039ef19bcceb732afd688481f4cc9faba12767b5560",
+        "native_va": 5101312,
+        "schema": 1,
+        "size": 1504
+      },
+      "map_symbol": "c-jpeg6b-core.jidctred_text",
+      "name": "jidctred_text",
+      "section": "_TEXT",
+      "size": 1504,
+      "status": "full_c_exact",
+      "unit": "jidctred",
+      "va": 5101312
+    },
+    {
+      "baseline_sha256": "a0fb85a0ed3f750593b9daa71c7c4fd0124bd57a7817b5b15bf1dd5934a56efe",
+      "file_offset": 905440,
+      "indexed_bytes": 7066,
+      "instructions": 2623,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 39124,
+        "native_sha256": "a0fb85a0ed3f750593b9daa71c7c4fd0124bd57a7817b5b15bf1dd5934a56efe",
+        "native_va": 5102816,
+        "schema": 1,
+        "size": 7768
+      },
+      "map_symbol": "c-jpeg6b-core.jdmarker_text",
+      "name": "jdmarker_text",
+      "section": "_TEXT",
+      "size": 7768,
+      "status": "full_c_exact",
+      "unit": "jdmarker",
+      "va": 5102816
+    },
+    {
+      "baseline_sha256": "4fce2e5ccb20af0260f3fa1d00518e646a7c4bcaca856ddede5037b5af9460e1",
+      "file_offset": 913208,
+      "indexed_bytes": 137,
+      "instructions": 79,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 46892,
+        "native_sha256": "4fce2e5ccb20af0260f3fa1d00518e646a7c4bcaca856ddede5037b5af9460e1",
+        "native_va": 5110584,
+        "schema": 1,
+        "size": 148
+      },
+      "map_symbol": "c-jpeg6b-core.jutils_text",
+      "name": "jutils_text",
+      "section": "_TEXT",
+      "size": 148,
+      "status": "full_c_exact",
+      "unit": "jutils",
+      "va": 5110584
+    },
+    {
+      "baseline_sha256": "df2e433f7c5cc5760758348f93ddaaa058fcc02fa6e98dbe5d1a4e086d6d4a0c",
+      "file_offset": 913356,
+      "indexed_bytes": 139,
+      "instructions": 61,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 47040,
+        "native_sha256": "df2e433f7c5cc5760758348f93ddaaa058fcc02fa6e98dbe5d1a4e086d6d4a0c",
+        "native_va": 5110732,
+        "schema": 1,
+        "size": 144
+      },
+      "map_symbol": "c-jpeg6b-core.jcomapi_text",
+      "name": "jcomapi_text",
+      "section": "_TEXT",
+      "size": 144,
+      "status": "full_c_exact",
+      "unit": "jcomapi",
+      "va": 5110732
+    },
+    {
+      "baseline_sha256": "4e8007c6dd6e17896047ac732d868c1eb150979193466a5e7b2758fd0c4f958e",
+      "file_offset": 913500,
+      "indexed_bytes": 267,
+      "instructions": 108,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 47184,
+        "native_sha256": "4e8007c6dd6e17896047ac732d868c1eb150979193466a5e7b2758fd0c4f958e",
+        "native_va": 5110876,
+        "schema": 1,
+        "size": 272
+      },
+      "map_symbol": "c-jpeg6b-core.jdatadst_text",
+      "name": "jdatadst_text",
+      "section": "_TEXT",
+      "size": 272,
+      "status": "full_c_exact",
+      "unit": "jdatadst",
+      "va": 5110876
+    },
+    {
+      "baseline_sha256": "8bd55b300f32c93f72667c605362f2595bf78114ea18d00a56f5fd46f60875b7",
+      "file_offset": 913772,
+      "indexed_bytes": 2506,
+      "instructions": 835,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 47456,
+        "native_sha256": "8bd55b300f32c93f72667c605362f2595bf78114ea18d00a56f5fd46f60875b7",
+        "native_va": 5111148,
+        "schema": 1,
+        "size": 2572
+      },
+      "map_symbol": "c-jpeg6b-core.jcparam_text",
+      "name": "jcparam_text",
+      "section": "_TEXT",
+      "size": 2572,
+      "status": "full_c_exact",
+      "unit": "jcparam",
+      "va": 5111148
+    },
+    {
+      "baseline_sha256": "ac4e689fb01fac5fac31881d70f18bcd1c21589348ef822d92d305451e690e27",
+      "file_offset": 916344,
+      "indexed_bytes": 359,
+      "instructions": 175,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 50028,
+        "native_sha256": "ac4e689fb01fac5fac31881d70f18bcd1c21589348ef822d92d305451e690e27",
+        "native_va": 5113720,
+        "schema": 1,
+        "size": 480
+      },
+      "map_symbol": "c-jpeg6b-core.jcapistd_text",
+      "name": "jcapistd_text",
+      "section": "_TEXT",
+      "size": 480,
+      "status": "full_c_exact",
+      "unit": "jcapistd",
+      "va": 5113720
+    },
+    {
+      "baseline_sha256": "2727f17e3acb0b986ffa0b1c6764ba81dfaa8f6d02e4288781c73906c16d8ed9",
+      "file_offset": 916824,
+      "indexed_bytes": 481,
+      "instructions": 300,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 50508,
+        "native_sha256": "2727f17e3acb0b986ffa0b1c6764ba81dfaa8f6d02e4288781c73906c16d8ed9",
+        "native_va": 5114200,
+        "schema": 1,
+        "size": 788
+      },
+      "map_symbol": "c-jpeg6b-core.jcapimin_text",
+      "name": "jcapimin_text",
+      "section": "_TEXT",
+      "size": 788,
+      "status": "full_c_exact",
+      "unit": "jcapimin",
+      "va": 5114200
+    },
+    {
+      "baseline_sha256": "79b7c0e5760fa71ea32ad93f9d0ced532fa1d1e4bae4766a1e3b14ea7ddc5503",
+      "file_offset": 917612,
+      "indexed_bytes": 0,
+      "instructions": 53,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 51296,
+        "native_sha256": "79b7c0e5760fa71ea32ad93f9d0ced532fa1d1e4bae4766a1e3b14ea7ddc5503",
+        "native_va": 5114988,
+        "schema": 1,
+        "size": 172
+      },
+      "map_symbol": "c-jpeg6b-core.jcinit_text",
+      "name": "jcinit_text",
+      "section": "_TEXT",
+      "size": 172,
+      "status": "full_c_exact",
+      "unit": "jcinit",
+      "va": 5114988
+    },
+    {
+      "baseline_sha256": "03fa7a1d4a281ce90e8cc37f555a688f7d63623dfa67991f70b8727f45d0f72d",
+      "file_offset": 917784,
+      "indexed_bytes": 563,
+      "instructions": 209,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 51468,
+        "native_sha256": "03fa7a1d4a281ce90e8cc37f555a688f7d63623dfa67991f70b8727f45d0f72d",
+        "native_va": 5115160,
+        "schema": 1,
+        "size": 572
+      },
+      "map_symbol": "c-jpeg6b-core.jcmarker_text#0",
+      "name": "jcmarker_text",
+      "section": "_TEXT",
+      "size": 572,
+      "status": "full_c_exact",
+      "unit": "jcmarker",
+      "va": 5115160
+    },
+    {
+      "baseline_sha256": "94b747d28a5f9bd05ff45795b6fd13371dfa5082a10fe852c3463af574442c49",
+      "file_offset": 918357,
+      "indexed_bytes": 579,
+      "instructions": 190,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 52041,
+        "native_sha256": "94b747d28a5f9bd05ff45795b6fd13371dfa5082a10fe852c3463af574442c49",
+        "native_va": 5115733,
+        "schema": 1,
+        "size": 591
+      },
+      "map_symbol": "c-jpeg6b-core.jcmarker_text#1",
+      "name": "jcmarker_text",
+      "section": "_TEXT",
+      "size": 591,
+      "status": "full_c_exact",
+      "unit": "jcmarker",
+      "va": 5115733
+    },
+    {
+      "baseline_sha256": "07a28281dfb4a002af2eca5ad8b629d4ef66f1822a05dc7e8109aa5655d0c797",
+      "file_offset": 919119,
+      "indexed_bytes": 725,
+      "instructions": 265,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 52803,
+        "native_sha256": "07a28281dfb4a002af2eca5ad8b629d4ef66f1822a05dc7e8109aa5655d0c797",
+        "native_va": 5116495,
+        "schema": 1,
+        "size": 753
+      },
+      "map_symbol": "c-jpeg6b-core.jcmarker_text#2",
+      "name": "jcmarker_text",
+      "section": "_TEXT",
+      "size": 753,
+      "status": "full_c_exact",
+      "unit": "jcmarker",
+      "va": 5116495
+    },
+    {
+      "baseline_sha256": "5630643ab68b9d7c52dfa90043add9de7367f2959e72886f444bf06f33afa9e2",
+      "file_offset": 919872,
+      "indexed_bytes": 2859,
+      "instructions": 872,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 53556,
+        "native_sha256": "5630643ab68b9d7c52dfa90043add9de7367f2959e72886f444bf06f33afa9e2",
+        "native_va": 5117248,
+        "schema": 1,
+        "size": 2864
+      },
+      "map_symbol": "c-jpeg6b-core.jcmaster_text",
+      "name": "jcmaster_text",
+      "section": "_TEXT",
+      "size": 2864,
+      "status": "full_c_exact",
+      "unit": "jcmaster",
+      "va": 5117248
+    },
+    {
+      "baseline_sha256": "69c00e65e9ccbced3350be2d9f233787d76196d6718bedffb1ddddcec637afc2",
+      "file_offset": 922736,
+      "indexed_bytes": 282,
+      "instructions": 134,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 56420,
+        "native_sha256": "69c00e65e9ccbced3350be2d9f233787d76196d6718bedffb1ddddcec637afc2",
+        "native_va": 5120112,
+        "schema": 1,
+        "size": 348
+      },
+      "map_symbol": "c-jpeg6b-core.jcmainct_text",
+      "name": "jcmainct_text",
+      "section": "_TEXT",
+      "size": 348,
+      "status": "full_c_exact",
+      "unit": "jcmainct",
+      "va": 5120112
+    },
+    {
+      "baseline_sha256": "9839e5d28e8d65bae5b777d6dba86160d04e4ad01916dd6459a5ca1f728370fd",
+      "file_offset": 923084,
+      "indexed_bytes": 1331,
+      "instructions": 492,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 56768,
+        "native_sha256": "9839e5d28e8d65bae5b777d6dba86160d04e4ad01916dd6459a5ca1f728370fd",
+        "native_va": 5120460,
+        "schema": 1,
+        "size": 1340
+      },
+      "map_symbol": "c-jpeg6b-core.jcprepct_text",
+      "name": "jcprepct_text",
+      "section": "_TEXT",
+      "size": 1340,
+      "status": "full_c_exact",
+      "unit": "jcprepct",
+      "va": 5120460
+    },
+    {
+      "baseline_sha256": "ad32e881f1c119780e2e255ad9ff6c4f9f75460e0fa00c17051fce2822394d71",
+      "file_offset": 924424,
+      "indexed_bytes": 2041,
+      "instructions": 647,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 58108,
+        "native_sha256": "ad32e881f1c119780e2e255ad9ff6c4f9f75460e0fa00c17051fce2822394d71",
+        "native_va": 5121800,
+        "schema": 1,
+        "size": 2052
+      },
+      "map_symbol": "c-jpeg6b-core.jccoefct_text",
+      "name": "jccoefct_text",
+      "section": "_TEXT",
+      "size": 2052,
+      "status": "full_c_exact",
+      "unit": "jccoefct",
+      "va": 5121800
+    },
+    {
+      "baseline_sha256": "8e2a1265ba6fc7f43b08a4f9f25ccb6ff706f1c120ad147efedadc6f45713609",
+      "file_offset": 926476,
+      "indexed_bytes": 1117,
+      "instructions": 588,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 60160,
+        "native_sha256": "8e2a1265ba6fc7f43b08a4f9f25ccb6ff706f1c120ad147efedadc6f45713609",
+        "native_va": 5123852,
+        "schema": 1,
+        "size": 1672
+      },
+      "map_symbol": "c-jpeg6b-core.jccolor_text",
+      "name": "jccolor_text",
+      "section": "_TEXT",
+      "size": 1672,
+      "status": "full_c_exact",
+      "unit": "jccolor",
+      "va": 5123852
+    },
+    {
+      "baseline_sha256": "45f0fb9d3cc13f26db38f67f446de18d071dc504a7e6d47d0366d1f08247527c",
+      "file_offset": 928148,
+      "indexed_bytes": 2327,
+      "instructions": 861,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 61832,
+        "native_sha256": "45f0fb9d3cc13f26db38f67f446de18d071dc504a7e6d47d0366d1f08247527c",
+        "native_va": 5125524,
+        "schema": 1,
+        "size": 2344
+      },
+      "map_symbol": "c-jpeg6b-core.jcsample_text",
+      "name": "jcsample_text",
+      "section": "_TEXT",
+      "size": 2344,
+      "status": "full_c_exact",
+      "unit": "jcsample",
+      "va": 5125524
+    },
+    {
+      "baseline_sha256": "0f88c2473ece44ffdce155a2bdc7209f7cf76e0fe06a67fa2d2d1b1e77f33246",
+      "file_offset": 930492,
+      "indexed_bytes": 0,
+      "instructions": 428,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 64176,
+        "native_sha256": "0f88c2473ece44ffdce155a2bdc7209f7cf76e0fe06a67fa2d2d1b1e77f33246",
+        "native_va": 5127868,
+        "schema": 1,
+        "size": 1304
+      },
+      "map_symbol": "c-jpeg6b-core.jcdctmgr_text",
+      "name": "jcdctmgr_text",
+      "section": "_TEXT",
+      "size": 1304,
+      "status": "full_c_exact",
+      "unit": "jcdctmgr",
+      "va": 5127868
+    },
+    {
+      "baseline_sha256": "34395d96470f50465355f0b2f33cac939b99280f76e64a2d3f5cab265933b9a8",
+      "file_offset": 931796,
+      "indexed_bytes": 2360,
+      "instructions": 945,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 65480,
+        "native_sha256": "34395d96470f50465355f0b2f33cac939b99280f76e64a2d3f5cab265933b9a8",
+        "native_va": 5129172,
+        "schema": 1,
+        "size": 2772
+      },
+      "map_symbol": "c-jpeg6b-core.jcphuff_text",
+      "name": "jcphuff_text",
+      "section": "_TEXT",
+      "size": 2772,
+      "status": "full_c_exact",
+      "unit": "jcphuff",
+      "va": 5129172
+    },
+    {
+      "baseline_sha256": "0364c74fcd2861b5e273725340e67002b4f8b5d64019fcad79a9054b66dcee4f",
+      "file_offset": 934568,
+      "indexed_bytes": 0,
+      "instructions": 207,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 68252,
+        "native_sha256": "0364c74fcd2861b5e273725340e67002b4f8b5d64019fcad79a9054b66dcee4f",
+        "native_va": 5131944,
+        "schema": 1,
+        "size": 620
+      },
+      "map_symbol": "c-jpeg6b-core.jfdctfst_text",
+      "name": "jfdctfst_text",
+      "section": "_TEXT",
+      "size": 620,
+      "status": "full_c_exact",
+      "unit": "jfdctfst",
+      "va": 5131944
+    },
+    {
+      "baseline_sha256": "a6eaa39f16e1c7b99f9adfd47f9a4f9d2daeaa391e39e7e8134df8919eebac7b",
+      "file_offset": 935188,
+      "indexed_bytes": 0,
+      "instructions": 213,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 68872,
+        "native_sha256": "a6eaa39f16e1c7b99f9adfd47f9a4f9d2daeaa391e39e7e8134df8919eebac7b",
+        "native_va": 5132564,
+        "schema": 1,
+        "size": 812
+      },
+      "map_symbol": "c-jpeg6b-core.jfdctflt_text",
+      "name": "jfdctflt_text",
+      "section": "_TEXT",
+      "size": 812,
+      "status": "full_c_exact",
+      "unit": "jfdctflt",
+      "va": 5132564
+    },
+    {
+      "baseline_sha256": "457004edc359dff96e9b72bddd65e36b347afe3296e7ed5149ed174b4eb63c53",
+      "file_offset": 936000,
+      "indexed_bytes": 2803,
+      "instructions": 1153,
+      "link_proof": {
+        "cfg_profile": "bcc56-omf-replay-v1",
+        "compiled_va": 69684,
+        "native_sha256": "457004edc359dff96e9b72bddd65e36b347afe3296e7ed5149ed174b4eb63c53",
+        "native_va": 5133376,
+        "schema": 1,
+        "size": 3232
+      },
+      "map_symbol": "c-jpeg6b-core.jchuff_text",
+      "name": "jchuff_text",
+      "section": "_TEXT",
+      "size": 3232,
+      "status": "full_c_exact",
+      "unit": "jchuff",
+      "va": 5133376
+    }
+  ],
+  "idr_public_matches": [
+    "@jcopy_block_row",
+    "@jcopy_sample_rows",
+    "@jdiv_round_up",
+    "@jinit_1pass_quantizer",
+    "@jinit_2pass_quantizer",
+    "@jinit_c_coef_controller",
+    "@jinit_c_main_controller",
+    "@jinit_c_master_control",
+    "@jinit_c_prep_controller",
+    "@jinit_color_converter",
+    "@jinit_color_deconverter",
+    "@jinit_compress_master",
+    "@jinit_d_coef_controller",
+    "@jinit_d_main_controller",
+    "@jinit_d_post_controller",
+    "@jinit_downsampler",
+    "@jinit_forward_dct",
+    "@jinit_huff_decoder",
+    "@jinit_huff_encoder",
+    "@jinit_input_controller",
+    "@jinit_inverse_dct",
+    "@jinit_marker_reader",
+    "@jinit_marker_writer",
+    "@jinit_master_decompress",
+    "@jinit_memory_mgr",
+    "@jinit_merged_upsampler",
+    "@jinit_phuff_decoder",
+    "@jinit_phuff_encoder",
+    "@jinit_upsampler",
+    "@jpeg_abort",
+    "@jpeg_alloc_huff_table",
+    "@jpeg_alloc_quant_table",
+    "@jpeg_fdct_float",
+    "@jpeg_fdct_ifast",
+    "@jpeg_fill_bit_buffer",
+    "@jpeg_free_large",
+    "@jpeg_free_small",
+    "@jpeg_gen_optimal_table",
+    "@jpeg_get_large",
+    "@jpeg_get_small",
+    "@jpeg_huff_decode",
+    "@jpeg_idct_1x1",
+    "@jpeg_idct_2x2",
+    "@jpeg_idct_4x4",
+    "@jpeg_idct_float",
+    "@jpeg_idct_ifast",
+    "@jpeg_make_c_derived_tbl",
+    "@jpeg_make_d_derived_tbl",
+    "@jpeg_mem_available",
+    "@jpeg_mem_init",
+    "@jpeg_mem_term",
+    "@jpeg_open_backing_store",
+    "@jpeg_resync_to_restart",
+    "@jpeg_suppress_tables",
+    "@jround_up",
+    "@jzero_far"
+  ],
+  "indexed_bytes": 61524,
+  "layer": {
+    "bases": {
+      "_DATA": 9391792,
+      "_TEXT": 5063692
+    },
+    "bridges": {
+      "__ftol": 5058476,
+      "_fflush": 5058468,
+      "_fread": 5058412,
+      "_free": 5058352,
+      "_fwrite": 5058440,
+      "_malloc": 5058336,
+      "_memcpy": 5058392,
+      "_memset": 5058368
+    },
+    "compiler": {
+      "path": "Bin/bcc32.exe",
+      "sha256": "b6132ef6214568dcd22370979ee87b127c369de79602e75cad027243d927cac0"
+    },
+    "compiler_profile": "bcc56-omf-replay-v1",
+    "flags": [
+      "-3",
+      "-a4",
+      "-pr",
+      "-O2",
+      "-k-",
+      "-d"
+    ],
+    "headers": [
+      {
+        "path": "_defs.h",
+        "sha256": "21004a70f930230f2d0bc011beed865f47ea7f7440f08bb9a284022845e4a0dd"
+      },
+      {
+        "path": "_loc.h",
+        "sha256": "1dc09e18c274670a57dac761722047d347b3a2a0c285908738e73bad3e70490f"
+      },
+      {
+        "path": "_nfile.h",
+        "sha256": "50aed559fc38e2c26efc1887032bb7ce28b18c0fec9b88b97f2cfe3fb62130cb"
+      },
+      {
+        "path": "_null.h",
+        "sha256": "891bb9cd7f0a28f85d15fecb7b1251f7e10405b028ab4e6508fea1ed8a1169fc"
+      },
+      {
+        "path": "_stddef.h",
+        "sha256": "791ab540c3c3fcbc9e33d795f52b70576bcf411c56b4aa1769efe6061ac5b5bd"
+      },
+      {
+        "path": "_str.h",
+        "sha256": "ee247eb8e0e0ee433765227af97d29fc49d787adf744f7028651e8a106712066"
+      },
+      {
+        "path": "errno.h",
+        "sha256": "77231921774e1ea122e0abba54058993de78c242762aaa5e5eec2893d8c72aa6"
+      },
+      {
+        "path": "mem.h",
+        "sha256": "5dbf328160d71f63055dd0e0a444381795a18b9aac26de6abf16f3c791a207c3"
+      },
+      {
+        "path": "oldstl/locale.h",
+        "sha256": "82ab673c5c3b5a7ad6e3521e32003e315f08496fb07434ec6df29959e5a456f8"
+      },
+      {
+        "path": "search.h",
+        "sha256": "4b8890d61bfac7271c0a6cc401b3754b95b59c767f8f963ea2ae74f47cfb68be"
+      },
+      {
+        "path": "stddef.h",
+        "sha256": "830533526343f2245e048dc28c4b766cc73bce80d7e4c887c576ccee05028058"
+      },
+      {
+        "path": "stdio.h",
+        "sha256": "0a06f4bbc791b7012d5da3b65882ce7740e781cef36dc8531b449b34e58fc76a"
+      },
+      {
+        "path": "stdlib.h",
+        "sha256": "eb33d36703413bce025175db62472475308cbb4eef160a1ed4b63a36ef56db5b"
+      },
+      {
+        "path": "string.h",
+        "sha256": "9ac6725d5896df91d53ac8a7922b7af5a6df783a98e261a1f3861b7f668509da"
+      }
+    ],
+    "include_directory": "Include",
+    "module": "c-jpeg6b-core-20261123",
+    "objects": [
+      "jdapimin",
+      "jmemmgr",
+      "jmemnobs",
+      "jdinput",
+      "jdatasrc",
+      "jdapistd",
+      "jdmaster",
+      "jdphuff",
+      "jdhuff",
+      "jdmerge",
+      "jdcolor",
+      "jquant1",
+      "jquant2",
+      "jdmainct",
+      "jdcoefct",
+      "jdpostct",
+      "jddctmgr",
+      "jdsample",
+      "jidctflt",
+      "jidctfst",
+      "jidctint",
+      "jidctred",
+      "jdmarker",
+      "jutils",
+      "jcomapi",
+      "jdatadst",
+      "jcparam",
+      "jcapistd",
+      "jcapimin",
+      "jcinit",
+      "jcmarker",
+      "jcmaster",
+      "jcmainct",
+      "jcprepct",
+      "jccoefct",
+      "jccolor",
+      "jcsample",
+      "jcdctmgr",
+      "jcphuff",
+      "jfdctint",
+      "jfdctfst",
+      "jfdctflt",
+      "jchuff"
+    ],
+    "origin": "recovered_c",
+    "sizes": {
+      "_DATA": 2172,
+      "_TEXT": 72916
+    },
+    "source_directory": "c-jpeg6b-core",
+    "sources": [
+      {
+        "path": "c-jpeg6b-core/jcapimin.c",
+        "sha256": "f65d76fbedbe7826fccd6f7cdc71ecd592118151de3c6c7d58878ef9a50e00cc"
+      },
+      {
+        "path": "c-jpeg6b-core/jcapistd.c",
+        "sha256": "b8243f0ef7b82ec37021230ff9ad084552201860da4ec836187125eaa2c000b8"
+      },
+      {
+        "path": "c-jpeg6b-core/jccoefct.c",
+        "sha256": "23787eb1d05beb099a7bad829c41440c33dd0c7ad4490f6eb772e0abd306c366"
+      },
+      {
+        "path": "c-jpeg6b-core/jccolor.c",
+        "sha256": "4556c9bab587c9464b271811bf064e0bd668c3df4ff08ad8ed7c39261cf7f26f"
+      },
+      {
+        "path": "c-jpeg6b-core/jcdctmgr.c",
+        "sha256": "62a308135f5514d4046541749bcd2169074188eb185419d71dadc5f181fd4dc8"
+      },
+      {
+        "path": "c-jpeg6b-core/jchuff.c",
+        "sha256": "4dfd146f8e76a315c43e35569546870f1fcab1fac98d5cd0fd286f44cc6e05d7"
+      },
+      {
+        "path": "c-jpeg6b-core/jchuff.h",
+        "sha256": "b282d23f0d050f2c07ede2c6e009cc76db5257ccae2a444e9bfdc2ed2c0f8e24"
+      },
+      {
+        "path": "c-jpeg6b-core/jcinit.c",
+        "sha256": "e9a94bf2ad1ad5a524ee6e0d938cce30da21f0b6ed13f409fc63791c5d9b2d76"
+      },
+      {
+        "path": "c-jpeg6b-core/jcmainct.c",
+        "sha256": "c9f8a9d96fcb62f4ccce3e10b869823377a2987df96b311bece7a49d3f4c1b4c"
+      },
+      {
+        "path": "c-jpeg6b-core/jcmarker.c",
+        "sha256": "9cfee3f16d002f202f40636bfdeabe062698d80e30c456a70a9076cd545490ef"
+      },
+      {
+        "path": "c-jpeg6b-core/jcmaster.c",
+        "sha256": "3480dcddf50923e5e503fce0bb16e49d84b786dfefc350a1a43082e3907f2c9d"
+      },
+      {
+        "path": "c-jpeg6b-core/jcomapi.c",
+        "sha256": "2653b0552a4ff16533eb4d981751e26600fa33ead5e6851e4a4b288aba9109c0"
+      },
+      {
+        "path": "c-jpeg6b-core/jconfig.h",
+        "sha256": "8587d21e77fdb307279ca102b975fe8d4cbaebe0e14fd996b25be3eab067f826"
+      },
+      {
+        "path": "c-jpeg6b-core/jcparam.c",
+        "sha256": "ebb10c02c66ea5ff42ad2bba8aaaa5637822e0b4da69a6327eb860f8a9c48ab0"
+      },
+      {
+        "path": "c-jpeg6b-core/jcphuff.c",
+        "sha256": "22eb6fa782c1dbcd8da93c74d5f02fe1fb1f950fc3dbab9e1db613d71da4efb6"
+      },
+      {
+        "path": "c-jpeg6b-core/jcprepct.c",
+        "sha256": "6f7fc9620f2b4022d09f418685015b6fd8223f5071ecc17b9b07e4ac42325b57"
+      },
+      {
+        "path": "c-jpeg6b-core/jcsample.c",
+        "sha256": "01bc81cd5487f4f3af59ae2ceb8d8ed34bf5a70c93db3020491c851931a0b39d"
+      },
+      {
+        "path": "c-jpeg6b-core/jctrans.c",
+        "sha256": "a46590213357aa623951fa93d00fe7035fc1fd98317c31874eb93ad895744531"
+      },
+      {
+        "path": "c-jpeg6b-core/jdapimin.c",
+        "sha256": "1103ee2bd2ac5f5159c35ba24ef901c2ccf51aa056fd62dcbc8af19634196f4f"
+      },
+      {
+        "path": "c-jpeg6b-core/jdapistd.c",
+        "sha256": "754d318039d2ac5ec36a77093fd4e6aa8eb85a26b4a4c4573dda83ff57caf3c6"
+      },
+      {
+        "path": "c-jpeg6b-core/jdatadst.c",
+        "sha256": "0794a7489d223b2dac9b5cde674527f4f9ed8fee338838c6608d1f80886aeed5"
+      },
+      {
+        "path": "c-jpeg6b-core/jdatasrc.c",
+        "sha256": "9f10af7a7277508861d08471cc4e1d4a9ac0c5be510fd3211e116e1f3dd2f855"
+      },
+      {
+        "path": "c-jpeg6b-core/jdcoefct.c",
+        "sha256": "f25b654083fd2a8debb178f078c888380095eb9e8dd32c7bdad2b4b7c563b858"
+      },
+      {
+        "path": "c-jpeg6b-core/jdcolor.c",
+        "sha256": "d80905bb0da091613c7b7c6b42df0132e10babf353366ddf967987d6fc8034ec"
+      },
+      {
+        "path": "c-jpeg6b-core/jdct.h",
+        "sha256": "2381b99b0a3acd18abbde82d31a9ce53a6d97d09f88c7e0381046f4cbf0484c3"
+      },
+      {
+        "path": "c-jpeg6b-core/jddctmgr.c",
+        "sha256": "a424986bab027443c0d63b5dfdf4616b52cde927515db7ae51fcfb831553f869"
+      },
+      {
+        "path": "c-jpeg6b-core/jdhuff.c",
+        "sha256": "e9f2b4ccca5262256d39a1f1d7c30330f1fa36c517555c4b3421f81ccc0b7201"
+      },
+      {
+        "path": "c-jpeg6b-core/jdhuff.h",
+        "sha256": "00e890b0bff0e03649f5aeb6171c3b6f4bd10c8370a4533e87d2c62703124bcd"
+      },
+      {
+        "path": "c-jpeg6b-core/jdinput.c",
+        "sha256": "2cfcafd4be27753bd0d318b94ea9bc612da82c5260303da4a1ea001728d62491"
+      },
+      {
+        "path": "c-jpeg6b-core/jdmainct.c",
+        "sha256": "7d90e029f4862da2d606ea87c9b549299d44c659a294c10bbf9f8aa5a48113d5"
+      },
+      {
+        "path": "c-jpeg6b-core/jdmarker.c",
+        "sha256": "d383e83540f74d1dc18797f0c13cb31d4743d79bc5fa6c68ab63c202df460836"
+      },
+      {
+        "path": "c-jpeg6b-core/jdmaster.c",
+        "sha256": "38cd8cd9ac932dadca24ad96cd7895e0e7e478dac0143f774fefd2db2d897c82"
+      },
+      {
+        "path": "c-jpeg6b-core/jdmerge.c",
+        "sha256": "a33a24061d74d352c485c2b83c1f1fbcde4f902d6d08ba5c2f5b504f38dc993e"
+      },
+      {
+        "path": "c-jpeg6b-core/jdphuff.c",
+        "sha256": "546c0055d772ffd433259723da2ee518d2910b6b57d84385c9399b172f18980b"
+      },
+      {
+        "path": "c-jpeg6b-core/jdpostct.c",
+        "sha256": "06834f92807a257b2d4fdad562b58c338d960e2510c9ef6822e08c3e2edb6fb1"
+      },
+      {
+        "path": "c-jpeg6b-core/jdsample.c",
+        "sha256": "c6367f2e3a2402a7f6200ffcd3730da76b0b7941da34fc826663c35d18611374"
+      },
+      {
+        "path": "c-jpeg6b-core/jdtrans.c",
+        "sha256": "9443330e2081ff64a931fbf10267ede4b3ebe1bdcb45e57e9606164fe88222ec"
+      },
+      {
+        "path": "c-jpeg6b-core/jerror.c",
+        "sha256": "bf0e15e8ee98963201e25c8c1828f6200659ffa5b8bcde66c8cfacb2074a9916"
+      },
+      {
+        "path": "c-jpeg6b-core/jerror.h",
+        "sha256": "683837dfe45f32624aa979a42300565fbdda38c3e334fb70682451f2818edde3"
+      },
+      {
+        "path": "c-jpeg6b-core/jfdctflt.c",
+        "sha256": "360aa8079574d3a1dabd4d273ab1aff7cc1ec648dcd7b457cf865bffabcd6dce"
+      },
+      {
+        "path": "c-jpeg6b-core/jfdctfst.c",
+        "sha256": "a68fb6189b53c4c98558d86f632352de53acf2df1cc8971cdae8aac2b17c6ca7"
+      },
+      {
+        "path": "c-jpeg6b-core/jfdctint.c",
+        "sha256": "12dc2aff82e86cbf41cfda74e0557b419cb90a32f49f01909982e00f6d9b9e16"
+      },
+      {
+        "path": "c-jpeg6b-core/jidctflt.c",
+        "sha256": "9af93995a72024fda1bb87831c7c75cbff9863db560ca78d2f452f8711aff643"
+      },
+      {
+        "path": "c-jpeg6b-core/jidctfst.c",
+        "sha256": "ca3f34e24164c7c4c26589ebde3574ccf80b1320b4c5e9bc9dd29ef00f627968"
+      },
+      {
+        "path": "c-jpeg6b-core/jidctint.c",
+        "sha256": "9e49986578e2ac1667cdcdf05272624e9e6281d627ed6a266aac1214f177a326"
+      },
+      {
+        "path": "c-jpeg6b-core/jidctred.c",
+        "sha256": "39fb3ebfb082130b0327e9789a077da578e11486f97f43e10f750e1c945cfa97"
+      },
+      {
+        "path": "c-jpeg6b-core/jinclude.h",
+        "sha256": "a41e645742864969b4cac5df68a0ebd54fa34e1988d7d889fb7ce1501cab7285"
+      },
+      {
+        "path": "c-jpeg6b-core/jmemmgr.c",
+        "sha256": "4bba8e8e1df3a871739ecf60009d6e77653bb027fc7dfd4ed1a48b8fc7f165da"
+      },
+      {
+        "path": "c-jpeg6b-core/jmemnobs.c",
+        "sha256": "2b7d9eca01c2befd986d33a81c844b569eefe4fcee91192a4970a3e8c00d84e5"
+      },
+      {
+        "path": "c-jpeg6b-core/jmemsys.h",
+        "sha256": "8bd96ad37e97ad83f5b5331fa2abd23ebb2d3c78da6935bb8343d212b7a3ad1f"
+      },
+      {
+        "path": "c-jpeg6b-core/jmorecfg.h",
+        "sha256": "e43a2fb96f1ca95b550df1da030324484f2d465cd928c48591e5274e2a041727"
+      },
+      {
+        "path": "c-jpeg6b-core/jpegint.h",
+        "sha256": "71081e0cecf25499438bd840307f7a3c337a984738b41e56bb88e37c8f9ce015"
+      },
+      {
+        "path": "c-jpeg6b-core/jpeglib.h",
+        "sha256": "608024f1bc8e796024717fb569bdbc6138690c4f1cd2cacb3ebaa54261cd67b1"
+      },
+      {
+        "path": "c-jpeg6b-core/jquant1.c",
+        "sha256": "d5e8f183078ddb6219d212f980eb26733e3d163897b22d9259a56d547d7592bf"
+      },
+      {
+        "path": "c-jpeg6b-core/jquant2.c",
+        "sha256": "5eface4316602c295524f625bcd4ef12ec3289132f2e06b0c618426c5c501872"
+      },
+      {
+        "path": "c-jpeg6b-core/jutils.c",
+        "sha256": "fbcb15d45a2b1b9616fce50dcaadbe8c0cd0403d0e7c7fad431a36e2f04b02b4"
+      },
+      {
+        "path": "c-jpeg6b-core/jversion.h",
+        "sha256": "5ef0ce7bb87a2554879163e371c1a92eaedf78163cdbaf15d8cd830205282917"
+      }
+    ]
+  },
+  "module": "c-jpeg6b-core-20261123",
+  "relative_calls": 164,
+  "schema": 1,
+  "sections": {
+    "_DATA": {
+      "sha256": "3b9916011a96cb6bb3b04835ed1eb3cac3436cc9e3772098254e5e282e107322",
+      "size": 2172,
+      "va": 9391792
+    },
+    "_TEXT": {
+      "sha256": "cc97801a327036f58cfbb5bc82a02f53a24f9c71e7c07bd70e084b19926adb0f",
+      "size": 72916,
+      "va": 5063692
+    }
+  },
+  "source_edit_completed": false
+}
