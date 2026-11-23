@@ -103,7 +103,7 @@ def emit(x, L, lifted):
 
 if __name__ == '__main__':
     import collections
-    src = json.loads(Path(SRC).read_bytes())
+    src = gm.prepare(json.loads(Path(SRC).read_bytes()))
     out, why = [], collections.Counter()
     for x in src:
         try:

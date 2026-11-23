@@ -7,6 +7,8 @@ decomp/experiments/game-template-bodies-ROUND-DATE and the units go to
 decomp/recovered/pascal-game-template-bodies-ROUND-DATE; build.py and verify.py are copied from
 the BASE_ROUND experiment (DATE and BASE_DATE env, default 20261123). The generator files are
 stored in the experiment as its frozen inputs. Claim, build, freeze and ledger follow in finalize.sh.
+Companion units of imported-data cells (GC<key>) are written too, but a base round's build.py
+has no cell binding yet, so winners with cells cannot be credited until one does.
 """
 import json, os, re, sys
 from pathlib import Path
@@ -34,6 +36,11 @@ for g in items:
             targets[g['unit'] + '.dep_' + nm] = int(nm, 16)
     for k, v in g.get('binds', {}).items():
         targets[k] = v
+    for unit, text in g.get('extra', {}).items():
+        # companion unit of imported-data cells; the round's prover must also bind the cells
+        (U / (unit + '.pas')).write_bytes(text.replace('\r\n', '\n').encode('latin-1'))
+        for nm in re.findall(r'^  dep_([0-9A-F]{8}):', text, re.M):
+            targets[unit + '.dep_' + nm] = int(nm, 16)
 name = f'GameTemplateBodies{rnd}'
 dpr = f'library {name};\nuses\n' + ',\n'.join('  ' + g['unit'] for g in items) + ';\n' + \
       f'var Keep: array[0..{len(items) - 1}] of Pointer;\nbegin\n' + \

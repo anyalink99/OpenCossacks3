@@ -17,7 +17,9 @@ out=Path(tempfile.mkdtemp(prefix='g1-',dir=ROOT/'.local'));U='pascal-game-probe'
 NL='\n'
 def write(items):
     shutil.rmtree(out/U,ignore_errors=True);(out/U).mkdir()
-    for g in items:(out/U/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
+    for g in items:
+        (out/U/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
+        for u_,t_ in g.get('extra',{}).items():(out/U/(u_+'.pas')).write_text(t_,encoding='latin-1')
     keep=[f"  Keep[{i}] := {g['unit']}.{g['keep'][1:]};" for i,g in enumerate(items)]
     (out/U/'GameProbe.dpr').write_text('library GameProbe;'+NL+'uses '+(','+NL).join(g['unit'] for g in items)+';'+NL+f'var Keep: array[0..{len(items)-1}] of Pointer;'+NL+'begin'+NL+NL.join(keep).replace(':= ',':= @')+NL+'end.'+NL)
 n,index,m,pins=base.base.p.inputs();cfg=base.settings(m);cfg.update(source_directory=U,entry_point='GameProbe.dpr',output_image='GameProbe.dll')
@@ -28,7 +30,9 @@ def precheck(items):
     """Compile every unit alone (fast DCU build) and drop the ones that do not compile."""
     import subprocess
     d=out/'pre';shutil.rmtree(d,ignore_errors=True);d.mkdir()
-    for g in items:(d/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
+    for g in items:
+        (d/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
+        for u_,t_ in g.get('extra',{}).items():(d/(u_+'.pas')).write_text(t_,encoding='latin-1')
     keep=[]
     for g in items:
         r=subprocess.run([cfg['compiler'],'-Q','-U'+cfg['library_directory'],'-N'+str(d),'-$O+','-$R-','-$Q-','-$B-','-$C-',g['unit']+'.pas'],cwd=d,capture_output=True,text=True,errors='replace')
@@ -105,6 +109,22 @@ def literal_bindings(cc,at,code,n,va,raw,bind):
             if _ib(n,nt-8,ln+9)!=_ib(cc,ct-8,ln+9):continue
         except Exception:continue
         bind.setdefault(ct,nt)
+def cell_bindings(cc,at,code,n,va,raw,bind):
+    """Imported-data cells ({$G+}): bind a compiled cell operand to the native cell operand at the
+    same offset, after checking that both are relocated DATA dwords whose relocated values are
+    the addresses of a variable pair already bound from the MAP (compiled dep_V -> native V)."""
+    global _NREL
+    if _NREL is None:_NREL=set(_rt(n))
+    crel=set(_rt(cc))
+    sec=lambda pe_,a:(lambda s:s.Name.rstrip(bytes(1)) if s else None)(pe_.get_section_by_rva(a-pe_.OPTIONAL_HEADER.ImageBase))
+    for off in range(len(raw)-3):
+        if va+off not in _NREL or at+off not in crel:continue
+        nt=int.from_bytes(raw[off:off+4],'little');ct=int.from_bytes(code[off:off+4],'little')
+        if sec(n,nt)!=b'DATA' or sec(cc,ct)!=b'DATA' or nt not in _NREL or ct not in crel:continue
+        try:nv=int.from_bytes(_ib(n,nt,4),'little');cv=int.from_bytes(_ib(cc,ct,4),'little')
+        except Exception:continue
+        if cv in bind and bind[cv]==nv and sec(n,nv) in (b'DATA',b'BSS'):
+            assert bind.setdefault(ct,nt)==nt,('cell bound twice',hex(ct))
 def bound2(pe,at,up,h):
     try:return base.bound(pe,at,up,h)[0]
     except Exception as e:
@@ -119,7 +139,7 @@ for g in items:
         sy=code_symbols(text,cc,g['unit'],allow_methods=True)
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
         raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
-        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol'])
+        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind)
         p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
         r.update(ok=True,size=len(raw))
     except Exception as e:

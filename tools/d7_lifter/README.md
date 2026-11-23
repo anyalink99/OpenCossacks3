@@ -32,6 +32,7 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 | `gen_br.py` | Branch-aware lifter: `if`/`else`, `and`, `Exit`, local variables kept in callee-saved registers, and compiler temporaries (`TEMPS=1`). |
 | `gen_try.py` | Routines with string locals finalized by an implicit `try`/`finally`. |
 | `gen_ctor2.py` | Constructors with branchy bodies. |
+| `cells.py` | Imported-data cells (`{$G+}`). It folds `mov r, [C]; op [r]` into an access to the variable that the cell `C` points to, and marks the variable imported. The emitter then declares it in a companion unit `GC<key>`. |
 | `class_resolver.py` | Class resolver. It combines the VMT metadata (`decomp/reference/delphi_metadata.json`) with the class-layout oracle. `routine_class` gives a routine's class (from its IDR name, or the class whose VMT slot, published method or property accessor introduces its address). `field_type` gives a field's type, `slot_target` the address in a virtual slot, `class_size` the instance size. |
 | `image.py` | Native image helpers: operand kinds (literal, class, code, global) and AnsiString literals. |
 | `accepted.py` | VAs to skip: accepted experiments, earlier template selections, active claims. |
@@ -39,7 +40,7 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 | `classify.py` | Groups `DBG` dumps by their first differing instruction. |
 | `drive.py`, `pack.py`, `finalize.sh` | Batch driver, round packager and the claim/build/ledger/commit sequence. |
 
-Variants are chosen by argument and environment variables. `ORC=1` (the default) types fields of
+Variants are chosen by argument and environment variables. `CELLS=1` (the default) folds imported-data cells. `ORC=1` (the default) types fields of
 Self from the class oracle when their use only says "integer". `TEMPS=1` introduces locals for
 values read more than once. `ALIAS`, `TWOPASS` and `CMPFIX` default to on; they control aliased
 locals, the two-pass render and object comparisons without casts. The Delphi 7 code-generation
@@ -55,13 +56,31 @@ virtual methods, published methods and property accessors have a known owner. Vi
 already lift from the slot offset alone (`mov r, [obj]; call [r + N]`, and `Destroy` through slot
 −4), so slot targets serve naming, not code generation.
 
+## Imported-data cells
+
+Under `{$G+}`, the Delphi 7 default, a unit reads *another* unit's variable through a DATA cell
+holding its address: `mov r, [C]; mov r, [r]`, or `call r` for a procedure variable. See
+[imported-data-cells-20261123](../../decomp/experiments/imported-data-cells-20261123/README.md).
+The route has three parts:
+- `cells.py` folds the pair when `C` is a relocated DATA dword pointing into DATA or BSS, the next
+  instruction uses `r` only as `[r]`, and no branch lands between them.
+- The emitter declares the variable in the companion unit `GC<key>` and compiles the body's unit
+  `{$G+}`. A class-typed view stays in the body unit as `dep_V: TW... absolute GC<key>.dep_V`,
+  which still compiles through the cell. A procedure variable gets its type from the call:
+  pushed arguments with `add esp, 4n` or `pop ecx` after the call are `cdecl`; otherwise
+  `stdcall`. A nil test of it is `Integer(@dep_V)`.
+- `probe.py` binds a compiled cell operand to the native one at the same offset, only when both
+  are relocated DATA dwords whose relocated values are a variable pair already bound from the MAP.
+
+On 2026-11-23, 549 unaccepted routines (222,713 bytes) had foldable cells. 36 of them proved
+(1,684 bytes), and comparing against the previous lifter showed no change for routines without
+cells. Global reads and stores now also keep their byte width, which proved 5 more bodies
+(150 bytes). None of these is packaged or credited yet: `pack.py` writes the companion units, but the
+round `build.py`/`verify.py` it copies has no cell binding, so a cell round needs one first. Most of the remaining cell routines
+stop on the same gaps as the rest (below): `add` forms (164) and frames (101).
+
 ## Known gaps, largest first
 
-- **Imported-data cells.** These are `mov r, [C]; mov r, [r]`, including the OpenAL
-  `call eax` calls: up to 1,005 index routines. The variable must live in another unit and the
-  body's unit be compiled `{$G+}`; the prover must bind the compiled cell to the native cell. See
-  [imported-data-cells-20261123](../../decomp/experiments/imported-data-cells-20261123/README.md).
-  Not implemented.
 - **Register allocation.** The commonest mismatch among bodies that lift: Delphi keeps a value in
   a callee-saved register (`push esi` or not), so the source had a different number of locals.
 - **Unsupported shapes.**

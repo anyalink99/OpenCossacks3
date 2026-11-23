@@ -30,7 +30,7 @@ class Lifter:
     def __init__(self, x):
         self.x = x
         code = bytes.fromhex(x['hex']) if 'hex' in x else None
-        self.ins = [(i.address, i.mnemonic, i.op_str) for i in MD.disasm(code, x['va'])] if code else None
+        self.ins = [tuple(t) for t in x['ins']] if 'ins' in x else [(i.address, i.mnemonic, i.op_str) for i in MD.disasm(code, x['va'])] if code else None
         self.calls, self.events_count = [], 0
         self.pending = []
         self.locals = []
@@ -70,7 +70,10 @@ class Lifter:
             return E('field', base, N(m[2]) if m[2] else 0, w)
         m = re.fullmatch(r'(?:dword|byte) ptr \[(0x[0-9a-f]+)\]', op)
         if m and kind(N(m[1])) == 'G':
-            return E('glob', N(m[1]))
+            g = E('glob', N(m[1]))
+            if op.startswith('byte'):
+                g.gw = 1
+            return g
         if m and kind(N(m[1])) == 'CLS' and op.startswith('dword'):
             return E('cls', N(m[1]))
         m = re.fullmatch(r'(-?0x[0-9a-f]+|-?\d+)', op)
@@ -363,7 +366,7 @@ class Lifter:
                 m = re.fullmatch(r'(dword|byte) ptr \[(0x[0-9a-f]+)\]', dst)
                 if m and kind(N(m[2])) == 'G':
                     v = self.val(src, regs); self.consume(v)
-                    out.append(('gstore', N(m[2]), v, 4)); continue
+                    out.append(('gstore', N(m[2]), v, {'dword': 4, 'byte': 1}[m[1]])); continue
                 raise Fail('mov ' + ops)
             if mn == 'xor' and ops.split(',')[0].strip() == ops.split(',')[1].strip():
                 a = ops.split(',')[0].strip()
@@ -448,6 +451,18 @@ class Lifter:
                 regs[ops] = v
                 if ops in ('eax', 'edx', 'ecx'):
                     loaded.add(ops)
+                continue
+            if mn == 'call' and ops in REG32 and regs.get(ops) is not None and regs[ops].k == 'glob' and regs[ops].a[0] in set(self.x.get('imported', ())):
+                # call through a procedure variable of another unit (imported-data cell)
+                if any(r in loaded for r in ('eax', 'edx', 'ecx') if r != ops):
+                    raise Fail('pvar register args')
+                args, i, conv = gm.pvar_convention(list(reversed(pushes)), ins, i, stop)
+                for a in args:
+                    self.consume(a)
+                self.calls.append(dict(kind='pvar', target=regs[ops].a[0], obj=None, args=args, conv=conv))
+                ci = len(self.calls) - 1; self.pending.append(ci); out.append(('call', ci))
+                regs = {k2: v for k2, v in regs.items() if k2 not in ('eax', 'ecx', 'edx')}
+                regs['eax'] = E('ret', ci); self.calls[ci]['ret_e'] = regs['eax']; loaded = set(); pushes = []
                 continue
             if mn == 'call':
                 if not re.fullmatch(r'0x[0-9a-f]+', ops):
@@ -755,7 +770,7 @@ def cond_text(c, expr):
 
 if __name__ == '__main__':
     import collections
-    src = json.loads(Path(SRCFILE).read_bytes())
+    src = gm.prepare(json.loads(Path(SRCFILE).read_bytes()))
     out, why = [], collections.Counter()
     for x in src:
         try:

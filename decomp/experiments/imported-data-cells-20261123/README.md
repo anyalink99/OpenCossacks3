@@ -34,4 +34,4 @@ Proving such a body needs two things, both already used by accepted work:
   of the variable bound for it. See `scalar_bindings` in
   [tnt-file-primitives-20261119](../tnt-file-primitives-20261119/file_primitives.py).
 
-The template lifter (`tools/d7_lifter`) does neither yet; that is the next step for these bodies.
+The template lifter now does both (`CELLS=1`; see [its README](../../../tools/d7_lifter/README.md#imported-data-cells)). Its first discovery pass proved 36 of the 549 unaccepted routines with foldable cells.

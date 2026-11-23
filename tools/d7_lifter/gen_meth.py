@@ -15,6 +15,7 @@ H = lambda v: '%08X' % v
 N = lambda t: int(t, 16) if t.startswith('0x') else int(t)
 REG32 = {'eax', 'ebx', 'ecx', 'edx', 'esi', 'edi', 'ebp'}
 LOW = {'al': 'eax', 'bl': 'ebx', 'cl': 'ecx', 'dl': 'edx'}
+BASIC = {'Integer', 'Cardinal', 'Byte', 'Word', 'SmallInt', 'ShortInt', 'Boolean', 'Single', 'AnsiString', 'Pointer'}
 
 
 import os
@@ -24,6 +25,18 @@ CMPFIX = os.environ.get('CMPFIX', '1') == '1'
 ORC = os.environ.get('ORC', '1') == '1'
 if ORC:
     import class_resolver as CR
+CELLS = os.environ.get('CELLS', '1') == '1'
+
+
+def prepare(src):
+    """Fold imported-data cells ({$G+}) when CELLS=1; see cells.py."""
+    if CELLS:
+        import cells
+        cells.prepare(src)
+    return src
+
+
+prepare(SRC)
 
 
 class Fail(Exception):
@@ -213,6 +226,18 @@ def lift(x, variant):
             stmts.append(('store', f, v)); events.append(stmts[-1])
             regs = {k: v for k, v in regs.items() if k not in ('eax', 'ecx', 'edx')}; loaded = set()
             continue
+        if mn == 'call' and ops in REG32 and regs.get(ops) is not None and regs[ops].k == 'glob' and regs[ops].a[0] in set(x.get('imported', ())):
+            if any(r in loaded for r in ('eax', 'edx', 'ecx') if r != ops):
+                raise Fail('pvar register args')
+            tup = [(None,) + tuple(s.partition(' ')[::2]) for s in asm]
+            args, i, conv = pvar_convention(list(reversed(pushes)), tup, i, j + 1)
+            for a in args:
+                consume(a)
+            calls.append(dict(kind='pvar', target=regs[ops].a[0], obj=None, args=args, conv=conv)); events.append(('call', len(calls) - 1))
+            pending.append(len(calls) - 1)
+            regs = {k: v for k, v in regs.items() if k not in ('eax', 'ecx', 'edx')}
+            regs['eax'] = E('ret', len(calls) - 1); loaded = set(); pushes.clear()
+            continue
         if mn == 'call':
             m = re.fullmatch(r'0x[0-9a-f]+', ops)
             if not m:
@@ -248,6 +273,19 @@ def lift(x, variant):
     return events, calls, pending, saved
 
 
+def pvar_convention(args, ins, i, stop):
+    """Calling convention of a procedure-variable call from what follows it: the caller pops
+    the pushed arguments (add esp, 4n or pop ecx) -> cdecl; pushes left to the callee -> stdcall;
+    no arguments -> register. Returns (args, index after the call sequence, directive)."""
+    if not args:
+        return args, i, ''
+    if i < stop and ins[i][1] == 'add' and ins[i][2].startswith('esp, ') and N(ins[i][2][5:]) == 4 * len(args):
+        return args, i + 1, 'cdecl'
+    if i < stop and len(args) == 1 and ins[i][1] == 'pop' and ins[i][2] == 'ecx':
+        return args, i + 1, 'cdecl'
+    return args, i, 'stdcall'
+
+
 def stubbody(d):
     d = d.replace(' stdcall;', '').rstrip().rstrip(';')
     if d.startswith('procedure'):
@@ -260,6 +298,7 @@ def stubbody(d):
 
 def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     stmts, calls, pending, saved = lifted
+    pvars = {c['target'] for c in calls if c.get('kind') == 'pvar'}
     k = H(x['va']); TV = 'TV' + k
     RCLS = CR.routine_class(x) if ORC else None
     # classes: one view per object path
@@ -300,8 +339,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 import struct as _st
                 return repr(_st.unpack('<f', (e.a[0] & 0xffffffff).to_bytes(4, 'little'))[0])
             return str(e.a[0] - (1 << 32) if e.a[0] >= 0 and e.a[0] & 0x80000000 else e.a[0])
+        if e.k == 'glob' and e.a[0] in pvars:
+            return f'Integer(@dep_{H(e.a[0])})'
         if e.k == 'glob':
-            gt_ = typ_of(e) if (CMPFIX and isobj(e)) else 'Integer'
+            gt_ = typ_of(e) if (CMPFIX and isobj(e)) else 'Byte' if getattr(e, 'gw', 4) == 1 else 'Integer'
             for k_ in [k_ for k_ in plain if k_.startswith(f'var dep_{H(e.a[0])}:')]:
                 if gt_ == 'Integer':
                     gt_ = k_.split(': ', 1)[1].rstrip(';')
@@ -409,6 +450,19 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = H(c['target'])
             plain[f'{kw} dep_{t}{sig}{rt}; stdcall;'] = 1
             return f'dep_{t}{call_args}'
+        if c['kind'] == 'pvar':
+            t = H(c['target']); ps_ = []
+            for i_, a in enumerate(args):
+                d_ = pdecl(i_, a)
+                if d_.startswith('var '):
+                    raise Fail('pvar var param')
+                nm_, _, ty_ = d_.rpartition(': ')
+                ps_.append(f'{nm_}: {ty_ if ty_ in BASIC else "Pointer"}')
+            if rt not in ('', ': Integer', ': Boolean', ': AnsiString'):
+                raise Fail('pvar result')
+            sig_ = '(' + '; '.join(ps_) + ')' if ps_ else ''
+            plain[f'var dep_{t}: {kw}{sig_}{rt}' + (f'; {c["conv"]}' if c['conv'] else '') + ';'] = 1
+            return f'dep_{t}({argtxt})'
         if c['kind'] == 'plain0':
             t = H(c['target'])
             plain[f'{kw} dep_{t}{sig}{rt};'] = 1
@@ -580,7 +634,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 lines.append(f'{lhs} := {rhs};')
             elif st[0] == 'gstore':
                 if not any(k_.startswith(f'var dep_{H(st[1])}:') for k_ in plain):
-                    plain[f'var dep_{H(st[1])}: Integer;'] = 1
+                    plain[f'var dep_{H(st[1])}: {"Byte" if len(st) > 3 and st[3] == 1 else "Integer"};'] = 1
                 gv_ = expr(st[2])
                 gd_ = next((k_.split(': ', 1)[1].rstrip(';') for k_ in plain if k_.startswith(f'var dep_{H(st[1])}:')), 'Integer')
                 if CMPFIX and classy(gd_) and rtype(st[2]) != gd_:
@@ -749,10 +803,28 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     impl += [head if stdc else re.sub(r'^(procedure|function) ', lambda mm: mm[1] + ' ' + TV + '.', head)] + (['var ' + ' '.join(lv)] if lv else []) + ['begin', *('  ' + b for b in body), 'end;']
     if len(decl) == 1:
         decl = []
-    text = chr(10).join([f'unit GB{k};', 'interface', *tys, *decl, *vs, *pl, *([head] if stdc else []), 'implementation', *impl, 'end.', ''])
+    # Imported-data cells: a variable read through a cell lives in the companion unit GC<k>;
+    # a class-typed view of it is an absolute alias in this unit (still compiled through the cell).
+    imported, gc, alias = set(x.get('imported', ())), [], []
+    for p in list(vs):
+        mv = re.fullmatch(r'var dep_([0-9A-F]{8}): (.+);', p)
+        if mv and int(mv[1], 16) in imported:
+            vs.remove(p)
+            if mv[2] in BASIC or mv[2].startswith(('function', 'procedure')):
+                gc.append(f'  dep_{mv[1]}: {mv[2]};')
+            else:
+                gc.append(f'  dep_{mv[1]}: Pointer;')
+                alias.append(f'  dep_{mv[1]}: {mv[2]} absolute GC{k}.dep_{mv[1]};')
+    if any(re.fullmatch(r'var dep_([0-9A-F]{8}): .+;', p) and int(p[8:16], 16) in imported for p in vs):
+        raise Fail('cell var left')
+    uses_ = [f'uses GC{k};'] if gc else []
+    head_ = ['{$G+}'] if gc else []
+    text = chr(10).join([f'unit GB{k};', *head_, 'interface', *uses_, *tys, *decl, *vs, *pl, *([head] if stdc else []), 'implementation',
+                         *(['var', *alias] if alias else []), *impl, 'end.', ''])
+    extra = {f'GC{k}': chr(10).join([f'unit GC{k};', 'interface', 'var', *gc, 'implementation', 'end.', ''])} if gc else {}
     if stdc:
-        return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, symbol=f'GB{k}.sub_{k}', keep=f'@sub_{k}')
-    return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, symbol=f'GB{k}.{TV}.sub_{k}', keep=f'@{TV}.sub_{k}')
+        return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, extra=extra, symbol=f'GB{k}.sub_{k}', keep=f'@sub_{k}')
+    return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, extra=extra, symbol=f'GB{k}.{TV}.sub_{k}', keep=f'@{TV}.sub_{k}')
 
 
 if __name__ == '__main__':
