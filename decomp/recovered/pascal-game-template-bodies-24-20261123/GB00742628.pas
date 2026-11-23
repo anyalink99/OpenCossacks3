@@ -1,0 +1,86 @@
+unit GB00742628;
+interface
+type
+TV00742628 = class;
+TW00742628_1 = class;
+TV00742628 = class(TObject)
+  Pad0: array[0..71] of Byte;
+  F4C: Byte;
+  Pad1: array[0..170] of Byte;
+  FF8: Integer;
+  Pad2: array[0..28] of Byte;
+  F119: Byte;
+  function dep_007415A0(P0: Byte): Boolean;
+  function dep_00740700: TW00742628_1;
+  procedure dep_0074155C(P0: Byte);
+  procedure dep_00742600;
+  procedure sub_00742628(A: Boolean);
+end;
+TW00742628_1 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14(P0: Integer); virtual;
+end;
+implementation
+function TV00742628.dep_007415A0(P0: Byte): Boolean;
+begin Result := False; end;
+function TV00742628.dep_00740700: TW00742628_1;
+begin Result := nil; end;
+procedure TV00742628.dep_0074155C(P0: Byte);
+begin end;
+procedure TV00742628.dep_00742600;
+begin end;
+procedure TW00742628_1.V0;
+begin end;
+procedure TW00742628_1.V1;
+begin end;
+procedure TW00742628_1.V2;
+begin end;
+procedure TW00742628_1.V3;
+begin end;
+procedure TW00742628_1.V4;
+begin end;
+procedure TW00742628_1.V5;
+begin end;
+procedure TW00742628_1.V6;
+begin end;
+procedure TW00742628_1.V7;
+begin end;
+procedure TW00742628_1.V8;
+begin end;
+procedure TW00742628_1.V9;
+begin end;
+procedure TW00742628_1.V10;
+begin end;
+procedure TW00742628_1.V11;
+begin end;
+procedure TW00742628_1.V12;
+begin end;
+procedure TW00742628_1.V13;
+begin end;
+procedure TW00742628_1.V14(P0: Integer);
+begin end;
+procedure TV00742628.sub_00742628(A: Boolean);
+begin
+  if not dep_007415A0(3) then Exit;
+  F4C := 0;
+  dep_00740700.V14(0);
+  dep_0074155C(3);
+  F119 := 0;
+  dep_00742600;
+  if not A then Exit;
+  FF8 := 0;
+end;
+end.
