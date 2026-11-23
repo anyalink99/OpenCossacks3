@@ -97,11 +97,19 @@ _lanes_lock = threading.Lock()
 
 
 def _early():
-    for module in list(sys.modules.values()):
-        f = (getattr(module, '__file__', '') or '').replace(chr(92), '/')
-        if f.endswith('recovery-iteration-126/runner.py') and hasattr(module, 'EARLY'):
-            return set(module.EARLY)
-    return None
+    # The route loads its iteration-126 runner without registering it in sys.modules.
+    if 'early' not in _lanes:
+        import gc
+        import types
+        found = None
+        for module in gc.get_objects():
+            if isinstance(module, types.ModuleType) and hasattr(module, 'EARLY'):
+                f = (getattr(module, '__file__', '') or '').replace(chr(92), '/')
+                if f.endswith('recovery-iteration-126/runner.py'):
+                    found = set(module.EARLY)
+                    break
+        _lanes['early'] = found
+    return _lanes['early']
 
 
 def lane_command(args, root, log, timings, phase):
@@ -110,7 +118,7 @@ def lane_command(args, root, log, timings, phase):
     if phase != 'tooling_test' or early is None or script in early:
         return None
     with _lanes_lock:
-        if not _lanes:
+        if 'pool' not in _lanes:
             pool = concurrent.futures.ThreadPoolExecutor(max_workers=len(HEAVY))
             _lanes['pool'] = pool
             for heavy in HEAVY:

@@ -309,7 +309,8 @@ def main():
     workers = int(args[args.index('--workers') + 1]) if '--workers' in args else 4
     sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
     import fixed_image_cached
-    off = set(os.environ.get('CHECKPOINT_SPEED_OFF', '').split(','))
+    # The MAP index missed all 519 entries on every run (its key is not stable across builds); off.
+    off = set(os.environ.get('CHECKPOINT_SPEED_OFF', 'map').split(','))
     if 'memo' not in off:
         patch_files(fixed_image_cached.backend.inputs)
         patch_source_reads()
