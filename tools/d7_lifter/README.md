@@ -31,7 +31,7 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 | `pool.py` | Pool builder. It takes single-chunk game routines of the frozen index that no one has accepted or claimed, and records their IDR names, instructions and bytes. Library units are skipped. |
 | `gen_meth.py` | Straight-line lifter and the shared Pascal emitter. It builds symbolic values (Self, parameters, field chains, globals, call results), class views and typed declarations. |
 | `gen_br.py` | Branch-aware lifter: `if`/`else`, `and`, `Exit`, local variables kept in callee-saved registers, and compiler temporaries (`TEMPS=1`). |
-| `gen_try.py` | Routines with string locals finalized by an implicit `try`/`finally`. |
+| `gen_try.py` | Routines with string locals finalized by an implicit `try`/`finally`. An entry that ends at the finally block's `ret` is extended over its handler tail (`jmp @HandleFinally; jmp …; pops; ret`) decoded from the image (`TRYTAIL=1`), and the zeroing loop that parks the ecx parameter (`push ecx; mov ecx, N; …; xchg [ebp - 4], ecx`) is a prologue. |
 | `gen_ctor2.py` | Constructors with branchy bodies. |
 | `gen_frame.py` | Routines with a stack frame and no `try`: stack locals (`add esp, -N`, `push ecx`), parameters homed into slots, `Result` in a slot, stack parameters. An address-taken slot is a byte array reaching up to the next slot used. Variant bit 0 is a function; variant // 2 picks method, plain routine or stdcall. |
 | `fpu.py` | x87 floating point for every lifter built on `gen_br.Lifter`: a symbolic FPU stack (`fld`, arithmetic, `fchs`, `fsqrt`, `fmul st(0)` as `Sqr`, `fstp`), Single arguments pushed with `add esp, -4; fstp [esp]`, comparisons `fcomp; fnstsw ax; sahf; jcc`, and Single function results. Constants are written as exact decimals; `probe.py` binds a compiled constant to the native one only when both are in a code section and hold the same bytes. |
@@ -61,6 +61,20 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 - **call results used twice** (`RETTEMPS=1`) are a local, never a second call; calls to one target
   share one result view (`UNIFY=1`); a byte-field result makes the function return `Byte`
   (`BYTERES=1`); `CALLEE=1` trims register arguments to the callee's arity (`callee.py`).
+- **bare-ret exits and Boolean results**: with no registers to restore, an inline epilogue is a
+  bare `ret` (`Exit`); results that are all 0/1 with one written as `al` make a Boolean function
+  (`BOOLRES=1`). A test jumping to a loop's exit is `if ... then Break` (`LOOPBRK=1`).
+- **`is`** (`ISOP=1`): `call @IsClass` with a class slot becomes `X is TC<slot>`, where
+  `TC<slot> = class(<view of X>) end` stands for the native class. The probe library and the
+  round's dpr keep that class's VMT (`keep_classes`), and the prover binds the compiled
+  `vmtSelfPtr` slot to the native one only when both hold their own address + 76 in a code
+  section and the compiled class's name is `TC<native slot>`.
+- **one signature per routine** (`USIG=1`): calls of one plain routine share one parameter list
+  (ordinal/object columns become Integer with casts), and a function declaration serves calls
+  that drop its result. Stored Single/Boolean values type the field they go into (`STORETYPE=1`).
+- **search shapes for register allocation**, off by default and run as variants by the driver:
+  `SELFALIAS=1` reads Self through a local, `COPYMERGE=1` (with `TEMPS=1`) merges `T := X; S := T`
+  into one variable.
 - **class references as values** (`CLSVAL=1`): `mov r, [VMT - 76]` passed as an argument is a
   `TClass` variable `dep_<VA>`, bound to the native slot like constructor class references.
 
@@ -150,6 +164,21 @@ differences. Typical causes, all visible in the dumps:
 These are not wrong code but different source shapes, so the next step is a variant search: emit
 several shapes per routine (copy chains merged, Self alias, temp on/off per value, `Include` for
 `or byte ptr [..], 1`) as separate units and keep the one that proves.
+
+## Typing, structures, register search, try tails and `is` (round 34)
+
+A matrix pass on 2026-11-23 (`.local`-driven, 16 lifter/variant/switch combinations, 37 minutes)
+proved 81 bodies. Most came from the branch lifter's function variant (Boolean results, bare-ret
+exits, `is`), 14 from `try` tails, 3 from the Self-alias shape and 8 only with register-argument
+trimming off (`CALLEE=0`: a few callees read a register on a path the walk treats as dead). 69
+(3,042 bytes, 13 with `is`) were credited as
+[round 34](../../decomp/experiments/game-template-bodies-34-20261123/README.md), whose `build.py`
+adds the checked `vmt_bindings`. Package later winners from base round 34. Twelve `try` routines
+proved with a handler tail outside their fixed-index entry; crediting them needs a claim over the
+tail bytes and a build that bounds past the index entry.
+
+The copy-merge shape found nothing; most remaining register mismatches need source shapes the
+lifter does not yet produce (`with`, `Include`, repeated expressions instead of locals).
 
 ## Known gaps, largest first
 

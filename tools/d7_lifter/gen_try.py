@@ -42,6 +42,11 @@ class TryLifter(Lifter):
         i = 2
         self.slots, self.stringslots, order = {}, set(), []
         nslot = 0
+        xchg = False
+        if txt[i] == 'push ecx' and re.fullmatch(r'mov ecx, (\d+|0x[0-9a-f]+)', txt[i + 1]):
+            # the ecx parameter parks in the first slot while the loop zeroes the others, then
+            # `xchg [ebp - 4], ecx` restores it and leaves the slot zero: one more string slot
+            nslot = 1; self.slots[4] = E('local', 'L4'); self.stringslots.add(4); i += 1; xchg = True
         mloop = re.fullmatch(r'mov ecx, (\d+|0x[0-9a-f]+)', txt[i])
         if mloop:
             j = i + 1; m_ = 0
@@ -53,6 +58,12 @@ class TryLifter(Lifter):
                 i = j + 2
                 if txt[i] == 'push ecx':
                     nslot += 1; self.slots[4 * nslot] = E('local', f'L{4 * nslot:X}'); self.stringslots.add(4 * nslot); i += 1
+                if xchg:
+                    if txt[i] != 'xchg dword ptr [ebp - 4], ecx':
+                        raise Fail('zeroing loop without xchg')
+                    i += 1
+        elif xchg:
+            raise Fail('parked ecx without loop')
         if txt[i] == 'xor ecx, ecx' and txt[i + 1] == 'push ecx':
             i += 1
             while txt[i] == 'push ecx':
@@ -291,9 +302,38 @@ def emit(x, lifted):
     return gm.emit(x, (flat, calls, pending, saved), 0, structured=(body_tree, gb.cond_text), frame=fr)
 
 
+TRYTAIL = os.environ.get('TRYTAIL', '1') == '1'
+
+
+def extend_tail(x):
+    """An entry that ends at the `ret` of the finally block lacks its handler tail
+    (`jmp @HandleFinally; jmp <finally>; <pops>; ret`). Decode the tail from the native image and
+    extend the entry over it; the prover and the ownership step then see the whole routine."""
+    import capstone
+    from image import IMG, B
+    if not x['asm'] or x['asm'][-1].strip() != 'ret':
+        return x
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    end = x['va'] + x['size']
+    tail = list(md.disasm(bytes(IMG[end - B:end - B + 64]), end))
+    if len(tail) < 3 or f'{tail[0].mnemonic} {tail[0].op_str}' != 'jmp 0x404d1c' or tail[1].mnemonic != 'jmp':
+        return x
+    n = 2
+    while n < len(tail) and tail[n].mnemonic in ('pop', 'mov') and n < 12:
+        n += 1
+    if n >= len(tail) or tail[n].mnemonic != 'ret':
+        return x
+    n += 1
+    size = tail[n - 1].address + tail[n - 1].size - x['va']
+    x = dict(x, size=size, asm=x['asm'] + [f'{i.mnemonic} {i.op_str}' for i in tail[:n]],
+             hex=x['hex'] + bytes(IMG[end - B:x['va'] + size - B]).hex(), tail_extended=size - x['size'])
+    return x
+
+
 if __name__ == '__main__':
     import collections
-    src = gm.prepare(json.loads(Path(SRCFILE).read_bytes()))
+    src0 = json.loads(Path(SRCFILE).read_bytes())
+    src = gm.prepare([extend_tail(x) for x in src0] if TRYTAIL else src0)
     out, why = [], collections.Counter()
     for x in src:
         try:

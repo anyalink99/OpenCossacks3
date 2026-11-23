@@ -42,9 +42,13 @@ for g in items:
         for nm in re.findall(r'^  dep_([0-9A-F]{8}):', text, re.M):
             targets[unit + '.dep_' + nm] = int(nm, 16)
 name = f'GameTemplateBodies{rnd}'
+keeps = [f"@{g['unit']}.{g['keep'][1:]}" for g in items]
+# a class tested only by `is` keeps its VMT (the linker would otherwise resolve it to PtrToNil);
+# its vmtSelfPtr is bound to the native one by build.py's vmt_bindings (round 34 or later)
+keeps += [f"Pointer({g['unit']}.{c_})" for g in items for c_ in g.get('keep_classes', [])]
 dpr = f'library {name};\nuses\n' + ',\n'.join('  ' + g['unit'] for g in items) + ';\n' + \
-      f'var Keep: array[0..{len(items) - 1}] of Pointer;\nbegin\n' + \
-      '\n'.join(f"  Keep[{i}] := @{g['unit']}.{g['keep'][1:]};" for i, g in enumerate(items)) + '\nend.\n'
+      f'var Keep: array[0..{len(keeps) - 1}] of Pointer;\nbegin\n' + \
+      '\n'.join(f"  Keep[{i}] := {k_};" for i, k_ in enumerate(keeps)) + '\nend.\n'
 (U / f'{name}.dpr').write_bytes(dpr.encode())
 (U / 'README.md').write_bytes((ROOT / 'decomp/recovered/pascal-game-template-bodies-8-20261123/README.md').read_bytes()
                               .replace(b'round 8', f'round {rnd}'.encode()).replace(b'bodies-8-20261123', f'bodies-{rnd}-{DATE}'.encode()))
