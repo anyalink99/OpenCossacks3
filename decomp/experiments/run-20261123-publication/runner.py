@@ -1,7 +1,7 @@
 """Checkpoint for the 2026-11-23 run (JPEG C layer, template rounds 7-20): the standing route plus reviewed tooling.
 
 Tooling changes: the BCC32 5.6 C-layer producer (decomp/toolchain/c3/combined_source_install.py),
-preflight acceptance of recovered_c layers and the class-layout oracle; all are listed in reviewed-inputs.json.
+preflight acceptance of recovered_c layers, the class-layout oracle and new knowledge-bank lessons; all are listed in reviewed-inputs.json.
     python decomp/experiments/run-20261123-publication/runner.py validate --claim UUID --storage PATH --cache PATH --workers 4
 """
 import importlib.util
