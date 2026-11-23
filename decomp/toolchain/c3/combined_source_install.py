@@ -310,3 +310,50 @@ mixed_main = operands.specialize(operands.mixed_main, extend_builder=extend_buil
 source_data_backend = operands.specialize(
     typed.source_data_backend, previous=operands, extend_builder=extend_builder,
 )
+
+
+def c_layer_inventory(project, settings):
+    """Canonical-build cache inventory of a recovered_c layer: the pinned compiler and headers,
+    every C source (checked against its pin), and the compile settings. It has no build outputs."""
+    if settings.get('compiler_profile') != C_PROFILE or settings.get('origin') != C_ORIGIN:
+        raise ValueError('Not a BCC32 OMF replay layer')
+    project = Path(project).resolve()
+    root = bcb6_root(project, settings)
+    compiler = root / settings['compiler']['path']
+    _pinned(compiler, settings['compiler']['sha256'], 'Borland C++ compiler')
+    include = root / settings['include_directory']
+    tools = {'compiler': settings['compiler']['sha256']}
+    for item in settings['headers']:
+        _pinned(include / item['path'], item['sha256'], 'Borland C++ header')
+        tools['include/' + item['path']] = item['sha256']
+    sources = {}
+    for item in settings['sources']:
+        path = project / item['path']
+        if not path.resolve().is_relative_to(project):
+            raise ValueError('C source outside the project')
+        _pinned(path, item['sha256'], 'C source')
+        sources[item['path']] = item['sha256']
+    effective = {k: v for k, v in settings.items() if k not in ('functions', 'claim', 'sources', 'origin', 'module')}
+    return dict(project=str(project), directory=str(project / settings['source_directory']), settings=effective,
+                sources=sources, tools=tools, generated_outputs=[])
+
+
+def _inventory_with_c_layers(original):
+    def compiler(inputs, project, settings, tool_scan):
+        if settings.get('origin') == C_ORIGIN:
+            return c_layer_inventory(project, settings)
+        return original(inputs, project, settings, tool_scan)
+    compiler.__wrapped__ = original
+    return compiler
+
+
+def _register_c_inventory():
+    """The canonical baseline inventories compiler inputs per layer with compiler_inventory, which
+    knows Pascal layers only. Route recovered_c layers to c_layer_inventory; Pascal is unchanged."""
+    import sys
+    module = sys.modules.get('compiler_inventory')
+    if module is not None and not hasattr(module.compiler, '__wrapped__'):
+        module.compiler = _inventory_with_c_layers(module.compiler)
+
+
+_register_c_inventory()
