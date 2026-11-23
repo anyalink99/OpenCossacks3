@@ -1,0 +1,172 @@
+"""Frame lifter: routines with a stack frame (push ebp; mov ebp, esp) and no try/finally.
+
+    python gen_frame.py VARIANT POOL.json        (writes frame<VARIANT>.json into LIFT_OUT)
+
+Delphi gives a routine a frame when it keeps locals on the stack (`add esp, -N` or `push ecx`),
+when it has stack parameters, or when Result lives in a slot. The prologue's allocation becomes
+the slots L<offset>; register parameters stored into a slot before the body are those parameters
+(the compiler homes them there); a slot loaded into eax just before the epilogue is Result, and
+stores to it become `Result := ...`. Exits jump to that load (or to the epilogue).
+
+VARIANT: bit 0 = function (Result), VARIANT // 2 = convention: 0 method (eax = Self, edx/ecx
+params), 1 plain routine (eax/edx/ecx params), 2 stdcall (stack parameters only).
+Slots are reused from gen_try.TryLifter; everything else is gen_br.Lifter.
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+R = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+SRCFILE = sys.argv[2] if len(sys.argv) > 2 else ''
+sys.argv = [sys.argv[0], '0', SRCFILE]
+import gen_br as gb
+import gen_meth as gm
+import gen_try as gt
+from gen_br import E, Fail, N
+
+FUNC = bool(R & 1)
+CONV = R // 2
+
+
+class FrameLifter(gt.TryLifter):
+    def run(self):
+        ins = self.ins
+        txt = [f'{m} {o}'.strip() for _, m, o in ins]
+        if txt[:2] != ['push ebp', 'mov ebp, esp']:
+            raise Fail('no frame')
+        if any('fs:' in t for t in txt):
+            raise Fail('try frame')
+        i, nslot = 2, 0
+        self.slots, self.stringslots = {}, set()
+        while txt[i] == 'push ecx':
+            nslot += 1; self.slots[4 * nslot] = E('local', f'L{4 * nslot:X}'); i += 1
+        m = re.fullmatch(r'add esp, (-?)(0x[0-9a-f]+|\d+)', txt[i])
+        if m:
+            amount = N(m[2]) if m[1] else (1 << 32) - N(m[2])
+            if amount <= 0 or amount > 0x1000 or amount % 4:
+                raise Fail('stack size')
+            for _ in range(amount // 4):
+                nslot += 1; self.slots[4 * nslot] = E('local', f'L{4 * nslot:X}')
+            i += 1
+        self.frame_size = 4 * nslot
+        saved = []
+        while ins[i][1] == 'push' and ins[i][2] in ('ebx', 'esi', 'edi'):
+            saved.append(ins[i][2]); i += 1
+        # epilogue: [mov eax, Result slot] pops(saved) (mov esp, ebp | pop ecx*) pop ebp ret[N]
+        j = len(ins) - 1
+        if not txt[j].startswith('ret') or txt[j - 1] != 'pop ebp':
+            raise Fail('frame epilogue')
+        self.nstack = N(txt[j].split()[1]) // 4 if txt[j] != 'ret' else 0
+        k = j - 2
+        if txt[k] == 'mov esp, ebp':
+            k -= 1
+        else:
+            while k > i and txt[k] == 'pop ecx':
+                k -= 1
+        pops = []
+        while k > i and re.fullmatch(r'pop (ebx|esi|edi)', txt[k]):
+            pops.append(txt[k][4:]); k -= 1
+        if pops != saved:  # walking back from ret, the first pop met undoes the first push
+            raise Fail('frame pops')
+        epi = k + 1
+        mres = re.fullmatch(r'mov eax, dword ptr \[ebp - (0x[0-9a-f]+|\d+)\]', txt[k])
+        if FUNC and mres:
+            self.result_slot = N(mres[1]); body_end = k
+        elif FUNC:
+            self.result_slot = None; body_end = epi
+        else:
+            if mres:
+                raise Fail('result slot in procedure')
+            body_end = epi
+        self.frame = True
+        self.stdcall = CONV == 2
+        self.plainfn = CONV == 1
+        if CONV == 2 and not self.nstack:
+            raise Fail('stdcall without stack params')
+        self.exit_addr = ins[body_end][0]
+        self.end = ins[-1][0] + 1
+        self.saved = saved
+        regs = {} if CONV == 2 else ({'eax': E('param', 0), 'edx': E('param', 1), 'ecx': E('param', 2)} if CONV == 1
+                                     else {'eax': E('self'), 'edx': E('param', 0), 'ecx': E('param', 1)})
+        # parameters homed into slots, and register copies, before the body
+        n = i
+        while n < body_end:
+            mm = re.fullmatch(r'mov dword ptr \[ebp - (0x[0-9a-f]+|\d+)\], (eax|edx|ecx)', txt[n])
+            if mm and regs.get(mm[2]) is not None and regs[mm[2]].k in ('param', 'self') and N(mm[1]) in self.slots \
+                    and self.slots[N(mm[1])].k == 'local' and N(mm[1]) != getattr(self, 'result_slot', None):
+                self.slots[N(mm[1])] = regs[mm[2]]; n += 1; continue
+            break
+        if getattr(self, 'result_slot', None) is not None:
+            self.slots.setdefault(self.result_slot, E('local', 'RES'))
+            self.result_e = self.slots[self.result_slot]
+            self.result_e.k = 'local'
+        body, regs2 = self.block(n, body_end, regs, set())
+        # an address-taken slot is a record or array reaching up to the next slot used (or ebp)
+        used = sorted(o for o, e in self.slots.items() if e.k == 'local' and (getattr(e, 'addrtaken', False) or o in self.touched()))
+        for o in used:
+            e = self.slots[o]
+            if getattr(e, 'addrtaken', False):
+                size = o - max([u for u in used if u < o], default=0)
+                if size > 4:
+                    e.arrsize = size
+        res, rtype = False, 'Integer'
+        if FUNC:
+            if getattr(self, 'result_slot', None) is not None:
+                body = self.result_stores(body)
+                res = True
+            elif regs2.get('eax') is None and len(self.__dict__.get('fst', [])) == 1:
+                v = self.fst.pop(); self.consume(v); body.append(('result', v)); res = True
+                rtype = 'Double' if getattr(v, 'double', False) else 'Single'
+            else:
+                v = regs2.get('eax')
+                li = getattr(self, 'last_if', None)
+                if v is None and body and li and body[-1] is li[0] and li[2] is not None and li[1].get('eax') is not None                         and li[2].get('eax') is not None and not any(st[0] == 'exit_if' for st in body):
+                    # if C then Result := X else Result := Y (both branches leave the value in eax)
+                    for branch, rr in ((li[0][2], li[1]), (li[0][3], li[2])):
+                        self.consume(rr['eax']); branch.append(('result', rr['eax']))
+                else:
+                    if v is None or any(st[0] == 'exit_if' for st in body):
+                        raise Fail('no result')
+                    self.consume(v); body.append(('result', v))
+                res = True
+        if self.__dict__.get('fst'):
+            raise Fail('fpu left')
+        return body, self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall, plain=self.plainfn, result=res, rtype=rtype)
+
+    def touched(self):
+        """Slot offsets that the body reads or writes directly."""
+        out = set()
+        for _, mn, op in self.ins:
+            for m in re.finditer(r'\[ebp - (0x[0-9a-f]+|\d+)\]', op):
+                out.add(N(m[1]))
+        return out
+
+    def result_stores(self, body):
+        """Stores to the Result slot are `Result := v`; any other use of the slot fails."""
+        out = []
+        for st in body:
+            if st[0] == 'store_local' and st[1] is self.result_e:
+                out.append(('result', st[2])); continue
+            if st[0] == 'if':
+                out.append(('if', st[1], self.result_stores(st[2]), self.result_stores(st[3]) if st[3] is not None else None)); continue
+            if st[0] == 'for':
+                out.append(('for', st[1], st[2], self.result_stores(st[3]))); continue
+            out.append(st)
+        return out
+
+
+if __name__ == '__main__':
+    import collections
+    src = gm.prepare(json.loads(Path(SRCFILE).read_bytes()))
+    out, why = [], collections.Counter()
+    for x in src:
+        try:
+            out.append(gt.emit(x, FrameLifter(x).run()))
+        except Fail as e:
+            why[str(e)[:26]] += 1
+        except (AssertionError, KeyError, IndexError, StopIteration, TypeError) as e:
+            why['err ' + type(e).__name__] += 1
+    (Path(os.environ.get('LIFT_OUT', '.')) / f'frame{R}.json').write_text(json.dumps([o for o in out if o], indent=0))
+    print(len([o for o in out if o]), sum(o['size'] for o in out if o), why.most_common(10))
