@@ -33,6 +33,36 @@ CLSVAL = os.environ.get('CLSVAL', '1') == '1'
 UNIFY = __import__('os').environ.get('UNIFY', '1') == '1'
 
 
+ISOP = __import__('os').environ.get('ISOP', '1') == '1'
+STORETYPE = __import__('os').environ.get('STORETYPE', '1') == '1'
+USIG = __import__('os').environ.get('USIG', '1') == '1'
+_DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
+
+
+def merge_decls(pl):
+    """Keep one declaration per plain routine when its declarations differ only in being a
+    procedure or a function (Delphi calls a function as a statement) or in an Integer result
+    against a typed one."""
+    groups = {}
+    for p in pl:
+        m = _DECL.fullmatch(p)
+        if m:
+            groups.setdefault(m[2], []).append((p, m))
+    drop = set()
+    for name, ds in groups.items():
+        if len(ds) < 2 or len({(m[3] or '', m[5]) for _, m in ds}) != 1:
+            continue
+        fn = [(p, m) for p, m in ds if m[1] == 'function']
+        if not fn:
+            continue
+        typed = [(p, m) for p, m in fn if m[4] != ': Integer']
+        if len({m[4] for _, m in typed}) > 1:
+            continue
+        keep = (typed or fn)[0][0]
+        drop |= {p for p, _ in ds if p != keep}
+    return [p for p in pl if p not in drop]
+
+
 def prepare(src):
     """Fold imported-data cells ({$G+}) when CELLS=1; see cells.py."""
     if CELLS:
@@ -464,6 +494,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return 'TObject' if classy(dt_) else ('Integer' if dt_ in ('Integer', 'Pointer') else dt_)
         if a.k in ('self',) or a.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == a.key() for cc in calls):
             return 'TObject'
+        if STORETYPE and a.k == 'local' and getattr(a, 'alias', None) is not None and a.alias.k == 'ret'                 and calls[a.alias.a[0]]['obj'] is not None and calls[a.alias.a[0]]['obj'].k == 'cls':
+            return 'TObject'  # a local holding a constructed object
         return 'Integer'
 
     def pdecl(i, a):
@@ -472,11 +504,55 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return f'var P{i}'
         return f'const P{i}: {t}' if t == 'AnsiString' else f'P{i}: {t}'
 
+    _us = {}
+
+    def usig(t_, kind_, with_obj):
+        """One parameter list for every call of a plain routine: the routine has one signature.
+        A column whose calls disagree between ordinals and objects becomes Integer (the callers
+        cast); any other disagreement leaves the calls alone."""
+        key = (t_, kind_, with_obj)
+        if key not in _us:
+            rows = [[argtype(a) for a in ([cc['obj']] if with_obj else []) + list(cc['args'])]
+                    for cc in calls if cc.get('target') == t_ and cc['kind'] == kind_ and (cc['obj'] is None or cc['obj'].k != 'cls')]
+            res = None
+            if USIG and len(rows) > 1 and len({len(r) for r in rows}) == 1:
+                res = []
+                for col in zip(*rows):
+                    s_ = set(col)
+                    if len(s_) == 1:
+                        res.append(col[0])
+                    elif s_ <= {'Integer', 'TObject', 'Byte', 'Boolean', 'TClass'} and not ({'Byte', 'Boolean'} & s_ and s_ - {'Byte', 'Boolean'}):
+                        res.append('Integer' if s_ & {'Integer', 'TObject', 'TClass'} else 'Byte')
+                    else:
+                        res = None
+                        break
+            _us[key] = res
+        return _us[key]
+
+    def usig_render(allargs, us):
+        ps = '(' + '; '.join(f'var P{i}' if t is None else f'const P{i}: {t}' if t == 'AnsiString' else f'P{i}: {t}' for i, t in enumerate(us)) + ')' if us else ''
+        txt = []
+        for a, t in zip(allargs, us):
+            x_ = 'Self' if a.k == 'self' else expr(a)
+            txt.append(x_ if argtype(a) == t else f'{t}({x_})')
+        return ps, txt
+
     def call_expr(ci, as_value):
         c = calls[ci]
         args = c['args']
+        if ISOP and c.get('target') == 0x40470C and c['kind'] == 'static' and c['obj'] is not None and c['obj'].k != 'cls'                 and len(args) == 1 and args[0].k == 'cls' and as_value:
+            # `X is T`: T is a class of our own named after the native VMT self-pointer slot it
+            # stands for; probe.py and build.py bind the two self-pointers (both checked)
+            obj = c['obj']; obj.used_as_obj = True
+            base = cls_of(obj)['name']
+            cn = f'TC{H(args[0].a[0])}'
+            if isclasses.setdefault(cn, base) != base:
+                raise Fail('is against two views')
+            return f'({expr(obj)} is {cn})'
         argtxt = ', '.join(expr(a) if a.k != 'self' else 'Self' for a in args)
         sig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(args)) + ')' if args else ''
+        if c['kind'] in ('stdcall', 'plain0') and usig(c['target'], c['kind'], False):
+            sig, txt_ = usig_render(args, usig(c['target'], c['kind'], False)); argtxt = ', '.join(txt_)
         re_ = c.get('ret_e')
         rt = (': AnsiString' if c.get('strres') else ': Single' if re_ is not None and getattr(re_, 'single', False) and re_.k == 'ret' else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else (': ' + cls_of(re_)['name']) if re_ is not None and re_.used_as_obj and ALIAS and not (c['obj'] is not None and c['obj'].k == 'cls') else ': Integer') if as_value else ''
         kw = 'function' if as_value else 'procedure'
@@ -538,12 +614,18 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         a0 = expr(obj)
         allargs = [obj] + list(args)
         psig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(allargs)) + ')'
+        us_ = usig(c['target'], c['kind'], True)
+        if us_:
+            psig, txt_ = usig_render(allargs, us_)
+            plain[f'{kw} dep_{t}{psig}{rt};'] = 1
+            return f'dep_{t}(' + ', '.join(txt_) + ')'
         plain[f'{kw} dep_{t}{psig}{rt};'] = 1
         return f'dep_{t}(' + ', '.join([a0] + [expr(a) for a in args]) + ')'
 
     INV = {'=': '<>', '<>': '=', '<': '>=', '>=': '<', '>': '<=', '<=': '>'}
 
     boolkeys = set()
+    isclasses = {}
     ctor_impls = {}
     locs, srcs = {}, {}
     sparams = {}
@@ -681,6 +763,14 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                             fc[st[1].a[1]] = (nm_, 'AnsiString')
                         elif (isobj(v) or (v.k == 'ret' and calls[v.a[0]]['obj'] is not None and calls[v.a[0]]['obj'].k == 'cls')) and not t_.startswith(('TW', 'TV', 'TD')):
                             fc[st[1].a[1]] = (nm_, typ_of(v))
+                        elif STORETYPE and t_ == 'Integer' and getattr(v, 'single', False) and not getattr(v, 'double', False):
+                            fc[st[1].a[1]] = (nm_, 'Single')  # a Single stored into the field types it
+                        elif STORETYPE and t_ == 'Byte' and getattr(v, 'boolean', False):
+                            fc[st[1].a[1]] = (nm_, 'Boolean')
+                        elif STORETYPE and t_ == 'Boolean' and v.k == 'field' and v.a[2] == 1:
+                            vf = cls_of(v.a[0])['fields']  # a Byte field copied into a Boolean one is Boolean
+                            if vf.get(v.a[1], (None, None))[1] == 'Byte':
+                                vf[v.a[1]] = (vf[v.a[1]][0], 'Boolean')
                 lines.append(f'{lhs} := {rhs};')
             elif st[0] == 'gstore':
                 if not any(k_.startswith(f'var dep_{H(st[1])}:') for k_ in plain):
@@ -698,6 +788,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 lines.append('try' + chr(10) + chr(10).join(render(st[1], cond_text)) + chr(10) + 'finally' + chr(10) + chr(10).join(render(st[2], cond_text)) + chr(10) + 'end;')
             elif st[0] == 'result':
                 v = st[1]
+                if getattr(v, 'boolres', False):
+                    lines.append(f'Result := {"True" if v.a[0] else "False"};')
+                    continue
                 lines.append(f'Result := {"Integer(" + expr(v) + ")" if isobj(v) else expr(v)};')
             elif st[0] == 'store_local':
                 if CMPFIX and (getattr(st[1], 'reused', False) or getattr(st[1], 'alias', None) is None) and isobj(st[1]) and st[2].k in ('field', 'ret', 'glob'):
@@ -846,8 +939,14 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     stdc = bool(frame and (frame.get('stdcall') or frame.get('plain')))
     if TV not in names and not stdc:
         decl += [f'{TV} = class(TObject) {head} end;']
+    for cn_, base_ in isclasses.items():
+        if base_ in recs:
+            raise Fail('is on a record view')
+        decl.append(f'{cn_} = class({base_}) end;')
     tys = [p for p in plain if p.startswith('type ')]
     pl = [p for p in plain if not p.startswith('var ') and not p.startswith('type ')]
+    if USIG:
+        pl = merge_decls(pl)
     vs = [p for p in plain if p.startswith('var ')]
     for t_, csig in ctor_impls.items():
         impl[:0] = [f'constructor TD{t_}.dep_{t_}{csig};', 'begin end;']
@@ -876,9 +975,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     text = chr(10).join([f'unit GB{k};', *head_, 'interface', *uses_, *tys, *decl, *vs, *pl, *([head] if stdc else []), 'implementation',
                          *(['var', *alias] if alias else []), *impl, 'end.', ''])
     extra = {f'GC{k}': chr(10).join([f'unit GC{k};', 'interface', 'var', *gc, 'implementation', 'end.', ''])} if gc else {}
+    kc = dict(keep_classes=sorted(isclasses)) if isclasses else {}
     if stdc:
-        return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, extra=extra, symbol=f'GB{k}.sub_{k}', keep=f'@sub_{k}')
-    return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, extra=extra, symbol=f'GB{k}.{TV}.sub_{k}', keep=f'@{TV}.sub_{k}')
+        return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, extra=extra, symbol=f'GB{k}.sub_{k}', keep=f'@sub_{k}', **kc)
+    return dict(va=x['va'], key=k, size=x['size'], name=x['name'], unit='GB' + k, text=text, extra=extra, symbol=f'GB{k}.{TV}.sub_{k}', keep=f'@{TV}.sub_{k}', **kc)
 
 
 if __name__ == '__main__':

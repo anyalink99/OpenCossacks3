@@ -193,6 +193,23 @@ class Lifter(fpu.FPU):
                 body.append(('result', v))
                 if BYTERES and _bytefield(v):
                     rtype = 'Byte'
+        if BOOLRES and R in (6, 7) and rtype == 'Integer':
+            # results that are all 0/1 with at least one written as al: a Boolean function
+            res = []
+
+            def walk_(t_):
+                for s_ in t_:
+                    if s_[0] == 'result':
+                        res.append(s_[1])
+                    elif s_[0] == 'if':
+                        walk_(s_[2]); walk_(s_[3] or [])
+                    elif s_[0] == 'for':
+                        walk_(s_[3])
+            walk_(body)
+            if res and all(v_.k == 'imm' and v_.a[0] in (0, 1) for v_ in res) and any(getattr(v_, 'byte', False) for v_ in res):
+                for v_ in res:
+                    v_.boolres = True
+                rtype = 'Boolean'
         if R == 10:
             return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=False)
         if self.__dict__.get('fst'):
@@ -398,6 +415,11 @@ class Lifter(fpu.FPU):
                     cond = ('or', parts); t = orc[1]; after = q + 2
                 else:
                     cond = self.cond_of((mn, ops), jcc, regs); after = i + 2
+                if LOOPBRK and t == getattr(self, 'loop_exit', None) and t > addr:
+                    out.append(('if', [cond], [('break',)], None))  # a test leaving the loop: if ... then Break
+                    regs = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp')}
+                    i = after
+                    continue
                 if t <= addr:
                     raise Fail('backward')
                 if t == self.exit_addr or t >= self.end - 1 and t not in [a for a, _, _ in ins[:stop]]:
@@ -472,6 +494,15 @@ class Lifter(fpu.FPU):
                     out.append(('exit',))
                     i = i - 1 + len(tail)
                     continue
+            if mn == 'ret' and not ops and INLINE_EPI and not self.frame and not self.saved and not getattr(self, 'espslots', None):
+                # with nothing to restore, an inline epilogue is a bare ret: Exit
+                if self.isfunc:
+                    v = regs.get('eax')
+                    if v is None:
+                        raise Fail('inline exit without result')
+                    self.consume(v); out.append(('result', v))
+                out.append(('exit',))
+                continue
             if (mn.startswith('f') and mn != 'fcmp') or mn == 'wait':
                 i = self.fpu_step(mn, ops, regs, out, pushes, ins, i, stop)
                 continue
@@ -747,6 +778,8 @@ class Lifter(fpu.FPU):
                         args += pushes
                     for a in [obj] + args:
                         self.consume(a)
+                    if t == 0x40470C and gm.ISOP:
+                        obj.used_as_obj = True  # the left operand of `is` is an object
                     self.calls.append(dict(kind='static', target=t, obj=obj, args=args))
                 ci = len(self.calls) - 1; self.pending.append(ci); out.append(('call', ci))
                 regs = {k2: v for k2, v in regs.items() if k2 not in ('eax', 'ecx', 'edx')}
@@ -771,6 +804,8 @@ class Lifter(fpu.FPU):
 
 TEMPS = __import__('os').environ.get('TEMPS', '0') == '1'
 # a function whose result is a byte field (mov al, [r + N]) returns Byte
+LOOPBRK = __import__('os').environ.get('LOOPBRK', '1') == '1'
+BOOLRES = __import__('os').environ.get('BOOLRES', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
@@ -933,7 +968,7 @@ def introduce_temps(body, calls, pending, kinds=('field', 'ret', 'glob')):
 
 
 def _sub(e, old, new, calls, seen):
-    if e is old:
+    if e is old or (callable(old) and isinstance(e, E) and old(e)):
         return new
     if not isinstance(e, E):
         return e
@@ -995,6 +1030,62 @@ def _replace(tree, calls, old, new):
     rec(tree)
 
 
+# register-allocation search shapes (off by default; drive.py runs them as separate variants)
+COPYMERGE = __import__('os').environ.get('COPYMERGE', '0') == '1'
+SELFALIAS = __import__('os').environ.get('SELFALIAS', '0') == '1'
+
+
+def merge_copies(body, calls):
+    """`T := X; ...; S := T` with T a compiler temporary becomes `S := X` with S for T: the source
+    had one variable, which changes which values Delphi keeps in callee-saved registers."""
+    done = 0
+
+    def rec(t):
+        nonlocal done
+        for a, st in enumerate(t):
+            if st[0] == 'store_local' and st[1].a[0].startswith('T'):
+                T = st[1]
+                for b in range(a + 1, len(t)):
+                    sb = t[b]
+                    if sb[0] == 'store_local' and sb[2] is T and sb[1] is not T:
+                        S = sb[1]
+                        t[a] = ('store_local', S, st[2]); del t[b]
+                        _replace(body, calls, T, S)
+                        done += 1
+                        return True
+            for ch in _children(st):
+                if rec(ch):
+                    return True
+        return False
+    while rec(body):
+        pass
+    return done
+
+
+def self_alias(body, calls):
+    """Read Self through a local (`P := Self`), the shape that keeps Self in a callee-saved register."""
+    selfs = []
+
+    def f(e):
+        if e.k == 'self':
+            selfs.append(e)
+    seen = set()
+
+    def walk(t):
+        for st in t:
+            for e in _exprs_of_stmt(st, calls):
+                _walk_e(e, calls, f, seen)
+            for ch in _children(st):
+                walk(ch)
+    walk(body)
+    if not selfs:
+        return False
+    P = E('local', 'SelfP'); P.alias = selfs[0]; P.used_as_obj = True
+    _replace(body, calls, lambda e: e.k == 'self', P)
+    body.insert(0, ('store_local', P, E('self')))
+    return True
+
+
 def emit(x, lifted):
     """Reuse gen_meth.emit by flattening: it expects events; we render structured statements here."""
     body_tree, calls, pending, saved, fr = lifted
@@ -1002,6 +1093,10 @@ def emit(x, lifted):
         body_tree, nt = introduce_temps(body_tree, calls, pending, ('field', 'ret', 'glob') if TEMPS else ('ret',))
         if TEMPS and not nt:
             return None
+    if COPYMERGE and not merge_copies(body_tree, calls):
+        return None
+    if SELFALIAS and not self_alias(body_tree, calls):
+        return None
     # Build a flat event list for gen_meth.emit's declaration machinery, then splice structured body.
     flat = []
 
