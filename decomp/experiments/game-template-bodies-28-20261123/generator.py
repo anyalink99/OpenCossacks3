@@ -1,0 +1,755 @@
+"""Round 16: branch-aware lifter for procedures with forward branches (if / if-else / and / Exit).
+
+Builds on gen_meth's symbolic values; emits structured Pascal. No loops; Result values not handled.
+"""
+import json, re, sys
+from pathlib import Path
+HERE = Path(__file__).parent
+R = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+SRCFILE = sys.argv[2] if len(sys.argv) > 2 else 'C:/cossacks-deep/.local/run-8h/branchy.json'
+sys.argv = sys.argv[:2]
+import gen_meth as gm
+from gen_meth import E, Fail, H, N, REG32, LOW, kind
+from lits import lit, pas
+import capstone
+MD = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+NEG = {'je': '<>', 'jne': '=', 'jl': '>=', 'jge': '<', 'jg': '<=', 'jle': '>', 'jb': '>=', 'jae': '<', 'ja': '<=', 'jbe': '>'}
+UNSIGNED = {'jb', 'jae', 'ja', 'jbe'}
+
+
+def decode(x):
+    out = []
+    va = x['va']
+    for a in x['asm']:
+        out.append(a.strip())
+    return out
+
+
+class Lifter:
+    def __init__(self, x):
+        self.x = x
+        code = bytes.fromhex(x['hex']) if 'hex' in x else None
+        self.ins = [(i.address, i.mnemonic, i.op_str) for i in MD.disasm(code, x['va'])] if code else None
+        self.calls, self.events_count = [], 0
+        self.pending = []
+        self.locals = []
+        self.sp = {}
+
+    # value parsing shares gen_meth semantics
+    def val(self, op, regs):
+        op = op.strip()
+        if op in REG32 or op in LOW:
+            v = regs.get(LOW.get(op, op))
+            if v is None:
+                raise Fail('undefined ' + op)
+            if op in LOW and v.k in ('param', 'local'):
+                v.byteparam = True
+            return v
+        m = re.fullmatch(r'(?:dword|byte|word) ptr \[ebp \+ (0x[0-9a-f]+|\d+)\]', op)
+        if m and getattr(self, 'frame', False):
+            off = N(m[1])
+            if off < 8 or (off - 8) % 4 or (off - 8) // 4 >= self.nstack:
+                raise Fail('stack operand')
+            slot = (off - 8) // 4
+            idx_ = slot if self.stdcall else self.nstack - 1 - slot
+            key = ('sparam', idx_)
+            if key not in self.sp:
+                self.sp[key] = E('sparam', idx_)
+            v = self.sp[key]
+            if op.startswith('byte'):
+                v.byteparam = True
+            return v
+        m = re.fullmatch(r'(?:dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', op)
+        if m:
+            base = regs.get(m[1])
+            if base is None:
+                raise Fail('undefined base')
+            base.used_as_obj = True
+            w = 1 if op.startswith('byte') else 2 if op.startswith('word') else 4
+            return E('field', base, N(m[2]) if m[2] else 0, w)
+        m = re.fullmatch(r'(?:dword|byte) ptr \[(0x[0-9a-f]+)\]', op)
+        if m and kind(N(m[1])) == 'G':
+            return E('glob', N(m[1]))
+        if m and kind(N(m[1])) == 'CLS' and op.startswith('dword'):
+            return E('cls', N(m[1]))
+        m = re.fullmatch(r'(-?0x[0-9a-f]+|-?\d+)', op)
+        if m:
+            v = N(m[1]) if not m[1].startswith('-') else -N(m[1][1:])
+            if v > 0x400000 and kind(v) == 'LIT':
+                return E('lit', v)
+            if v > 0x400000 and kind(v) in ('CLS', 'CODE'):
+                raise Fail('address immediate')
+            return E('imm', v)
+        raise Fail('operand ' + op)
+
+    def consume(self, v):
+        if v.k == 'ret' and v.a[0] in self.pending:
+            self.pending.remove(v.a[0])
+        if v.k in ('field', 'addr'):
+            self.consume(v.a[0])
+        if v.k == 'bin':
+            self.consume(v.a[1]); self.consume(v.a[2])
+        if v.k == 'un':
+            self.consume(v.a[1])
+
+    def run(self):
+        ins = self.ins
+        i = 0
+        saved = []
+        self.frame = False
+        self.nstack = 0
+        if len(ins) > 2 and ins[0][1:] == ('push', 'ebp') and ins[1][1:] == ('mov', 'ebp, esp'):
+            self.frame = True; i = 2
+            last = ins[-1]
+            if last[1] != 'ret' or not last[2]:
+                raise Fail('frame without stack params')
+            self.nstack = N(last[2]) // 4
+        while i < len(ins) and ins[i][1] == 'push' and ins[i][2] in ('ebx', 'esi', 'edi'):
+            saved.append(ins[i][2]); i += 1
+        # epilogue: pops + ret at the end; every ret must be preceded by the same pops (multiple exits)
+        self.epi = set()
+        j = len(ins) - 1
+        if ins[j][1] != 'ret' or (ins[j][2] and not self.frame):
+            raise Fail('ret')
+        k = j
+        while k - 1 >= i and ins[k - 1][1] == 'pop':
+            k -= 1
+        self.exit_addr = ins[k][0]
+        self.end = ins[j][0] + 1
+        self.saved = saved
+        self.stdcall = self.frame and R in (4, 5, 7)
+        regs = {} if (self.stdcall or R == 10) else {'eax': E('self'), 'edx': E('param', 0), 'ecx': E('param', 1)}
+        if R == 10 and self.frame:
+            raise Fail('plain procedure with frame')
+        body, regs = self.block(i, k, regs, {'edx', 'ecx'} if R in (1, 3) else set())
+        self.result = None
+        if R in (6, 7):
+            v = regs.get('eax')
+            li = getattr(self, 'last_if', None)
+            if v is None and body and li and body[-1] is li[0] and li[2] is not None and li[1].get('eax') is not None and li[2].get('eax') is not None                     and not any(st[0] == 'exit_if' for st in body):
+                for branch, rr in ((li[0][2], li[1]), (li[0][3], li[2])):
+                    self.consume(rr['eax']); branch.append(('result', rr['eax']))
+            else:
+                if v is None or any(st[0] == 'exit_if' for st in body):
+                    raise Fail('no result')
+                self.consume(v)
+                body.append(('result', v))
+        if R == 10:
+            return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=False)
+        return body, self.calls, self.pending, saved, dict(frame=self.frame, nstack=self.nstack, stdcall=self.stdcall, result=R in (6, 7))
+
+    def loop_at(self, i, stop, regs):
+        """for I := 0 to HI do: [dec C] test C,C; jl SKIP; inc C; xor I,I; LOOP: body; inc I; dec C; jne LOOP; SKIP:"""
+        ins = self.ins
+        t = lambda k: f'{ins[k][1]} {ins[k][2]}'.strip() if k < len(ins) else ''
+        k = i
+        m = re.fullmatch(r'dec (ebx|esi|edi)', t(k))
+        dec = bool(m)
+        if dec:
+            k += 1
+        m2 = re.fullmatch(r'test (ebx|esi|edi), (ebx|esi|edi)', t(k))
+        if not m2 or m2[1] != m2[2] or (dec and m2[1] != m[1]):
+            return None
+        creg = m2[1]
+        if not t(k + 1).startswith('jl ') or t(k + 2) != f'inc {creg}':
+            return None
+        m3 = re.fullmatch(r'xor (ebx|esi|edi), (ebx|esi|edi)', t(k + 3))
+        if not m3 or m3[1] != m3[2] or m3[1] == creg:
+            return None
+        ireg = m3[1]
+        skip = N(t(k + 1).split()[1])
+        body_from = k + 4
+        loop_addr = ins[body_from][0]
+        j = next((q for q in range(body_from, stop) if t(q) == f'inc {ireg}' and t(q + 1) == f'dec {creg}'
+                  and t(q + 2) == f'jne {hex(loop_addr)}'), None)
+        if j is None:
+            raise Fail('loop tail')
+        nxt = j + 3
+        if (ins[nxt][0] if nxt < len(ins) else self.end) != skip:
+            raise Fail('loop skip')
+        v = regs.get(creg)
+        if v is None:
+            raise Fail('loop bound')
+        self.consume(v)
+        hi = E('bin', '-', v, E('imm', 1)) if dec else v
+        ivar = E('local', f'I{len(self.locals)}'); self.locals.append(ivar); ivar.loopvar = True
+        return ivar, hi, body_from, j, nxt, creg, ireg
+
+    def idx_of(self, addr):
+        for n, (a, _, _) in enumerate(self.ins):
+            if a == addr:
+                return n
+        raise Fail('target not an instruction')
+
+    def cond_of(self, cmp, jcc, regs):
+        mn, ops = cmp
+        if jcc not in NEG:
+            raise Fail('jcc ' + jcc)
+        a, b = [o.strip() for o in ops.split(',', 1)]
+        if mn == 'test':
+            if a != b:
+                if re.fullmatch(r'0x[0-9a-f]+|\d+', b) and jcc in ('je', 'jne'):
+                    lhs = self.val(a, regs); self.consume(lhs)
+                    bit = N(b)
+                    if bit & (bit - 1):
+                        raise Fail('test mask')
+                    lhs.setbits = True
+                    return ('bit', lhs, bit.bit_length() - 1, jcc == 'je')
+                raise Fail('test pair')
+            v = self.val(a, regs); self.consume(v)
+            if a in ('al', 'bl', 'cl', 'dl'):
+                v.boolean = True
+                return ('bool', v, jcc == 'jne')  # jump-if-true -> condition for THEN is negation
+            return ('cmp', v, NEG[jcc], E('imm', 0), jcc in UNSIGNED)
+        if mn == 'cmp':
+            lhs = self.val(a, regs); rhs = self.val(b, regs)
+            self.consume(lhs); self.consume(rhs)
+            if lhs.k == 'field' and lhs.a[2] == 1 and rhs.k == 'imm' and rhs.a[0] == 0 and jcc in ('je', 'jne'):
+                lhs.boolean = True
+                return ('bool', lhs, jcc == 'jne')
+            return ('cmp', lhs, NEG[jcc], rhs, jcc in UNSIGNED)
+        raise Fail('cond ' + mn)
+
+    def block(self, i, stop, regs, loaded):
+        out = []
+        pushes = []
+        ins = self.ins
+        while i < stop:
+            addr, mn, ops = ins[i]
+            lp = self.loop_at(i, stop, regs)
+            if lp:
+                ivar, hi, body_from, tail_at, nxt, creg, ireg = lp
+                inner = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi') and r not in (creg, ireg)}
+                inner[ireg] = ivar
+                outer_exit = getattr(self, 'loop_exit', None)
+                self.loop_exit = ins[nxt][0] if nxt < len(ins) else self.end
+                lbody, r1 = self.block(body_from, tail_at, dict(inner), set())
+                self.loop_exit = outer_exit
+                for r in inner:
+                    if r1.get(r) is not inner[r]:
+                        raise Fail('callee-saved changed in loop')
+                out.append(('for', ivar, hi, lbody))
+                regs = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi') and r not in (creg, ireg)}
+                loaded = set()
+                i = nxt
+                continue
+            if mn == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ops) and getattr(self, 'loop_exit', None) == N(ops):
+                out.append(('break',)); i += 1
+                continue
+            # conditional forward branch
+            if i + 1 < stop and mn in ('cmp', 'test') and ins[i + 1][1].startswith('j') and ins[i + 1][1] != 'jmp':
+                jcc, tgt = ins[i + 1][1], ins[i + 1][2]
+                if not re.fullmatch(r'0x[0-9a-f]+', tgt):
+                    raise Fail('jcc target')
+                t = N(tgt)
+                cond = self.cond_of((mn, ops), jcc, regs)
+                if t <= addr:
+                    raise Fail('backward')
+                if t == self.exit_addr or t >= self.end - 1 and t not in [a for a, _, _ in ins[:stop]]:
+                    # if <cond> then Exit
+                    out.append(('exit_if', cond))
+                    i += 2
+                    continue
+                ti = self.idx_of(t)
+                if ti > stop:
+                    raise Fail('branch past block')
+                # and-chain: following tests jumping to the same target
+                conds = [cond]
+                k = i + 2
+                while k + 1 < ti and ins[k][1] in ('cmp', 'test') and ins[k + 1][1].startswith('j') and ins[k + 1][1] != 'jmp' \
+                        and re.fullmatch(r'0x[0-9a-f]+', ins[k + 1][2]) and N(ins[k + 1][2]) == t:
+                    conds.append(self.cond_of((ins[k][1], ins[k][2]), ins[k + 1][1], regs)); k += 2
+                # else part?
+                then_end = ti
+                else_part = None
+                if ti - 1 > k and ins[ti - 1][1] == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ins[ti - 1][2]):
+                    e = N(ins[ti - 1][2])
+                    if e > t and (e == self.exit_addr or e <= ins[stop - 1][0] + 1 or True):
+                        ei = self.idx_of(e) if e != self.exit_addr else stop
+                        if e == self.exit_addr:
+                            ei = self.idx_of(e)
+                        if ei <= stop:
+                            then_end = ti - 1
+                            else_part = (ti, ei)
+                saved_regs = {r: regs[r] for r in ('ebx', 'esi', 'edi') if r in regs}
+                then_stmts, r1 = self.block(k, then_end, dict(regs), set())
+                stmt = ('if', conds, then_stmts, None)
+                nxt = ti
+                if else_part:
+                    else_stmts, r2 = self.block(else_part[0], else_part[1], dict(regs), set())
+                    stmt = ('if', conds, then_stmts, else_stmts)
+                    nxt = else_part[1]
+                for r in saved_regs:
+                    if r1.get(r) is not saved_regs[r]:
+                        raise Fail('callee-saved changed in branch')
+                out.append(stmt)
+                self.last_if = (stmt, r1, r2 if else_part else None)
+                regs = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi')}
+                i = nxt
+                continue
+            i += 1
+            if mn == 'mov':
+                dst, src = [o.strip() for o in ops.split(',', 1)]
+                if dst in REG32 or dst in LOW:
+                    r32 = LOW.get(dst, dst)
+                    if src == 'dword ptr [eax]' and i < stop and re.fullmatch(r'call dword ptr \[' + dst + r'(?: \+ (0x[0-9a-f]+|\d+))?\]', f'{ins[i][1]} {ins[i][2]}'):
+                        mm = re.fullmatch(r'call dword ptr \[' + dst + r'(?: \+ (0x[0-9a-f]+|\d+))?\]', f'{ins[i][1]} {ins[i][2]}'); i += 1
+                        obj = regs.get('eax')
+                        if obj is None:
+                            raise Fail('undefined eax')
+                        obj.used_as_obj = True
+                        args = [regs.get(r) for r in ('edx', 'ecx') if r in loaded and r != r32 and regs.get(r) is not None]
+                        for a in [obj] + args:
+                            self.consume(a)
+                        self.calls.append(dict(kind='virtual', obj=obj, slot=N(mm[1]) if mm[1] else 0, args=args))
+                        ci = len(self.calls) - 1; self.pending.append(ci); out.append(('call', ci))
+                        regs = {k2: v for k2, v in regs.items() if k2 not in ('eax', 'ecx', 'edx')}
+                        regs['eax'] = E('ret', ci); self.calls[ci]['ret_e'] = regs['eax']; loaded = set()
+                        continue
+                    v = self.val(src, regs)
+                    if r32 in ('ebx', 'esi', 'edi') and v.k in ('field', 'glob', 'ret') :
+                        self.consume(v)
+                        if REUSE and r32 in getattr(self, 'reglocals', {}):
+                            loc = self.reglocals[r32]; loc.reused = True
+                        else:
+                            loc = E('local', f'L{len(self.locals)}'); self.locals.append(loc); loc.alias = v
+                            self.__dict__.setdefault('reglocals', {})[r32] = loc
+                        out.append(('store_local', loc, v))
+                        v = loc
+                    regs[r32] = v
+                    if r32 in ('eax', 'edx', 'ecx'):
+                        loaded.add(r32)
+                    if dst in LOW and v.k == 'imm':
+                        v.byte = True
+                    continue
+                ms = re.fullmatch(r'(dword|byte|word) ptr \[ebp - (0x[0-9a-f]+|\d+)\]', dst)
+                if ms and hasattr(self, 'slots'):
+                    slot = self.slot(N(ms[2]), 1 if ms[1] == 'byte' else 4)
+                    v = self.val(src, regs); self.consume(v)
+                    if slot.k == 'param':
+                        raise Fail('store to parameter slot')
+                    out.append(('store_local', slot, v))
+                    continue
+                m = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', dst)
+                if m:
+                    base = regs.get(m[2])
+                    if base is None:
+                        raise Fail('store base')
+                    base.used_as_obj = True
+                    v = self.val(src, regs); self.consume(v)
+                    fe = E('field', base, N(m[3]) if m[3] else 0, {'dword': 4, 'byte': 1, 'word': 2}[m[1]])
+                    out.append(('store', fe, v))
+                    if STOREFIX and LOW.get(src, src) in ('eax', 'ecx', 'edx'):
+                        loaded.discard(LOW.get(src, src))
+                    if R in (2, 3) and v.k == 'param':
+                        for rr, vv in list(regs.items()):
+                            if vv is v:
+                                regs[rr] = E('field', base, fe.a[1], fe.a[2])
+                    continue
+                m = re.fullmatch(r'(dword|byte) ptr \[(0x[0-9a-f]+)\]', dst)
+                if m and kind(N(m[2])) == 'G':
+                    v = self.val(src, regs); self.consume(v)
+                    out.append(('gstore', N(m[2]), v, 4)); continue
+                raise Fail('mov ' + ops)
+            if mn == 'xor' and ops.split(',')[0].strip() == ops.split(',')[1].strip():
+                a = ops.split(',')[0].strip()
+                if a in REG32 or a in LOW:
+                    r32 = LOW.get(a, a)
+                    regs[r32] = E('imm', 0)
+                    if r32 in ('eax', 'edx', 'ecx'):
+                        loaded.add(r32)
+                    continue
+                raise Fail('xor')
+            if mn in ('add', 'sub', 'and', 'or', 'imul', 'shl', 'shr', 'sar', 'inc', 'dec', 'neg', 'not') or (mn == 'xor' and len(ops.split(',')) == 2 and ops.split(',')[0].strip() != ops.split(',')[1].strip()):
+                OPS = {'add': '+', 'sub': '-', 'and': 'and', 'or': 'or', 'xor': 'xor', 'imul': '*', 'shl': 'shl', 'shr': 'shr', 'sar': 'shr'}
+                parts = [o.strip() for o in ops.split(',')]
+                dst = parts[0]
+                if mn in ('inc', 'dec', 'neg', 'not'):
+                    rhs = E('imm', 1)
+                    op = {'inc': '+', 'dec': '-'}.get(mn)
+                else:
+                    if len(parts) != 2:
+                        raise Fail('arith form')
+                    rhs = self.val(parts[1], regs); self.consume(rhs)
+                    op = OPS[mn]
+                if dst in REG32 or dst in LOW:
+                    r32 = LOW.get(dst, dst)
+                    cur = regs.get(r32)
+                    if cur is None:
+                        raise Fail('arith undefined')
+                    if cur.k in ('self',) or cur.used_as_obj:
+                        raise Fail('pointer arithmetic')
+                    self.consume(cur)
+                    regs[r32] = E('un', mn, cur) if mn in ('neg', 'not') else E('bin', op, cur, rhs)
+                    if r32 in ('eax', 'edx', 'ecx'):
+                        loaded.add(r32)
+                    continue
+                mm = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', dst)
+                if mm and mn not in ('neg', 'not'):
+                    base = regs.get(mm[2])
+                    if base is None:
+                        raise Fail('rmw base')
+                    base.used_as_obj = True
+                    w = {'dword': 4, 'byte': 1, 'word': 2}[mm[1]]
+                    fe = E('field', base, N(mm[3]) if mm[3] else 0, w)
+                    cur = E('field', base, fe.a[1], w)
+                    out.append(('store', fe, E('bin', op, cur, rhs)))
+                    continue
+                raise Fail('arith ' + mn)
+            if mn == 'lea' and hasattr(self, 'slots') and re.fullmatch(r'e[a-z]{2}, \[ebp - (0x[0-9a-f]+|\d+)\]', ops):
+                dst, src = [o.strip() for o in ops.split(',', 1)]
+                off = N(re.search(r'- (0x[0-9a-f]+|\d+)', src)[1])
+                if off not in self.slots and hasattr(self, 'frame_size') and 0 < off <= self.frame_size:
+                    self.slot(off)
+                if off not in self.slots:
+                    raise Fail('lea slot')
+                self.addr_taken = True
+                regs[dst] = E('addr', self.slots[off])
+                if dst in ('eax', 'edx', 'ecx'):
+                    loaded.add(dst)
+                continue
+            if mn == 'lea':
+                dst, src = [o.strip() for o in ops.split(',', 1)]
+                m = re.fullmatch(r'\[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', src)
+                if not m or regs.get(m[1]) is None:
+                    raise Fail('lea')
+                base = regs[m[1]]; base.used_as_obj = True
+                regs[dst] = E('addr', E('field', base, N(m[2]) if m[2] else 0, 4))
+                if dst in ('eax', 'edx', 'ecx'):
+                    loaded.add(dst)
+                continue
+            if mn == 'push':
+                j = i
+                while j < stop and ins[j][1] not in ('push', 'pop') and not (ins[j][1].startswith('j')) and ins[j][1] != 'ret':
+                    j += 1
+                if j < stop and ins[j][1] == 'pop' and ins[j][2] in REG32 and j > i:
+                    if not hasattr(self, 'saves'):
+                        self.saves = {}
+                    v = self.val(ops, regs)
+                    self.saves[j] = v
+                    continue
+                pushes.append(self.val(ops, regs)); continue
+            if mn == 'pop' and getattr(self, 'saves', None) and (i - 1) in self.saves:
+                v = self.saves.pop(i - 1)
+                regs[ops] = v
+                if ops in ('eax', 'edx', 'ecx'):
+                    loaded.add(ops)
+                continue
+            if mn == 'call':
+                if not re.fullmatch(r'0x[0-9a-f]+', ops):
+                    raise Fail('indirect call')
+                t = N(ops)
+                if t in (0x405454, 0x405400):
+                    a = regs.get('eax')
+                    if a is None or a.k != 'addr':
+                        raise Fail('string target')
+                    f = a.a[0]; f.string = True
+                    v = regs.get('edx') if t == 0x405454 else E('empty')
+                    if v is None:
+                        raise Fail('string value')
+                    v.string = True; self.consume(v)
+                    if f.k == 'field':
+                        self.consume(f.a[0])
+                    out.append(('store', f, v))
+                    regs = {k2: v2 for k2, v2 in regs.items() if k2 not in ('eax', 'ecx', 'edx')}; loaded = set()
+                    continue
+                if t in (0x404574, 0x40493c, 0x404954, 0x4048ec, 0x404944):
+                    raise Fail('runtime call')
+                if pushes and not loaded:
+                    args = list(reversed(pushes))
+                    for a in args:
+                        self.consume(a)
+                    self.calls.append(dict(kind='stdcall', target=t, obj=None, args=args))
+                elif regs.get('eax') is None or ('eax' not in loaded and getattr(self, 'stdcall', False) and regs.get('eax').k != 'ret'):
+                    args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None]
+                    for a in args:
+                        self.consume(a)
+                    self.calls.append(dict(kind='plain0', target=t, obj=None, args=args))
+                else:
+                    obj = regs.get('eax')
+                    if obj is None:
+                        raise Fail('no eax')
+                    args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None]
+                    keep_pushes = None
+                    if DEFER and pushes and len(args) >= 1 and args[-1].k == 'addr' and args[-1].a[0].k == 'local' and getattr(args[-1].a[0], 'string', False):
+                        keep_pushes, pushes = pushes, []
+                    if pushes:
+                        if len(args) != 2:
+                            for p_ in pushes:
+                                if p_.k != 'lit' and not getattr(p_, 'string', False):
+                                    p_.single = True
+                        args += pushes
+                    for a in [obj] + args:
+                        self.consume(a)
+                    self.calls.append(dict(kind='static', target=t, obj=obj, args=args))
+                ci = len(self.calls) - 1; self.pending.append(ci); out.append(('call', ci))
+                regs = {k2: v for k2, v in regs.items() if k2 not in ('eax', 'ecx', 'edx')}
+                regs['eax'] = E('ret', ci); self.calls[ci]['ret_e'] = regs['eax']; loaded = set(); pushes = []
+                if mn == 'call' and locals().get('keep_pushes'):
+                    pushes = keep_pushes
+                keep_pushes = None
+                continue
+            if mn == 'jmp':
+                raise Fail('stray jmp')
+            raise Fail('insn ' + mn)
+        return out, regs
+
+
+TEMPS = __import__('os').environ.get('TEMPS', '0') == '1'
+STOREFIX = __import__('os').environ.get('STOREFIX', '1') == '1'
+REUSE = __import__('os').environ.get('REUSE', '0') == '1'
+DEFER = __import__('os').environ.get('DEFER', '1') == '1'
+
+
+def _cond_exprs(c):
+    if c[0] == 'cmp':
+        return [c[1], c[3]]
+    return [c[1]]
+
+
+def _exprs_of_stmt(st, calls):
+    k = st[0]
+    if k == 'call':
+        c = calls[st[1]]
+        return ([c['obj']] if c.get('obj') is not None else []) + list(c['args'])
+    if k in ('store', 'store_local'):
+        return [st[1], st[2]]
+    if k == 'gstore':
+        return [st[2]]
+    if k == 'result':
+        return [st[1]]
+    if k == 'inherited':
+        return list(st[1])
+    if k == 'exit_if':
+        return _cond_exprs(st[1])
+    if k == 'if':
+        return [e for c in st[1] for e in _cond_exprs(c)]
+    if k == 'for':
+        return [st[2]]
+    return []
+
+
+def _walk_e(e, calls, f, seen_calls):
+    if not isinstance(e, E):
+        return
+    f(e)
+    if e.k in ('field', 'addr'):
+        _walk_e(e.a[0], calls, f, seen_calls)
+    elif e.k == 'bin':
+        _walk_e(e.a[1], calls, f, seen_calls); _walk_e(e.a[2], calls, f, seen_calls)
+    elif e.k == 'un':
+        _walk_e(e.a[1], calls, f, seen_calls)
+    elif e.k == 'ret' and e.a[0] not in seen_calls:
+        seen_calls.add(e.a[0])
+        c = calls[e.a[0]]
+        for a in ([c['obj']] if c.get('obj') is not None else []) + list(c['args']):
+            _walk_e(a, calls, f, seen_calls)
+
+
+def _children(st):
+    if st[0] == 'for':
+        return [st[3]]
+    if st[0] == 'if':
+        return [st[2]] + ([st[3]] if st[3] is not None else [])
+    if st[0] == 'try':
+        return [st[1], st[2]]
+    return []
+
+
+def _occ_head(st, calls, target):
+    n = [0]
+
+    def f(e):
+        if e is target:
+            n[0] += 1
+    for e in _exprs_of_stmt(st, calls):
+        _walk_e(e, calls, f, set())
+    return n[0]
+
+
+def _occ(st, calls, target):
+    n = _occ_head(st, calls, target)
+    for ch in _children(st):
+        for s2 in ch:
+            n += _occ(s2, calls, target)
+    return n
+
+
+def introduce_temps(body, calls, pending):
+    """A loaded value used more than once from a scratch register was a local variable in the source."""
+    counts, objs = {}, {}
+
+    def f(e):
+        if e.k in ('field', 'ret', 'glob'):
+            counts[id(e)] = counts.get(id(e), 0) + 1; objs[id(e)] = e
+
+    seen_all = set()
+
+    def walk(tree):
+        for st in tree:
+            if st[0] == 'call':
+                if st[1] in seen_all:
+                    continue
+                seen_all.add(st[1])
+            for e in _exprs_of_stmt(st, calls):
+                _walk_e(e, calls, f, seen_all)
+            for ch in _children(st):
+                walk(ch)
+    walk(body)
+    multi = [objs[i] for i, c in counts.items() if c > 1]
+    n = 0
+    for e in multi:
+        loc = E('local', f'T{n}'); n += 1
+        loc.alias = e
+        for a_ in ('string', 'byteparam', 'boolean', 'single', 'used_as_obj', 'setbits'):
+            if getattr(e, a_, False):
+                setattr(loc, a_, True)
+
+        def place(tree):
+            if e.k == 'ret':
+                for i, st in enumerate(tree):
+                    if st[0] == 'call' and st[1] == e.a[0]:
+                        return tree, i
+                for st in tree:
+                    for ch in _children(st):
+                        r = place(ch)
+                        if r:
+                            return r
+                return None
+            idx = [i for i, st in enumerate(tree) if _occ(st, calls, e)]
+            if not idx:
+                return None
+            if len(idx) == 1 and not _occ_head(tree[idx[0]], calls, e):
+                for ch in _children(tree[idx[0]]):
+                    if any(_occ(s2, calls, e) for s2 in ch):
+                        if sum(_occ(s2, calls, e) for s2 in ch) == _occ(tree[idx[0]], calls, e):
+                            return place(ch)
+                        break
+            return tree, idx[0]
+        r = place(body)
+        if r is None:
+            raise Fail('temp anchor')
+        tree, i = r
+        _replace(body, calls, e, loc)
+        if e.k == 'ret':
+            tree[i] = ('store_local', loc, e)
+            if e.a[0] in pending:
+                pending.remove(e.a[0])
+        else:
+            tree.insert(i, ('store_local', loc, e))
+    return body, n
+
+
+def _sub(e, old, new, calls, seen):
+    if e is old:
+        return new
+    if not isinstance(e, E):
+        return e
+    if e.k in ('field', 'addr'):
+        b = _sub(e.a[0], old, new, calls, seen)
+        if b is not e.a[0]:
+            e.a = (b,) + e.a[1:]
+    elif e.k == 'bin':
+        e.a = (e.a[0], _sub(e.a[1], old, new, calls, seen), _sub(e.a[2], old, new, calls, seen))
+    elif e.k == 'un':
+        e.a = (e.a[0], _sub(e.a[1], old, new, calls, seen))
+    elif e.k == 'ret' and e.a[0] not in seen:
+        seen.add(e.a[0]); _sub_call(calls[e.a[0]], old, new, calls, seen)
+    return e
+
+
+def _sub_call(c, old, new, calls, seen):
+    if c.get('obj') is not None:
+        c['obj'] = _sub(c['obj'], old, new, calls, seen)
+    c['args'] = [_sub(a, old, new, calls, seen) for a in c['args']]
+
+
+def _sub_cond(c, old, new, calls, seen):
+    if c[0] == 'cmp':
+        return (c[0], _sub(c[1], old, new, calls, seen), c[2], _sub(c[3], old, new, calls, seen), c[4])
+    return (c[0], _sub(c[1], old, new, calls, seen)) + tuple(c[2:])
+
+
+def _replace(tree, calls, old, new):
+    seen = set()
+    for c in calls:
+        _sub_call(c, old, new, calls, seen)
+
+    def rec(t):
+        for i, st in enumerate(t):
+            k = st[0]
+            if k == 'store':
+                t[i] = (k, _sub(st[1], old, new, calls, seen), _sub(st[2], old, new, calls, seen))
+            elif k == 'store_local':
+                t[i] = (k, st[1], _sub(st[2], old, new, calls, seen))
+            elif k == 'gstore':
+                t[i] = (k, st[1], _sub(st[2], old, new, calls, seen)) + tuple(st[3:])
+            elif k == 'result':
+                t[i] = (k, _sub(st[1], old, new, calls, seen))
+            elif k == 'inherited':
+                t[i] = (k, [_sub(a, old, new, calls, seen) for a in st[1]])
+            elif k == 'exit_if':
+                t[i] = (k, _sub_cond(st[1], old, new, calls, seen))
+            elif k == 'if':
+                t[i] = (k, [_sub_cond(c, old, new, calls, seen) for c in st[1]], st[2], st[3])
+                rec(st[2]); rec(st[3] or [])
+            elif k == 'try':
+                rec(st[1]); rec(st[2])
+            elif k == 'for':
+                t[i] = (k, st[1], _sub(st[2], old, new, calls, seen), st[3])
+                rec(st[3])
+    rec(tree)
+
+
+def emit(x, lifted):
+    """Reuse gen_meth.emit by flattening: it expects events; we render structured statements here."""
+    body_tree, calls, pending, saved, fr = lifted
+    if TEMPS:
+        body_tree, nt = introduce_temps(body_tree, calls, pending)
+        if not nt:
+            return None
+    # Build a flat event list for gen_meth.emit's declaration machinery, then splice structured body.
+    flat = []
+
+    def walk(t):
+        for s in t:
+            if s[0] == 'if':
+                walk(s[2])
+                if s[3]:
+                    walk(s[3])
+            elif s[0] == 'for':
+                walk(s[3])
+            elif s[0] not in ('exit_if', 'break'):
+                flat.append(s)
+    walk(body_tree)
+    unit = gm.emit(x, (flat, calls, pending, saved), 0, structured=(body_tree, cond_text), frame=fr)
+    return unit
+
+
+def cond_text(c, expr):
+    if c[0] == 'cmp':
+        _, l, op, r, uns = c
+        return f'{expr(l)} {op} {expr(r)}'
+    if c[0] == 'bool':
+        _, v, jump_if_true = c
+        return f'not {expr(v)}' if jump_if_true else expr(v)
+    if c[0] == 'bit':
+        _, v, bit, jump_if_zero = c
+        return f'({expr(v)} and {1 << bit}) <> 0' if jump_if_zero else f'({expr(v)} and {1 << bit}) = 0'
+    raise Fail('cond')
+
+
+if __name__ == '__main__':
+    import collections
+    src = json.loads(Path(SRCFILE).read_bytes())
+    out, why = [], collections.Counter()
+    for x in src:
+        try:
+            L = Lifter(x).run()
+            out.append(emit(x, L))
+        except Fail as e:
+            why[str(e)[:28]] += 1
+        except AssertionError:
+            why['literal'] += 1
+    (HERE / f'br{R}.json').write_text(json.dumps([o for o in out if o], indent=0))
+    print(len(out), sum(o['size'] for o in out if o), why.most_common(10))
