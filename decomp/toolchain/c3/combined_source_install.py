@@ -343,7 +343,7 @@ def _inventory_with_c_layers(original):
         if settings.get('origin') == C_ORIGIN:
             return c_layer_inventory(project, settings)
         return original(inputs, project, settings, tool_scan)
-    compiler.__wrapped__ = original
+    compiler.recovered_c_inventory = True
     return compiler
 
 
@@ -352,7 +352,7 @@ def _register_c_inventory():
     knows Pascal layers only. Route recovered_c layers to c_layer_inventory; Pascal is unchanged."""
     import sys
     module = sys.modules.get('compiler_inventory')
-    if module is not None and not hasattr(module.compiler, '__wrapped__'):
+    if module is not None and not getattr(module.compiler, 'recovered_c_inventory', False):
         module.compiler = _inventory_with_c_layers(module.compiler)
 
 
