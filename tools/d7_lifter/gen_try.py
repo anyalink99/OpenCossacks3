@@ -285,7 +285,7 @@ def emit(x, lifted):
                 walk(s[1]); walk(s[2])
             elif s[0] == 'for':
                 walk(s[3])
-            elif s[0] not in ('exit_if', 'break'):
+            elif s[0] not in ('exit_if', 'break', 'exit'):
                 flat.append(s)
     walk(body_tree)
     return gm.emit(x, (flat, calls, pending, saved), 0, structured=(body_tree, gb.cond_text), frame=fr)

@@ -26,11 +26,16 @@ def decode(x):
     return out
 
 
-class Lifter:
+import fpu
+
+
+class Lifter(fpu.FPU):
     def __init__(self, x):
         self.x = x
         code = bytes.fromhex(x['hex']) if 'hex' in x else None
         self.ins = [tuple(t) for t in x['ins']] if 'ins' in x else [(i.address, i.mnemonic, i.op_str) for i in MD.disasm(code, x['va'])] if code else None
+        if self.ins:
+            self.ins = fpu.fold_compares(self.ins)
         self.calls, self.events_count = [], 0
         self.pending = []
         self.locals = []
@@ -60,6 +65,9 @@ class Lifter:
             if op.startswith('byte'):
                 v.byteparam = True
             return v
+        m = re.fullmatch(r'(dword|byte) ptr \[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', op)
+        if m and getattr(self, 'espslots', None) is not None:
+            return self.espslot(N(m[2]) if m[2] else 0, 1 if m[1] == 'byte' else 4)
         m = re.fullmatch(r'(?:dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', op)
         if m:
             base = regs.get(m[1])
@@ -110,6 +118,16 @@ class Lifter:
             self.nstack = N(last[2]) // 4
         while i < len(ins) and ins[i][1] == 'push' and (ins[i][2] in ('ebx', 'esi', 'edi') or (ins[i][2] == 'ebp' and not self.frame)):
             saved.append(ins[i][2]); i += 1
+        # esp locals (frameless): push ecx * n or add esp, -N right after the saved registers
+        nloc = 0
+        if ESPLOC and not self.frame and any('[esp' in o for _, m_, o in ins if m_ not in ('push', 'pop')):
+            while i < len(ins) and ins[i][1:] == ('push', 'ecx'):
+                nloc += 1; i += 1
+            ma = re.fullmatch(r'esp, (-?)(0x[0-9a-f]+|\d+)', ins[i][2]) if i < len(ins) and ins[i][1] == 'add' else None
+            if ma and ma[1]:
+                nloc += N(ma[2]) // 4; i += 1
+            if nloc:
+                self.espslots = {}; self.esp_size = 4 * nloc
         # epilogue: pops + ret at the end; every ret must be preceded by the same pops (multiple exits)
         self.epi = set()
         j = len(ins) - 1
@@ -118,6 +136,20 @@ class Lifter:
         k = j
         while k - 1 >= i and ins[k - 1][1] == 'pop':
             k -= 1
+        if nloc:
+            if j - k == len(saved):
+                ma = re.fullmatch(r'esp, (0x[0-9a-f]+|\d+)', ins[k - 1][2]) if ins[k - 1][1] == 'add' else None
+                if not ma or N(ma[1]) != 4 * nloc:
+                    raise Fail('esp locals epilogue')
+                k -= 1
+            elif j - k != len(saved) + nloc:
+                raise Fail('esp locals pops')
+            mr = re.fullmatch(r'(eax|al), (dword|byte) ptr \[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', ins[k - 1][2]) if ins[k - 1][1] == 'mov' else None
+            if mr and R in (6, 7):
+                self.result_slot = self.espslot(N(mr[3]) if mr[3] else 0, 1 if mr[2] == 'byte' else 4, check=False)
+                if mr[2] == 'byte':
+                    self.result_slot.boolean = True
+                k -= 1
         self.exit_addr = ins[k][0]
         self.end = ins[j][0] + 1
         self.saved = saved
@@ -127,7 +159,22 @@ class Lifter:
             raise Fail('plain procedure with frame')
         body, regs = self.block(i, k, regs, {'edx', 'ecx'} if R in (1, 3) else set())
         self.result = None
-        if R in (6, 7):
+        rtype = 'Integer'
+        es = getattr(self, 'espslots', None) or {}
+        for o, e in es.items():
+            # an address-taken esp slot is a record or array reaching up to the next slot used
+            if getattr(e, 'addrtaken', False):
+                size = min([u for u in es if u > o], default=self.esp_size) - o
+                if size > 4:
+                    e.arrsize = size
+        if getattr(self, 'result_slot', None) is not None:
+            body = self.result_stores(body)
+            if getattr(self.result_slot, 'boolean', False):
+                rtype = 'Boolean'
+        elif R in (6, 7) and regs.get('eax') is None and len(self.__dict__.get('fst', [])) == 1:
+            v = self.fst.pop(); self.consume(v)
+            body.append(('result', v)); rtype = 'Double' if getattr(v, 'double', False) else 'Single'
+        elif R in (6, 7):
             v = regs.get('eax')
             li = getattr(self, 'last_if', None)
             if v is None and body and li and body[-1] is li[0] and li[2] is not None and li[1].get('eax') is not None and li[2].get('eax') is not None                     and not any(st[0] == 'exit_if' for st in body):
@@ -140,7 +187,38 @@ class Lifter:
                 body.append(('result', v))
         if R == 10:
             return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=False)
-        return body, self.calls, self.pending, saved, dict(frame=self.frame, nstack=self.nstack, stdcall=self.stdcall, result=R in (6, 7))
+        if self.__dict__.get('fst'):
+            raise Fail('fpu left')
+        return body, self.calls, self.pending, saved, dict(frame=self.frame, nstack=self.nstack, stdcall=self.stdcall, result=R in (6, 7), rtype=rtype)
+
+    def espslot(self, off, width=4, check=True):
+        """A frameless stack local at [esp + off] (only while no argument push is pending)."""
+        if check and (getattr(self, '_pushes', None) or getattr(self, 'saves', None)):
+            raise Fail('esp slot under pushes')
+        if off % 4 or off >= self.esp_size:
+            raise Fail('esp slot offset')
+        if off not in self.espslots:
+            self.espslots[off] = E('local', f'S{off:X}')
+        e = self.espslots[off]
+        if width == 1:
+            e.byteparam = True
+        return e
+
+    def result_stores(self, body):
+        """Stores to the Result slot are `Result := v`."""
+        rs = getattr(self, 'result_slot', None)
+        if rs is None:
+            rs = getattr(self, 'result_e', None)
+        out = []
+        for st in body:
+            if st[0] == 'store_local' and st[1] is rs:
+                out.append(('result', st[2])); continue
+            if st[0] == 'if':
+                out.append(('if', st[1], self.result_stores(st[2]), self.result_stores(st[3]) if st[3] is not None else None)); continue
+            if st[0] == 'for':
+                out.append(('for', st[1], st[2], self.result_stores(st[3]))); continue
+            out.append(st)
+        return out
 
     def loop_at(self, i, stop, regs):
         """for I := 0 to HI do: [dec C] test C,C; jl SKIP; inc C; xor I,I; LOOP: body; inc I; dec C; jne LOOP; SKIP:"""
@@ -185,10 +263,42 @@ class Lifter:
                 return n
         raise Fail('target not an instruction')
 
+    def or_chain(self, i, stop, t):
+        """Indexes of the compare instructions of `if A or B ...`: compares at i, i+2, ... whose jumps
+        all go to t, then one compare whose jump goes past THEN, where t is the instruction right after
+        that last jump. Returns (compare indexes, skip target) or None."""
+        ins = self.ins
+        q, idx = i, []
+        while q + 1 < stop and ins[q][1] in ('cmp', 'test', 'fcmp') and ins[q + 1][1].startswith('j') and ins[q + 1][1] != 'jmp' \
+                and re.fullmatch(r'0x[0-9a-f]+', ins[q + 1][2]):
+            idx.append(q)
+            tq = N(ins[q + 1][2])
+            if tq != t:
+                if len(idx) >= 2 and q + 2 < len(ins) and ins[q + 2][0] == t and tq > t:
+                    return idx, tq
+                return None
+            q += 2
+        return None
+
     def cond_of(self, cmp, jcc, regs):
         mn, ops = cmp
         if jcc not in NEG:
             raise Fail('jcc ' + jcc)
+        if mn == 'fcmp':
+            # fcomp M / fcompp; fnstsw ax; sahf: compare st(0) with M (or st(1)); eax is clobbered
+            kind_, op = ops.split('|')
+            fst = self.__dict__.setdefault('fst', [])
+            if not fst:
+                raise Fail('fcmp empty')
+            lhs = fst.pop()
+            if kind_ == 'fcompp':
+                if not fst:
+                    raise Fail('fcompp empty')
+                rhs = fst.pop()
+            else:
+                rhs = self.fmem(op, regs, integer=kind_ == 'ficomp')
+            regs.pop('eax', None)
+            return ('cmp', lhs, NEG[jcc], rhs, False)
         a, b = [o.strip() for o in ops.split(',', 1)]
         if mn == 'test':
             if a != b:
@@ -220,6 +330,7 @@ class Lifter:
         ins = self.ins
         while i < stop:
             addr, mn, ops = ins[i]
+            self._pushes = pushes
             lp = self.loop_at(i, stop, regs)
             if lp:
                 ivar, hi, body_from, tail_at, nxt, creg, ireg = lp
@@ -241,26 +352,34 @@ class Lifter:
                 out.append(('break',)); i += 1
                 continue
             # conditional forward branch
-            if i + 1 < stop and mn in ('cmp', 'test') and ins[i + 1][1].startswith('j') and ins[i + 1][1] != 'jmp':
+            if i + 1 < stop and mn in ('cmp', 'test', 'fcmp') and ins[i + 1][1].startswith('j') and ins[i + 1][1] != 'jmp':
                 jcc, tgt = ins[i + 1][1], ins[i + 1][2]
                 if not re.fullmatch(r'0x[0-9a-f]+', tgt):
                     raise Fail('jcc target')
                 t = N(tgt)
-                cond = self.cond_of((mn, ops), jcc, regs)
+                orc = self.or_chain(i, stop, t) if ORCOND else None
+                if orc:
+                    # if A or B then: earlier tests jump into THEN when true, the last one skips it
+                    parts = [gm.invc(self.cond_of((ins[q][1], ins[q][2]), ins[q + 1][1], regs)) for q in orc[0][:-1]]
+                    q = orc[0][-1]
+                    parts.append(self.cond_of((ins[q][1], ins[q][2]), ins[q + 1][1], regs))
+                    cond = ('or', parts); t = orc[1]; after = q + 2
+                else:
+                    cond = self.cond_of((mn, ops), jcc, regs); after = i + 2
                 if t <= addr:
                     raise Fail('backward')
                 if t == self.exit_addr or t >= self.end - 1 and t not in [a for a, _, _ in ins[:stop]]:
                     # if <cond> then Exit
                     out.append(('exit_if', cond))
-                    i += 2
+                    i = after
                     continue
                 ti = self.idx_of(t)
                 if ti > stop:
                     raise Fail('branch past block')
                 # and-chain: following tests jumping to the same target
                 conds = [cond]
-                k = i + 2
-                while k + 1 < ti and ins[k][1] in ('cmp', 'test') and ins[k + 1][1].startswith('j') and ins[k + 1][1] != 'jmp' \
+                k = after
+                while k + 1 < ti and ins[k][1] in ('cmp', 'test', 'fcmp') and ins[k + 1][1].startswith('j') and ins[k + 1][1] != 'jmp' \
                         and re.fullmatch(r'0x[0-9a-f]+', ins[k + 1][2]) and N(ins[k + 1][2]) == t:
                     conds.append(self.cond_of((ins[k][1], ins[k][2]), ins[k + 1][1], regs)); k += 2
                 # else part?
@@ -292,6 +411,26 @@ class Lifter:
                 i = nxt
                 continue
             i += 1
+            if mn == 'pop' and INLINE_EPI and not self.frame and not getattr(self, 'espslots', None):
+                # an inline copy of the epilogue (pops of the saved registers, ret) ends a path: Exit
+                tail = [f'{m_} {o_}'.strip() for _, m_, o_ in ins[i - 1:i - 1 + len(self.saved) + 1]]
+                if tail == [f'pop {r_}' for r_ in reversed(self.saved)] + [f'{ins[-1][1]} {ins[-1][2]}'.strip()]:
+                    if R in (6, 7):
+                        v = regs.get('eax')
+                        if v is None:
+                            raise Fail('inline exit without result')
+                        self.consume(v); out.append(('result', v))
+                    out.append(('exit',))
+                    i = i - 1 + len(tail)
+                    continue
+            if (mn.startswith('f') and mn != 'fcmp') or mn == 'wait':
+                i = self.fpu_step(mn, ops, regs, out, pushes, ins, i, stop)
+                continue
+            if mn == 'add' and ops in ('esp, -4', 'esp, -8'):
+                ni = self.fpu_push(ops, ins, i, stop, pushes)
+                if ni is not None:
+                    i = ni
+                    continue
             if mn == 'mov':
                 dst, src = [o.strip() for o in ops.split(',', 1)]
                 if dst in REG32 or dst in LOW:
@@ -338,6 +477,21 @@ class Lifter:
                         loaded.add(r32)
                     if dst in LOW and v.k == 'imm':
                         v.byte = True
+                    continue
+                me = re.fullmatch(r'(dword|byte) ptr \[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', dst)
+                if me and getattr(self, 'espslots', None) is not None:
+                    off_ = N(me[2]) if me[2] else 0
+                    if HOME and me[1] == 'dword' and src in ('eax', 'edx', 'ecx') and off_ not in self.espslots and regs.get(src) is not None                             and regs[src].k in ('param', 'self') and not out:
+                        # a register parameter spilled to its stack home before the body: the slot is that parameter
+                        self.espslot(off_); self.espslots[off_] = regs[src]
+                        continue
+                    slot = self.espslot(off_, 1 if me[1] == 'byte' else 4)
+                    if slot.k != 'local':
+                        raise Fail('store to parameter home')
+                    v = self.val(src, regs); self.consume(v)
+                    if me[1] == 'byte' and v.k == 'imm':
+                        v.byte = True
+                    out.append(('store_local', slot, v))
                     continue
                 ms = re.fullmatch(r'(dword|byte|word) ptr \[ebp - (0x[0-9a-f]+|\d+)\]', dst)
                 if ms and hasattr(self, 'slots'):
@@ -412,7 +566,32 @@ class Lifter:
                     cur = E('field', base, fe.a[1], w)
                     out.append(('store', fe, E('bin', op, cur, rhs)))
                     continue
+                ms = re.fullmatch(r'(dword|byte) ptr \[ebp - (0x[0-9a-f]+|\d+)\]', dst)
+                if ms and hasattr(self, 'slots') and mn not in ('neg', 'not'):
+                    # read-modify-write of a stack local: L := L op rhs
+                    slot = self.slot(N(ms[2]), 1 if ms[1] == 'byte' else 4)
+                    if slot.k != 'local':
+                        raise Fail('rmw parameter slot')
+                    out.append(('store_local', slot, E('bin', op, slot, rhs)))
+                    continue
+                mg = re.fullmatch(r'(dword|byte) ptr \[(0x[0-9a-f]+)\]', dst)
+                if mg and kind(N(mg[2])) == 'G' and mn not in ('neg', 'not'):
+                    g = E('glob', N(mg[2]))
+                    if mg[1] == 'byte':
+                        g.gw = 1
+                    out.append(('gstore', N(mg[2]), E('bin', op, g, rhs), {'dword': 4, 'byte': 1}[mg[1]]))
+                    continue
+                self.fail_at = (mn, ops)
                 raise Fail('arith ' + mn)
+            if mn == 'lea' and getattr(self, 'espslots', None) is not None and re.fullmatch(r'e[a-z]{2}, \[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', ops):
+                dst, src = [o.strip() for o in ops.split(',', 1)]
+                mo = re.search(r'\+ (0x[0-9a-f]+|\d+)', src)
+                sl = self.espslot(N(mo[1]) if mo else 0)
+                sl.addrtaken = True
+                regs[dst] = E('addr', sl)
+                if dst in ('eax', 'edx', 'ecx'):
+                    loaded.add(dst)
+                continue
             if mn == 'lea' and hasattr(self, 'slots') and re.fullmatch(r'e[a-z]{2}, \[ebp - (0x[0-9a-f]+|\d+)\]', ops):
                 dst, src = [o.strip() for o in ops.split(',', 1)]
                 off = N(re.search(r'- (0x[0-9a-f]+|\d+)', src)[1])
@@ -421,6 +600,7 @@ class Lifter:
                 if off not in self.slots:
                     raise Fail('lea slot')
                 self.addr_taken = True
+                self.slots[off].addrtaken = True
                 regs[dst] = E('addr', self.slots[off])
                 if dst in ('eax', 'edx', 'ecx'):
                     loaded.add(dst)
@@ -520,17 +700,24 @@ class Lifter:
                 continue
             if mn == 'jmp':
                 raise Fail('stray jmp')
+            self.fail_at = (mn, ops, ins[i - 2][1:] if i >= 2 else None)
             raise Fail('insn ' + mn)
         return out, regs
 
 
 TEMPS = __import__('os').environ.get('TEMPS', '0') == '1'
+ESPLOC = __import__('os').environ.get('ESPLOC', '1') == '1'
+INLINE_EPI = __import__('os').environ.get('INLINE_EPI', '1') == '1'
+ORCOND = __import__('os').environ.get('ORCOND', '1') == '1'
+HOME = __import__('os').environ.get('HOME_SLOTS', '1') == '1'
 STOREFIX = __import__('os').environ.get('STOREFIX', '1') == '1'
 REUSE = __import__('os').environ.get('REUSE', '0') == '1'
 DEFER = __import__('os').environ.get('DEFER', '1') == '1'
 
 
 def _cond_exprs(c):
+    if c[0] in ('or', 'and'):
+        return [e for x in c[1] for e in _cond_exprs(x)]
     if c[0] == 'cmp':
         return [c[1], c[3]]
     return [c[1]]
@@ -694,6 +881,8 @@ def _sub_call(c, old, new, calls, seen):
 
 
 def _sub_cond(c, old, new, calls, seen):
+    if c[0] in ('or', 'and'):
+        return (c[0], [_sub_cond(x, old, new, calls, seen) for x in c[1]])
     if c[0] == 'cmp':
         return (c[0], _sub(c[1], old, new, calls, seen), c[2], _sub(c[3], old, new, calls, seen), c[4])
     return (c[0], _sub(c[1], old, new, calls, seen)) + tuple(c[2:])
@@ -748,7 +937,7 @@ def emit(x, lifted):
                     walk(s[3])
             elif s[0] == 'for':
                 walk(s[3])
-            elif s[0] not in ('exit_if', 'break'):
+            elif s[0] not in ('exit_if', 'break', 'exit'):
                 flat.append(s)
     walk(body_tree)
     unit = gm.emit(x, (flat, calls, pending, saved), 0, structured=(body_tree, cond_text), frame=fr)
@@ -756,6 +945,8 @@ def emit(x, lifted):
 
 
 def cond_text(c, expr):
+    if c[0] in ('or', 'and'):
+        return f' {c[0]} '.join(f'({cond_text(x, expr)})' for x in c[1])
     if c[0] == 'cmp':
         _, l, op, r, uns = c
         return f'{expr(l)} {op} {expr(r)}'

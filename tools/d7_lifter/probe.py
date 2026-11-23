@@ -125,6 +125,22 @@ def cell_bindings(cc,at,code,n,va,raw,bind):
         except Exception:continue
         if cv in bind and bind[cv]==nv and sec(n,nv) in (b'DATA',b'BSS'):
             assert bind.setdefault(ct,nt)==nt,('cell bound twice',hex(ct))
+def float_bindings(cc,at,code,n,va,raw,bind):
+    """Float constants: bind the memory operand of a compiled x87 instruction to the native operand
+    of the same instruction when both lie in a code section and hold the same 4/8/10 bytes."""
+    from address_link import decode as _dec
+    W={'dword':4,'qword':8,'tbyte':10,'xword':10}
+    for a,b in zip(_dec(code,at),_dec(raw,va)):
+        if a.mnemonic!=b.mnemonic or not a.mnemonic.startswith('f'):continue
+        ma=re.fullmatch(r'(dword|qword|tbyte|xword) ptr \[(0x[0-9a-f]+)\]',a.op_str);mb=re.fullmatch(r'(dword|qword|tbyte|xword) ptr \[(0x[0-9a-f]+)\]',b.op_str)
+        if not ma or not mb or ma[1]!=mb[1]:continue
+        ct,nt=int(ma[2],16),int(mb[2],16);w=W[ma[1]]
+        cs=cc.get_section_by_rva(ct-cc.OPTIONAL_HEADER.ImageBase);ns=n.get_section_by_rva(nt-n.OPTIONAL_HEADER.ImageBase)
+        if cs is None or ns is None or not cs.Characteristics&0x20000000 or not ns.Characteristics&0x20000000:continue
+        try:
+            if _ib(cc,ct,w)!=_ib(n,nt,w):continue
+        except Exception:continue
+        bind.setdefault(ct,nt)
 def bound2(pe,at,up,h):
     try:return base.bound(pe,at,up,h)[0]
     except Exception as e:
@@ -139,7 +155,7 @@ for g in items:
         sy=code_symbols(text,cc,g['unit'],allow_methods=True)
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
         raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
-        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind)
+        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind)
         p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
         r.update(ok=True,size=len(raw))
     except Exception as e:

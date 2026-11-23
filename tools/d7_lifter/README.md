@@ -13,6 +13,7 @@ prover runs under the recovery venv (`.local/recovery-venv`, or `PROBE_PY`).
     python tools/d7_lifter/drive.py gen_br.py .local/d7-lift/pool.json .local/d7-lift 0,3,6
     python tools/d7_lifter/drive.py gen_br.py .local/d7-lift/pool.json .local/d7-lift 0,3,6 TEMPS=1
     python tools/d7_lifter/drive.py gen_try.py .local/d7-lift/pool.json .local/d7-lift 0,8
+    python tools/d7_lifter/drive.py gen_frame.py .local/d7-lift/pool.json .local/d7-lift 0,1,2,3,4,5
 
 `.local/d7-lift/winners.json` then holds every body that proved. To credit them, write a list of
 winners and package it as a round from an earlier one. `finalize.sh` then claims, builds,
@@ -32,6 +33,8 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 | `gen_br.py` | Branch-aware lifter: `if`/`else`, `and`, `Exit`, local variables kept in callee-saved registers, and compiler temporaries (`TEMPS=1`). |
 | `gen_try.py` | Routines with string locals finalized by an implicit `try`/`finally`. |
 | `gen_ctor2.py` | Constructors with branchy bodies. |
+| `gen_frame.py` | Routines with a stack frame and no `try`: stack locals (`add esp, -N`, `push ecx`), parameters homed into slots, `Result` in a slot, stack parameters. An address-taken slot is a byte array reaching up to the next slot used. Variant bit 0 is a function; variant // 2 picks method, plain routine or stdcall. |
+| `fpu.py` | x87 floating point for every lifter built on `gen_br.Lifter`: a symbolic FPU stack (`fld`, arithmetic, `fchs`, `fsqrt`, `fmul st(0)` as `Sqr`, `fstp`), Single arguments pushed with `add esp, -4; fstp [esp]`, comparisons `fcomp; fnstsw ax; sahf; jcc`, and Single function results. Constants are written as exact decimals; `probe.py` binds a compiled constant to the native one only when both are in a code section and hold the same bytes. |
 | `cells.py` | Imported-data cells (`{$G+}`). It folds `mov r, [C]; op [r]` into an access to the variable that the cell `C` points to, and marks the variable imported. The emitter then declares it in a companion unit `GC<key>`. |
 | `class_resolver.py` | Class resolver. It combines the VMT metadata (`decomp/reference/delphi_metadata.json`) with the class-layout oracle. `routine_class` gives a routine's class (from its IDR name, or the class whose VMT slot, published method or property accessor introduces its address). `field_type` gives a field's type, `slot_target` the address in a virtual slot, `class_size` the instance size. |
 | `image.py` | Native image helpers: operand kinds (literal, class, code, global) and AnsiString literals. |
@@ -39,6 +42,18 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 | `probe.py` | Discovery prover. It compiles all units into one probe library and runs the strict `prove_body` on each. `DBG=KEY,...` dumps compiled and native disassembly, and `PRECHECK_ONLY=1` only compiles. |
 | `classify.py` | Groups `DBG` dumps by their first differing instruction. |
 | `drive.py`, `pack.py`, `finalize.sh` | Batch driver, round packager and the claim/build/ledger/commit sequence. |
+
+`gen_br.Lifter` also handles, for every lifter built on it:
+- **esp locals** (`ESPLOC=1`): frameless routines that reserve locals with `push ecx` or
+  `add esp, -N` and address them as `[esp + N]`. A register parameter stored into an untouched
+  slot before the body is that parameter's stack home (`HOME_SLOTS=1`). A slot loaded into eax
+  just before the epilogue is `Result`.
+- **inline epilogues** (`INLINE_EPI=1`): a path that ends in its own copy of `pop …; ret` is
+  `Exit` (after `Result := eax` in a function).
+- **record views** (`RECVIEW=1`): a view read at offsets 0..3 with no methods is a pointer to a
+  record, not an object (whose first dword is the VMT).
+- **class references as values** (`CLSVAL=1`): `mov r, [VMT - 76]` passed as an argument is a
+  `TClass` variable `dep_<VA>`, bound to the native slot like constructor class references.
 
 Variants are chosen by argument and environment variables. `CELLS=1` (the default) folds imported-data cells. `ORC=1` (the default) types fields of
 Self from the class oracle when their use only says "integer". `TEMPS=1` introduces locals for
@@ -80,8 +95,22 @@ Its `build.py` adds the strict cell binding, so package later cell winners from 
 (`pack.py final.json 31 30 ...`). Most of the remaining cell routines
 stop on the same gaps as the rest (below): `add` forms (164) and frames (101).
 
+## Frames, x87, esp locals and the rest (round 31)
+
+On 2026-11-23 the lifters gained `gen_frame.py`, `fpu.py`, esp locals, parameter homes, inline
+epilogues, record views, class references as values, `if A or B`, and Single call results. Three
+discovery passes over the 5,633 unaccepted single-chunk routines then proved 194 bodies; 193
+(11,986 bytes) were credited as
+[round 31](../../decomp/experiments/game-template-bodies-31-20261123/README.md), which adds a strict
+float-constant binding to round 30's build. Branchy lifts went from 604 to 986 routines on the same
+pool. Package later winners from base round 31.
+
 ## Known gaps, largest first
 
+- **Unstructured branches.** Jumps past the current block (nested `if` joins, 227) and stray
+  `jmp` (102).
+- **`is` and other RTL helpers** (`runtime call`, 80): the class operand of `is` would need the
+  compiled VMT bound to the native one.
 - **Register allocation.** The commonest mismatch among bodies that lift: Delphi keeps a value in
   a callee-saved register (`push esi` or not), so the source had a different number of locals.
 - **Unsupported shapes.**

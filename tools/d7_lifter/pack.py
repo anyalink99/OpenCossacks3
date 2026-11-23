@@ -8,7 +8,7 @@ decomp/recovered/pascal-game-template-bodies-ROUND-DATE; build.py and verify.py 
 the BASE_ROUND experiment (DATE and BASE_DATE env, default 20261123). The generator files are
 stored in the experiment as its frozen inputs. Claim, build, freeze and ledger follow in finalize.sh.
 Companion units of imported-data cells (GC<key>) are written too; their cells are bound only by
-the build.py of round 30 or later, so use BASE_ROUND >= 30 for winners with cells.
+the build.py of round 30 or later (float constants from round 31), so use BASE_ROUND >= 31.
 """
 import json, os, re, sys
 from pathlib import Path

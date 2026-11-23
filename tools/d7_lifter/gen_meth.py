@@ -26,6 +26,8 @@ ORC = os.environ.get('ORC', '1') == '1'
 if ORC:
     import class_resolver as CR
 CELLS = os.environ.get('CELLS', '1') == '1'
+RECVIEW = os.environ.get('RECVIEW', '1') == '1'
+CLSVAL = os.environ.get('CLSVAL', '1') == '1'
 
 
 def prepare(src):
@@ -286,6 +288,22 @@ def pvar_convention(args, ins, i, stop):
     return args, i, 'stdcall'
 
 
+INVOP = {'=': '<>', '<>': '=', '<': '>=', '>=': '<', '>': '<=', '<=': '>'}
+
+
+def invc(c):
+    """The negation of a lifted condition."""
+    if c[0] == 'cmp':
+        return ('cmp', c[1], INVOP[c[2]], c[3], c[4])
+    if c[0] == 'bool':
+        return ('bool', c[1], not c[2])
+    if c[0] == 'bit':
+        return ('bit', c[1], c[2], not c[3])
+    if c[0] in ('or', 'and'):
+        return ('and' if c[0] == 'or' else 'or', [invc(x) for x in c[1]])
+    raise Fail('invert ' + c[0])
+
+
 def stubbody(d):
     d = d.replace(' stdcall;', '').rstrip().rstrip(';')
     if d.startswith('procedure'):
@@ -342,7 +360,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if e.k == 'glob' and e.a[0] in pvars:
             return f'Integer(@dep_{H(e.a[0])})'
         if e.k == 'glob':
-            gt_ = typ_of(e) if (CMPFIX and isobj(e)) else 'Byte' if getattr(e, 'gw', 4) == 1 else 'Integer'
+            gt_ = typ_of(e) if (CMPFIX and isobj(e)) else 'Byte' if getattr(e, 'gw', 4) == 1 else 'Single' if getattr(e, 'single', False) else 'Integer'
             for k_ in [k_ for k_ in plain if k_.startswith(f'var dep_{H(e.a[0])}:')]:
                 if gt_ == 'Integer':
                     gt_ = k_.split(': ', 1)[1].rstrip(';')
@@ -359,6 +377,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 t = 'Boolean'
             if getattr(e, 'single', False) and t == 'Integer':
                 t = 'Single'
+            if getattr(e, 'double', False) and t == 'Integer':
+                t = 'Double'
             if ORC and base.k == 'self' and t in ('Integer', 'Byte', 'Word'):
                 ot = CR.field_type(RCLS, off, w)
                 if ot:
@@ -384,7 +404,12 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if e.k == 'bin':
             return f'({expr(e.a[1])} {e.a[0]} {expr(e.a[2])})'
         if e.k == 'un':
+            if e.a[0] in ('Sqr', 'Sqrt', 'Abs'):
+                return f'{e.a[0]}({expr(e.a[1])})'
             return f'(-{expr(e.a[1])})' if e.a[0] == 'neg' else f'(not {expr(e.a[1])})'
+        if e.k == 'fconst':
+            import fpu
+            return fpu.text(e)
         if e.k == 'local':
             locs[e.a[0]] = e
             return e.a[0]
@@ -394,11 +419,20 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return "''"
         if e.k == 'addr':
             return expr(e.a[0])
+        if e.k == 'cls' and CLSVAL:
+            # a class reference as a value: the VMT pointer slot, as for constructor calls
+            if not any(k_.startswith(f'var dep_{H(e.a[0])}:') for k_ in plain):
+                plain[f'var dep_{H(e.a[0])}: TClass;'] = 1
+            return f'dep_{H(e.a[0])}'
         raise Fail('expr')
 
     def argtype(a):
         if a.k == 'addr':
             return None
+        if getattr(a, 'argt', None):
+            return a.argt
+        if a.k == 'cls' and CLSVAL:
+            return 'TClass'
         if getattr(a, 'single', False) and not (CMPFIX and isobj(a)):
             return 'Single'
         if a.k == 'lit' or getattr(a, 'string', False):
@@ -430,7 +464,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         argtxt = ', '.join(expr(a) if a.k != 'self' else 'Self' for a in args)
         sig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(args)) + ')' if args else ''
         re_ = c.get('ret_e')
-        rt = (': AnsiString' if c.get('strres') else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else (': ' + cls_of(re_)['name']) if re_ is not None and re_.used_as_obj and ALIAS and not (c['obj'] is not None and c['obj'].k == 'cls') else ': Integer') if as_value else ''
+        rt = (': AnsiString' if c.get('strres') else ': Single' if re_ is not None and getattr(re_, 'single', False) and re_.k == 'ret' else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else (': ' + cls_of(re_)['name']) if re_ is not None and re_.used_as_obj and ALIAS and not (c['obj'] is not None and c['obj'].k == 'cls') else ': Integer') if as_value else ''
         kw = 'function' if as_value else 'procedure'
         obj = c['obj']
         if obj is not None and obj.k == 'cls':
@@ -547,6 +581,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     MIRROR = {'=': '=', '<>': '<>', '<': '>', '>': '<', '<=': '>=', '>=': '<='}
 
     def ctext(c, ex):
+        if c[0] in ('or', 'and'):
+            return f' {c[0]} '.join(f'({ctext(x, ex)})' for x in c[1])
         if c[0] == 'cmp' and CMPFIX:
             _, l, op, r, uns = c
             tl, tr = rtype(l), rtype(r)
@@ -634,7 +670,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 lines.append(f'{lhs} := {rhs};')
             elif st[0] == 'gstore':
                 if not any(k_.startswith(f'var dep_{H(st[1])}:') for k_ in plain):
-                    plain[f'var dep_{H(st[1])}: {"Byte" if len(st) > 3 and st[3] == 1 else "Integer"};'] = 1
+                    plain[f'var dep_{H(st[1])}: {st[4] if len(st) > 4 else "Byte" if len(st) > 3 and st[3] == 1 else "Integer"};'] = 1
                 gv_ = expr(st[2])
                 gd_ = next((k_.split(': ', 1)[1].rstrip(';') for k_ in plain if k_.startswith(f'var dep_{H(st[1])}:')), 'Integer')
                 if CMPFIX and classy(gd_) and rtype(st[2]) != gd_:
@@ -668,14 +704,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 lines.append(f'for {expr(st[1])} := 0 to {expr(st[2])} do begin' + chr(10) + chr(10).join(render(st[3], cond_text)) + chr(10) + 'end;')
             elif st[0] == 'break':
                 lines.append('Break;')
+            elif st[0] == 'exit':
+                lines.append('Exit;')
             elif st[0] == 'exit_if':
-                c = st[1]
-                if c[0] == 'cmp':
-                    c = ('cmp', c[1], INV[c[2]], c[3], c[4])
-                elif c[0] == 'bool':
-                    c = ('bool', c[1], not c[2])
-                elif c[0] == 'bit':
-                    c = ('bit', c[1], c[2], not c[3])
+                c = invc(st[1])
                 lines.append(f'if {cond_text(c, expr)} then Exit;')
             elif st[0] == 'if':
                 cond = ' and '.join((f'({cond_text(c, expr)})' if len(st[1]) > 1 else cond_text(c, expr)) for c in st[1])
@@ -723,7 +755,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if al_ is not None and ALIAS and al_.k == 'field' and decl_type(al_) and not e.used_as_obj:
             lv.append(f'{nm}: {decl_type(al_)};')
             continue
-        t = 'AnsiString' if getattr(e, 'string', False) else (typ_of(e) if isobj(e) else ('Byte' if getattr(e, 'byteparam', False) else ('Boolean' if getattr(e, 'boolean', False) else 'Integer')))
+        if getattr(e, 'arrsize', 0):
+            lv.append(f'{nm}: array[0..{e.arrsize - 1}] of Byte;')
+            continue
+        t = 'AnsiString' if getattr(e, 'string', False) else (typ_of(e) if isobj(e) else ('Byte' if getattr(e, 'byteparam', False) else ('Boolean' if getattr(e, 'boolean', False) else ('Single' if getattr(e, 'single', False) else 'Integer'))))
         lv.append(f'{nm}: {t};')
     ps = []
     for i_ in range(max(params) + 1 if params else 0):
@@ -757,7 +792,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             ps.append(f'S{j_}: {t}')
     head = f'procedure sub_{k}' + (f"({'; '.join(ps)})" if ps else '') + ';'
     if frame and frame.get('result'):
-        head = 'function' + head[len('procedure'):-1] + ': Integer;'
+        head = 'function' + head[len('procedure'):-1] + ': ' + frame.get('rtype', 'Integer') + ';'
     if frame and frame.get('stdcall'):
         head = head[:-1] + '; stdcall;'
     uniq = []
@@ -765,17 +800,19 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if not any(c_ is u_ for u_ in uniq):
             uniq.append(c_)
     names = [c['name'] for c in uniq]
-    decl = ['type'] + [f'{n} = class;' for n in names]
+    # a view read at offset 0..3 that has no methods is a pointer to a record, not an object
+    recs = {c['name'] for c in uniq if RECVIEW and c['name'] != TV and c['slots'] == 0 and not c['meths'] and any(o < 4 for o in c['fields'])}
+    decl = ['type'] + [f'{n} = ^{n}R;' if n in recs else f'{n} = class;' for n in names]
     impl = []
     for c in uniq:
-        parts, pos, pi = [], 4, 0
+        parts, pos, pi = [], (0 if c['name'] in recs else 4), 0
         for off in sorted(c['fields']):
             nm, t = c['fields'][off]
             if off < pos:
                 raise Fail('field overlap')
             if off > pos:
                 parts.append(f'Pad{pi}: array[0..{off - pos - 1}] of Byte;'); pi += 1
-            parts.append(f'{nm}: {t};'); pos = off + {'Byte': 1, 'Word': 2, 'Boolean': 1}.get(t, 4)
+            parts.append(f'{nm}: {t};'); pos = off + {'Byte': 1, 'Word': 2, 'Boolean': 1, 'Double': 8}.get(t, 4)
         meths = []
         for i_ in range(c['slots']):
             found = [d for d, sl in c['meths'].values() if sl == i_]
@@ -783,6 +820,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         meths += [d for d, sl in c['meths'].values() if sl is None]
         if c['name'] == TV and not (frame and (frame.get('stdcall') or frame.get('plain'))):
             meths.append(head)
+        if c['name'] in recs:
+            decl.append(f"{c['name']}R = record" + chr(10) + chr(10).join('  ' + p for p in parts) + chr(10) + 'end;')
+            continue
         decl.append(f"{c['name']} = class(TObject)" + chr(10) + chr(10).join('  ' + p for p in parts + meths) + chr(10) + 'end;')
         for d in meths:
             if d == head:
