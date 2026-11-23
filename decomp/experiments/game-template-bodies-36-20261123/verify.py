@@ -8,7 +8,7 @@ from pathlib import Path
 import build
 from address_link import sha
 EXP, D, ROOT, ENC = build.EXP, build.D, build.ROOT, build.ENC
-COUNT, BYTES = 362, 29225
+COUNT, BYTES = 347, 27714
 PROOF = 'decomp/experiments/game-template-bodies-36-20261123/proof.json'
 
 
