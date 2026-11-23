@@ -1,6 +1,6 @@
 """Package proved winners as a template round: units, dpr, selection/targets, build/verify from a base round.
 
-    python tools/d7_lifter/pack.py FINAL.json ROUND BASE_ROUND README.md GENERATOR.py [EXTRA.py ...]
+    python tools/d7_lifter/pack.py FINAL.json[,MORE.json ...] ROUND BASE_ROUND README.md GENERATOR.py [EXTRA.py ...]
 
 FINAL.json is a list of winners (drive.py's winners.json values). The experiment is
 decomp/experiments/game-template-bodies-ROUND-DATE and the units go to
@@ -15,7 +15,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATE = os.environ.get('DATE', '20261123'); BASE_DATE = os.environ.get('BASE_DATE', '20261123')
 final, rnd, base, readme, *gens = sys.argv[1:]
-items = json.loads(Path(final).read_bytes())
+# FINAL may list several winner files (comma-separated): one round per checkpoint keeps the
+# number of fresh round verifiers, each with its own library compile, small
+items, _seen = [], set()
+for _f in final.split(','):
+    for _g in json.loads(Path(_f).read_bytes()):
+        if _g['va'] not in _seen:
+            _seen.add(_g['va']); items.append(_g)
+_profiles = {g.get('profile') for g in items}
+if len(_profiles) > 1:
+    raise SystemExit('pack: rows with a proof profile (try/except) need a round of their own: ' + repr(sorted(map(str, _profiles))))
 E = ROOT / f'decomp/experiments/game-template-bodies-{rnd}-{DATE}'
 U = ROOT / f'decomp/recovered/pascal-game-template-bodies-{rnd}-{DATE}'
 E.mkdir(parents=True, exist_ok=True); U.mkdir(parents=True, exist_ok=True)

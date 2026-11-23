@@ -365,6 +365,16 @@ python tools/recovery_fast_validate.py --claim WINDOW_UUID --cache SHORT_OWNED_C
 python tools/recovery.py publish --claim WINDOW_UUID
 ```
 
+Перед окном и полным EXE выполните дешёвые проверки и прогрев:
+`python tools/checkpoint_prepare.py --runner decomp/experiments/ПАРТИЯ/runner.py --refresh-inventory --gates-only`,
+закоммитьте обновлённый `reviewed-inputs.json`, затем ту же команду без `--gates-only`. Она ловит то, на чём
+отказывал checkpoint (непросмотренные входы, новые файлы в `tools/`, слои со смешанными профилями доказательств,
+маркеры воркеров без worktree, место на диске), заполняет canonical cache для точного HEAD и готовит физическую опись
+для карты. Runner партии на основе [checkpoint-speed-20261124](decomp/experiments/checkpoint-speed-20261124/README.md)
+не пропускает ни одной проверки маршрута; он лишь исключает производный overlay каталога из контекста кэша и берёт
+подготовленную опись, если хеши её входов совпадают. Одна партия шаблонов на checkpoint, правки инструментов —
+отдельной публикацией.
+
 `recovery_fast_validate.py` запускает постоянный маршрут
 [checkpoint-route-20261122](decomp/experiments/checkpoint-route-20261122/runner.py): это iteration 126
 с [генератором каталога v2](decomp/experiments/native-index-integration-20261122/README.md) и метаданными

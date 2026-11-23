@@ -14,7 +14,7 @@ ARGS=$(python -c "
 import json
 idx=json.load(open('decomp/reference/native_ranges.json'))['ranges']
 out=[]
-for g in json.load(open(r'$F')):
+for g in {x['va']:x for f in r'$F'.split(',') for x in json.load(open(f))}.values():
     out.append('--va 0x%X'%g['va'] if str(g['va']) in idx else '--range %X:%X'%(g['va'],g['va']+g['size']))
     if str(g['va']) in idx:
         # bytes of the row that its index entry leaves out: finally handlers between chunks, or a tail

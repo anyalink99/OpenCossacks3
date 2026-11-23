@@ -1,0 +1,165 @@
+"""Prepare a committed HEAD for the guarded checkpoint: cheap gates first, then warm-up.
+
+    python tools/checkpoint_prepare.py --runner decomp/experiments/BATCH/runner.py [--refresh-inventory]
+        [--fix-markers] [--cache .local/cache310] [--workers 4] [--gates-only]
+
+Gates (seconds, no build) catch what refused earlier checkpoints:
+- clean tracked tree, and origin/main an ancestor of HEAD;
+- the runner's reviewed-inputs.json: every row's `after` is the HEAD blob and origin/main's blob is
+  its `before` or `after`; every pre-existing file changed since origin/main that is not a known
+  generated output, and every new file under tools/, is listed. `--refresh-inventory` writes the
+  missing or stale rows (before = origin/main blob or null, after = HEAD blob) for review and commit;
+- layer purity: a Pascal layer whose rows carry a proof profile (`link_proof.cfg_profile`, the
+  exception and switch receipts) holds rows of that one profile only (the production installers
+  replay such receipts only from a dedicated layer);
+- validator worker markers whose worktree no longer exists (`--fix-markers` renames them aside);
+- free disk space.
+
+Warm-up (skipped with --gates-only): a detached worktree at HEAD under
+.local/checkpoint-prepare/HEAD, the validator's setup, the canonical baseline through
+checkpoint-speed-20261124/cache_context.py (fills the authenticated cache for exactly these inputs),
+and the physical inventory that the checkpoint-speed runner passes to the coverage map when its input
+hashes match. The worktree is removed afterwards; the cache and the inventory stay. Nothing here
+certifies the checkpoint: the guarded run still builds, compares and checks everything itself.
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GENERATED = {
+    'recovery/accepted.json', 'decomp/recovered/project-manifest.json',
+    'decomp/reference/native_index_recovery_overlay_v2.json', 'README.md', 'PROGRESS.md',
+    'docs/RECOVERY_HISTORY.md', 'docs/recovery-progress-history/daily.csv',
+    'docs/recovery-progress-history/progress.svg', 'decomp/experiments/semantic-coverage-map/index.html',
+    'decomp/experiments/semantic-coverage-map/preview.svg',
+}
+GENERATED_PREFIXES = ('decomp/recovered/project-manifest/',)
+PROFILED = ('cfg_profile',)
+
+
+def git(*args, check=True):
+    return subprocess.run(['git', *args], cwd=ROOT, capture_output=True, text=True, check=check).stdout
+
+
+def blob(ref, path):
+    out = subprocess.run(['git', 'rev-parse', f'{ref}:{path}'], cwd=ROOT, capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 else None
+
+
+def inventory_gate(runner, base, refresh):
+    path = Path(runner).resolve().parent / 'reviewed-inputs.json'
+    data = json.loads(path.read_bytes())
+    rows = data['files']
+    problems = []
+    for name, row in rows.items():
+        head, prev = blob('HEAD', name), blob(base, name)
+        if row.get('after') != head or prev not in (row.get('before'), row.get('after')):
+            problems.append(('stale', name))
+            if refresh:
+                rows[name] = dict(before=prev, after=head)
+    changed = [line.split('\t') for line in git('diff', '--name-status', f'{base}..HEAD').splitlines()]
+    for status, name, *rest in changed:
+        name = rest[-1] if rest else name
+        if name in rows or name in GENERATED or name.startswith(GENERATED_PREFIXES):
+            continue
+        if status.startswith('M') or (status.startswith('A') and name.startswith('tools/')):
+            problems.append(('unreviewed', name))
+            if refresh:
+                rows[name] = dict(before=blob(base, name), after=blob('HEAD', name))
+    if refresh and problems:
+        path.write_text(json.dumps(data, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
+    return problems, path
+
+
+def layer_gate():
+    subprocess.run([sys.executable, 'tools/project_manifest.py', 'materialize'], cwd=ROOT, capture_output=True, check=True)
+    manifest = json.loads((ROOT / 'decomp/recovered/project.json').read_bytes())
+    bad = []
+    for layer in manifest.get('pascal_layers', []):
+        profiles = {(row.get('link_proof') or {}).get('cfg_profile') for row in layer['functions']}
+        if len(profiles) > 1 and profiles != {None}:
+            bad.append((layer.get('module'), sorted(str(p) for p in profiles)))
+    return bad
+
+
+def marker_gate(fix):
+    stale = []
+    for storage in (ROOT / '.local').glob('*/process-state'):
+        for marker in storage.glob('*.worker.json'):
+            target = Path(json.loads(marker.read_bytes()).get('path', ''))
+            if not target.exists():
+                stale.append(marker)
+                if fix:
+                    marker.rename(marker.with_name(marker.name + '.stale'))
+    return stale
+
+
+def warm(head, cache, workers):
+    work = ROOT / '.local/checkpoint-prepare' / head
+    tree = work / 'wt'
+    if tree.exists():
+        subprocess.run(['git', 'worktree', 'remove', '--force', str(tree)], cwd=ROOT)
+    work.mkdir(parents=True, exist_ok=True)
+    git('worktree', 'add', '--detach', str(tree), head)
+    try:
+        run = lambda args, log: subprocess.run(args, cwd=tree, stdout=open(work / log, 'w'), stderr=subprocess.STDOUT, check=True)
+        run([sys.executable, str(ROOT / 'tools/recovery.py'), '--repo', str(tree), 'setup', '--skip-venv'], 'setup.log')
+        run([sys.executable, 'decomp/experiments/checkpoint-speed-20261124/cache_context.py', '--cache', str(Path(cache).resolve()),
+             '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
+        physical = work / 'physical'
+        shutil.rmtree(physical, ignore_errors=True)
+        run([sys.executable, 'decomp/experiments/native-index-audit-20261116/physical/inventory.py', '--output', str(physical)],
+            'physical.log')
+    finally:
+        subprocess.run(['git', 'worktree', 'remove', '--force', str(tree)], cwd=ROOT)
+    return work
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--runner', required=True)
+    ap.add_argument('--cache', default='.local/cache310')
+    ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--refresh-inventory', action='store_true')
+    ap.add_argument('--fix-markers', action='store_true')
+    ap.add_argument('--gates-only', action='store_true')
+    ap.add_argument('--min-free-gb', type=float, default=20)
+    a = ap.parse_args()
+    failures = []
+    if git('status', '--porcelain', '--untracked-files=no').strip():
+        failures.append('tracked changes are not committed')
+    subprocess.run(['git', 'fetch', '-q', 'origin'], cwd=ROOT)
+    if subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'], cwd=ROOT).returncode:
+        failures.append('origin/main is not an ancestor of HEAD: integrate first')
+    problems, path = inventory_gate(a.runner, 'origin/main', a.refresh_inventory)
+    for kind, name in problems:
+        print(f'inventory {kind}: {name}' + (' (refreshed)' if a.refresh_inventory else ''))
+    if problems:
+        failures.append(f'{len(problems)} inventory rows ' + (f'refreshed in {path}: review and commit' if a.refresh_inventory
+                                                              else 'need review (--refresh-inventory)'))
+    for module, profiles in layer_gate():
+        failures.append(f'layer {module} mixes proof profiles {profiles}: split it into its own round')
+    stale = marker_gate(a.fix_markers)
+    if stale and not a.fix_markers:
+        failures.append(f'{len(stale)} worker markers without worktree (--fix-markers): ' + ', '.join(str(m) for m in stale))
+    free = shutil.disk_usage(ROOT).free / 2 ** 30
+    if free < a.min_free_gb:
+        failures.append(f'only {free:.1f} GB free (need {a.min_free_gb})')
+    if failures:
+        print('NOT READY'); [print(' -', f) for f in failures]
+        return 1
+    print('gates passed')
+    if a.gates_only:
+        return 0
+    head = git('rev-parse', 'HEAD').strip()
+    work = warm(head, a.cache, a.workers)
+    print('warmed', head, '->', work)
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

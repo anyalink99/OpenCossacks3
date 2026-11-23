@@ -22,7 +22,10 @@ freezes, verifies, updates the ledger, runs preflight and commits locally:
     python tools/d7_lifter/pack.py final.json 30 29 readme.md tools/d7_lifter/gen_br.py tools/d7_lifter/gen_meth.py
     ACTOR=<claim actor> tools/d7_lifter/finalize.sh 30 final.json "Template round 30" "Recover ..."
 
-Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.md.
+Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.md. Pack one round per
+checkpoint where possible (`pack.py a.json,b.json ...`; rows with a proof profile, such as `try`/`except`,
+need their own round) and prepare the HEAD with `tools/checkpoint_prepare.py` first
+([checkpoint-speed-20261124](../../decomp/experiments/checkpoint-speed-20261124/README.md)).
 
 ## Files
 
