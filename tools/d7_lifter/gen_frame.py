@@ -34,6 +34,7 @@ class FrameLifter(gt.TryLifter):
     def run(self):
         ins = self.ins
         txt = [f'{m} {o}'.strip() for _, m, o in ins]
+        self.isfunc = FUNC
         if txt[:2] != ['push ebp', 'mov ebp, esp']:
             raise Fail('no frame')
         if any('fs:' in t for t in txt):

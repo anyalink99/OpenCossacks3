@@ -37,6 +37,7 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
 | `fpu.py` | x87 floating point for every lifter built on `gen_br.Lifter`: a symbolic FPU stack (`fld`, arithmetic, `fchs`, `fsqrt`, `fmul st(0)` as `Sqr`, `fstp`), Single arguments pushed with `add esp, -4; fstp [esp]`, comparisons `fcomp; fnstsw ax; sahf; jcc`, and Single function results. Constants are written as exact decimals; `probe.py` binds a compiled constant to the native one only when both are in a code section and hold the same bytes. |
 | `cells.py` | Imported-data cells (`{$G+}`). It folds `mov r, [C]; op [r]` into an access to the variable that the cell `C` points to, and marks the variable imported. The emitter then declares it in a companion unit `GC<key>`. |
 | `class_resolver.py` | Class resolver. It combines the VMT metadata (`decomp/reference/delphi_metadata.json`) with the class-layout oracle. `routine_class` gives a routine's class (from its IDR name, or the class whose VMT slot, published method or property accessor introduces its address). `field_type` gives a field's type, `slot_target` the address in a virtual slot, `class_size` the instance size. |
+| `callee.py` | Callee register arity. `regargs(va)` walks a native routine's paths and returns how many of eax, edx, ecx it can read before writing them; a call passes only that many register arguments, so values left over in registers are not taken for arguments. |
 | `image.py` | Native image helpers: operand kinds (literal, class, code, global) and AnsiString literals. |
 | `accepted.py` | VAs to skip: accepted experiments, earlier template selections, active claims. |
 | `probe.py` | Discovery prover. It compiles all units into one probe library and runs the strict `prove_body` on each. `DBG=KEY,...` dumps compiled and native disassembly, and `PRECHECK_ONLY=1` only compiles. |
@@ -52,6 +53,14 @@ Publication to `main` still goes through the guarded checkpoint in CONTRIBUTING.
   `Exit` (after `Result := eax` in a function).
 - **record views** (`RECVIEW=1`): a view read at offsets 0..3 with no methods is a pointer to a
   record, not an object (whose first dword is the VMT).
+- **jump threading** (`THREAD=1`): the optimizer retargets a jump to the end of an inner block
+  straight to the enclosing join; such a jump (and a last `jmp` to the join) ends the inner block.
+  A `jmp` to the epilogue of a procedure is `Exit`.
+- **short-circuit chains** (`ANDLOADS=1`): calls and register loads may sit between the tests of
+  an `and`/`or` chain (`if (I < 0) or (I >= List.Count)`).
+- **call results used twice** (`RETTEMPS=1`) are a local, never a second call; calls to one target
+  share one result view (`UNIFY=1`); a byte-field result makes the function return `Byte`
+  (`BYTERES=1`); `CALLEE=1` trims register arguments to the callee's arity (`callee.py`).
 - **class references as values** (`CLSVAL=1`): `mov r, [VMT - 76]` passed as an argument is a
   `TClass` variable `dep_<VA>`, bound to the native slot like constructor class references.
 
@@ -109,10 +118,45 @@ A later pass added loads inside `and` chains (`ANDLOADS=1`) and found 2 more bod
 [round 32](../../decomp/experiments/game-template-bodies-32-20261123/README.md)). A trial that made a copy
 between callee-saved registers a separate local (`REGCOPY`, off by default) proved nothing new.
 
+## Threading, chains and callee arity (round 33)
+
+A full diagnostic pass on 2026-11-23 (all lifters, `KEEP_DIAG=1` keeps each variant's lifter
+reasons, compile errors and proof results) showed that the frame lifter lifted 1,170 routines and
+none proved: a third did not compile, the rest mismatched. Compile errors came mostly from call
+results re-emitted as second calls, one target declared with several signatures (`overload`,
+"declaration differs") and wrong argument counts. Branch lifts stopped on jumps the optimizer had
+threaded to an outer join (199 in the branch lifter) and on chains with a call between tests.
+
+After the fixes, branch-past-block fell from 199 to under 70, branch lifts rose from 992 to
+1,048 and frame lifts from 318 to 335 (variant 0), and one discovery pass proved 70 new bodies
+(6,001 bytes). One of them lay in another contributor's active claim, so 69 (5,979 bytes) were
+credited as [round 33](../../decomp/experiments/game-template-bodies-33-20261123/README.md).
+`drive.py` now skips ranges under active shared claims (`NOSYNC=1` to work offline), and
+`finalize.sh` stops when the claim is refused.
+
+### What the remaining mismatches are
+
+`classify_mm`-style comparison of 224 compiled/native pairs that lifted and compiled but did not
+prove: 103 differ in how many callee-saved registers are pushed (55 native saves one more, 37 one
+fewer), 70 differ in length by a few instructions, 27 have the same length with other
+differences. Typical causes, all visible in the dumps:
+- the native keeps Self or a parameter in ebx/esi because the original source used it again
+  (a `with`, `Include`, or a repeated expression) where the lift has one local;
+- a lifted copy chain `T := X; S := T` where the source had one variable (the native spills it to
+  `[esp]` instead of taking ebp);
+- a value kept in eax across a branch in the native (no local in the source) against a local in
+  a callee-saved register in the lift, and the reverse.
+
+These are not wrong code but different source shapes, so the next step is a variant search: emit
+several shapes per routine (copy chains merged, Self alias, temp on/off per value, `Include` for
+`or byte ptr [..], 1`) as separate units and keep the one that proves.
+
 ## Known gaps, largest first
 
-- **Unstructured branches.** Jumps past the current block (nested `if` joins, 227) and stray
-  `jmp` (102).
+- **Field typing.** Most remaining compile errors are incompatible types between a field's uses
+  (Integer/class 147, TObject/class 103, Integer/Single 64): each use types the field anew.
+- **Unstructured branches.** Loops left by `jcc` past the loop tail (`Result := True; Exit` inside
+  a loop), `jns`, and boolean results built from jumps to `xor eax, eax` / `mov al, 1` tails.
 - **`is` and other RTL helpers** (`runtime call`, 80). Written as a call to a `dep_0040470C`
   stub, `is` loads its operands in the other order. A real `is` against a class declared in the
   unit reads the class through a DATA cell that is zero in the file, while the native code reads

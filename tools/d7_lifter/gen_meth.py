@@ -30,6 +30,9 @@ RECVIEW = os.environ.get('RECVIEW', '1') == '1'
 CLSVAL = os.environ.get('CLSVAL', '1') == '1'
 
 
+UNIFY = __import__('os').environ.get('UNIFY', '1') == '1'
+
+
 def prepare(src):
     """Fold imported-data cells ({$G+}) when CELLS=1; see cells.py."""
     if CELLS:
@@ -323,10 +326,21 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     classes = {}   # key -> dict(name, fields{off:(name,type)}, meths{name:decl}, slots)
     plain = {}
 
+    def ukey(e):
+        # results of calls to one static target share one view: the routine has one result type
+        if getattr(e, 'alias', None) is not None and ALIAS:
+            return ukey(e.alias)
+        if UNIFY and e.k == 'ret' and calls[e.a[0]].get('kind') in ('static', 'plain0', 'stdcall'):
+            c = calls[e.a[0]]
+            return ('rett', c['target'], c['kind'], ukey(c['obj']) if c.get('obj') is not None else None)
+        if UNIFY and e.k == 'field':
+            return ('field', ukey(e.a[0]), e.a[1])
+        return e.key()
+
     def cls_of(e):
         if getattr(e, 'alias', None) is not None and ALIAS:
             return cls_of(e.alias)
-        key = e.key()
+        key = ukey(e)
         if key not in classes:
             classes[key] = dict(name=TV if e.k == 'self' else f'TW{k}_{len(classes)}', fields={}, meths={}, slots=0)
         return classes[key]

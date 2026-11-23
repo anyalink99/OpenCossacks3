@@ -1,3 +1,4 @@
+#!/bin/bash
 # Claim, build, freeze, verify, ledger, preflight and local commit of a round packed by pack.py.
 # usage: ACTOR=name tools/d7_lifter/finalize.sh ROUND FINAL_JSON "claim task" "commit message"
 # Env: DATE (default 20261123), STATE (claim records, default .local/d7-lift), JOURNAL (optional file).
@@ -20,7 +21,7 @@ print(' '.join(out))")
 if ! python -c "import json,sys;d=json.load(open('$STATE/claim-$R.json'));sys.exit(d.get('status')!='active')" 2>/dev/null; then
   eval python tools/recovery.py claim --actor \"$ACTOR\" --task \"$TASK\" $ARGS > $STATE/claim-$R.json 2>&1
 fi
-python -c "import json;d=json.load(open('$STATE/claim-$R.json'));assert d.get('status')=='active',d;print('claim',d['id'],len(d['targets']))"
+python -c "import json;d=json.load(open('$STATE/claim-$R.json'));assert d.get('status')=='active',d;print('claim',d['id'],len(d['targets']))" || { echo "claim refused: nothing built or committed" >&2; exit 1; }
 $V $E/build.py | tail -1
 $V $E/verify.py --freeze | tail -1
 $V $E/verify.py | tail -1

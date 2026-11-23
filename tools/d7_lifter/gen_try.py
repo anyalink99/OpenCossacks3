@@ -271,9 +271,9 @@ def emit(x, lifted):
     body_tree, calls, pending, saved, fr = lifted
     if INLINE:
         inline_string_temps(body_tree, calls)
-    if gb.TEMPS:
-        body_tree, nt = gb.introduce_temps(body_tree, calls, pending)
-        if not nt:
+    if gb.TEMPS or gb.RETTEMPS:
+        body_tree, nt = gb.introduce_temps(body_tree, calls, pending, ('field', 'ret', 'glob') if gb.TEMPS else ('ret',))
+        if gb.TEMPS and not nt:
             return None
     flat = []
 

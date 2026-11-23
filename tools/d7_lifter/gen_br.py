@@ -27,6 +27,8 @@ def decode(x):
 
 
 import fpu
+import callee
+CALLEE = os.environ.get('CALLEE', '1') == '1'
 
 
 class Lifter(fpu.FPU):
@@ -154,6 +156,7 @@ class Lifter(fpu.FPU):
         self.end = ins[j][0] + 1
         self.saved = saved
         self.stdcall = self.frame and R in (4, 5, 7)
+        self.isfunc = R in (6, 7)
         regs = {} if (self.stdcall or R == 10) else {'eax': E('self'), 'edx': E('param', 0), 'ecx': E('param', 1)}
         if R == 10 and self.frame:
             raise Fail('plain procedure with frame')
@@ -180,11 +183,16 @@ class Lifter(fpu.FPU):
             if v is None and body and li and body[-1] is li[0] and li[2] is not None and li[1].get('eax') is not None and li[2].get('eax') is not None                     and not any(st[0] == 'exit_if' for st in body):
                 for branch, rr in ((li[0][2], li[1]), (li[0][3], li[2])):
                     self.consume(rr['eax']); branch.append(('result', rr['eax']))
+                rv = [li[1]['eax'], li[2]['eax']]
+                if BYTERES and any(_bytefield(v_) for v_ in rv) and all(_bytefield(v_) or (v_.k == 'imm' and 0 <= v_.a[0] < 256) for v_ in rv):
+                    rtype = 'Byte'
             else:
                 if v is None or any(st[0] == 'exit_if' for st in body):
                     raise Fail('no result')
                 self.consume(v)
                 body.append(('result', v))
+                if BYTERES and _bytefield(v):
+                    rtype = 'Byte'
         if R == 10:
             return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=False)
         if self.__dict__.get('fst'):
@@ -263,6 +271,20 @@ class Lifter(fpu.FPU):
                 return n
         raise Fail('target not an instruction')
 
+    def seg_end(self, q, stop):
+        """End of the straight-line code at q that only loads registers or calls: the operands of
+        the next test in a short-circuit chain."""
+        ins, s = self.ins, q
+        while s < stop and s - q < 16:
+            m_, o_ = ins[s][1], ins[s][2]
+            if m_ == 'call' and re.fullmatch(r'0x[0-9a-f]+', o_):
+                s += 1; continue
+            if m_ in ('mov', 'movzx', 'movsx', 'lea') and o_.split(',')[0].strip() in (REG32 | set(LOW)) \
+                    and o_.split(',')[0].strip() not in ('esp', 'ebp', 'ebx', 'esi', 'edi'):
+                s += 1; continue
+            break
+        return s
+
     def or_chain(self, i, stop, t):
         """Indexes of the compare instructions of `if A or B ...`: compares at i, i+2, ... whose jumps
         all go to t, then one compare whose jump goes past THEN, where t is the instruction right after
@@ -278,6 +300,8 @@ class Lifter(fpu.FPU):
                     return idx, tq
                 return None
             q += 2
+            if ANDLOADS:
+                q = self.seg_end(q, stop)
         return None
 
     def cond_of(self, cmp, jcc, regs):
@@ -338,7 +362,9 @@ class Lifter(fpu.FPU):
                 inner[ireg] = ivar
                 outer_exit = getattr(self, 'loop_exit', None)
                 self.loop_exit = ins[nxt][0] if nxt < len(ins) else self.end
+                outer_ends = getattr(self, '_ends', frozenset()); self._ends = frozenset()
                 lbody, r1 = self.block(body_from, tail_at, dict(inner), set())
+                self._ends = outer_ends
                 self.loop_exit = outer_exit
                 for r in inner:
                     if r1.get(r) is not inner[r]:
@@ -360,9 +386,15 @@ class Lifter(fpu.FPU):
                 orc = self.or_chain(i, stop, t) if ORCOND else None
                 if orc:
                     # if A or B then: earlier tests jump into THEN when true, the last one skips it
-                    parts = [gm.invc(self.cond_of((ins[q][1], ins[q][2]), ins[q + 1][1], regs)) for q in orc[0][:-1]]
-                    q = orc[0][-1]
-                    parts.append(self.cond_of((ins[q][1], ins[q][2]), ins[q + 1][1], regs))
+                    parts, prev = [], i
+                    for q in orc[0]:
+                        if q > prev:
+                            # straight-line code between two tests computes the next operand
+                            seg, regs = self.block(prev, q, regs, set())
+                            out.extend(seg)
+                        c_ = self.cond_of((ins[q][1], ins[q][2]), ins[q + 1][1], regs)
+                        parts.append(c_ if q == orc[0][-1] else gm.invc(c_))
+                        prev = q + 2
                     cond = ('or', parts); t = orc[1]; after = q + 2
                 else:
                     cond = self.cond_of((mn, ops), jcc, regs); after = i + 2
@@ -373,7 +405,11 @@ class Lifter(fpu.FPU):
                     out.append(('exit_if', cond))
                     i = after
                     continue
-                ti = self.idx_of(t)
+                ends = getattr(self, '_ends', frozenset())
+                if THREAD and t in ends and (stop >= len(ins) or t != ins[stop][0]) and not any(ins[q][0] == t for q in range(i, stop)):
+                    ti = stop  # the optimizer threaded a jump to the end of this block on to the enclosing join
+                else:
+                    ti = self.idx_of(t)
                 if ti > stop:
                     self.fail_at = (addr, t, ins[stop - 1][0] if stop else None)
                     raise Fail('branch past block')
@@ -382,36 +418,39 @@ class Lifter(fpu.FPU):
                 k = after
                 while True:
                     # pure loads into eax/edx/ecx may prepare the next test: (A) and (B.F > C)
-                    k2 = k
-                    while ANDLOADS and k2 < ti and ins[k2][1] == 'mov' and re.fullmatch(r'(eax|edx|ecx), dword ptr \[[^\]]+\]', ins[k2][2]):
-                        k2 += 1
+                    k2 = self.seg_end(k, ti) if ANDLOADS else k
                     if not (k2 + 1 < ti and ins[k2][1] in ('cmp', 'test', 'fcmp') and ins[k2 + 1][1].startswith('j') and ins[k2 + 1][1] != 'jmp'
                             and re.fullmatch(r'0x[0-9a-f]+', ins[k2 + 1][2]) and N(ins[k2 + 1][2]) == t):
                         break
-                    for q in range(k, k2):
-                        dst_, src_ = [o.strip() for o in ins[q][2].split(',', 1)]
-                        regs[dst_] = self.val(src_, regs)
+                    if k2 > k:
+                        seg, regs = self.block(k, k2, regs, set())
+                        out.extend(seg)
                     conds.append(self.cond_of((ins[k2][1], ins[k2][2]), ins[k2 + 1][1], regs)); k = k2 + 2
                 # else part?
                 then_end = ti
                 else_part = None
-                if ti - 1 > k and ins[ti - 1][1] == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ins[ti - 1][2]):
+                if ti - 1 > k and ins[ti - 1][1] == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ins[ti - 1][2]) and ti < stop:
                     e = N(ins[ti - 1][2])
-                    if e > t and (e == self.exit_addr or e <= ins[stop - 1][0] + 1 or True):
-                        ei = self.idx_of(e) if e != self.exit_addr else stop
-                        if e == self.exit_addr:
+                    if e > t:
+                        if THREAD and e in getattr(self, '_ends', frozenset()) and not any(ins[q][0] == e for q in range(ti, stop)):
+                            ei = stop
+                        else:
                             ei = self.idx_of(e)
                         if ei <= stop:
                             then_end = ti - 1
                             else_part = (ti, ei)
                 saved_regs = {r: regs[r] for r in ('ebx', 'esi', 'edi', 'ebp') if r in regs}
+                outer_ends = getattr(self, '_ends', frozenset())
+                nxt = else_part[1] if else_part else ti
+                join = (frozenset([ins[nxt][0]]) if nxt < len(ins) else frozenset()) | (outer_ends if nxt == stop else frozenset())
+                self._ends = join | (frozenset([ins[ti][0]]) if not else_part and ti < len(ins) else frozenset())
                 then_stmts, r1 = self.block(k, then_end, dict(regs), set())
                 stmt = ('if', conds, then_stmts, None)
-                nxt = ti
                 if else_part:
+                    self._ends = join
                     else_stmts, r2 = self.block(else_part[0], else_part[1], dict(regs), set())
                     stmt = ('if', conds, then_stmts, else_stmts)
-                    nxt = else_part[1]
+                self._ends = outer_ends
                 for r in saved_regs:
                     if r1.get(r) is not saved_regs[r]:
                         raise Fail('callee-saved changed in branch')
@@ -436,7 +475,7 @@ class Lifter(fpu.FPU):
             if (mn.startswith('f') and mn != 'fcmp') or mn == 'wait':
                 i = self.fpu_step(mn, ops, regs, out, pushes, ins, i, stop)
                 continue
-            if mn == 'add' and ops in ('esp, -4', 'esp, -8'):
+            if mn == 'add' and ops in ('esp, -4', 'esp, -8', 'esp, -0xc'):
                 ni = self.fpu_push(ops, ins, i, stop, pushes)
                 if ni is not None:
                     i = ni
@@ -675,7 +714,14 @@ class Lifter(fpu.FPU):
                     continue
                 if t in (0x404574, 0x40493c, 0x404954, 0x4048ec, 0x404944):
                     raise Fail('runtime call')
-                if pushes and not loaded:
+                nreg = callee.regargs(t) if CALLEE else 3
+                if nreg == 0 and not (pushes and not loaded):
+                    # the callee reads no register argument: whatever eax/edx/ecx hold is left over
+                    args = list(reversed(pushes))
+                    for a in args:
+                        self.consume(a)
+                    self.calls.append(dict(kind='stdcall' if args else 'plain0', target=t, obj=None, args=args))
+                elif pushes and not loaded:
                     args = list(reversed(pushes))
                     for a in args:
                         self.consume(a)
@@ -689,7 +735,7 @@ class Lifter(fpu.FPU):
                     obj = regs.get('eax')
                     if obj is None:
                         raise Fail('no eax')
-                    args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None]
+                    args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None][:max(0, nreg - 1)]
                     keep_pushes = None
                     if DEFER and pushes and len(args) >= 1 and args[-1].k == 'addr' and args[-1].a[0].k == 'local' and getattr(args[-1].a[0], 'string', False):
                         keep_pushes, pushes = pushes, []
@@ -709,6 +755,13 @@ class Lifter(fpu.FPU):
                     pushes = keep_pushes
                 keep_pushes = None
                 continue
+            if mn == 'jmp' and THREAD and re.fullmatch(r'0x[0-9a-f]+', ops):
+                tj = N(ops)
+                if i == stop and (tj in getattr(self, '_ends', frozenset()) or (stop < len(ins) and tj == ins[stop][0])):
+                    continue  # the last jump of a block goes to its join
+                if tj == self.exit_addr and not getattr(self, 'isfunc', True) and not self.__dict__.get('fst'):
+                    out.append(('exit',))
+                    continue
             if mn == 'jmp':
                 raise Fail('stray jmp')
             self.fail_at = (mn, ops, ins[i - 2][1:] if i >= 2 else None)
@@ -717,9 +770,18 @@ class Lifter(fpu.FPU):
 
 
 TEMPS = __import__('os').environ.get('TEMPS', '0') == '1'
+# a function whose result is a byte field (mov al, [r + N]) returns Byte
+BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
+
+
+def _bytefield(v):
+    return v is not None and v.k == 'field' and v.a[2] == 1 and not getattr(v, 'boolean', False)
+# a call result used twice is a local in the source, never a second call
+RETTEMPS = __import__('os').environ.get('RETTEMPS', '1') == '1'
 ESPLOC = __import__('os').environ.get('ESPLOC', '1') == '1'
 INLINE_EPI = __import__('os').environ.get('INLINE_EPI', '1') == '1'
 ORCOND = __import__('os').environ.get('ORCOND', '1') == '1'
+THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
 # a copy between callee-saved registers is a second local in the source (S := TFoo(Source))
 REGCOPY = __import__('os').environ.get('REGCOPY', '0') == '1'
@@ -805,12 +867,12 @@ def _occ(st, calls, target):
     return n
 
 
-def introduce_temps(body, calls, pending):
+def introduce_temps(body, calls, pending, kinds=('field', 'ret', 'glob')):
     """A loaded value used more than once from a scratch register was a local variable in the source."""
     counts, objs = {}, {}
 
     def f(e):
-        if e.k in ('field', 'ret', 'glob'):
+        if e.k in kinds:
             counts[id(e)] = counts.get(id(e), 0) + 1; objs[id(e)] = e
 
     seen_all = set()
@@ -936,9 +998,9 @@ def _replace(tree, calls, old, new):
 def emit(x, lifted):
     """Reuse gen_meth.emit by flattening: it expects events; we render structured statements here."""
     body_tree, calls, pending, saved, fr = lifted
-    if TEMPS:
-        body_tree, nt = introduce_temps(body_tree, calls, pending)
-        if not nt:
+    if TEMPS or RETTEMPS:
+        body_tree, nt = introduce_temps(body_tree, calls, pending, ('field', 'ret', 'glob') if TEMPS else ('ret',))
+        if TEMPS and not nt:
             return None
     # Build a flat event list for gen_meth.emit's declaration machinery, then splice structured body.
     flat = []

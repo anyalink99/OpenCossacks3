@@ -62,9 +62,9 @@ class CtorLifter(Lifter):
 
 def emit(x, L, lifted):
     body, calls, pending, saved, _ = lifted
-    if gb.TEMPS:
-        body, nt = gb.introduce_temps(body, calls, pending)
-        if not nt:
+    if gb.TEMPS or gb.RETTEMPS:
+        body, nt = gb.introduce_temps(body, calls, pending, ('field', 'ret', 'glob') if gb.TEMPS else ('ret',))
+        if gb.TEMPS and not nt:
             return None
     flat = []
 

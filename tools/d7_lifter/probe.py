@@ -160,7 +160,7 @@ for g in items:
         r.update(ok=True,size=len(raw))
     except Exception as e:
         r.update(ok=False,error=repr(e)[:200])
-        if g['key'] in DBG:
+        if g['key'] in DBG or 'ALL' in DBG:
             from address_link import image_bytes,decode
             try:
                 cb=image_bytes(cc,at,sy[at]['upper_bound']-at);nb=image_bytes(n,va,up-va)
