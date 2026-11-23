@@ -1,0 +1,70 @@
+unit GB00795D20;
+interface
+type
+TV00795D20 = class;
+TV00795D20 = class(TObject)
+  Pad0: array[0..227] of Byte;
+  FE8: Single;
+  Pad1: array[0..3] of Byte;
+  FF0: Integer;
+  FF4: Byte;
+  FF5: Byte;
+  FF6: Boolean;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14(P0: Byte); virtual;
+  procedure sub_00795D20;
+end;
+implementation
+procedure TV00795D20.V0;
+begin end;
+procedure TV00795D20.V1;
+begin end;
+procedure TV00795D20.V2;
+begin end;
+procedure TV00795D20.V3;
+begin end;
+procedure TV00795D20.V4;
+begin end;
+procedure TV00795D20.V5;
+begin end;
+procedure TV00795D20.V6;
+begin end;
+procedure TV00795D20.V7;
+begin end;
+procedure TV00795D20.V8;
+begin end;
+procedure TV00795D20.V9;
+begin end;
+procedure TV00795D20.V10;
+begin end;
+procedure TV00795D20.V11;
+begin end;
+procedure TV00795D20.V12;
+begin end;
+procedure TV00795D20.V13;
+begin end;
+procedure TV00795D20.V14(P0: Byte);
+begin end;
+procedure TV00795D20.sub_00795D20;
+begin
+  V14(1);
+  FF4 := 0;
+  if not FF6 then Exit;
+  if FE8 <= 0.0 then Exit;
+  FF5 := 1;
+  FF0 := 0;
+end;
+end.

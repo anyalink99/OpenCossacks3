@@ -1,0 +1,172 @@
+"""Discovery prover: compile lifted units into one probe library and run the strict prove_body on each.
+
+    python tools/d7_lifter/probe.py LIFTED.json            (run with the recovery venv Python)
+
+Writes proved-<TAG><name> and errs-<TAG><name> into LIFT_OUT (default: current directory).
+Env: OUTTAG, PRECHECK_ONLY=1 (compile check only), DBG=KEY,... (dump compiled/native disassembly).
+A pass here is discovery evidence only; source credit needs the packaged experiment's own
+build.py/verify.py, a shared claim and the ledger (see README.md).
+"""
+import importlib.util,json,re,shutil,sys,tempfile,os
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];D=ROOT/'decomp';E=D/'experiments';HERE=Path(os.environ.get('LIFT_OUT','.')).resolve()
+spec=importlib.util.spec_from_file_location('_b65',E/'script-object-api-65/build.py');base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
+from graph_link import code_symbols
+SRCP=Path(sys.argv[1]).resolve();gen=json.loads(SRCP.read_bytes())
+out=Path(tempfile.mkdtemp(prefix='g1-',dir=ROOT/'.local'));U='pascal-game-probe'
+NL='\n'
+def write(items):
+    shutil.rmtree(out/U,ignore_errors=True);(out/U).mkdir()
+    for g in items:
+        (out/U/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
+        for u_,t_ in g.get('extra',{}).items():(out/U/(u_+'.pas')).write_text(t_,encoding='latin-1')
+    keep=[f"  Keep[{i}] := {g['unit']}.{g['keep'][1:]};" for i,g in enumerate(items)]
+    (out/U/'GameProbe.dpr').write_text('library GameProbe;'+NL+'uses '+(','+NL).join(g['unit'] for g in items)+';'+NL+f'var Keep: array[0..{len(items)-1}] of Pointer;'+NL+'begin'+NL+NL.join(keep).replace(':= ',':= @')+NL+'end.'+NL)
+n,index,m,pins=base.base.p.inputs();cfg=base.settings(m);cfg.update(source_directory=U,entry_point='GameProbe.dpr',output_image='GameProbe.dll')
+items=list(gen);dropped=[]
+
+ERRS=[]
+def precheck(items):
+    """Compile every unit alone (fast DCU build) and drop the ones that do not compile."""
+    import subprocess
+    d=out/'pre';shutil.rmtree(d,ignore_errors=True);d.mkdir()
+    for g in items:
+        (d/(g['unit']+'.pas')).write_text(g['text'],encoding='latin-1')
+        for u_,t_ in g.get('extra',{}).items():(d/(u_+'.pas')).write_text(t_,encoding='latin-1')
+    keep=[]
+    for g in items:
+        r=subprocess.run([cfg['compiler'],'-Q','-U'+cfg['library_directory'],'-N'+str(d),'-$O+','-$R-','-$Q-','-$B-','-$C-',g['unit']+'.pas'],cwd=d,capture_output=True,text=True,errors='replace')
+        if r.returncode==0:keep.append(g)
+        else:
+            dropped.append(g['unit']);ERRS.append(next((l for l in r.stdout.splitlines() if 'Error' in l),'?'))
+    return keep
+items=precheck(items)
+print('precheck kept',len(items),'of',len(gen),flush=True)
+(HERE/('errs-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(ERRS))
+if os.environ.get('PRECHECK_ONLY'): sys.exit(0)
+import collections as _c
+print(_c.Counter(re.sub(r'GB\w+\.pas\(\d+\) ','',e)[:70] for e in ERRS).most_common(8))
+while True:
+    write(items)
+    try:cc=base.base.carrier_compile.compile_carrier(out,cfg);break
+    except RuntimeError as e:
+        bad=re.search(r"Could not compile used unit '(\w+)\.pas'",str(e)) or re.search(r"(GB[0-9A-F]{8})\.pas\(\d+\) Error",str(e))
+        print('drop',bad.group(1),flush=True)
+        if os.environ.get('SHOWERR') and len(dropped)<4: print([l for l in str(e).splitlines() if 'Error' in l][:3]);dropped.append(bad.group(1));items=[g for g in items if g['unit']!=bad.group(1)]
+text=(out/U/'build/GameProbe.map').read_text();entries=base.base.b.b.b.map_entries(text,cc);names={}
+for q in entries:names.setdefault(q['symbol'],q['address'])
+_pub=dict((nm,int(off,16)) for off,nm in re.findall(r'^ 0001:([0-9A-F]{8})\s+(\S+)\s*$',text,re.M))
+_cal=[(names[k]-v) for k,v in _pub.items() if k in names]
+if _cal:
+    _base=max(set(_cal),key=_cal.count)
+    for k,v in _pub.items():names.setdefault(k,v+_base)
+bind={names['System.@HandleFinally']:0x404d1c}
+sys.path.insert(0,str(ROOT/'tools'))
+from recovery_scan_inputs import names_and_bounds
+_ids=names_and_bounds()[0]
+for q in entries:
+    if q['segment']==1 and (q['symbol'].startswith('System.') or q['symbol'].startswith('@')):
+        v=_ids.get(('system.'+q['symbol'] if q['symbol'].startswith('@') else q['symbol']).casefold(),set())
+        if len(v)==1:bind.setdefault(q['address'],next(iter(v)))
+for q in entries:
+    mm=re.match(r'[\w.]+\.dep_([0-9A-F]{8})$',q['symbol'],re.I)
+    if mm:bind[q['address']]=int(mm.group(1),16)
+for g in items:
+    for s,v in g.get('binds',{}).items():
+        assert bind.setdefault(names[s],v)==v,s
+import d7_frames_bounds as frames
+
+from address_link import image_bytes as _ib, relocation_types as _rt
+_NREL=None
+def counter_binding(cc,at,code,n,va,raw,bind,symbol):
+    """Unit Finalization bodies: bind the compiled unit init counter (inc dword ptr [X]) to the
+    native counter in the same instruction, when the native target lies outside code sections."""
+    _u,_,_n=symbol.rpartition('.')
+    if not (_n=='Finalization' or _u==_n):return
+    from address_link import decode as _dec
+    ci=_dec(code,at);ni=_dec(raw,va)
+    for a,b in zip(ci,ni):
+        if a.mnemonic==b.mnemonic and a.mnemonic in ('inc','sub') and a.op_str.startswith('dword ptr [0x') and b.op_str.startswith('dword ptr [0x'):
+            ct=int(re.search(r'\[(0x[0-9a-f]+)\]',a.op_str)[1],16);nt=int(re.search(r'\[(0x[0-9a-f]+)\]',b.op_str)[1],16)
+            sec=n.get_section_by_rva(nt-n.OPTIONAL_HEADER.ImageBase)
+            if sec is not None and not sec.Characteristics&0x20000000:
+                bind.setdefault(ct,nt)
+            return
+
+def literal_bindings(cc,at,code,n,va,raw,bind):
+    """Bind compiled AnsiString literal operands to the native literal at the same field, after
+    checking both literal records (refcount -1, length, characters, #0) byte for byte."""
+    global _NREL
+    if _NREL is None:_NREL=set(_rt(n))
+    crel=set(_rt(cc))
+    for off in range(len(raw)-3):
+        if va+off not in _NREL or at+off not in crel:continue
+        nt=int.from_bytes(raw[off:off+4],'little');ct=int.from_bytes(code[off:off+4],'little')
+        try:
+            if int.from_bytes(_ib(n,nt-8,4),'little')!=0xffffffff:continue
+            ln=int.from_bytes(_ib(n,nt-4,4),'little')
+            if not 0<ln<4096:continue
+            if _ib(n,nt-8,ln+9)!=_ib(cc,ct-8,ln+9):continue
+        except Exception:continue
+        bind.setdefault(ct,nt)
+def cell_bindings(cc,at,code,n,va,raw,bind):
+    """Imported-data cells ({$G+}): bind a compiled cell operand to the native cell operand at the
+    same offset, after checking that both are relocated DATA dwords whose relocated values are
+    the addresses of a variable pair already bound from the MAP (compiled dep_V -> native V)."""
+    global _NREL
+    if _NREL is None:_NREL=set(_rt(n))
+    crel=set(_rt(cc))
+    sec=lambda pe_,a:(lambda s:s.Name.rstrip(bytes(1)) if s else None)(pe_.get_section_by_rva(a-pe_.OPTIONAL_HEADER.ImageBase))
+    for off in range(len(raw)-3):
+        if va+off not in _NREL or at+off not in crel:continue
+        nt=int.from_bytes(raw[off:off+4],'little');ct=int.from_bytes(code[off:off+4],'little')
+        if sec(n,nt)!=b'DATA' or sec(cc,ct)!=b'DATA' or nt not in _NREL or ct not in crel:continue
+        try:nv=int.from_bytes(_ib(n,nt,4),'little');cv=int.from_bytes(_ib(cc,ct,4),'little')
+        except Exception:continue
+        if cv in bind and bind[cv]==nv and sec(n,nv) in (b'DATA',b'BSS'):
+            assert bind.setdefault(ct,nt)==nt,('cell bound twice',hex(ct))
+def float_bindings(cc,at,code,n,va,raw,bind):
+    """Float constants: bind the memory operand of a compiled x87 instruction to the native operand
+    of the same instruction when both lie in a code section and hold the same 4/8/10 bytes."""
+    from address_link import decode as _dec
+    W={'dword':4,'qword':8,'tbyte':10,'xword':10}
+    for a,b in zip(_dec(code,at),_dec(raw,va)):
+        if a.mnemonic!=b.mnemonic or not a.mnemonic.startswith('f'):continue
+        ma=re.fullmatch(r'(dword|qword|tbyte|xword) ptr \[(0x[0-9a-f]+)\]',a.op_str);mb=re.fullmatch(r'(dword|qword|tbyte|xword) ptr \[(0x[0-9a-f]+)\]',b.op_str)
+        if not ma or not mb or ma[1]!=mb[1]:continue
+        ct,nt=int(ma[2],16),int(mb[2],16);w=W[ma[1]]
+        cs=cc.get_section_by_rva(ct-cc.OPTIONAL_HEADER.ImageBase);ns=n.get_section_by_rva(nt-n.OPTIONAL_HEADER.ImageBase)
+        if cs is None or ns is None or not cs.Characteristics&0x20000000 or not ns.Characteristics&0x20000000:continue
+        try:
+            if _ib(cc,ct,w)!=_ib(n,nt,w):continue
+        except Exception:continue
+        bind.setdefault(ct,nt)
+def bound2(pe,at,up,h):
+    try:return base.bound(pe,at,up,h)[0]
+    except Exception as e:
+        if 'unreachable' not in str(e) and 'segment' not in str(e) and 'seh' not in str(e).lower() and 'frame' not in str(e):raise
+        return frames.bounded(pe,at,up,(h,))[0]
+import os
+DBG=set(os.environ.get('DBG','').split(','))
+res=[]
+for g in items:
+    va=int(g['key'],16);at=names[g['symbol']];r=dict(va=va,key=g['key'],unit=g['unit'])
+    try:
+        sy=code_symbols(text,cc,g['unit'],allow_methods=True)
+        ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
+        raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
+        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind)
+        p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
+        r.update(ok=True,size=len(raw))
+    except Exception as e:
+        r.update(ok=False,error=repr(e)[:200])
+        if g['key'] in DBG or 'ALL' in DBG:
+            from address_link import image_bytes,decode
+            try:
+                cb=image_bytes(cc,at,sy[at]['upper_bound']-at);nb=image_bytes(n,va,up-va)
+                print('==',g['key'],repr(e)[:60]);print(' C:',' ; '.join(f'{i.mnemonic} {i.op_str}' for i in decode(cb,at)));print(' N:',' ; '.join(f'{i.mnemonic} {i.op_str}' for i in decode(nb,va)))
+            except Exception as e2:print('dbg',e2)
+    res.append(r)
+ok=[r for r in res if r['ok']];print('OK',len(ok),sum(r['size'] for r in ok),'of',len(gen))
+import collections;print(collections.Counter(r.get('error','')[:60] for r in res if not r['ok']).most_common(8))
+(HERE/('proved-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(dict(results=res,dropped=dropped),indent=0))

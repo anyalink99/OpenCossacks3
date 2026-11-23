@@ -1,0 +1,37 @@
+#!/bin/bash
+# Claim, build, freeze, verify, ledger, preflight and local commit of a round packed by pack.py.
+# usage: ACTOR=name tools/d7_lifter/finalize.sh ROUND FINAL_JSON "claim task" "commit message"
+# Env: DATE (default 20261123), STATE (claim records, default .local/d7-lift), JOURNAL (optional file).
+# This commits locally only; publication to main goes through the guarded checkpoint (CONTRIBUTING.md).
+set -eo pipefail
+cd "$(dirname "$0")/../.."
+: "${ACTOR:?set ACTOR to your shared-claim actor name}"
+R=$1; F=$2; TASK=$3; MSG=$4; DATE=${DATE:-20261123}; STATE=${STATE:-.local/d7-lift}; mkdir -p "$STATE"
+export PATH="$PWD/.local/recovery310/Scripts:$PATH"
+V=$PWD/.local/recovery-venv/Scripts/python.exe
+E=decomp/experiments/game-template-bodies-$R-$DATE
+ARGS=$(python -c "
+import json
+idx=json.load(open('decomp/reference/native_ranges.json'))['ranges']
+out=[]
+for g in json.load(open(r'$F')):
+    out.append('--va 0x%X'%g['va'] if str(g['va']) in idx else '--range %X:%X'%(g['va'],g['va']+g['size']))
+if any(o.startswith('--range') for o in out): out+=['--ownership','\"Compiler-generated unit routines outside the fixed index; boundaries from IDR unit names and exact decode\"']
+print(' '.join(out))")
+if ! python -c "import json,sys;d=json.load(open('$STATE/claim-$R.json'));sys.exit(d.get('status')!='active')" 2>/dev/null; then
+  eval python tools/recovery.py claim --actor \"$ACTOR\" --task \"$TASK\" $ARGS > $STATE/claim-$R.json 2>&1
+fi
+python -c "import json;d=json.load(open('$STATE/claim-$R.json'));assert d.get('status')=='active',d;print('claim',d['id'],len(d['targets']))" || { echo "claim refused: nothing built or committed" >&2; exit 1; }
+$V $E/build.py | tail -1
+$V $E/verify.py --freeze | tail -1
+$V $E/verify.py | tail -1
+python tools/project_manifest.py pack >/dev/null
+python tools/project_manifest.py check | tail -1
+python tools/recovery.py ledger --experiment $E/proof.json --experiment-verifier $E/proof.json=$E/verify.py | grep -E "unique_bodies|full_proved"
+python decomp/experiments/native-index-integration-20261122/generate.py | tail -1 | cut -c1-40
+timeout 900 python tools/recovery.py preflight | grep -E '"passed"'
+git add $E decomp/recovered/pascal-game-template-bodies-$R-$DATE decomp/recovered/project-manifest decomp/recovered/project-manifest.json decomp/reference/native_index_recovery_overlay_v2.json recovery/accepted.json
+git commit -q -m "$MSG"
+git log --oneline -1 | cat
+[ -n "$JOURNAL" ] && echo "- $(date +%H:%M) Round $R committed ($(git log -1 --format=%h)); claim in $STATE/claim-$R.json" >> "$JOURNAL"
+true
