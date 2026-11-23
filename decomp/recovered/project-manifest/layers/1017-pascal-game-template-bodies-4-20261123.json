@@ -1,0 +1,1606 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodies4.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "db0c1c676f24b9c42051373e518ad2d7fa832283c5613930c409b469f6f05107",
+      "file_offset": 1560660,
+      "indexed_bytes": 24,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "315246e2c24d9d91754d0148a83805d5e91c1ed3a628ee3d123e68419179887f",
+        "compiled_va": 4207772,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "db0c1c676f24b9c42051373e518ad2d7fa832283c5613930c409b469f6f05107",
+        "native_va": 5758036,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4206488,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f077e8ff",
+            "native_target": 4215892,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 24
+      },
+      "map_symbol": "GB0057DC54.TV0057DC54.sub_0057DC54",
+      "name": "sub_0057DC54",
+      "size": 24,
+      "unit": "GB0057DC54",
+      "va": 5758036
+    },
+    {
+      "baseline_sha256": "8c74cbf83476b9c0286d60d4c1ffe2f7a5fd7c64d54346a5f845372aceea5605",
+      "file_offset": 1899172,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "8c74cbf83476b9c0286d60d4c1ffe2f7a5fd7c64d54346a5f845372aceea5605",
+        "compiled_va": 4207852,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          7,
+          1,
+          1,
+          7,
+          1,
+          1
+        ],
+        "native_sha256": "8c74cbf83476b9c0286d60d4c1ffe2f7a5fd7c64d54346a5f845372aceea5605",
+        "native_va": 6096548,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207868,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 6096564,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB005D06A4.TV005D06A4.sub_005D06A4",
+      "name": "sub_005D06A4",
+      "size": 25,
+      "unit": "GB005D06A4",
+      "va": 6096548
+    },
+    {
+      "baseline_sha256": "ba0b02dfd824f32ad41f4a8627652bb291af58ef023eaf482160bc2bddc33721",
+      "file_offset": 1899232,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ba0b02dfd824f32ad41f4a8627652bb291af58ef023eaf482160bc2bddc33721",
+        "compiled_va": 4207936,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          7,
+          1,
+          1,
+          7,
+          1,
+          1
+        ],
+        "native_sha256": "ba0b02dfd824f32ad41f4a8627652bb291af58ef023eaf482160bc2bddc33721",
+        "native_va": 6096608,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4207952,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 6096624,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB005D06E0.TV005D06E0.sub_005D06E0",
+      "name": "sub_005D06E0",
+      "size": 25,
+      "unit": "GB005D06E0",
+      "va": 6096608
+    },
+    {
+      "baseline_sha256": "921ded8d26e776d6ac488bb86d7fa0d2b0fedb1fd4a12a8a2698eff5eaaa50b4",
+      "file_offset": 1899292,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "921ded8d26e776d6ac488bb86d7fa0d2b0fedb1fd4a12a8a2698eff5eaaa50b4",
+        "compiled_va": 4208020,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          7,
+          1,
+          1,
+          7,
+          1,
+          1
+        ],
+        "native_sha256": "921ded8d26e776d6ac488bb86d7fa0d2b0fedb1fd4a12a8a2698eff5eaaa50b4",
+        "native_va": 6096668,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208036,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 6096684,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB005D071C.TV005D071C.sub_005D071C",
+      "name": "sub_005D071C",
+      "size": 25,
+      "unit": "GB005D071C",
+      "va": 6096668
+    },
+    {
+      "baseline_sha256": "95881c5da8318bf835ef71e10104c0bc1d837d81b326b7a78c3f69db680bd0bb",
+      "file_offset": 1899352,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "95881c5da8318bf835ef71e10104c0bc1d837d81b326b7a78c3f69db680bd0bb",
+        "compiled_va": 4208104,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          7,
+          1,
+          1,
+          7,
+          1,
+          1
+        ],
+        "native_sha256": "95881c5da8318bf835ef71e10104c0bc1d837d81b326b7a78c3f69db680bd0bb",
+        "native_va": 6096728,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208120,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "09",
+            "native_target": 6096744,
+            "offset": 6,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB005D0758.TV005D0758.sub_005D0758",
+      "name": "sub_005D0758",
+      "size": 25,
+      "unit": "GB005D0758",
+      "va": 6096728
+    },
+    {
+      "baseline_sha256": "f1771fe569e1726e4611952f22cad7072f81e8d29a2a6dc8814cf0c7d0d10929",
+      "file_offset": 1941260,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "aa192364e23cee2c2006ef4fba4e4330560521a425a080204ce6a389eec9d766",
+        "compiled_va": 4208196,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          3,
+          5,
+          2,
+          3,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "f1771fe569e1726e4611952f22cad7072f81e8d29a2a6dc8814cf0c7d0d10929",
+        "native_va": 6138636,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208188,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ff53efff",
+            "native_target": 5046040,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208192,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0954efff",
+            "native_target": 5046060,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB005DAB0C.TV005DAB0C.sub_005DAB0C",
+      "name": "sub_005DAB0C",
+      "size": 25,
+      "unit": "GB005DAB0C",
+      "va": 6138636
+    },
+    {
+      "baseline_sha256": "dd8d40ae1f9494eb0fe1173070e8fcfee4c48e3a7a50eafcd406ed4210dd9232",
+      "file_offset": 2074004,
+      "indexed_bytes": 27,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "f35e68e3fc8f08e73ca2e12f1d509e77c5690fecde9415eae4d1cb79b73b25d5",
+        "compiled_va": 4208296,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          1,
+          5,
+          3,
+          3,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "dd8d40ae1f9494eb0fe1173070e8fcfee4c48e3a7a50eafcd406ed4210dd9232",
+        "native_va": 6271380,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208280,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "40fbffff",
+            "native_target": 6270176,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208292,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2df4ffff",
+            "native_target": 6268376,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "GB005FB194.sub_005FB194",
+      "name": "sub_005FB194",
+      "size": 27,
+      "unit": "GB005FB194",
+      "va": 6271380
+    },
+    {
+      "baseline_sha256": "f2b3a4c943efd6414985ae905c2d6a935437441380d7ee882e33ced0c72f5131",
+      "file_offset": 2195484,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "995f4290f5014d0f3bcf240cf5b75c6c1833e37a9488eddc0e11cac1735734d7",
+        "compiled_va": 4208384,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          3,
+          4,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "f2b3a4c943efd6414985ae905c2d6a935437441380d7ee882e33ced0c72f5131",
+        "native_va": 6392860,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208380,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d7ffffff",
+            "native_target": 6392832,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "GB00618C1C.TV00618C1C.sub_00618C1C",
+      "name": "sub_00618C1C",
+      "size": 23,
+      "unit": "GB00618C1C",
+      "va": 6392860
+    },
+    {
+      "baseline_sha256": "397e3535e708e5f589d8aad3f7a880e5440d8c35f0dfe0a8f8faeb786433ea9b",
+      "file_offset": 3122272,
+      "indexed_bytes": 30,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e43bedf7ae759204d2fea850443c6bd85759d80b6183f59b7047c83f5d432be6",
+        "compiled_va": 4208468,
+        "instruction_sizes": [
+          1,
+          2,
+          5,
+          2,
+          2,
+          5,
+          3,
+          6,
+          1,
+          3
+        ],
+        "native_sha256": "397e3535e708e5f589d8aad3f7a880e5440d8c35f0dfe0a8f8faeb786433ea9b",
+        "native_va": 7319648,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208464,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "948b0000",
+            "native_target": 7355388,
+            "offset": 4,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208494,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 7319674,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208464,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8b8b0000",
+            "native_target": 7355388,
+            "offset": 13,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "GB006FB060.sub_006FB060",
+      "name": "sub_006FB060",
+      "size": 30,
+      "unit": "GB006FB060",
+      "va": 7319648
+    },
+    {
+      "baseline_sha256": "92b984c71d571898f72226febe7e9e6892f98c6bfa1bb0c18494390e86376375",
+      "file_offset": 3166480,
+      "indexed_bytes": 33,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b315fbb84ecd9176cfbce220fa80db0eca0d0ed23ed7a74068946269eff0a8f3",
+        "compiled_va": 4208560,
+        "instruction_sizes": [
+          1,
+          2,
+          7,
+          2,
+          6,
+          5,
+          2,
+          6,
+          1,
+          1
+        ],
+        "native_sha256": "92b984c71d571898f72226febe7e9e6892f98c6bfa1bb0c18494390e86376375",
+        "native_va": 7363856,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208591,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "13",
+            "native_target": 7363887,
+            "offset": 11,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208556,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f1cdd0ff",
+            "native_target": 4270872,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 33
+      },
+      "map_symbol": "GB00705D10.TV00705D10.sub_00705D10",
+      "name": "sub_00705D10",
+      "size": 33,
+      "unit": "GB00705D10",
+      "va": 7363856
+    },
+    {
+      "baseline_sha256": "3574c3a79a5967c5b10d9686925d1cb7d9fad608a1aca3d5c16d6f194269a619",
+      "file_offset": 3239700,
+      "indexed_bytes": 23,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "a4ea4c8500f6a80f2db3ae33f35f91d1dbc760e6306fa74be5deadf1af12b2a9",
+        "compiled_va": 4208660,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "3574c3a79a5967c5b10d9686925d1cb7d9fad608a1aca3d5c16d6f194269a619",
+        "native_va": 7437076,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208652,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "54ffffff",
+            "native_target": 7436916,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208656,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5bffffff",
+            "native_target": 7436932,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "GB00717B14.TV00717B14.sub_00717B14",
+      "name": "sub_00717B14",
+      "size": 23,
+      "unit": "GB00717B14",
+      "va": 7437076
+    },
+    {
+      "baseline_sha256": "27e518f8ac59402ac78a5d7ddd42fa076bdddbfb0e06adfab53a694f5f0c5190",
+      "file_offset": 3342788,
+      "indexed_bytes": 24,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "361bdf035a93ef97006ba5ccf1b4c1d1b839bbbb04e73212d94f733df8206b9d",
+        "compiled_va": 4208744,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          2,
+          2,
+          3,
+          2,
+          3,
+          1,
+          1
+        ],
+        "native_sha256": "27e518f8ac59402ac78a5d7ddd42fa076bdddbfb0e06adfab53a694f5f0c5190",
+        "native_va": 7540164,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208740,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "2e000000",
+            "native_target": 7540220,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208766,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 7540186,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208766,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "03",
+            "native_target": 7540186,
+            "offset": 18,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 24
+      },
+      "map_symbol": "GB00730DC4.TV00730DC4.sub_00730DC4",
+      "name": "sub_00730DC4",
+      "size": 24,
+      "unit": "GB00730DC4",
+      "va": 7540164
+    },
+    {
+      "baseline_sha256": "02e10adb31c906493abcc1bdd3e8c25491f63b8d0b87c0a8bf170459e0721291",
+      "file_offset": 3555016,
+      "indexed_bytes": 38,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "909e217697bee2e9658445e4f00c1623106e4365d76b5e6f03f88b432810311b",
+        "compiled_va": 4208828,
+        "instruction_sizes": [
+          1,
+          2,
+          6,
+          5,
+          6,
+          5,
+          6,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "02e10adb31c906493abcc1bdd3e8c25491f63b8d0b87c0a8bf170459e0721291",
+        "native_va": 7752392,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208824,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "ee4bd4ff",
+            "native_target": 4888260,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208824,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "e34bd4ff",
+            "native_target": 4888260,
+            "offset": 21,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4208824,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d84bd4ff",
+            "native_target": 4888260,
+            "offset": 32,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 38
+      },
+      "map_symbol": "GB00764AC8.TV00764AC8.sub_00764AC8",
+      "name": "sub_00764AC8",
+      "size": 38,
+      "unit": "GB00764AC8",
+      "va": 7752392
+    },
+    {
+      "baseline_sha256": "c4c59a156bffc443f13e455e2dadd38df893853e9f3c8218fcbefc03a758ee06",
+      "file_offset": 3605460,
+      "indexed_bytes": 27,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "6a694ff53b01da77943944946f7d6bb623b9177995a910e5b55d135a4ba1e11c",
+        "compiled_va": 4208928,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          6,
+          5,
+          2,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "c4c59a156bffc443f13e455e2dadd38df893853e9f3c8218fcbefc03a758ee06",
+        "native_va": 7802836,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4208924,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "51cf1200",
+            "native_target": 9035576,
+            "offset": 15,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 27
+      },
+      "map_symbol": "GB00770FD4.TV00770FD4.sub_00770FD4",
+      "name": "sub_00770FD4",
+      "size": 27,
+      "unit": "GB00770FD4",
+      "va": 7802836
+    },
+    {
+      "baseline_sha256": "06646799ac52a162dacd9790002903ef42c26925851f3b2bb58b4dd811938306",
+      "file_offset": 3730032,
+      "indexed_bytes": 26,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "02fec4ba1f71876cfe301640bb54e9d41d6f0586cb4fd93301ca1bbe52dccdff",
+        "compiled_va": 4209020,
+        "instruction_sizes": [
+          1,
+          2,
+          3,
+          3,
+          2,
+          5,
+          3,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "06646799ac52a162dacd9790002903ef42c26925851f3b2bb58b4dd811938306",
+        "native_va": 7927408,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209012,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0c000000",
+            "native_target": 7927436,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209016,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "fc420d00",
+            "native_target": 8796548,
+            "offset": 20,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "GB0078F670.TV0078F670.sub_0078F670",
+      "name": "sub_0078F670",
+      "size": 26,
+      "unit": "GB0078F670",
+      "va": 7927408
+    },
+    {
+      "baseline_sha256": "639a17b171b1ad0e10ee6ec6d60abf5b8602572dc854ac993e07fbdbcf9a7d76",
+      "file_offset": 3730560,
+      "indexed_bytes": 24,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "61fc4f8afc97aca05dbc46f1c94f4ba1db444a7bd7dd77b016be5a23c78ae394",
+        "compiled_va": 4209108,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          2,
+          5,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "639a17b171b1ad0e10ee6ec6d60abf5b8602572dc854ac993e07fbdbcf9a7d76",
+        "native_va": 7927936,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209129,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0a",
+            "native_target": 7927957,
+            "offset": 10,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209104,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "1e070000",
+            "native_target": 7929776,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 24
+      },
+      "map_symbol": "GB0078F880.TV0078F880.sub_0078F880",
+      "name": "sub_0078F880",
+      "size": 24,
+      "unit": "GB0078F880",
+      "va": 7927936
+    },
+    {
+      "baseline_sha256": "2adafdf0e405fc3caf4b592b4c84e2a7a73ca86b32ccdd413110e50d00806e7c",
+      "file_offset": 3730956,
+      "indexed_bytes": 23,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e088c9be59b4672631f03b44ad633044d37c111474e0d96ce02370226d0e197e",
+        "compiled_va": 4209196,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "2adafdf0e405fc3caf4b592b4c84e2a7a73ca86b32ccdd413110e50d00806e7c",
+        "native_va": 7928332,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209188,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "7ffeffff",
+            "native_target": 7927960,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209192,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d48a0900",
+            "native_target": 8553716,
+            "offset": 16,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "GB0078FA0C.TV0078FA0C.sub_0078FA0C",
+      "name": "sub_0078FA0C",
+      "size": 23,
+      "unit": "GB0078FA0C",
+      "va": 7928332
+    },
+    {
+      "baseline_sha256": "9a67985368c0633d1c0f5246be2ef16f6493bb199b6fd9d054c068a025ad2bb4",
+      "file_offset": 3853280,
+      "indexed_bytes": 30,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b343344af8fed4a488b6b5cf703bf5b9b28fd8be8e607bbe5ab8b22a0a5a7a9c",
+        "compiled_va": 4209288,
+        "instruction_sizes": [
+          1,
+          2,
+          6,
+          5,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "9a67985368c0633d1c0f5246be2ef16f6493bb199b6fd9d054c068a025ad2bb4",
+        "native_va": 8050656,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209284,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d6becfff",
+            "native_target": 4888260,
+            "offset": 10,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209276,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0befffff",
+            "native_target": 8046336,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209280,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "f8f2ffff",
+            "native_target": 8047348,
+            "offset": 24,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "GB007AD7E0.TV007AD7E0.sub_007AD7E0",
+      "name": "sub_007AD7E0",
+      "size": 30,
+      "unit": "GB007AD7E0",
+      "va": 8050656
+    },
+    {
+      "baseline_sha256": "7d64a9f38b698a29c785b716780d8246f9dc46da9faf2f5623b808212d941800",
+      "file_offset": 3985144,
+      "indexed_bytes": 50,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ec8686dca2d1b79aa73c4c9c1a18b3ea7cfe4ca61b34c8373892731299ec4c85",
+        "compiled_va": 4209384,
+        "instruction_sizes": [
+          1,
+          2,
+          10,
+          10,
+          7,
+          2,
+          3,
+          6,
+          5,
+          1,
+          3
+        ],
+        "native_sha256": "7d64a9f38b698a29c785b716780d8246f9dc46da9faf2f5623b808212d941800",
+        "native_va": 8182520,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209430,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 8182566,
+            "offset": 31,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209376,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12240500",
+            "native_target": 8519480,
+            "offset": 42,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 50
+      },
+      "map_symbol": "GB007CDAF8.TV007CDAF8.sub_007CDAF8",
+      "name": "sub_007CDAF8",
+      "size": 50,
+      "unit": "GB007CDAF8",
+      "va": 8182520
+    },
+    {
+      "baseline_sha256": "9a40ab644bdee4f2836c67b53566da2ef42d6ea34d6fef25896ab765912654eb",
+      "file_offset": 3991772,
+      "indexed_bytes": 23,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "bd8ef4a273023e9b828833c058c64f91b56970b6c8d804e7cb0f8daceccf1608",
+        "compiled_va": 4209500,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          2,
+          2,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "9a40ab644bdee4f2836c67b53566da2ef42d6ea34d6fef25896ab765912654eb",
+        "native_va": 8189148,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209492,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4682ffff",
+            "native_target": 8156972,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209496,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "8ffaffff",
+            "native_target": 8187776,
+            "offset": 17,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 23
+      },
+      "map_symbol": "GB007CF4DC.TV007CF4DC.sub_007CF4DC",
+      "name": "sub_007CF4DC",
+      "size": 23,
+      "unit": "GB007CF4DC",
+      "va": 8189148
+    },
+    {
+      "baseline_sha256": "2832c7e35bf9c97c69ac9196e467bed8d585eab62be7c3ecafd766fe0f82511a",
+      "file_offset": 4107032,
+      "indexed_bytes": 25,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "d55d2778555654108e92ec0eb179bac321d8763935053b85da48d61770d18046",
+        "compiled_va": 4209588,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          5,
+          2,
+          2,
+          5,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "2832c7e35bf9c97c69ac9196e467bed8d585eab62be7c3ecafd766fe0f82511a",
+        "native_va": 8304408,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209580,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "57a3c3ff",
+            "native_target": 4348540,
+            "offset": 9,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209584,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "5affffff",
+            "native_target": 8304264,
+            "offset": 18,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB007EB718.TV007EB718.sub_007EB718",
+      "name": "sub_007EB718",
+      "size": 25,
+      "unit": "GB007EB718",
+      "va": 8304408
+    },
+    {
+      "baseline_sha256": "163fac026eb8be1e0f539d52138e29319003b7ca05ab5eb2d09f039c54999fb1",
+      "file_offset": 4305940,
+      "indexed_bytes": 26,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "0b26c146ee88402b85793362cd790a14cd4958c7c4a834dc0c5b138d34084f2f",
+        "compiled_va": 4209676,
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          5,
+          2,
+          2,
+          6,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "163fac026eb8be1e0f539d52138e29319003b7ca05ab5eb2d09f039c54999fb1",
+        "native_va": 8503316,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209672,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "12000000",
+            "native_target": 8503344,
+            "offset": 6,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209698,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "08",
+            "native_target": 8503338,
+            "offset": 13,
+            "relative": true,
+            "width": 1
+          }
+        ],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "GB0081C014.TV0081C014.sub_0081C014",
+      "name": "sub_0081C014",
+      "size": 26,
+      "unit": "GB0081C014",
+      "va": 8503316
+    },
+    {
+      "baseline_sha256": "d50d780477ff31b98433418bf699208463bb29c637835382326e941824ce23fb",
+      "file_offset": 4491520,
+      "indexed_bytes": 24,
+      "instructions": 12,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "3b4dae0b1fbff9d4665b9ca3902ddf8078539606aab0364d563beb8c06badb60",
+        "compiled_va": 4209764,
+        "instruction_sizes": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          2,
+          5,
+          2,
+          3,
+          1,
+          1,
+          1
+        ],
+        "native_sha256": "d50d780477ff31b98433418bf699208463bb29c637835382326e941824ce23fb",
+        "native_va": 8688896,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209760,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "64feffff",
+            "native_target": 8688500,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 24
+      },
+      "map_symbol": "GB00849500.TV00849500.sub_00849500",
+      "name": "sub_00849500",
+      "size": 24,
+      "unit": "GB00849500",
+      "va": 8688896
+    },
+    {
+      "baseline_sha256": "d7a148ed45edc36bd825e0c7adccd2ab40fa6fcc8336527ca3f037f7456f24ef",
+      "file_offset": 4560196,
+      "indexed_bytes": 25,
+      "instructions": 10,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "783f1079e0eec3f08186f4928221e699a601377f33007f172693f0a410afc563",
+        "compiled_va": 4209852,
+        "instruction_sizes": [
+          1,
+          2,
+          4,
+          2,
+          2,
+          5,
+          2,
+          5,
+          1,
+          1
+        ],
+        "native_sha256": "d7a148ed45edc36bd825e0c7adccd2ab40fa6fcc8336527ca3f037f7456f24ef",
+        "native_va": 8757572,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209875,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0e",
+            "native_target": 8757595,
+            "offset": 8,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209844,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "4cfbffff",
+            "native_target": 8756384,
+            "offset": 12,
+            "relative": true,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209848,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "55f9ffff",
+            "native_target": 8755888,
+            "offset": 19,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 25
+      },
+      "map_symbol": "GB0085A144.TV0085A144.sub_0085A144",
+      "name": "sub_0085A144",
+      "size": 25,
+      "unit": "GB0085A144",
+      "va": 8757572
+    },
+    {
+      "baseline_sha256": "6403587bb66db8c3cd0a2b6c67028c56c90ba2c138109b92a33fc77c33a0a0c0",
+      "file_offset": 4563720,
+      "indexed_bytes": 30,
+      "instructions": 11,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "b293cc5272bce32310c73bf0e310e00cf2cd765caf5f474ac29d3f065ce6aca4",
+        "compiled_va": 4209940,
+        "instruction_sizes": [
+          1,
+          2,
+          6,
+          2,
+          2,
+          5,
+          2,
+          6,
+          2,
+          1,
+          1
+        ],
+        "native_sha256": "6403587bb66db8c3cd0a2b6c67028c56c90ba2c138109b92a33fc77c33a0a0c0",
+        "native_va": 8761096,
+        "patches": [
+          {
+            "access_width": 0,
+            "compiled_target": 4209958,
+            "dependency": null,
+            "evidence": "same_internal_instruction",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "05",
+            "native_target": 8761114,
+            "offset": 12,
+            "relative": true,
+            "width": 1
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4209936,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "0ef3ffff",
+            "native_target": 8757800,
+            "offset": 14,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 30
+      },
+      "map_symbol": "GB0085AF08.TV0085AF08.sub_0085AF08",
+      "name": "sub_0085AF08",
+      "size": 30,
+      "unit": "GB0085AF08",
+      "va": 8761096
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-4-20261123",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodies4.dll",
+  "source_directory": "pascal-game-template-bodies-4-20261123",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB0057DC54.pas",
+      "sha256": "80725b505e92427500d82907e83d67642e3d96a54907ddc822c7da4b143dc5b5"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB005D06A4.pas",
+      "sha256": "5e1186aa6104f8f5dfbfe07a243d6861a8800caf88aeaaef1ab8ae4e19c35c19"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB005D06E0.pas",
+      "sha256": "ef645acf1c6fc3a06dabe4718c31cfcf3439bae9a8d77db92a0435218a01ab34"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB005D071C.pas",
+      "sha256": "9f385b6cf57a616ba3b8c8c3b946091b392665962b806a433ed22ee91781bbb3"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB005D0758.pas",
+      "sha256": "d0317abfdb614dea81a2a8cc49c83c31d256e6644f9b6f020ec7acc31f6cca20"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB005DAB0C.pas",
+      "sha256": "8ad6c798dba3471c214a9191e778481b244ad5dd804381e641e04ed296408d15"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB005FB194.pas",
+      "sha256": "d32553ed13827a9e6e40fa47652af0635f1221be441c16d341bd0d0e1a88f225"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB00618C1C.pas",
+      "sha256": "4504b8cf9b8c0b67df6b769ef1bdb0922522c680068cf4214f040a92dc7e8c65"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB006FB060.pas",
+      "sha256": "4af7d735b234528ff270489ae542b697537320360dbce120cd19f2d8d28dc37d"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB00705D10.pas",
+      "sha256": "536f69eb1f5d9b0db4d07242d6c3f11e59900e6f88d865c36c5ad52496a1c425"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB00717B14.pas",
+      "sha256": "c94f19b2fd8fe59f09a413e10e68587f0d1f174cd77586f0d5b1274d8341c25b"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB00730DC4.pas",
+      "sha256": "d60db53b7b851dc36af9749d6a801ceac534a85ae66e7903f0dbb733e823b6d4"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB00764AC8.pas",
+      "sha256": "724fb4129b19c8a8ae24a5dbabad0269989f22558fe3d7cf53fb4fc2826fdb0c"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB00770FD4.pas",
+      "sha256": "8ab0009ab03dc10ffe6652014b2fb91c486f7b63e8e0a4e5a8df58a85efa0328"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB0078F670.pas",
+      "sha256": "8dc6fcd9e702c2c6f8eab4bf3b955828052a2a9b0a19d61caea1fbcf470c3b65"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB0078F880.pas",
+      "sha256": "e0ba6408fbdcc4436d9b08a078c06aec0e5b49500d8a37606e10412b21bfd293"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB0078FA0C.pas",
+      "sha256": "36aeb2c81770c4d81a7882ff59d9c7be06e1325f9776b826f118dd330eb0de82"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB007AD7E0.pas",
+      "sha256": "2e5fc5e254c979d57615b906c7b1d79ffd7f15942b6c39e87c228ff9f1920df0"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB007CDAF8.pas",
+      "sha256": "349343b7041d07298a9b36ee7bc21f7ff699f3c8ff370995453048c9a205586c"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB007CF4DC.pas",
+      "sha256": "8ad20486831daa4f992d5f5c14a65fd3d666c5c5a98079e4f3acc1ad79538d48"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB007EB718.pas",
+      "sha256": "b1d32f1eb4a8e9b97342d45abdc3af5b5801c07902ecc1f90ada1e9d78bfe45e"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB0081C014.pas",
+      "sha256": "dc94a1cbd8a4b0c57908fbd0ad2ba8a167e1cd07c89068031ba32ab52698b55c"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB00849500.pas",
+      "sha256": "3280b3b0835b0d3b6c4879ff36c4309a59c40a4b30f3bf320ee24adad71b941a"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB0085A144.pas",
+      "sha256": "c91a53a4df744246e4778d373349c791f81b2b2ebfdf4a14e49379385b00a6ef"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GB0085AF08.pas",
+      "sha256": "b7d17f83265a24432be5ab7d537d038074ae31399239d00292a99dc0199522f6"
+    },
+    {
+      "path": "pascal-game-template-bodies-4-20261123/GameTemplateBodies4.dpr",
+      "sha256": "11a70ef3741f84a6a0a9ae69fdc7b798a331259a5877778cbacc91d8f46894f4"
+    }
+  ]
+}
