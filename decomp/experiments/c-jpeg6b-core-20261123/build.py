@@ -92,6 +92,7 @@ def run():
     taken = owned()
     index = json.loads((D / 'reference/native_ranges.json').read_bytes())
     indexed = sorted((c['start'], c['end']) for r in index['ranges'].values() for c in r['chunks'])
+    entry_starts = sorted(int(k) for k in index['ranges'])
     rows = []
     # _DATA is compiled and compared above but not installed: data storage adapters already own it.
     spans = sorted((s for s in details['spans'] if s['section'] == '_TEXT'), key=lambda s: s['va'])
@@ -103,17 +104,23 @@ def run():
         cursor, part = span['va'], 0
         for lo, hi in cuts + [(end, end)]:
             if lo > cursor:
-                code = image[span['section']][cursor - base:lo - base]
-                cover = sum(max(0, min(hi_, lo) - max(lo_, cursor)) for lo_, hi_ in indexed)
-                instructions = sum(1 for i in CS.disasm(code, cursor) if i.mnemonic != '.byte') if span['section'] == '_TEXT' else 0
-                symbol = f"{UNIT}.{span['unit']}{span['section'].lower()}" + (f'#{part}' if part or cuts else '')
-                rows.append(dict(name=f"{span['unit']}{span['section'].lower()}", map_symbol=symbol, unit=span['unit'],
-                                 section=span['section'], va=cursor, size=lo - cursor, indexed_bytes=cover,
-                                 file_offset=native.get_offset_from_rva(cursor - native.OPTIONAL_HEADER.ImageBase),
-                                 baseline_sha256=sha(code), instructions=instructions,
-                                 link_proof=dict(schema=1, cfg_profile=C_PROFILE, native_va=cursor,
-                                                 compiled_va=cursor - base, size=lo - cursor, native_sha256=sha(code))))
-                part += 1
+                # One row per native index entry: the ledger credits a row's indexed bytes from the
+                # entry at the row's own address, so rows start at every entry inside the span.
+                points = [cursor] + [s for s in entry_starts if cursor < s < lo] + [lo]
+                for a, b in zip(points, points[1:]):
+                    code = image[span['section']][a - base:b - base]
+                    own = index['ranges'].get(str(a), {}).get('chunks', [])
+                    cover = sum(max(0, min(c['end'], b) - max(c['start'], a)) for c in own)
+                    assert cover == sum(max(0, min(hi_, b) - max(lo_, a)) for lo_, hi_ in indexed), hex(a)
+                    instructions = sum(1 for i in CS.disasm(code, a) if i.mnemonic != '.byte') if span['section'] == '_TEXT' else 0
+                    symbol = f"{UNIT}.{span['unit']}{span['section'].lower()}#{part}"
+                    rows.append(dict(name=f"{span['unit']}{span['section'].lower()}", map_symbol=symbol, unit=span['unit'],
+                                     section=span['section'], va=a, size=b - a, indexed_bytes=cover,
+                                     file_offset=native.get_offset_from_rva(a - native.OPTIONAL_HEADER.ImageBase),
+                                     baseline_sha256=sha(code), instructions=instructions,
+                                     link_proof=dict(schema=1, cfg_profile=C_PROFILE, native_va=a,
+                                                     compiled_va=a - base, size=b - a, native_sha256=sha(code))))
+                    part += 1
             cursor = max(cursor, hi)
     report = dict(schema=1, module=MODULE, functions=rows, layer={k: v for k, v in layer.items() if k != 'functions'},
                   sections={k: dict(va=layer['bases'][k], size=SIZES[k], sha256=sha(image[k])) for k in SIZES},

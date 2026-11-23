@@ -11,7 +11,7 @@ from pathlib import Path
 import build
 from address_link import sha
 EXP, D, ROOT, ENC = build.EXP, build.D, build.ROOT, build.ENC
-COUNT, BYTES = 45, 72740
+COUNT, BYTES = 290, 72740
 PROOF = 'decomp/experiments/c-jpeg6b-core-20261123/proof.json'
 INSTALLED = ('name', 'map_symbol', 'unit', 'section', 'va', 'size', 'indexed_bytes', 'file_offset',
              'baseline_sha256', 'instructions', 'link_proof')

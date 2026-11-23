@@ -1,7 +1,8 @@
 # IJG JPEG 6b C core in the main build
 
 The C core of Delphi 7's `jpeg.pas` (IJG JPEG 6b, 43 units) is now built from its C sources
-in the mixed build. 45 rows cover 72,740 bytes of code at 0x4D440C–0x4E60E0. The 176 bytes
+in the mixed build. 290 rows cover 72,740 bytes of code at 0x4D440C–0x4E60E0, one row per native
+index entry (61,524 bytes inside the fixed index, 11,216 outside it). The 176 bytes
 inside that range already owned by earlier Pascal layers are left to them.
 
 ## How the bytes are produced
