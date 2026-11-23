@@ -1,0 +1,71 @@
+unit GB00769E24;
+interface
+type
+TV00769E24 = class;
+TV00769E24 = class(TObject)
+  Pad0: array[0..639] of Byte;
+  F284: Integer;
+  F288: Integer;
+  Pad1: array[0..0] of Byte;
+  F28D: Boolean;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14(P0: Byte); virtual;
+  procedure dep_00769D0C(P0: Integer; P1: Integer);
+  procedure sub_00769E24;
+end;
+implementation
+procedure TV00769E24.V0;
+begin end;
+procedure TV00769E24.V1;
+begin end;
+procedure TV00769E24.V2;
+begin end;
+procedure TV00769E24.V3;
+begin end;
+procedure TV00769E24.V4;
+begin end;
+procedure TV00769E24.V5;
+begin end;
+procedure TV00769E24.V6;
+begin end;
+procedure TV00769E24.V7;
+begin end;
+procedure TV00769E24.V8;
+begin end;
+procedure TV00769E24.V9;
+begin end;
+procedure TV00769E24.V10;
+begin end;
+procedure TV00769E24.V11;
+begin end;
+procedure TV00769E24.V12;
+begin end;
+procedure TV00769E24.V13;
+begin end;
+procedure TV00769E24.V14(P0: Byte);
+begin end;
+procedure TV00769E24.dep_00769D0C(P0: Integer; P1: Integer);
+begin end;
+procedure TV00769E24.sub_00769E24;
+begin
+  if not F28D then Exit;
+  F288 := (F288 + 1);
+  if F288 <> 1 then Exit;
+  F284 := -1;
+  dep_00769D0C(0, 0);
+  V14(1);
+end;
+end.
