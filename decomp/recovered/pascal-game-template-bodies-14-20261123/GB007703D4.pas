@@ -1,0 +1,51 @@
+unit GB007703D4;
+interface
+type
+TV007703D4 = class;
+TW007703D4_1 = class;
+TV007703D4 = class(TObject) Pad0: array[0..635] of Byte; F280: TW007703D4_1; Pad1: array[0..27] of Byte; F2A0: Integer; procedure sub_007703D4; end;
+TW007703D4_1 = class(TObject)  procedure V0; virtual; procedure V1; virtual; procedure V2; virtual; procedure V3; virtual; procedure V4; virtual; procedure V5; virtual; procedure V6; virtual; procedure V7; virtual; procedure V8; virtual; procedure V9; virtual; procedure V10; virtual; procedure V11; virtual; procedure V12; virtual; procedure V13; virtual; procedure V14; virtual; procedure V15; virtual; procedure V16; virtual; procedure V17; virtual; procedure V18; virtual; procedure V19; virtual; end;
+implementation
+procedure TW007703D4_1.V0;
+begin end;
+procedure TW007703D4_1.V1;
+begin end;
+procedure TW007703D4_1.V2;
+begin end;
+procedure TW007703D4_1.V3;
+begin end;
+procedure TW007703D4_1.V4;
+begin end;
+procedure TW007703D4_1.V5;
+begin end;
+procedure TW007703D4_1.V6;
+begin end;
+procedure TW007703D4_1.V7;
+begin end;
+procedure TW007703D4_1.V8;
+begin end;
+procedure TW007703D4_1.V9;
+begin end;
+procedure TW007703D4_1.V10;
+begin end;
+procedure TW007703D4_1.V11;
+begin end;
+procedure TW007703D4_1.V12;
+begin end;
+procedure TW007703D4_1.V13;
+begin end;
+procedure TW007703D4_1.V14;
+begin end;
+procedure TW007703D4_1.V15;
+begin end;
+procedure TW007703D4_1.V16;
+begin end;
+procedure TW007703D4_1.V17;
+begin end;
+procedure TW007703D4_1.V18;
+begin end;
+procedure TW007703D4_1.V19;
+begin end;
+procedure TV007703D4.sub_007703D4;
+begin F2A0 := 0; F280.V19; end;
+end.
