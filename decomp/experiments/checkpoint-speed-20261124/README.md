@@ -30,18 +30,35 @@ prepared inventory's recorded input hashes all match the checkpoint worktree. `b
 hashes again and refuses a stale inventory. Every gate, proof and comparison of the route is
 unchanged.
 
-## The cache misses are not an invalidation
+## Why the first warm-ups missed
 
-The first version also left the derived catalog overlay out of the cache context, on the guess
-that its change in every batch invalidated the cache. Measurement disproved it. A warm-up build of
-the exact HEAD, followed by the checkpoint, gave the same 423 compile and 250 assembly misses in
-both runs. Only tasks in the pinned admitted cohort get the portable leaf key
-(`recovery-iteration-126/admitted-tasks.json` and the `admitted-compiler-recipes.json` extension).
-Every other task keys on the full context, including the process environment, which by design is
-never trimmed to manufacture a hit. Every layer added after that cohort, such as all template rounds,
-is compiled on every checkpoint. The context change was removed. The real fix is a reviewed
-extension of the admitted cohort for tasks whose artifacts two independent checkpoints reproduced
-identically. That is a migration of its own.
+The first warm-up builds missed the cache in the checkpoint: 423 compiles and 250 assemblies were
+rebuilt both times. The cause was the warm-up worktree, which did not match the validator's. Two
+earlier guesses were wrong: a derived catalog overlay invalidating the context, and keys limited to
+the pinned admitted cohort. Once the prepare worktree was laid out like the validator's, every
+lookup in the checkpoint hit: 933 compiles and 250 assemblies.
+
+## Build accelerator (`build_speed.py`): measured, not enabled
+
+The accelerator wraps the unchanged `profile_baseline.py` and adds three things:
+- a per-process content memo for the input readers, keyed by file identity;
+- a MAP index persisted under its `map_identity` key;
+- prefetching of layer compiles whose source roots are disjoint, on a thread pool.
+
+On a warm cache it took the build from 244.9 s to 238.7 s:
+- memo: 146,979 hits and 18,499 misses;
+- prefetch: 139 layers, no failures;
+- MAP index: 519 entries stored, to be hit by later runs.
+
+The hypothesis behind it was wrong. The readers spend their time walking directories (listing,
+`stat`, path resolution for the symlink checks), about 165,000 file visits per build, not hashing
+contents. Python threads do not overlap this work. The runner does not use the accelerator.
+
+Further gains would need fewer inventory walks, not cheaper ones: about 4,000 per build for about
+1,000 layers. Directory listings with cached attributes (`os.scandir`) and one inventory per layer
+per build would address that. The tooling tests (215 s) run in parallel with the build and end at
+about the same time, so a faster build saves wall time only after the tests run in parallel lanes
+too.
 
 ## Process
 
@@ -64,10 +81,13 @@ identically. That is a migration of its own.
 
 The baseline is the 2026-11-23 publication: 15m20s, including 199 s of nine round verifiers.
 
-The first run through this runner (`df119fc8`) took 11m06s:
+The first run through this runner (`df119fc8`) took 11m06s, before the worktree layout was fixed:
 - EXE 487 s, still with 423 + 250 misses, as explained above;
 - no new round proofs;
 - map 84 s, without the prepared inventory: the CRLF checkout of the prepare worktree changed the
   hash of `derived/cossacks_idr.map`, now fixed.
 
-Results of later runs are added here.
+With a prepared HEAD laid out like the validator's (`e0103c33`), the checkpoint took 7m55s:
+- preflight 34 s, then the EXE 247 s (all cache hits) in parallel with the tooling tests 215 s;
+- ledger 10 s, map 80 s (with the prepared inventory), final audit 23 s;
+- about 75 s of worktree, setup and receipt outside the timed phases.
