@@ -1,0 +1,162 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 48,
+  "functions": [
+    {
+      "code": "558bec51538bd88b038945fc837dfc0074178b03b25ce8891f00008903833b0074078b03c60000ff038b45fc5b595dc3",
+      "compiled_finally_handlers": [
+        4206620
+      ],
+      "compiled_sha256": "a064ac97ec399c765143aae04cb7dcd258486e48c5c28d0f96e710f445c331dc",
+      "compiled_va": 4216736,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 48
+      },
+      "indexed_bytes": 48,
+      "instruction_sizes": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        2,
+        2,
+        2,
+        5,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "name": "Next",
+      "native": "558bec51538bd88b038945fc837dfc0074178b03b25ce8e54a00008903833b0074078b03c60000ff038b45fc5b595dc3",
+      "native_chunks": [
+        {
+          "end": 4248336,
+          "start": 4248288
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 48
+      },
+      "native_sha256": "133df395cf3ccb172f5d8554e84f187f5bccfd55e14bec1597e59257694ad661",
+      "native_va": 4248288,
+      "operand_witnesses": [
+        {
+          "call_order": [
+            "sibling",
+            "sibling",
+            "token",
+            "token",
+            "token",
+            "token",
+            "token"
+          ],
+          "compiled_parent": 4216784,
+          "native_parent": 4248336,
+          "parent": "function ExtractRelativePath(const BaseName, DestName: string): string;",
+          "sibling_compiled": 4216636,
+          "sibling_sha256": "bb70ec8171048e4269e0b2a4828e5e04024d482b72feb5d4c0b730b78a6b50ad",
+          "sibling_va": 4248188,
+          "source": "decomp/experiments/rtl-relative-path-20261121/proof.json"
+        },
+        {
+          "compiled_target": 4224836,
+          "native_target": 4267488,
+          "operand_offset": 23,
+          "symbol": "SysUtils.AnsiStrScan"
+        }
+      ],
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4216777,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "17",
+          "native_target": 4248329,
+          "offset": 17,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4224836,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e54a0000",
+          "native_target": 4267488,
+          "offset": 23,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4216777,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "07",
+          "native_target": 4248329,
+          "offset": 33,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "schema": 1,
+      "size": 48,
+      "source": {
+        "declaration": "function Next(var Lead: PChar): PChar;",
+        "end_line": 5810,
+        "file": "SysUtils.pas",
+        "first_line": 5759,
+        "map_lines": [
+          5763,
+          5764,
+          5765,
+          5767,
+          5768,
+          5770,
+          5771,
+          5774,
+          5775
+        ],
+        "parent": "function ExtractRelativePath(const BaseName, DestName: string): string;"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "SysUtils.Next",
+      "va": 4248288
+    }
+  ],
+  "indexed_bytes": 48,
+  "module": "sysutils-relative-path-token-20261124",
+  "outside_index_bytes": 0,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false
+}

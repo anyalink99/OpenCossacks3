@@ -1,0 +1,574 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 69,
+  "functions": [
+    {
+      "cfg_profile": "d7-unit-lifecycle-startup-table-v1",
+      "code": "558bec33c0556844b7410064ff30648920ff058cfa41007515b8d4e94100b9090000008b1540104000e8c68ffeff33c05a5959648910684bb74100c3e9737ffeffebf85dc3",
+      "compiled_finalizer": 4306696,
+      "compiled_finally_handlers": [
+        4208316
+      ],
+      "compiled_initializer": 4306768,
+      "compiled_sha256": "8f1a6e3e26ce5e7b71ab1cfa56466ff3897c1225b13da567f1f2d85e244154bd",
+      "compiled_storage": {
+        "array": 4319700,
+        "finalization": 4306696,
+        "finalize_array": 4212476,
+        "finally_handler": 4208316,
+        "guard": 4323980,
+        "imports": 4306620,
+        "initialization": 4306768,
+        "ordinal": 26,
+        "string_type": 4198468,
+        "string_type_cell": 4198464,
+        "table": 4314668
+      },
+      "compiled_unit_index": 26,
+      "compiled_va": 4306696,
+      "graph": {
+        "edges": [
+          [
+            0,
+            "fallthrough",
+            1
+          ],
+          [
+            1,
+            "fallthrough",
+            3
+          ],
+          [
+            3,
+            "fallthrough",
+            5
+          ],
+          [
+            5,
+            "fallthrough",
+            6
+          ],
+          [
+            6,
+            "fallthrough",
+            11
+          ],
+          [
+            11,
+            "fallthrough",
+            14
+          ],
+          [
+            14,
+            "fallthrough",
+            17
+          ],
+          [
+            17,
+            "fallthrough",
+            23
+          ],
+          [
+            23,
+            "internal_branch",
+            46
+          ],
+          [
+            23,
+            "fallthrough",
+            25
+          ],
+          [
+            25,
+            "fallthrough",
+            30
+          ],
+          [
+            30,
+            "fallthrough",
+            35
+          ],
+          [
+            35,
+            "fallthrough",
+            41
+          ],
+          [
+            41,
+            "external_call",
+            4212476
+          ],
+          [
+            41,
+            "fallthrough",
+            46
+          ],
+          [
+            46,
+            "fallthrough",
+            48
+          ],
+          [
+            48,
+            "fallthrough",
+            49
+          ],
+          [
+            49,
+            "fallthrough",
+            50
+          ],
+          [
+            50,
+            "fallthrough",
+            51
+          ],
+          [
+            51,
+            "fallthrough",
+            54
+          ],
+          [
+            54,
+            "fallthrough",
+            59
+          ],
+          [
+            59,
+            "return",
+            ""
+          ],
+          [
+            60,
+            "external_branch",
+            4208316
+          ],
+          [
+            60,
+            "finally_dispatch_resume",
+            65
+          ],
+          [
+            65,
+            "internal_branch",
+            59
+          ],
+          [
+            67,
+            "fallthrough",
+            68
+          ],
+          [
+            68,
+            "return",
+            ""
+          ]
+        ],
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          6,
+          2,
+          5,
+          5,
+          6,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1
+        ],
+        "registered_entries": [
+          60,
+          67
+        ]
+      },
+      "indexed_bytes": 0,
+      "initializer_proof": "decomp/experiments/delphi-unit-import-tables-20261121/proof.json",
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        1,
+        5,
+        3,
+        3,
+        6,
+        2,
+        5,
+        5,
+        6,
+        5,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        1,
+        5,
+        2,
+        1,
+        1
+      ],
+      "managed_source": {
+        "declaration": "IdStati",
+        "path": "pascal-network-indy-20261115/IdComponent.pas",
+        "resources": [
+          "RSStatusResolving",
+          "RSStatusConnecting",
+          "RSStatusConnected",
+          "RSStatusDisconnecting",
+          "RSStatusDisconnected",
+          "RSStatusText",
+          "RSStatusText",
+          "RSStatusText",
+          "RSStatusText"
+        ],
+        "values": [
+          "Resolving hostname %s.",
+          "Connecting to %s.",
+          "Connected.",
+          "Disconnecting.",
+          "Disconnected.",
+          "%s",
+          "%s",
+          "%s",
+          "%s"
+        ]
+      },
+      "native": "558bec33c05568f8135b0064ff30648920ff05384390007515b8f8788f00b9090000008b1518114000e8864ee5ff33c05a595964891068ff135b00c3e91f39e5ffebf85dc3",
+      "native_chunks": [],
+      "native_graph": {
+        "edges": [
+          [
+            0,
+            "fallthrough",
+            1
+          ],
+          [
+            1,
+            "fallthrough",
+            3
+          ],
+          [
+            3,
+            "fallthrough",
+            5
+          ],
+          [
+            5,
+            "fallthrough",
+            6
+          ],
+          [
+            6,
+            "fallthrough",
+            11
+          ],
+          [
+            11,
+            "fallthrough",
+            14
+          ],
+          [
+            14,
+            "fallthrough",
+            17
+          ],
+          [
+            17,
+            "fallthrough",
+            23
+          ],
+          [
+            23,
+            "internal_branch",
+            46
+          ],
+          [
+            23,
+            "fallthrough",
+            25
+          ],
+          [
+            25,
+            "fallthrough",
+            30
+          ],
+          [
+            30,
+            "fallthrough",
+            35
+          ],
+          [
+            35,
+            "fallthrough",
+            41
+          ],
+          [
+            41,
+            "external_call",
+            4219504
+          ],
+          [
+            41,
+            "fallthrough",
+            46
+          ],
+          [
+            46,
+            "fallthrough",
+            48
+          ],
+          [
+            48,
+            "fallthrough",
+            49
+          ],
+          [
+            49,
+            "fallthrough",
+            50
+          ],
+          [
+            50,
+            "fallthrough",
+            51
+          ],
+          [
+            51,
+            "fallthrough",
+            54
+          ],
+          [
+            54,
+            "fallthrough",
+            59
+          ],
+          [
+            59,
+            "return",
+            ""
+          ],
+          [
+            60,
+            "external_branch",
+            4214044
+          ],
+          [
+            60,
+            "finally_dispatch_resume",
+            65
+          ],
+          [
+            65,
+            "internal_branch",
+            59
+          ],
+          [
+            67,
+            "fallthrough",
+            68
+          ],
+          [
+            68,
+            "return",
+            ""
+          ]
+        ],
+        "instruction_sizes": [
+          1,
+          2,
+          2,
+          1,
+          5,
+          3,
+          3,
+          6,
+          2,
+          5,
+          5,
+          6,
+          5,
+          2,
+          1,
+          1,
+          1,
+          3,
+          5,
+          1,
+          5,
+          2,
+          1,
+          1
+        ],
+        "registered_entries": [
+          60,
+          67
+        ]
+      },
+      "native_sha256": "dc8c8437b2cf27fe6b9d6c82394aa8f40f546897b7f74965ae8da163db70726d",
+      "native_storage": {
+        "array": 9402616,
+        "finalization": 5968828,
+        "finalize_array": 4219504,
+        "finally_handler": 4214044,
+        "guard": 9454392,
+        "imports": 5968752,
+        "initialization": 5968900,
+        "ordinal": 198,
+        "string_type": 4198684,
+        "string_type_cell": 4198680,
+        "table": 9374536
+      },
+      "native_va": 5968828,
+      "outside_index_bytes": 69,
+      "patches": [
+        {
+          "access_width": 0,
+          "compiled_target": 4306756,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "f8135b00",
+          "native_target": 5968888,
+          "offset": 7,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4323980,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "38439000",
+          "native_target": 9454392,
+          "offset": 19,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4306742,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "15",
+          "native_target": 5968874,
+          "offset": 24,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4319700,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "f8788f00",
+          "native_target": 9402616,
+          "offset": 26,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4198464,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "18114000",
+          "native_target": 4198680,
+          "offset": 37,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4212476,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "864ee5ff",
+          "native_target": 4219504,
+          "offset": 42,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4306763,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "ff135b00",
+          "native_target": 5968895,
+          "offset": 55,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208316,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1f39e5ff",
+          "native_target": 4214044,
+          "offset": 61,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4306755,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "f8",
+          "native_target": 5968887,
+          "offset": 66,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 69,
+      "status": "full_pascal_exact",
+      "symbol": "IdComponent.Finalization",
+      "unit_role": "finalization",
+      "va": 5968828
+    }
+  ],
+  "indexed_bytes": 0,
+  "module": "indy-status-array-finalization-20261124",
+  "outside_index_bytes": 69,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false
+}

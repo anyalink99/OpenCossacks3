@@ -385,46 +385,6 @@
       "va": 4347780
     },
     {
-      "baseline_sha256": "fc486a62bd6e6f24a1eccc4b2283e2cbfc024f12be220fc0ea12578c97376bdd",
-      "file_offset": 158724,
-      "instructions": 15,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "fc486a62bd6e6f24a1eccc4b2283e2cbfc024f12be220fc0ea12578c97376bdd",
-        "compiled_va": 4284156,
-        "instruction_sizes": [
-          1,
-          3,
-          3,
-          3,
-          3,
-          2,
-          2,
-          2,
-          2,
-          3,
-          3,
-          3,
-          3,
-          1,
-          1
-        ],
-        "native_sha256": "fc486a62bd6e6f24a1eccc4b2283e2cbfc024f12be220fc0ea12578c97376bdd",
-        "native_va": 4356100,
-        "patches": [],
-        "schema": 1,
-        "size": 35
-      },
-      "map_symbol": "Classes.TStringList.ExchangeItems",
-      "name": "Classes.TStringList.ExchangeItems",
-      "origin": "stock_dcu",
-      "size": 35,
-      "unit": "Classes",
-      "va": 4356100
-    },
-    {
       "baseline_sha256": "92bc2fa9167fbdb4df8a980e8906e0461d5c4dc2c3265d40e372c644029554f3",
       "file_offset": 158936,
       "instructions": 2,
@@ -450,71 +410,6 @@
       "size": 4,
       "unit": "Classes",
       "va": 4356312
-    },
-    {
-      "baseline_sha256": "c8763301146fb7fa7be0fe62230ffc3a6d170f9dffaed4c215862e8f98b0897c",
-      "file_offset": 158028,
-      "instructions": 13,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "c8763301146fb7fa7be0fe62230ffc3a6d170f9dffaed4c215862e8f98b0897c",
-        "compiled_va": 4283604,
-        "instruction_sizes": [
-          1,
-          1,
-          2,
-          2,
-          3,
-          2,
-          4,
-          2,
-          4,
-          3,
-          1,
-          1,
-          1
-        ],
-        "native_sha256": "c8763301146fb7fa7be0fe62230ffc3a6d170f9dffaed4c215862e8f98b0897c",
-        "native_va": 4355404,
-        "patches": [
-          {
-            "access_width": 0,
-            "compiled_target": 4283621,
-            "dependency": null,
-            "evidence": "same_internal_instruction",
-            "kind": "relative_branch",
-            "literal_read": false,
-            "native_field_hex": "06",
-            "native_target": 4355421,
-            "offset": 10,
-            "relative": true,
-            "width": 1
-          },
-          {
-            "access_width": 0,
-            "compiled_target": 4283628,
-            "dependency": null,
-            "evidence": "same_internal_instruction",
-            "kind": "relative_branch",
-            "literal_read": false,
-            "native_field_hex": "07",
-            "native_target": 4355428,
-            "offset": 16,
-            "relative": true,
-            "width": 1
-          }
-        ],
-        "schema": 1,
-        "size": 27
-      },
-      "map_symbol": "Classes.TStrings.SetNameValueSeparator",
-      "name": "Classes.TStrings.SetNameValueSeparator",
-      "origin": "stock_dcu",
-      "size": 27,
-      "unit": "Classes",
-      "va": 4355404
     },
     {
       "baseline_sha256": "f2e38dd0b41c964f3dea3cf36303ba4d53864bcad22aa4b17593311d23fa41ff",
@@ -7174,38 +7069,6 @@
       "va": 4249740
     },
     {
-      "baseline_sha256": "606808abacd67cc8083090e3c7fd22e34ab9e6d2e8f5850d5c46cd0b159d84d3",
-      "file_offset": 72672,
-      "instructions": 7,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "606808abacd67cc8083090e3c7fd22e34ab9e6d2e8f5850d5c46cd0b159d84d3",
-        "compiled_va": 4240668,
-        "instruction_sizes": [
-          2,
-          2,
-          3,
-          2,
-          2,
-          3,
-          1
-        ],
-        "native_sha256": "606808abacd67cc8083090e3c7fd22e34ab9e6d2e8f5850d5c46cd0b159d84d3",
-        "native_va": 4270048,
-        "patches": [],
-        "schema": 1,
-        "size": 15
-      },
-      "map_symbol": "SysUtils.TThreadLocalCounter.Delete",
-      "name": "SysUtils.TThreadLocalCounter.Delete",
-      "origin": "stock_dcu",
-      "size": 15,
-      "unit": "SysUtils",
-      "va": 4270048
-    },
-    {
       "baseline_sha256": "fbf403a0b6f5620bb69cb49140fe92253b0b8a0b73d28448fc53bf8c62f4dc60",
       "file_offset": 131992,
       "instructions": 35,
@@ -7389,33 +7252,6 @@
       "size": 10,
       "unit": "Variants",
       "va": 4327300
-    },
-    {
-      "baseline_sha256": "357e0d832513e2a5f4ebf9ea32ad4a0f462cb8586e9b30aba6f3f2785344762d",
-      "file_offset": 128856,
-      "instructions": 2,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "357e0d832513e2a5f4ebf9ea32ad4a0f462cb8586e9b30aba6f3f2785344762d",
-        "compiled_va": 4269108,
-        "instruction_sizes": [
-          3,
-          1
-        ],
-        "native_sha256": "357e0d832513e2a5f4ebf9ea32ad4a0f462cb8586e9b30aba6f3f2785344762d",
-        "native_va": 4326232,
-        "patches": [],
-        "schema": 1,
-        "size": 4
-      },
-      "map_symbol": "Variants.VarType",
-      "name": "Variants.VarType",
-      "origin": "stock_dcu",
-      "size": 4,
-      "unit": "Variants",
-      "va": 4326232
     }
   ],
   "libraries": {
