@@ -504,6 +504,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return "''"
         if e.k == 'addr':
             return expr(e.a[0])
+        if e.k == 'cond':
+            return '(' + ctext(e.a[0], expr) + ')'  # a Boolean expression computed by setCC
         if e.k == 'procaddr':
             # the address of a routine: a stub bound to the native entry by its name
             plain[f'procedure dep_{H(e.a[0])};'] = 1
@@ -527,6 +529,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return None
         if a.k == 'procaddr':
             return 'Pointer'
+        if a.k == 'cond':
+            return 'Boolean'
         if getattr(a, 'argt', None):
             return a.argt
         if a.k == 'cls' and CLSVAL:
@@ -614,7 +618,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if c['kind'] in ('stdcall', 'plain0') and usig(c['target'], c['kind'], False):
             sig, txt_ = usig_render(args, usig(c['target'], c['kind'], False)); argtxt = ', '.join(txt_)
         re_ = c.get('ret_e')
-        rt = (': AnsiString' if c.get('strres') else ': Single' if re_ is not None and getattr(re_, 'single', False) and re_.k == 'ret' else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else (': ' + cls_of(re_)['name']) if re_ is not None and (re_.used_as_obj or pathobj(re_)) and ALIAS and not (c['obj'] is not None and c['obj'].k == 'cls') else ': Integer') if as_value else ''
+        rt = (': AnsiString' if c.get('strres') else ': Word' if c.get('wordres') else ': Single' if re_ is not None and getattr(re_, 'single', False) and re_.k == 'ret' else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else (': ' + cls_of(re_)['name']) if re_ is not None and (re_.used_as_obj or pathobj(re_)) and ALIAS and not (c['obj'] is not None and c['obj'].k == 'cls') else ': Integer') if as_value else ''
         kw = 'function' if as_value else 'procedure'
         obj = c['obj']
         if obj is not None and obj.k == 'cls':

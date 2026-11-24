@@ -311,6 +311,11 @@ class Lifter(fpu.FPU):
                 for v_ in res:
                     v_.boolres = True
                 rtype = 'Boolean'
+            elif res and all(v_.k == 'cond' or (v_.k == 'imm' and v_.a[0] in (0, 1)) for v_ in res) and any(v_.k == 'cond' for v_ in res):
+                for v_ in res:
+                    if v_.k == 'imm':
+                        v_.boolres = True
+                rtype = 'Boolean'  # results computed by setCC are a Boolean function
         if R == 10:
             return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=False)
         if self.__dict__.get('fst'):
@@ -808,6 +813,17 @@ class Lifter(fpu.FPU):
                 i = nxt
                 continue
             i += 1
+            if (SETCC and mn in ('cmp', 'test') and i < stop and ins[i][1].startswith('set') and ins[i][1] != 'set'
+                    and ins[i][2] in ('al', 'bl', 'cl', 'dl')):
+                # a Boolean expression: cmp/test then setCC r8 (the value is the condition)
+                cc = ins[i][1][3:]
+                cond = gm.invc(self.cond_of((mn, ops), 'j' + cc, regs))
+                v = E('cond', cond); v.boolean = True
+                r8 = ins[i][2]; regs[LOW.get(r8, r8)] = v
+                if LOW.get(r8, r8) in ('eax', 'edx', 'ecx'):
+                    loaded.add(LOW.get(r8, r8))
+                i += 1
+                continue
             if mn == 'pop' and INLINE_EPI and not self.frame and not getattr(self, 'espslots', None):
                 # an inline copy of the epilogue (pops of the saved registers, ret) ends a path: Exit
                 tail = [f'{m_} {o_}'.strip() for _, m_, o_ in ins[i - 1:i - 1 + len(self.saved) + 1]]
@@ -837,6 +853,16 @@ class Lifter(fpu.FPU):
                 if ni is not None:
                     i = ni
                     continue
+            mz = re.fullmatch(r'(eax|edx|ecx), ax', ops) if mn == 'movzx' and WORDRES else None
+            if mz and regs.get('eax') is not None and regs['eax'].k == 'ret':
+                # a Word function result zero-extended where it is used as an Integer
+                v = regs['eax']; v.wordres = True
+                calls_ci = v.a[0]
+                self.calls[calls_ci]['wordres'] = True
+                regs[mz[1]] = v
+                if mz[1] in ('eax', 'edx', 'ecx'):
+                    loaded.add(mz[1])
+                continue
             if mn == 'mov' and WORDARG and re.fullmatch(r'(ax|cx|dx), (0x[0-9a-f]+|\d+)', ops):
                 # a Word argument: mov dx, imm
                 r16, imm_ = [o.strip() for o in ops.split(',', 1)]
@@ -1259,6 +1285,8 @@ NOINDEX = os.environ.get('NOINDEX', '1') == '1'
 TCONST = os.environ.get('TCONST', '1') == '1'
 PROCADDR = os.environ.get('PROCADDR', '1') == '1'
 ESPRMW = os.environ.get('ESPRMW', '1') == '1'
+WORDRES = os.environ.get('WORDRES', '1') == '1'
+SETCC = os.environ.get('SETCC', '1') == '1'
 _ENTRIES = []
 
 
