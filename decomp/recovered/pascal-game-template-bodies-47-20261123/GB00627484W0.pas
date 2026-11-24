@@ -1,0 +1,101 @@
+unit GB00627484W0;
+interface
+type
+TW00627484_0 = class;
+TV00627484 = class;
+TW00627484_0 = class(TObject)
+  Pad0: array[0..7] of Byte;
+  FC: Integer;
+  F10: Integer;
+  F14: Integer;
+  F18: Integer;
+  F1C: Integer;
+  F20: Integer;
+  F24: Integer;
+  F28: Integer;
+  F2C: Integer;
+  F30: Integer;
+  F34: Integer;
+  F38: Integer;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+  F4C: Integer;
+  F50: Integer;
+  F54: Integer;
+  F58: Integer;
+  F5C: Integer;
+  F60: Integer;
+  F64: Integer;
+  F68: Byte;
+  F69: Byte;
+end;
+TV00627484 = class(TObject)
+  Pad0: array[0..7] of Byte;
+  FC: Integer;
+  F10: Integer;
+  F14: Integer;
+  F18: Integer;
+  F1C: Integer;
+  F20: Integer;
+  F24: Integer;
+  F28: Integer;
+  F2C: Integer;
+  F30: Integer;
+  F34: Integer;
+  F38: Integer;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+  F4C: Integer;
+  F50: Integer;
+  F54: Integer;
+  F58: Integer;
+  F5C: Integer;
+  F60: Integer;
+  F64: Integer;
+  F68: Byte;
+  F69: Byte;
+  procedure dep_004C43E0(P0: TObject);
+  procedure sub_00627484(A: TW00627484_0);
+end;
+TC006133F4 = class(TW00627484_0) end;
+implementation
+procedure TV00627484.dep_004C43E0(P0: TObject);
+begin end;
+procedure TV00627484.sub_00627484(A: TW00627484_0);
+begin
+  if (A is TC006133F4) then begin
+with TW00627484_0(A) do begin
+Self.FC := FC;
+Self.F10 := F10;
+Self.F14 := F14;
+Self.F18 := F18;
+Self.F1C := F1C;
+Self.F20 := F20;
+Self.F24 := F24;
+Self.F28 := F28;
+Self.F2C := F2C;
+Self.F30 := F30;
+Self.F34 := F34;
+Self.F38 := F38;
+Self.F3C := F3C;
+Self.F40 := F40;
+Self.F44 := F44;
+Self.F48 := F48;
+Self.F4C := F4C;
+Self.F50 := F50;
+Self.F54 := F54;
+Self.F58 := F58;
+Self.F5C := F5C;
+Self.F60 := F60;
+Self.F64 := F64;
+Self.F68 := F68;
+Self.F69 := F69;
+end;
+end;
+  dep_004C43E0(A);
+end;
+end.

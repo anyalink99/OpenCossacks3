@@ -1,0 +1,111 @@
+unit GB0088037CW0;
+interface
+type
+TW0088037C_0 = class;
+TV0088037C = class;
+TW0088037C_2 = class;
+TW0088037C_3 = class;
+TW0088037C_0 = class(TObject)
+  Pad0: array[0..15] of Byte;
+  F14: Integer;
+  F18: Integer;
+  F1C: Integer;
+  F20: Integer;
+  F24: Integer;
+  F28: Integer;
+  F2C: Integer;
+  F30: Integer;
+  F34: Integer;
+  F38: Integer;
+  F3C: Byte;
+  F3D: Byte;
+  F3E: Byte;
+  F3F: Byte;
+  F40: Integer;
+  F44: Integer;
+  F48: Byte;
+  F49: Byte;
+  Pad1: array[0..1] of Byte;
+  F4C: AnsiString;
+end;
+TV0088037C = class(TObject)
+  Pad0: array[0..15] of Byte;
+  F14: TW0088037C_2;
+  F18: Integer;
+  F1C: TW0088037C_3;
+  F20: Integer;
+  F24: Integer;
+  F28: Integer;
+  F2C: Integer;
+  Pad1: array[0..11] of Byte;
+  F3C: Byte;
+  F3D: Byte;
+  F3E: Byte;
+  F3F: Byte;
+  F40: Integer;
+  F44: Integer;
+  F48: Byte;
+  F49: Byte;
+  Pad2: array[0..1] of Byte;
+  F4C: AnsiString;
+  procedure dep_00880340(P0: Integer);
+  procedure dep_00880354(P0: Integer);
+  procedure dep_00880368(P0: Integer);
+  procedure sub_0088037C(A: TW0088037C_0);
+end;
+TW0088037C_2 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2(P0: Integer); virtual;
+end;
+TW0088037C_3 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2(P0: Integer); virtual;
+end;
+TC0087DF3C = class(TW0088037C_0) end;
+implementation
+procedure TV0088037C.dep_00880340(P0: Integer);
+begin end;
+procedure TV0088037C.dep_00880354(P0: Integer);
+begin end;
+procedure TV0088037C.dep_00880368(P0: Integer);
+begin end;
+procedure TW0088037C_2.V0;
+begin end;
+procedure TW0088037C_2.V1;
+begin end;
+procedure TW0088037C_2.V2(P0: Integer);
+begin end;
+procedure TW0088037C_3.V0;
+begin end;
+procedure TW0088037C_3.V1;
+begin end;
+procedure TW0088037C_3.V2(P0: Integer);
+begin end;
+procedure TV0088037C.sub_0088037C(A: TW0088037C_0);
+begin
+  if not (A is TC0087DF3C) then Exit;
+with TW0088037C_0(A) do begin
+  Self.F18 := F18;
+  Self.F14.V2(F14);
+  Self.F1C.V2(F1C);
+  Self.F20 := F20;
+  Self.F24 := F24;
+  Self.F28 := F28;
+  Self.F2C := F2C;
+  dep_00880340(F30);
+  dep_00880354(F34);
+  dep_00880368(F38);
+  Self.F3C := F3C;
+  Self.F3D := F3D;
+  Self.F3E := F3E;
+  Self.F3F := F3F;
+  Self.F4C := F4C;
+  Self.F40 := F40;
+  Self.F44 := F44;
+  Self.F48 := F48;
+  Self.F49 := F49;
+end;
+end;
+end.

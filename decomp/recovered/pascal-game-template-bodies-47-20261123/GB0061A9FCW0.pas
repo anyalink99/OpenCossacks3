@@ -1,0 +1,102 @@
+unit GB0061A9FCW0;
+interface
+type
+TW0061A9FC_0 = class;
+TV0061A9FC = class;
+TW0061A9FC_0 = class(TObject)
+  Pad0: array[0..43] of Byte;
+  F30: Integer;
+  F34: Integer;
+  F38: Integer;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+  F4C: Integer;
+  F50: Integer;
+  F54: Integer;
+  F58: Integer;
+  F5C: Integer;
+  F60: Byte;
+  F61: Byte;
+  F62: Byte;
+  F63: Byte;
+  F64: Byte;
+  Pad1: array[0..2] of Byte;
+  F68: AnsiString;
+  F6C: AnsiString;
+  F70: AnsiString;
+  F74: Byte;
+  F75: Byte;
+  F76: Byte;
+  Pad2: array[0..0] of Byte;
+  F78: Integer;
+end;
+TV0061A9FC = class(TObject)
+  Pad0: array[0..43] of Byte;
+  F30: Integer;
+  F34: Integer;
+  F38: Integer;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+  F4C: Integer;
+  F50: Integer;
+  F54: Integer;
+  F58: Integer;
+  F5C: Integer;
+  F60: Byte;
+  F61: Byte;
+  F62: Byte;
+  F63: Byte;
+  F64: Byte;
+  Pad1: array[0..2] of Byte;
+  F68: AnsiString;
+  F6C: AnsiString;
+  F70: AnsiString;
+  F74: Byte;
+  F75: Byte;
+  F76: Byte;
+  Pad2: array[0..0] of Byte;
+  F78: Integer;
+  procedure dep_00605D74(P0: TObject);
+  procedure sub_0061A9FC(A: TW0061A9FC_0);
+end;
+TC006123F0 = class(TW0061A9FC_0) end;
+implementation
+procedure TV0061A9FC.dep_00605D74(P0: TObject);
+begin end;
+procedure TV0061A9FC.sub_0061A9FC(A: TW0061A9FC_0);
+begin
+  if (A is TC006123F0) then begin
+with TW0061A9FC_0(A) do begin
+Self.F30 := F30;
+Self.F34 := F34;
+Self.F38 := F38;
+Self.F3C := F3C;
+Self.F40 := F40;
+Self.F44 := F44;
+Self.F48 := F48;
+Self.F4C := F4C;
+Self.F50 := F50;
+Self.F54 := F54;
+Self.F58 := F58;
+Self.F5C := F5C;
+Self.F60 := F60;
+Self.F61 := F61;
+Self.F62 := F62;
+Self.F63 := F63;
+Self.F64 := F64;
+Self.F68 := F68;
+Self.F6C := F6C;
+Self.F70 := F70;
+Self.F74 := F74;
+Self.F75 := F75;
+Self.F76 := F76;
+Self.F78 := F78;
+end;
+end;
+  dep_00605D74(A);
+end;
+end.

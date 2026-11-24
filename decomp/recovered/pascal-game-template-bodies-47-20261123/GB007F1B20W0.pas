@@ -1,0 +1,101 @@
+unit GB007F1B20W0;
+interface
+type
+TW007F1B20_0 = class;
+TV007F1B20 = class;
+TW007F1B20_2 = class;
+TW007F1B20_0 = class(TObject)
+  Pad0: array[0..15] of Byte;
+  F14: Integer;
+  F18: Byte;
+  F19: Byte;
+  F1A: Byte;
+  F1B: Byte;
+  F1C: Byte;
+  F1D: Byte;
+  F1E: Byte;
+  F1F: Byte;
+  F20: AnsiString;
+  F24: AnsiString;
+  F28: AnsiString;
+  F2C: AnsiString;
+  F30: Byte;
+  F31: Byte;
+  F32: Byte;
+  F33: Byte;
+  F34: Byte;
+  F35: Byte;
+  Pad1: array[0..1] of Byte;
+  F38: AnsiString;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+end;
+TV007F1B20 = class(TObject)
+  Pad0: array[0..15] of Byte;
+  F14: TW007F1B20_2;
+  F18: Byte;
+  F19: Byte;
+  F1A: Byte;
+  F1B: Byte;
+  F1C: Byte;
+  F1D: Byte;
+  F1E: Byte;
+  F1F: Byte;
+  F20: AnsiString;
+  F24: AnsiString;
+  F28: AnsiString;
+  F2C: AnsiString;
+  F30: Byte;
+  F31: Byte;
+  F32: Byte;
+  F33: Byte;
+  F34: Byte;
+  F35: Byte;
+  Pad1: array[0..1] of Byte;
+  F38: AnsiString;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+  procedure sub_007F1B20(A: TW007F1B20_0);
+end;
+TW007F1B20_2 = class(TObject)
+  procedure dep_007EDBD0(P0: Integer);
+end;
+TC007ECB68 = class(TW007F1B20_0) end;
+implementation
+procedure TW007F1B20_2.dep_007EDBD0(P0: Integer);
+begin end;
+procedure TV007F1B20.sub_007F1B20(A: TW007F1B20_0);
+begin
+  if not (A is TC007ECB68) then Exit;
+with TW007F1B20_0(A) do begin
+  Self.F14.dep_007EDBD0(F14);
+  Self.F18 := F18;
+  Self.F19 := F19;
+  Self.F1A := F1A;
+  Self.F1B := F1B;
+  Self.F1C := F1C;
+  Self.F1D := F1D;
+  Self.F1E := F1E;
+  Self.F1F := F1F;
+  Self.F20 := F20;
+  Self.F24 := F24;
+  Self.F28 := F28;
+  Self.F2C := F2C;
+  Self.F30 := F30;
+  Self.F31 := F31;
+  Self.F32 := F32;
+  Self.F33 := F33;
+  Self.F34 := F34;
+  Self.F35 := F35;
+  Self.F38 := F38;
+  Self.F3C := F3C;
+  Self.F40 := F40;
+  Self.F44 := F44;
+  Self.F48 := F48;
+end;
+end;
+end.
