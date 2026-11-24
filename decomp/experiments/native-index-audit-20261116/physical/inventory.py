@@ -53,6 +53,16 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    inherited_slots = 'composed-inherited-slots-20261124'
+    if any(r['source'].startswith('asm/inherited_slots_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(inherited_slots, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def inherited(reader, current, blob, previous=original):
+                return previous.owners(reader, prior, blob)
+            yield name, SimpleNamespace(owners=inherited)
+        yield inherited_slots, adapter
+        return
     rtti = 'composed-delphi-rtti-20261124'
     if any(r['source'].startswith('asm/rtti_fields_') for r in manifest['chunks']):
         adapter = load_storage_adapter(rtti, read)
