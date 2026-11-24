@@ -596,6 +596,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
+    "decomp/experiments/stock-classes-stream-variants-20261124/proof.json": "decomp/experiments/stock-classes-stream-variants-20261124/verify.py",
     "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json": "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/verify.py",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json": "decomp/experiments/stock-d7-paired-abi-20261124/verify.py",
@@ -1506,6 +1507,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/static-list-notifications-20261118/proof.json",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
+    "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
     "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
@@ -16855,6 +16857,29 @@
       "va": 4371552
     },
     {
+      "indexed_ranges": [
+        [
+          4372008,
+          4372074
+        ],
+        [
+          4372158,
+          4372514
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
+        "recovered/project.json:set1070"
+      ],
+      "ranges": [
+        [
+          4372008,
+          4372526
+        ]
+      ],
+      "va": 4372008
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
@@ -17838,6 +17863,37 @@
         ]
       ],
       "va": 4379528
+    },
+    {
+      "indexed_ranges": [
+        [
+          4379960,
+          4380086
+        ],
+        [
+          4380114,
+          4380749
+        ],
+        [
+          4380846,
+          4380856
+        ],
+        [
+          4380889,
+          4380948
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
+        "recovered/project.json:set1071"
+      ],
+      "ranges": [
+        [
+          4379960,
+          4380962
+        ]
+      ],
+      "va": 4379960
     },
     {
       "indexed_ranges": [
@@ -338254,11 +338310,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.07811873385608,
-    "full_proved_bytes": 1790771,
-    "indexed_bytes": 1530943,
-    "outside_index_bytes": 259828,
-    "unique_bodies": 18354,
-    "unique_indexed_bodies": 15711
+    "byte_percentage": 51.11989024635183,
+    "full_proved_bytes": 1792291,
+    "indexed_bytes": 1532195,
+    "outside_index_bytes": 260096,
+    "unique_bodies": 18356,
+    "unique_indexed_bodies": 15713
   }
 }
