@@ -1,0 +1,212 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesXCover.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "e4c04c70d43f343a916bb818c2b21aa63740e69db4ac52189cab004a6e8f2c94",
+      "file_offset": 1522956,
+      "indexed_bytes": 26,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "e4c04c70d43f343a916bb818c2b21aa63740e69db4ac52189cab004a6e8f2c94",
+        "compiled_va": 4207704,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "e4c04c70d43f343a916bb818c2b21aa63740e69db4ac52189cab004a6e8f2c94",
+        "native_va": 5720332,
+        "patches": [],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CoverDistances.TCoverPair.SetFirst",
+      "name": "SetFirst",
+      "size": 26,
+      "unit": "CoverDistances",
+      "va": 5720332
+    },
+    {
+      "baseline_sha256": "ee7ec8ce5d6c1ac7fcdacb0fd19dde941e6c81f654f219f0f99144b0ec39d16f",
+      "file_offset": 1522984,
+      "indexed_bytes": 26,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "ee7ec8ce5d6c1ac7fcdacb0fd19dde941e6c81f654f219f0f99144b0ec39d16f",
+        "compiled_va": 4207732,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "ee7ec8ce5d6c1ac7fcdacb0fd19dde941e6c81f654f219f0f99144b0ec39d16f",
+        "native_va": 5720360,
+        "patches": [],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CoverDistances.TCoverPair.SetSecond",
+      "name": "SetSecond",
+      "size": 26,
+      "unit": "CoverDistances",
+      "va": 5720360
+    },
+    {
+      "baseline_sha256": "99b7c1b2a0a53387b33c5161db64809a0e338eb823bdc7909a44f5f79b682b81",
+      "file_offset": 1523676,
+      "indexed_bytes": 35,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "99b7c1b2a0a53387b33c5161db64809a0e338eb823bdc7909a44f5f79b682b81",
+        "compiled_va": 4207760,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          6,
+          6,
+          2,
+          6,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "99b7c1b2a0a53387b33c5161db64809a0e338eb823bdc7909a44f5f79b682b81",
+        "native_va": 5721052,
+        "patches": [],
+        "schema": 1,
+        "size": 35
+      },
+      "map_symbol": "CoverDistances.TCoverLimits.SetFirst",
+      "name": "SetFirst",
+      "size": 35,
+      "unit": "CoverDistances",
+      "va": 5721052
+    },
+    {
+      "baseline_sha256": "be77ff6c4afa397044577fbf42217500d5eca6ba7e22b8ee4057070139685152",
+      "file_offset": 1523712,
+      "indexed_bytes": 35,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "be77ff6c4afa397044577fbf42217500d5eca6ba7e22b8ee4057070139685152",
+        "compiled_va": 4207796,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          6,
+          6,
+          2,
+          6,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "be77ff6c4afa397044577fbf42217500d5eca6ba7e22b8ee4057070139685152",
+        "native_va": 5721088,
+        "patches": [],
+        "schema": 1,
+        "size": 35
+      },
+      "map_symbol": "CoverDistances.TCoverLimits.SetSecond",
+      "name": "SetSecond",
+      "size": 35,
+      "unit": "CoverDistances",
+      "va": 5721088
+    },
+    {
+      "baseline_sha256": "5cef162e40d963a31baec1bf7749695151bf2280616b7a3292c3fb55bf9a7051",
+      "file_offset": 1530296,
+      "indexed_bytes": 26,
+      "instructions": 13,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "5cef162e40d963a31baec1bf7749695151bf2280616b7a3292c3fb55bf9a7051",
+        "compiled_va": 4207832,
+        "instruction_sizes": [
+          1,
+          2,
+          1,
+          2,
+          3,
+          3,
+          3,
+          2,
+          3,
+          1,
+          1,
+          1,
+          3
+        ],
+        "native_sha256": "5cef162e40d963a31baec1bf7749695151bf2280616b7a3292c3fb55bf9a7051",
+        "native_va": 5727672,
+        "patches": [],
+        "schema": 1,
+        "size": 26
+      },
+      "map_symbol": "CoverDistances.TCoverManager.SetDepthMax",
+      "name": "SetDepthMax",
+      "size": 26,
+      "unit": "CoverDistances",
+      "va": 5727672
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-XCover-20261124",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesXCover.dll",
+  "source_directory": "pascal-game-template-bodies-XCover-20261124",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-XCover-20261124/CoverDistances.pas",
+      "sha256": "979001f89bc00fdf90508ee3139c7fcb0acfcdd07f3d5dfec47053eaa350b39f"
+    },
+    {
+      "path": "pascal-game-template-bodies-XCover-20261124/GameTemplateBodiesXCover.dpr",
+      "sha256": "a5d114ba926b3b390f60046335975e5cb2de06bda5be619123efe72c9f3d30e9"
+    }
+  ]
+}
