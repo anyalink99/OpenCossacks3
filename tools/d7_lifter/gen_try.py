@@ -198,9 +198,34 @@ class TryLifter(Lifter):
             v = self.val(resreg, regs2) if resreg.startswith('dword ptr [ebp') else regs2.get(resreg)
             if v is None:
                 raise Fail('result register undefined')
+            if TRYRES and resreg.startswith('dword ptr [ebp') and v.k == 'local' and self.only_stored(body, v):
+                # the frame slot loaded into eax after the finally is Result itself (a function result
+                # lives in the frame across the try): every store to it is Result := value
+                self.result_slot = v
+                return self.result_stores(body), self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall, plain=self.plainfn, result=True)
             self.consume(v)
             body.append(('result', v)); res = True
         return body, self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall, plain=self.plainfn, result=res)
+
+    def only_stored(self, body, v):
+        """v occurs only as the target of store_local statements (it is never read)."""
+        found = [False]
+
+        def f(e):
+            if e is v:
+                found[0] = True
+
+        def walk(tree):
+            for st in tree:
+                es = gb._exprs_of_stmt(st, self.calls)
+                if st[0] == 'store_local' and st[1] is v:
+                    es = [st[2]]
+                for e in es:
+                    gb._walk_e(e, self.calls, f, set())
+                for ch in gb._children(st):
+                    walk(ch)
+        walk(body)
+        return not found[0]
 
     def fold_string_results(self, body):
         """`F(args, @L)` where L is a string local -> `L := F(args)` (string function result)."""
@@ -313,6 +338,7 @@ def emit(x, lifted):
 
 SPSTR = os.environ.get('SPSTR', '1') == '1'
 TRYTAIL = os.environ.get('TRYTAIL', '1') == '1'
+TRYRES = os.environ.get('TRYRES', '1') == '1'
 
 
 def extend_tail(x):

@@ -300,6 +300,8 @@ class Lifter(fpu.FPU):
                 out.append(('if', st[1], self.result_stores(st[2]), self.result_stores(st[3]) if st[3] is not None else None)); continue
             if st[0] == 'for':
                 out.append(('for', st[1], st[2], self.result_stores(st[3]))); continue
+            if st[0] == 'try':
+                out.append(('try', self.result_stores(st[1]), self.result_stores(st[2])) + tuple(st[3:])); continue
             out.append(st)
         return out
 

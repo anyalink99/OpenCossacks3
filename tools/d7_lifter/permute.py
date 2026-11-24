@@ -59,11 +59,17 @@ def inline_variants(g, cap):
             continue
         ex = assigns[0].strip()
         toks = re.findall(r'[A-Za-z_][A-Za-z_0-9.]*|\S', ex)
-        if not toks or not all(PURE_TOKEN.fullmatch(t) for t in toks) or any(t.startswith('dep_') or '.dep_' in t for t in toks):
-            continue
         if any(t.endswith(('.Create', '.Free')) for t in toks):
             continue
-        cands.append((nm, ex))
+        if toks and all(PURE_TOKEN.fullmatch(t) for t in toks) and not any(t.startswith('dep_') or '.dep_' in t for t in toks):
+            cands.append((nm, ex))
+            continue
+        # a call result used once, in the very next statement: G(F()) instead of L := F(); G(L)
+        lines = body.split(NL)
+        at = [j for j, l in enumerate(lines) if re.fullmatch(r'[ \t]*' + re.escape(nm) + r' := .*;[ \t]*', l)]
+        uses = len(re.findall(WORD + re.escape(nm) + WEND, body))
+        if at and uses == 2 and at[0] + 1 < len(lines) and re.search(WORD + re.escape(nm) + WEND, lines[at[0] + 1]):
+            cands.append((nm, ex))
     out = []
 
     def make(sel, tag):
