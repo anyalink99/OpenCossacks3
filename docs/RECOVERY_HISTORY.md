@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Проверены Classes.IsUniqueGlobalComponentName, TStrings.SetNameValueSeparator и TStringList.ExchangeItems. Две последние процедуры заменили слоты штатного DCU. Прирост составил 98 уникальных байт. [Доказательство](../decomp/experiments/stock-classes-names-and-string-items-20261124/README.md).
+
 24 ноября 2026. Из TntUnicode 2.3.0 установлен TTntApplication.ProcessMessage. Прирост составил 249 уникальных байт. [Доказательство](../decomp/experiments/stock-tnt-message-dispatch-20261124/README.md).
 
 24 ноября 2026. Из Variants.pas установлены _VarToDouble и VarCopyNoIndDeep. Прирост составил 936 уникальных байт, включая 168 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-double-deepcopy-20261124/README.md).

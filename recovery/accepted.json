@@ -599,6 +599,7 @@
     "decomp/experiments/stock-classes-component-fixups-20261124/proof.json": "decomp/experiments/stock-classes-component-fixups-20261124/verify.py",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json": "decomp/experiments/stock-classes-component-properties-20261124/verify.py",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
+    "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json": "decomp/experiments/stock-classes-names-and-string-items-20261124/verify.py",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json": "decomp/experiments/stock-classes-reader-property-value-20261124/verify.py",
     "decomp/experiments/stock-classes-stream-variants-20261124/proof.json": "decomp/experiments/stock-classes-stream-variants-20261124/verify.py",
     "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json": "decomp/experiments/stock-classes-thread-dispatch-20261124/verify.py",
@@ -1521,6 +1522,7 @@
     "decomp/experiments/stock-classes-component-fixups-20261124/proof.json",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
+    "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
     "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
     "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json",
@@ -12048,6 +12050,25 @@
     {
       "indexed_ranges": [
         [
+          4343552,
+          4343588
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+        "recovered/project.json:set1088"
+      ],
+      "ranges": [
+        [
+          4343552,
+          4343588
+        ]
+      ],
+      "va": 4343552
+    },
+    {
+      "indexed_ranges": [
+        [
           4343588,
           4343704
         ],
@@ -14347,6 +14368,25 @@
     {
       "indexed_ranges": [
         [
+          4355404,
+          4355431
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+        "recovered/project.json:set1088"
+      ],
+      "ranges": [
+        [
+          4355404,
+          4355431
+        ]
+      ],
+      "va": 4355404
+    },
+    {
+      "indexed_ranges": [
+        [
           4355432,
           4355562
         ]
@@ -14499,6 +14539,25 @@
         ]
       ],
       "va": 4356008
+    },
+    {
+      "indexed_ranges": [
+        [
+          4356100,
+          4356135
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+        "recovered/project.json:set1088"
+      ],
+      "ranges": [
+        [
+          4356100,
+          4356135
+        ]
+      ],
+      "va": 4356100
     },
     {
       "indexed_ranges": [
@@ -338876,11 +338935,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.353804043562484,
-    "full_proved_bytes": 1800497,
-    "indexed_bytes": 1539206,
+    "byte_percentage": 51.35707369869394,
+    "full_proved_bytes": 1800595,
+    "indexed_bytes": 1539304,
     "outside_index_bytes": 261291,
-    "unique_bodies": 18380,
-    "unique_indexed_bodies": 15737
+    "unique_bodies": 18383,
+    "unique_indexed_bodies": 15740
   }
 }
