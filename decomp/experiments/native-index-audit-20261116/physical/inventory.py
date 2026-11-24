@@ -53,6 +53,16 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    class_storage = 'composed-vmt-storage-20261124'
+    if any(r['source'].startswith('asm/class_storage_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(class_storage, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def inherited(reader, current, blob, previous=original):
+                return previous.owners(reader, prior, blob)
+            yield name, SimpleNamespace(owners=inherited)
+        yield class_storage, adapter
+        return
     steam_name = 'steamwrap-export-storage-20261124'
     steam = None
     if any(row['source'].endswith('_steam_exports.asm') for row in manifest['chunks']):
