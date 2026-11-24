@@ -80,6 +80,9 @@ def inline_variants(g, cap):
         make([c], j)
     if len(cands) > 1:
         make(cands, 'A')
+    if 3 <= len(cands) <= 6:
+        for j, pair in enumerate(itertools.combinations(cands, 2)):
+            make(list(pair), f'B{j}')
     return out
 
 

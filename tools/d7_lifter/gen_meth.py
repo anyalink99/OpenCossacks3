@@ -429,6 +429,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             base, off, w = e.a
             c = cls_of(base)
             t = typ_of(e) if (e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)) else {1: 'Byte', 2: 'Word'}.get(w, 'Integer')
+            if w > 4:
+                # a record copied as a whole (RECCOPY): its own record type of that size
+                t = f'TR{w}'
+                plain[f'type TR{w} = record ' + ' '.join(f'D{j_}: Integer;' for j_ in range(w // 4)) + ' end;'] = 1
             if getattr(e, 'string', False) or any(getattr(f2, 'string', False) and f2.key() == e.key() for f2 in strings):
                 t = 'AnsiString'
             if e.key() in boolkeys:

@@ -109,6 +109,39 @@ class Lifter(fpu.FPU):
             return E('imm', v)
         raise Fail('operand ' + op)
 
+    RC_LOAD = re.compile(r'(e[a-d]x), dword ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]')
+    RC_STORE = re.compile(r'dword ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\], (e[a-d]x)')
+
+    def record_copy(self, i, stop, regs):
+        """Two or more adjacent dword copies through one scratch register are one record assignment
+        (Delphi copies a record of 8..16 bytes as mov r, [src]; mov [dst], r per dword)."""
+        ins = self.ins; k = 0; first = None
+        while i + 2 * k + 1 < stop:
+            a, b = ins[i + 2 * k], ins[i + 2 * k + 1]
+            ml = self.RC_LOAD.fullmatch(a[2]) if a[1] == 'mov' else None
+            ms = self.RC_STORE.fullmatch(b[2]) if b[1] == 'mov' else None
+            if not (ml and ms and ml[1] == ms[3] and ml[2] != ml[1] and ms[1] != ml[1]):
+                break
+            so, do = N(ml[3]) if ml[3] else 0, N(ms[2]) if ms[2] else 0
+            if first is None:
+                first = (ml[1], ml[2], ms[1], so, do)
+            elif (ml[1], ml[2], ms[1], so, do) != (first[0], first[1], first[2], first[3] + 4 * k, first[4] + 4 * k):
+                break
+            k += 1
+        if k < 2 or k > 4:
+            return None
+        r_, sb, db, so, do = first
+        # the scratch register is dead after the copy unless a later instruction reads it first
+        nxt = ins[i + 2 * k] if i + 2 * k < len(ins) else None
+        if nxt is not None and re.search(r'' + r_ + r'', nxt[2]) and not nxt[2].startswith(r_ + ','):
+            return None
+        sbase, dbase = regs.get(sb), regs.get(db)
+        if sbase is None or dbase is None:
+            return None
+        sbase.used_as_obj = True; dbase.used_as_obj = True
+        w = 4 * k
+        return E('field', dbase, do, w), E('field', sbase, so, w), i + 2 * k
+
     def consume(self, v):
         if v.k == 'ret' and v.a[0] in self.pending:
             self.pending.remove(v.a[0])
@@ -423,6 +456,12 @@ class Lifter(fpu.FPU):
         while i < stop:
             addr, mn, ops = ins[i]
             self._pushes = pushes
+            rc = self.record_copy(i, stop, regs) if RECCOPY else None
+            if rc:
+                dst_e, src_e, i = rc
+                self.consume(src_e)
+                out.append(('store', dst_e, src_e))
+                continue
             lp = self.loop_at(i, stop, regs)
             if lp:
                 ivar, hi, body_from, tail_at, nxt, creg, ireg = lp
@@ -960,6 +999,9 @@ VMTREG = os.environ.get('VMTREG', '1') == '1'
 ARRAYS = os.environ.get('ARRAYS', '1') == '1'
 # a callee-saved register assigned inside a branch is a local: L := old; if c then L := new
 BRLOC = os.environ.get('BRLOC', '1') == '1'
+# adjacent dword copies through one register: a record assignment (TR<size> fields); a search
+# variant, since an Assign copying fields one by one compiles to the same pairs
+RECCOPY = os.environ.get('RECCOPY', '0') == '1'
 THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
 # a copy between callee-saved registers is a second local in the source (S := TFoo(Source))
