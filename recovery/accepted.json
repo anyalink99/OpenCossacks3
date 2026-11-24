@@ -123,7 +123,6 @@
     "decomp/experiments/delphi-sysutils-av-object-20261124/proof.json": "decomp/experiments/delphi-sysutils-av-object-20261124/verify.py",
     "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json": "decomp/experiments/delphi-sysutils-calendar-exception-20261122/verify.py",
     "decomp/experiments/delphi-sysutils-exception-message-20261124/proof.json": "decomp/experiments/delphi-sysutils-exception-message-20261124/verify.py",
-    "decomp/experiments/delphi-sysutils-locale-initializer-20261124/proof.json": "decomp/experiments/delphi-sysutils-locale-initializer-20261124/verify.py",
     "decomp/experiments/delphi-sysutils-strlfmt-20261124/proof.json": "decomp/experiments/delphi-sysutils-strlfmt-20261124/verify.py",
     "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/proof.json": "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/verify.py",
     "decomp/experiments/delphi-variant-null-error-20261122/proof.json": "decomp/experiments/delphi-variant-null-error-20261122/verify.py",
@@ -1100,7 +1099,6 @@
     "decomp/experiments/delphi-sysutils-av-object-20261124/proof.json",
     "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
     "decomp/experiments/delphi-sysutils-exception-message-20261124/proof.json",
-    "decomp/experiments/delphi-sysutils-locale-initializer-20261124/proof.json",
     "decomp/experiments/delphi-sysutils-strlfmt-20261124/proof.json",
     "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/proof.json",
     "decomp/experiments/delphi-variant-null-error-20261122/proof.json",
@@ -5089,7 +5087,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/delphi-sysutils-strlfmt-20261124/proof.json",
-        "recovered/project.json:set1141"
+        "recovered/project.json:set1140"
       ],
       "ranges": [
         [
@@ -6162,7 +6160,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/delphi-sysutils-exception-message-20261124/proof.json",
-        "recovered/project.json:set1137"
+        "recovered/project.json:set1136"
       ],
       "ranges": [
         [
@@ -6446,7 +6444,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/delphi-sysutils-av-object-20261124/proof.json",
-        "recovered/project.json:set1144"
+        "recovered/project.json:set1143"
       ],
       "ranges": [
         [
@@ -6966,25 +6964,6 @@
     {
       "indexed_ranges": [
         [
-          4267796,
-          4268140
-        ]
-      ],
-      "proof_sources": [
-        "decomp/experiments/delphi-sysutils-locale-initializer-20261124/proof.json",
-        "recovered/project.json:set1136"
-      ],
-      "ranges": [
-        [
-          4267796,
-          4268140
-        ]
-      ],
-      "va": 4267796
-    },
-    {
-      "indexed_ranges": [
-        [
           4268172,
           4268887
         ]
@@ -7105,7 +7084,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/proof.json",
-        "recovered/project.json:set1138"
+        "recovered/project.json:set1137"
       ],
       "ranges": [
         [
@@ -19499,7 +19478,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/stock-classes-thread-create-20261124/proof.json",
-        "recovered/project.json:set1142"
+        "recovered/project.json:set1141"
       ],
       "ranges": [
         [
@@ -58587,7 +58566,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/delphi-stock-forms-help-events-20261124/proof.json",
-        "recovered/project.json:set1143"
+        "recovered/project.json:set1142"
       ],
       "ranges": [
         [
@@ -58606,7 +58585,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/delphi-stock-forms-help-events-20261124/proof.json",
-        "recovered/project.json:set1143"
+        "recovered/project.json:set1142"
       ],
       "ranges": [
         [
@@ -72307,7 +72286,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/stock-controls-hintwindow-create-20261124/proof.json",
-        "recovered/project.json:set1139"
+        "recovered/project.json:set1138"
       ],
       "ranges": [
         [
@@ -72439,7 +72418,7 @@
       ],
       "proof_sources": [
         "decomp/experiments/stock-controls-hintwindow-activate-20261124/proof.json",
-        "recovered/project.json:set1140"
+        "recovered/project.json:set1139"
       ],
       "ranges": [
         [
@@ -367837,11 +367816,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 54.57711681810508,
-    "full_proved_bytes": 1990448,
-    "indexed_bytes": 1635817,
+    "byte_percentage": 54.565639661317114,
+    "full_proved_bytes": 1990104,
+    "indexed_bytes": 1635473,
     "outside_index_bytes": 354631,
-    "unique_bodies": 20182,
-    "unique_indexed_bodies": 16456
+    "unique_bodies": 20181,
+    "unique_indexed_bodies": 16455
   }
 }
