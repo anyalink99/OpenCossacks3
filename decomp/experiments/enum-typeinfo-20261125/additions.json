@@ -1,0 +1,919 @@
+{
+ "module": "enum-typeinfo-20261125",
+ "chunks": [
+  {
+   "file_offset": 787461,
+   "prior_row_sha256": "3ba945c2dfedc1795904d58c700f783097cc01a5a337a6b1c19aa4c7366077c5",
+   "rows": [
+    {
+     "offset": 21247,
+     "size": 89,
+     "va": 5006084,
+     "unit": "OSWScene",
+     "decl": "TOSWProxyObjectOption = (pooEffects, pooObjects, pooTransformation)"
+    },
+    {
+     "offset": 21375,
+     "size": 87,
+     "va": 5006212,
+     "unit": "OSWScene",
+     "decl": "TOSWCameraInvarianceMode = (cimNone, cimPosition, cimOrientation)"
+    },
+    {
+     "offset": 21463,
+     "size": 63,
+     "va": 5006300,
+     "unit": "OSWScene",
+     "decl": "TNormalDirection = (ndInside, ndOutside)"
+    },
+    {
+     "offset": 21527,
+     "size": 189,
+     "va": 5006364,
+     "unit": "OSWScene",
+     "decl": "TContextOption = (roDoubleBuffer, roStencilBuffer, roRenderToWindow, roTwoSideLighting, roStereo, roDestinationAlpha, roNoColorBuffer, roNoColorBufferClear, roNoSwapBuffers)"
+    },
+    {
+     "offset": 28443,
+     "size": 64,
+     "va": 5013280,
+     "unit": "OSWScene",
+     "decl": "TLightStyle = (lsSpot, lsOmni, lsParallel)"
+    },
+    {
+     "offset": 29315,
+     "size": 111,
+     "va": 5014152,
+     "unit": "OSWScene",
+     "decl": "TOSWCameraStyle = (csPerspective, csOrthogonal, csOrtho2D, csCustom, csInfinitePerspective)"
+    },
+    {
+     "offset": 30771,
+     "size": 58,
+     "va": 5015608,
+     "unit": "OSWScene",
+     "decl": "TFogMode = (fmLinear, fmExp, fmExp2)"
+    },
+    {
+     "offset": 30831,
+     "size": 73,
+     "va": 5015668,
+     "unit": "OSWScene",
+     "decl": "TFogDistance = (fdDefault, fdEyeRadial, fdEyePlane)"
+    },
+    {
+     "offset": 31243,
+     "size": 83,
+     "va": 5016080,
+     "unit": "OSWScene",
+     "decl": "TOSWDepthPrecision = (dpDefault, dp16bits, dp24bits, dp32bits)"
+    },
+    {
+     "offset": 31327,
+     "size": 107,
+     "va": 5016164,
+     "unit": "OSWScene",
+     "decl": "TOSWColorDepth = (cdDefault, cd8bits, cd16bits, cd24bits, cdFloat64bits, cdFloat128bits)"
+    },
+    {
+     "offset": 31435,
+     "size": 68,
+     "va": 5016272,
+     "unit": "OSWScene",
+     "decl": "TOSWShadeModel = (smDefault, smSmooth, smFlat)"
+    }
+   ]
+  },
+  {
+   "file_offset": 918533,
+   "prior_row_sha256": "dfb9f62f6cc36cbe36076459937aff275c07e2f36d941e07e27ee07fbb8f05fa",
+   "rows": [
+    {
+     "offset": 23627,
+     "size": 82,
+     "va": 5139536,
+     "unit": "OSWTexture",
+     "decl": "TDrawState = (dsRendering, dsPicking, dsPrinting, dsCustom)"
+    },
+    {
+     "offset": 24095,
+     "size": 225,
+     "va": 5140004,
+     "unit": "OSWTexture",
+     "decl": "TOSWTextureImageAlpha = (tiaDefault, tiaAlphaFromIntensity, tiaSuperBlackTransparent, tiaLuminance, tiaLuminanceSqrt, tiaOpaque, tiaTopLeftPointColorTransparent, tiaInverseLuminance, tiaInverseLuminanceSqrt)"
+    },
+    {
+     "offset": 27163,
+     "size": 204,
+     "va": 5143072,
+     "unit": "OSWTexture",
+     "decl": "TOSWTextureFormat = (tfDefault, tfRGB, tfRGBA, tfRGB16, tfRGBA16, tfAlpha, tfLuminance, tfLuminanceAlpha, tfIntensity, tfDepth, tfDepth16, tfDepth24, tfNormalMap, tfRGBAFloat16, tfRGBAFloat32)"
+    },
+    {
+     "offset": 27367,
+     "size": 106,
+     "va": 5143276,
+     "unit": "OSWTexture",
+     "decl": "TOSWTextureCompression = (tcDefault, tcNone, tcStandard, tcHighQuality, tcHighSpeed)"
+    },
+    {
+     "offset": 27475,
+     "size": 139,
+     "va": 5143384,
+     "unit": "OSWTexture",
+     "decl": "TOSWTextureFilteringQuality = (tfNone, tfIsotropic, tfAnisotropic, tfAnisotropic4x, tfAnisotropic8x, tfAnisotropic16x)"
+    },
+    {
+     "offset": 27615,
+     "size": 183,
+     "va": 5143524,
+     "unit": "OSWTexture",
+     "decl": "TOSWTextureMappingMode = (tmmUser, tmmObjectLinear, tmmEyeLinear, tmmSphere, tmmCubeMapReflection, tmmCubeMapNormal, tmmCubeMapLight0, tmmEyePlane, tmmCubeMapCamera)"
+    },
+    {
+     "offset": 27799,
+     "size": 82,
+     "va": 5143708,
+     "unit": "OSWTexture",
+     "decl": "TOSWTextureMode = (tmDecal, tmModulate, tmBlend, tmReplace)"
+    },
+    {
+     "offset": 27883,
+     "size": 83,
+     "va": 5143792,
+     "unit": "OSWTexture",
+     "decl": "TOSWTextureWrap = (twBoth, twNone, twVertical, twHorizontal)"
+    },
+    {
+     "offset": 30659,
+     "size": 118,
+     "va": 5146568,
+     "unit": "OSWTexture",
+     "decl": "TBlendingMode = (bmOpaque, bmTransparency, bmAdditive, bmAlphaTest50, bmAlphaTest100, bmModulate)"
+    },
+    {
+     "offset": 30779,
+     "size": 74,
+     "va": 5146688,
+     "unit": "OSWTexture",
+     "decl": "TFaceCulling = (fcBufferDefault, fcCull, fcNoCull)"
+    },
+    {
+     "offset": 30855,
+     "size": 70,
+     "va": 5146764,
+     "unit": "OSWTexture",
+     "decl": "TMaterialOption = (moIgnoreFog, moNoLighting)"
+    }
+   ]
+  },
+  {
+   "file_offset": 984069,
+   "prior_row_sha256": "82418da8a7383a62f6137a88875ce2512e1c42969d29702311dc93798862b632",
+   "rows": [
+    {
+     "offset": 18279,
+     "size": 108,
+     "va": 5199724,
+     "unit": "OSWVectorFileObjects",
+     "decl": "TMeshAutoCentering = (macCenterX, macCenterY, macCenterZ, macUseBarycenter)"
+    },
+    {
+     "offset": 23255,
+     "size": 84,
+     "va": 5204700,
+     "unit": "OSWVectorFileObjects",
+     "decl": "TMeshNormalsOrientation = (mnoDefault, mnoInvert)"
+    },
+    {
+     "offset": 23899,
+     "size": 106,
+     "va": 5205344,
+     "unit": "OSWVectorFileObjects",
+     "decl": "TActorAnimationReference = (aarMorph, aarSkeleton, aarNone, aarTransform)"
+    },
+    {
+     "offset": 24007,
+     "size": 99,
+     "va": 5205452,
+     "unit": "OSWVectorFileObjects",
+     "decl": "TActorFrameInterpolation = (afpNone, afpLinear, afpSkin, afpLSkin)"
+    },
+    {
+     "offset": 24107,
+     "size": 150,
+     "va": 5205552,
+     "unit": "OSWVectorFileObjects",
+     "decl": "TActorAnimationMode = (aamNone, aamPlayOnce, aamLoop, aamBounceForward, aamBounceBackward, aamLoopBackward, aamExternal)"
+    }
+   ]
+  },
+  {
+   "file_offset": 1049608,
+   "prior_row_sha256": "5f47128e98a32e7d0cd894967531c4607df3dcee257a2033a09f174bb360dabd",
+   "rows": [
+    {
+     "offset": 37192,
+     "size": 81,
+     "va": 5284176,
+     "unit": "OSWCadencer",
+     "decl": "TOSWCadencerMode = (cmManual, cmASAP, cmApplicationIdle)"
+    },
+    {
+     "offset": 37276,
+     "size": 94,
+     "va": 5284260,
+     "unit": "OSWCadencer",
+     "decl": "TOSWCadencerTimeReference = (cmRTC, cmPerformanceCounter, cmExternal)"
+    }
+   ]
+  },
+  {
+   "file_offset": 1115144,
+   "prior_row_sha256": "0b315fd67fb9096db186472bd0a2825d33086513e55f0ac6cad06c4842b0df2a",
+   "rows": [
+    {
+     "offset": 2456,
+     "size": 69,
+     "va": 5314976,
+     "unit": "XTypes",
+     "decl": "TXGameMapType = (gmtOriginal, gmtSave, gmtReplay)"
+    },
+    {
+     "offset": 2528,
+     "size": 98,
+     "va": 5315048,
+     "unit": "XTypes",
+     "decl": "TXStateMachineProgressOption = (smpoVisible, smpoAlways, smpoActive, smpoNever)"
+    },
+    {
+     "offset": 2628,
+     "size": 129,
+     "va": 5315148,
+     "unit": "XTypes",
+     "decl": "TXStateMachineProgressChildrenOption = (smpcoHigherPriority, smpcoLowerPriority, smpcoAnyPriority, smpcoNever)"
+    },
+    {
+     "offset": 2760,
+     "size": 54,
+     "va": 5315280,
+     "unit": "XTypes",
+     "decl": "TXHDRType = (htNone, htPseudoHDR)"
+    },
+    {
+     "offset": 2816,
+     "size": 106,
+     "va": 5315336,
+     "unit": "XTypes",
+     "decl": "TXFrameAnimationSynchronizeOption = (fasoInherited, fasoFrame, fasoAnimation, fasoNone)"
+    },
+    {
+     "offset": 2924,
+     "size": 71,
+     "va": 5315444,
+     "unit": "XTypes",
+     "decl": "TXSelectionOption = (stoCircle, stoTexture, stoBox)"
+    },
+    {
+     "offset": 2996,
+     "size": 59,
+     "va": 5315516,
+     "unit": "XTypes",
+     "decl": "TXProjectMode = (pmNone, pmEdit, pmRun)"
+    },
+    {
+     "offset": 3056,
+     "size": 152,
+     "va": 5315576,
+     "unit": "XTypes",
+     "decl": "TXMovementMode = (mmNone, mmDoTrackOnce, mmDoTrackListLoop, mmDoTrackListBounceForward, mmDoTrackListBounceBackward, mmDoTrackPosition)"
+    },
+    {
+     "offset": 3208,
+     "size": 60,
+     "va": 5315728,
+     "unit": "XTypes",
+     "decl": "TXCameraControlMode = (ccmNone, ccmRTS)"
+    },
+    {
+     "offset": 3268,
+     "size": 296,
+     "va": 5315788,
+     "unit": "XTypes",
+     "decl": "TXGameCursor = (mgcNone, mgcStretch, mgcStretchPointOrObject, mgcStretchPointOrObjectClick, mgcTargetPoint, mgcArrowPoint, mgcTargetObject, mgcTargetPointOrObject, mgcArrowPointOrObject, mgcTargetPointClick, mgcTargetObjectClick, mgcTargetPointOrObjectClick, mgcArrowPointOrObjectClick)"
+    },
+    {
+     "offset": 3564,
+     "size": 107,
+     "va": 5316084,
+     "unit": "XTypes",
+     "decl": "TXSelectionPickingMode = (spmNone, spmClear, spmXor, spmNot, spmRunTime, spmAdd, spmRemove)"
+    },
+    {
+     "offset": 3672,
+     "size": 88,
+     "va": 5316192,
+     "unit": "XTypes",
+     "decl": "TXDisplayMode = (dmUndef, dmWindow, dmWindowFullScreen, dmFullScreen)"
+    },
+    {
+     "offset": 10676,
+     "size": 97,
+     "va": 5323196,
+     "unit": "OSWSound",
+     "decl": "TOSWSoundVolumeGroup = (svgSFX, svgAmbient, svgMusic, svgInterface, svgVoice)"
+    },
+    {
+     "offset": 12244,
+     "size": 87,
+     "va": 5324764,
+     "unit": "OSWSound",
+     "decl": "TOSWSoundSourceChange = (sscTransformation, sscSample, sscStatus)"
+    },
+    {
+     "offset": 13400,
+     "size": 330,
+     "va": 5325920,
+     "unit": "OSWSound",
+     "decl": "TOSWSoundEnvironment = (seDefault, sePaddedCell, seRoom, seBathroom, seLivingRoom, seStoneroom, seAuditorium, seConcertHall, seCave, seArena, seHangar, seCarpetedHallway, seHallway, seStoneCorridor, seAlley, seForest, seCity, seMountains, seQuarry, sePlain, seParkingLot, seSewerPipe, seUnderWater, seDrugged, seDizzy, sePsychotic)"
+    }
+   ]
+  },
+  {
+   "file_offset": 1246221,
+   "prior_row_sha256": "1830fe790c5a89909e54e0293afe11c0f4a5005993c9838434586648a36db0d3",
+   "rows": [
+    {
+     "offset": 41015,
+     "size": 63,
+     "va": 5484612,
+     "unit": "OSWBitmapFont",
+     "decl": "TOSWFlatTextOption = (ftoTwoSided)"
+    },
+    {
+     "offset": 55031,
+     "size": 96,
+     "va": 5498628,
+     "unit": "OSWSpaceText",
+     "decl": "TSpaceTextCharRange = (stcrAlphaNum, stcrNumbers, stcrAll, stcrUnicode)"
+    },
+    {
+     "offset": 55127,
+     "size": 74,
+     "va": 5498724,
+     "unit": "OSWSpaceText",
+     "decl": "TOSWTextHorzAdjust = (haLeft, haCenter, haRight)"
+    },
+    {
+     "offset": 55203,
+     "size": 74,
+     "va": 5498800,
+     "unit": "OSWSpaceText",
+     "decl": "TOSWTextVertAdjust = (vaTop, vaCenter, vaBottom)"
+    }
+   ]
+  },
+  {
+   "file_offset": 1311759,
+   "prior_row_sha256": "b32ec17b0e684d42184362a6ed7173a12f1ebdf6a4d84c6e6c1feaaa2686beb2",
+   "rows": [
+    {
+     "offset": 2689,
+     "size": 80,
+     "va": 5511824,
+     "unit": "OSWGraph",
+     "decl": "THeightFieldOption = (hfoTextureCoordinates, hfoTwoSided)"
+    },
+    {
+     "offset": 2801,
+     "size": 117,
+     "va": 5511936,
+     "unit": "OSWGraph",
+     "decl": "THeightFieldColorMode = (hfcmNone, hfcmEmission, hfcmAmbient, hfcmDiffuse, hfcmAmbientAndDiffuse)"
+    },
+    {
+     "offset": 10969,
+     "size": 83,
+     "va": 5520104,
+     "unit": "XTile",
+     "decl": "TXTileScheme = (tsSingle, tsDouble, tsTriple, tsTetris, tsQuinque)"
+    },
+    {
+     "offset": 11053,
+     "size": 54,
+     "va": 5520188,
+     "unit": "XTile",
+     "decl": "TXTileType = (ttUsual, ttExtended)"
+    },
+    {
+     "offset": 21269,
+     "size": 65,
+     "va": 5530404,
+     "unit": "XShaderLOD",
+     "decl": "TXPoolOption = (poNone, poLibMat, poFull)"
+    },
+    {
+     "offset": 63409,
+     "size": 87,
+     "va": 5572544,
+     "unit": "XBaseActor",
+     "decl": "TXBaseActorRenderOptimizeOption = (baroCompileFrameOnRequest)"
+    },
+    {
+     "offset": 63541,
+     "size": 67,
+     "va": 5572676,
+     "unit": "XBaseActor",
+     "decl": "TXActorOption = (aoNone, aoRenderOptimize)"
+    }
+   ]
+  },
+  {
+   "file_offset": 1377295,
+   "prior_row_sha256": "731985cf93f2400632aad07293f0dfe7323166cfc5c0497198a62a064abe7937",
+   "rows": [
+    {
+     "offset": 43525,
+     "size": 110,
+     "va": 5618196,
+     "unit": "OSWImposter",
+     "decl": "TImposterOption = (impoBlended, impoAlphaTest, impoPerspectiveCorrection, impoRotated)"
+    },
+    {
+     "offset": 44137,
+     "size": 73,
+     "va": 5618808,
+     "unit": "OSWImposter",
+     "decl": "TImposterReference = (irCenter, irTop, irBottom)"
+    },
+    {
+     "offset": 44213,
+     "size": 95,
+     "va": 5618884,
+     "unit": "OSWImposter",
+     "decl": "TSIBLigthing = (siblNoLighting, siblStaticLighting, siblLocalLighting)"
+    }
+   ]
+  },
+  {
+   "file_offset": 1508368,
+   "prior_row_sha256": "59343b01738a0a53c8937a589c37e225ed66250eb29313c96a20525603c87e6f",
+   "rows": [
+    {
+     "offset": 22588,
+     "size": 79,
+     "va": 5728332,
+     "unit": "XSeasonType",
+     "decl": "TXSeasonType = (stSummer, stAutumn, stWinter, stSpring)"
+    },
+    {
+     "offset": 39448,
+     "size": 89,
+     "va": 5745192,
+     "unit": "OSWFullScreenViewer",
+     "decl": "TOSWScreenDepth = (sd8bits, sd16bits, sd24bits, sd32bits)"
+    },
+    {
+     "offset": 44080,
+     "size": 77,
+     "va": 5749824,
+     "unit": "XViewer",
+     "decl": "TXViewerMode = (vmNone, vmWindow, vmFullScreen, vmMemory)"
+    },
+    {
+     "offset": 57516,
+     "size": 90,
+     "va": 5763260,
+     "unit": "OSWLensFlare",
+     "decl": "TFlareElement = (feGlow, feRing, feStreaks, feRays, feSecondaries)"
+    }
+   ]
+  },
+  {
+   "file_offset": 1639441,
+   "prior_row_sha256": "2d357e3b57c57ba4bab297b8832df1d0f441117846f4fa733e27454aef4e5d42",
+   "rows": [
+    {
+     "offset": 13343,
+     "size": 80,
+     "va": 5850160,
+     "unit": "XSedimentInterface",
+     "decl": "TXBillboardType = (btNone, btBillboard, btYOnly)"
+    }
+   ]
+  },
+  {
+   "file_offset": 3408931,
+   "prior_row_sha256": "86543f0741fc748186d9f6ed819e6ea35ae3b4a23624b994d60e39b102aaf480",
+   "rows": [
+    {
+     "offset": 15461,
+     "size": 69,
+     "va": 7621768,
+     "unit": "XWallConstructor",
+     "decl": "TXConstructorMode = (cmTower, cmGates)"
+    },
+    {
+     "offset": 30009,
+     "size": 71,
+     "va": 7636316,
+     "unit": "XCastleCollection",
+     "decl": "TXBlockType = (btWall, btTower, btGates)"
+    }
+   ]
+  },
+  {
+   "file_offset": 3474469,
+   "prior_row_sha256": "88ef661ad3058b20747b76254fb4e9a66fff6c59eb65d9087b2eded66c2ae6dc",
+   "rows": [
+    {
+     "offset": 55327,
+     "size": 147,
+     "va": 7727172,
+     "unit": "XParticleFX",
+     "decl": "TXPFXType = (pfxNone, pfxPerlin, pfxFire, pfxTracer, pfxThor, pfxFountain, pfxTrail, pfxAtmosphere, pfxSprite, pfxAnimatedSprite)"
+    }
+   ]
+  },
+  {
+   "file_offset": 3540005,
+   "prior_row_sha256": "9453f4f1dc561ee6dfb626c788b588e092912f736946964aaf13fb8586068351",
+   "rows": [
+    {
+     "offset": 21551,
+     "size": 76,
+     "va": 7758932,
+     "unit": "XAIRegion",
+     "decl": "TXAIRegionScanMode = (airsmGameObjects, airsmGroups)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4064299,
+   "prior_row_sha256": "859a1065f88057f9e183e851d4f695766b6c801cdda3767cc2871561211e6d98",
+   "rows": [
+    {
+     "offset": 43337,
+     "size": 77,
+     "va": 8305012,
+     "unit": "OSWAnimatedSprite",
+     "decl": "TSpriteFrameDimensions = (sfdAuto, sfdManual)"
+    },
+    {
+     "offset": 44625,
+     "size": 136,
+     "va": 8306300,
+     "unit": "OSWAnimatedSprite",
+     "decl": "TSpriteAnimationMode = (samNone, samPlayOnce, samLoop, samBounceForward, samBounceBackward, samLoopBackward)"
+    },
+    {
+     "offset": 47161,
+     "size": 96,
+     "va": 8308836,
+     "unit": "OSWAnimatedSprite",
+     "decl": "TAnimatedSpriteFXSorting = (assBackward, assForward, assMaterial)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4129837,
+   "prior_row_sha256": "c233392741410c098b6d5b0ba76fb964bdb82b22e39a5f868a9eb8ddf83a05f7",
+   "rows": [
+    {
+     "offset": 30695,
+     "size": 68,
+     "va": 8357908,
+     "unit": "OSWSpriteFX",
+     "decl": "TSpriteFXSorting = (ssBackward, ssForward)"
+    },
+    {
+     "offset": 54455,
+     "size": 99,
+     "va": 8381668,
+     "unit": "OSWAtmosphere",
+     "decl": "TOSWAtmosphereBlendingMode = (abmOneMinusDstColor, abmOneMinusSrcAlpha)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4195373,
+   "prior_row_sha256": "9e6cb606df53238bdb11f6e73d32b16847af5ffb96085bcfedd534be9cfcb329",
+   "rows": [
+    {
+     "offset": 2295,
+     "size": 68,
+     "va": 8395044,
+     "unit": "OSWTrail",
+     "decl": "TMarkStyle = (msUp, msDirection, msFaceCamera)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4391982,
+   "prior_row_sha256": "c09dc19790a6b62026535733e276a8d90668cabc6b61bfd7f88435d4b8c25bf8",
+   "rows": [
+    {
+     "offset": 9462,
+     "size": 76,
+     "va": 8598820,
+     "unit": "XSound",
+     "decl": "TXSoundInterface = (smiNone, smiFMOD, smiBASS, smiOpenAL)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4457518,
+   "prior_row_sha256": "72335d8cde1d99038a222424e66252e2f1c064c292e2c5455290ab8c1cac9932",
+   "rows": [
+    {
+     "offset": 34218,
+     "size": 101,
+     "va": 8689112,
+     "unit": "XCollisionMask",
+     "decl": "TXCollisionTransformMaskOption = (tmoScale, tmoRotate, tmoIntervalRotate)"
+    },
+    {
+     "offset": 34366,
+     "size": 83,
+     "va": 8689260,
+     "unit": "XCollisionMask",
+     "decl": "TXCollisionLayerOption = (cloTerrain, cloWater, cloSky)"
+    },
+    {
+     "offset": 34486,
+     "size": 66,
+     "va": 8689380,
+     "unit": "XCollisionMask",
+     "decl": "TXCollisionOption = (coTest, coWrite)"
+    },
+    {
+     "offset": 34586,
+     "size": 121,
+     "va": 8689480,
+     "unit": "XCollisionMask",
+     "decl": "TXCollisionTestTypeOption = (cttoNone, cttoPriority, cttoClassificationUnit, cttoBaseNameUnit)"
+    },
+    {
+     "offset": 34710,
+     "size": 150,
+     "va": 8689604,
+     "unit": "XCollisionMask",
+     "decl": "TXCollisionTestPriorityOption = (ctpoNever, ctpoAlways, ctpoLess, ctpoLequal, ctpoEqual, ctpoGequal, ctpoGreater, ctpoNotEqual)"
+    },
+    {
+     "offset": 34862,
+     "size": 117,
+     "va": 8689756,
+     "unit": "XCollisionMask",
+     "decl": "TXCollisionTestUnitOption = (ctuoAlways, ctuoNever, ctuoAlwaysWithList, ctuoNeverWithList)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4523058,
+   "prior_row_sha256": "1730f5e618d9cb79c2c2d4a1a734aa61d91f55a9194786cc5beee391b29156e1",
+   "rows": [
+    {
+     "offset": 27238,
+     "size": 65,
+     "va": 8747672,
+     "unit": "XLightShader",
+     "decl": "TXShaderType = (stNone, stSM20, stSM30)"
+    },
+    {
+     "offset": 27306,
+     "size": 103,
+     "va": 8747740,
+     "unit": "XLightShader",
+     "decl": "TXShaderTarget = (stHF, stDef, stNon, stGrass, stDecal, stDecalCubeMap, stCustom)"
+    },
+    {
+     "offset": 27410,
+     "size": 173,
+     "va": 8747844,
+     "unit": "XLightShader",
+     "decl": "TXShaderRegister = (srShadowColor, srEyePos, srCameraMVM, srFogMode, srShadowed, srVertexColor, srTexShadow, srNewTime, srTexGen, srShadowSize, srPostProc)"
+    },
+    {
+     "offset": 59906,
+     "size": 58,
+     "va": 8780340,
+     "unit": "XTrigger",
+     "decl": "TXTriggerEventMode = (temCadencer)"
+    },
+    {
+     "offset": 59966,
+     "size": 83,
+     "va": 8780400,
+     "unit": "XTrigger",
+     "decl": "TXTriggerEventType = (tetOneShot, tetContinuous, tetPeriodic)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4588594,
+   "prior_row_sha256": "50ea6f941bcdde3c87992b044825f61cf138e091ba7c8499ccfc2df77cbac722",
+   "rows": [
+    {
+     "offset": 24258,
+     "size": 142,
+     "va": 8810228,
+     "unit": "OSWGui",
+     "decl": "TOSWHAlign = (halLeft, halRight, halMiddle, halRightWidth, halParentLeft, halParentRight, halParentMiddle, halParentRightWidth)"
+    },
+    {
+     "offset": 24402,
+     "size": 146,
+     "va": 8810372,
+     "unit": "OSWGui",
+     "decl": "TOSWVAlign = (valTop, valBottom, valMiddle, valBottomHeight, valParentTop, valParentBottom, valParentMiddle, valParentBottomHeight)"
+    },
+    {
+     "offset": 51186,
+     "size": 99,
+     "va": 8837156,
+     "unit": "XAnimation",
+     "decl": "TXAnimationControllerSwitchAnimation = (acsaDefault, acsaFirst, acsaRandom)"
+    },
+    {
+     "offset": 51286,
+     "size": 119,
+     "va": 8837256,
+     "unit": "XAnimation",
+     "decl": "TXAnimationCycleItemAction = (actAnimation, actTrackPoint, actTrackPointPreset, actExecuteState)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4654130,
+   "prior_row_sha256": "07d9060561aa9458e3d24c61c7a55037d8244b038d72ebf1ad741eca9fc4d58c",
+   "rows": [
+    {
+     "offset": 13098,
+     "size": 91,
+     "va": 8864604,
+     "unit": "OSWObjects",
+     "decl": "TLineNodesAspect = (lnaInvisible, lnaAxes, lnaCube, lnaDodecahedron)"
+    },
+    {
+     "offset": 13190,
+     "size": 119,
+     "va": 8864696,
+     "unit": "OSWObjects",
+     "decl": "TLineSplineMode = (lsmLines, lsmCubicSpline, lsmBezierSpline, lsmNURBSCurve, lsmSegments, lsmLoop)"
+    },
+    {
+     "offset": 14634,
+     "size": 81,
+     "va": 8866140,
+     "unit": "OSWObjects",
+     "decl": "TLinesOption = (loUseNodeColorForLines, loColorLogicXor)"
+    },
+    {
+     "offset": 15150,
+     "size": 69,
+     "va": 8866656,
+     "unit": "OSWObjects",
+     "decl": "TNormalSmoothing = (nsFlat, nsSmooth, nsNone)"
+    },
+    {
+     "offset": 15674,
+     "size": 61,
+     "va": 8867180,
+     "unit": "OSWObjects",
+     "decl": "TCapType = (ctNone, ctCenter, ctFlat)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4719666,
+   "prior_row_sha256": "fa54597922ba44b25309d99fad8f1454306c4aaee8d7b46e1da44e733a46c18d",
+   "rows": [
+    {
+     "offset": 26854,
+     "size": 94,
+     "va": 8943896,
+     "unit": "OSWParticleFX",
+     "decl": "TPFXSortAccuracy = (saLow, saOneTenth, saOneThird, saOneHalf, saHigh)"
+    },
+    {
+     "offset": 27530,
+     "size": 82,
+     "va": 8944572,
+     "unit": "OSWParticleFX",
+     "decl": "TOSWSourcePFXVelocityMode = (svmAbsolute, svmRelative)"
+    },
+    {
+     "offset": 27614,
+     "size": 88,
+     "va": 8944656,
+     "unit": "OSWParticleFX",
+     "decl": "TOSWSourcePFXPositionMode = (spmAbsoluteOffset, spmRelative)"
+    },
+    {
+     "offset": 27702,
+     "size": 81,
+     "va": 8944744,
+     "unit": "OSWParticleFX",
+     "decl": "TOSWSourcePFXDispersionMode = (sdmFast, sdmIsotropic)"
+    },
+    {
+     "offset": 27786,
+     "size": 88,
+     "va": 8944828,
+     "unit": "OSWParticleFX",
+     "decl": "TOSWSourcePFXProgressMode = (spmBurst, spmRingExp, spmIsoExp)"
+    },
+    {
+     "offset": 30094,
+     "size": 83,
+     "va": 8947136,
+     "unit": "OSWParticleFX",
+     "decl": "TSpriteColorMode = (scmFade, scmInner, scmOuter, scmNone)"
+    },
+    {
+     "offset": 30178,
+     "size": 66,
+     "va": 8947220,
+     "unit": "OSWParticleFX",
+     "decl": "TSpritesPerTexture = (sptOne, sptFour)"
+    },
+    {
+     "offset": 56522,
+     "size": 64,
+     "va": 8973564,
+     "unit": "OSWState",
+     "decl": "TPolygonMode = (pmFill, pmLines, pmPoints)"
+    },
+    {
+     "offset": 60766,
+     "size": 146,
+     "va": 8977808,
+     "unit": "OSWMisc",
+     "decl": "TGLMinFilter = (miNearest, miLinear, miNearestMipmapNearest, miLinearMipmapNearest, miNearestMipmapLinear, miLinearMipmapLinear)"
+    },
+    {
+     "offset": 60914,
+     "size": 58,
+     "va": 8977956,
+     "unit": "OSWMisc",
+     "decl": "TGLMagFilter = (maNearest, maLinear)"
+    },
+    {
+     "offset": 60974,
+     "size": 108,
+     "va": 8978016,
+     "unit": "OSWMisc",
+     "decl": "TMeshMode = (mmTriangleStrip, mmTriangleFan, mmTriangles, mmQuadStrip, mmQuads, mmPolygon)"
+    },
+    {
+     "offset": 61082,
+     "size": 71,
+     "va": 8978124,
+     "unit": "OSWMisc",
+     "decl": "TVertexMode = (vmV, vmVN, vmVNC, vmVNCT, vmVNT, vmVT)"
+    },
+    {
+     "offset": 61362,
+     "size": 127,
+     "va": 8978404,
+     "unit": "OSWMisc",
+     "decl": "TOSWObjectsSorting = (osInherited, osNone, osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst)"
+    },
+    {
+     "offset": 61490,
+     "size": 96,
+     "va": 8978532,
+     "unit": "OSWMisc",
+     "decl": "TOSWVisibilityCulling = (vcInherited, vcNone, vcObjectBased, vcHierarchical)"
+    }
+   ]
+  },
+  {
+   "file_offset": 4785202,
+   "prior_row_sha256": "6dfa2669bc0f9a981a574b0081754b50cfd6b2c0762442a215387586e9583b70",
+   "rows": [
+    {
+     "offset": 302,
+     "size": 74,
+     "va": 8982880,
+     "unit": "OSWCrossPlatform",
+     "decl": "TOSWTextLayout = (tlTop, tlCenter, tlBottom)"
+    }
+   ]
+  },
+  {
+   "file_offset": 5047348,
+   "prior_row_sha256": "8c6afb8d233796bb32c1eab8a5f87ea7abf5716bd30bd58e4da4fdb1e1ed29dc",
+   "rows": [
+    {
+     "offset": 1832,
+     "size": 75,
+     "va": 9246556,
+     "unit": "XVideoPlayer",
+     "decl": "TXVideoPlayerState = (vpsStop, vpsPause, vpsPlay)"
+    }
+   ]
+  }
+ ]
+}

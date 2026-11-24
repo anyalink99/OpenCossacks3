@@ -32456,6 +32456,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "394eb36edf6ddf0ed458ee529e1e6e0359ff6a29dd6b546d81ccff0e60fa43bc",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -35198,6 +35199,85 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TOSWProxyObjectOption = (pooEffects, pooObjects, pooTransformation)",
+          "offset": 21247,
+          "size": 89,
+          "unit": "OSWScene",
+          "va": 5006084
+        },
+        {
+          "decl": "TOSWCameraInvarianceMode = (cimNone, cimPosition, cimOrientation)",
+          "offset": 21375,
+          "size": 87,
+          "unit": "OSWScene",
+          "va": 5006212
+        },
+        {
+          "decl": "TNormalDirection = (ndInside, ndOutside)",
+          "offset": 21463,
+          "size": 63,
+          "unit": "OSWScene",
+          "va": 5006300
+        },
+        {
+          "decl": "TContextOption = (roDoubleBuffer, roStencilBuffer, roRenderToWindow, roTwoSideLighting, roStereo, roDestinationAlpha, roNoColorBuffer, roNoColorBufferClear, roNoSwapBuffers)",
+          "offset": 21527,
+          "size": 189,
+          "unit": "OSWScene",
+          "va": 5006364
+        },
+        {
+          "decl": "TLightStyle = (lsSpot, lsOmni, lsParallel)",
+          "offset": 28443,
+          "size": 64,
+          "unit": "OSWScene",
+          "va": 5013280
+        },
+        {
+          "decl": "TOSWCameraStyle = (csPerspective, csOrthogonal, csOrtho2D, csCustom, csInfinitePerspective)",
+          "offset": 29315,
+          "size": 111,
+          "unit": "OSWScene",
+          "va": 5014152
+        },
+        {
+          "decl": "TFogMode = (fmLinear, fmExp, fmExp2)",
+          "offset": 30771,
+          "size": 58,
+          "unit": "OSWScene",
+          "va": 5015608
+        },
+        {
+          "decl": "TFogDistance = (fdDefault, fdEyeRadial, fdEyePlane)",
+          "offset": 30831,
+          "size": 73,
+          "unit": "OSWScene",
+          "va": 5015668
+        },
+        {
+          "decl": "TOSWDepthPrecision = (dpDefault, dp16bits, dp24bits, dp32bits)",
+          "offset": 31243,
+          "size": 83,
+          "unit": "OSWScene",
+          "va": 5016080
+        },
+        {
+          "decl": "TOSWColorDepth = (cdDefault, cd8bits, cd16bits, cd24bits, cdFloat64bits, cdFloat128bits)",
+          "offset": 31327,
+          "size": 107,
+          "unit": "OSWScene",
+          "va": 5016164
+        },
+        {
+          "decl": "TOSWShadeModel = (smDefault, smSmooth, smFlat)",
+          "offset": 31435,
+          "size": 68,
+          "unit": "OSWScene",
+          "va": 5016272
+        }
+      ],
       "source_sha256": "56e71a4f4b75da5e72282a94f50b56ed4f53297f77a06780787a8c0d593b1dc5",
       "source_strings": [
         {
@@ -35827,6 +35907,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "3eaadf85d48fa18917f2452d08174ff805de814906acda212cd049f2c88905a2",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -37472,6 +37553,85 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TDrawState = (dsRendering, dsPicking, dsPrinting, dsCustom)",
+          "offset": 23627,
+          "size": 82,
+          "unit": "OSWTexture",
+          "va": 5139536
+        },
+        {
+          "decl": "TOSWTextureImageAlpha = (tiaDefault, tiaAlphaFromIntensity, tiaSuperBlackTransparent, tiaLuminance, tiaLuminanceSqrt, tiaOpaque, tiaTopLeftPointColorTransparent, tiaInverseLuminance, tiaInverseLuminanceSqrt)",
+          "offset": 24095,
+          "size": 225,
+          "unit": "OSWTexture",
+          "va": 5140004
+        },
+        {
+          "decl": "TOSWTextureFormat = (tfDefault, tfRGB, tfRGBA, tfRGB16, tfRGBA16, tfAlpha, tfLuminance, tfLuminanceAlpha, tfIntensity, tfDepth, tfDepth16, tfDepth24, tfNormalMap, tfRGBAFloat16, tfRGBAFloat32)",
+          "offset": 27163,
+          "size": 204,
+          "unit": "OSWTexture",
+          "va": 5143072
+        },
+        {
+          "decl": "TOSWTextureCompression = (tcDefault, tcNone, tcStandard, tcHighQuality, tcHighSpeed)",
+          "offset": 27367,
+          "size": 106,
+          "unit": "OSWTexture",
+          "va": 5143276
+        },
+        {
+          "decl": "TOSWTextureFilteringQuality = (tfNone, tfIsotropic, tfAnisotropic, tfAnisotropic4x, tfAnisotropic8x, tfAnisotropic16x)",
+          "offset": 27475,
+          "size": 139,
+          "unit": "OSWTexture",
+          "va": 5143384
+        },
+        {
+          "decl": "TOSWTextureMappingMode = (tmmUser, tmmObjectLinear, tmmEyeLinear, tmmSphere, tmmCubeMapReflection, tmmCubeMapNormal, tmmCubeMapLight0, tmmEyePlane, tmmCubeMapCamera)",
+          "offset": 27615,
+          "size": 183,
+          "unit": "OSWTexture",
+          "va": 5143524
+        },
+        {
+          "decl": "TOSWTextureMode = (tmDecal, tmModulate, tmBlend, tmReplace)",
+          "offset": 27799,
+          "size": 82,
+          "unit": "OSWTexture",
+          "va": 5143708
+        },
+        {
+          "decl": "TOSWTextureWrap = (twBoth, twNone, twVertical, twHorizontal)",
+          "offset": 27883,
+          "size": 83,
+          "unit": "OSWTexture",
+          "va": 5143792
+        },
+        {
+          "decl": "TBlendingMode = (bmOpaque, bmTransparency, bmAdditive, bmAlphaTest50, bmAlphaTest100, bmModulate)",
+          "offset": 30659,
+          "size": 118,
+          "unit": "OSWTexture",
+          "va": 5146568
+        },
+        {
+          "decl": "TFaceCulling = (fcBufferDefault, fcCull, fcNoCull)",
+          "offset": 30779,
+          "size": 74,
+          "unit": "OSWTexture",
+          "va": 5146688
+        },
+        {
+          "decl": "TMaterialOption = (moIgnoreFog, moNoLighting)",
+          "offset": 30855,
+          "size": 70,
+          "unit": "OSWTexture",
+          "va": 5146764
+        }
+      ],
       "source_sha256": "f934f6a840d7620b2ef2de317990ef069cc27ff50dab062f6523de5c4a2c356f",
       "source_strings": [
         {
@@ -37571,6 +37731,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "80a13983212862f33028f1444a1cc4756493462ea4c3bea439c8bffe8ef5c9b1",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -39241,6 +39402,43 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TMeshAutoCentering = (macCenterX, macCenterY, macCenterZ, macUseBarycenter)",
+          "offset": 18279,
+          "size": 108,
+          "unit": "OSWVectorFileObjects",
+          "va": 5199724
+        },
+        {
+          "decl": "TMeshNormalsOrientation = (mnoDefault, mnoInvert)",
+          "offset": 23255,
+          "size": 84,
+          "unit": "OSWVectorFileObjects",
+          "va": 5204700
+        },
+        {
+          "decl": "TActorAnimationReference = (aarMorph, aarSkeleton, aarNone, aarTransform)",
+          "offset": 23899,
+          "size": 106,
+          "unit": "OSWVectorFileObjects",
+          "va": 5205344
+        },
+        {
+          "decl": "TActorFrameInterpolation = (afpNone, afpLinear, afpSkin, afpLSkin)",
+          "offset": 24007,
+          "size": 99,
+          "unit": "OSWVectorFileObjects",
+          "va": 5205452
+        },
+        {
+          "decl": "TActorAnimationMode = (aamNone, aamPlayOnce, aamLoop, aamBounceForward, aamBounceBackward, aamLoopBackward, aamExternal)",
+          "offset": 24107,
+          "size": 150,
+          "unit": "OSWVectorFileObjects",
+          "va": 5205552
+        }
+      ],
       "source_sha256": "c9da71f1d85618fe3c8f7afcb2e4d71bfadaa9b98b237a29a1ac3d74e008a114",
       "source_strings": [
         {
@@ -39286,6 +39484,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "5bc76459a8732151239c8e11477eba116a31e0d557877c62383e4302557d099d",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -42282,6 +42481,22 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TOSWCadencerMode = (cmManual, cmASAP, cmApplicationIdle)",
+          "offset": 37192,
+          "size": 81,
+          "unit": "OSWCadencer",
+          "va": 5284176
+        },
+        {
+          "decl": "TOSWCadencerTimeReference = (cmRTC, cmPerformanceCounter, cmExternal)",
+          "offset": 37276,
+          "size": 94,
+          "unit": "OSWCadencer",
+          "va": 5284260
+        }
+      ],
       "source_sha256": "4139f55c50676a9b71da84f005b4e4dfe8459d18f03095628640da1d06ef0d2a",
       "source_strings": [
         {
@@ -42387,6 +42602,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "12efb109af13e0510e75b37eb51f4a3cab7b30663885f90a9ad739f0f4008815",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -44112,6 +44328,113 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXGameMapType = (gmtOriginal, gmtSave, gmtReplay)",
+          "offset": 2456,
+          "size": 69,
+          "unit": "XTypes",
+          "va": 5314976
+        },
+        {
+          "decl": "TXStateMachineProgressOption = (smpoVisible, smpoAlways, smpoActive, smpoNever)",
+          "offset": 2528,
+          "size": 98,
+          "unit": "XTypes",
+          "va": 5315048
+        },
+        {
+          "decl": "TXStateMachineProgressChildrenOption = (smpcoHigherPriority, smpcoLowerPriority, smpcoAnyPriority, smpcoNever)",
+          "offset": 2628,
+          "size": 129,
+          "unit": "XTypes",
+          "va": 5315148
+        },
+        {
+          "decl": "TXHDRType = (htNone, htPseudoHDR)",
+          "offset": 2760,
+          "size": 54,
+          "unit": "XTypes",
+          "va": 5315280
+        },
+        {
+          "decl": "TXFrameAnimationSynchronizeOption = (fasoInherited, fasoFrame, fasoAnimation, fasoNone)",
+          "offset": 2816,
+          "size": 106,
+          "unit": "XTypes",
+          "va": 5315336
+        },
+        {
+          "decl": "TXSelectionOption = (stoCircle, stoTexture, stoBox)",
+          "offset": 2924,
+          "size": 71,
+          "unit": "XTypes",
+          "va": 5315444
+        },
+        {
+          "decl": "TXProjectMode = (pmNone, pmEdit, pmRun)",
+          "offset": 2996,
+          "size": 59,
+          "unit": "XTypes",
+          "va": 5315516
+        },
+        {
+          "decl": "TXMovementMode = (mmNone, mmDoTrackOnce, mmDoTrackListLoop, mmDoTrackListBounceForward, mmDoTrackListBounceBackward, mmDoTrackPosition)",
+          "offset": 3056,
+          "size": 152,
+          "unit": "XTypes",
+          "va": 5315576
+        },
+        {
+          "decl": "TXCameraControlMode = (ccmNone, ccmRTS)",
+          "offset": 3208,
+          "size": 60,
+          "unit": "XTypes",
+          "va": 5315728
+        },
+        {
+          "decl": "TXGameCursor = (mgcNone, mgcStretch, mgcStretchPointOrObject, mgcStretchPointOrObjectClick, mgcTargetPoint, mgcArrowPoint, mgcTargetObject, mgcTargetPointOrObject, mgcArrowPointOrObject, mgcTargetPointClick, mgcTargetObjectClick, mgcTargetPointOrObjectClick, mgcArrowPointOrObjectClick)",
+          "offset": 3268,
+          "size": 296,
+          "unit": "XTypes",
+          "va": 5315788
+        },
+        {
+          "decl": "TXSelectionPickingMode = (spmNone, spmClear, spmXor, spmNot, spmRunTime, spmAdd, spmRemove)",
+          "offset": 3564,
+          "size": 107,
+          "unit": "XTypes",
+          "va": 5316084
+        },
+        {
+          "decl": "TXDisplayMode = (dmUndef, dmWindow, dmWindowFullScreen, dmFullScreen)",
+          "offset": 3672,
+          "size": 88,
+          "unit": "XTypes",
+          "va": 5316192
+        },
+        {
+          "decl": "TOSWSoundVolumeGroup = (svgSFX, svgAmbient, svgMusic, svgInterface, svgVoice)",
+          "offset": 10676,
+          "size": 97,
+          "unit": "OSWSound",
+          "va": 5323196
+        },
+        {
+          "decl": "TOSWSoundSourceChange = (sscTransformation, sscSample, sscStatus)",
+          "offset": 12244,
+          "size": 87,
+          "unit": "OSWSound",
+          "va": 5324764
+        },
+        {
+          "decl": "TOSWSoundEnvironment = (seDefault, sePaddedCell, seRoom, seBathroom, seLivingRoom, seStoneroom, seAuditorium, seConcertHall, seCave, seArena, seHangar, seCarpetedHallway, seHallway, seStoneCorridor, seAlley, seForest, seCity, seMountains, seQuarry, sePlain, seParkingLot, seSewerPipe, seUnderWater, seDrugged, seDizzy, sePsychotic)",
+          "offset": 13400,
+          "size": 330,
+          "unit": "OSWSound",
+          "va": 5325920
+        }
+      ],
       "source_sha256": "50e71f1cba04729a2a25114e1e9b4f0bfad58d0005b430b04b82113f64676465",
       "source_strings": [
         {
@@ -44783,6 +45106,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "5dfd71eb7d8f9a96644d431d2046f58ecaaebe3cbd4f8a83952f80ba7493c5bf",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -45461,6 +45785,36 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TOSWFlatTextOption = (ftoTwoSided)",
+          "offset": 41015,
+          "size": 63,
+          "unit": "OSWBitmapFont",
+          "va": 5484612
+        },
+        {
+          "decl": "TSpaceTextCharRange = (stcrAlphaNum, stcrNumbers, stcrAll, stcrUnicode)",
+          "offset": 55031,
+          "size": 96,
+          "unit": "OSWSpaceText",
+          "va": 5498628
+        },
+        {
+          "decl": "TOSWTextHorzAdjust = (haLeft, haCenter, haRight)",
+          "offset": 55127,
+          "size": 74,
+          "unit": "OSWSpaceText",
+          "va": 5498724
+        },
+        {
+          "decl": "TOSWTextVertAdjust = (vaTop, vaCenter, vaBottom)",
+          "offset": 55203,
+          "size": 74,
+          "unit": "OSWSpaceText",
+          "va": 5498800
+        }
+      ],
       "source_sha256": "34c9b59ff8f7645e92ce6e1d5cd2d23bec064e375c0704d83ecc8426cc8f6b19",
       "source_strings": [
         {
@@ -45476,6 +45830,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "41fddfa410186e5d67218646569808df87eb4facc0df96801479da3fa9b104cd",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -46627,6 +46982,57 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "THeightFieldOption = (hfoTextureCoordinates, hfoTwoSided)",
+          "offset": 2689,
+          "size": 80,
+          "unit": "OSWGraph",
+          "va": 5511824
+        },
+        {
+          "decl": "THeightFieldColorMode = (hfcmNone, hfcmEmission, hfcmAmbient, hfcmDiffuse, hfcmAmbientAndDiffuse)",
+          "offset": 2801,
+          "size": 117,
+          "unit": "OSWGraph",
+          "va": 5511936
+        },
+        {
+          "decl": "TXTileScheme = (tsSingle, tsDouble, tsTriple, tsTetris, tsQuinque)",
+          "offset": 10969,
+          "size": 83,
+          "unit": "XTile",
+          "va": 5520104
+        },
+        {
+          "decl": "TXTileType = (ttUsual, ttExtended)",
+          "offset": 11053,
+          "size": 54,
+          "unit": "XTile",
+          "va": 5520188
+        },
+        {
+          "decl": "TXPoolOption = (poNone, poLibMat, poFull)",
+          "offset": 21269,
+          "size": 65,
+          "unit": "XShaderLOD",
+          "va": 5530404
+        },
+        {
+          "decl": "TXBaseActorRenderOptimizeOption = (baroCompileFrameOnRequest)",
+          "offset": 63409,
+          "size": 87,
+          "unit": "XBaseActor",
+          "va": 5572544
+        },
+        {
+          "decl": "TXActorOption = (aoNone, aoRenderOptimize)",
+          "offset": 63541,
+          "size": 67,
+          "unit": "XBaseActor",
+          "va": 5572676
+        }
+      ],
       "source_sha256": "6bbcd081d409258d459f78d71d031b97dddaeb491a6e34bb127dac9762b61648",
       "source_strings": [
         {
@@ -46756,6 +47162,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "f5ee1155b1c380090ad532b59c5a8d03221a4ace8816825ae0d3d573d4d32713",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -48487,6 +48894,29 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TImposterOption = (impoBlended, impoAlphaTest, impoPerspectiveCorrection, impoRotated)",
+          "offset": 43525,
+          "size": 110,
+          "unit": "OSWImposter",
+          "va": 5618196
+        },
+        {
+          "decl": "TImposterReference = (irCenter, irTop, irBottom)",
+          "offset": 44137,
+          "size": 73,
+          "unit": "OSWImposter",
+          "va": 5618808
+        },
+        {
+          "decl": "TSIBLigthing = (siblNoLighting, siblStaticLighting, siblLocalLighting)",
+          "offset": 44213,
+          "size": 95,
+          "unit": "OSWImposter",
+          "va": 5618884
+        }
+      ],
       "source_sha256": "90ab7b988673782d3188b28c23e0817eb0810ab2fdcca4e5e99053879b158904",
       "source_strings": [
         {
@@ -49827,6 +50257,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "f5394edf1b6e59864864798c1f09d573d9d159df0cd3f592be5f7f1e0442cfc5",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -51685,6 +52116,36 @@
           "size": 1
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXSeasonType = (stSummer, stAutumn, stWinter, stSpring)",
+          "offset": 22588,
+          "size": 79,
+          "unit": "XSeasonType",
+          "va": 5728332
+        },
+        {
+          "decl": "TOSWScreenDepth = (sd8bits, sd16bits, sd24bits, sd32bits)",
+          "offset": 39448,
+          "size": 89,
+          "unit": "OSWFullScreenViewer",
+          "va": 5745192
+        },
+        {
+          "decl": "TXViewerMode = (vmNone, vmWindow, vmFullScreen, vmMemory)",
+          "offset": 44080,
+          "size": 77,
+          "unit": "XViewer",
+          "va": 5749824
+        },
+        {
+          "decl": "TFlareElement = (feGlow, feRing, feStreaks, feRays, feSecondaries)",
+          "offset": 57516,
+          "size": 90,
+          "unit": "OSWLensFlare",
+          "va": 5763260
+        }
+      ],
       "source_sha256": "f914d3d768f9266c7a8e5d7dc5cd2e7e62f2de53e3ba4b80371874c712ee159a",
       "source_strings": [
         {
@@ -53438,6 +53899,7 @@
     {
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "bdf6c946b6cf5626fc79461f3475298da56d62b3e45f542020c0cd750e4f1fe7",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -54398,6 +54860,15 @@
           "fill": "code",
           "offset": 55420,
           "size": 3
+        }
+      ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXBillboardType = (btNone, btBillboard, btYOnly)",
+          "offset": 13343,
+          "size": 80,
+          "unit": "XSedimentInterface",
+          "va": 5850160
         }
       ],
       "source_sha256": "6a51e62789e38dbd9873ce2f0c48c2d4a472244ecbb660edba81c8bf905656dc",
@@ -103086,6 +103557,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "409ee3d47ed3a9b417821087fc26ea4f54821f4c66ae975a8ff7648c8a2b5add",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -104105,6 +104577,22 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXConstructorMode = (cmTower, cmGates)",
+          "offset": 15461,
+          "size": 69,
+          "unit": "XWallConstructor",
+          "va": 7621768
+        },
+        {
+          "decl": "TXBlockType = (btWall, btTower, btGates)",
+          "offset": 30009,
+          "size": 71,
+          "unit": "XCastleCollection",
+          "va": 7636316
+        }
+      ],
       "source_sha256": "f0973a73778413a71717f11b7c168245e3731cf02b78befd8812d1ed08430b56",
       "source_strings": [
         {
@@ -104264,6 +104752,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "6257df6c85445d3b1a678292c0c18b5bde601b905c30117f6a8a32808595482f",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -106924,6 +107413,15 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXPFXType = (pfxNone, pfxPerlin, pfxFire, pfxTracer, pfxThor, pfxFountain, pfxTrail, pfxAtmosphere, pfxSprite, pfxAnimatedSprite)",
+          "offset": 55327,
+          "size": 147,
+          "unit": "XParticleFX",
+          "va": 7727172
+        }
+      ],
       "source_sha256": "a4fba02c7d0b4af10a0c649273c5977ff1d5c58f09cd15bbb8d9efdbad6617ee",
       "source_strings": [
         {
@@ -106939,6 +107437,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "846e9e1545f7baff640485175ddcf8292495bfbf0bb6c3b2da5ec3810eb833dc",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -108278,6 +108777,15 @@
           "fill": "code",
           "offset": 65482,
           "size": 1
+        }
+      ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXAIRegionScanMode = (airsmGameObjects, airsmGroups)",
+          "offset": 21551,
+          "size": 76,
+          "unit": "XAIRegion",
+          "va": 7758932
         }
       ],
       "source_sha256": "02df7c14d6a356007ec62531752dcca2e01bf76f9fd68ed8f2238024f30a742a",
@@ -115034,6 +115542,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "e054f5151a9e9000a354264c5952b8365a5b6404caeeb39860ba0d3dacaf0451",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -116845,6 +117354,29 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TSpriteFrameDimensions = (sfdAuto, sfdManual)",
+          "offset": 43337,
+          "size": 77,
+          "unit": "OSWAnimatedSprite",
+          "va": 8305012
+        },
+        {
+          "decl": "TSpriteAnimationMode = (samNone, samPlayOnce, samLoop, samBounceForward, samBounceBackward, samLoopBackward)",
+          "offset": 44625,
+          "size": 136,
+          "unit": "OSWAnimatedSprite",
+          "va": 8306300
+        },
+        {
+          "decl": "TAnimatedSpriteFXSorting = (assBackward, assForward, assMaterial)",
+          "offset": 47161,
+          "size": 96,
+          "unit": "OSWAnimatedSprite",
+          "va": 8308836
+        }
+      ],
       "source_sha256": "724174574aa06cd512caefbc001749748c310fa9e570a06eebaddfa1a005367d",
       "source_strings": [
         {
@@ -116883,6 +117415,7 @@
     {
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "7802c05527491b3284266154715f4e2f6e0f55e2767b9df27b9ca42038e3d362",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -117700,6 +118233,22 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TSpriteFXSorting = (ssBackward, ssForward)",
+          "offset": 30695,
+          "size": 68,
+          "unit": "OSWSpriteFX",
+          "va": 8357908
+        },
+        {
+          "decl": "TOSWAtmosphereBlendingMode = (abmOneMinusDstColor, abmOneMinusSrcAlpha)",
+          "offset": 54455,
+          "size": 99,
+          "unit": "OSWAtmosphere",
+          "va": 8381668
+        }
+      ],
       "source_sha256": "eb603e200274d405c18bfb43f109ddb80df2868e51e4517278b1d78c774e3f9e",
       "source_strings": [
         {
@@ -118483,6 +119032,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "5c34ef9646fa87bf572fa6777885dcf6715863ca0279c6ef0cb441f52c51609d",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -119772,6 +120322,15 @@
           "fill": "code",
           "offset": 60436,
           "size": 3
+        }
+      ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TMarkStyle = (msUp, msDirection, msFaceCamera)",
+          "offset": 2295,
+          "size": 68,
+          "unit": "OSWTrail",
+          "va": 8395044
         }
       ],
       "source_sha256": "ceaebb6b7fcc1498ed66119f35dc4fa736cad2ff653fabbeb5fa842dce87bd86",
@@ -122647,6 +123206,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "afcf18fff73891a40a00b8ddeb9545d2f77fa786ec4a90e06e461b8230430015",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -123605,6 +124165,15 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXSoundInterface = (smiNone, smiFMOD, smiBASS, smiOpenAL)",
+          "offset": 9462,
+          "size": 76,
+          "unit": "XSound",
+          "va": 8598820
+        }
+      ],
       "source_sha256": "0886307a78258af39e4717e6340d7df4294d808320642fed44af57652de31635",
       "source_strings": [
         {
@@ -123697,6 +124266,7 @@
     {
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "cb0bf54ae3de3fc1329798795ae5a3f3ca96682bdce8b5c3115f2e377e77d226",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -124619,6 +125189,50 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXCollisionTransformMaskOption = (tmoScale, tmoRotate, tmoIntervalRotate)",
+          "offset": 34218,
+          "size": 101,
+          "unit": "XCollisionMask",
+          "va": 8689112
+        },
+        {
+          "decl": "TXCollisionLayerOption = (cloTerrain, cloWater, cloSky)",
+          "offset": 34366,
+          "size": 83,
+          "unit": "XCollisionMask",
+          "va": 8689260
+        },
+        {
+          "decl": "TXCollisionOption = (coTest, coWrite)",
+          "offset": 34486,
+          "size": 66,
+          "unit": "XCollisionMask",
+          "va": 8689380
+        },
+        {
+          "decl": "TXCollisionTestTypeOption = (cttoNone, cttoPriority, cttoClassificationUnit, cttoBaseNameUnit)",
+          "offset": 34586,
+          "size": 121,
+          "unit": "XCollisionMask",
+          "va": 8689480
+        },
+        {
+          "decl": "TXCollisionTestPriorityOption = (ctpoNever, ctpoAlways, ctpoLess, ctpoLequal, ctpoEqual, ctpoGequal, ctpoGreater, ctpoNotEqual)",
+          "offset": 34710,
+          "size": 150,
+          "unit": "XCollisionMask",
+          "va": 8689604
+        },
+        {
+          "decl": "TXCollisionTestUnitOption = (ctuoAlways, ctuoNever, ctuoAlwaysWithList, ctuoNeverWithList)",
+          "offset": 34862,
+          "size": 117,
+          "unit": "XCollisionMask",
+          "va": 8689756
+        }
+      ],
       "source_sha256": "a6a9a0d4e2a39831254748ce27bd9f1c42d018a29c0b2e1de66a73d52d3bce1f",
       "source_strings": [
         {
@@ -124838,6 +125452,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "fd0fa884188da7be11dc211506599de6efc851803a084526e96dd19a87af1029",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -126752,6 +127367,43 @@
           "size": 2
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXShaderType = (stNone, stSM20, stSM30)",
+          "offset": 27238,
+          "size": 65,
+          "unit": "XLightShader",
+          "va": 8747672
+        },
+        {
+          "decl": "TXShaderTarget = (stHF, stDef, stNon, stGrass, stDecal, stDecalCubeMap, stCustom)",
+          "offset": 27306,
+          "size": 103,
+          "unit": "XLightShader",
+          "va": 8747740
+        },
+        {
+          "decl": "TXShaderRegister = (srShadowColor, srEyePos, srCameraMVM, srFogMode, srShadowed, srVertexColor, srTexShadow, srNewTime, srTexGen, srShadowSize, srPostProc)",
+          "offset": 27410,
+          "size": 173,
+          "unit": "XLightShader",
+          "va": 8747844
+        },
+        {
+          "decl": "TXTriggerEventMode = (temCadencer)",
+          "offset": 59906,
+          "size": 58,
+          "unit": "XTrigger",
+          "va": 8780340
+        },
+        {
+          "decl": "TXTriggerEventType = (tetOneShot, tetContinuous, tetPeriodic)",
+          "offset": 59966,
+          "size": 83,
+          "unit": "XTrigger",
+          "va": 8780400
+        }
+      ],
       "source_sha256": "812c1c574a3da34c8296549c59087cb4b65272fe185ce35084cb85d12c0a6fe2",
       "source_strings": [
         {
@@ -126881,6 +127533,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "42c595bcc1b9cecc6677df6118ee9c2f0fb1c0e7e0a5d9564ddcc9da242560f8",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -128781,6 +129434,36 @@
           "size": 1
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TOSWHAlign = (halLeft, halRight, halMiddle, halRightWidth, halParentLeft, halParentRight, halParentMiddle, halParentRightWidth)",
+          "offset": 24258,
+          "size": 142,
+          "unit": "OSWGui",
+          "va": 8810228
+        },
+        {
+          "decl": "TOSWVAlign = (valTop, valBottom, valMiddle, valBottomHeight, valParentTop, valParentBottom, valParentMiddle, valParentBottomHeight)",
+          "offset": 24402,
+          "size": 146,
+          "unit": "OSWGui",
+          "va": 8810372
+        },
+        {
+          "decl": "TXAnimationControllerSwitchAnimation = (acsaDefault, acsaFirst, acsaRandom)",
+          "offset": 51186,
+          "size": 99,
+          "unit": "XAnimation",
+          "va": 8837156
+        },
+        {
+          "decl": "TXAnimationCycleItemAction = (actAnimation, actTrackPoint, actTrackPointPreset, actExecuteState)",
+          "offset": 51286,
+          "size": 119,
+          "unit": "XAnimation",
+          "va": 8837256
+        }
+      ],
       "source_sha256": "a3e44481747975fdca977a1a31e65bffc8fc1e3f1b3460611f9877d3713469d2",
       "source_strings": [
         {
@@ -128952,6 +129635,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "b8796b197ba40d1932884faa9206c03cd17f5ccfa81cd1c4b88b6b1e99c0f80e",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: invalid combination of opcode and operands",
@@ -130603,6 +131287,43 @@
           "size": 3
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TLineNodesAspect = (lnaInvisible, lnaAxes, lnaCube, lnaDodecahedron)",
+          "offset": 13098,
+          "size": 91,
+          "unit": "OSWObjects",
+          "va": 8864604
+        },
+        {
+          "decl": "TLineSplineMode = (lsmLines, lsmCubicSpline, lsmBezierSpline, lsmNURBSCurve, lsmSegments, lsmLoop)",
+          "offset": 13190,
+          "size": 119,
+          "unit": "OSWObjects",
+          "va": 8864696
+        },
+        {
+          "decl": "TLinesOption = (loUseNodeColorForLines, loColorLogicXor)",
+          "offset": 14634,
+          "size": 81,
+          "unit": "OSWObjects",
+          "va": 8866140
+        },
+        {
+          "decl": "TNormalSmoothing = (nsFlat, nsSmooth, nsNone)",
+          "offset": 15150,
+          "size": 69,
+          "unit": "OSWObjects",
+          "va": 8866656
+        },
+        {
+          "decl": "TCapType = (ctNone, ctCenter, ctFlat)",
+          "offset": 15674,
+          "size": 61,
+          "unit": "OSWObjects",
+          "va": 8867180
+        }
+      ],
       "source_sha256": "a5433a5a45e74c5a6c37bc684601ed2e61fb42d76239bc793a9498979d56983c",
       "source_strings": [
         {
@@ -130972,6 +131693,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "ca1ec66ad741079a0533039b0bf580d600173f8ff6aaae2b78e61c1e6f7a6b80",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -132686,6 +133408,106 @@
           "size": 1
         }
       ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TPFXSortAccuracy = (saLow, saOneTenth, saOneThird, saOneHalf, saHigh)",
+          "offset": 26854,
+          "size": 94,
+          "unit": "OSWParticleFX",
+          "va": 8943896
+        },
+        {
+          "decl": "TOSWSourcePFXVelocityMode = (svmAbsolute, svmRelative)",
+          "offset": 27530,
+          "size": 82,
+          "unit": "OSWParticleFX",
+          "va": 8944572
+        },
+        {
+          "decl": "TOSWSourcePFXPositionMode = (spmAbsoluteOffset, spmRelative)",
+          "offset": 27614,
+          "size": 88,
+          "unit": "OSWParticleFX",
+          "va": 8944656
+        },
+        {
+          "decl": "TOSWSourcePFXDispersionMode = (sdmFast, sdmIsotropic)",
+          "offset": 27702,
+          "size": 81,
+          "unit": "OSWParticleFX",
+          "va": 8944744
+        },
+        {
+          "decl": "TOSWSourcePFXProgressMode = (spmBurst, spmRingExp, spmIsoExp)",
+          "offset": 27786,
+          "size": 88,
+          "unit": "OSWParticleFX",
+          "va": 8944828
+        },
+        {
+          "decl": "TSpriteColorMode = (scmFade, scmInner, scmOuter, scmNone)",
+          "offset": 30094,
+          "size": 83,
+          "unit": "OSWParticleFX",
+          "va": 8947136
+        },
+        {
+          "decl": "TSpritesPerTexture = (sptOne, sptFour)",
+          "offset": 30178,
+          "size": 66,
+          "unit": "OSWParticleFX",
+          "va": 8947220
+        },
+        {
+          "decl": "TPolygonMode = (pmFill, pmLines, pmPoints)",
+          "offset": 56522,
+          "size": 64,
+          "unit": "OSWState",
+          "va": 8973564
+        },
+        {
+          "decl": "TGLMinFilter = (miNearest, miLinear, miNearestMipmapNearest, miLinearMipmapNearest, miNearestMipmapLinear, miLinearMipmapLinear)",
+          "offset": 60766,
+          "size": 146,
+          "unit": "OSWMisc",
+          "va": 8977808
+        },
+        {
+          "decl": "TGLMagFilter = (maNearest, maLinear)",
+          "offset": 60914,
+          "size": 58,
+          "unit": "OSWMisc",
+          "va": 8977956
+        },
+        {
+          "decl": "TMeshMode = (mmTriangleStrip, mmTriangleFan, mmTriangles, mmQuadStrip, mmQuads, mmPolygon)",
+          "offset": 60974,
+          "size": 108,
+          "unit": "OSWMisc",
+          "va": 8978016
+        },
+        {
+          "decl": "TVertexMode = (vmV, vmVN, vmVNC, vmVNCT, vmVNT, vmVT)",
+          "offset": 61082,
+          "size": 71,
+          "unit": "OSWMisc",
+          "va": 8978124
+        },
+        {
+          "decl": "TOSWObjectsSorting = (osInherited, osNone, osRenderFarthestFirst, osRenderBlendedLast, osRenderNearestFirst)",
+          "offset": 61362,
+          "size": 127,
+          "unit": "OSWMisc",
+          "va": 8978404
+        },
+        {
+          "decl": "TOSWVisibilityCulling = (vcInherited, vcNone, vcObjectBased, vcHierarchical)",
+          "offset": 61490,
+          "size": 96,
+          "unit": "OSWMisc",
+          "va": 8978532
+        }
+      ],
       "source_sha256": "2bbabef002733019672b4b70cb28f3473e7869b95973e7d9d871b155931a6458",
       "source_strings": [
         {
@@ -132815,6 +133637,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "8a1cd9c309796a358d92a5a4e623b7f68a68772ab10fd417cba309c1ab0113af",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM rejects encoding: symbol `xword' not defined",
@@ -135169,6 +135992,15 @@
           "fill": "code",
           "offset": 65479,
           "size": 3
+        }
+      ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TOSWTextLayout = (tlTop, tlCenter, tlBottom)",
+          "offset": 302,
+          "size": 74,
+          "unit": "OSWCrossPlatform",
+          "va": 8982880
         }
       ],
       "source_sha256": "779b42b160ccb386b31bc040976c93ca505f574f5bc19fd03325f4c66915ed0b",
@@ -141882,6 +142714,7 @@
       "alignment_fill2_proof": "linker-alignment-fill-2-20261125",
       "alignment_fill_proof": "linker-alignment-fill-20261125",
       "baseline_sha256": "0b87f372bac6da41a7d36fa494213ba719b8f4caed06563a0b1968a3c340ec80",
+      "enum_typeinfo_proof": "enum-typeinfo-20261125",
       "fallbacks": [
         {
           "reason": "NASM selects another encoding; original bytes retained explicitly",
@@ -144026,6 +144859,15 @@
           "fill": "code",
           "offset": 65485,
           "size": 3
+        }
+      ],
+      "source_enum_typeinfo": [
+        {
+          "decl": "TXVideoPlayerState = (vpsStop, vpsPause, vpsPlay)",
+          "offset": 1832,
+          "size": 75,
+          "unit": "XVideoPlayer",
+          "va": 9246556
         }
       ],
       "source_sha256": "bb564a7a8ef80c536fe122f0ce5812d559e670646e17776347e7ae804a77e371",
