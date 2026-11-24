@@ -91,8 +91,16 @@ class TryLifter(Lifter):
                        and txt[n + 2].startswith('push 0x')), None)
         if try_at is None:
             raise Fail('no try')
-        fin_at = next((n for n in range(try_at + 5, len(ins) - 5) if txt[n:n + 5] == ['xor eax, eax', 'pop edx', 'pop ecx', 'pop ecx', 'mov dword ptr fs:[eax], edx']
-                       and txt[n + 5].startswith('push 0x')), None)
+        cands_ = [n for n in range(try_at + 5, len(ins) - 5) if txt[n:n + 5] == ['xor eax, eax', 'pop edx', 'pop ecx', 'pop ecx', 'mov dword ptr fs:[eax], edx']
+                  and txt[n + 5].startswith('push 0x')]
+        fin_at = cands_[0] if cands_ else None
+        if TRYFIN2 and len(cands_) > 1:
+            # nested tries: the outer finally is the one whose handler stub this try registered
+            h_ = N(txt[try_at + 2].split()[1])
+            for n_ in cands_:
+                r_ = next((q for q in range(n_ + 6, len(ins)) if txt[q] == 'ret'), None)
+                if r_ is not None and r_ + 1 < len(ins) and ins[r_ + 1][0] == h_:
+                    fin_at = n_; break
         if fin_at is None:
             raise Fail('no finally')
         ret_at = next(n for n in range(fin_at + 6, len(ins)) if txt[n] == 'ret')
@@ -369,6 +377,7 @@ SPSTR = os.environ.get('SPSTR', '1') == '1'
 TRYTAIL = os.environ.get('TRYTAIL', '1') == '1'
 TRYRES = os.environ.get('TRYRES', '1') == '1'
 TRYCONT = os.environ.get('TRYCONT', '1') == '1'
+TRYFIN2 = os.environ.get('TRYFIN2', '1') == '1'
 _STARTS = None
 
 

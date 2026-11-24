@@ -554,6 +554,29 @@ class Lifter(fpu.FPU):
             raise Fail('try except end')
         return lv, hi, done, done + 1
 
+    def try_finally_at(self, i, stop):
+        """An inner try BODY finally FIN end: `xor eax,eax; push ebp; push H; push fs:[eax];
+        mov fs:[eax],esp; BODY; xor eax,eax; pop edx; pop ecx; pop ecx; mov fs:[eax],edx; push AFTER;
+        FIN: ...; ret; H: jmp @HandleFinally; jmp FIN; AFTER:`. Returns (FIN, ret index, AFTER index)."""
+        ins = self.ins
+        t = lambda k: f'{ins[k][1]} {ins[k][2]}'.strip() if k < len(ins) else ''
+        if t(i) != 'xor eax, eax' or t(i + 1) != 'push ebp' or not re.fullmatch(r'push 0x[0-9a-f]+', t(i + 2))                 or t(i + 3) != 'push dword ptr fs:[eax]' or t(i + 4) != 'mov dword ptr fs:[eax], esp':
+            return None
+        h = N(t(i + 2).split()[1])
+        hi = next((q for q in range(i + 5, min(len(ins), stop + 3)) if ins[q][0] == h), None)
+        if hi is None or t(hi) != 'jmp 0x404d1c' or not t(hi + 1).startswith('jmp 0x') or t(hi - 1) != 'ret':
+            return None
+        fin = N(t(hi + 1).split()[1])
+        fi = next((q for q in range(i + 5, hi) if ins[q][0] == fin), None)
+        if fi is None or fi < 6 or [t(q) for q in range(fi - 6, fi - 1)] != ['xor eax, eax', 'pop edx', 'pop ecx', 'pop ecx', 'mov dword ptr fs:[eax], edx']:
+            return None
+        if not re.fullmatch(r'push 0x[0-9a-f]+', t(fi - 1)):
+            return None
+        after = N(t(fi - 1).split()[1])
+        if hi + 2 >= len(ins) or ins[hi + 2][0] != after or hi + 2 > stop:
+            raise Fail('inner finally continuation')
+        return fi, hi - 1, hi + 2
+
     def seg_end(self, q, stop):
         """End of the straight-line code at q that only loads registers or calls: the operands of
         the next test in a short-circuit chain."""
@@ -693,6 +716,23 @@ class Lifter(fpu.FPU):
                 regs = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp') and r not in (creg, ireg)}
                 loaded = set()
                 i = nxt
+                continue
+            tf = self.try_finally_at(i, stop) if TRYFIN else None
+            if tf:
+                fin_from, fin_to, after_at = tf
+                saved_regs = {r: regs[r] for r in ('ebx', 'esi', 'edi') if r in regs}
+                outer_ends = getattr(self, '_ends', frozenset()); self._ends = frozenset()
+                tbody, r1 = self.block(i + 5, fin_from - 6, dict(regs), set())
+                fbody, r2 = self.block(fin_from, fin_to, dict(saved_regs), set())
+                self._ends = outer_ends
+                for r in saved_regs:
+                    if r1.get(r) is not saved_regs[r] or r2.get(r) is not saved_regs[r]:
+                        raise Fail('callee-saved changed in try')
+                if not fbody:
+                    raise Fail('empty finally')
+                out.append(('try', tbody, fbody))
+                regs = dict(saved_regs); loaded = set(); pushes = []
+                i = after_at
                 continue
             te = self.try_except_at(i, stop) if TRYEXC else None
             if te:
@@ -1291,6 +1331,7 @@ BYTERES2 = __import__('os').environ.get('BYTERES2', '1') == '1'
 LSTRLEN = __import__('os').environ.get('LSTRLEN', '1') == '1'
 RECADDR = __import__('os').environ.get('RECADDR', '1') == '1'
 FORINL = __import__('os').environ.get('FORINL', '1') == '1'
+TRYFIN = __import__('os').environ.get('TRYFIN', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
