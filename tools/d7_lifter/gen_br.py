@@ -700,8 +700,13 @@ class Lifter(fpu.FPU):
                         continue
                     if r32 in ('ebx', 'esi', 'edi', 'ebp') and (v.k in ('field', 'glob', 'ret') or copy_):
                         self.consume(v)
+                        inbr = BRLOC and getattr(self, '_brlive', None) and r32 in self._brlive[-1] and r32 != 'ebp'
                         if REUSE and r32 in getattr(self, 'reglocals', {}):
                             loc = self.reglocals[r32]; loc.reused = True
+                        elif inbr:
+                            # assigned inside a branch while live before it: a branch local (merged after the if)
+                            loc = E('local', f'L{len(self.locals)}'); self.locals.append(loc); loc.brloc = True
+                            self.__dict__.setdefault('reglocals', {})[r32] = loc
                         else:
                             loc = E('local', f'L{len(self.locals)}'); self.locals.append(loc); loc.alias = v
                             self.__dict__.setdefault('reglocals', {})[r32] = loc
