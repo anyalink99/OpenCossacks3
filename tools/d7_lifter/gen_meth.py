@@ -50,6 +50,7 @@ ISOP = __import__('os').environ.get('ISOP', '1') == '1'
 STORETYPE = __import__('os').environ.get('STORETYPE', '1') == '1'
 BYTEBOOL = __import__('os').environ.get('BYTEBOOL', '1') == '1'
 DBLFIELD = __import__('os').environ.get('DBLFIELD', '1') == '1'
+ASSIGNED = __import__('os').environ.get('ASSIGNED', '0') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -786,6 +787,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             _, l, op, r, uns = c
             tl, tr = rtype(l), rtype(r)
             if r.k == 'imm' and r.a[0] == 0 and classy(tl) and op in ('=', '<>'):
+                if ASSIGNED and l.k == 'field':
+                    return f'Assigned({ex(l)})' if op == '<>' else f'not Assigned({ex(l)})'
                 return f'{ex(l)} {op} nil'
             if classy(tl) and classy(tr) and op in ('=', '<>') and l.k != 'self' and r.k != 'self' and unify(l, r):
                 return f'{ex(r)} {MIRROR[op]} {ex(l)}'
