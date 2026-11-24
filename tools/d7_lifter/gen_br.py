@@ -325,6 +325,30 @@ class Lifter(fpu.FPU):
                 self.consume(v)
                 ivar = E('local', f'I{len(self.locals)}'); self.locals.append(ivar); ivar.loopvar = True; ivar.downto = True
                 return ivar, E('bin', '-', v, E('imm', 1)), body_from, j, j + 3, r_, r_
+        if MEMLOOP:
+            # the count in a frame slot (registers short, e.g. inside a try): [dec R] test R,R; jl SKIP;
+            # inc R; mov [ebp - N], R; xor I,I; LOOP: body; inc I; dec dword ptr [ebp - N]; jne LOOP
+            q = k
+            mm = re.fullmatch(r'dec (e[a-d]x|ebx|esi|edi)', t(q))
+            if mm:
+                q += 1
+            mt = re.fullmatch(r'test (e[a-d]x|ebx|esi|edi), (e[a-d]x|ebx|esi|edi)', t(q))
+            if mt and mt[1] == mt[2] and (not mm or mm[1] == mt[1]) and t(q + 1).startswith('jl ') and t(q + 2) == f'inc {mt[1]}':
+                ms = re.fullmatch(r'mov dword ptr \[ebp - (0x[0-9a-f]+|\d+)\], ' + mt[1], t(q + 3))
+                mx = re.fullmatch(r'xor (ebx|esi|edi), (ebx|esi|edi)', t(q + 4))
+                if ms and mx and mx[1] == mx[2]:
+                    slot, ireg = ms[1], mx[1]
+                    body_from = q + 5; loop_addr = ins[body_from][0]
+                    j = next((p for p in range(body_from, stop) if t(p) == f'inc {ireg}'
+                              and re.fullmatch(r'dec dword ptr \[ebp - ' + slot + r'\]', t(p + 1)) and t(p + 2) == f'jne {hex(loop_addr)}'), None)
+                    if j is not None and (ins[j + 3][0] if j + 3 < len(ins) else self.end) == N(t(q + 1).split()[1]):
+                        v = regs.get(mt[1])
+                        if v is None:
+                            raise Fail('loop bound')
+                        self.consume(v)
+                        hi = E('bin', '-', v, E('imm', 1)) if mm else v
+                        ivar = E('local', f'I{len(self.locals)}'); self.locals.append(ivar); ivar.loopvar = True
+                        return ivar, hi, body_from, j, j + 3, None, ireg
         m = re.fullmatch(r'dec (ebx|esi|edi)', t(k))
         dec = bool(m)
         if dec:
@@ -1048,6 +1072,7 @@ PUSHINT = os.environ.get('PUSHINT', '1') == '1'
 VARSTR = os.environ.get('VARSTR', '1') == '1'
 BRMERGE = os.environ.get('BRMERGE', '1') == '1'
 ESPADDR = os.environ.get('ESPADDR', '1') == '1'
+MEMLOOP = os.environ.get('MEMLOOP', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
