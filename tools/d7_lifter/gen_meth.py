@@ -62,6 +62,7 @@ ADDRSIZE = __import__('os').environ.get('ADDRSIZE', '1') == '1'
 NOPAD = __import__('os').environ.get('NOPAD', '1') == '1'
 RECGLOB = __import__('os').environ.get('RECGLOB', '1') == '1'
 BYTESET = __import__('os').environ.get('BYTESET', '1') == '1'
+ASOP = __import__('os').environ.get('ASOP', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -678,6 +679,17 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             if not as_value:
                 raise Fail('Length as statement')
             return f'Length({expr(args[0])})'
+        if ASOP and c.get('target') == 0x404730 and c['kind'] == 'static' and c['obj'] is not None and c['obj'].k != 'cls'                 and len(args) == 1 and args[0].k == 'cls' and as_value:
+            # `X as T` (System.@AsClass), T bound to the native class like `is`; the result is read
+            # through its own view (a cast without code)
+            obj = c['obj']; obj.used_as_obj = True
+            base = cls_of(obj)['name']
+            cn = f'TC{H(args[0].a[0])}'
+            if isclasses.setdefault(cn, base) != base:
+                raise Fail('as against two views')
+            r_ = c.get('ret_e')
+            rt_ = typ_of(r_) if r_ is not None else 'TObject'
+            return f'{rt_}({expr(obj)} as {cn})' if classy(rt_) else f'TObject({expr(obj)} as {cn})'
         argtxt = ', '.join(expr(a) if a.k != 'self' else 'Self' for a in args)
         sig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(args)) + ')' if args else ''
         if c['kind'] in ('stdcall', 'plain0') and usig(c['target'], c['kind'], False):
