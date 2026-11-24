@@ -51,7 +51,7 @@ def main():
     if command == 'mixed':
         if args[:1] == ['build']:
             sys.path.insert(0,str(ROOT/'experiments/fixed-map-bindings-127'))
-            from combined_source_install import mixed_main as build_mixed
+            from zlib104_source_install import mixed_main as build_mixed
             return build_mixed(args, legacy_without_owner=True)
         from fixed_image_3ds_material import main as mixed
         return mixed(args)
