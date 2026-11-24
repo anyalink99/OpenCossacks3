@@ -165,6 +165,11 @@ def warm(head, cache, workers, fast=False, build=True):
             script = 'checkpoint-speed-2-20261124/build_speed.py' if fast else 'recovery-iteration-126/profile_baseline.py'
             run([sys.executable, 'decomp/experiments/' + script, '--cache', str(Path(cache).resolve()),
                  '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
+        # fill the content-keyed NASM cache that the transition test reads (round 2 runner)
+        speed = tree / 'decomp/experiments/checkpoint-speed-2-20261124/test_speed.py'
+        if speed.is_file():
+            run([sys.executable, str(speed.relative_to(tree)),
+                 'decomp/experiments/combined-publication-20261122/test_transition.py'], 'test-assembly.log')
         # fill the commit-keyed map snapshot cache that the checkpoint's map build reads
         run([sys.executable, 'decomp/experiments/checkpoint-speed-20261124/map_speed.py', str(work / 'map')], 'map.log')
         physical = work / 'physical'
