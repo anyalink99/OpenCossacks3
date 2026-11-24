@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Из Variants.pas установлены _VarToDouble и VarCopyNoIndDeep. Прирост составил 936 уникальных байт, включая 168 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-double-deepcopy-20261124/README.md).
+
 24 ноября 2026. Из Variants.pas установлены VarCopyByRef и _OleVarFromLStr. Прирост составил 548 уникальных байт, включая 96 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-byref-ole-copy-20261124/README.md).
 
 24 ноября 2026. Из Variants.pas установлены VarCompareAny, VarCompareRare и рекурсивный диспетчер VarCompare. Прирост составил 1 368 уникальных байт, включая 59 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-comparison-20261124/README.md).

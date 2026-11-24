@@ -613,6 +613,7 @@
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json": "decomp/experiments/stock-variant-name-lookup-20261124/verify.py",
     "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json": "decomp/experiments/stock-variants-byref-ole-copy-20261124/verify.py",
     "decomp/experiments/stock-variants-comparison-20261124/proof.json": "decomp/experiments/stock-variants-comparison-20261124/verify.py",
+    "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json": "decomp/experiments/stock-variants-double-deepcopy-20261124/verify.py",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json": "decomp/experiments/stock-vcl-address-witnesses-20261124/verify.py",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json": "decomp/experiments/stock-vcl-hide-rectangle-20261124/verify.py",
     "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json": "decomp/experiments/stock-vcl-stream-window-graphics-20261124/verify.py",
@@ -1533,6 +1534,7 @@
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json",
     "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json",
     "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+    "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
     "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
@@ -7832,6 +7834,25 @@
     {
       "indexed_ranges": [
         [
+          4300704,
+          4300755
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json",
+        "recovered/project.json:set1086"
+      ],
+      "ranges": [
+        [
+          4300704,
+          4300755
+        ]
+      ],
+      "va": 4300704
+    },
+    {
+      "indexed_ranges": [
+        [
           4300756,
           4300809
         ],
@@ -8546,6 +8567,33 @@
         ]
       ],
       "va": 4308372
+    },
+    {
+      "indexed_ranges": [
+        [
+          4308448,
+          4308476
+        ],
+        [
+          4308560,
+          4308953
+        ],
+        [
+          4309037,
+          4309333
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json",
+        "recovered/project.json:set1086"
+      ],
+      "ranges": [
+        [
+          4308448,
+          4309333
+        ]
+      ],
+      "va": 4308448
     },
     {
       "indexed_ranges": [
@@ -338807,11 +338855,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.31987303061665,
-    "full_proved_bytes": 1799312,
-    "indexed_bytes": 1538189,
-    "outside_index_bytes": 261123,
-    "unique_bodies": 18377,
-    "unique_indexed_bodies": 15734
+    "byte_percentage": 51.34549645042235,
+    "full_proved_bytes": 1800248,
+    "indexed_bytes": 1538957,
+    "outside_index_bytes": 261291,
+    "unique_bodies": 18379,
+    "unique_indexed_bodies": 15736
   }
 }
