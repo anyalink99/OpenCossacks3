@@ -55,6 +55,7 @@ VARINT = __import__('os').environ.get('VARINT', '1') == '1'
 LSTRFIELD = __import__('os').environ.get('LSTRFIELD', '1') == '1'
 SINGLEWIN = __import__('os').environ.get('SINGLEWIN', '1') == '1'
 BOOLWIN = __import__('os').environ.get('BOOLWIN', '1') == '1'
+EMPTYTHEN = __import__('os').environ.get('EMPTYTHEN', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -1096,6 +1097,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 cond = ' and '.join((f'({cond_text(c, expr)})' if len(st[1]) > 1 else cond_text(c, expr)) for c in st[1])
                 th = render(st[2], cond_text)
                 el = render(st[3], cond_text) if st[3] is not None else None
+                if not th and el and EMPTYTHEN and len(st[1]) == 1:
+                    # nothing to do when the condition holds: the else arm under the inverted condition
+                    lines.append(f'if {cond_text(invc(st[1][0]), expr)} then begin' + chr(10) + chr(10).join(el) + chr(10) + 'end;')
+                    continue
                 if not th:
                     raise Fail('empty then')
                 txt = f'if {cond} then begin' + chr(10) + chr(10).join(th) + chr(10) + 'end'
