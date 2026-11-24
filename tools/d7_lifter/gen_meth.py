@@ -535,6 +535,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return 'TObject' if classy(dt_) else ('Integer' if dt_ in ('Integer', 'Pointer') else dt_)
         if a.k in ('self',) or a.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == a.key() for cc in calls):
             return 'TObject'
+        if PATHOBJ and a.k == 'local' and (isobj(a) or (srcs.get(a.a[0]) is not None and objish(srcs[a.a[0]]))):
+            return 'TObject'  # a local declared as an object (its source is one)
         if STORETYPE and a.k == 'local' and getattr(a, 'alias', None) is not None and a.alias.k == 'ret'                 and calls[a.alias.a[0]]['obj'] is not None and calls[a.alias.a[0]]['obj'].k == 'cls':
             return 'TObject'  # a local holding a constructed object
         return 'Integer'
