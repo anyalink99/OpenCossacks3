@@ -377,7 +377,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return ukey(e.alias)
         if UNIFY and e.k == 'ret' and calls[e.a[0]].get('kind') in ('static', 'plain0', 'stdcall'):
             c = calls[e.a[0]]
-            return ('rett', c['target'], c['kind'], ukey(c['obj']) if c.get('obj') is not None else None)
+            return ('rett', c['target'], c['kind'])  # one routine, one result type, whatever the receiver
         if UNIFY and e.k == 'field':
             return ('field', ukey(e.a[0]), e.a[1])
         return e.key()
