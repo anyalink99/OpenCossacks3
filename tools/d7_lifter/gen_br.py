@@ -671,6 +671,12 @@ class Lifter(fpu.FPU):
             lp = self.loop_at(i, stop, regs)
             if lp:
                 ivar, hi, body_from, tail_at, nxt, creg, ireg = lp
+                if (FORINL and getattr(ivar, 'downto', False) and hi.k == 'bin' and hi.a[1].k == 'local'
+                        and getattr(hi.a[1], 'alias', None) is not None and out and out[-1][0] == 'store_local' and out[-1][1] is hi.a[1]
+                        and creg == ireg):
+                    # `L := Count; for I := L - 1 downto 0`: the bound register becomes the index, so the
+                    # source had no local (`for I := Obj.Count - 1 downto 0`)
+                    out.pop(); hi = E('bin', '-', hi.a[1].alias, hi.a[2])
                 inner = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp') and r not in (creg, ireg)}
                 if ireg is not None:
                     inner[ireg] = ivar
@@ -1284,6 +1290,7 @@ KEEPPUSH = __import__('os').environ.get('KEEPPUSH', '1') == '1'
 BYTERES2 = __import__('os').environ.get('BYTERES2', '1') == '1'
 LSTRLEN = __import__('os').environ.get('LSTRLEN', '1') == '1'
 RECADDR = __import__('os').environ.get('RECADDR', '1') == '1'
+FORINL = __import__('os').environ.get('FORINL', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
