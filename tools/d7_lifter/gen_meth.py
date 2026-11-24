@@ -940,6 +940,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                             fc[st[1].a[1]] = (nm_, 'AnsiString')
                         elif (isobj(v) or (v.k == 'ret' and calls[v.a[0]]['obj'] is not None and calls[v.a[0]]['obj'].k == 'cls')) and not t_.startswith(('TW', 'TV', 'TD')):
                             fc[st[1].a[1]] = (nm_, typ_of(v))
+                        elif t_ == 'Integer' and v.k == 'procaddr':
+                            fc[st[1].a[1]] = (nm_, 'Pointer')  # the code half of a method pointer assigned field by field
                         elif STORETYPE and t_ == 'Integer' and getattr(v, 'single', False) and not getattr(v, 'double', False):
                             fc[st[1].a[1]] = (nm_, 'Single')  # a Single stored into the field types it
                         elif STORETYPE and t_ == 'Byte' and getattr(v, 'boolean', False):
