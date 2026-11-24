@@ -23,3 +23,16 @@ build wrapper.
 - **`--warm-only`**, used by `tools/d7_lifter/finalize.sh` with `WARM=1`, to warm the cache in the
   background right after a round is committed.
 - The runner's own directory is no longer reviewed against itself.
+
+## Measured
+
+The first checkpoint through this runner (`3967de0a`, run without the prepare step) took 6m10s:
+- build 211 s inside the checkpoint, down from 247 s;
+- tooling tests 265 s (215–230 s in earlier runs), now ending 50 s after the build;
+- ledger at 301 s, since it waits for the tests;
+- map 21 s, because the HEAD snapshot was not prepared.
+
+The critical path is now the tooling tests: three suites of about 65 s each, mostly Git clone
+fixtures. The parallel test lanes measured slower when the build was 247 s. With a cheaper build
+they may pay off, which is the next measurement.
+
