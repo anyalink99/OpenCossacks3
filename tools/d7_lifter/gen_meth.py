@@ -61,6 +61,7 @@ OBJRES = __import__('os').environ.get('OBJRES', '1') == '1'
 ADDRSIZE = __import__('os').environ.get('ADDRSIZE', '1') == '1'
 NOPAD = __import__('os').environ.get('NOPAD', '1') == '1'
 RECGLOB = __import__('os').environ.get('RECGLOB', '1') == '1'
+BYTESET = __import__('os').environ.get('BYTESET', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -534,6 +535,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             sparams[e.a[0]] = e
             return f'S{e.a[0]}'
         if e.k == 'bin':
+            if BYTESET and e.a[0] in ('or', 'and') and e.a[2].k == 'tconst' and e.a[2].a[1] == 1:
+                # a set union/intersection with a typed set constant (FOptions + [..]): loads the left operand first
+                plain['type TS8 = set of 0..7;'] = 1
+                return f"Byte(TS8({expr(e.a[1])}) {'+' if e.a[0] == 'or' else '*'} TS8({expr(e.a[2])}))"
             if OBJPLUS and e.a[0] in ('+', '-') and e.a[2].k == 'imm' and (isobj(e.a[1]) or e.a[1].k == 'self'):
                 return f'(Integer({expr(e.a[1])}) {e.a[0]} {expr(e.a[2])})'  # an address inside the object
             return f'({expr(e.a[1])} {e.a[0]} {expr(e.a[2])})'
