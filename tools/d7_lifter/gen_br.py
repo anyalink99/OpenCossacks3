@@ -144,6 +144,38 @@ class Lifter(fpu.FPU):
         w = 4 * k
         return E('field', dbase, do, w), E('field', sbase, so, w), i + 2 * k
 
+    def movsd_copy(self, i, stop, regs):
+        """A record copied with movsd: [push esi ; push edi ;] lea esi, [S + a] ; lea edi, [D + b] ;
+        movsd * k [; pop edi ; pop esi] -- one record assignment D.Fb := S.Fa of 4k bytes (2 <= k <= 8)."""
+        ins = self.ins
+        t = lambda k: f'{ins[k][1]} {ins[k][2]}'.strip() if k < len(ins) else ''
+        q = i
+        wrapped = t(q) == 'push esi' and t(q + 1) == 'push edi'
+        if wrapped:
+            q += 2
+        ms = re.fullmatch(r'lea esi, \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', t(q))
+        md = re.fullmatch(r'lea edi, \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', t(q + 1))
+        if not ms or not md:
+            return None
+        k = 0
+        while q + 2 + k < stop and t(q + 2 + k) == 'movsd dword ptr es:[edi], dword ptr [esi]':
+            k += 1
+        if not 2 <= k <= 8:
+            return None
+        end = q + 2 + k
+        if wrapped:
+            if t(end) != 'pop edi' or t(end + 1) != 'pop esi':
+                return None
+            end += 2
+        if ms[1] in ('esi', 'edi') or md[1] in ('esi', 'edi') and not wrapped:
+            pass
+        sb, db = regs.get(ms[1]), regs.get(md[1])
+        if sb is None or db is None or ms[1] in ('esp',) or md[1] in ('esp',):
+            return None
+        sb.used_as_obj = True; db.used_as_obj = True
+        w = 4 * k
+        return E('field', db, N(md[2]) if md[2] else 0, w), E('field', sb, N(ms[2]) if ms[2] else 0, w), end
+
     def consume(self, v):
         if v.k == 'ret' and v.a[0] in self.pending:
             self.pending.remove(v.a[0])
@@ -567,6 +599,8 @@ class Lifter(fpu.FPU):
             addr, mn, ops = ins[i]
             self._pushes = pushes
             rc = self.record_copy(i, stop, regs) if RECCOPY else None
+            if not rc and MOVSD:
+                rc = self.movsd_copy(i, stop, regs)
             if rc:
                 dst_e, src_e, i = rc
                 self.consume(src_e)
@@ -1184,6 +1218,7 @@ ESPADDR = os.environ.get('ESPADDR', '1') == '1'
 MEMLOOP = os.environ.get('MEMLOOP', '1') == '1'
 MPTR = os.environ.get('MPTR', '1') == '1'
 CASE = os.environ.get('CASE', '1') == '1'
+MOVSD = os.environ.get('MOVSD', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
