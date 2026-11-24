@@ -12,7 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[1]
 from accepted import accepted_vas, taken_ranges
 PROBE_PY = os.environ.get('PROBE_PY', str(ROOT / '.local/recovery-venv/Scripts/python.exe'))
-PREFIX = {'gen_dtor.py': 'dtor', 'gen_frame.py': 'frame', 'gen_br.py': 'br', 'gen_try.py': 'try', 'gen_meth.py': 'meth', 'gen_ctor2.py': 'ctor'}
+PREFIX = {'gen_fin.py': 'fin', 'gen_dtor.py': 'dtor', 'gen_frame.py': 'frame', 'gen_br.py': 'br', 'gen_try.py': 'try', 'gen_meth.py': 'meth', 'gen_ctor2.py': 'ctor'}
 
 
 def main():
