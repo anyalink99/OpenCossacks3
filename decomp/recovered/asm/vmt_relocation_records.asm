@@ -1,5 +1,8 @@
 ; PE IMAGE_REL_BASED_HIGHLOW for Delphi 32-bit virtual method pointer slots.
 bits 32
+%macro opaque 3
+    incbin "../opaque.bin", %2, %3
+%endmacro
 %macro vmt_slots 3
   %assign slot %2
   %rep %3
@@ -7,2012 +10,2012 @@ bits 32
     %assign slot slot + 1
   %endrep
 %endmacro
-  incbin "../opaque.bin", 5244928, 6606
+opaque 0x0, 0x500800, 0x19ce
   vmt_slots 0x418cbc, 0, 15 ; TCustomVariantType
-  incbin "../opaque.bin", 5251564, 2820
+opaque 0x19ec, 0x5021ec, 0xb04
   vmt_slots 0x4223a0, 0, 4 ; TList
-  incbin "../opaque.bin", 5254392, 76
+opaque 0x24f8, 0x502cf8, 0x4c
   vmt_slots 0x4224d0, 0, 3 ; TPersistent
-  incbin "../opaque.bin", 5254474, 46
+opaque 0x254a, 0x502d4a, 0x2e
   vmt_slots 0x4225c0, 0, 4 ; TInterfacedPersistent
-  incbin "../opaque.bin", 5254528, 34
+opaque 0x2580, 0x502d80, 0x22
   vmt_slots 0x422674, 0, 8 ; TCollectionItem
-  incbin "../opaque.bin", 5254578, 38
+opaque 0x25b2, 0x502db2, 0x26
   vmt_slots 0x42272c, 0, 10 ; TCollection
-  incbin "../opaque.bin", 5254636, 42
+opaque 0x25ec, 0x502dec, 0x2a
   vmt_slots 0x422800, 0, 10 ; TOwnedCollection
-  incbin "../opaque.bin", 5254698, 38
+opaque 0x262a, 0x502e2a, 0x26
   vmt_slots 0x4228f4, 0, 32 ; TStrings
-  incbin "../opaque.bin", 5254800, 36
+opaque 0x2690, 0x502e90, 0x24
   vmt_slots 0x422a24, 0, 38 ; TStringList
-  incbin "../opaque.bin", 5254912, 28
+opaque 0x2700, 0x502f00, 0x1c
   vmt_slots 0x422b3c, 0, 7 ; TStream
-  incbin "../opaque.bin", 5254954, 28
+opaque 0x272a, 0x502f2a, 0x1c
   vmt_slots 0x422be0, 0, 7 ; THandleStream
-  incbin "../opaque.bin", 5254996, 22
+opaque 0x2754, 0x502f54, 0x16
   vmt_slots 0x422c58, 0, 7 ; TFileStream
-  incbin "../opaque.bin", 5255032, 22
+opaque 0x2778, 0x502f78, 0x16
   vmt_slots 0x422ccc, 0, 7 ; TCustomMemoryStream
-  incbin "../opaque.bin", 5255068, 22
+opaque 0x279c, 0x502f9c, 0x16
   vmt_slots 0x422d48, 0, 8 ; TMemoryStream
-  incbin "../opaque.bin", 5255106, 24
+opaque 0x27c2, 0x502fc2, 0x18
   vmt_slots 0x422dc4, 0, 7 ; TStringStream
-  incbin "../opaque.bin", 5255144, 24
+opaque 0x27e8, 0x502fe8, 0x18
   vmt_slots 0x422e4c, 0, 7 ; TResourceStream
-  incbin "../opaque.bin", 5255182, 54
+opaque 0x280e, 0x50300e, 0x36
   vmt_slots 0x422fd8, 0, 10 ; TStreamAdapter
-  incbin "../opaque.bin", 5255256, 8
+opaque 0x2858, 0x503058, 0x8
   vmt_slots 0x422fd8, 10, 1 ; TStreamAdapter
-  incbin "../opaque.bin", 5255266, 44
+opaque 0x2862, 0x503062, 0x2c
   vmt_slots 0x4230bc, 0, 4 ; TFiler
-  incbin "../opaque.bin", 5255318, 24
+opaque 0x2896, 0x503096, 0x18
   vmt_slots 0x423120, 0, 10 ; TReader
-  incbin "../opaque.bin", 5255362, 26
+opaque 0x28c2, 0x5030c2, 0x1a
   vmt_slots 0x4231b0, 0, 5 ; TWriter
-  incbin "../opaque.bin", 5255398, 46
+opaque 0x28e6, 0x5030e6, 0x2e
   vmt_slots 0x423280, 0, 2 ; TThread
-  incbin "../opaque.bin", 5255448, 60
+opaque 0x2918, 0x503118, 0x3c
   vmt_slots 0x4233f4, 0, 12 ; TComponent
-  incbin "../opaque.bin", 5255532, 66
+opaque 0x296c, 0x50316c, 0x42
   vmt_slots 0x423554, 0, 8 ; TBasicActionLink
-  incbin "../opaque.bin", 5255614, 26
+opaque 0x29be, 0x5031be, 0x1a
   vmt_slots 0x4235d4, 0, 18 ; TBasicAction
-  incbin "../opaque.bin", 5255676, 776
+opaque 0x29fc, 0x5031fc, 0x308
   vmt_slots 0x4289b4, 0, 1 ; TPropFixup
-  incbin "../opaque.bin", 5256454, 26
+opaque 0x2d06, 0x503506, 0x1a
   vmt_slots 0x428a2c, 0, 1 ; TPropIntfFixup
-  incbin "../opaque.bin", 5256482, 1414
+opaque 0x2d22, 0x503522, 0x586
   vmt_slots 0x42fe58, 0, 3 ; TGraphicsObject
-  incbin "../opaque.bin", 5257902, 40
+opaque 0x32ae, 0x503aae, 0x28
   vmt_slots 0x42ff2c, 0, 3 ; TFont
-  incbin "../opaque.bin", 5257948, 82
+opaque 0x32dc, 0x503adc, 0x52
   vmt_slots 0x4300a8, 0, 3 ; TPen
-  incbin "../opaque.bin", 5258036, 52
+opaque 0x3334, 0x503b34, 0x34
   vmt_slots 0x4301a8, 0, 3 ; TBrush
-  incbin "../opaque.bin", 5258094, 42
+opaque 0x336e, 0x503b6e, 0x2a
   vmt_slots 0x43026c, 0, 6 ; TCanvas
-  incbin "../opaque.bin", 5258148, 76
+opaque 0x33a4, 0x503ba4, 0x4c
   vmt_slots 0x4304c8, 0, 25 ; TGraphic
-  incbin "../opaque.bin", 5258274, 50
+opaque 0x3422, 0x503c22, 0x32
   vmt_slots 0x43061c, 0, 4 ; TPicture
-  incbin "../opaque.bin", 5258332, 34
+opaque 0x345c, 0x503c5c, 0x22
   vmt_slots 0x4306c8, 0, 1 ; TSharedImage
-  incbin "../opaque.bin", 5258368, 22
+opaque 0x3480, 0x503c80, 0x16
   vmt_slots 0x430728, 0, 1 ; TMetafileImage
-  incbin "../opaque.bin", 5258392, 24
+opaque 0x3498, 0x503c98, 0x18
   vmt_slots 0x430788, 0, 25 ; TMetafile
-  incbin "../opaque.bin", 5258466, 28
+opaque 0x34e2, 0x503ce2, 0x1c
   vmt_slots 0x430868, 0, 1 ; TBitmapImage
-  incbin "../opaque.bin", 5258496, 24
+opaque 0x3500, 0x503d00, 0x18
   vmt_slots 0x4308c8, 0, 28 ; TBitmap
-  incbin "../opaque.bin", 5258576, 28
+opaque 0x3550, 0x503d50, 0x1c
   vmt_slots 0x4309b0, 0, 1 ; TIconImage
-  incbin "../opaque.bin", 5258606, 24
+opaque 0x356e, 0x503d6e, 0x18
   vmt_slots 0x430a0c, 0, 25 ; TIcon
-  incbin "../opaque.bin", 5258680, 504
+opaque 0x35b8, 0x503db8, 0x1f8
   vmt_slots 0x434588, 0, 4 ; TFileFormatsList
-  incbin "../opaque.bin", 5259192, 254
+opaque 0x37b8, 0x503fb8, 0xfe
   vmt_slots 0x43621c, 0, 6 ; TBitmapCanvas
-  incbin "../opaque.bin", 5259458, 640
+opaque 0x38c2, 0x5040c2, 0x280
   vmt_slots 0x43a4a0, 0, 4 ; TObjectList
-  incbin "../opaque.bin", 5260106, 22
+opaque 0x3b4a, 0x50434a, 0x16
   vmt_slots 0x43a508, 0, 4 ; TComponentList
-  incbin "../opaque.bin", 5260136, 22
+opaque 0x3b68, 0x504368, 0x16
   vmt_slots 0x43a574, 0, 3 ; TOrderedList
-  incbin "../opaque.bin", 5260164, 22
+opaque 0x3b84, 0x504384, 0x16
   vmt_slots 0x43a5dc, 0, 3 ; TStack
-  incbin "../opaque.bin", 5260192, 24
+opaque 0x3ba0, 0x5043a0, 0x18
   vmt_slots 0x43a730, 0, 12 ; TComponentListNexus
-  incbin "../opaque.bin", 5260240, 540
+opaque 0x3bd0, 0x5043d0, 0x21c
   vmt_slots 0x43c3a8, 0, 2 ; TSynchroObject
-  incbin "../opaque.bin", 5260784, 22
+opaque 0x3df0, 0x5045f0, 0x16
   vmt_slots 0x43c40c, 0, 2 ; THandleObject
-  incbin "../opaque.bin", 5260810, 22
+opaque 0x3e0a, 0x50460a, 0x16
   vmt_slots 0x43c470, 0, 2 ; TEvent
-  incbin "../opaque.bin", 5260836, 22
+opaque 0x3e24, 0x504624, 0x16
   vmt_slots 0x43c4cc, 0, 2 ; TSimpleEvent
-  incbin "../opaque.bin", 5260862, 22
+opaque 0x3e3e, 0x50463e, 0x16
   vmt_slots 0x43c530, 0, 2 ; TCriticalSection
-  incbin "../opaque.bin", 5260888, 402
+opaque 0x3e58, 0x504658, 0x192
   vmt_slots 0x43d228, 0, 51 ; TToolWindow
-  incbin "../opaque.bin", 5261392, 40
+opaque 0x4050, 0x504850, 0x28
   vmt_slots 0x43d390, 0, 61 ; TToolDockForm
-  incbin "../opaque.bin", 5261554, 184
+opaque 0x40f2, 0x5048f2, 0xb8
   vmt_slots 0x43ded8, 0, 16 ; TCommonDialog
-  incbin "../opaque.bin", 5261770, 86
+opaque 0x41ca, 0x5049ca, 0x56
   vmt_slots 0x43e2ac, 0, 17 ; TOpenDialog
-  incbin "../opaque.bin", 5261890, 84
+opaque 0x4242, 0x504a42, 0x54
   vmt_slots 0x43e5a4, 0, 17 ; TSaveDialog
-  incbin "../opaque.bin", 5262008, 42
+opaque 0x42b8, 0x504ab8, 0x2a
   vmt_slots 0x43e768, 0, 16 ; TFindDialog
-  incbin "../opaque.bin", 5262082, 44
+opaque 0x4302, 0x504b02, 0x2c
   vmt_slots 0x43e89c, 0, 16 ; TReplaceDialog
-  incbin "../opaque.bin", 5262158, 202
+opaque 0x434e, 0x504b4e, 0xca
   vmt_slots 0x43f710, 0, 50 ; TRedirectorWindow
-  incbin "../opaque.bin", 5262460, 82
+opaque 0x447c, 0x504c7c, 0x52
   vmt_slots 0x43fef0, 0, 61 ; TMessageForm
-  incbin "../opaque.bin", 5262664, 272
+opaque 0x4548, 0x504d48, 0x110
   vmt_slots 0x44113c, 0, 36 ; TImage
-  incbin "../opaque.bin", 5263008, 138
+opaque 0x46a0, 0x504ea0, 0x8a
   vmt_slots 0x441768, 0, 36 ; TBevel
-  incbin "../opaque.bin", 5263218, 70
+opaque 0x4772, 0x504f72, 0x46
   vmt_slots 0x441984, 0, 12 ; TTimer
-  incbin "../opaque.bin", 5263312, 46
+opaque 0x47d0, 0x504fd0, 0x2e
   vmt_slots 0x441a98, 0, 51 ; TCustomPanel
-  incbin "../opaque.bin", 5263460, 44
+opaque 0x4864, 0x505064, 0x2c
   vmt_slots 0x441c14, 0, 51 ; TPanel
-  incbin "../opaque.bin", 5263606, 238
+opaque 0x48f6, 0x5050f6, 0xee
   vmt_slots 0x4425ec, 0, 38 ; TSplitter
-  incbin "../opaque.bin", 5263920, 90
+opaque 0x4a30, 0x505230, 0x5a
   vmt_slots 0x442908, 0, 37 ; TBoundLabel
-  incbin "../opaque.bin", 5264084, 156
+opaque 0x4ad4, 0x5052d4, 0x9c
   vmt_slots 0x442f10, 0, 58 ; TCustomLabeledEdit
-  incbin "../opaque.bin", 5264356, 44
+opaque 0x4be4, 0x5053e4, 0x2c
   vmt_slots 0x44309c, 0, 58 ; TLabeledEdit
-  incbin "../opaque.bin", 5264516, 686
+opaque 0x4c84, 0x505484, 0x2ae
   vmt_slots 0x4460b0, 0, 7 ; TClipboard
-  incbin "../opaque.bin", 5265216, 146
+opaque 0x4f40, 0x505740, 0x92
   vmt_slots 0x4469dc, 0, 31 ; TSpeedButtonActionLink
-  incbin "../opaque.bin", 5265424, 26
+opaque 0x5010, 0x505810, 0x1a
   vmt_slots 0x446abc, 0, 36 ; TSpeedButton
-  incbin "../opaque.bin", 5265522, 188
+opaque 0x5072, 0x505872, 0xbc
   vmt_slots 0x44700c, 0, 17 ; TGlyphList
-  incbin "../opaque.bin", 5265744, 240
+opaque 0x5150, 0x505950, 0xf0
   vmt_slots 0x449098, 0, 18 ; TOpenPictureDialog
-  incbin "../opaque.bin", 5266020, 44
+opaque 0x5264, 0x505a64, 0x2c
   vmt_slots 0x4491b8, 0, 51 ; TSilentPaintPanel
-  incbin "../opaque.bin", 5266166, 280
+opaque 0x52f6, 0x505af6, 0x118
   vmt_slots 0x44a7dc, 0, 11 ; TListControlItem
-  incbin "../opaque.bin", 5266468, 50
+opaque 0x5424, 0x505c24, 0x32
   vmt_slots 0x44a9b4, 0, 11 ; TListControlItems
-  incbin "../opaque.bin", 5266540, 50
+opaque 0x546c, 0x505c6c, 0x32
   vmt_slots 0x44ab78, 0, 24 ; TCustomListAction
-  incbin "../opaque.bin", 5266638, 40
+opaque 0x54ce, 0x505cce, 0x28
   vmt_slots 0x44acf4, 0, 24 ; TVirtualListAction
-  incbin "../opaque.bin", 5266726, 96
+opaque 0x5526, 0x505d26, 0x60
   vmt_slots 0x44b040, 0, 11 ; TStaticListItems
-  incbin "../opaque.bin", 5266844, 30
+opaque 0x559c, 0x505d9c, 0x1e
   vmt_slots 0x44b0f8, 0, 25 ; TStaticListAction
-  incbin "../opaque.bin", 5266924, 82
+opaque 0x55ec, 0x505dec, 0x52
   vmt_slots 0x44b3fc, 0, 38 ; TListActionLink
-  incbin "../opaque.bin", 5267082, 174
+opaque 0x568a, 0x505e8a, 0xae
   vmt_slots 0x44c5c0, 0, 54 ; TCustomTabControl
-  incbin "../opaque.bin", 5267364, 56
+opaque 0x57a4, 0x505fa4, 0x38
   vmt_slots 0x44c76c, 0, 50 ; TTabSheet
-  incbin "../opaque.bin", 5267520, 154
+opaque 0x5840, 0x506040, 0x9a
   vmt_slots 0x44cd44, 0, 55 ; TPageControl
-  incbin "../opaque.bin", 5267784, 258
+opaque 0x5948, 0x506148, 0x102
   vmt_slots 0x44d800, 0, 50 ; TTrackBar
-  incbin "../opaque.bin", 5268142, 192
+opaque 0x5aae, 0x5062ae, 0xc0
   vmt_slots 0x44df8c, 0, 29 ; TProgressBar
-  incbin "../opaque.bin", 5268392, 8
+opaque 0x5ba8, 0x5063a8, 0x8
   vmt_slots 0x44df8c, 29, 21 ; TProgressBar
-  incbin "../opaque.bin", 5268442, 144
+opaque 0x5bda, 0x5063da, 0x90
   vmt_slots 0x44e568, 0, 2 ; TConversion
-  incbin "../opaque.bin", 5268590, 32
+opaque 0x5c6e, 0x50646e, 0x20
   vmt_slots 0x44e608, 0, 8 ; TListColumn
-  incbin "../opaque.bin", 5268638, 68
+opaque 0x5c9e, 0x50649e, 0x44
   vmt_slots 0x44e7cc, 0, 10 ; TListColumns
-  incbin "../opaque.bin", 5268726, 34
+opaque 0x5cf6, 0x5064f6, 0x22
   vmt_slots 0x44e880, 0, 3 ; TListItem
-  incbin "../opaque.bin", 5268766, 32
+opaque 0x5d1e, 0x50651e, 0x20
   vmt_slots 0x44e918, 0, 3 ; TListItems
-  incbin "../opaque.bin", 5268804, 32
+opaque 0x5d44, 0x506544, 0x20
   vmt_slots 0x44e9a4, 0, 8 ; TWorkArea
-  incbin "../opaque.bin", 5268852, 32
+opaque 0x5d74, 0x506574, 0x20
   vmt_slots 0x44ea50, 0, 10 ; TWorkAreas
-  incbin "../opaque.bin", 5268904, 34
+opaque 0x5da8, 0x5065a8, 0x22
   vmt_slots 0x44eb34, 0, 3 ; TIconOptions
-  incbin "../opaque.bin", 5268944, 44
+opaque 0x5dd0, 0x5065d0, 0x2c
   vmt_slots 0x44ec34, 0, 75 ; TCustomListView
-  incbin "../opaque.bin", 5269138, 84
+opaque 0x5e92, 0x506692, 0x54
   vmt_slots 0x44ee94, 0, 38 ; TListViewActionLink
-  incbin "../opaque.bin", 5269298, 26
+opaque 0x5f32, 0x506732, 0x1a
   vmt_slots 0x44eff0, 0, 4 ; TToolButtonActionLink
-  incbin "../opaque.bin", 5269332, 8
+opaque 0x5f54, 0x506754, 0x8
   vmt_slots 0x44eff0, 4, 27 ; TToolButtonActionLink
-  incbin "../opaque.bin", 5269394, 26
+opaque 0x5f92, 0x506792, 0x1a
   vmt_slots 0x44f0d0, 0, 40 ; TToolButton
-  incbin "../opaque.bin", 5269500, 246
+opaque 0x5ffc, 0x5067fc, 0xf6
   vmt_slots 0x44fa94, 0, 56 ; TToolBar
-  incbin "../opaque.bin", 5269858, 344
+opaque 0x6162, 0x506962, 0x158
   vmt_slots 0x450734, 0, 13 ; TComboExItem
-  incbin "../opaque.bin", 5270228, 36
+opaque 0x62d4, 0x506ad4, 0x24
   vmt_slots 0x450868, 0, 12 ; TComboExItems
-  incbin "../opaque.bin", 5270288, 30
+opaque 0x6310, 0x506b10, 0x1e
   vmt_slots 0x45091c, 0, 34 ; TComboBoxExStrings
-  incbin "../opaque.bin", 5270386, 34
+opaque 0x6372, 0x506b72, 0x22
   vmt_slots 0x450a34, 0, 68 ; TCustomComboBoxEx
-  incbin "../opaque.bin", 5270556, 44
+opaque 0x641c, 0x506c1c, 0x2c
   vmt_slots 0x450c0c, 0, 38 ; TComboBoxExActionLink
-  incbin "../opaque.bin", 5270676, 36
+opaque 0x6494, 0x506c94, 0x24
   vmt_slots 0x450df4, 0, 32 ; TTabStrings
-  incbin "../opaque.bin", 5270776, 332
+opaque 0x64f8, 0x506cf8, 0x14c
   vmt_slots 0x454b24, 0, 38 ; TSubItems
-  incbin "../opaque.bin", 5271184, 994
+opaque 0x6690, 0x506e90, 0x3e2
   vmt_slots 0x4609c0, 0, 2 ; TThemeServices
-  incbin "../opaque.bin", 5272182, 212
+opaque 0x6a76, 0x507276, 0xd4
   vmt_slots 0x461810, 0, 51 ; TCustomGroupBox
-  incbin "../opaque.bin", 5272496, 38
+opaque 0x6bb0, 0x5073b0, 0x26
   vmt_slots 0x461980, 0, 51 ; TGroupBox
-  incbin "../opaque.bin", 5272636, 190
+opaque 0x6c3c, 0x50743c, 0xbe
   vmt_slots 0x4620f8, 0, 37 ; TCustomLabel
-  incbin "../opaque.bin", 5272900, 44
+opaque 0x6d44, 0x507544, 0x2c
   vmt_slots 0x46223c, 0, 37 ; TLabel
-  incbin "../opaque.bin", 5273018, 172
+opaque 0x6dba, 0x5075ba, 0xac
   vmt_slots 0x46291c, 0, 58 ; TCustomEdit
-  incbin "../opaque.bin", 5273306, 50
+opaque 0x6eda, 0x5076da, 0x32
   vmt_slots 0x462ad8, 0, 58 ; TEdit
-  incbin "../opaque.bin", 5273472, 228
+opaque 0x6f80, 0x507780, 0xe4
   vmt_slots 0x463420, 0, 60 ; TCustomMemo
-  incbin "../opaque.bin", 5273820, 38
+opaque 0x70dc, 0x5078dc, 0x26
   vmt_slots 0x4635ac, 0, 60 ; TMemo
-  incbin "../opaque.bin", 5273978, 234
+opaque 0x717a, 0x50797a, 0xea
   vmt_slots 0x463fbc, 0, 17 ; TCustomComboBoxStrings
-  incbin "../opaque.bin", 5274246, 10
+opaque 0x7286, 0x507a86, 0xa
   vmt_slots 0x463fbc, 17, 15 ; TCustomComboBoxStrings
-  incbin "../opaque.bin", 5274286, 32
+opaque 0x72ae, 0x507aae, 0x20
   vmt_slots 0x4640d4, 0, 68 ; TCustomCombo
-  incbin "../opaque.bin", 5274454, 64
+opaque 0x7356, 0x507b56, 0x40
   vmt_slots 0x46432c, 0, 71 ; TCustomComboBox
-  incbin "../opaque.bin", 5274660, 48
+opaque 0x7424, 0x507c24, 0x30
   vmt_slots 0x464514, 0, 71 ; TComboBox
-  incbin "../opaque.bin", 5274850, 210
+opaque 0x74e2, 0x507ce2, 0xd2
   vmt_slots 0x464ed0, 0, 31 ; TButtonActionLink
-  incbin "../opaque.bin", 5275122, 26
+opaque 0x75f2, 0x507df2, 0x1a
   vmt_slots 0x464fac, 0, 21 ; TButtonControl
-  incbin "../opaque.bin", 5275190, 10
+opaque 0x7636, 0x507e36, 0xa
   vmt_slots 0x464fac, 21, 31 ; TButtonControl
-  incbin "../opaque.bin", 5275262, 40
+opaque 0x767e, 0x507e7e, 0x28
   vmt_slots 0x465120, 0, 53 ; TButton
-  incbin "../opaque.bin", 5275408, 176
+opaque 0x7710, 0x507f10, 0xb0
   vmt_slots 0x46583c, 0, 53 ; TCustomCheckBox
-  incbin "../opaque.bin", 5275690, 46
+opaque 0x782a, 0x50802a, 0x2e
   vmt_slots 0x4659e0, 0, 53 ; TCheckBox
-  incbin "../opaque.bin", 5275842, 222
+opaque 0x78c2, 0x5080c2, 0xde
   vmt_slots 0x4662c0, 0, 64 ; TCustomListBox
-  incbin "../opaque.bin", 5276192, 70
+opaque 0x7a20, 0x508220, 0x46
   vmt_slots 0x4664e4, 0, 64 ; TListBox
-  incbin "../opaque.bin", 5276390, 240
+opaque 0x7ae6, 0x5082e6, 0xf0
   vmt_slots 0x466f48, 0, 46 ; TCustomStaticText
-  incbin "../opaque.bin", 5276722, 10
+opaque 0x7c32, 0x508432, 0xa
   vmt_slots 0x466f48, 46, 4 ; TCustomStaticText
-  incbin "../opaque.bin", 5276740, 38
+opaque 0x7c44, 0x508444, 0x26
   vmt_slots 0x4670b4, 0, 50 ; TStaticText
-  incbin "../opaque.bin", 5276878, 184
+opaque 0x7cce, 0x5084ce, 0xb8
   vmt_slots 0x46780c, 0, 32 ; TMemoStrings
-  incbin "../opaque.bin", 5277126, 30
+opaque 0x7dc6, 0x5085c6, 0x1e
   vmt_slots 0x467910, 0, 32 ; TComboBoxStrings
-  incbin "../opaque.bin", 5277220, 30
+opaque 0x7e24, 0x508624, 0x1e
   vmt_slots 0x467a1c, 0, 32 ; TListBoxStrings
-  incbin "../opaque.bin", 5277314, 576
+opaque 0x7e82, 0x508682, 0x240
   vmt_slots 0x46e26c, 0, 21 ; THintAction
-  incbin "../opaque.bin", 5277932, 266
+opaque 0x80ec, 0x5088ec, 0x10a
   vmt_slots 0x46f0f4, 0, 18 ; TContainedAction
-  incbin "../opaque.bin", 5278234, 58
+opaque 0x821a, 0x508a1a, 0x3a
   vmt_slots 0x46f2b0, 0, 14 ; TCustomActionList
-  incbin "../opaque.bin", 5278320, 38
+opaque 0x8270, 0x508a70, 0x26
   vmt_slots 0x46f38c, 0, 14 ; TActionList
-  incbin "../opaque.bin", 5278386, 44
+opaque 0x82b2, 0x508ab2, 0x2c
   vmt_slots 0x46f518, 0, 38 ; TShortCutList
-  incbin "../opaque.bin", 5278506, 40
+opaque 0x832a, 0x508b2a, 0x28
   vmt_slots 0x46f670, 0, 21 ; TCustomAction
-  incbin "../opaque.bin", 5278588, 40
+opaque 0x837c, 0x508b7c, 0x28
   vmt_slots 0x46f778, 0, 21 ; TAction
-  incbin "../opaque.bin", 5278670, 86
+opaque 0x83ce, 0x508bce, 0x56
   vmt_slots 0x46fa80, 0, 30 ; TActionLink
-  incbin "../opaque.bin", 5278816, 138
+opaque 0x8460, 0x508c60, 0x8a
   vmt_slots 0x470bd4, 0, 3 ; TControlScrollBar
-  incbin "../opaque.bin", 5278960, 84
+opaque 0x84f0, 0x508cf0, 0x54
   vmt_slots 0x470e70, 0, 53 ; TScrollingWinControl
-  incbin "../opaque.bin", 5279150, 70
+opaque 0x85ae, 0x508dae, 0x46
   vmt_slots 0x4710d8, 0, 53 ; TScrollBox
-  incbin "../opaque.bin", 5279326, 278
+opaque 0x865e, 0x508e5e, 0x116
   vmt_slots 0x471dd8, 0, 61 ; TCustomForm
-  incbin "../opaque.bin", 5279726, 166
+opaque 0x87ee, 0x508fee, 0xa6
   vmt_slots 0x4720dc, 0, 61 ; TForm
-  incbin "../opaque.bin", 5280014, 392
+opaque 0x890e, 0x50910e, 0x188
   vmt_slots 0x472e7c, 0, 61 ; TCustomDockForm
-  incbin "../opaque.bin", 5280528, 88
+opaque 0x8b10, 0x509310, 0x58
   vmt_slots 0x4730ac, 0, 12 ; TScreen
-  incbin "../opaque.bin", 5280640, 72
+opaque 0x8b80, 0x509380, 0x48
   vmt_slots 0x473300, 0, 12 ; TApplication
-  incbin "../opaque.bin", 5280736, 1532
+opaque 0x8be0, 0x5093e0, 0x5fc
   vmt_slots 0x47e010, 0, 17 ; TCustomImageList
-  incbin "../opaque.bin", 5282302, 326
+opaque 0x91fe, 0x5099fe, 0x146
   vmt_slots 0x47fd5c, 0, 31 ; TMenuActionLink
-  incbin "../opaque.bin", 5282690, 28
+opaque 0x9382, 0x509b82, 0x1c
   vmt_slots 0x47fe34, 0, 18 ; TMenuItem
-  incbin "../opaque.bin", 5282754, 156
+opaque 0x93c2, 0x509bc2, 0x9c
   vmt_slots 0x480258, 0, 15 ; TMenu
-  incbin "../opaque.bin", 5282940, 40
+opaque 0x947c, 0x509c7c, 0x28
   vmt_slots 0x48034c, 0, 15 ; TMainMenu
-  incbin "../opaque.bin", 5283010, 82
+opaque 0x94c2, 0x509cc2, 0x52
   vmt_slots 0x480630, 0, 17 ; TPopupMenu
-  incbin "../opaque.bin", 5283126, 76
+opaque 0x9536, 0x509d36, 0x4c
   vmt_slots 0x4808d4, 0, 5 ; TPopupList
-  incbin "../opaque.bin", 5283212, 22
+opaque 0x958c, 0x509d8c, 0x16
   vmt_slots 0x480940, 0, 3 ; TMenuItemStack
-  incbin "../opaque.bin", 5283240, 678
+opaque 0x95a8, 0x509da8, 0x2a6
   vmt_slots 0x48624c, 0, 9 ; TDragObject
-  incbin "../opaque.bin", 5283936, 28
+opaque 0x9860, 0x50a060, 0x1c
   vmt_slots 0x4862f0, 0, 11 ; TBaseDragControlObject
-  incbin "../opaque.bin", 5283986, 28
+opaque 0x9892, 0x50a092, 0x1c
   vmt_slots 0x4863b4, 0, 11 ; TDragControlObject
-  incbin "../opaque.bin", 5284036, 22
+opaque 0x98c4, 0x50a0c4, 0x16
   vmt_slots 0x486440, 0, 11 ; TDragControlObjectEx
-  incbin "../opaque.bin", 5284080, 22
+opaque 0x98f0, 0x50a0f0, 0x16
   vmt_slots 0x4864d0, 0, 15 ; TDragDockObject
-  incbin "../opaque.bin", 5284132, 28
+opaque 0x9924, 0x50a124, 0x1c
   vmt_slots 0x486594, 0, 15 ; TDragDockObjectEx
-  incbin "../opaque.bin", 5284190, 24
+opaque 0x995e, 0x50a15e, 0x18
   vmt_slots 0x486630, 0, 6 ; TControlCanvas
-  incbin "../opaque.bin", 5284226, 28
+opaque 0x9982, 0x50a182, 0x1c
   vmt_slots 0x4866d0, 0, 31 ; TControlActionLink
-  incbin "../opaque.bin", 5284316, 54
+opaque 0x99dc, 0x50a1dc, 0x36
   vmt_slots 0x48694c, 0, 5 ; TSizeConstraints
-  incbin "../opaque.bin", 5284380, 230
+opaque 0x9a1c, 0x50a21c, 0xe6
   vmt_slots 0x487200, 0, 35 ; TControl
-  incbin "../opaque.bin", 5284680, 220
+opaque 0x9b48, 0x50a348, 0xdc
   vmt_slots 0x487610, 0, 31 ; TWinControlActionLink
-  incbin "../opaque.bin", 5284962, 58
+opaque 0x9c62, 0x50a462, 0x3a
   vmt_slots 0x4878e4, 0, 50 ; TWinControl
-  incbin "../opaque.bin", 5285120, 246
+opaque 0x9d00, 0x50a500, 0xf6
   vmt_slots 0x487cc0, 0, 36 ; TGraphicControl
-  incbin "../opaque.bin", 5285438, 34
+opaque 0x9e3e, 0x50a63e, 0x22
   vmt_slots 0x487de0, 0, 51 ; TCustomControl
-  incbin "../opaque.bin", 5285574, 34
+opaque 0x9ec6, 0x50a6c6, 0x22
   vmt_slots 0x487f3c, 0, 49 ; THintWindow
-  incbin "../opaque.bin", 5285706, 10
+opaque 0x9f4a, 0x50a74a, 0xa
   vmt_slots 0x487f3c, 49, 7 ; THintWindow
-  incbin "../opaque.bin", 5285730, 38
+opaque 0x9f62, 0x50a762, 0x26
   vmt_slots 0x4880b8, 0, 17 ; TDragImageList
-  incbin "../opaque.bin", 5285802, 30
+opaque 0x9faa, 0x50a7aa, 0x1e
   vmt_slots 0x488184, 0, 17 ; TImageList
-  incbin "../opaque.bin", 5285866, 112
+opaque 0x9fea, 0x50a7ea, 0x70
   vmt_slots 0x4884f0, 0, 11 ; TDockTree
-  incbin "../opaque.bin", 5286000, 46
+opaque 0xa070, 0x50a870, 0x2e
   vmt_slots 0x4885c8, 0, 60 ; TCustomListControl
-  incbin "../opaque.bin", 5286166, 30
+opaque 0xa116, 0x50a916, 0x1e
   vmt_slots 0x488748, 0, 62 ; TCustomMultiSelectListControl
-  incbin "../opaque.bin", 5286320, 76
+opaque 0xa1b0, 0x50a9b0, 0x4c
   vmt_slots 0x488d6c, 0, 4 ; TSiteList
-  incbin "../opaque.bin", 5286404, 1642
+opaque 0xa204, 0x50aa04, 0x66a
   vmt_slots 0x4974ec, 0, 7 ; TCustomZlibStream
-  incbin "../opaque.bin", 5288060, 24
+opaque 0xa87c, 0x50b07c, 0x18
   vmt_slots 0x497570, 0, 7 ; TCompressionStream
-  incbin "../opaque.bin", 5288098, 22
+opaque 0xa8a2, 0x50b0a2, 0x16
   vmt_slots 0x4975ec, 0, 7 ; TDecompressionStream
-  incbin "../opaque.bin", 5288134, 684
+opaque 0xa8c6, 0x50b0c6, 0x2ac
   vmt_slots 0x4a148c, 0, 10 ; TOSWMemoryStream
-  incbin "../opaque.bin", 5288838, 24
+opaque 0xab86, 0x50b386, 0x18
   vmt_slots 0x4a1524, 0, 8 ; TOSWProgressStream
-  incbin "../opaque.bin", 5288878, 24
+opaque 0xabae, 0x50b3ae, 0x18
   vmt_slots 0x4a15a4, 0, 10 ; TOSWDMemoryStream
-  incbin "../opaque.bin", 5288922, 26
+opaque 0xabda, 0x50b3da, 0x1a
   vmt_slots 0x4a163c, 0, 10 ; TOSWZipWriter
-  incbin "../opaque.bin", 5288968, 24
+opaque 0xac08, 0x50b408, 0x18
   vmt_slots 0x4a16d0, 0, 10 ; TOSWZipReader
-  incbin "../opaque.bin", 5289012, 658
+opaque 0xac34, 0x50b434, 0x292
   vmt_slots 0x4a8838, 0, 17 ; TBaseList
-  incbin "../opaque.bin", 5289704, 30
+opaque 0xaee8, 0x50b6e8, 0x1e
   vmt_slots 0x4a8900, 0, 27 ; TBaseVectorList
-  incbin "../opaque.bin", 5289788, 30
+opaque 0xaf3c, 0x50b73c, 0x1e
   vmt_slots 0x4a89f8, 0, 27 ; TAffineVectorList
-  incbin "../opaque.bin", 5289872, 30
+opaque 0xaf90, 0x50b790, 0x1e
   vmt_slots 0x4a8af8, 0, 27 ; TVectorList
-  incbin "../opaque.bin", 5289956, 30
+opaque 0xafe4, 0x50b7e4, 0x1e
   vmt_slots 0x4a8be8, 0, 27 ; TMatrixList
-  incbin "../opaque.bin", 5290040, 30
+opaque 0xb038, 0x50b838, 0x1e
   vmt_slots 0x4a8cd8, 0, 17 ; TTexPointList
-  incbin "../opaque.bin", 5290104, 30
+opaque 0xb078, 0x50b878, 0x1e
   vmt_slots 0x4a8da8, 0, 17 ; TIntegerList
-  incbin "../opaque.bin", 5290168, 30
+opaque 0xb0b8, 0x50b8b8, 0x1e
   vmt_slots 0x4a8e78, 0, 17 ; TSingleList
-  incbin "../opaque.bin", 5290232, 30
+opaque 0xb0f8, 0x50b8f8, 0x1e
   vmt_slots 0x4a8f40, 0, 17 ; TByteList
-  incbin "../opaque.bin", 5290296, 40
+opaque 0xb138, 0x50b938, 0x28
   vmt_slots 0x4a9008, 0, 27 ; TQuaternionList
-  incbin "../opaque.bin", 5290390, 30
+opaque 0xb196, 0x50b996, 0x1e
   vmt_slots 0x4a9100, 0, 17 ; TPtrList
-  incbin "../opaque.bin", 5290454, 106
+opaque 0xb1d6, 0x50b9d6, 0x6a
   vmt_slots 0x4aace4, 0, 2 ; TRegExpr
-  incbin "../opaque.bin", 5290564, 7518
+opaque 0xb244, 0x50ba44, 0x1d5e
   vmt_slots 0x4bf1ec, 0, 13 ; TOSWContext
-  incbin "../opaque.bin", 5298108, 22
+opaque 0xcfbc, 0x50d7bc, 0x16
   vmt_slots 0x4bf278, 0, 4 ; TOSWContextHandle
-  incbin "../opaque.bin", 5298138, 28
+opaque 0xcfda, 0x50d7da, 0x1c
   vmt_slots 0x4bf318, 0, 4 ; TOSWVirtualHandle
-  incbin "../opaque.bin", 5298174, 22
+opaque 0xcffe, 0x50d7fe, 0x16
   vmt_slots 0x4bf388, 0, 4 ; TOSWListHandle
-  incbin "../opaque.bin", 5298204, 22
+opaque 0xd01c, 0x50d81c, 0x16
   vmt_slots 0x4bf3f4, 0, 4 ; TOSWTextureHandle
-  incbin "../opaque.bin", 5298234, 28
+opaque 0xd03a, 0x50d83a, 0x1c
   vmt_slots 0x4bf494, 0, 4 ; TOSWOcclusionQueryHandle
-  incbin "../opaque.bin", 5298270, 22
+opaque 0xd05e, 0x50d85e, 0x16
   vmt_slots 0x4bf50c, 0, 4 ; TOSWGLSLHandle
-  incbin "../opaque.bin", 5298300, 28
+opaque 0xd07c, 0x50d87c, 0x1c
   vmt_slots 0x4bf5a4, 0, 4 ; TOSWShaderHandle
-  incbin "../opaque.bin", 5298336, 22
+opaque 0xd0a0, 0x50d8a0, 0x16
   vmt_slots 0x4bf614, 0, 4 ; TOSWVertexShaderHandle
-  incbin "../opaque.bin", 5298366, 22
+opaque 0xd0be, 0x50d8be, 0x16
   vmt_slots 0x4bf688, 0, 4 ; TOSWFragmentShaderHandle
-  incbin "../opaque.bin", 5298396, 22
+opaque 0xd0dc, 0x50d8dc, 0x16
   vmt_slots 0x4bf700, 0, 4 ; TOSWProgramHandle
-  incbin "../opaque.bin", 5298426, 28
+opaque 0xd0fa, 0x50d8fa, 0x1c
   vmt_slots 0x4bf7a0, 0, 4 ; TOSWRBOHandle
-  incbin "../opaque.bin", 5298462, 22
+opaque 0xd11e, 0x50d91e, 0x16
   vmt_slots 0x4bf80c, 0, 4 ; TOSWFBOHandle
-  incbin "../opaque.bin", 5298492, 576
+opaque 0xd13c, 0x50d93c, 0x240
   vmt_slots 0x4c1ff8, 0, 2 ; TOSWBitmap32
-  incbin "../opaque.bin", 5299072, 8
+opaque 0xd380, 0x50db80, 0x8
   vmt_slots 0x4c1ff8, 2, 1 ; TOSWBitmap32
-  incbin "../opaque.bin", 5299082, 82
+opaque 0xd38a, 0x50db8a, 0x52
   vmt_slots 0x4c2f0c, 0, 13 ; TOSWApplicationFileIO
-  incbin "../opaque.bin", 5299190, 50
+opaque 0xd3f6, 0x50dbf6, 0x32
   vmt_slots 0x4c3060, 0, 11 ; TDataFile
-  incbin "../opaque.bin", 5299262, 256
+opaque 0xd43e, 0x50dc3e, 0x100
   vmt_slots 0x4c4078, 0, 13 ; TOSWCollectionItem
-  incbin "../opaque.bin", 5299544, 40
+opaque 0xd558, 0x50dd58, 0x28
   vmt_slots 0x4c4180, 0, 7 ; TOSWCollection
-  incbin "../opaque.bin", 5299598, 148
+opaque 0xd58e, 0x50dd8e, 0x94
   vmt_slots 0x4c5afc, 0, 1 ; TOSWSilhouette
-  incbin "../opaque.bin", 5299748, 22
+opaque 0xd624, 0x50de24, 0x16
   vmt_slots 0x4c5b5c, 0, 4 ; TBaseConnectivity
-  incbin "../opaque.bin", 5299778, 22
+opaque 0xd642, 0x50de42, 0x16
   vmt_slots 0x4c5bcc, 0, 5 ; TConnectivity
-  incbin "../opaque.bin", 5299810, 114
+opaque 0xd662, 0x50de62, 0x72
   vmt_slots 0x4c659c, 0, 44 ; TOSWBaseSceneObject
-  incbin "../opaque.bin", 5300012, 38
+opaque 0xd72c, 0x50df2c, 0x26
   vmt_slots 0x4c66f8, 0, 30 ; TOSWBaseBehaviour
-  incbin "../opaque.bin", 5300110, 30
+opaque 0xd78e, 0x50df8e, 0x1e
   vmt_slots 0x4c67fc, 0, 30 ; TOSWBehaviour
-  incbin "../opaque.bin", 5300200, 32
+opaque 0xd7e8, 0x50dfe8, 0x20
   vmt_slots 0x4c68f8, 0, 7 ; TOSWBehaviours
-  incbin "../opaque.bin", 5300246, 32
+opaque 0xd816, 0x50e016, 0x20
   vmt_slots 0x4c69a4, 0, 41 ; TOSWObjectEffect
-  incbin "../opaque.bin", 5300360, 30
+opaque 0xd888, 0x50e088, 0x1e
   vmt_slots 0x4c6ad4, 0, 41 ; TOSWObjectPostEffect
-  incbin "../opaque.bin", 5300472, 30
+opaque 0xd8f8, 0x50e0f8, 0x1e
   vmt_slots 0x4c6c0c, 0, 41 ; TOSWObjectPrePostEffect
-  incbin "../opaque.bin", 5300584, 32
+opaque 0xd968, 0x50e168, 0x20
   vmt_slots 0x4c6d48, 0, 7 ; TOSWObjectEffects
-  incbin "../opaque.bin", 5300630, 34
+opaque 0xd996, 0x50e196, 0x22
   vmt_slots 0x4c6df8, 0, 44 ; TOSWCustomSceneObject
-  incbin "../opaque.bin", 5300752, 32
+opaque 0xda10, 0x50e210, 0x20
   vmt_slots 0x4c6f4c, 0, 44 ; TOSWSceneRootObject
-  incbin "../opaque.bin", 5300872, 38
+opaque 0xda88, 0x50e288, 0x26
   vmt_slots 0x4c708c, 0, 44 ; TOSWImmaterialSceneObject
-  incbin "../opaque.bin", 5300998, 94
+opaque 0xdb06, 0x50e306, 0x5e
   vmt_slots 0x4c73f0, 0, 44 ; TOSWCameraInvariantObject
-  incbin "../opaque.bin", 5301180, 30
+opaque 0xdbbc, 0x50e3bc, 0x1e
   vmt_slots 0x4c753c, 0, 44 ; TOSWSceneObject
-  incbin "../opaque.bin", 5301298, 102
+opaque 0xdc32, 0x50e432, 0x66
   vmt_slots 0x4c78f8, 0, 44 ; TOSWDirectOpenGL
-  incbin "../opaque.bin", 5301488, 50
+opaque 0xdcf0, 0x50e4f0, 0x32
   vmt_slots 0x4c7ae8, 0, 44 ; TOSWRenderPoint
-  incbin "../opaque.bin", 5301626, 34
+opaque 0xdd7a, 0x50e57a, 0x22
   vmt_slots 0x4c7c3c, 0, 44 ; TOSWProxyObject
-  incbin "../opaque.bin", 5301748, 94
+opaque 0xddf4, 0x50e5f4, 0x5e
   vmt_slots 0x4c7fac, 0, 21 ; TOSWLightSource
-  incbin "../opaque.bin", 5301884, 8
+opaque 0xde7c, 0x50e67c, 0x8
   vmt_slots 0x4c7fac, 21, 23 ; TOSWLightSource
-  incbin "../opaque.bin", 5301938, 94
+opaque 0xdeb2, 0x50e6b2, 0x5e
   vmt_slots 0x4c83d0, 0, 44 ; TOSWCamera
-  incbin "../opaque.bin", 5302120, 88
+opaque 0xdf68, 0x50e768, 0x58
   vmt_slots 0x4c8744, 0, 15 ; TOSWScene
-  incbin "../opaque.bin", 5302238, 52
+opaque 0xdfde, 0x50e7de, 0x34
   vmt_slots 0x4c890c, 0, 5 ; TOSWFogEnvironment
-  incbin "../opaque.bin", 5302300, 68
+opaque 0xe01c, 0x50e81c, 0x44
   vmt_slots 0x4c8ba8, 0, 5 ; TOSWSceneBuffer
-  incbin "../opaque.bin", 5302378, 142
+opaque 0xe06a, 0x50e86a, 0x8e
   vmt_slots 0x4c90f4, 0, 17 ; TOSWNonVisualViewer
-  incbin "../opaque.bin", 5302554, 66
+opaque 0xe11a, 0x50e91a, 0x42
   vmt_slots 0x4c92bc, 0, 17 ; TOSWMemoryViewer
-  incbin "../opaque.bin", 5302654, 872
+opaque 0xe17e, 0x50e97e, 0x368
   vmt_slots 0x4d2e30, 0, 1 ; TJPEGData
-  incbin "../opaque.bin", 5303528, 24
+opaque 0xe4e8, 0x50ece8, 0x18
   vmt_slots 0x4d2e8c, 0, 25 ; TJPEGImage
-  incbin "../opaque.bin", 5303602, 922
+opaque 0xe532, 0x50ed32, 0x39a
   vmt_slots 0x4e621c, 0, 8 ; TOSWGraphicFormatItem
-  incbin "../opaque.bin", 5304540, 34
+opaque 0xe8dc, 0x50f0dc, 0x22
   vmt_slots 0x4e62f4, 0, 11 ; TOSWGraphicFormats
-  incbin "../opaque.bin", 5304596, 92
+opaque 0xe914, 0x50f114, 0x5c
   vmt_slots 0x4e6738, 0, 1 ; TOSWBlankTIE
-  incbin "../opaque.bin", 5304690, 22
+opaque 0xe972, 0x50f172, 0x16
   vmt_slots 0x4e6798, 0, 1 ; TOSWPersistentTIE
-  incbin "../opaque.bin", 5304714, 22
+opaque 0xe98a, 0x50f18a, 0x16
   vmt_slots 0x4e67fc, 0, 1 ; TOSWPicFileTIE
-  incbin "../opaque.bin", 5304738, 98
+opaque 0xe9a2, 0x50f1a2, 0x62
   vmt_slots 0x4e6cf0, 0, 5 ; TOSWColor
-  incbin "../opaque.bin", 5304846, 60
+opaque 0xea0e, 0x50f20e, 0x3c
   vmt_slots 0x4e6f54, 0, 17 ; TOSWTextureImage
-  incbin "../opaque.bin", 5304940, 38
+opaque 0xea6c, 0x50f26c, 0x26
   vmt_slots 0x4e7028, 0, 17 ; TOSWRefTextureImage
-  incbin "../opaque.bin", 5305012, 28
+opaque 0xeab4, 0x50f2b4, 0x1c
   vmt_slots 0x4e70fc, 0, 1 ; TOSWTextureImageEditor
-  incbin "../opaque.bin", 5305042, 24
+opaque 0xead2, 0x50f2d2, 0x18
   vmt_slots 0x4e7164, 0, 17 ; TOSWBlankImage
-  incbin "../opaque.bin", 5305100, 38
+opaque 0xeb0c, 0x50f30c, 0x26
   vmt_slots 0x4e7270, 0, 17 ; TOSWPictureImage
-  incbin "../opaque.bin", 5305172, 30
+opaque 0xeb54, 0x50f354, 0x1e
   vmt_slots 0x4e7344, 0, 17 ; TOSWPersistentImage
-  incbin "../opaque.bin", 5305236, 38
+opaque 0xeb94, 0x50f394, 0x26
   vmt_slots 0x4e743c, 0, 17 ; TOSWPicFileImage
-  incbin "../opaque.bin", 5305308, 38
+opaque 0xebdc, 0x50f3dc, 0x26
   vmt_slots 0x4e7548, 0, 17 ; TOSWDDSImage
-  incbin "../opaque.bin", 5305380, 44
+opaque 0xec24, 0x50f424, 0x2c
   vmt_slots 0x4e7690, 0, 17 ; TOSWCubeMapImage
-  incbin "../opaque.bin", 5305458, 68
+opaque 0xec72, 0x50f472, 0x44
   vmt_slots 0x4e784c, 0, 17 ; TOSWFloatDataImage
-  incbin "../opaque.bin", 5305560, 38
+opaque 0xecd8, 0x50f4d8, 0x26
   vmt_slots 0x4e7960, 0, 26 ; TOSWShader
-  incbin "../opaque.bin", 5305650, 102
+opaque 0xed32, 0x50f532, 0x66
   vmt_slots 0x4e7ea8, 0, 8 ; TOSWTexture
-  incbin "../opaque.bin", 5305768, 182
+opaque 0xeda8, 0x50f5a8, 0xb6
   vmt_slots 0x4e8374, 0, 8 ; TOSWTextureExItem
-  incbin "../opaque.bin", 5305966, 50
+opaque 0xee6e, 0x50f66e, 0x32
   vmt_slots 0x4e84c4, 0, 10 ; TOSWTextureEx
-  incbin "../opaque.bin", 5306036, 32
+opaque 0xeeb4, 0x50f6b4, 0x20
   vmt_slots 0x4e857c, 0, 1 ; TOSWShaderTexExItem
-  incbin "../opaque.bin", 5306070, 24
+opaque 0xeed6, 0x50f6d6, 0x18
   vmt_slots 0x4e85f4, 0, 1 ; TOSWShaderTexEx
-  incbin "../opaque.bin", 5306096, 32
+opaque 0xeef0, 0x50f6f0, 0x20
   vmt_slots 0x4e869c, 0, 5 ; TOSWFaceProperties
-  incbin "../opaque.bin", 5306138, 72
+opaque 0xef1a, 0x50f71a, 0x48
   vmt_slots 0x4e893c, 0, 8 ; TOSWLibTexture
-  incbin "../opaque.bin", 5306226, 34
+opaque 0xef72, 0x50f772, 0x22
   vmt_slots 0x4e89f8, 0, 10 ; TOSWTextureLibrary
-  incbin "../opaque.bin", 5306280, 34
+opaque 0xefa8, 0x50f7a8, 0x22
   vmt_slots 0x4e8ac4, 0, 5 ; TOSWMaterial
-  incbin "../opaque.bin", 5306324, 110
+opaque 0xefd4, 0x50f7d4, 0x6e
   vmt_slots 0x4e8dcc, 0, 8 ; TOSWLibMaterial
-  incbin "../opaque.bin", 5306450, 72
+opaque 0xf052, 0x50f852, 0x48
   vmt_slots 0x4e8ff8, 0, 2 ; TOSWLibMaterials
-  incbin "../opaque.bin", 5306526, 10
+opaque 0xf09e, 0x50f89e, 0xa
   vmt_slots 0x4e8ff8, 2, 8 ; TOSWLibMaterials
-  incbin "../opaque.bin", 5306552, 32
+opaque 0xf0b8, 0x50f8b8, 0x20
   vmt_slots 0x4e90b0, 0, 15 ; TOSWMaterialLibrary
-  incbin "../opaque.bin", 5306614, 1278
+opaque 0xf0f6, 0x50f8f6, 0x4fe
   vmt_slots 0x4f29b8, 0, 5 ; TVertexList
-  incbin "../opaque.bin", 5307902, 30
+opaque 0xf5fe, 0x50fdfe, 0x1e
   vmt_slots 0x4f2a4c, 0, 44 ; TOSWMesh
-  incbin "../opaque.bin", 5308020, 346
+opaque 0xf674, 0x50fe74, 0x15a
   vmt_slots 0x4f517c, 0, 5 ; TFaceGroupConnectivity
-  incbin "../opaque.bin", 5308376, 22
+opaque 0xf7d8, 0x50ffd8, 0x16
   vmt_slots 0x4f51f4, 0, 4 ; TOSWBaseMeshConnectivity
-  incbin "../opaque.bin", 5308406, 52
+opaque 0xf7f6, 0x50fff6, 0x34
   vmt_slots 0x4f5844, 0, 25 ; TBaseMeshObject
-  incbin "../opaque.bin", 5308508, 34
+opaque 0xf85c, 0x51005c, 0x22
   vmt_slots 0x4f5950, 0, 16 ; TSkeletonFrame
-  incbin "../opaque.bin", 5308574, 32
+opaque 0xf89e, 0x51009e, 0x20
   vmt_slots 0x4f5a38, 0, 20 ; TSkeletonFrameList
-  incbin "../opaque.bin", 5308646, 30
+opaque 0xf8e6, 0x5100e6, 0x1e
   vmt_slots 0x4f5b24, 0, 24 ; TSkeletonBoneList
-  incbin "../opaque.bin", 5308724, 30
+opaque 0xf934, 0x510134, 0x1e
   vmt_slots 0x4f5c1c, 0, 24 ; TSkeletonRootBoneList
-  incbin "../opaque.bin", 5308802, 32
+opaque 0xf982, 0x510182, 0x20
   vmt_slots 0x4f5d1c, 0, 24 ; TSkeletonBone
-  incbin "../opaque.bin", 5308882, 32
+opaque 0xf9d2, 0x5101d2, 0x20
   vmt_slots 0x4f5e1c, 0, 20 ; TSkeletonColliderList
-  incbin "../opaque.bin", 5308954, 30
+opaque 0xfa1a, 0x51021a, 0x1e
   vmt_slots 0x4f5f0c, 0, 16 ; TSkeleton
-  incbin "../opaque.bin", 5309016, 30
+opaque 0xfa58, 0x510258, 0x1e
   vmt_slots 0x4f5fd4, 0, 11 ; TMeshObject
-  incbin "../opaque.bin", 5309068, 8
+opaque 0xfa8c, 0x51028c, 0x8
   vmt_slots 0x4f5fd4, 11, 19 ; TMeshObject
-  incbin "../opaque.bin", 5309114, 30
+opaque 0xfaba, 0x5102ba, 0x1e
   vmt_slots 0x4f60d8, 0, 23 ; TMeshObjectList
-  incbin "../opaque.bin", 5309190, 30
+opaque 0xfb06, 0x510306, 0x1e
   vmt_slots 0x4f61c8, 0, 25 ; TMeshMorphTarget
-  incbin "../opaque.bin", 5309270, 30
+opaque 0xfb56, 0x510356, 0x1e
   vmt_slots 0x4f62c4, 0, 20 ; TMeshMorphTargetList
-  incbin "../opaque.bin", 5309340, 30
+opaque 0xfb9c, 0x51039c, 0x1e
   vmt_slots 0x4f63b4, 0, 30 ; TMorphableMeshObject
-  incbin "../opaque.bin", 5309430, 32
+opaque 0xfbf6, 0x5103f6, 0x20
   vmt_slots 0x4f64cc, 0, 30 ; TSkinnedMeshObject
-  incbin "../opaque.bin", 5309522, 34
+opaque 0xfc52, 0x510452, 0x22
   vmt_slots 0x4f65f4, 0, 29 ; TFaceGroup
-  incbin "../opaque.bin", 5309614, 32
+opaque 0xfcae, 0x5104ae, 0x20
   vmt_slots 0x4f6708, 0, 29 ; TFGVertexIndexList
-  incbin "../opaque.bin", 5309704, 30
+opaque 0xfd08, 0x510508, 0x1e
   vmt_slots 0x4f6818, 0, 29 ; TFGVertexNormalTexIndexList
-  incbin "../opaque.bin", 5309792, 30
+opaque 0xfd60, 0x510560, 0x1e
   vmt_slots 0x4f6938, 0, 29 ; TFGIndexTexCoordList
-  incbin "../opaque.bin", 5309880, 30
+opaque 0xfdb8, 0x5105b8, 0x1e
   vmt_slots 0x4f6a4c, 0, 20 ; TFaceGroups
-  incbin "../opaque.bin", 5309950, 34
+opaque 0xfdfe, 0x5105fe, 0x22
   vmt_slots 0x4f6b7c, 0, 12 ; TVectorFile
-  incbin "../opaque.bin", 5310008, 30
+opaque 0xfe38, 0x510638, 0x1e
   vmt_slots 0x4f6c38, 0, 57 ; TOSWBaseMesh
-  incbin "../opaque.bin", 5310152, 70
+opaque 0xfec8, 0x5106c8, 0x46
   vmt_slots 0x4f6f8c, 0, 20 ; TVectorFileFormatsList
-  incbin "../opaque.bin", 5310262, 1972
+opaque 0xff36, 0x510736, 0x7b4
   vmt_slots 0x50a250, 0, 12 ; TOSWCadencer
-  incbin "../opaque.bin", 5312258, 72
+opaque 0x10702, 0x510f02, 0x48
   vmt_slots 0x50a52c, 0, 14 ; TOSWCustomCadencedComponent
-  incbin "../opaque.bin", 5312358, 30
+opaque 0x10766, 0x510f66, 0x1e
   vmt_slots 0x50a608, 0, 14 ; TOSWCadencedComponent
-  incbin "../opaque.bin", 5312416, 268
+opaque 0x107a0, 0x510fa0, 0x10c
   vmt_slots 0x50bbe8, 0, 23 ; TOSWPerlinPFXManager
-  incbin "../opaque.bin", 5312730, 608
+opaque 0x108da, 0x5110da, 0x260
   vmt_slots 0x510f14, 0, 44 ; TXSelectionBrush
-  incbin "../opaque.bin", 5313426, 284
+opaque 0x10b92, 0x511392, 0x11c
   vmt_slots 0x512a14, 0, 3 ; TOSWSoundSampling
-  incbin "../opaque.bin", 5313716, 38
+opaque 0x10cb4, 0x5114b4, 0x26
   vmt_slots 0x512b30, 0, 16 ; TOSWSoundFile
-  incbin "../opaque.bin", 5313786, 36
+opaque 0x10cfa, 0x5114fa, 0x24
   vmt_slots 0x512c2c, 0, 16 ; TOSWWAVFile
-  incbin "../opaque.bin", 5313854, 38
+opaque 0x10d3e, 0x51153e, 0x26
   vmt_slots 0x512d38, 0, 16 ; TOSWMP3File
-  incbin "../opaque.bin", 5313924, 38
+opaque 0x10d84, 0x511584, 0x26
   vmt_slots 0x512e44, 0, 16 ; TOSWOGGFile
-  incbin "../opaque.bin", 5313994, 36
+opaque 0x10dca, 0x5115ca, 0x24
   vmt_slots 0x512f58, 0, 4 ; TOSWSoundFileFormatsList
-  incbin "../opaque.bin", 5314038, 116
+opaque 0x10df6, 0x5115f6, 0x74
   vmt_slots 0x513a6c, 0, 3 ; TOSWDataSampleBase
-  incbin "../opaque.bin", 5314160, 32
+opaque 0x10e70, 0x511670, 0x20
   vmt_slots 0x513b08, 0, 8 ; TOSWSoundSample
-  incbin "../opaque.bin", 5314208, 80
+opaque 0x10ea0, 0x5116a0, 0x50
   vmt_slots 0x513e8c, 0, 10 ; TOSWSoundSamples
-  incbin "../opaque.bin", 5314308, 32
+opaque 0x10f04, 0x511704, 0x20
   vmt_slots 0x513f48, 0, 12 ; TOSWSoundLibrary
-  incbin "../opaque.bin", 5314364, 52
+opaque 0x10f3c, 0x51173c, 0x34
   vmt_slots 0x5140a4, 0, 8 ; TOSWBaseSoundSource
-  incbin "../opaque.bin", 5314432, 100
+opaque 0x10f80, 0x511780, 0x64
   vmt_slots 0x514404, 0, 8 ; TOSWSoundSource
-  incbin "../opaque.bin", 5314548, 36
+opaque 0x10ff4, 0x5117f4, 0x24
   vmt_slots 0x51461c, 0, 26 ; TOSWSoundManager
-  incbin "../opaque.bin", 5314636, 32
+opaque 0x1104c, 0x51184c, 0x20
   vmt_slots 0x514720, 0, 30 ; TOSWBSoundEmitter
-  incbin "../opaque.bin", 5314728, 30
+opaque 0x110a8, 0x5118a8, 0x1e
   vmt_slots 0x514824, 0, 20 ; TOSWSoundEmittersList
-  incbin "../opaque.bin", 5314798, 282
+opaque 0x110ee, 0x5118ee, 0x11a
   vmt_slots 0x517160, 0, 20 ; TDSList
-  incbin "../opaque.bin", 5315120, 30
+opaque 0x11230, 0x511a30, 0x1e
   vmt_slots 0x517228, 0, 2 ; TDSToken
-  incbin "../opaque.bin", 5315154, 26
+opaque 0x11252, 0x511a52, 0x1a
   vmt_slots 0x517298, 0, 3 ; TDSTokenizer
-  incbin "../opaque.bin", 5315186, 134
+opaque 0x11272, 0x511a72, 0x86
   vmt_slots 0x517f98, 0, 11 ; TDSTypeArray
-  incbin "../opaque.bin", 5315342, 132
+opaque 0x1130e, 0x511b0e, 0x84
   vmt_slots 0x518788, 0, 2 ; TDSPasToken
-  incbin "../opaque.bin", 5315478, 22
+opaque 0x11396, 0x511b96, 0x16
   vmt_slots 0x5187e8, 0, 3 ; TDSPasTokenizer
-  incbin "../opaque.bin", 5315506, 218
+opaque 0x113b2, 0x511bb2, 0xda
   vmt_slots 0x519248, 0, 19 ; TDSUnit
-  incbin "../opaque.bin", 5315762, 318
+opaque 0x114b2, 0x511cb2, 0x13e
   vmt_slots 0x51b654, 0, 1 ; TDSWatcher
-  incbin "../opaque.bin", 5316082, 154
+opaque 0x115f2, 0x511df2, 0x9a
   vmt_slots 0x51ca44, 0, 23 ; TDSProgramBlock
-  incbin "../opaque.bin", 5316282, 22
+opaque 0x116ba, 0x511eba, 0x16
   vmt_slots 0x51cafc, 0, 22 ; TDSProgram
-  incbin "../opaque.bin", 5316348, 138
+opaque 0x116fc, 0x511efc, 0x8a
   vmt_slots 0x51d7a4, 0, 22 ; TDSTypeClass
-  incbin "../opaque.bin", 5316530, 62
+opaque 0x117b2, 0x511fb2, 0x3e
   vmt_slots 0x51dd8c, 0, 11 ; TDSTypeString
-  incbin "../opaque.bin", 5316614, 352
+opaque 0x11806, 0x512006, 0x160
   vmt_slots 0x51eb58, 0, 21 ; TDSBaseObjectList
-  incbin "../opaque.bin", 5317008, 30
+opaque 0x11990, 0x512190, 0x1e
   vmt_slots 0x51ec38, 0, 10 ; TDSBaseObject
-  incbin "../opaque.bin", 5317058, 30
+opaque 0x119c2, 0x5121c2, 0x1e
   vmt_slots 0x51ecf4, 0, 10 ; TDSBaseDataObject
-  incbin "../opaque.bin", 5317108, 22
+opaque 0x119f4, 0x5121f4, 0x16
   vmt_slots 0x51ed7c, 0, 11 ; TDSTypeBase
-  incbin "../opaque.bin", 5317152, 30
+opaque 0x11a20, 0x512220, 0x1e
   vmt_slots 0x51ee24, 0, 10 ; TDSConstant
-  incbin "../opaque.bin", 5317202, 26
+opaque 0x11a52, 0x512252, 0x1a
   vmt_slots 0x51eec0, 0, 10 ; TDSVariable
-  incbin "../opaque.bin", 5317248, 22
+opaque 0x11a80, 0x512280, 0x16
   vmt_slots 0x51ef40, 0, 11 ; TDSLabel
-  incbin "../opaque.bin", 5317292, 28
+opaque 0x11aac, 0x5122ac, 0x1c
   vmt_slots 0x51efe8, 0, 6 ; TDSFunction
-  incbin "../opaque.bin", 5317332, 8
+opaque 0x11ad4, 0x5122d4, 0x8
   vmt_slots 0x51efe8, 6, 6 ; TDSFunction
-  incbin "../opaque.bin", 5317352, 30
+opaque 0x11ae8, 0x5122e8, 0x1e
   vmt_slots 0x51f094, 0, 22 ; TDSTypeCompileBase
-  incbin "../opaque.bin", 5317426, 366
+opaque 0x11b32, 0x512332, 0x16e
   vmt_slots 0x52145c, 0, 2 ; TX64_Token
-  incbin "../opaque.bin", 5317796, 22
+opaque 0x11ca4, 0x5124a4, 0x16
   vmt_slots 0x5214bc, 0, 3 ; TX64_Tokenizer
-  incbin "../opaque.bin", 5317824, 140
+opaque 0x11cc0, 0x5124c0, 0x8c
   vmt_slots 0x522018, 0, 1 ; TX64_Mnemonic
-  incbin "../opaque.bin", 5317966, 24
+opaque 0x11d4e, 0x51254e, 0x18
   vmt_slots 0x522078, 0, 1 ; TX64_LibMnemonics
-  incbin "../opaque.bin", 5317992, 24
+opaque 0x11d68, 0x512568, 0x18
   vmt_slots 0x5220ec, 0, 1 ; TX64_Library
-  incbin "../opaque.bin", 5318018, 1352
+opaque 0x11d82, 0x512582, 0x548
   vmt_slots 0x52d954, 0, 1 ; TX64_InstrStream
-  incbin "../opaque.bin", 5319372, 62
+opaque 0x122cc, 0x512acc, 0x3e
   vmt_slots 0x52e648, 0, 1 ; TX64_LinkerProg
-  incbin "../opaque.bin", 5319436, 22
+opaque 0x1230c, 0x512b0c, 0x16
   vmt_slots 0x52e6a8, 0, 1 ; TX64_Linker
-  incbin "../opaque.bin", 5319460, 108
+opaque 0x12324, 0x512b24, 0x6c
   vmt_slots 0x52f074, 0, 1 ; TDSCompileProgInfo
-  incbin "../opaque.bin", 5319570, 22
+opaque 0x12392, 0x512b92, 0x16
   vmt_slots 0x52f0d8, 0, 1 ; TDSCompilerFuncCall
-  incbin "../opaque.bin", 5319594, 50
+opaque 0x123aa, 0x512baa, 0x32
   vmt_slots 0x52f1cc, 0, 10 ; TDSCompiler
-  incbin "../opaque.bin", 5319664, 446
+opaque 0x123f0, 0x512bf0, 0x1be
   vmt_slots 0x534d78, 0, 20 ; TDSManager
-  incbin "../opaque.bin", 5320150, 646
+opaque 0x125d6, 0x512dd6, 0x286
   vmt_slots 0x53ae94, 0, 16 ; TOSWCustomBitmapFont
-  incbin "../opaque.bin", 5320828, 34
+opaque 0x1287c, 0x51307c, 0x22
   vmt_slots 0x53af84, 0, 16 ; TOSWBitmapFont
-  incbin "../opaque.bin", 5320894, 56
+opaque 0x128be, 0x5130be, 0x38
   vmt_slots 0x53b0f0, 0, 44 ; TOSWFlatText
-  incbin "../opaque.bin", 5321038, 490
+opaque 0x1294e, 0x51314e, 0x1ea
   vmt_slots 0x53e848, 0, 3 ; TOSWTextAdjust
-  incbin "../opaque.bin", 5321534, 48
+opaque 0x12b3e, 0x51333e, 0x30
   vmt_slots 0x53e96c, 0, 44 ; TOSWSpaceText
-  incbin "../opaque.bin", 5321670, 34
+opaque 0x12bc6, 0x5133c6, 0x22
   vmt_slots 0x53eabc, 0, 44 ; TOSWSpaceText2D
-  incbin "../opaque.bin", 5321792, 28
+opaque 0x12c40, 0x513440, 0x1c
   vmt_slots 0x53ebf8, 0, 4 ; TFontManager
-  incbin "../opaque.bin", 5321828, 320
+opaque 0x12c64, 0x513464, 0x140
   vmt_slots 0x5414c8, 0, 1 ; TOSWInstancePoolItem
-  incbin "../opaque.bin", 5322150, 22
+opaque 0x12da6, 0x5135a6, 0x16
   vmt_slots 0x541530, 0, 1 ; TOSWInstancePoolCollection
-  incbin "../opaque.bin", 5322174, 66
+opaque 0x12dbe, 0x5135be, 0x42
   vmt_slots 0x5418b4, 0, 5 ; TOSWSamplingScale
-  incbin "../opaque.bin", 5322250, 76
+opaque 0x12e0a, 0x51360a, 0x4c
   vmt_slots 0x541bc4, 0, 44 ; TOSWHeightField
-  incbin "../opaque.bin", 5322414, 144
+opaque 0x12eae, 0x5136ae, 0x90
   vmt_slots 0x542aac, 0, 28 ; TTGAImage
-  incbin "../opaque.bin", 5322614, 310
+opaque 0x12f76, 0x513776, 0x136
   vmt_slots 0x543f04, 0, 20 ; TXTileBlockLibrary
-  incbin "../opaque.bin", 5322964, 310
+opaque 0x130d4, 0x5138d4, 0x136
   vmt_slots 0x5459cc, 0, 1 ; TXRenderPoolItem
-  incbin "../opaque.bin", 5323276, 22
+opaque 0x1320c, 0x513a0c, 0x16
   vmt_slots 0x545a30, 0, 1 ; TXRenderPoolCollection
-  incbin "../opaque.bin", 5323300, 22
+opaque 0x13224, 0x513a24, 0x16
   vmt_slots 0x545a98, 0, 1 ; TXShaderPoolItem
-  incbin "../opaque.bin", 5323324, 22
+opaque 0x1323c, 0x513a3c, 0x16
   vmt_slots 0x545afc, 0, 1 ; TXShaderPoolCollection
-  incbin "../opaque.bin", 5323348, 22
+opaque 0x13254, 0x513a54, 0x16
   vmt_slots 0x545b64, 0, 1 ; TXRenderShaderLODPoolCollection
-  incbin "../opaque.bin", 5323372, 892
+opaque 0x1326c, 0x513a6c, 0x37c
   vmt_slots 0x54a914, 0, 1 ; TMaterialList
-  incbin "../opaque.bin", 5324266, 22
+opaque 0x135ea, 0x513dea, 0x16
   vmt_slots 0x54a974, 0, 1 ; TObjectList
-  incbin "../opaque.bin", 5324290, 22
+opaque 0x13602, 0x513e02, 0x16
   vmt_slots 0x54a9d0, 0, 1 ; TKeyFramer
-  incbin "../opaque.bin", 5324314, 24
+opaque 0x1361a, 0x513e1a, 0x18
   vmt_slots 0x54aa2c, 0, 2 ; TFile3DS
-  incbin "../opaque.bin", 5324342, 472
+opaque 0x13636, 0x513e36, 0x1d8
   vmt_slots 0x54ef64, 0, 12 ; TOSW3DSVectorFile
-  incbin "../opaque.bin", 5324838, 140
+opaque 0x13826, 0x514026, 0x8c
   vmt_slots 0x54ffe4, 0, 7 ; TOSWMD2VectorFile
-  incbin "../opaque.bin", 5324992, 8
+opaque 0x138c0, 0x5140c0, 0x8
   vmt_slots 0x54ffe4, 7, 5 ; TOSWMD2VectorFile
-  incbin "../opaque.bin", 5325010, 124
+opaque 0x138d2, 0x5140d2, 0x7c
   vmt_slots 0x5508f0, 0, 8 ; TXAnimation
-  incbin "../opaque.bin", 5325150, 52
+opaque 0x1395e, 0x51415e, 0x34
   vmt_slots 0x550a50, 0, 10 ; TXAnimations
-  incbin "../opaque.bin", 5325222, 34
+opaque 0x139a6, 0x5141a6, 0x22
   vmt_slots 0x550b30, 0, 60 ; TXBaseActor
-  incbin "../opaque.bin", 5325376, 276
+opaque 0x13a40, 0x514240, 0x114
   vmt_slots 0x5539ec, 0, 12 ; TOSWOSMVectorFile
-  incbin "../opaque.bin", 5325676, 162
+opaque 0x13b6c, 0x51436c, 0xa2
   vmt_slots 0x5545d4, 0, 8 ; TLWChunk
-  incbin "../opaque.bin", 5325854, 30
+opaque 0x13c1e, 0x51441e, 0x1e
   vmt_slots 0x554670, 0, 8 ; TLWSubChunk
-  incbin "../opaque.bin", 5325900, 28
+opaque 0x13c4c, 0x51444c, 0x1c
   vmt_slots 0x554710, 0, 5 ; TLWChunkList
-  incbin "../opaque.bin", 5325938, 24
+opaque 0x13c72, 0x514472, 0x18
   vmt_slots 0x554780, 0, 9 ; TLWParentChunk
-  incbin "../opaque.bin", 5325980, 32
+opaque 0x13c9c, 0x51449c, 0x20
   vmt_slots 0x554828, 0, 9 ; TLWPnts
-  incbin "../opaque.bin", 5326030, 36
+opaque 0x13cce, 0x5144ce, 0x24
   vmt_slots 0x5548e0, 0, 9 ; TLWPols
-  incbin "../opaque.bin", 5326084, 36
+opaque 0x13d04, 0x514504, 0x24
   vmt_slots 0x554998, 0, 8 ; TLWVMap
-  incbin "../opaque.bin", 5326136, 34
+opaque 0x13d38, 0x514538, 0x22
   vmt_slots 0x554a4c, 0, 8 ; TLWTags
-  incbin "../opaque.bin", 5326186, 32
+opaque 0x13d6a, 0x51456a, 0x20
   vmt_slots 0x554ae4, 0, 9 ; TLWSurf
-  incbin "../opaque.bin", 5326236, 36
+opaque 0x13d9c, 0x51459c, 0x24
   vmt_slots 0x554b9c, 0, 9 ; TLWLayr
-  incbin "../opaque.bin", 5326290, 34
+opaque 0x13dd2, 0x5145d2, 0x22
   vmt_slots 0x554c4c, 0, 8 ; TLWPTag
-  incbin "../opaque.bin", 5326340, 60
+opaque 0x13e04, 0x514604, 0x3c
   vmt_slots 0x554d6c, 0, 9 ; TLWClip
-  incbin "../opaque.bin", 5326418, 340
+opaque 0x13e52, 0x514652, 0x154
   vmt_slots 0x55713c, 0, 12 ; TOSWLWOVectorFile
-  incbin "../opaque.bin", 5326782, 198
+opaque 0x13fbe, 0x5147be, 0xc6
   vmt_slots 0x558090, 0, 12 ; TOSWOSSVectorFile
-  incbin "../opaque.bin", 5327004, 86
+opaque 0x1409c, 0x51489c, 0x56
   vmt_slots 0x558894, 0, 12 ; TOSWOBJVectorFile
-  incbin "../opaque.bin", 5327114, 56
+opaque 0x1410a, 0x51490a, 0x38
   vmt_slots 0x5589c8, 0, 38 ; TOSWMTLFile
-  incbin "../opaque.bin", 5327246, 36
+opaque 0x1418e, 0x51498e, 0x24
   vmt_slots 0x558bd8, 0, 29 ; TOBJFGVertexNormalTexIndexList
-  incbin "../opaque.bin", 5327340, 348
+opaque 0x141ec, 0x5149ec, 0x15c
   vmt_slots 0x55b508, 0, 1 ; TXMeshObjectsData
-  incbin "../opaque.bin", 5327690, 30
+opaque 0x1434a, 0x514b4a, 0x1e
   vmt_slots 0x55b5b4, 0, 1 ; TXMeshObjectsLibrary
-  incbin "../opaque.bin", 5327722, 74
+opaque 0x1436a, 0x514b6a, 0x4a
   vmt_slots 0x55baec, 0, 7 ; TImposter
-  incbin "../opaque.bin", 5327810, 60
+opaque 0x143c2, 0x514bc2, 0x3c
   vmt_slots 0x55bd70, 0, 18 ; TOSWImposterBuilder
-  incbin "../opaque.bin", 5327906, 88
+opaque 0x14422, 0x514c22, 0x58
   vmt_slots 0x55c0e4, 0, 8 ; TOSWStaticImposterBuilderCorona
-  incbin "../opaque.bin", 5328010, 42
+opaque 0x1448a, 0x514c8a, 0x2a
   vmt_slots 0x55c218, 0, 11 ; TOSWStaticImposterBuilderCoronas
-  incbin "../opaque.bin", 5328074, 30
+opaque 0x144ca, 0x514cca, 0x1e
   vmt_slots 0x55c304, 0, 7 ; TStaticImposter
-  incbin "../opaque.bin", 5328118, 24
+opaque 0x144f6, 0x514cf6, 0x18
   vmt_slots 0x55c37c, 0, 18 ; TOSWStaticImposterBuilder
-  incbin "../opaque.bin", 5328178, 474
+opaque 0x14532, 0x514d32, 0x1da
   vmt_slots 0x560418, 0, 60 ; TXLODActor
-  incbin "../opaque.bin", 5328772, 820
+opaque 0x14784, 0x514f84, 0x334
   vmt_slots 0x567584, 0, 44 ; TXDummyCollection
-  incbin "../opaque.bin", 5329680, 32
+opaque 0x14b10, 0x515310, 0x20
   vmt_slots 0x5676c8, 0, 8 ; TXLODActorLibItem
-  incbin "../opaque.bin", 5329728, 76
+opaque 0x14b40, 0x515340, 0x4c
   vmt_slots 0x567958, 0, 10 ; TXLODActorLibrary
-  incbin "../opaque.bin", 5329824, 132
+opaque 0x14ba0, 0x5153a0, 0x84
   vmt_slots 0x568730, 0, 44 ; TXLODProxyActor
-  incbin "../opaque.bin", 5330044, 76
+opaque 0x14c7c, 0x51547c, 0x4c
   vmt_slots 0x56a738, 0, 1 ; TXStateMachineLibrary
-  incbin "../opaque.bin", 5330122, 1056
+opaque 0x14cca, 0x5154ca, 0x420
   vmt_slots 0x56d794, 0, 3 ; TOSWFMODSAMPLE
-  incbin "../opaque.bin", 5331184, 22
+opaque 0x150f0, 0x5158f0, 0x16
   vmt_slots 0x56d7fc, 0, 26 ; TOSWSMFMOD
-  incbin "../opaque.bin", 5331258, 1474
+opaque 0x1513a, 0x51593a, 0x5c2
   vmt_slots 0x570a34, 0, 16 ; TOSWOGGVorbisFile
-  incbin "../opaque.bin", 5332764, 28
+opaque 0x1571c, 0x515f1c, 0x1c
   vmt_slots 0x570b04, 0, 3 ; TOSWOpenALSample
-  incbin "../opaque.bin", 5332798, 22
+opaque 0x1573e, 0x515f3e, 0x16
   vmt_slots 0x570b70, 0, 26 ; TOSWSMOpenAL
-  incbin "../opaque.bin", 5332872, 326
+opaque 0x15788, 0x515f88, 0x146
   vmt_slots 0x572674, 0, 8 ; TXRace
-  incbin "../opaque.bin", 5333214, 80
+opaque 0x158de, 0x5160de, 0x50
   vmt_slots 0x5729cc, 0, 10 ; TXRaces
-  incbin "../opaque.bin", 5333314, 122
+opaque 0x15942, 0x516142, 0x7a
   vmt_slots 0x5734d4, 0, 8 ; TXObjectItem
-  incbin "../opaque.bin", 5333452, 100
+opaque 0x159cc, 0x5161cc, 0x64
   vmt_slots 0x5737b0, 0, 10 ; TXObjectCollection
-  incbin "../opaque.bin", 5333572, 182
+opaque 0x15a44, 0x516244, 0xb6
   vmt_slots 0x574438, 0, 57 ; TXCoverMesh
-  incbin "../opaque.bin", 5333868, 464
+opaque 0x15b6c, 0x51636c, 0x1d0
   vmt_slots 0x576ba4, 0, 4 ; TXSeasonSetLibrary
-  incbin "../opaque.bin", 5334340, 102
+opaque 0x15d44, 0x516544, 0x66
   vmt_slots 0x577420, 0, 3 ; TXPatternFreq
-  incbin "../opaque.bin", 5334448, 26
+opaque 0x15db0, 0x5165b0, 0x1a
   vmt_slots 0x577498, 0, 20 ; TXPatternFreqs
-  incbin "../opaque.bin", 5334514, 28
+opaque 0x15df2, 0x5165f2, 0x1c
   vmt_slots 0x577574, 0, 3 ; TXBridgePatternFreq
-  incbin "../opaque.bin", 5334548, 24
+opaque 0x15e14, 0x516614, 0x18
   vmt_slots 0x5775e0, 0, 20 ; TXBridgePatternFreqs
-  incbin "../opaque.bin", 5334612, 70
+opaque 0x15e54, 0x516654, 0x46
   vmt_slots 0x577ad4, 0, 13 ; TOSWWin32Context
-  incbin "../opaque.bin", 5334708, 408
+opaque 0x15eb4, 0x5166b4, 0x198
   vmt_slots 0x5796ac, 0, 53 ; TOSWSceneViewer
-  incbin "../opaque.bin", 5335222, 300
+opaque 0x160b6, 0x5168b6, 0x12c
   vmt_slots 0x57aad0, 0, 17 ; TOSWFullScreenViewer
-  incbin "../opaque.bin", 5335556, 210
+opaque 0x16204, 0x516a04, 0xd2
   vmt_slots 0x57bcdc, 0, 12 ; TXViewer
-  incbin "../opaque.bin", 5335790, 298
+opaque 0x162ee, 0x516aee, 0x12a
   vmt_slots 0x57d538, 0, 93 ; TXButton
-  incbin "../opaque.bin", 5336274, 32
+opaque 0x164d2, 0x516cd2, 0x20
   vmt_slots 0x57d728, 0, 8 ; TXButtonItem
-  incbin "../opaque.bin", 5336322, 38
+opaque 0x16502, 0x516d02, 0x26
   vmt_slots 0x57d81c, 0, 10 ; TXButtonCollection
-  incbin "../opaque.bin", 5336380, 226
+opaque 0x1653c, 0x516d3c, 0xe2
   vmt_slots 0x57f180, 0, 5 ; TOSWFlareGradient
-  incbin "../opaque.bin", 5336616, 48
+opaque 0x16628, 0x516e28, 0x30
   vmt_slots 0x57f2bc, 0, 44 ; TOSWLensFlare
-  incbin "../opaque.bin", 5336752, 134
+opaque 0x166b0, 0x516eb0, 0x86
   vmt_slots 0x57f79c, 0, 44 ; TOSWTextureLensFlare
-  incbin "../opaque.bin", 5336974, 918
+opaque 0x1678e, 0x516f8e, 0x396
   vmt_slots 0x58adec, 0, 8 ; TXStar
-  incbin "../opaque.bin", 5337908, 38
+opaque 0x16b34, 0x517334, 0x26
   vmt_slots 0x58aee4, 0, 10 ; TXStars
-  incbin "../opaque.bin", 5337966, 184
+opaque 0x16b6e, 0x51736e, 0xb8
   vmt_slots 0x58be3c, 0, 44 ; TXSkyDome
-  incbin "../opaque.bin", 5338238, 404
+opaque 0x16c7e, 0x51747e, 0x194
   vmt_slots 0x58f554, 0, 8 ; TXCloudItem
-  incbin "../opaque.bin", 5338658, 66
+opaque 0x16e22, 0x517622, 0x42
   vmt_slots 0x58f83c, 0, 10 ; TXCloudsCollection
-  incbin "../opaque.bin", 5338744, 34
+opaque 0x16e78, 0x517678, 0x22
   vmt_slots 0x58f928, 0, 44 ; TXCloud
-  incbin "../opaque.bin", 5338866, 62
+opaque 0x16ef2, 0x5176f2, 0x3e
   vmt_slots 0x58fb68, 0, 44 ; TXCloudsBlock
-  incbin "../opaque.bin", 5339016, 374
+opaque 0x16f88, 0x517788, 0x176
   vmt_slots 0x5935b8, 0, 17 ; TOSWProcTextureNoise
-  incbin "../opaque.bin", 5339424, 48
+opaque 0x17120, 0x517920, 0x30
   vmt_slots 0x593744, 0, 1 ; TOSWProcTextureNoiseTIE
-  incbin "../opaque.bin", 5339474, 154
+opaque 0x17152, 0x517952, 0x9a
   vmt_slots 0x5944cc, 0, 8 ; TXParticleItem
-  incbin "../opaque.bin", 5339644, 84
+opaque 0x171fc, 0x5179fc, 0x54
   vmt_slots 0x5948fc, 0, 10 ; TXParticleCollection
-  incbin "../opaque.bin", 5339748, 36
+opaque 0x17264, 0x517a64, 0x24
   vmt_slots 0x5949f4, 0, 44 ; TXParticleCube
-  incbin "../opaque.bin", 5339872, 356
+opaque 0x172e0, 0x517ae0, 0x164
   vmt_slots 0x5978d8, 0, 14 ; TXCameraTrackList
-  incbin "../opaque.bin", 5340256, 254
+opaque 0x17460, 0x517c60, 0xfe
   vmt_slots 0x599c78, 0, 44 ; TXArrowBrush
-  incbin "../opaque.bin", 5340598, 358
+opaque 0x175b6, 0x517db6, 0x166
   vmt_slots 0x59cac8, 0, 44 ; TXEnvironment
-  incbin "../opaque.bin", 5341044, 440
+opaque 0x17774, 0x517f74, 0x1b8
   vmt_slots 0x5a1b18, 0, 8 ; TXMMPrimitiveItem
-  incbin "../opaque.bin", 5341500, 34
+opaque 0x1793c, 0x51813c, 0x22
   vmt_slots 0x5a1bdc, 0, 11 ; TXMMPrimitiveCollection
-  incbin "../opaque.bin", 5341556, 94
+opaque 0x17974, 0x518174, 0x5e
   vmt_slots 0x5a21d0, 0, 1 ; TOSWKeyboard
-  incbin "../opaque.bin", 5341652, 508
+opaque 0x179d4, 0x5181d4, 0x1fc
   vmt_slots 0x5a3f5c, 0, 8 ; TXFontItem
-  incbin "../opaque.bin", 5342176, 50
+opaque 0x17be0, 0x5183e0, 0x32
   vmt_slots 0x5a4074, 0, 10 ; TXFontCollection
-  incbin "../opaque.bin", 5342246, 114
+opaque 0x17c26, 0x518426, 0x72
   vmt_slots 0x5a4a54, 0, 8 ; TXWideFontItem
-  incbin "../opaque.bin", 5342376, 84
+opaque 0x17ca8, 0x5184a8, 0x54
   vmt_slots 0x5a4dfc, 0, 10 ; TXWideFontCollection
-  incbin "../opaque.bin", 5342480, 136
+opaque 0x17d10, 0x518510, 0x88
   vmt_slots 0x5a58cc, 0, 44 ; TOSWHUDSprite
-  incbin "../opaque.bin", 5342704, 78
+opaque 0x17df0, 0x5185f0, 0x4e
   vmt_slots 0x5a5de0, 0, 8 ; TXCursorItem
-  incbin "../opaque.bin", 5342798, 56
+opaque 0x17e4e, 0x51864e, 0x38
   vmt_slots 0x5a5fdc, 0, 9 ; TXCursorsCollection
-  incbin "../opaque.bin", 5342872, 8
+opaque 0x17e98, 0x518698, 0x8
   vmt_slots 0x5a5fdc, 9, 1 ; TXCursorsCollection
-  incbin "../opaque.bin", 5342882, 38
+opaque 0x17ea2, 0x5186a2, 0x26
   vmt_slots 0x5a60f4, 0, 44 ; TXCursorLayer
-  incbin "../opaque.bin", 5343008, 112
+opaque 0x17f20, 0x518720, 0x70
   vmt_slots 0x5a6d00, 0, 92 ; TXEditControl
-  incbin "../opaque.bin", 5343304, 140
+opaque 0x18048, 0x518848, 0x8c
   vmt_slots 0x5a7d0c, 0, 92 ; TXGuiScroll
-  incbin "../opaque.bin", 5343628, 30
+opaque 0x1818c, 0x51898c, 0x1e
   vmt_slots 0x5a7efc, 0, 65 ; TXGuiHScroll
-  incbin "../opaque.bin", 5343788, 8
+opaque 0x1822c, 0x518a2c, 0x8
   vmt_slots 0x5a7efc, 65, 27 ; TXGuiHScroll
-  incbin "../opaque.bin", 5343850, 30
+opaque 0x1826a, 0x518a6a, 0x1e
   vmt_slots 0x5a80f4, 0, 92 ; TXGuiVScroll
-  incbin "../opaque.bin", 5344064, 86
+opaque 0x18340, 0x518b40, 0x56
   vmt_slots 0x5a8e74, 0, 94 ; TXGuiLayer
-  incbin "../opaque.bin", 5344338, 238
+opaque 0x18452, 0x518c52, 0xee
   vmt_slots 0x5aa1c4, 0, 5 ; TCustomWinSocket
-  incbin "../opaque.bin", 5344586, 40
+opaque 0x1854a, 0x518d4a, 0x28
   vmt_slots 0x5aa294, 0, 5 ; TClientWinSocket
-  incbin "../opaque.bin", 5344636, 22
+opaque 0x1857c, 0x518d7c, 0x16
   vmt_slots 0x5aa308, 0, 5 ; TServerClientWinSocket
-  incbin "../opaque.bin", 5344668, 36
+opaque 0x1859c, 0x518d9c, 0x24
   vmt_slots 0x5aa404, 0, 6 ; TServerWinSocket
-  incbin "../opaque.bin", 5344716, 40
+opaque 0x185cc, 0x518dcc, 0x28
   vmt_slots 0x5aa4b4, 0, 2 ; TServerAcceptThread
-  incbin "../opaque.bin", 5344760, 22
+opaque 0x185f8, 0x518df8, 0x16
   vmt_slots 0x5aa51c, 0, 6 ; TServerClientThread
-  incbin "../opaque.bin", 5344794, 32
+opaque 0x1861a, 0x518e1a, 0x20
   vmt_slots 0x5aa5c4, 0, 15 ; TAbstractSocket
-  incbin "../opaque.bin", 5344856, 36
+opaque 0x18658, 0x518e58, 0x24
   vmt_slots 0x5aa6ac, 0, 15 ; TCustomSocket
-  incbin "../opaque.bin", 5344922, 30
+opaque 0x1869a, 0x518e9a, 0x1e
   vmt_slots 0x5aa76c, 0, 15 ; TClientSocket
-  incbin "../opaque.bin", 5344982, 70
+opaque 0x186d6, 0x518ed6, 0x46
   vmt_slots 0x5aa9f0, 0, 15 ; TCustomServerSocket
-  incbin "../opaque.bin", 5345082, 30
+opaque 0x1873a, 0x518f3a, 0x1e
   vmt_slots 0x5aaabc, 0, 15 ; TServerSocket
-  incbin "../opaque.bin", 5345142, 524
+opaque 0x18776, 0x518f76, 0x20c
   vmt_slots 0x5ad940, 0, 1 ; EIdSocketError
-  incbin "../opaque.bin", 5345668, 258
+opaque 0x18984, 0x519184, 0x102
   vmt_slots 0x5aed88, 0, 4 ; TIdSocketList
-  incbin "../opaque.bin", 5345934, 24
+opaque 0x18a8e, 0x51928e, 0x18
   vmt_slots 0x5aedf4, 0, 33 ; TIdStack
-  incbin "../opaque.bin", 5346024, 350
+opaque 0x18ae8, 0x5192e8, 0x15e
   vmt_slots 0x5af7a0, 0, 4 ; TIdSocketListWindows
-  incbin "../opaque.bin", 5346382, 22
+opaque 0x18c4e, 0x51944e, 0x16
   vmt_slots 0x5af814, 0, 33 ; TIdStackWindows
-  incbin "../opaque.bin", 5346470, 368
+opaque 0x18ca6, 0x5194a6, 0x170
   vmt_slots 0x5b0ef8, 0, 12 ; TIdBaseComponent
-  incbin "../opaque.bin", 5346862, 66
+opaque 0x18e2e, 0x51962e, 0x42
   vmt_slots 0x5b1124, 0, 15 ; TIdComponent
-  incbin "../opaque.bin", 5346958, 116
+opaque 0x18e8e, 0x51968e, 0x74
   vmt_slots 0x5b1478, 0, 10 ; TIdSocketHandles
-  incbin "../opaque.bin", 5347094, 32
+opaque 0x18f16, 0x519716, 0x20
   vmt_slots 0x5b1534, 0, 11 ; TIdSocketHandle
-  incbin "../opaque.bin", 5347148, 284
+opaque 0x18f4c, 0x51974c, 0x11c
   vmt_slots 0x5b1f8c, 0, 2 ; TIdBaseThread
-  incbin "../opaque.bin", 5347436, 24
+opaque 0x1906c, 0x51986c, 0x18
   vmt_slots 0x5b1ff0, 0, 4 ; TIdThread
-  incbin "../opaque.bin", 5347468, 8
+opaque 0x1908c, 0x51988c, 0x8
   vmt_slots 0x5b1ff0, 4, 11 ; TIdThread
-  incbin "../opaque.bin", 5347498, 80
+opaque 0x190aa, 0x5198aa, 0x50
   vmt_slots 0x5b252c, 0, 18 ; TIdUDPBase
-  incbin "../opaque.bin", 5347614, 66
+opaque 0x1911e, 0x51991e, 0x42
   vmt_slots 0x5b2944, 0, 15 ; TIdUDPListenerThread
-  incbin "../opaque.bin", 5347710, 26
+opaque 0x1917e, 0x51997e, 0x1a
   vmt_slots 0x5b29e4, 0, 19 ; TIdUDPServer
-  incbin "../opaque.bin", 5347774, 90
+opaque 0x191be, 0x5199be, 0x5a
   vmt_slots 0x5b30c4, 0, 18 ; TIdUDPClient
-  incbin "../opaque.bin", 5347900, 46
+opaque 0x1923c, 0x519a3c, 0x2e
   vmt_slots 0x5b325c, 0, 1 ; TXLanPublicServer
-  incbin "../opaque.bin", 5347948, 24
+opaque 0x1926c, 0x519a6c, 0x18
   vmt_slots 0x5b32c0, 0, 1 ; TXLanPublicServerClient
-  incbin "../opaque.bin", 5347974, 30
+opaque 0x19286, 0x519a86, 0x1e
   vmt_slots 0x5b334c, 0, 1 ; TXLanPublicServerSession
-  incbin "../opaque.bin", 5348006, 216
+opaque 0x192a6, 0x519aa6, 0xd8
   vmt_slots 0x5b4a18, 0, 5 ; TXLanServerInfoBase
-  incbin "../opaque.bin", 5348232, 32
+opaque 0x19388, 0x519b88, 0x20
   vmt_slots 0x5b4ab8, 0, 4 ; TXLanClientInfoBase
-  incbin "../opaque.bin", 5348272, 28
+opaque 0x193b0, 0x519bb0, 0x1c
   vmt_slots 0x5b4b44, 0, 16 ; TXLan
-  incbin "../opaque.bin", 5348332, 66
+opaque 0x193ec, 0x519bec, 0x42
   vmt_slots 0x5b4c94, 0, 3 ; TSendDataThread
-  incbin "../opaque.bin", 5348404, 650
+opaque 0x19434, 0x519c34, 0x28a
   vmt_slots 0x5bb3c0, 0, 85 ; TXPerfView
-  incbin "../opaque.bin", 5349224, 98
+opaque 0x19768, 0x519f68, 0x62
   vmt_slots 0x5bbda8, 0, 44 ; TXAIRegionViewer
-  incbin "../opaque.bin", 5349410, 74
+opaque 0x19822, 0x51a022, 0x4a
   vmt_slots 0x5bc3d8, 0, 28 ; TXBaseGaussShader
-  incbin "../opaque.bin", 5349540, 48
+opaque 0x198a4, 0x51a0a4, 0x30
   vmt_slots 0x5bc5b0, 0, 28 ; TXPHDRGaussShader
-  incbin "../opaque.bin", 5349644, 90
+opaque 0x1990c, 0x51a10c, 0x5a
   vmt_slots 0x5bd050, 0, 26 ; TXPHDRFilterShader
-  incbin "../opaque.bin", 5349786, 102
+opaque 0x1999a, 0x51a19a, 0x66
   vmt_slots 0x5bd8dc, 0, 26 ; TXPHDRToneMapShader
-  incbin "../opaque.bin", 5349940, 1232
+opaque 0x19a34, 0x51a234, 0x4d0
   vmt_slots 0x5d63d4, 0, 8 ; TXGroupDataViewerItem
-  incbin "../opaque.bin", 5351188, 54
+opaque 0x19f14, 0x51a714, 0x36
   vmt_slots 0x5d663c, 0, 10 ; TXGroupDataViewerCollection
-  incbin "../opaque.bin", 5351262, 30
+opaque 0x19f5e, 0x51a75e, 0x1e
   vmt_slots 0x5d670c, 0, 8 ; TXGroupZoneItem
-  incbin "../opaque.bin", 5351308, 58
+opaque 0x19f8c, 0x51a78c, 0x3a
   vmt_slots 0x5d685c, 0, 10 ; TXGroupZonesCollection
-  incbin "../opaque.bin", 5351386, 30
+opaque 0x19fda, 0x51a7da, 0x1e
   vmt_slots 0x5d6924, 0, 44 ; TXGroupDataViewer
-  incbin "../opaque.bin", 5351504, 70
+opaque 0x1a050, 0x51a850, 0x46
   vmt_slots 0x5d6de4, 0, 8 ; TXPlayerZoneItem
-  incbin "../opaque.bin", 5351590, 30
+opaque 0x1a0a6, 0x51a8a6, 0x1e
   vmt_slots 0x5d6e98, 0, 10 ; TXPlayerZonesCollection
-  incbin "../opaque.bin", 5351640, 164
+opaque 0x1a0d8, 0x51a8d8, 0xa4
   vmt_slots 0x5d9728, 0, 44 ; TXHighlightRender
-  incbin "../opaque.bin", 5351892, 72
+opaque 0x1a1d4, 0x51a9d4, 0x48
   vmt_slots 0x5d9f70, 0, 12 ; TXRender
-  incbin "../opaque.bin", 5351988, 44
+opaque 0x1a234, 0x51aa34, 0x2c
   vmt_slots 0x5da064, 0, 44 ; TXRenderTree
-  incbin "../opaque.bin", 5352120, 384
+opaque 0x1a2b8, 0x51aab8, 0x180
   vmt_slots 0x5dc820, 0, 8 ; TXProgressBarCollectionItem
-  incbin "../opaque.bin", 5352520, 34
+opaque 0x1a448, 0x51ac48, 0x22
   vmt_slots 0x5dc908, 0, 10 ; TXProgressBarCollection
-  incbin "../opaque.bin", 5352574, 62
+opaque 0x1a47e, 0x51ac7e, 0x3e
   vmt_slots 0x5dcd58, 0, 8 ; TXTileCollisionTag
-  incbin "../opaque.bin", 5352652, 36
+opaque 0x1a4cc, 0x51accc, 0x24
   vmt_slots 0x5dce64, 0, 8 ; TXAngleCollisionTag
-  incbin "../opaque.bin", 5352704, 38
+opaque 0x1a500, 0x51ad00, 0x26
   vmt_slots 0x5dcf80, 0, 10 ; TXTileCollisionTagCollection
-  incbin "../opaque.bin", 5352762, 46
+opaque 0x1a53a, 0x51ad3a, 0x2e
   vmt_slots 0x5dd084, 0, 10 ; TXAngleCollisionTagCollection
-  incbin "../opaque.bin", 5352828, 88
+opaque 0x1a57c, 0x51ad7c, 0x58
   vmt_slots 0x5dd8d8, 0, 1 ; TXLocaleTable
-  incbin "../opaque.bin", 5352918, 196
+opaque 0x1a5d6, 0x51add6, 0xc4
   vmt_slots 0x5de7bc, 0, 1 ; TXWideStack
-  incbin "../opaque.bin", 5353116, 26
+opaque 0x1a69c, 0x51ae9c, 0x1a
   vmt_slots 0x5de82c, 0, 1 ; TXWideTable
-  incbin "../opaque.bin", 5353144, 240
+opaque 0x1a6b8, 0x51aeb8, 0xf0
   vmt_slots 0x5df81c, 0, 1 ; TXSchemeObject
-  incbin "../opaque.bin", 5353386, 22
+opaque 0x1a7aa, 0x51afaa, 0x16
   vmt_slots 0x5df87c, 0, 1 ; TXSchemeTower
-  incbin "../opaque.bin", 5353410, 24
+opaque 0x1a7c2, 0x51afc2, 0x18
   vmt_slots 0x5df8dc, 0, 20 ; TXSchemeTowerList
-  incbin "../opaque.bin", 5353474, 52
+opaque 0x1a802, 0x51b002, 0x34
   vmt_slots 0x5dfa1c, 0, 20 ; TXSchemeDonjonList
-  incbin "../opaque.bin", 5353566, 74
+opaque 0x1a85e, 0x51b05e, 0x4a
   vmt_slots 0x5dfdd8, 0, 20 ; TXCastleSchemeList
-  incbin "../opaque.bin", 5353680, 32
+opaque 0x1a8d0, 0x51b0d0, 0x20
   vmt_slots 0x5dfebc, 0, 8 ; TXCastleSchemesItem
-  incbin "../opaque.bin", 5353728, 36
+opaque 0x1a900, 0x51b100, 0x24
   vmt_slots 0x5dffd0, 0, 10 ; TXCastleSchemesCollection
-  incbin "../opaque.bin", 5353784, 256
+opaque 0x1a938, 0x51b138, 0x100
   vmt_slots 0x5e08a4, 0, 14 ; TXQueryMachine
-  incbin "../opaque.bin", 5354068, 740
+opaque 0x1aa54, 0x51b254, 0x2e4
   vmt_slots 0x5e56f8, 0, 63 ; TCustomMaskEdit
-  incbin "../opaque.bin", 5354934, 222
+opaque 0x1adb6, 0x51b5b6, 0xde
   vmt_slots 0x5e7808, 0, 65 ; TInplaceEdit
-  incbin "../opaque.bin", 5355286, 88
+opaque 0x1af16, 0x51b716, 0x58
   vmt_slots 0x5e7c04, 0, 58 ; TCustomGrid
-  incbin "../opaque.bin", 5355490, 162
+opaque 0x1afe2, 0x51b7e2, 0xa2
   vmt_slots 0x5e7fc8, 0, 14 ; TCustomDrawGrid
-  incbin "../opaque.bin", 5355680, 8
+opaque 0x1b0a0, 0x51b8a0, 0x8
   vmt_slots 0x5e7fc8, 14, 44 ; TCustomDrawGrid
-  incbin "../opaque.bin", 5355776, 42
+opaque 0x1b100, 0x51b900, 0x2a
   vmt_slots 0x5e815c, 0, 58 ; TDrawGrid
-  incbin "../opaque.bin", 5355934, 226
+opaque 0x1b19e, 0x51b99e, 0xe2
   vmt_slots 0x5e8b9c, 0, 32 ; TStringGridStrings
-  incbin "../opaque.bin", 5356224, 32
+opaque 0x1b2c0, 0x51bac0, 0x20
   vmt_slots 0x5e8ca8, 0, 58 ; TStringGrid
-  incbin "../opaque.bin", 5356372, 386
+opaque 0x1b354, 0x51bb54, 0x182
   vmt_slots 0x5ef54c, 0, 32 ; TStringSparseList
-  incbin "../opaque.bin", 5356822, 184
+opaque 0x1b516, 0x51bd16, 0xb8
   vmt_slots 0x5f0a64, 0, 1 ; TProfilerManager
-  incbin "../opaque.bin", 5357008, 100
+opaque 0x1b5d0, 0x51bdd0, 0x64
   vmt_slots 0x5f1328, 0, 5 ; TOSWDamping
-  incbin "../opaque.bin", 5357118, 36
+opaque 0x1b63e, 0x51be3e, 0x24
   vmt_slots 0x5f1428, 0, 30 ; TOSWBInertia
-  incbin "../opaque.bin", 5357214, 268
+opaque 0x1b69e, 0x51be9e, 0x10c
   vmt_slots 0x5f2de0, 0, 78 ; TXGroupHUDItem
-  incbin "../opaque.bin", 5357638, 30
+opaque 0x1b846, 0x51c046, 0x1e
   vmt_slots 0x5f2fa0, 0, 24 ; TXGroupHUDCollection
-  incbin "../opaque.bin", 5357716, 8
+opaque 0x1b894, 0x51c094, 0x8
   vmt_slots 0x5f2fa0, 24, 54 ; TXGroupHUDCollection
-  incbin "../opaque.bin", 5357832, 114
+opaque 0x1b908, 0x51c108, 0x72
   vmt_slots 0x5f44a4, 0, 92 ; TXGuiListBox
-  incbin "../opaque.bin", 5358130, 30
+opaque 0x1ba32, 0x51c232, 0x1e
   vmt_slots 0x5f469c, 0, 93 ; TXGuiComboBox
-  incbin "../opaque.bin", 5358346, 182
+opaque 0x1bb0a, 0x51c30a, 0xb6
   vmt_slots 0x5f65e8, 0, 93 ; TXGuiPageControlItem
-  incbin "../opaque.bin", 5358714, 32
+opaque 0x1bc7a, 0x51c47a, 0x20
   vmt_slots 0x5f67f8, 0, 92 ; TXGuiPageControl
-  incbin "../opaque.bin", 5358930, 54
+opaque 0x1bd52, 0x51c552, 0x36
   vmt_slots 0x5f6e70, 0, 79 ; TXGuiBackground
-  incbin "../opaque.bin", 5359142, 458
+opaque 0x1be26, 0x51c626, 0x1ca
   vmt_slots 0x5fa2b4, 0, 61 ; TExecuteForm
-  incbin "../opaque.bin", 5359722, 1178
+opaque 0x1c06a, 0x51c86a, 0x49a
   vmt_slots 0x604134, 0, 8 ; TOSWPathNode
-  incbin "../opaque.bin", 5360916, 72
+opaque 0x1c514, 0x51cd14, 0x48
   vmt_slots 0x604320, 0, 11 ; TOSWPathNodes
-  incbin "../opaque.bin", 5361010, 34
+opaque 0x1c572, 0x51cd72, 0x22
   vmt_slots 0x6043dc, 0, 8 ; TOSWMovementPath
-  incbin "../opaque.bin", 5361060, 54
+opaque 0x1c5a4, 0x51cda4, 0x36
   vmt_slots 0x604594, 0, 11 ; TOSWMovementPaths
-  incbin "../opaque.bin", 5361136, 32
+opaque 0x1c5f0, 0x51cdf0, 0x20
   vmt_slots 0x604658, 0, 30 ; TOSWMovement
-  incbin "../opaque.bin", 5361228, 2648
+opaque 0x1c64c, 0x51ce4c, 0xa58
   vmt_slots 0x611bfc, 0, 30 ; TXPoolBehaviour
-  incbin "../opaque.bin", 5363936, 54
+opaque 0x1d0e0, 0x51d8e0, 0x36
   vmt_slots 0x611d80, 0, 1 ; TXRayCastBehaviourAxis
-  incbin "../opaque.bin", 5363992, 24
+opaque 0x1d118, 0x51d918, 0x18
   vmt_slots 0x611de8, 0, 30 ; TXProgressChildrenBehaviour
-  incbin "../opaque.bin", 5364076, 30
+opaque 0x1d16c, 0x51d96c, 0x1e
   vmt_slots 0x611f04, 0, 30 ; TXMiniMapPrimitiveBehaviour
-  incbin "../opaque.bin", 5364166, 88
+opaque 0x1d1c6, 0x51d9c6, 0x58
   vmt_slots 0x6120f4, 0, 30 ; TXConditionMachineBehaviour
-  incbin "../opaque.bin", 5364314, 30
+opaque 0x1d25a, 0x51da5a, 0x1e
   vmt_slots 0x612210, 0, 30 ; TXProgressStateMachineBehaviour
-  incbin "../opaque.bin", 5364404, 30
+opaque 0x1d2b4, 0x51dab4, 0x1e
   vmt_slots 0x612334, 0, 30 ; TXRayCastBehaviour
-  incbin "../opaque.bin", 5364494, 32
+opaque 0x1d30e, 0x51db0e, 0x20
   vmt_slots 0x61243c, 0, 30 ; TXMoveRotateWaveBehaviour
-  incbin "../opaque.bin", 5364586, 38
+opaque 0x1d36a, 0x51db6a, 0x26
   vmt_slots 0x612574, 0, 30 ; TXRotationBehaviour
-  incbin "../opaque.bin", 5364684, 32
+opaque 0x1d3cc, 0x51dbcc, 0x20
   vmt_slots 0x612694, 0, 30 ; TXTiltBehaviour
-  incbin "../opaque.bin", 5364776, 46
+opaque 0x1d428, 0x51dc28, 0x2e
   vmt_slots 0x6128c0, 0, 30 ; TXPhysicalFallBehaviour
-  incbin "../opaque.bin", 5364882, 64
+opaque 0x1d492, 0x51dc92, 0x40
   vmt_slots 0x612bf0, 0, 30 ; TXTurnObjectBehaviour
-  incbin "../opaque.bin", 5365006, 40
+opaque 0x1d50e, 0x51dd0e, 0x28
   vmt_slots 0x612d94, 0, 30 ; TXTLFAnimationBehaviour
-  incbin "../opaque.bin", 5365106, 34
+opaque 0x1d572, 0x51dd72, 0x22
   vmt_slots 0x612ecc, 0, 30 ; TXThrowBehaviour
-  incbin "../opaque.bin", 5365200, 56
+opaque 0x1d5d0, 0x51ddd0, 0x38
   vmt_slots 0x6130ec, 0, 30 ; TXTLFAnimationChildrenBehaviour
-  incbin "../opaque.bin", 5365316, 32
+opaque 0x1d644, 0x51de44, 0x20
   vmt_slots 0x613234, 0, 30 ; TXRollBehaviour
-  incbin "../opaque.bin", 5365408, 30
+opaque 0x1d6a0, 0x51dea0, 0x1e
   vmt_slots 0x613338, 0, 30 ; TXThrowUpBehaviour
-  incbin "../opaque.bin", 5365498, 30
+opaque 0x1d6fa, 0x51defa, 0x1e
   vmt_slots 0x613440, 0, 30 ; TXDecalTransformBehaviour
-  incbin "../opaque.bin", 5365588, 52
+opaque 0x1d754, 0x51df54, 0x34
   vmt_slots 0x6135b4, 0, 30 ; TXDecalChildrenBehaviour
-  incbin "../opaque.bin", 5365700, 30
+opaque 0x1d7c4, 0x51dfc4, 0x1e
   vmt_slots 0x6136cc, 0, 30 ; TXDelayDestroyBehaviour
-  incbin "../opaque.bin", 5365790, 52
+opaque 0x1d81e, 0x51e01e, 0x34
   vmt_slots 0x613844, 0, 30 ; TXDelayDestroyListBehaviour
-  incbin "../opaque.bin", 5365902, 20412
+opaque 0x1d88e, 0x51e08e, 0x4fbc
   vmt_slots 0x6bcc84, 0, 7 ; TXReadMemoryStream
-  incbin "../opaque.bin", 5386328, 44
+opaque 0x22858, 0x523058, 0x2c
   vmt_slots 0x6bcd54, 0, 1 ; TXHash128
-  incbin "../opaque.bin", 5386374, 22
+opaque 0x22886, 0x523086, 0x16
   vmt_slots 0x6bcdb0, 0, 1 ; TXHashMessageDigest
-  incbin "../opaque.bin", 5386398, 22
+opaque 0x2289e, 0x52309e, 0x16
   vmt_slots 0x6bce14, 0, 5 ; TXHashMessageDigest4
-  incbin "../opaque.bin", 5386430, 22
+opaque 0x228be, 0x5230be, 0x16
   vmt_slots 0x6bce8c, 0, 6 ; TXHashMessageDigest5
-  incbin "../opaque.bin", 5386464, 1594
+opaque 0x228e0, 0x5230e0, 0x63a
   vmt_slots 0x6c8650, 0, 41 ; TXAlphaFadeAnimationEffect
-  incbin "../opaque.bin", 5388140, 40
+opaque 0x22f6c, 0x52376c, 0x28
   vmt_slots 0x6c87cc, 0, 41 ; TXZBufferEffect
-  incbin "../opaque.bin", 5388262, 58
+opaque 0x22fe6, 0x5237e6, 0x3a
   vmt_slots 0x6c897c, 0, 41 ; TXLifeColorEffect
-  incbin "../opaque.bin", 5388402, 40
+opaque 0x23072, 0x523872, 0x28
   vmt_slots 0x6c8adc, 0, 41 ; TXSecMaterialEffect
-  incbin "../opaque.bin", 5388524, 32
+opaque 0x230ec, 0x5238ec, 0x20
   vmt_slots 0x6c8c28, 0, 41 ; TXRenderDeferredEffect
-  incbin "../opaque.bin", 5388638, 30
+opaque 0x2315e, 0x52395e, 0x1e
   vmt_slots 0x6c8d68, 0, 41 ; TXTLFAnimationEffect
-  incbin "../opaque.bin", 5388750, 32
+opaque 0x231ce, 0x5239ce, 0x20
   vmt_slots 0x6c8ea4, 0, 41 ; TXAlphaFadeAroundEffect
-  incbin "../opaque.bin", 5388864, 32
+opaque 0x23240, 0x523a40, 0x20
   vmt_slots 0x6c8ff8, 0, 2 ; TXHighlightEffect
-  incbin "../opaque.bin", 5388900, 8
+opaque 0x23264, 0x523a64, 0x8
   vmt_slots 0x6c8ff8, 2, 39 ; TXHighlightEffect
-  incbin "../opaque.bin", 5388986, 4378
+opaque 0x232ba, 0x523aba, 0x111a
   vmt_slots 0x6eb540, 0, 2 ; TXDebugLines
-  incbin "../opaque.bin", 5393368, 26
+opaque 0x243d8, 0x524bd8, 0x1a
   vmt_slots 0x6eb5a4, 0, 13 ; TXDebugLinesManager
-  incbin "../opaque.bin", 5393420, 3412
+opaque 0x2440c, 0x524c0c, 0xd54
   vmt_slots 0x6f4224, 0, 13 ; TSteamCallbacksManager
-  incbin "../opaque.bin", 5396858, 4770
+opaque 0x2517a, 0x52597a, 0x12a2
   vmt_slots 0x7055c8, 0, 20 ; TXDMScript
-  incbin "../opaque.bin", 5401668, 102
+opaque 0x26444, 0x526c44, 0x66
   vmt_slots 0x7057c4, 0, 20 ; TXSerialProcList
-  incbin "../opaque.bin", 5401810, 28
+opaque 0x264d2, 0x526cd2, 0x1c
   vmt_slots 0x7058a0, 0, 2 ; TScriptThread
-  incbin "../opaque.bin", 5401842, 1136
+opaque 0x264f2, 0x526cf2, 0x470
   vmt_slots 0x70efc4, 0, 12 ; TXProject
-  incbin "../opaque.bin", 5403002, 1054
+opaque 0x2697a, 0x52717a, 0x41e
   vmt_slots 0x7183e0, 0, 20 ; TXTileMapSchemesList
-  incbin "../opaque.bin", 5404096, 52
+opaque 0x26dc0, 0x5275c0, 0x34
   vmt_slots 0x718524, 0, 20 ; TXRiverColorList
-  incbin "../opaque.bin", 5404188, 30
+opaque 0x26e1c, 0x52761c, 0x1e
   vmt_slots 0x718604, 0, 20 ; TXColorPatternsList
-  incbin "../opaque.bin", 5404258, 30
+opaque 0x26e62, 0x527662, 0x1e
   vmt_slots 0x7186e4, 0, 20 ; TXTileChallengeList
-  incbin "../opaque.bin", 5404328, 32
+opaque 0x26ea8, 0x5276a8, 0x20
   vmt_slots 0x7187e8, 0, 20 ; TXBridgeInfoList
-  incbin "../opaque.bin", 5404400, 724
+opaque 0x26ef0, 0x5276f0, 0x2d4
   vmt_slots 0x71b9dc, 0, 8 ; TXTownType
-  incbin "../opaque.bin", 5405140, 44
+opaque 0x271d4, 0x5279d4, 0x2c
   vmt_slots 0x71bb5c, 0, 10 ; TXTownTypeCollection
-  incbin "../opaque.bin", 5405204, 32
+opaque 0x27214, 0x527a14, 0x20
   vmt_slots 0x71bc38, 0, 20 ; TXTownChildList
-  incbin "../opaque.bin", 5405276, 30
+opaque 0x2725c, 0x527a5c, 0x1e
   vmt_slots 0x71bd0c, 0, 20 ; TXTownList
-  incbin "../opaque.bin", 5405346, 30
+opaque 0x272a2, 0x527aa2, 0x1e
   vmt_slots 0x71bdd8, 0, 20 ; TXFractionList
-  incbin "../opaque.bin", 5405416, 874
+opaque 0x272e8, 0x527ae8, 0x36a
   vmt_slots 0x7282f8, 0, 8 ; TXVariationItem
-  incbin "../opaque.bin", 5406306, 40
+opaque 0x27662, 0x527e62, 0x28
   vmt_slots 0x728450, 0, 10 ; TXVariationsCollection
-  incbin "../opaque.bin", 5406366, 58
+opaque 0x2769e, 0x527e9e, 0x3a
   vmt_slots 0x72858c, 0, 20 ; TXCastleBlockSet
-  incbin "../opaque.bin", 5406464, 36
+opaque 0x27700, 0x527f00, 0x24
   vmt_slots 0x7286cc, 0, 20 ; TXCastleBlockSetList
-  incbin "../opaque.bin", 5406540, 32
+opaque 0x2774c, 0x527f4c, 0x20
   vmt_slots 0x7287b8, 0, 8 ; TXCastleColorMapItem
-  incbin "../opaque.bin", 5406588, 36
+opaque 0x2777c, 0x527f7c, 0x24
   vmt_slots 0x7288d0, 0, 10 ; TXCastleColorMapCollection
-  incbin "../opaque.bin", 5406644, 56
+opaque 0x277b4, 0x527fb4, 0x38
   vmt_slots 0x728a0c, 0, 20 ; TXDonjonColorList
-  incbin "../opaque.bin", 5406740, 32
+opaque 0x27814, 0x528014, 0x20
   vmt_slots 0x728af0, 0, 8 ; TXDonjonColorMapItem
-  incbin "../opaque.bin", 5406788, 36
+opaque 0x27844, 0x528044, 0x24
   vmt_slots 0x728c04, 0, 10 ; TXDonjonColorMapCollection
-  incbin "../opaque.bin", 5406844, 32
+opaque 0x2787c, 0x52807c, 0x20
   vmt_slots 0x728cd4, 0, 8 ; TXPatternListItem
-  incbin "../opaque.bin", 5406892, 36
+opaque 0x278ac, 0x5280ac, 0x24
   vmt_slots 0x728de0, 0, 10 ; TXPatternListCollection
-  incbin "../opaque.bin", 5406948, 32
+opaque 0x278e4, 0x5280e4, 0x20
   vmt_slots 0x728ea8, 0, 8 ; TXCastleTypeItem
-  incbin "../opaque.bin", 5406996, 68
+opaque 0x27914, 0x528114, 0x44
   vmt_slots 0x7290fc, 0, 10 ; TXCastleTypeCollection
-  incbin "../opaque.bin", 5407084, 462
+opaque 0x2796c, 0x52816c, 0x1ce
   vmt_slots 0x72d3c0, 0, 20 ; TXGlobalPatternList
-  incbin "../opaque.bin", 5407586, 30
+opaque 0x27b62, 0x528362, 0x1e
   vmt_slots 0x72d4a4, 0, 20 ; TXGlobalTileList
-  incbin "../opaque.bin", 5407656, 82
+opaque 0x27ba8, 0x5283a8, 0x52
   vmt_slots 0x72d754, 0, 20 ; TXTileSmoothList
-  incbin "../opaque.bin", 5407778, 70
+opaque 0x27c22, 0x528422, 0x46
   vmt_slots 0x72df60, 0, 8 ; TXTerrainLocalParamsItem
-  incbin "../opaque.bin", 5407864, 66
+opaque 0x27c78, 0x528478, 0x42
   vmt_slots 0x72e230, 0, 10 ; TXTerrainLocalParamsCollection
-  incbin "../opaque.bin", 5407950, 42
+opaque 0x27cce, 0x5284ce, 0x2a
   vmt_slots 0x72e358, 0, 8 ; TXTileCoverItem
-  incbin "../opaque.bin", 5408008, 34
+opaque 0x27d08, 0x528508, 0x22
   vmt_slots 0x72e438, 0, 10 ; TXTileCoverCollection
-  incbin "../opaque.bin", 5408062, 32
+opaque 0x27d3e, 0x52853e, 0x20
   vmt_slots 0x72e4f8, 0, 8 ; TXHeightTileZoneItem
-  incbin "../opaque.bin", 5408110, 40
+opaque 0x27d6e, 0x52856e, 0x28
   vmt_slots 0x72e648, 0, 10 ; TXHeightTileZonesCollection
-  incbin "../opaque.bin", 5408170, 36
+opaque 0x27daa, 0x5285aa, 0x24
   vmt_slots 0x72e724, 0, 8 ; TXAngleTileZoneItem
-  incbin "../opaque.bin", 5408222, 38
+opaque 0x27dde, 0x5285de, 0x26
   vmt_slots 0x72e854, 0, 10 ; TXAngleTileZonesCollection
-  incbin "../opaque.bin", 5408280, 56
+opaque 0x27e18, 0x528618, 0x38
   vmt_slots 0x72e990, 0, 20 ; TXPatternLocalZonesList
-  incbin "../opaque.bin", 5408376, 60
+opaque 0x27e78, 0x528678, 0x3c
   vmt_slots 0x72eaf8, 0, 20 ; TXPatternCoverList
-  incbin "../opaque.bin", 5408476, 58
+opaque 0x27edc, 0x5286dc, 0x3a
   vmt_slots 0x72ec4c, 0, 20 ; TXTerrainLocalPreset
-  incbin "../opaque.bin", 5408574, 40
+opaque 0x27f3e, 0x52873e, 0x28
   vmt_slots 0x72edbc, 0, 20 ; TXTerrainLocalPresetList
-  incbin "../opaque.bin", 5408654, 64
+opaque 0x27f8e, 0x52878e, 0x40
   vmt_slots 0x72ef6c, 0, 20 ; TXLightPatternList
-  incbin "../opaque.bin", 5408758, 40
+opaque 0x27ff6, 0x5287f6, 0x28
   vmt_slots 0x72f04c, 0, 8 ; TXClimaticZoneItem
-  incbin "../opaque.bin", 5408814, 44
+opaque 0x2802e, 0x52882e, 0x2c
   vmt_slots 0x72f218, 0, 10 ; TXClimaticZonesCollection
-  incbin "../opaque.bin", 5408878, 36
+opaque 0x2806e, 0x52886e, 0x24
   vmt_slots 0x72f328, 0, 20 ; TXClimaticZoneParamsList
-  incbin "../opaque.bin", 5408954, 324
+opaque 0x280ba, 0x5288ba, 0x144
   vmt_slots 0x731db8, 0, 20 ; TXRecordManager
-  incbin "../opaque.bin", 5409318, 506
+opaque 0x28226, 0x528a26, 0x1fa
   vmt_slots 0x73691c, 0, 4 ; TXLanClientInfo
-  incbin "../opaque.bin", 5409832, 22
+opaque 0x28428, 0x528c28, 0x16
   vmt_slots 0x736988, 0, 20 ; TXLanManager
-  incbin "../opaque.bin", 5409894, 86
+opaque 0x28466, 0x528c66, 0x56
   vmt_slots 0x7371ec, 0, 1 ; TXUserProfile
-  incbin "../opaque.bin", 5409982, 542
+opaque 0x284be, 0x528cbe, 0x21e
   vmt_slots 0x73a944, 0, 44 ; TXWaterField
-  incbin "../opaque.bin", 5410612, 842
+opaque 0x28734, 0x528f34, 0x34a
   vmt_slots 0x742ba4, 0, 44 ; TXEditorBrush
-  incbin "../opaque.bin", 5411542, 480
+opaque 0x28ad6, 0x5292d6, 0x1e0
   vmt_slots 0x7485f0, 0, 8 ; TXBlockVariationItem
-  incbin "../opaque.bin", 5412038, 36
+opaque 0x28cc6, 0x5294c6, 0x24
   vmt_slots 0x748708, 0, 10 ; TXBlockVariationCollection
-  incbin "../opaque.bin", 5412094, 32
+opaque 0x28cfe, 0x5294fe, 0x20
   vmt_slots 0x7487d8, 0, 8 ; TXWallBlockItem
-  incbin "../opaque.bin", 5412142, 46
+opaque 0x28d2e, 0x52952e, 0x2e
   vmt_slots 0x748970, 0, 10 ; TXWallBlockCollection
-  incbin "../opaque.bin", 5412208, 32
+opaque 0x28d70, 0x529570, 0x20
   vmt_slots 0x748a38, 0, 8 ; TXMainWallBlockItem
-  incbin "../opaque.bin", 5412256, 62
+opaque 0x28da0, 0x5295a0, 0x3e
   vmt_slots 0x748cf4, 0, 10 ; TXMainWallBlockCollection
-  incbin "../opaque.bin", 5412338, 32
+opaque 0x28df2, 0x5295f2, 0x20
   vmt_slots 0x748dc4, 0, 8 ; TXCastleItem
-  incbin "../opaque.bin", 5412386, 46
+opaque 0x28e22, 0x529622, 0x2e
   vmt_slots 0x748f48, 0, 10 ; TXCastleCollection
-  incbin "../opaque.bin", 5412452, 76
+opaque 0x28e64, 0x529664, 0x4c
   vmt_slots 0x7490f4, 0, 1 ; TXCastleWall
-  incbin "../opaque.bin", 5412530, 2880
+opaque 0x28eb2, 0x5296b2, 0xb40
   vmt_slots 0x75dce8, 0, 4 ; TXPickedObjects
-  incbin "../opaque.bin", 5415418, 44
+opaque 0x299fa, 0x52a1fa, 0x2c
   vmt_slots 0x75de98, 0, 4 ; TXPickedGameObjects
-  incbin "../opaque.bin", 5415470, 122
+opaque 0x29a2e, 0x52a22e, 0x7a
   vmt_slots 0x75ea30, 0, 8 ; TXPFXItem
-  incbin "../opaque.bin", 5415608, 116
+opaque 0x29ab8, 0x52a2b8, 0x74
   vmt_slots 0x75ed48, 0, 10 ; TXPFXCollection
-  incbin "../opaque.bin", 5415744, 98
+opaque 0x29b40, 0x52a340, 0x62
   vmt_slots 0x75f04c, 0, 8 ; TXPFXLibSource
-  incbin "../opaque.bin", 5415858, 72
+opaque 0x29bb2, 0x52a3b2, 0x48
   vmt_slots 0x75f32c, 0, 10 ; TXPFXSourceLibrary
-  incbin "../opaque.bin", 5415950, 394
+opaque 0x29c0e, 0x52a40e, 0x18a
   vmt_slots 0x761ef8, 0, 44 ; TOSWFOWRender
-  incbin "../opaque.bin", 5416432, 192
+opaque 0x29df0, 0x52a5f0, 0xc0
   vmt_slots 0x764608, 0, 44 ; TXGraphDebugger
-  incbin "../opaque.bin", 5416712, 70
+opaque 0x29f08, 0x52a708, 0x46
   vmt_slots 0x764bc4, 0, 44 ; TXPatternMask
-  incbin "../opaque.bin", 5416870, 72
+opaque 0x29fa6, 0x52a7a6, 0x48
   vmt_slots 0x765c3c, 0, 44 ; TXArmiesViewer
-  incbin "../opaque.bin", 5417030, 66
+opaque 0x2a046, 0x52a846, 0x42
   vmt_slots 0x7664ec, 0, 8 ; TXAIRegion
-  incbin "../opaque.bin", 5417112, 128
+opaque 0x2a098, 0x52a898, 0x80
   vmt_slots 0x766a04, 0, 10 ; TXAIRegions
-  incbin "../opaque.bin", 5417260, 32
+opaque 0x2a12c, 0x52a92c, 0x20
   vmt_slots 0x766ad8, 0, 14 ; TXAIRegionManager
-  incbin "../opaque.bin", 5417320, 300
+opaque 0x2a168, 0x52a968, 0x12c
   vmt_slots 0x7694d4, 0, 5 ; TXProgressBarTypeBase
-  incbin "../opaque.bin", 5417630, 22
+opaque 0x2a29e, 0x52aa9e, 0x16
   vmt_slots 0x76954c, 0, 5 ; TXProgressBarTypeStretchWidth
-  incbin "../opaque.bin", 5417662, 22
+opaque 0x2a2be, 0x52aabe, 0x16
   vmt_slots 0x7695cc, 0, 5 ; TXProgressBarTypeStretchHeight
-  incbin "../opaque.bin", 5417694, 22
+opaque 0x2a2de, 0x52aade, 0x16
   vmt_slots 0x76964c, 0, 5 ; TXProgressBarTypeOffsetWidth
-  incbin "../opaque.bin", 5417726, 22
+opaque 0x2a2fe, 0x52aafe, 0x16
   vmt_slots 0x7696cc, 0, 5 ; TXProgressBarTypeOffsetHeight
-  incbin "../opaque.bin", 5417758, 22
+opaque 0x2a31e, 0x52ab1e, 0x16
   vmt_slots 0x76974c, 0, 5 ; TXProgressBarTypeRotate
-  incbin "../opaque.bin", 5417790, 22
+opaque 0x2a33e, 0x52ab3e, 0x16
   vmt_slots 0x7697c4, 0, 5 ; TXProgressBarTypeRandomMat
-  incbin "../opaque.bin", 5417822, 22
+opaque 0x2a35e, 0x52ab5e, 0x16
   vmt_slots 0x769840, 0, 5 ; TXProgressBarTypeRandomText
-  incbin "../opaque.bin", 5417854, 22
+opaque 0x2a37e, 0x52ab7e, 0x16
   vmt_slots 0x7698bc, 0, 5 ; TXProgressBarTypeRandomTextW
-  incbin "../opaque.bin", 5417886, 22
+opaque 0x2a39e, 0x52ab9e, 0x16
   vmt_slots 0x76993c, 0, 5 ; TXProgressBarTypeSetup
-  incbin "../opaque.bin", 5417918, 28
+opaque 0x2a3be, 0x52abbe, 0x1c
   vmt_slots 0x7699dc, 0, 94 ; TXProgressBar
-  incbin "../opaque.bin", 5418134, 268
+opaque 0x2a496, 0x52ac96, 0x10c
   vmt_slots 0x76b214, 0, 78 ; TXGUICameraControl
-  incbin "../opaque.bin", 5418558, 32
+opaque 0x2a63e, 0x52ae3e, 0x20
   vmt_slots 0x76b3d8, 0, 94 ; TXBaseControl
-  incbin "../opaque.bin", 5418778, 98
+opaque 0x2a71a, 0x52af1a, 0x62
   vmt_slots 0x76b6f0, 0, 2 ; TXProgressControl
-  incbin "../opaque.bin", 5418880, 946
+opaque 0x2a780, 0x52af80, 0x3b2
   vmt_slots 0x771698, 0, 44 ; TXMiniMap
-  incbin "../opaque.bin", 5419914, 482
+opaque 0x2ab8a, 0x52b38a, 0x1e2
   vmt_slots 0x7765a0, 0, 44 ; TXWorldViewer
-  incbin "../opaque.bin", 5420484, 114
+opaque 0x2adc4, 0x52b5c4, 0x72
   vmt_slots 0x7776d8, 0, 44 ; TXHorizonRender
-  incbin "../opaque.bin", 5420686, 98
+opaque 0x2ae8e, 0x52b68e, 0x62
   vmt_slots 0x778304, 0, 44 ; TXTerrainBorders
-  incbin "../opaque.bin", 5420872, 1178
+opaque 0x2af48, 0x52b748, 0x49a
   vmt_slots 0x78991c, 0, 13 ; TXPlayers
-  incbin "../opaque.bin", 5422076, 112
+opaque 0x2b3fc, 0x52bbfc, 0x70
   vmt_slots 0x789b38, 0, 2 ; TXProgressPlayers
-  incbin "../opaque.bin", 5422192, 534
+opaque 0x2b470, 0x52bc70, 0x216
   vmt_slots 0x791294, 0, 20 ; TXStretchGroupInfoList
-  incbin "../opaque.bin", 5422766, 34
+opaque 0x2b6ae, 0x52beae, 0x22
   vmt_slots 0x7913a8, 0, 6 ; TXStretchGroupCollection
-  incbin "../opaque.bin", 5422812, 30
+opaque 0x2b6dc, 0x52bedc, 0x1e
   vmt_slots 0x791470, 0, 3 ; TXStretchLogicBase
-  incbin "../opaque.bin", 5422848, 32
+opaque 0x2b700, 0x52bf00, 0x20
   vmt_slots 0x791510, 0, 44 ; TXStretchBrush
-  incbin "../opaque.bin", 5422968, 36
+opaque 0x2b778, 0x52bf78, 0x24
   vmt_slots 0x791678, 0, 3 ; TXStretchLogicLine
-  incbin "../opaque.bin", 5423010, 22
+opaque 0x2b7a2, 0x52bfa2, 0x16
   vmt_slots 0x7916e4, 0, 3 ; TXStretchLogicLinesCollection
-  incbin "../opaque.bin", 5423038, 22
+opaque 0x2b7be, 0x52bfbe, 0x16
   vmt_slots 0x79175c, 0, 4 ; TXFormationLogicBase
-  incbin "../opaque.bin", 5423068, 28
+opaque 0x2b7dc, 0x52bfdc, 0x1c
   vmt_slots 0x791804, 0, 4 ; TXFormationLogicPoint
-  incbin "../opaque.bin", 5423104, 22
+opaque 0x2b800, 0x52c000, 0x16
   vmt_slots 0x791878, 0, 4 ; TXFormationLogicPointDot
-  incbin "../opaque.bin", 5423134, 22
+opaque 0x2b81e, 0x52c01e, 0x16
   vmt_slots 0x7918f0, 0, 4 ; TXFormationLogicRotate
-  incbin "../opaque.bin", 5423164, 22
+opaque 0x2b83c, 0x52c03c, 0x16
   vmt_slots 0x791964, 0, 4 ; TXFormationLogicClassicDefence
-  incbin "../opaque.bin", 5423194, 22
+opaque 0x2b85a, 0x52c05a, 0x16
   vmt_slots 0x7919e0, 0, 4 ; TXFormationLogicClassicAttack
-  incbin "../opaque.bin", 5423224, 22
+opaque 0x2b878, 0x52c078, 0x16
   vmt_slots 0x791a5c, 0, 4 ; TXFormationLogicDeepDefence
-  incbin "../opaque.bin", 5423254, 22
+opaque 0x2b896, 0x52c096, 0x16
   vmt_slots 0x791ad4, 0, 4 ; TXFormationLogicDeepAttack
-  incbin "../opaque.bin", 5423284, 22
+opaque 0x2b8b4, 0x52c0b4, 0x16
   vmt_slots 0x791b4c, 0, 4 ; TXFormationLogicRightFlankDefence
-  incbin "../opaque.bin", 5423314, 22
+opaque 0x2b8d2, 0x52c0d2, 0x16
   vmt_slots 0x791bcc, 0, 4 ; TXFormationLogicRightFlankAttack
-  incbin "../opaque.bin", 5423344, 22
+opaque 0x2b8f0, 0x52c0f0, 0x16
   vmt_slots 0x791c4c, 0, 4 ; TXFormationLogicLeftFlankDefence
-  incbin "../opaque.bin", 5423374, 22
+opaque 0x2b90e, 0x52c10e, 0x16
   vmt_slots 0x791ccc, 0, 4 ; TXFormationLogicLeftFlankAttack
-  incbin "../opaque.bin", 5423404, 22
+opaque 0x2b92c, 0x52c12c, 0x16
   vmt_slots 0x791d48, 0, 4 ; TXFormationLogicLine
-  incbin "../opaque.bin", 5423434, 22
+opaque 0x2b94a, 0x52c14a, 0x16
   vmt_slots 0x791dbc, 0, 4 ; TXFormationLogicAntiCover
-  incbin "../opaque.bin", 5423464, 1152
+opaque 0x2b968, 0x52c168, 0x480
   vmt_slots 0x7a2418, 0, 7 ; TXAction
-  incbin "../opaque.bin", 5424630, 26
+opaque 0x2bdf6, 0x52c5f6, 0x1a
   vmt_slots 0x7a249c, 0, 7 ; TXActionCamera
-  incbin "../opaque.bin", 5424670, 26
+opaque 0x2be1e, 0x52c61e, 0x1a
   vmt_slots 0x7a2528, 0, 7 ; TXActionCameraTrack
-  incbin "../opaque.bin", 5424710, 26
+opaque 0x2be46, 0x52c646, 0x1a
   vmt_slots 0x7a25b8, 0, 7 ; TXActionGroup
-  incbin "../opaque.bin", 5424750, 376
+opaque 0x2be6e, 0x52c66e, 0x178
   vmt_slots 0x7a4fa4, 0, 23 ; TXCamera
-  incbin "../opaque.bin", 5425172, 8
+opaque 0x2c014, 0x52c814, 0x8
   vmt_slots 0x7a4fa4, 23, 21 ; TXCamera
-  incbin "../opaque.bin", 5425222, 34
+opaque 0x2c046, 0x52c846, 0x22
   vmt_slots 0x7a50e8, 0, 4 ; TXCameraList
-  incbin "../opaque.bin", 5425264, 808
+opaque 0x2c070, 0x52c870, 0x328
   vmt_slots 0x7af634, 0, 8 ; TXGroup
-  incbin "../opaque.bin", 5426088, 238
+opaque 0x2c3a8, 0x52cba8, 0xee
   vmt_slots 0x7b02d4, 0, 10 ; TXGroups
-  incbin "../opaque.bin", 5426346, 1170
+opaque 0x2c4aa, 0x52ccaa, 0x492
   vmt_slots 0x7c31ac, 0, 44 ; TXGameObject
-  incbin "../opaque.bin", 5427604, 1028
+opaque 0x2c994, 0x52d194, 0x404
   vmt_slots 0x7d083c, 0, 1 ; TXTrackPoint
-  incbin "../opaque.bin", 5428634, 388
+opaque 0x2cd9a, 0x52d59a, 0x184
   vmt_slots 0x7d6f48, 0, 20 ; TXCell
-  incbin "../opaque.bin", 5429062, 1010
+opaque 0x2cf46, 0x52d746, 0x3f2
   vmt_slots 0x7e4184, 0, 2 ; TXTrackNode
-  incbin "../opaque.bin", 5430076, 28
+opaque 0x2d33c, 0x52db3c, 0x1c
   vmt_slots 0x7e4200, 0, 20 ; TXTrackNodeList
-  incbin "../opaque.bin", 5430144, 36
+opaque 0x2d380, 0x52db80, 0x24
   vmt_slots 0x7e4344, 0, 20 ; TXTrackNodeSet
-  incbin "../opaque.bin", 5430220, 30
+opaque 0x2d3cc, 0x52dbcc, 0x1e
   vmt_slots 0x7e4448, 0, 2 ; TXDecalTrackNode
-  incbin "../opaque.bin", 5430254, 24
+opaque 0x2d3ee, 0x52dbee, 0x18
   vmt_slots 0x7e44b0, 0, 20 ; TXDecalTrackNodeList
-  incbin "../opaque.bin", 5430318, 30
+opaque 0x2d42e, 0x52dc2e, 0x1e
   vmt_slots 0x7e4598, 0, 20 ; TXRiverKeyPointsList
-  incbin "../opaque.bin", 5430388, 228
+opaque 0x2d474, 0x52dc74, 0xe4
   vmt_slots 0x7e63f0, 0, 8 ; TXLightPattern
-  incbin "../opaque.bin", 5430632, 92
+opaque 0x2d568, 0x52dd68, 0x5c
   vmt_slots 0x7e6928, 0, 10 ; TXLightPatterns
-  incbin "../opaque.bin", 5430744, 514
+opaque 0x2d5d8, 0x52ddd8, 0x202
   vmt_slots 0x7eb7b8, 0, 13 ; TSpriteAnimFrame
-  incbin "../opaque.bin", 5431284, 46
+opaque 0x2d7f4, 0x52dff4, 0x2e
   vmt_slots 0x7eb908, 0, 7 ; TSpriteAnimFrameList
-  incbin "../opaque.bin", 5431344, 34
+opaque 0x2d830, 0x52e030, 0x22
   vmt_slots 0x7eba10, 0, 3 ; TSpriteAnimMargins
-  incbin "../opaque.bin", 5431384, 48
+opaque 0x2d858, 0x52e058, 0x30
   vmt_slots 0x7ebb30, 0, 14 ; TSpriteAnimation
-  incbin "../opaque.bin", 5431460, 76
+opaque 0x2d8a4, 0x52e0a4, 0x4c
   vmt_slots 0x7ebe10, 0, 7 ; TSpriteAnimationList
-  incbin "../opaque.bin", 5431550, 34
+opaque 0x2d8fe, 0x52e0fe, 0x22
   vmt_slots 0x7ebf50, 0, 44 ; TOSWAnimatedSprite
-  incbin "../opaque.bin", 5431672, 190
+opaque 0x2d978, 0x52e178, 0xbe
   vmt_slots 0x7ec910, 0, 13 ; TOSWAnimatedSpriteFXManager
-  incbin "../opaque.bin", 5431888, 64
+opaque 0x2da50, 0x52e250, 0x40
   vmt_slots 0x7ecbb4, 0, 41 ; TOSWBAnimatedSpriteFX
-  incbin "../opaque.bin", 5432034, 40
+opaque 0x2dae2, 0x52e2e2, 0x28
   vmt_slots 0x7ecd28, 0, 44 ; TOSWAnimatedSpriteFXRenderer
-  incbin "../opaque.bin", 5432162, 1480
+opaque 0x2db62, 0x52e362, 0x5c8
   vmt_slots 0x7f88a4, 0, 13 ; TOSWSpriteFXManager
-  incbin "../opaque.bin", 5433668, 52
+opaque 0x2e144, 0x52e944, 0x34
   vmt_slots 0x7f8a60, 0, 41 ; TOSWBSpriteFX
-  incbin "../opaque.bin", 5433802, 34
+opaque 0x2e1ca, 0x52e9ca, 0x22
   vmt_slots 0x7f8ba4, 0, 44 ; TOSWSpriteFXRenderer
-  incbin "../opaque.bin", 5433924, 832
+opaque 0x2e244, 0x52ea44, 0x340
   vmt_slots 0x7fe5bc, 0, 44 ; TOSWCustomAtmosphere
-  incbin "../opaque.bin", 5434844, 34
+opaque 0x2e5dc, 0x52eddc, 0x22
   vmt_slots 0x7fe71c, 0, 44 ; TOSWAtmosphere
-  incbin "../opaque.bin", 5434966, 102
+opaque 0x2e656, 0x52ee56, 0x66
   vmt_slots 0x7fea98, 0, 13 ; TOSWAtmosphereFXManager
-  incbin "../opaque.bin", 5435094, 42
+opaque 0x2e6d6, 0x52eed6, 0x2a
   vmt_slots 0x7febe8, 0, 41 ; TOSWBAtmosphereFX
-  incbin "../opaque.bin", 5435218, 30
+opaque 0x2e752, 0x52ef52, 0x1e
   vmt_slots 0x7fed20, 0, 44 ; TOSWAtmosphereFXRenderer
-  incbin "../opaque.bin", 5435336, 382
+opaque 0x2e7c8, 0x52efc8, 0x17e
   vmt_slots 0x8019b4, 0, 44 ; TOSWTrail
-  incbin "../opaque.bin", 5435806, 98
+opaque 0x2e99e, 0x52f19e, 0x62
   vmt_slots 0x801e08, 0, 13 ; TOSWTrailFXManager
-  incbin "../opaque.bin", 5435930, 48
+opaque 0x2ea1a, 0x52f21a, 0x30
   vmt_slots 0x801fa0, 0, 24 ; TOSWBTrailFX
-  incbin "../opaque.bin", 5436026, 10
+opaque 0x2ea7a, 0x52f27a, 0xa
   vmt_slots 0x801fa0, 24, 17 ; TOSWBTrailFX
-  incbin "../opaque.bin", 5436070, 30
+opaque 0x2eaa6, 0x52f2a6, 0x1e
   vmt_slots 0x8020c8, 0, 44 ; TOSWTrailFXRenderer
-  incbin "../opaque.bin", 5436188, 416
+opaque 0x2eb1c, 0x52f31c, 0x1a0
   vmt_slots 0x8055a8, 0, 4 ; TXDecalInfo
-  incbin "../opaque.bin", 5436612, 62
+opaque 0x2ecc4, 0x52f4c4, 0x3e
   vmt_slots 0x805870, 0, 20 ; TXDecalInfoList
-  incbin "../opaque.bin", 5436714, 56
+opaque 0x2ed2a, 0x52f52a, 0x38
   vmt_slots 0x8059b4, 0, 20 ; TXDecalSetList
-  incbin "../opaque.bin", 5436810, 36
+opaque 0x2ed8a, 0x52f58a, 0x24
   vmt_slots 0x805b1c, 0, 4 ; TXRiverDecalInfo
-  incbin "../opaque.bin", 5436854, 24
+opaque 0x2edb6, 0x52f5b6, 0x18
   vmt_slots 0x805b8c, 0, 20 ; TXRiverDecalInfoList
-  incbin "../opaque.bin", 5436918, 58
+opaque 0x2edf6, 0x52f5f6, 0x3a
   vmt_slots 0x805ce4, 0, 20 ; TXRiverDecalSet
-  incbin "../opaque.bin", 5437016, 36
+opaque 0x2ee58, 0x52f658, 0x24
   vmt_slots 0x805e1c, 0, 20 ; TXRiverDecalSetList
-  incbin "../opaque.bin", 5437092, 30
+opaque 0x2eea4, 0x52f6a4, 0x1e
   vmt_slots 0x805f20, 0, 4 ; TXTransitionDecalInfo
-  incbin "../opaque.bin", 5437130, 24
+opaque 0x2eeca, 0x52f6ca, 0x18
   vmt_slots 0x805f94, 0, 20 ; TXTransitionDecalSet
-  incbin "../opaque.bin", 5437194, 450
+opaque 0x2ef0a, 0x52f70a, 0x1c2
   vmt_slots 0x809788, 0, 44 ; TXDecal
-  incbin "../opaque.bin", 5437732, 90
+opaque 0x2f124, 0x52f924, 0x5a
   vmt_slots 0x809bc0, 0, 8 ; TXDecalItem
-  incbin "../opaque.bin", 5437838, 38
+opaque 0x2f18e, 0x52f98e, 0x26
   vmt_slots 0x809cb0, 0, 10 ; TXDecalCollection
-  incbin "../opaque.bin", 5437896, 352
+opaque 0x2f1c8, 0x52f9c8, 0x160
   vmt_slots 0x80cb8c, 0, 44 ; TXTerrain
-  incbin "../opaque.bin", 5438336, 434
+opaque 0x2f380, 0x52fb80, 0x1b2
   vmt_slots 0x8126ac, 0, 44 ; TXHeightField
-  incbin "../opaque.bin", 5438858, 628
+opaque 0x2f58a, 0x52fd8a, 0x274
   vmt_slots 0x81b028, 0, 44 ; TXShadowMap
-  incbin "../opaque.bin", 5439574, 374
+opaque 0x2f856, 0x530056, 0x176
   vmt_slots 0x81ed00, 0, 20 ; TXSpaceSector
-  incbin "../opaque.bin", 5439988, 42
+opaque 0x2f9f4, 0x5301f4, 0x2a
   vmt_slots 0x81ee2c, 0, 44 ; TXSpacePartition
-  incbin "../opaque.bin", 5440118, 420
+opaque 0x2fa76, 0x530276, 0x1a4
   vmt_slots 0x8287e0, 0, 27 ; TXVector3fList
-  incbin "../opaque.bin", 5440592, 350
+opaque 0x2fc50, 0x530450, 0x15e
   vmt_slots 0x82d684, 0, 20 ; TXTerrainSetLibrary
-  incbin "../opaque.bin", 5440982, 412
+opaque 0x2fdd6, 0x5305d6, 0x19c
   vmt_slots 0x832c38, 0, 44 ; TXSoundVolume
-  incbin "../opaque.bin", 5441482, 160
+opaque 0x2ffca, 0x5307ca, 0xa0
   vmt_slots 0x83308c, 0, 44 ; TXSoundVolumes
-  incbin "../opaque.bin", 5441730, 56
+opaque 0x300c2, 0x5308c2, 0x38
   vmt_slots 0x833248, 0, 8 ; TXSoundItem
-  incbin "../opaque.bin", 5441802, 50
+opaque 0x3010a, 0x53090a, 0x32
   vmt_slots 0x8333a4, 0, 10 ; TXSoundCollection
-  incbin "../opaque.bin", 5441872, 30
+opaque 0x30150, 0x530950, 0x1e
   vmt_slots 0x833458, 0, 1 ; TXAmbientThreadItem
-  incbin "../opaque.bin", 5441904, 24
+opaque 0x30170, 0x530970, 0x18
   vmt_slots 0x8334d0, 0, 1 ; TXAmbientThreadCollection
-  incbin "../opaque.bin", 5441930, 422
+opaque 0x3018a, 0x53098a, 0x1a6
   vmt_slots 0x836bb8, 0, 8 ; TXBaseProperty
-  incbin "../opaque.bin", 5442368, 30
+opaque 0x30340, 0x530b40, 0x1e
   vmt_slots 0x836c60, 0, 8 ; TXMainProperty
-  incbin "../opaque.bin", 5442414, 54
+opaque 0x3036e, 0x530b6e, 0x36
   vmt_slots 0x836e80, 0, 8 ; TXDebugProperty
-  incbin "../opaque.bin", 5442484, 32
+opaque 0x303b4, 0x530bb4, 0x20
   vmt_slots 0x836f80, 0, 8 ; TXDesignProperty
-  incbin "../opaque.bin", 5442532, 42
+opaque 0x303e4, 0x530be4, 0x2a
   vmt_slots 0x837084, 0, 8 ; TXStringProperty
-  incbin "../opaque.bin", 5442590, 42
+opaque 0x3041e, 0x530c1e, 0x2a
   vmt_slots 0x8371e4, 0, 8 ; TXCollisionMaskProperty
-  incbin "../opaque.bin", 5442648, 76
+opaque 0x30458, 0x530c58, 0x4c
   vmt_slots 0x837568, 0, 8 ; TXCollisionMeshProperty
-  incbin "../opaque.bin", 5442740, 36
+opaque 0x304b4, 0x530cb4, 0x24
   vmt_slots 0x837644, 0, 8 ; TXActorProperty
-  incbin "../opaque.bin", 5442792, 50
+opaque 0x304e8, 0x530ce8, 0x32
   vmt_slots 0x8377e8, 0, 8 ; TXMeshMaterialProperty
-  incbin "../opaque.bin", 5442858, 24
+opaque 0x3052a, 0x530d2a, 0x18
   vmt_slots 0x837880, 0, 8 ; TXMaterialProperty
-  incbin "../opaque.bin", 5442898, 36
+opaque 0x30552, 0x530d52, 0x24
   vmt_slots 0x83795c, 0, 8 ; TXStateMachineProperty
-  incbin "../opaque.bin", 5442950, 86
+opaque 0x30586, 0x530d86, 0x56
   vmt_slots 0x837d04, 0, 8 ; TXMoveProperty
-  incbin "../opaque.bin", 5443052, 28
+opaque 0x305ec, 0x530dec, 0x1c
   vmt_slots 0x837dac, 0, 8 ; TXRotateProperty
-  incbin "../opaque.bin", 5443096, 30
+opaque 0x30618, 0x530e18, 0x1e
   vmt_slots 0x837e58, 0, 8 ; TXSoundProperty
-  incbin "../opaque.bin", 5443142, 42
+opaque 0x30646, 0x530e46, 0x2a
   vmt_slots 0x837fbc, 0, 8 ; TXPFXProperty
-  incbin "../opaque.bin", 5443200, 74
+opaque 0x30680, 0x530e80, 0x4a
   vmt_slots 0x838288, 0, 8 ; TXFrameAnimationProperty
-  incbin "../opaque.bin", 5443290, 50
+opaque 0x306da, 0x530eda, 0x32
   vmt_slots 0x83851c, 0, 8 ; TXScaleProperty
-  incbin "../opaque.bin", 5443356, 28
+opaque 0x3071c, 0x530f1c, 0x1c
   vmt_slots 0x8385c4, 0, 8 ; TXDirectionUpProperty
-  incbin "../opaque.bin", 5443400, 28
+opaque 0x30748, 0x530f48, 0x1c
   vmt_slots 0x83867c, 0, 8 ; TXDispersitionProperty
-  incbin "../opaque.bin", 5443444, 34
+opaque 0x30774, 0x530f74, 0x22
   vmt_slots 0x8387b8, 0, 8 ; TXOffsetProperty
-  incbin "../opaque.bin", 5443494, 30
+opaque 0x307a6, 0x530fa6, 0x1e
   vmt_slots 0x838864, 0, 8 ; TXChildProperty
-  incbin "../opaque.bin", 5443540, 32
+opaque 0x307d4, 0x530fd4, 0x20
   vmt_slots 0x838914, 0, 8 ; TXMeshChildrenProperty
-  incbin "../opaque.bin", 5443588, 22
+opaque 0x30804, 0x531004, 0x16
   vmt_slots 0x838998, 0, 8 ; TXAutoChildrenProperty
-  incbin "../opaque.bin", 5443626, 34
+opaque 0x3082a, 0x53102a, 0x22
   vmt_slots 0x838a94, 0, 8 ; TXSelectionProperty
-  incbin "../opaque.bin", 5443676, 56
+opaque 0x3085c, 0x53105c, 0x38
   vmt_slots 0x838d08, 0, 8 ; TXDecalProperty
-  incbin "../opaque.bin", 5443748, 40
+opaque 0x308a4, 0x5310a4, 0x28
   vmt_slots 0x838e6c, 0, 8 ; TXCmdsProperty
-  incbin "../opaque.bin", 5443804, 2166
+opaque 0x308dc, 0x5310dc, 0x876
   vmt_slots 0x8485d4, 0, 8 ; TXCmd
-  incbin "../opaque.bin", 5445986, 98
+opaque 0x31162, 0x531962, 0x62
   vmt_slots 0x848a90, 0, 12 ; TXCmds
-  incbin "../opaque.bin", 5446108, 736
+opaque 0x311dc, 0x5319dc, 0x2e0
   vmt_slots 0x84e308, 0, 44 ; TXCliffBlock
-  incbin "../opaque.bin", 5446932, 164
+opaque 0x31514, 0x531d14, 0xa4
   vmt_slots 0x84e8d4, 0, 4 ; TXCliffBlockSetLibrary
-  incbin "../opaque.bin", 5447104, 36
+opaque 0x315c0, 0x531dc0, 0x24
   vmt_slots 0x84e9e4, 0, 44 ; TXCliffProxy
-  incbin "../opaque.bin", 5447228, 30
+opaque 0x3163c, 0x531e3c, 0x1e
   vmt_slots 0x84eb18, 0, 44 ; TXWaterProxy
-  incbin "../opaque.bin", 5447346, 728
+opaque 0x316b2, 0x531eb2, 0x2d8
   vmt_slots 0x853768, 0, 26 ; TXWaterShader
-  incbin "../opaque.bin", 5448126, 656
+opaque 0x319be, 0x5321be, 0x290
   vmt_slots 0x858348, 0, 26 ; TXLightShader
-  incbin "../opaque.bin", 5448834, 544
+opaque 0x31c82, 0x532482, 0x220
   vmt_slots 0x85bab8, 0, 20 ; TXAStarList
-  incbin "../opaque.bin", 5449418, 218
+opaque 0x31eca, 0x5326ca, 0xda
   vmt_slots 0x85f9d0, 0, 10 ; TXTriggerEvents
-  incbin "../opaque.bin", 5449656, 40
+opaque 0x31fb8, 0x5327b8, 0x28
   vmt_slots 0x85fb10, 0, 8 ; TXTriggerEvent
-  incbin "../opaque.bin", 5449712, 52
+opaque 0x31ff0, 0x5327f0, 0x34
   vmt_slots 0x85fce8, 0, 14 ; TXTriggerManager
-  incbin "../opaque.bin", 5449792, 236
+opaque 0x32040, 0x532840, 0xec
   vmt_slots 0x86160c, 0, 12 ; TXSoundLibrary
-  incbin "../opaque.bin", 5450052, 38
+opaque 0x32144, 0x532944, 0x26
   vmt_slots 0x861734, 0, 8 ; TXSoundLibraryItem
-  incbin "../opaque.bin", 5450106, 46
+opaque 0x3217a, 0x53297a, 0x2e
   vmt_slots 0x861860, 0, 10 ; TXSoundLibraryCollection
-  incbin "../opaque.bin", 5450172, 138
+opaque 0x321bc, 0x5329bc, 0x8a
   vmt_slots 0x862360, 0, 1 ; TXStateMachineStack
-  incbin "../opaque.bin", 5450312, 108
+opaque 0x32248, 0x532a48, 0x6c
   vmt_slots 0x862548, 0, 14 ; TXBaseState
-  incbin "../opaque.bin", 5450448, 34
+opaque 0x322d0, 0x532ad0, 0x22
   vmt_slots 0x862630, 0, 14 ; TXDWSState
-  incbin "../opaque.bin", 5450510, 600
+opaque 0x3230e, 0x532b0e, 0x258
   vmt_slots 0x8670a4, 0, 1 ; TOSWGuiHitMask
-  incbin "../opaque.bin", 5451112, 30
+opaque 0x32568, 0x532d68, 0x1e
   vmt_slots 0x867120, 0, 58 ; TOSWBaseGui
-  incbin "../opaque.bin", 5451258, 34
+opaque 0x325fa, 0x532dfa, 0x22
   vmt_slots 0x867298, 0, 78 ; TOSWBaseGuiControl
-  incbin "../opaque.bin", 5451448, 38
+opaque 0x326b8, 0x532eb8, 0x26
   vmt_slots 0x867480, 0, 85 ; TOSWBaseGuiTextControl
-  incbin "../opaque.bin", 5451656, 36
+opaque 0x32788, 0x532f88, 0x24
   vmt_slots 0x86768c, 0, 78 ; TOSWDummyGuiControl
-  incbin "../opaque.bin", 5451848, 30
+opaque 0x32848, 0x533048, 0x1e
   vmt_slots 0x867850, 0, 92 ; TOSWImageGuiControl
-  incbin "../opaque.bin", 5452062, 846
+opaque 0x3291e, 0x53311e, 0x34e
   vmt_slots 0x86d94c, 0, 1 ; TXAnimationCycleItem
-  incbin "../opaque.bin", 5452910, 74
+opaque 0x32c6e, 0x53346e, 0x4a
   vmt_slots 0x86dc2c, 0, 2 ; TXAnimationCycles
-  incbin "../opaque.bin", 5452988, 74
+opaque 0x32cbc, 0x5334bc, 0x4a
   vmt_slots 0x86dda8, 0, 1 ; TXAnimationsLibrary
-  incbin "../opaque.bin", 5453064, 262
+opaque 0x32d08, 0x533508, 0x106
   vmt_slots 0x8702f0, 0, 12 ; TXMaterialLibraryInterface
-  incbin "../opaque.bin", 5453350, 54
+opaque 0x32e26, 0x533626, 0x36
   vmt_slots 0x8704c4, 0, 8 ; TXMaterialLibraryInterfaceItem
-  incbin "../opaque.bin", 5453420, 50
+opaque 0x32e6c, 0x53366c, 0x32
   vmt_slots 0x870694, 0, 10 ; TXMaterialLibraryInterfaceCollection
-  incbin "../opaque.bin", 5453490, 162
+opaque 0x32eb2, 0x5336b2, 0xa2
   vmt_slots 0x8718f8, 0, 1 ; TXTrackPointMoveInfo
-  incbin "../opaque.bin", 5453654, 382
+opaque 0x32f56, 0x533756, 0x17e
   vmt_slots 0x8739a4, 0, 44 ; TOSWDummyCube
-  incbin "../opaque.bin", 5454124, 52
+opaque 0x3312c, 0x53392c, 0x34
   vmt_slots 0x873bd4, 0, 44 ; TOSWSprite
-  incbin "../opaque.bin", 5454264, 164
+opaque 0x331b8, 0x5339b8, 0xa4
   vmt_slots 0x87447c, 0, 8 ; TOSWLinesNode
-  incbin "../opaque.bin", 5454444, 36
+opaque 0x3326c, 0x533a6c, 0x24
   vmt_slots 0x874544, 0, 11 ; TOSWLinesNodes
-  incbin "../opaque.bin", 5454502, 30
+opaque 0x332a6, 0x533aa6, 0x1e
   vmt_slots 0x8745f8, 0, 44 ; TOSWLineBase
-  incbin "../opaque.bin", 5454620, 50
+opaque 0x3331c, 0x533b1c, 0x32
   vmt_slots 0x8747e4, 0, 44 ; TOSWNodedLines
-  incbin "../opaque.bin", 5454758, 56
+opaque 0x333a6, 0x533ba6, 0x38
   vmt_slots 0x874a14, 0, 44 ; TOSWLines
-  incbin "../opaque.bin", 5454902, 46
+opaque 0x33436, 0x533c36, 0x2e
   vmt_slots 0x874bf4, 0, 44 ; TOSWQuadricObject
-  incbin "../opaque.bin", 5455036, 46
+opaque 0x334bc, 0x533cbc, 0x2e
   vmt_slots 0x874df8, 0, 44 ; TOSWSphere
-  incbin "../opaque.bin", 5455170, 470
+opaque 0x33542, 0x533d42, 0x1d6
   vmt_slots 0x8794cc, 0, 13 ; TOSWFountainFXManager
-  incbin "../opaque.bin", 5455666, 48
+opaque 0x33732, 0x533f32, 0x30
   vmt_slots 0x879640, 0, 41 ; TOSWBFountainFX
-  incbin "../opaque.bin", 5455796, 32
+opaque 0x337b4, 0x533fb4, 0x20
   vmt_slots 0x879784, 0, 44 ; TOSWFountainFXRenderer
-  incbin "../opaque.bin", 5455916, 594
+opaque 0x3382c, 0x53402c, 0x252
   vmt_slots 0x87de24, 0, 13 ; TOSWThorFXManager
-  incbin "../opaque.bin", 5456536, 48
+opaque 0x33a98, 0x534298, 0x30
   vmt_slots 0x87df88, 0, 30 ; TOSWBThorFX
-  incbin "../opaque.bin", 5456644, 8
+opaque 0x33b04, 0x534304, 0x8
   vmt_slots 0x87df88, 30, 11 ; TOSWBThorFX
-  incbin "../opaque.bin", 5456674, 88
+opaque 0x33b22, 0x534322, 0x58
   vmt_slots 0x87e36c, 0, 44 ; TOSWThorFXRenderer
-  incbin "../opaque.bin", 5456850, 446
+opaque 0x33bd2, 0x5343d2, 0x1be
   vmt_slots 0x8814ac, 0, 41 ; TXTracerFX
-  incbin "../opaque.bin", 5457378, 50
+opaque 0x33de2, 0x5345e2, 0x32
   vmt_slots 0x88162c, 0, 2 ; TXTracerParticle
-  incbin "../opaque.bin", 5457432, 22
+opaque 0x33e18, 0x534618, 0x16
   vmt_slots 0x881694, 0, 1 ; TXTracerFXLifePreset
-  incbin "../opaque.bin", 5457456, 26
+opaque 0x33e30, 0x534630, 0x1a
   vmt_slots 0x8816fc, 0, 13 ; TXTracerFXManager
-  incbin "../opaque.bin", 5457508, 32
+opaque 0x33e64, 0x534664, 0x20
   vmt_slots 0x8817d0, 0, 44 ; TXTracerFXRenderer
-  incbin "../opaque.bin", 5457628, 394
+opaque 0x33edc, 0x5346dc, 0x18a
   vmt_slots 0x884d98, 0, 13 ; TOSWFireFXManager
-  incbin "../opaque.bin", 5458048, 96
+opaque 0x34080, 0x534880, 0x60
   vmt_slots 0x885150, 0, 41 ; TOSWBFireFX
-  incbin "../opaque.bin", 5458226, 40
+opaque 0x34132, 0x534932, 0x28
   vmt_slots 0x885300, 0, 44 ; TOSWFireFXRenderer
-  incbin "../opaque.bin", 5458354, 336
+opaque 0x341b2, 0x5349b2, 0x150
   vmt_slots 0x8873f4, 0, 16 ; TOSWParticle
-  incbin "../opaque.bin", 5458722, 30
+opaque 0x34322, 0x534b22, 0x1e
   vmt_slots 0x8874bc, 0, 16 ; TOSWParticleList
-  incbin "../opaque.bin", 5458784, 40
+opaque 0x34360, 0x534b60, 0x28
   vmt_slots 0x8875dc, 0, 21 ; TOSWParticleFXManager
-  incbin "../opaque.bin", 5458866, 54
+opaque 0x343b2, 0x534bb2, 0x36
   vmt_slots 0x8877e0, 0, 41 ; TOSWParticleFXEffect
-  incbin "../opaque.bin", 5459002, 42
+opaque 0x3443a, 0x534c3a, 0x2a
   vmt_slots 0x8879c4, 0, 44 ; TOSWParticleFXRenderer
-  incbin "../opaque.bin", 5459132, 62
+opaque 0x344bc, 0x534cbc, 0x3e
   vmt_slots 0x887d60, 0, 41 ; TOSWSourcePFXEffect
-  incbin "../opaque.bin", 5459276, 84
+opaque 0x3454c, 0x534d4c, 0x54
   vmt_slots 0x888188, 0, 21 ; TOSWDynamicPFXManager
-  incbin "../opaque.bin", 5459402, 38
+opaque 0x345ca, 0x534dca, 0x26
   vmt_slots 0x8882c8, 0, 8 ; TPFXLifeColor
-  incbin "../opaque.bin", 5459456, 50
+opaque 0x34600, 0x534e00, 0x32
   vmt_slots 0x888428, 0, 10 ; TPFXLifeColors
-  incbin "../opaque.bin", 5459526, 32
+opaque 0x34646, 0x534e46, 0x20
   vmt_slots 0x8884dc, 0, 21 ; TOSWLifeColoredPFXManager
-  incbin "../opaque.bin", 5459600, 50
+opaque 0x34690, 0x534e90, 0x32
   vmt_slots 0x8886a4, 0, 23 ; TOSWBaseSpritePFXManager
-  incbin "../opaque.bin", 5459696, 764
+opaque 0x346f0, 0x534ef0, 0x2fc
   vmt_slots 0x88ed88, 0, 1 ; TOSWStateCache
-  incbin "../opaque.bin", 5460462, 138
+opaque 0x349ee, 0x5351ee, 0x8a
   vmt_slots 0x890110, 0, 5 ; TOSWUpdateAbleObject
-  incbin "../opaque.bin", 5460610, 32
+opaque 0x34a82, 0x535282, 0x20
   vmt_slots 0x8901c0, 0, 13 ; TOSWCadenceAbleComponent
-  incbin "../opaque.bin", 5460668, 30
+opaque 0x34abc, 0x5352bc, 0x1e
   vmt_slots 0x890290, 0, 14 ; TOSWUpdateAbleComponent
-  incbin "../opaque.bin", 5460726, 30
+opaque 0x34af6, 0x5352f6, 0x1e
   vmt_slots 0x890360, 0, 5 ; TOSWCoordinates
-  incbin "../opaque.bin", 5460766, 42
+opaque 0x34b1e, 0x53531e, 0x2a
   vmt_slots 0x890450, 0, 5 ; TOSWCoordinates4
-  incbin "../opaque.bin", 5460818, 34
+opaque 0x34b52, 0x535352, 0x22
   vmt_slots 0x89050c, 0, 8 ; TOSWNode
-  incbin "../opaque.bin", 5460868, 48
+opaque 0x34b84, 0x535384, 0x30
   vmt_slots 0x8905fc, 0, 11 ; TOSWNodes
-  incbin "../opaque.bin", 5460938, 986
+opaque 0x34bca, 0x5353ca, 0x3da
   vmt_slots 0x894e08, 0, 1 ; TOSWParserStruct
-  incbin "../opaque.bin", 5461926, 32
+opaque 0x34fa6, 0x5357a6, 0x20
   vmt_slots 0x894eb4, 0, 1 ; TOSWParserEx
-  incbin "../opaque.bin", 5461960, 1068
+opaque 0x34fc8, 0x5357c8, 0x42c
   vmt_slots 0x89b808, 0, 2 ; TOSWDataConvertor_Base
-  incbin "../opaque.bin", 5463032, 22
+opaque 0x353f8, 0x535bf8, 0x16
   vmt_slots 0x89b874, 0, 2 ; TOSWDC_String
-  incbin "../opaque.bin", 5463058, 22
+opaque 0x35412, 0x535c12, 0x16
   vmt_slots 0x89b8d8, 0, 2 ; TOSWDC_Integer
-  incbin "../opaque.bin", 5463084, 22
+opaque 0x3542c, 0x535c2c, 0x16
   vmt_slots 0x89b93c, 0, 2 ; TOSWDC_Word
-  incbin "../opaque.bin", 5463110, 22
+opaque 0x35446, 0x535c46, 0x16
   vmt_slots 0x89b99c, 0, 2 ; TOSWDC_LongWord
-  incbin "../opaque.bin", 5463136, 22
+opaque 0x35460, 0x535c60, 0x16
   vmt_slots 0x89ba00, 0, 2 ; TOSWDC_Single
-  incbin "../opaque.bin", 5463162, 22
+opaque 0x3547a, 0x535c7a, 0x16
   vmt_slots 0x89ba64, 0, 2 ; TOSWDC_Double
-  incbin "../opaque.bin", 5463188, 22
+opaque 0x35494, 0x535c94, 0x16
   vmt_slots 0x89bac8, 0, 2 ; TOSWDC_Boolean
-  incbin "../opaque.bin", 5463214, 22
+opaque 0x354ae, 0x535cae, 0x16
   vmt_slots 0x89bb2c, 0, 2 ; TOSWDC_Byte
-  incbin "../opaque.bin", 5463240, 86
+opaque 0x354c8, 0x535cc8, 0x56
   vmt_slots 0x89c098, 0, 1 ; TOSWPakCollection
-  incbin "../opaque.bin", 5463328, 30
+opaque 0x35520, 0x535d20, 0x1e
   vmt_slots 0x89c128, 0, 8 ; TOSWPakFileStream
-  incbin "../opaque.bin", 5463374, 32
+opaque 0x3554e, 0x535d4e, 0x20
   vmt_slots 0x89c1d8, 0, 1 ; TOSWPak
-  incbin "../opaque.bin", 5463408, 116
+opaque 0x35570, 0x535d70, 0x74
   vmt_slots 0x89cfe0, 0, 8 ; TVirtualReader
-  incbin "../opaque.bin", 5463540, 8
+opaque 0x355f4, 0x535df4, 0x8
   vmt_slots 0x89cfe0, 8, 2 ; TVirtualReader
-  incbin "../opaque.bin", 5463552, 22
+opaque 0x35600, 0x535e00, 0x16
   vmt_slots 0x89d064, 0, 8 ; TVirtualWriter
-  incbin "../opaque.bin", 5463590, 38
+opaque 0x35626, 0x535e26, 0x26
   vmt_slots 0x89d150, 0, 16 ; TPersistentObject
-  incbin "../opaque.bin", 5463660, 30
+opaque 0x3566c, 0x535e6c, 0x1e
   vmt_slots 0x89d228, 0, 20 ; TPersistentObjectList
-  incbin "../opaque.bin", 5463730, 28
+opaque 0x356b2, 0x535eb2, 0x1c
   vmt_slots 0x89d318, 0, 10 ; TBinaryReader
-  incbin "../opaque.bin", 5463778, 22
+opaque 0x356e2, 0x535ee2, 0x16
   vmt_slots 0x89d39c, 0, 8 ; TBinaryWriter
-  incbin "../opaque.bin", 5463816, 242
+opaque 0x35708, 0x535f08, 0xf2
   vmt_slots 0x89eafc, 0, 61 ; TMemoEditor
-  incbin "../opaque.bin", 5464180, 112
+opaque 0x35874, 0x536074, 0x70
   vmt_slots 0x89f090, 0, 61 ; TAIXVarsEditor
-  incbin "../opaque.bin", 5464414, 104
+opaque 0x3595e, 0x53615e, 0x68
   vmt_slots 0x89f814, 0, 61 ; TFrmScriptFields
-  incbin "../opaque.bin", 5464640, 162
+opaque 0x35a40, 0x536240, 0xa2
   vmt_slots 0x8a069c, 0, 12 ; TheFontStock
-  incbin "../opaque.bin", 5464826, 44
+opaque 0x35afa, 0x5362fa, 0x2c
   vmt_slots 0x8a078c, 0, 17 ; TheTextDrawer
-  incbin "../opaque.bin", 5464904, 96
+opaque 0x35b48, 0x536348, 0x60
   vmt_slots 0x8a13c8, 0, 5 ; TSynHighlighterAttributes
-  incbin "../opaque.bin", 5465010, 52
+opaque 0x35bb2, 0x5363b2, 0x34
   vmt_slots 0x8a14fc, 0, 39 ; TSynCustomHighlighter
-  incbin "../opaque.bin", 5465140, 36
+opaque 0x35c34, 0x536434, 0x24
   vmt_slots 0x8a1690, 0, 4 ; TSynHighlighterList
-  incbin "../opaque.bin", 5465184, 368
+opaque 0x35c60, 0x536460, 0x170
   vmt_slots 0x8a3688, 0, 3 ; TSynSelectedColor
-  incbin "../opaque.bin", 5465558, 44
+opaque 0x35dd6, 0x5365d6, 0x2c
   vmt_slots 0x8a37f0, 0, 3 ; TSynGutter
-  incbin "../opaque.bin", 5465608, 110
+opaque 0x35e08, 0x536608, 0x6e
   vmt_slots 0x8a3b90, 0, 3 ; TSynBookMarkOpt
-  incbin "../opaque.bin", 5465724, 54
+opaque 0x35e7c, 0x53667c, 0x36
   vmt_slots 0x8a3d3c, 0, 3 ; TSynGlyph
-  incbin "../opaque.bin", 5465784, 64
+opaque 0x35eb8, 0x5366b8, 0x40
   vmt_slots 0x8a3eb4, 0, 3 ; TSynMethodChain
-  incbin "../opaque.bin", 5465854, 22
+opaque 0x35efe, 0x5366fe, 0x16
   vmt_slots 0x8a3f1c, 0, 3 ; TSynNotifyEventChain
-  incbin "../opaque.bin", 5465882, 46
+opaque 0x35f1a, 0x53671a, 0x2e
   vmt_slots 0x8a3fec, 0, 5 ; TSynEditSearchCustom
-  incbin "../opaque.bin", 5465938, 10
+opaque 0x35f52, 0x536752, 0xa
   vmt_slots 0x8a3fec, 5, 15 ; TSynEditSearchCustom
-  incbin "../opaque.bin", 5465978, 164
+opaque 0x35f7a, 0x53677a, 0xa4
   vmt_slots 0x8a5380, 0, 32 ; TSynEditStringList
-  incbin "../opaque.bin", 5466206, 54
+opaque 0x3605e, 0x53685e, 0x36
   vmt_slots 0x8a54f8, 0, 3 ; TSynEditUndoItem
-  incbin "../opaque.bin", 5466266, 32
+opaque 0x3609a, 0x53689a, 0x20
   vmt_slots 0x8a55a8, 0, 3 ; TSynEditUndoList
-  incbin "../opaque.bin", 5466304, 32
+opaque 0x360c0, 0x5368c0, 0x20
   vmt_slots 0x8a5658, 0, 1 ; TSynEditFiler
-  incbin "../opaque.bin", 5466338, 22
+opaque 0x360e2, 0x5368e2, 0x16
   vmt_slots 0x8a5760, 0, 1 ; TSynEditFileWriter
-  incbin "../opaque.bin", 5466362, 176
+opaque 0x360fa, 0x5368fa, 0xb0
   vmt_slots 0x8a6e6c, 0, 8 ; TSynEditKeyStroke
-  incbin "../opaque.bin", 5466554, 48
+opaque 0x361ba, 0x5369ba, 0x30
   vmt_slots 0x8a6f88, 0, 10 ; TSynEditKeyStrokes
-  incbin "../opaque.bin", 5466622, 610
+opaque 0x361fe, 0x5369fe, 0x262
   vmt_slots 0x8aa190, 0, 4 ; TSynEditMark
-  incbin "../opaque.bin", 5467240, 34
+opaque 0x36468, 0x536c68, 0x22
   vmt_slots 0x8aa268, 0, 4 ; TSynEditMarkList
-  incbin "../opaque.bin", 5467282, 46
+opaque 0x36492, 0x536c92, 0x2e
   vmt_slots 0x8aa3a4, 0, 88 ; TCustomSynEdit
-  incbin "../opaque.bin", 5467504, 104
+opaque 0x36570, 0x536d70, 0x68
   vmt_slots 0x8aa68c, 0, 88 ; TSynEdit
-  incbin "../opaque.bin", 5467784, 1556
+opaque 0x36688, 0x536e88, 0x614
   vmt_slots 0x8bd2cc, 0, 39 ; TSynPasSyn
-  incbin "../opaque.bin", 5469418, 826
+opaque 0x36cea, 0x5374ea, 0x33a
   vmt_slots 0x8c0598, 0, 20 ; TSynEditSearch
-  incbin "../opaque.bin", 5470284, 50
+opaque 0x3704c, 0x53784c, 0x32
   vmt_slots 0x8c0b7c, 0, 61 ; TAIXArgsEditor
-  incbin "../opaque.bin", 5470456, 132
+opaque 0x370f8, 0x5378f8, 0x84
   vmt_slots 0x8c1394, 0, 61 ; TFormStateMachines
-  incbin "../opaque.bin", 5470710, 242
+opaque 0x371f6, 0x5379f6, 0xf2
   vmt_slots 0x8c2548, 0, 1 ; TAIXEditorState
-  incbin "../opaque.bin", 5470954, 30
+opaque 0x372ea, 0x537aea, 0x1e
   vmt_slots 0x8c25a8, 0, 61 ; TAIXEditor
-  incbin "../opaque.bin", 5471106, 886
+opaque 0x37382, 0x537b82, 0x376
   vmt_slots 0x8c9330, 0, 61 ; TFormScriptEvaluate
-  incbin "../opaque.bin", 5472114, 212
+opaque 0x37772, 0x537f72, 0xd4
   vmt_slots 0x8ca28c, 0, 61 ; TFormDWSDebugger
-  incbin "../opaque.bin", 5472448, 330
+opaque 0x378c0, 0x5380c0, 0x14a
   vmt_slots 0x8ccad4, 0, 61 ; TFormDbgCtrl
-  incbin "../opaque.bin", 5472900, 284
+opaque 0x37a84, 0x538284, 0x11c
   vmt_slots 0x8cda98, 0, 61 ; TfrmDebug
-  incbin "../opaque.bin", 5473306, 760
+opaque 0x37c1a, 0x53841a, 0x2f8
   vmt_slots 0x8d02c0, 0, 12 ; TCustomApplicationEvents
-  incbin "../opaque.bin", 5474090, 30
+opaque 0x37f2a, 0x53872a, 0x1e
   vmt_slots 0x8d038c, 0, 12 ; TApplicationEvents
-  incbin "../opaque.bin", 5474144, 58
+opaque 0x37f60, 0x538760, 0x3a
   vmt_slots 0x8d0654, 0, 12 ; TMultiCaster
-  incbin "../opaque.bin", 5474226, 248
+opaque 0x37fb2, 0x5387b2, 0xf8
   vmt_slots 0x8d17f4, 0, 22 ; TXBaseVideoPlayer
-  incbin "../opaque.bin", 5474518, 56
+opaque 0x380d6, 0x5388d6, 0x38
   vmt_slots 0x8d19dc, 0, 22 ; TXVideoPlayer
-  incbin "../opaque.bin", 5474618, 50
+opaque 0x3813a, 0x53893a, 0x32
   vmt_slots 0x8d1b60, 0, 13 ; TXVideoPlayList
-  incbin "../opaque.bin", 5474694, 368
+opaque 0x38186, 0x538986, 0x170
   vmt_slots 0x8d3330, 0, 61 ; TFormHelloScreen
-  incbin "../opaque.bin", 5475184, 230
+opaque 0x38370, 0x538b70, 0xe6
   vmt_slots 0x8d427c, 0, 7 ; TTntFileStream
-  incbin "../opaque.bin", 5475428, 24
+opaque 0x38464, 0x538c64, 0x18
   vmt_slots 0x8d42f4, 0, 34 ; TAnsiStrings
-  incbin "../opaque.bin", 5475520, 32
+opaque 0x384c0, 0x538cc0, 0x20
   vmt_slots 0x8d4404, 0, 34 ; TAnsiStringsForWideStringsAdapter
-  incbin "../opaque.bin", 5475620, 32
+opaque 0x38524, 0x538d24, 0x20
   vmt_slots 0x8d4544, 0, 35 ; TTntStrings
-  incbin "../opaque.bin", 5475722, 34
+opaque 0x3858a, 0x538d8a, 0x22
   vmt_slots 0x8d4678, 0, 41 ; TTntStringList
-  incbin "../opaque.bin", 5475838, 30
+opaque 0x385fe, 0x538dfe, 0x1e
   vmt_slots 0x8d47a4, 0, 12 ; TWideComponentHelper
-  incbin "../opaque.bin", 5475892, 364
+opaque 0x38634, 0x538e34, 0x16c
   vmt_slots 0x8d6b8c, 0, 33 ; TWideStrings
-  incbin "../opaque.bin", 5476322, 208
+opaque 0x387e2, 0x538fe2, 0xd0
   vmt_slots 0x8d7f2c, 0, 21 ; TTntAction
-  incbin "../opaque.bin", 5476572, 48
+opaque 0x388dc, 0x5390dc, 0x30
   vmt_slots 0x8d8044, 0, 31 ; TTntMenuActionLink
-  incbin "../opaque.bin", 5476682, 22
+opaque 0x3894a, 0x53914a, 0x16
   vmt_slots 0x8d8120, 0, 38 ; TTntListViewActionLink
-  incbin "../opaque.bin", 5476780, 22
+opaque 0x389ac, 0x5391ac, 0x16
   vmt_slots 0x8d821c, 0, 38 ; TTntComboBoxExActionLink
-  incbin "../opaque.bin", 5476878, 22
+opaque 0x38a0e, 0x53920e, 0x16
   vmt_slots 0x8d831c, 0, 31 ; TTntSpeedButtonActionLink
-  incbin "../opaque.bin", 5476962, 22
+opaque 0x38a62, 0x539262, 0x16
   vmt_slots 0x8d8400, 0, 31 ; TTntToolButtonActionLink
-  incbin "../opaque.bin", 5477046, 22
+opaque 0x38ab6, 0x5392b6, 0x16
   vmt_slots 0x8d84e4, 0, 31 ; TTntButtonActionLink
-  incbin "../opaque.bin", 5477130, 22
+opaque 0x38b0a, 0x53930a, 0x16
   vmt_slots 0x8d85c4, 0, 31 ; TTntWinControlActionLink
-  incbin "../opaque.bin", 5477214, 22
+opaque 0x38b5e, 0x53935e, 0x16
   vmt_slots 0x8d86a8, 0, 31 ; TTntControlActionLink
-  incbin "../opaque.bin", 5477298, 26
+opaque 0x38bb2, 0x5393b2, 0x1a
   vmt_slots 0x8d8788, 0, 12 ; TCustomActionHelper
-  incbin "../opaque.bin", 5477348, 212
+opaque 0x38be4, 0x5393e4, 0xd4
   vmt_slots 0x8d9860, 0, 63 ; TTntCustomEdit
-  incbin "../opaque.bin", 5477686, 42
+opaque 0x38d36, 0x539536, 0x2a
   vmt_slots 0x8d9a14, 0, 63 ; TTntEdit
-  incbin "../opaque.bin", 5477854, 230
+opaque 0x38dde, 0x5395de, 0xe6
   vmt_slots 0x8da36c, 0, 35 ; TTntComboBoxStrings
-  incbin "../opaque.bin", 5478154, 30
+opaque 0x38f0a, 0x53970a, 0x1e
   vmt_slots 0x8da48c, 0, 32 ; TD7PatchedComboBoxStrings
-  incbin "../opaque.bin", 5478248, 46
+opaque 0x38f68, 0x539768, 0x2e
   vmt_slots 0x8da61c, 0, 74 ; TTntCustomComboBox
-  incbin "../opaque.bin", 5478442, 54
+opaque 0x3902a, 0x53982a, 0x36
   vmt_slots 0x8da834, 0, 74 ; TTntComboBox
-  incbin "../opaque.bin", 5478644, 236
+opaque 0x390f4, 0x5398f4, 0xec
   vmt_slots 0x8db288, 0, 35 ; TTntListBoxStrings
-  incbin "../opaque.bin", 5478950, 44
+opaque 0x39226, 0x539a26, 0x2c
   vmt_slots 0x8db414, 0, 65 ; TTntCustomListBox
-  incbin "../opaque.bin", 5479124, 46
+opaque 0x392d4, 0x539ad4, 0x2e
   vmt_slots 0x8db5e0, 0, 65 ; TTntListBox
-  incbin "../opaque.bin", 5479300, 250
+opaque 0x39384, 0x539b84, 0xfa
   vmt_slots 0x8dc028, 0, 38 ; TTntCustomLabel
-  incbin "../opaque.bin", 5479626, 48
+opaque 0x394ca, 0x539cca, 0x30
   vmt_slots 0x8dc188, 0, 38 ; TTntLabel
-  incbin "../opaque.bin", 5479750, 168
+opaque 0x39546, 0x539d46, 0xa8
   vmt_slots 0x8dc82c, 0, 53 ; TTntButton
-  incbin "../opaque.bin", 5480024, 474
+opaque 0x39658, 0x539e58, 0x1da
   vmt_slots 0x8dfe58, 0, 21 ; TTntHintAction
-  incbin "../opaque.bin", 5480540, 64
+opaque 0x3985c, 0x53a05c, 0x40
   vmt_slots 0x8e0108, 0, 12 ; TTntApplication
-  incbin "../opaque.bin", 5480628, 112
+opaque 0x398b4, 0x53a0b4, 0x70
   vmt_slots 0x8e0698, 0, 35 ; TTntAppIdleEventControl
-  incbin "../opaque.bin", 5480810, 118
+opaque 0x3996a, 0x53a16a, 0x76
   vmt_slots 0x8e0bd8, 0, 18 ; TTntMenuItem
-  incbin "../opaque.bin", 5480964, 52
+opaque 0x39a04, 0x53a204, 0x34
   vmt_slots 0x8e0d0c, 0, 5 ; TTntPopupList
-  incbin "../opaque.bin", 5481026, 224
+opaque 0x39a42, 0x53a242, 0xe0
   vmt_slots 0x8e2710, 0, 56 ; TTntCustomHintWindow
-  incbin "../opaque.bin", 5481362, 34
+opaque 0x39b92, 0x53a392, 0x22
   vmt_slots 0x8e2890, 0, 12 ; TWideControlHelper
-  incbin "../opaque.bin", 5481420, 100
+opaque 0x39bcc, 0x53a3cc, 0x64
   vmt_slots 0x8e3008, 0, 12 ; TWinControlTrap
-  incbin "../opaque.bin", 5481544, 606
+opaque 0x39c48, 0x53a448, 0x25e
   vmt_slots 0x8e5868, 0, 36 ; TTntSpeedButton
-  incbin "../opaque.bin", 5482222, 218
+opaque 0x39eee, 0x53a6ee, 0xda
   vmt_slots 0x8e6bdc, 0, 17 ; TOleServer
-  incbin "../opaque.bin", 5482474, 100
+opaque 0x39fea, 0x53a7ea, 0x64
   vmt_slots 0x8e7300, 0, 50 ; TTntTabSheet
-  incbin "../opaque.bin", 5482674, 54
+opaque 0x3a0b2, 0x53a8b2, 0x36
   vmt_slots 0x8e74a4, 0, 55 ; TTntPageControl
-  incbin "../opaque.bin", 5482838, 124
+opaque 0x3a156, 0x53a956, 0x7c
   vmt_slots 0x8e7e54, 0, 1 ; TXConfig
-  incbin "../opaque.bin", 5482964, 224
+opaque 0x3a1d4, 0x53a9d4, 0xe0
   vmt_slots 0x8e9208, 0, 61 ; TProgressForm
-  incbin "../opaque.bin", 5483310, 60
+opaque 0x3a32e, 0x53ab2e, 0x3c
   vmt_slots 0x8e9458, 0, 61 ; TFormConfig
-  incbin "../opaque.bin", 5483492, 824
+opaque 0x3a3e4, 0x53abe4, 0x338
   vmt_slots 0x8ee0e0, 0, 61 ; TMainForm
-  incbin "../opaque.bin", 5484438, 8810
+opaque 0x3a796, 0x53af96, 0x226a
