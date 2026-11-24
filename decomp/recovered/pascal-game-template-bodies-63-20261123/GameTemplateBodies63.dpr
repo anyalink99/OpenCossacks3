@@ -1,0 +1,13 @@
+library GameTemplateBodies63;
+uses
+  GB00543A24,
+  GB004C3DC0,
+  GB004C3E5C,
+  GB00571E70;
+var Keep: array[0..3] of Pointer;
+begin
+  Keep[0] := @GB00543A24.TV00543A24.sub_00543A24;
+  Keep[1] := @GB004C3DC0.TV004C3DC0.sub_004C3DC0;
+  Keep[2] := @GB004C3E5C.TV004C3E5C.sub_004C3E5C;
+  Keep[3] := @GB00571E70.TV00571E70.sub_00571E70;
+end.
