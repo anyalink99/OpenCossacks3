@@ -53,6 +53,18 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    resource_tables = 'delphi-library-resource-table-storage-20261124'
+    if any(row.get('resource_import_table_proof') == resource_tables for row in manifest['chunks']):
+        adapter = load_storage_adapter(resource_tables, read)
+        # The new assembly reproduces the preceding sources outside three checked
+        # table spans. Reuse the original names and hashes for existing owners.
+        prior = adapter.prior_manifest(read, manifest)
+        for experiment, existing in storage_adapters(prior, read):
+            def preserved(reader, current, blob, *, previous=existing):
+                return previous.owners(reader, prior, blob)
+            yield experiment, SimpleNamespace(owners=preserved)
+        yield resource_tables, adapter
+        return
     extensions = {name: load_storage_adapter(name, read)
                   for name in ('synedit-command-name-storage-20261122', 'library-ansi-storage-20261122',
                                'regex-error-literals-20261122')
