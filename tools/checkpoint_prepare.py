@@ -146,7 +146,7 @@ def warm_state():
     return path, (json.loads(path.read_bytes()) if path.is_file() else {})
 
 
-def warm(head, cache, workers, fast=False, build=True):
+def warm(head, cache, workers, fast=False, build=True, runner=None):
     work = ROOT / '.local/checkpoint-prepare' / head
     tree = work / 'wt'
     if tree.exists():
@@ -167,9 +167,14 @@ def warm(head, cache, workers, fast=False, build=True):
                  '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
         # fill the content-keyed NASM cache that the transition test reads (round 2 runner)
         speed = tree / 'decomp/experiments/checkpoint-speed-2-20261124/test_speed.py'
+        transition = Path("decomp/experiments/combined-publication-20261122/test_transition.py")
+        if runner is not None:
+            candidate = Path(runner).resolve().relative_to(ROOT).parent / "checkpoint_transition_test.py"
+            if (tree / candidate).is_file():
+                transition = candidate
         if speed.is_file():
             run([sys.executable, str(speed.relative_to(tree)),
-                 'decomp/experiments/combined-publication-20261122/test_transition.py'], 'test-assembly.log')
+                 str(transition)], 'test-assembly.log')
         # fill the commit-keyed map snapshot cache that the checkpoint's map build reads
         run([sys.executable, 'decomp/experiments/checkpoint-speed-20261124/map_speed.py', str(work / 'map')], 'map.log')
         physical = work / 'physical'
@@ -236,7 +241,7 @@ def warm_step(a):
     build = a.force_build or state.get('fingerprint') != current
     if not build:
         print(f"build inputs unchanged since {state.get('head', '?')[:12]}: cache already warm, build skipped")
-    work = warm(head, a.cache, a.workers, a.fast_build, build)
+    work = warm(head, a.cache, a.workers, a.fast_build, build, a.runner)
     if build:
         path.write_text(json.dumps(dict(head=head, fingerprint=current), indent=1), encoding='utf-8')
     print('prepared', head, '->', work, '(build warmed)' if build else '(map and inventory only)')

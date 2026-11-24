@@ -1,70 +1,8 @@
 # История восстановления
 
-24 ноября 2026. Восстановлен обработчик Variants.NegateAny. Он преобразует пользовательское значение через ChangeAnyProc и передаёт результат в диспетчер отрицания. Прирост составил 20 уникальных байт. [Доказательство](../decomp/experiments/variants-negate-any-20261124/README.md).
+24 ноября 2026. Вторая партия добавила 187 548 байт. Steam даёт 30 685 байт Pascal, девять модулей zlib 1.0.4 — 35 080 байт C, RTTI и таблицы классов Delphi — 121 783 байта данных. Итого 53,526028216% полного EXE. [Доказательства](../decomp/experiments/delphi-wave2-checkpoint-20261124/README.md).
 
-24 ноября 2026. Из объявлений Pascal восстановлены таблицы загрузки ресурсов ExtCtrls (380 байт), Menus (148) и Indy IdComponent (76). Обычная сборка восстановила 604 из 604 подменённых байт в трёх блоках. [Доказательство](../decomp/experiments/delphi-library-resource-table-storage-20261124/README.md).
-
-24 ноября 2026. Восстановлен финализатор Indy IdComponent, освобождающий девять управляемых строк массива IdStati. Прирост составил 69 уникальных байт. [Доказательство](../decomp/experiments/indy-status-array-finalization-20261124/README.md).
-
-24 ноября 2026. Восстановлена вложенная функция Next из SysUtils.ExtractRelativePath, которая делит путь на компоненты и передвигает указатель вызывающей стороны. Прирост составил 48 уникальных байт. [Доказательство](../decomp/experiments/sysutils-relative-path-token-20261124/README.md).
-
-24 ноября 2026. Восстановлен Graphics.TBitmap.Assign с освобождением старого контекста рисования перед захватом BitmapImageLock. Прирост составил 247 уникальных байт. [Доказательство](../decomp/experiments/stock-graphics-bitmap-assign-context-20261124/README.md).
-
-24 ноября 2026. Восстановлен Controls.TWinControl.UpdateShowing с рекурсивным обновлением дочерних окон и откатом состояния при исключении. Прирост составил 250 уникальных байт. [Доказательство](../decomp/experiments/stock-controls-update-showing-20261124/README.md).
-
-24 ноября 2026. Восстановлен TCustomSynEdit.MouseDown с исходным поведением поля редактора. Проверены динамический индекс −43 и двенадцать вызовов уже принятых процедур SynEdit. Прирост составил 663 уникальных байт. [Доказательство](../decomp/experiments/synedit-gutter-mouse-state-20261124/README.md).
-
-24 ноября 2026. Восстановлен Classes.RemoveFixups по вызову из слота Destroy класса TPersistent и привязке GlobalFixupList. Прирост составил 132 уникальных байт. [Доказательство](../decomp/experiments/stock-classes-persistent-remove-fixups-20261124/README.md).
-
-24 ноября 2026. Восстановлен Forms.TApplication.CreateHandle. Процедура регистрирует класс окна, создаёт окно приложения и настраивает системное меню. Прирост составил 429 уникальных байт. [Доказательство](../decomp/experiments/stock-forms-application-window-class-20261124/README.md).
-
-24 ноября 2026. Проверены Classes.IsUniqueGlobalComponentName, TStrings.SetNameValueSeparator и TStringList.ExchangeItems. Две последние процедуры заменили слоты штатного DCU. Прирост составил 98 уникальных байт. [Доказательство](../decomp/experiments/stock-classes-names-and-string-items-20261124/README.md).
-
-24 ноября 2026. Из TntUnicode 2.3.0 установлен TTntApplication.ProcessMessage. Прирост составил 249 уникальных байт. [Доказательство](../decomp/experiments/stock-tnt-message-dispatch-20261124/README.md).
-
-24 ноября 2026. Из Variants.pas установлены _VarToDouble и VarCopyNoIndDeep. Прирост составил 936 уникальных байт, включая 168 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-double-deepcopy-20261124/README.md).
-
-24 ноября 2026. Из Variants.pas установлены VarCopyByRef и _OleVarFromLStr. Прирост составил 548 уникальных байт, включая 96 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-byref-ole-copy-20261124/README.md).
-
-24 ноября 2026. Из Variants.pas установлены VarCompareAny, VarCompareRare и рекурсивный диспетчер VarCompare. Прирост составил 1 368 уникальных байт, включая 59 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-comparison-20261124/README.md).
-
-24 ноября 2026. Из stock-исходников Forms и Controls установлены TCustomForm.SetLayeredAttribs и SetImeMode. Прирост составил 432 уникальных байта. [Доказательство](../decomp/experiments/stock-forms-controls-window-attributes-20261124/README.md).
-
-24 ноября 2026. Из Classes.pas установлены CheckSynchronize и перегрузка TThread.Synchronize для PSynchronizeRecord. Восстановлены очередь вызовов и ожидание их выполнения главным потоком. Уникальный прирост составил 734 байта, из них 175 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-thread-dispatch-20261124/README.md).
-
-24 ноября 2026. Подключены InitInheritedComponent и GlobalFixupReferences из Classes.pas. Восстановлена инициализация наследуемого компонента и обработка ссылок между компонентами. Прирост составил 611 уникальных байт, из них 179 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-component-fixups-20261124/README.md).
-
-24 ноября 2026. Установлены четыре тела Classes, Graphics и Controls для COM-потока, форматов графики, буфера обмена и обработки оконных сообщений. Прибавлено 526 уникальных байт, из них 105 вне исторического индекса. [Доказательство](../decomp/experiments/stock-vcl-stream-window-graphics-20261124/README.md).
-
-24 ноября 2026. Установлен конструктор Classes.TClassFinder.Create для выбора групп зарегистрированных классов. Прирост составил 298 уникальных байт, из них 43 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-classfinder-constructor-20261124/README.md).
-
-24 ноября 2026. Установлено тело Classes.TReader.ReadPropValue для чтения значений опубликованных свойств. Прирост составил 775 уникальных байт, из них 80 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-reader-property-value-20261124/README.md).
-
-24 ноября 2026. Из исходника Delphi 7 установлены четыре тела для чтения компонентов и свойств, сравнения с умолчанием и записи свойств. Прирост составил 1 729 уникальных байт, из них 290 вне исторического индекса. [Доказательства](../decomp/experiments/stock-classes-component-properties-20261124/README.md).
-
-24 ноября 2026. Штатные `TReader.ReadVariant` и `TWriter.WriteVariant` установлены из Delphi 7 Classes. Два тела дают 1 520 уникальных байт, включая 268 байт вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-stream-variants-20261124/README.md).
-
-24 ноября 2026. Установлены четыре процедуры ComCtrls для текста вкладок, создания и перестановки колонок и обновления кнопок (+965 байт, 114 вне исторического индекса). У `UpdateColumnOrder` подтверждены родительский кадр и RTTI динамического массива Integer. [Доказательство](../decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/README.md).
-
-24 ноября 2026. Вложенная функция `Classes.ReadCustomVariant` восстановлена по Delphi 7 (+437 байт, 86 вне исторического индекса). Связь с `TReader.ReadVariant` подтверждена по вызывающей инструкции, скрытому аргументу кадра и слоту результата Variant. [Доказательство](../decomp/experiments/stock-classes-custom-variant-reader-20261124/README.md).
-
-24 ноября 2026. Восстановлен поиск типа Variant по имени класса (+231 байт). [Доказательство](../decomp/experiments/stock-variant-name-lookup-20261124/README.md).
-
-24 ноября 2026. Установлена штатная процедура `TMenuItem.Clear` (+42 байта вне исторического индекса). [Доказательство](../decomp/experiments/stock-menus-clear-20261124/README.md).
-
-24 ноября 2026. Установлена штатная процедура `Menus.Error` (+28 байт). [Доказательство](../decomp/experiments/stock-menus-error-20261124/README.md).
-
-24 ноября 2026. Установлены шесть штатных тел Delphi 7 Variants и SysUtils (+396 байт). [Доказательство](../decomp/experiments/stock-rtl-variant-bindings-20261124/README.md).
-
-24 ноября 2026. Установлена штатная вложенная процедура `Classes.WriteObjectProp` (+511 байт). [Доказательство](../decomp/experiments/stock-d7-writer-object-prop-20261124/README.md).
-
-24 ноября 2026. Установлены штатные `TBitmap.Create` и `TApplication.MessageBox` (+464 байта). [Доказательство](../decomp/experiments/stock-vcl-address-witnesses-20261124/README.md).
-
-24 ноября 2026. Установлены три вложенные процедуры Classes и перегрузка Graphics с параметром TRect (+612 байт). [Доказательство](../decomp/experiments/stock-d7-paired-abi-20261124/README.md).
-
-24 ноября 2026. Установлены шесть тел Delphi 7 Classes, Controls, Forms и Grids (+1 060 байт). [Доказательство](../decomp/experiments/stock-d7-constructor-finally-20261124/README.md).
-
-24 ноября 2026. Установлено тело `Controls.TControl.Hide` из Delphi 7 (+8 байт). [Доказательство](../decomp/experiments/stock-vcl-hide-rectangle-20261124/README.md).
+24 ноября 2026. Исходное покрытие всего EXE выросло до 50,274529616%. Семнадцать методов Pascal, строки OpenGL и Steam, литералы Pascal, заголовки и слоты виртуальных таблиц Delphi и записи перемещений PE добавили 318 428 уникальных байт. [Партия и доказательства](../decomp/experiments/coverage-data-checkpoint-20261124/README.md).
 
 23 ноября 2026. Ещё 907 процедур игрового кода по шаблонам (60 029 байт) из расширенного лифтера `tools/d7_lifter`, включая `try/except`, процедуры из нескольких фрагментов и процедуры вне фиксированного индекса; всего 42,964%. [Лифтер](../tools/d7_lifter/README.md) · [раунд 36](../decomp/experiments/game-template-bodies-36-20261123/README.md)
 

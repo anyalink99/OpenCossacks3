@@ -1,0 +1,87 @@
+{
+  "claim": "Exact game routines written from shape templates over declared native call boundaries; edited behavior pending",
+  "compiler": "tools/Delphi7/bin/DCC32.EXE",
+  "compiler_profile": "d7-save-closure-no-carrier-assert-literals-v1",
+  "compiler_sha256": "254761da80ebfc87db24b07427a9fdae599252859514e9597cb1c59faea29562",
+  "compiler_support": {
+    "path": "project-manifest/shared/compiler_support-bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506.json",
+    "sha256": "bfcc7f69b63121c8a9f1829001571be9e36184ce1c40e3835e3dfc9e0b0d0506"
+  },
+  "entry_point": "GameTemplateBodiesSteamDispatch.dpr",
+  "functions": [
+    {
+      "baseline_sha256": "634b8850269ccdc27caa47e657f5d17f1445ef053e376a414362149ee5ce86fe",
+      "file_offset": 3065312,
+      "indexed_bytes": 13,
+      "instructions": 5,
+      "link_proof": {
+        "compiled_finally_handlers": [],
+        "compiled_sha256": "113e4ee4aa2f0c5b36ea6da668a22d166d1f04333ee2090fcf9bcd20706db992",
+        "compiled_va": 4207988,
+        "instruction_sizes": [
+          1,
+          5,
+          1,
+          5,
+          1
+        ],
+        "native_sha256": "634b8850269ccdc27caa47e657f5d17f1445ef053e376a414362149ee5ce86fe",
+        "native_va": 7262688,
+        "patches": [
+          {
+            "access_width": 4,
+            "compiled_target": 4245096,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "image_memory",
+            "literal_read": true,
+            "native_field_hex": "f0a48f00",
+            "native_target": 9413872,
+            "offset": 2,
+            "relative": false,
+            "width": 4
+          },
+          {
+            "access_width": 0,
+            "compiled_target": 4207916,
+            "dependency": null,
+            "evidence": "pinned_symbol_binding",
+            "kind": "relative_branch",
+            "literal_read": false,
+            "native_field_hex": "d0b0d1ff",
+            "native_target": 4227772,
+            "offset": 8,
+            "relative": true,
+            "width": 4
+          }
+        ],
+        "schema": 1,
+        "size": 13
+      },
+      "map_symbol": "SteamDispatch.ResolveExport",
+      "name": "ResolveExport",
+      "size": 13,
+      "unit": "SteamDispatch",
+      "va": 7262688
+    }
+  ],
+  "libraries": {
+    "path": "project-manifest/shared/libraries-ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893.json",
+    "sha256": "ba0f8fc2faa170a09f5f890d602e79d91e76ea31f1480a7fef23ca6f17c26893"
+  },
+  "library_directory": "tools/Delphi7/lib",
+  "module": "game-template-bodies-SteamDispatch-20261124",
+  "origin": "recovered_pascal",
+  "output_image": "GameTemplateBodiesSteamDispatch.dll",
+  "source_directory": "pascal-game-template-bodies-SteamDispatch-20261124",
+  "sources": [
+    {
+      "path": "pascal-game-template-bodies-SteamDispatch-20261124/GameTemplateBodiesSteamDispatch.dpr",
+      "sha256": "0c317f244fa39f125347a7fc12f5d6e3d70a7a73931338552ccc178f590325f4"
+    },
+    {
+      "path": "pascal-game-template-bodies-SteamDispatch-20261124/SteamDispatch.pas",
+      "sha256": "245445291be242746dbaf91cdbe111d09094d9fd448d37c528384b0b0405e743"
+    }
+  ]
+}

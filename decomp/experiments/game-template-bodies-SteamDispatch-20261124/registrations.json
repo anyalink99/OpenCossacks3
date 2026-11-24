@@ -1,0 +1,2996 @@
+[
+  {
+    "name": "System_InitWrapper",
+    "slot": 9455956,
+    "string": 7270424,
+    "site": 7262845
+  },
+  {
+    "name": "System_ShutdownWrapper",
+    "slot": 9455960,
+    "string": 7270444,
+    "site": 7262860
+  },
+  {
+    "name": "System_IsSteamRunning",
+    "slot": 9455964,
+    "string": 7270468,
+    "site": 7262875
+  },
+  {
+    "name": "System_RestartAppIfNecessary",
+    "slot": 9455968,
+    "string": 7270492,
+    "site": 7262890
+  },
+  {
+    "name": "System_WriteMiniDump",
+    "slot": 9455972,
+    "string": 7270524,
+    "site": 7262905
+  },
+  {
+    "name": "System_SetMiniDumpComment",
+    "slot": 9455976,
+    "string": 7270548,
+    "site": 7262920
+  },
+  {
+    "name": "System_RunCallbacks",
+    "slot": 9455980,
+    "string": 7270576,
+    "site": 7262935
+  },
+  {
+    "name": "System_RegisterCallbacks",
+    "slot": 9455984,
+    "string": 7270596,
+    "site": 7262950
+  },
+  {
+    "name": "SteamMusic_IsEnabled",
+    "slot": 9455988,
+    "string": 7270624,
+    "site": 7262965
+  },
+  {
+    "name": "SteamMusic_IsPlaying",
+    "slot": 9455992,
+    "string": 7270648,
+    "site": 7262980
+  },
+  {
+    "name": "SteamMusic_GetPlaybackStatus",
+    "slot": 9455996,
+    "string": 7270672,
+    "site": 7262995
+  },
+  {
+    "name": "SteamMusic_Play",
+    "slot": 9456000,
+    "string": 7270704,
+    "site": 7263010
+  },
+  {
+    "name": "SteamMusic_Pause",
+    "slot": 9456004,
+    "string": 7270720,
+    "site": 7263025
+  },
+  {
+    "name": "SteamMusic_PlayPrevious",
+    "slot": 9456008,
+    "string": 7270740,
+    "site": 7263040
+  },
+  {
+    "name": "SteamMusic_PlayNext",
+    "slot": 9456012,
+    "string": 7270764,
+    "site": 7263055
+  },
+  {
+    "name": "SteamMusic_SetVolume",
+    "slot": 9456016,
+    "string": 7270784,
+    "site": 7263070
+  },
+  {
+    "name": "SteamMusic_GetVolume",
+    "slot": 9456020,
+    "string": 7270808,
+    "site": 7263085
+  },
+  {
+    "name": "SteamMusicRemote_RegisterSteamMusicRemote",
+    "slot": 9456024,
+    "string": 7270832,
+    "site": 7263100
+  },
+  {
+    "name": "SteamMusicRemote_DeregisterSteamMusicRemote",
+    "slot": 9456028,
+    "string": 7270876,
+    "site": 7263115
+  },
+  {
+    "name": "SteamMusicRemote_IsCurrentMusicRemote",
+    "slot": 9456032,
+    "string": 7270920,
+    "site": 7263130
+  },
+  {
+    "name": "SteamMusicRemote_ActivationSuccess",
+    "slot": 9456036,
+    "string": 7270960,
+    "site": 7263145
+  },
+  {
+    "name": "SteamMusicRemote_SetDisplayName",
+    "slot": 9456040,
+    "string": 7270996,
+    "site": 7263160
+  },
+  {
+    "name": "SteamMusicRemote_SetPNGIcon_64x64",
+    "slot": 9456044,
+    "string": 7271028,
+    "site": 7263175
+  },
+  {
+    "name": "SteamMusicRemote_EnablePlayPrevious",
+    "slot": 9456048,
+    "string": 7271064,
+    "site": 7263190
+  },
+  {
+    "name": "SteamMusicRemote_EnablePlayNext",
+    "slot": 9456052,
+    "string": 7271100,
+    "site": 7263205
+  },
+  {
+    "name": "SteamMusicRemote_EnableShuffled",
+    "slot": 9456056,
+    "string": 7271132,
+    "site": 7263220
+  },
+  {
+    "name": "SteamMusicRemote_EnableLooped",
+    "slot": 9456060,
+    "string": 7271164,
+    "site": 7263235
+  },
+  {
+    "name": "SteamMusicRemote_EnableQueue",
+    "slot": 9456064,
+    "string": 7271196,
+    "site": 7263250
+  },
+  {
+    "name": "SteamMusicRemote_EnablePlaylists",
+    "slot": 9456068,
+    "string": 7271228,
+    "site": 7263265
+  },
+  {
+    "name": "SteamMusicRemote_UpdatePlaybackStatus",
+    "slot": 9456072,
+    "string": 7271264,
+    "site": 7263280
+  },
+  {
+    "name": "SteamMusicRemote_UpdateShuffled",
+    "slot": 9456076,
+    "string": 7271304,
+    "site": 7263295
+  },
+  {
+    "name": "SteamMusicRemote_UpdateLooped",
+    "slot": 9456080,
+    "string": 7271336,
+    "site": 7263310
+  },
+  {
+    "name": "SteamMusicRemote_UpdateVolume",
+    "slot": 9456084,
+    "string": 7271368,
+    "site": 7263325
+  },
+  {
+    "name": "SteamMusicRemote_CurrentEntryWillChange",
+    "slot": 9456088,
+    "string": 7271400,
+    "site": 7263340
+  },
+  {
+    "name": "SteamMusicRemote_CurrentEntryIsAvailable",
+    "slot": 9456092,
+    "string": 7271440,
+    "site": 7263355
+  },
+  {
+    "name": "SteamMusicRemote_UpdateCurrentEntryText",
+    "slot": 9456096,
+    "string": 7271484,
+    "site": 7263370
+  },
+  {
+    "name": "SteamMusicRemote_UpdateCurrentEntryElapsedSeconds",
+    "slot": 9456100,
+    "string": 7271524,
+    "site": 7263385
+  },
+  {
+    "name": "SteamMusicRemote_UpdateCurrentEntryCoverArt",
+    "slot": 9456104,
+    "string": 7271576,
+    "site": 7263400
+  },
+  {
+    "name": "SteamMusicRemote_CurrentEntryDidChange",
+    "slot": 9456108,
+    "string": 7271620,
+    "site": 7263415
+  },
+  {
+    "name": "SteamMusicRemote_QueueWillChange",
+    "slot": 9456112,
+    "string": 7271660,
+    "site": 7263430
+  },
+  {
+    "name": "SteamMusicRemote_ResetQueueEntries",
+    "slot": 9456116,
+    "string": 7271696,
+    "site": 7263445
+  },
+  {
+    "name": "SteamMusicRemote_SetQueueEntry",
+    "slot": 9456120,
+    "string": 7271732,
+    "site": 7263460
+  },
+  {
+    "name": "SteamMusicRemote_SetCurrentQueueEntry",
+    "slot": 9456124,
+    "string": 7271764,
+    "site": 7263475
+  },
+  {
+    "name": "SteamMusicRemote_QueueDidChange",
+    "slot": 9456128,
+    "string": 7271804,
+    "site": 7263490
+  },
+  {
+    "name": "SteamMusicRemote_PlaylistWillChange",
+    "slot": 9456132,
+    "string": 7271836,
+    "site": 7263505
+  },
+  {
+    "name": "SteamMusicRemote_ResetPlaylistEntries",
+    "slot": 9456136,
+    "string": 7271872,
+    "site": 7263520
+  },
+  {
+    "name": "SteamMusicRemote_SetPlaylistEntry",
+    "slot": 9456140,
+    "string": 7271912,
+    "site": 7263535
+  },
+  {
+    "name": "SteamMusicRemote_SetCurrentPlaylistEntry",
+    "slot": 9456144,
+    "string": 7271948,
+    "site": 7263550
+  },
+  {
+    "name": "SteamMusicRemote_PlaylistDidChange",
+    "slot": 9456148,
+    "string": 7271992,
+    "site": 7263565
+  },
+  {
+    "name": "SteamUtils_GetSecondsSinceAppActive",
+    "slot": 9456152,
+    "string": 7272028,
+    "site": 7263580
+  },
+  {
+    "name": "SteamUtils_GetSecondsSinceComputerActive",
+    "slot": 9456156,
+    "string": 7272064,
+    "site": 7263595
+  },
+  {
+    "name": "SteamUtils_GetConnectedUniverse",
+    "slot": 9456160,
+    "string": 7272108,
+    "site": 7263610
+  },
+  {
+    "name": "SteamUtils_GetServerRealTime",
+    "slot": 9456164,
+    "string": 7272140,
+    "site": 7263625
+  },
+  {
+    "name": "SteamUtils_GetIPCountry",
+    "slot": 9456168,
+    "string": 7272172,
+    "site": 7263640
+  },
+  {
+    "name": "SteamUtils_GetImageSize",
+    "slot": 9456172,
+    "string": 7272196,
+    "site": 7263655
+  },
+  {
+    "name": "SteamUtils_GetImageRGBA",
+    "slot": 9456176,
+    "string": 7272220,
+    "site": 7263670
+  },
+  {
+    "name": "SteamUtils_GetCSERIPPort",
+    "slot": 9456180,
+    "string": 7272244,
+    "site": 7263685
+  },
+  {
+    "name": "SteamUtils_GetCurrentBatteryPower",
+    "slot": 9456184,
+    "string": 7272272,
+    "site": 7263700
+  },
+  {
+    "name": "SteamUtils_GetAppID",
+    "slot": 9456188,
+    "string": 7272308,
+    "site": 7263715
+  },
+  {
+    "name": "SteamUtils_SetOverlayNotificationPosition",
+    "slot": 9456192,
+    "string": 7272328,
+    "site": 7263730
+  },
+  {
+    "name": "SteamUtils_IsAPICallCompleted",
+    "slot": 9456196,
+    "string": 7272372,
+    "site": 7263745
+  },
+  {
+    "name": "SteamUtils_GetAPICallFailureReason",
+    "slot": 9456200,
+    "string": 7272404,
+    "site": 7263760
+  },
+  {
+    "name": "SteamUtils_GetAPICallResult",
+    "slot": 9456204,
+    "string": 7272440,
+    "site": 7263775
+  },
+  {
+    "name": "SteamUtils_GetIPCCallCount",
+    "slot": 9456208,
+    "string": 7272468,
+    "site": 7263790
+  },
+  {
+    "name": "SteamUtils_SetWarningMessageHook",
+    "slot": 9456212,
+    "string": 7272496,
+    "site": 7263805
+  },
+  {
+    "name": "SteamUtils_IsOverlayEnabled",
+    "slot": 9456216,
+    "string": 7272532,
+    "site": 7263820
+  },
+  {
+    "name": "SteamUtils_OverlayNeedsPresent",
+    "slot": 9456220,
+    "string": 7272560,
+    "site": 7263835
+  },
+  {
+    "name": "SteamUtils_ShowGamepadTextInput",
+    "slot": 9456224,
+    "string": 7272592,
+    "site": 7263850
+  },
+  {
+    "name": "SteamUtils_GetEnteredGamepadTextLength",
+    "slot": 9456228,
+    "string": 7272624,
+    "site": 7263865
+  },
+  {
+    "name": "SteamUtils_GetEnteredGamepadTextInput",
+    "slot": 9456232,
+    "string": 7272664,
+    "site": 7263880
+  },
+  {
+    "name": "SteamUtils_GetSteamUILanguage",
+    "slot": 9456236,
+    "string": 7272704,
+    "site": 7263895
+  },
+  {
+    "name": "SteamUtils_IsSteamRunningInVR",
+    "slot": 9456240,
+    "string": 7272736,
+    "site": 7263910
+  },
+  {
+    "name": "SteamUser_GetSteamUser",
+    "slot": 9456244,
+    "string": 7272768,
+    "site": 7263925
+  },
+  {
+    "name": "SteamUser_IsLoggedOn",
+    "slot": 9456248,
+    "string": 7272792,
+    "site": 7263940
+  },
+  {
+    "name": "SteamUser_GetSteamID",
+    "slot": 9456252,
+    "string": 7272816,
+    "site": 7263955
+  },
+  {
+    "name": "SteamUser_InitiateGameConnection",
+    "slot": 9456256,
+    "string": 7272840,
+    "site": 7263970
+  },
+  {
+    "name": "SteamUser_TerminateGameConnection",
+    "slot": 9456260,
+    "string": 7272876,
+    "site": 7263985
+  },
+  {
+    "name": "SteamUser_TrackAppUsageEvent",
+    "slot": 9456264,
+    "string": 7272912,
+    "site": 7264000
+  },
+  {
+    "name": "SteamUser_GetUserDataFolder",
+    "slot": 9456268,
+    "string": 7272944,
+    "site": 7264015
+  },
+  {
+    "name": "SteamUser_StartVoiceRecording",
+    "slot": 9456272,
+    "string": 7272972,
+    "site": 7264030
+  },
+  {
+    "name": "SteamUser_StopVoiceRecording",
+    "slot": 9456276,
+    "string": 7273004,
+    "site": 7264045
+  },
+  {
+    "name": "SteamUser_GetAvailableVoice",
+    "slot": 9456280,
+    "string": 7273036,
+    "site": 7264060
+  },
+  {
+    "name": "SteamUser_GetVoice",
+    "slot": 9456284,
+    "string": 7273064,
+    "site": 7264075
+  },
+  {
+    "name": "SteamUser_DecompressVoice",
+    "slot": 9456288,
+    "string": 7273084,
+    "site": 7264090
+  },
+  {
+    "name": "SteamUser_GetVoiceOptimalSampleRate",
+    "slot": 9456292,
+    "string": 7273112,
+    "site": 7264105
+  },
+  {
+    "name": "SteamUser_GetAuthSessionTicket",
+    "slot": 9456296,
+    "string": 7273148,
+    "site": 7264120
+  },
+  {
+    "name": "SteamUser_BeginAuthSession",
+    "slot": 9456300,
+    "string": 7273180,
+    "site": 7264135
+  },
+  {
+    "name": "SteamUser_EndAuthSession",
+    "slot": 9456304,
+    "string": 7273208,
+    "site": 7264150
+  },
+  {
+    "name": "SteamUser_CancelAuthTicket",
+    "slot": 9456308,
+    "string": 7273236,
+    "site": 7264165
+  },
+  {
+    "name": "SteamUser_UserHasLicenseForApp",
+    "slot": 9456312,
+    "string": 7273264,
+    "site": 7264180
+  },
+  {
+    "name": "SteamUser_IsBehindNAT",
+    "slot": 9456316,
+    "string": 7273296,
+    "site": 7264195
+  },
+  {
+    "name": "SteamUser_AdvertiseGame",
+    "slot": 9456320,
+    "string": 7273320,
+    "site": 7264210
+  },
+  {
+    "name": "SteamUser_RequestEncryptedAppTicket",
+    "slot": 9456324,
+    "string": 7273344,
+    "site": 7264225
+  },
+  {
+    "name": "SteamUser_GetEncryptedAppTicket",
+    "slot": 9456328,
+    "string": 7273380,
+    "site": 7264240
+  },
+  {
+    "name": "SteamUser_GetGameBadgeLevel",
+    "slot": 9456332,
+    "string": 7273412,
+    "site": 7264255
+  },
+  {
+    "name": "SteamUser_GetPlayerSteamLevel",
+    "slot": 9456336,
+    "string": 7273440,
+    "site": 7264270
+  },
+  {
+    "name": "SteamHTMLSurface_Init",
+    "slot": 9456340,
+    "string": 7273472,
+    "site": 7264285
+  },
+  {
+    "name": "SteamHTMLSurface_Shutdown",
+    "slot": 9456344,
+    "string": 7273496,
+    "site": 7264300
+  },
+  {
+    "name": "SteamHTMLSurface_CreateBrowser",
+    "slot": 9456348,
+    "string": 7273524,
+    "site": 7264315
+  },
+  {
+    "name": "SteamHTMLSurface_LoadURL",
+    "slot": 9456352,
+    "string": 7273556,
+    "site": 7264330
+  },
+  {
+    "name": "SteamHTMLSurface_Resize",
+    "slot": 9456356,
+    "string": 7273584,
+    "site": 7264345
+  },
+  {
+    "name": "SteamHTMLSurface_RemoveBrowser",
+    "slot": 9456360,
+    "string": 7273608,
+    "site": 7264360
+  },
+  {
+    "name": "SteamHTMLSurface_MouseUp",
+    "slot": 9456364,
+    "string": 7273640,
+    "site": 7264375
+  },
+  {
+    "name": "SteamHTMLSurface_MouseDown",
+    "slot": 9456368,
+    "string": 7273668,
+    "site": 7264390
+  },
+  {
+    "name": "SteamHTMLSurface_MouseDoubleClick",
+    "slot": 9456372,
+    "string": 7273696,
+    "site": 7264405
+  },
+  {
+    "name": "SteamHTMLSurface_MouseMove",
+    "slot": 9456376,
+    "string": 7273732,
+    "site": 7264420
+  },
+  {
+    "name": "SteamHTMLSurface_MouseWheel",
+    "slot": 9456380,
+    "string": 7273760,
+    "site": 7264435
+  },
+  {
+    "name": "SteamHTMLSurface_KeyDown",
+    "slot": 9456384,
+    "string": 7273788,
+    "site": 7264450
+  },
+  {
+    "name": "SteamHTMLSurface_KeyUp",
+    "slot": 9456388,
+    "string": 7273816,
+    "site": 7264465
+  },
+  {
+    "name": "SteamHTMLSurface_KeyChar",
+    "slot": 9456392,
+    "string": 7273840,
+    "site": 7264480
+  },
+  {
+    "name": "SteamHTMLSurface_AllowStartRequest",
+    "slot": 9456396,
+    "string": 7273868,
+    "site": 7264495
+  },
+  {
+    "name": "SteamHTMLSurface_JSDialogResponse",
+    "slot": 9456400,
+    "string": 7273904,
+    "site": 7264510
+  },
+  {
+    "name": "SteamHTMLSurface_FileLoadDialogResponse",
+    "slot": 9456404,
+    "string": 7273940,
+    "site": 7264525
+  },
+  {
+    "name": "SteamHTMLSurface_StopLoad",
+    "slot": 9456408,
+    "string": 7273980,
+    "site": 7264540
+  },
+  {
+    "name": "SteamHTMLSurface_Reload",
+    "slot": 9456412,
+    "string": 7274008,
+    "site": 7264555
+  },
+  {
+    "name": "SteamHTMLSurface_GoBack",
+    "slot": 9456416,
+    "string": 7274032,
+    "site": 7264570
+  },
+  {
+    "name": "SteamHTMLSurface_GoForward",
+    "slot": 9456420,
+    "string": 7274056,
+    "site": 7264585
+  },
+  {
+    "name": "SteamHTMLSurface_AddHeader",
+    "slot": 9456424,
+    "string": 7274084,
+    "site": 7264600
+  },
+  {
+    "name": "SteamHTMLSurface_ExecuteJavascript",
+    "slot": 9456428,
+    "string": 7274112,
+    "site": 7264615
+  },
+  {
+    "name": "SteamHTMLSurface_SetHorizontalScroll",
+    "slot": 9456432,
+    "string": 7274148,
+    "site": 7264630
+  },
+  {
+    "name": "SteamHTMLSurface_SetVerticalScroll",
+    "slot": 9456436,
+    "string": 7274188,
+    "site": 7264645
+  },
+  {
+    "name": "SteamHTMLSurface_SetKeyFocus",
+    "slot": 9456440,
+    "string": 7274224,
+    "site": 7264660
+  },
+  {
+    "name": "SteamHTMLSurface_ViewSource",
+    "slot": 9456444,
+    "string": 7274256,
+    "site": 7264675
+  },
+  {
+    "name": "SteamHTMLSurface_CopyToClipboard",
+    "slot": 9456448,
+    "string": 7274284,
+    "site": 7264690
+  },
+  {
+    "name": "SteamHTMLSurface_PasteFromClipboard",
+    "slot": 9456452,
+    "string": 7274320,
+    "site": 7264705
+  },
+  {
+    "name": "SteamHTMLSurface_Find",
+    "slot": 9456456,
+    "string": 7274356,
+    "site": 7264720
+  },
+  {
+    "name": "SteamHTMLSurface_StopFind",
+    "slot": 9456460,
+    "string": 7274380,
+    "site": 7264735
+  },
+  {
+    "name": "SteamHTMLSurface_GetLinkAtPosition",
+    "slot": 9456464,
+    "string": 7274408,
+    "site": 7264750
+  },
+  {
+    "name": "SteamHTMLSurface_SetCookie",
+    "slot": 9456468,
+    "string": 7274444,
+    "site": 7264765
+  },
+  {
+    "name": "SteamHTMLSurface_SetPageScaleFactor",
+    "slot": 9456472,
+    "string": 7274472,
+    "site": 7264780
+  },
+  {
+    "name": "SteamUserStats_RequestCurrentStats",
+    "slot": 9456476,
+    "string": 7274508,
+    "site": 7264795
+  },
+  {
+    "name": "SteamUserStats_GetStatInt32",
+    "slot": 9456480,
+    "string": 7274544,
+    "site": 7264810
+  },
+  {
+    "name": "SteamUserStats_GetStatFloat",
+    "slot": 9456484,
+    "string": 7274572,
+    "site": 7264825
+  },
+  {
+    "name": "SteamUserStats_SetStatInt32",
+    "slot": 9456488,
+    "string": 7274600,
+    "site": 7264840
+  },
+  {
+    "name": "SteamUserStats_SetStatFloat",
+    "slot": 9456492,
+    "string": 7274628,
+    "site": 7264855
+  },
+  {
+    "name": "SteamUserStats_UpdateAvgRateStat",
+    "slot": 9456496,
+    "string": 7274656,
+    "site": 7264870
+  },
+  {
+    "name": "SteamUserStats_GetAchievement",
+    "slot": 9456500,
+    "string": 7274692,
+    "site": 7264885
+  },
+  {
+    "name": "SteamUserStats_SetAchievement",
+    "slot": 9456504,
+    "string": 7274724,
+    "site": 7264900
+  },
+  {
+    "name": "SteamUserStats_ClearAchievement",
+    "slot": 9456508,
+    "string": 7274756,
+    "site": 7264915
+  },
+  {
+    "name": "SteamUserStats_GetAchievementAndUnlockTime",
+    "slot": 9456512,
+    "string": 7274788,
+    "site": 7264930
+  },
+  {
+    "name": "SteamUserStats_StoreStats",
+    "slot": 9456516,
+    "string": 7274832,
+    "site": 7264945
+  },
+  {
+    "name": "SteamUserStats_GetAchievementIcon",
+    "slot": 9456520,
+    "string": 7274860,
+    "site": 7264960
+  },
+  {
+    "name": "SteamUserStats_GetAchievementDisplayAttribute",
+    "slot": 9456524,
+    "string": 7274896,
+    "site": 7264975
+  },
+  {
+    "name": "SteamUserStats_IndicateAchievementProgress",
+    "slot": 9456528,
+    "string": 7274944,
+    "site": 7264990
+  },
+  {
+    "name": "SteamUserStats_GetNumAchievements",
+    "slot": 9456532,
+    "string": 7274988,
+    "site": 7265005
+  },
+  {
+    "name": "SteamUserStats_GetAchievementName",
+    "slot": 9456536,
+    "string": 7275024,
+    "site": 7265020
+  },
+  {
+    "name": "SteamUserStats_RequestUserStats",
+    "slot": 9456540,
+    "string": 7275060,
+    "site": 7265035
+  },
+  {
+    "name": "SteamUserStats_GetUserStatInt32",
+    "slot": 9456544,
+    "string": 7275092,
+    "site": 7265050
+  },
+  {
+    "name": "SteamUserStats_GetUserStatFloat",
+    "slot": 9456548,
+    "string": 7275124,
+    "site": 7265065
+  },
+  {
+    "name": "SteamUserStats_GetUserAchievement",
+    "slot": 9456552,
+    "string": 7275156,
+    "site": 7265080
+  },
+  {
+    "name": "SteamUserStats_GetUserAchievementAndUnlockTime",
+    "slot": 9456556,
+    "string": 7275192,
+    "site": 7265095
+  },
+  {
+    "name": "SteamUserStats_ResetAllStats",
+    "slot": 9456560,
+    "string": 7275240,
+    "site": 7265110
+  },
+  {
+    "name": "SteamUserStats_FindOrCreateLeaderboard",
+    "slot": 9456564,
+    "string": 7275272,
+    "site": 7265125
+  },
+  {
+    "name": "SteamUserStats_FindLeaderboard",
+    "slot": 9456568,
+    "string": 7275312,
+    "site": 7265140
+  },
+  {
+    "name": "SteamUserStats_GetLeaderboardName",
+    "slot": 9456572,
+    "string": 7275344,
+    "site": 7265155
+  },
+  {
+    "name": "SteamUserStats_GetLeaderboardEntryCount",
+    "slot": 9456576,
+    "string": 7275380,
+    "site": 7265170
+  },
+  {
+    "name": "SteamUserStats_GetLeaderboardSortMethod",
+    "slot": 9456580,
+    "string": 7275420,
+    "site": 7265185
+  },
+  {
+    "name": "SteamUserStats_GetLeaderboardDisplayType",
+    "slot": 9456584,
+    "string": 7275460,
+    "site": 7265200
+  },
+  {
+    "name": "SteamUserStats_DownloadLeaderboardEntries",
+    "slot": 9456588,
+    "string": 7275504,
+    "site": 7265215
+  },
+  {
+    "name": "SteamUserStats_DownloadLeaderboardEntriesForUsers",
+    "slot": 9456592,
+    "string": 7275548,
+    "site": 7265230
+  },
+  {
+    "name": "SteamUserStats_GetDownloadedLeaderboardEntry",
+    "slot": 9456596,
+    "string": 7275600,
+    "site": 7265245
+  },
+  {
+    "name": "SteamUserStats_UploadLeaderboardScore",
+    "slot": 9456600,
+    "string": 7275648,
+    "site": 7265260
+  },
+  {
+    "name": "SteamUserStats_AttachLeaderboardUGC",
+    "slot": 9456604,
+    "string": 7275688,
+    "site": 7265275
+  },
+  {
+    "name": "SteamUserStats_GetNumberOfCurrentPlayers",
+    "slot": 9456608,
+    "string": 7275724,
+    "site": 7265290
+  },
+  {
+    "name": "SteamUserStats_RequestGlobalAchievementPercentages",
+    "slot": 9456612,
+    "string": 7275768,
+    "site": 7265305
+  },
+  {
+    "name": "SteamUserStats_GetMostAchievedAchievementInfo",
+    "slot": 9456616,
+    "string": 7275820,
+    "site": 7265320
+  },
+  {
+    "name": "SteamUserStats_GetNextMostAchievedAchievementInfo",
+    "slot": 9456620,
+    "string": 7275868,
+    "site": 7265335
+  },
+  {
+    "name": "SteamUserStats_GetAchievementAchievedPercent",
+    "slot": 9456624,
+    "string": 7275920,
+    "site": 7265350
+  },
+  {
+    "name": "SteamUserStats_RequestGlobalStats",
+    "slot": 9456628,
+    "string": 7275968,
+    "site": 7265365
+  },
+  {
+    "name": "SteamUserStats_GetGlobalStatInt64",
+    "slot": 9456632,
+    "string": 7276004,
+    "site": 7265380
+  },
+  {
+    "name": "SteamUserStats_GetGlobalStatDouble",
+    "slot": 9456636,
+    "string": 7276040,
+    "site": 7265395
+  },
+  {
+    "name": "SteamUserStats_GetGlobalStatHistoryInt64",
+    "slot": 9456640,
+    "string": 7276076,
+    "site": 7265410
+  },
+  {
+    "name": "SteamUserStats_GetGlobalStatHistoryDouble",
+    "slot": 9456644,
+    "string": 7276120,
+    "site": 7265425
+  },
+  {
+    "name": "SteamUnifiedMessages_SendMethod",
+    "slot": 9456648,
+    "string": 7276164,
+    "site": 7265440
+  },
+  {
+    "name": "SteamUnifiedMessages_GetMethodResponseInfo",
+    "slot": 9456652,
+    "string": 7276196,
+    "site": 7265455
+  },
+  {
+    "name": "SteamUnifiedMessages_GetMethodResponseData",
+    "slot": 9456656,
+    "string": 7276240,
+    "site": 7265470
+  },
+  {
+    "name": "SteamUnifiedMessages_ReleaseMethod",
+    "slot": 9456660,
+    "string": 7276284,
+    "site": 7265485
+  },
+  {
+    "name": "SteamUnifiedMessages_SendNotification",
+    "slot": 9456664,
+    "string": 7276320,
+    "site": 7265500
+  },
+  {
+    "name": "SteamUGC_CreateQueryUserUGCRequest",
+    "slot": 9456668,
+    "string": 7276360,
+    "site": 7265515
+  },
+  {
+    "name": "SteamUGC_CreateQueryAllUGCRequest",
+    "slot": 9456672,
+    "string": 7276396,
+    "site": 7265530
+  },
+  {
+    "name": "SteamUGC_SendQueryUGCRequest",
+    "slot": 9456676,
+    "string": 7276432,
+    "site": 7265545
+  },
+  {
+    "name": "SteamUGC_GetQueryUGCResult",
+    "slot": 9456680,
+    "string": 7276464,
+    "site": 7265560
+  },
+  {
+    "name": "SteamUGC_ReleaseQueryUGCRequest",
+    "slot": 9456684,
+    "string": 7276492,
+    "site": 7265575
+  },
+  {
+    "name": "SteamUGC_AddRequiredTag",
+    "slot": 9456688,
+    "string": 7276524,
+    "site": 7265590
+  },
+  {
+    "name": "SteamUGC_AddExcludedTag",
+    "slot": 9456692,
+    "string": 7276548,
+    "site": 7265605
+  },
+  {
+    "name": "SteamUGC_SetReturnLongDescription",
+    "slot": 9456696,
+    "string": 7276572,
+    "site": 7265620
+  },
+  {
+    "name": "SteamUGC_SetReturnTotalOnly",
+    "slot": 9456700,
+    "string": 7276608,
+    "site": 7265635
+  },
+  {
+    "name": "SteamUGC_SetAllowCachedResponse",
+    "slot": 9456704,
+    "string": 7276636,
+    "site": 7265650
+  },
+  {
+    "name": "SteamUGC_SetCloudFileNameFilter",
+    "slot": 9456708,
+    "string": 7276668,
+    "site": 7265665
+  },
+  {
+    "name": "SteamUGC_SetMatchAnyTag",
+    "slot": 9456712,
+    "string": 7276700,
+    "site": 7265680
+  },
+  {
+    "name": "SteamUGC_SetSearchText",
+    "slot": 9456716,
+    "string": 7276724,
+    "site": 7265695
+  },
+  {
+    "name": "SteamUGC_SetRankedByTrendDays",
+    "slot": 9456720,
+    "string": 7276748,
+    "site": 7265710
+  },
+  {
+    "name": "SteamUGC_RequestUGCDetails",
+    "slot": 9456724,
+    "string": 7276780,
+    "site": 7265725
+  },
+  {
+    "name": "SteamUGC_CreateItem",
+    "slot": 9456728,
+    "string": 7276808,
+    "site": 7265740
+  },
+  {
+    "name": "SteamUGC_StartItemUpdate",
+    "slot": 9456732,
+    "string": 7276828,
+    "site": 7265755
+  },
+  {
+    "name": "SteamUGC_SetItemTitle",
+    "slot": 9456736,
+    "string": 7276856,
+    "site": 7265770
+  },
+  {
+    "name": "SteamUGC_SetItemDescription",
+    "slot": 9456740,
+    "string": 7276880,
+    "site": 7265785
+  },
+  {
+    "name": "SteamUGC_SetItemVisibility",
+    "slot": 9456744,
+    "string": 7276908,
+    "site": 7265800
+  },
+  {
+    "name": "SteamUGC_SetItemTags",
+    "slot": 9456748,
+    "string": 7276936,
+    "site": 7265815
+  },
+  {
+    "name": "SteamUGC_SetItemContent",
+    "slot": 9456752,
+    "string": 7276960,
+    "site": 7265830
+  },
+  {
+    "name": "SteamUGC_SetItemPreview",
+    "slot": 9456756,
+    "string": 7276984,
+    "site": 7265845
+  },
+  {
+    "name": "SteamUGC_SubmitItemUpdate",
+    "slot": 9456760,
+    "string": 7277008,
+    "site": 7265860
+  },
+  {
+    "name": "SteamUGC_GetItemUpdateProgress",
+    "slot": 9456764,
+    "string": 7277036,
+    "site": 7265875
+  },
+  {
+    "name": "SteamUGC_SubscribeItem",
+    "slot": 9456768,
+    "string": 7277068,
+    "site": 7265890
+  },
+  {
+    "name": "SteamUGC_UnsubscribeItem",
+    "slot": 9456772,
+    "string": 7277092,
+    "site": 7265905
+  },
+  {
+    "name": "SteamUGC_GetNumSubscribedItems",
+    "slot": 9456776,
+    "string": 7277120,
+    "site": 7265920
+  },
+  {
+    "name": "SteamUGC_GetSubscribedItems",
+    "slot": 9456780,
+    "string": 7277152,
+    "site": 7265935
+  },
+  {
+    "name": "SteamUGC_GetItemState",
+    "slot": 9456784,
+    "string": 7277180,
+    "site": 7265950
+  },
+  {
+    "name": "SteamUGC_GetItemInstallInfo",
+    "slot": 9456788,
+    "string": 7277204,
+    "site": 7265965
+  },
+  {
+    "name": "SteamScreenshots_WriteScreenshot",
+    "slot": 9456792,
+    "string": 7277232,
+    "site": 7265980
+  },
+  {
+    "name": "SteamScreenshots_AddScreenshotToLibrary",
+    "slot": 9456796,
+    "string": 7277268,
+    "site": 7265995
+  },
+  {
+    "name": "SteamScreenshots_TriggerScreenshot",
+    "slot": 9456800,
+    "string": 7277308,
+    "site": 7266010
+  },
+  {
+    "name": "SteamScreenshots_HookScreenshots",
+    "slot": 9456804,
+    "string": 7277344,
+    "site": 7266025
+  },
+  {
+    "name": "SteamScreenshots_SetLocation",
+    "slot": 9456808,
+    "string": 7277380,
+    "site": 7266040
+  },
+  {
+    "name": "SteamScreenshots_TagUser",
+    "slot": 9456812,
+    "string": 7277412,
+    "site": 7266055
+  },
+  {
+    "name": "SteamScreenshots_TagPublishedFile",
+    "slot": 9456816,
+    "string": 7277440,
+    "site": 7266070
+  },
+  {
+    "name": "SteamRemoteStorage_FileWrite",
+    "slot": 9456820,
+    "string": 7277476,
+    "site": 7266085
+  },
+  {
+    "name": "SteamRemoteStorage_FileRead",
+    "slot": 9456824,
+    "string": 7277508,
+    "site": 7266100
+  },
+  {
+    "name": "SteamRemoteStorage_FileForget",
+    "slot": 9456828,
+    "string": 7277536,
+    "site": 7266115
+  },
+  {
+    "name": "SteamRemoteStorage_FileDelete",
+    "slot": 9456832,
+    "string": 7277568,
+    "site": 7266130
+  },
+  {
+    "name": "SteamRemoteStorage_FileShare",
+    "slot": 9456836,
+    "string": 7277600,
+    "site": 7266145
+  },
+  {
+    "name": "SteamRemoteStorage_SetSyncPlatforms",
+    "slot": 9456840,
+    "string": 7277632,
+    "site": 7266160
+  },
+  {
+    "name": "SteamRemoteStorage_FileWriteStreamOpen",
+    "slot": 9456844,
+    "string": 7277668,
+    "site": 7266175
+  },
+  {
+    "name": "SteamRemoteStorage_FileWriteStreamWriteChunk",
+    "slot": 9456848,
+    "string": 7277708,
+    "site": 7266190
+  },
+  {
+    "name": "SteamRemoteStorage_FileWriteStreamClose",
+    "slot": 9456852,
+    "string": 7277756,
+    "site": 7266205
+  },
+  {
+    "name": "SteamRemoteStorage_FileWriteStreamCancel",
+    "slot": 9456856,
+    "string": 7277796,
+    "site": 7266220
+  },
+  {
+    "name": "SteamRemoteStorage_FileExists",
+    "slot": 9456860,
+    "string": 7277840,
+    "site": 7266235
+  },
+  {
+    "name": "SteamRemoteStorage_FilePersisted",
+    "slot": 9456864,
+    "string": 7277872,
+    "site": 7266250
+  },
+  {
+    "name": "SteamRemoteStorage_GetFileSize",
+    "slot": 9456868,
+    "string": 7277908,
+    "site": 7266265
+  },
+  {
+    "name": "SteamRemoteStorage_GetFileTimestamp",
+    "slot": 9456872,
+    "string": 7277940,
+    "site": 7266280
+  },
+  {
+    "name": "SteamRemoteStorage_GetSyncPlatforms",
+    "slot": 9456876,
+    "string": 7277976,
+    "site": 7266295
+  },
+  {
+    "name": "SteamRemoteStorage_GetFileCount",
+    "slot": 9456880,
+    "string": 7278012,
+    "site": 7266310
+  },
+  {
+    "name": "SteamRemoteStorage_GetFileNameAndSize",
+    "slot": 9456884,
+    "string": 7278044,
+    "site": 7266325
+  },
+  {
+    "name": "SteamRemoteStorage_GetQuota",
+    "slot": 9456888,
+    "string": 7278084,
+    "site": 7266340
+  },
+  {
+    "name": "SteamRemoteStorage_IsCloudEnabledForAccount",
+    "slot": 9456892,
+    "string": 7278112,
+    "site": 7266355
+  },
+  {
+    "name": "SteamRemoteStorage_IsCloudEnabledForApp",
+    "slot": 9456896,
+    "string": 7278156,
+    "site": 7266370
+  },
+  {
+    "name": "SteamRemoteStorage_SetCloudEnabledForApp",
+    "slot": 9456900,
+    "string": 7278196,
+    "site": 7266385
+  },
+  {
+    "name": "SteamRemoteStorage_UGCDownload",
+    "slot": 9456904,
+    "string": 7278240,
+    "site": 7266400
+  },
+  {
+    "name": "SteamRemoteStorage_GetUGCDownloadProgress",
+    "slot": 9456908,
+    "string": 7278272,
+    "site": 7266415
+  },
+  {
+    "name": "SteamRemoteStorage_GetUGCDetails",
+    "slot": 9456912,
+    "string": 7278316,
+    "site": 7266430
+  },
+  {
+    "name": "SteamRemoteStorage_UGCRead",
+    "slot": 9456916,
+    "string": 7278352,
+    "site": 7266445
+  },
+  {
+    "name": "SteamRemoteStorage_GetCachedUGCCount",
+    "slot": 9456920,
+    "string": 7278380,
+    "site": 7266460
+  },
+  {
+    "name": "SteamRemoteStorage_GetCachedUGCHandle",
+    "slot": 9456924,
+    "string": 7278420,
+    "site": 7266475
+  },
+  {
+    "name": "SteamRemoteStorage_PublishWorkshopFile",
+    "slot": 9456928,
+    "string": 7278460,
+    "site": 7266490
+  },
+  {
+    "name": "SteamRemoteStorage_CreatePublishedFileUpdateRequest",
+    "slot": 9456932,
+    "string": 7278500,
+    "site": 7266505
+  },
+  {
+    "name": "SteamRemoteStorage_UpdatePublishedFileFile",
+    "slot": 9456936,
+    "string": 7278552,
+    "site": 7266520
+  },
+  {
+    "name": "SteamRemoteStorage_UpdatePublishedFilePreviewFile",
+    "slot": 9456940,
+    "string": 7278596,
+    "site": 7266535
+  },
+  {
+    "name": "SteamRemoteStorage_UpdatePublishedFileTitle",
+    "slot": 9456944,
+    "string": 7278648,
+    "site": 7266550
+  },
+  {
+    "name": "SteamRemoteStorage_UpdatePublishedFileDescription",
+    "slot": 9456948,
+    "string": 7278692,
+    "site": 7266565
+  },
+  {
+    "name": "SteamRemoteStorage_UpdatePublishedFileVisibility",
+    "slot": 9456952,
+    "string": 7278744,
+    "site": 7266580
+  },
+  {
+    "name": "SteamRemoteStorage_UpdatePublishedFileTags",
+    "slot": 9456956,
+    "string": 7278796,
+    "site": 7266595
+  },
+  {
+    "name": "SteamRemoteStorage_CommitPublishedFileUpdate",
+    "slot": 9456960,
+    "string": 7278840,
+    "site": 7266610
+  },
+  {
+    "name": "SteamRemoteStorage_GetPublishedFileDetails",
+    "slot": 9456964,
+    "string": 7278888,
+    "site": 7266625
+  },
+  {
+    "name": "SteamRemoteStorage_DeletePublishedFile",
+    "slot": 9456968,
+    "string": 7278932,
+    "site": 7266640
+  },
+  {
+    "name": "SteamRemoteStorage_EnumerateUserPublishedFiles",
+    "slot": 9456972,
+    "string": 7278972,
+    "site": 7266655
+  },
+  {
+    "name": "SteamRemoteStorage_SubscribePublishedFile",
+    "slot": 9456976,
+    "string": 7279020,
+    "site": 7266670
+  },
+  {
+    "name": "SteamRemoteStorage_EnumerateUserSubscribedFiles",
+    "slot": 9456980,
+    "string": 7279064,
+    "site": 7266685
+  },
+  {
+    "name": "SteamRemoteStorage_UnsubscribePublishedFile",
+    "slot": 9456984,
+    "string": 7279112,
+    "site": 7266700
+  },
+  {
+    "name": "SteamRemoteStorage_UpdatePublishedFileSetChangeDescription",
+    "slot": 9456988,
+    "string": 7279156,
+    "site": 7266715
+  },
+  {
+    "name": "SteamRemoteStorage_GetPublishedItemVoteDetails",
+    "slot": 9456992,
+    "string": 7279216,
+    "site": 7266730
+  },
+  {
+    "name": "SteamRemoteStorage_UpdateUserPublishedItemVote",
+    "slot": 9456996,
+    "string": 7279264,
+    "site": 7266745
+  },
+  {
+    "name": "SteamRemoteStorage_GetUserPublishedItemVoteDetails",
+    "slot": 9457000,
+    "string": 7279312,
+    "site": 7266760
+  },
+  {
+    "name": "SteamRemoteStorage_EnumerateUserSharedWorkshopFiles",
+    "slot": 9457004,
+    "string": 7279364,
+    "site": 7266775
+  },
+  {
+    "name": "SteamRemoteStorage_PublishVideo",
+    "slot": 9457008,
+    "string": 7279416,
+    "site": 7266790
+  },
+  {
+    "name": "SteamRemoteStorage_SetUserPublishedFileAction",
+    "slot": 9457012,
+    "string": 7279448,
+    "site": 7266805
+  },
+  {
+    "name": "SteamRemoteStorage_EnumeratePublishedFilesByUserAction",
+    "slot": 9457016,
+    "string": 7279496,
+    "site": 7266820
+  },
+  {
+    "name": "SteamRemoteStorage_EnumeratePublishedWorkshopFiles",
+    "slot": 9457020,
+    "string": 7279552,
+    "site": 7266835
+  },
+  {
+    "name": "SteamRemoteStorage_UGCDownloadToLocation",
+    "slot": 9457024,
+    "string": 7279604,
+    "site": 7266850
+  },
+  {
+    "name": "SteamNetworking_SendP2PPacket",
+    "slot": 9457028,
+    "string": 7279648,
+    "site": 7266865
+  },
+  {
+    "name": "SteamNetworking_IsP2PPacketAvailable",
+    "slot": 9457032,
+    "string": 7279680,
+    "site": 7266880
+  },
+  {
+    "name": "SteamNetworking_ReadP2PPacket",
+    "slot": 9457036,
+    "string": 7279720,
+    "site": 7266895
+  },
+  {
+    "name": "SteamNetworking_AcceptP2PSessionWithUser",
+    "slot": 9457040,
+    "string": 7279752,
+    "site": 7266910
+  },
+  {
+    "name": "SteamNetworking_CloseP2PSessionWithUser",
+    "slot": 9457044,
+    "string": 7279796,
+    "site": 7266925
+  },
+  {
+    "name": "SteamNetworking_CloseP2PChannelWithUser",
+    "slot": 9457048,
+    "string": 7279836,
+    "site": 7266940
+  },
+  {
+    "name": "SteamNetworking_GetP2PSessionState",
+    "slot": 9457052,
+    "string": 7279876,
+    "site": 7266955
+  },
+  {
+    "name": "SteamNetworking_AllowP2PPacketRelay",
+    "slot": 9457056,
+    "string": 7279912,
+    "site": 7266970
+  },
+  {
+    "name": "SteamNetworking_CreateListenSocket",
+    "slot": 9457060,
+    "string": 7279948,
+    "site": 7266985
+  },
+  {
+    "name": "SteamNetworking_CreateP2PConnectionSocket",
+    "slot": 9457064,
+    "string": 7279984,
+    "site": 7267000
+  },
+  {
+    "name": "SteamNetworking_CreateConnectionSocket",
+    "slot": 9457068,
+    "string": 7280028,
+    "site": 7267015
+  },
+  {
+    "name": "SteamNetworking_DestroySocket",
+    "slot": 9457072,
+    "string": 7280068,
+    "site": 7267030
+  },
+  {
+    "name": "SteamNetworking_DestroyListenSocket",
+    "slot": 9457076,
+    "string": 7280100,
+    "site": 7267045
+  },
+  {
+    "name": "SteamNetworking_SendDataOnSocket",
+    "slot": 9457080,
+    "string": 7280136,
+    "site": 7267060
+  },
+  {
+    "name": "SteamNetworking_IsDataAvailableOnSocket",
+    "slot": 9457084,
+    "string": 7280172,
+    "site": 7267075
+  },
+  {
+    "name": "SteamNetworking_RetrieveDataFromSocket",
+    "slot": 9457088,
+    "string": 7280212,
+    "site": 7267090
+  },
+  {
+    "name": "SteamNetworking_IsDataAvailable",
+    "slot": 9457092,
+    "string": 7280252,
+    "site": 7267105
+  },
+  {
+    "name": "SteamNetworking_RetrieveData",
+    "slot": 9457096,
+    "string": 7280284,
+    "site": 7267120
+  },
+  {
+    "name": "SteamNetworking_GetSocketInfo",
+    "slot": 9457100,
+    "string": 7280316,
+    "site": 7267135
+  },
+  {
+    "name": "SteamNetworking_GetListenSocketInfo",
+    "slot": 9457104,
+    "string": 7280348,
+    "site": 7267150
+  },
+  {
+    "name": "SteamNetworking_GetSocketConnectionType",
+    "slot": 9457108,
+    "string": 7280384,
+    "site": 7267165
+  },
+  {
+    "name": "SteamNetworking_GetMaxPacketSize",
+    "slot": 9457112,
+    "string": 7280424,
+    "site": 7267180
+  },
+  {
+    "name": "SteamMatchmaking_GetFavoriteGameCount",
+    "slot": 9457116,
+    "string": 7280460,
+    "site": 7267195
+  },
+  {
+    "name": "SteamMatchmaking_GetFavoriteGame",
+    "slot": 9457120,
+    "string": 7280500,
+    "site": 7267210
+  },
+  {
+    "name": "SteamMatchmaking_AddFavoriteGame",
+    "slot": 9457124,
+    "string": 7280536,
+    "site": 7267225
+  },
+  {
+    "name": "SteamMatchmaking_RemoveFavoriteGame",
+    "slot": 9457128,
+    "string": 7280572,
+    "site": 7267240
+  },
+  {
+    "name": "SteamMatchmaking_RequestLobbyList",
+    "slot": 9457132,
+    "string": 7280608,
+    "site": 7267255
+  },
+  {
+    "name": "SteamMatchmaking_AddRequestLobbyListStringFilter",
+    "slot": 9457136,
+    "string": 7280644,
+    "site": 7267270
+  },
+  {
+    "name": "SteamMatchmaking_AddRequestLobbyListNumericalFilter",
+    "slot": 9457140,
+    "string": 7280696,
+    "site": 7267285
+  },
+  {
+    "name": "SteamMatchmaking_AddRequestLobbyListNearValueFilter",
+    "slot": 9457144,
+    "string": 7280748,
+    "site": 7267300
+  },
+  {
+    "name": "SteamMatchmaking_AddRequestLobbyListFilterSlotsAvailable",
+    "slot": 9457148,
+    "string": 7280800,
+    "site": 7267315
+  },
+  {
+    "name": "SteamMatchmaking_AddRequestLobbyListDistanceFilter",
+    "slot": 9457152,
+    "string": 7280860,
+    "site": 7267330
+  },
+  {
+    "name": "SteamMatchmaking_AddRequestLobbyListResultCountFilter",
+    "slot": 9457156,
+    "string": 7280912,
+    "site": 7267345
+  },
+  {
+    "name": "SteamMatchmaking_AddRequestLobbyListCompatibleMembersFilter",
+    "slot": 9457160,
+    "string": 7280968,
+    "site": 7267360
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyByIndex",
+    "slot": 9457164,
+    "string": 7281028,
+    "site": 7267375
+  },
+  {
+    "name": "SteamMatchmaking_CreateLobby",
+    "slot": 9457168,
+    "string": 7281064,
+    "site": 7267390
+  },
+  {
+    "name": "SteamMatchmaking_JoinLobby",
+    "slot": 9457172,
+    "string": 7281096,
+    "site": 7267405
+  },
+  {
+    "name": "SteamMatchmaking_LeaveLobby",
+    "slot": 9457176,
+    "string": 7281124,
+    "site": 7267420
+  },
+  {
+    "name": "SteamMatchmaking_InviteUserToLobby",
+    "slot": 9457180,
+    "string": 7281152,
+    "site": 7267435
+  },
+  {
+    "name": "SteamMatchmaking_GetNumLobbyMembers",
+    "slot": 9457184,
+    "string": 7281188,
+    "site": 7267450
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyMemberByIndex",
+    "slot": 9457188,
+    "string": 7281224,
+    "site": 7267465
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyData",
+    "slot": 9457192,
+    "string": 7281264,
+    "site": 7267480
+  },
+  {
+    "name": "SteamMatchmaking_SetLobbyData",
+    "slot": 9457196,
+    "string": 7281296,
+    "site": 7267495
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyDataCount",
+    "slot": 9457200,
+    "string": 7281328,
+    "site": 7267510
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyDataByIndex",
+    "slot": 9457204,
+    "string": 7281364,
+    "site": 7267525
+  },
+  {
+    "name": "SteamMatchmaking_DeleteLobbyData",
+    "slot": 9457208,
+    "string": 7281404,
+    "site": 7267540
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyMemberData",
+    "slot": 9457212,
+    "string": 7281440,
+    "site": 7267555
+  },
+  {
+    "name": "SteamMatchmaking_SetLobbyMemberData",
+    "slot": 9457216,
+    "string": 7281476,
+    "site": 7267570
+  },
+  {
+    "name": "SteamMatchmaking_SendLobbyChatMsg",
+    "slot": 9457220,
+    "string": 7281512,
+    "site": 7267585
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyChatEntry",
+    "slot": 9457224,
+    "string": 7281548,
+    "site": 7267600
+  },
+  {
+    "name": "SteamMatchmaking_RequestLobbyData",
+    "slot": 9457228,
+    "string": 7281584,
+    "site": 7267615
+  },
+  {
+    "name": "SteamMatchmaking_SetLobbyGameServer",
+    "slot": 9457232,
+    "string": 7281620,
+    "site": 7267630
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyGameServer",
+    "slot": 9457236,
+    "string": 7281656,
+    "site": 7267645
+  },
+  {
+    "name": "SteamMatchmaking_SetLobbyMemberLimit",
+    "slot": 9457240,
+    "string": 7281692,
+    "site": 7267660
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyMemberLimit",
+    "slot": 9457244,
+    "string": 7281732,
+    "site": 7267675
+  },
+  {
+    "name": "SteamMatchmaking_SetLobbyType",
+    "slot": 9457248,
+    "string": 7281772,
+    "site": 7267690
+  },
+  {
+    "name": "SteamMatchmaking_SetLobbyJoinable",
+    "slot": 9457252,
+    "string": 7281804,
+    "site": 7267705
+  },
+  {
+    "name": "SteamMatchmaking_GetLobbyOwner",
+    "slot": 9457256,
+    "string": 7281840,
+    "site": 7267720
+  },
+  {
+    "name": "SteamMatchmaking_SetLobbyOwner",
+    "slot": 9457260,
+    "string": 7281872,
+    "site": 7267735
+  },
+  {
+    "name": "SteamMatchmaking_SetLinkedLobby",
+    "slot": 9457264,
+    "string": 7281904,
+    "site": 7267750
+  },
+  {
+    "name": "SteamMatchmakingServers_RequestInternetServerList",
+    "slot": 9457268,
+    "string": 7281936,
+    "site": 7267765
+  },
+  {
+    "name": "SteamMatchmakingServers_RequestLANServerList",
+    "slot": 9457272,
+    "string": 7281988,
+    "site": 7267780
+  },
+  {
+    "name": "SteamMatchmakingServers_RequestFriendsServerList",
+    "slot": 9457276,
+    "string": 7282036,
+    "site": 7267795
+  },
+  {
+    "name": "SteamMatchmakingServers_RequestFavoritesServerList",
+    "slot": 9457280,
+    "string": 7282088,
+    "site": 7267810
+  },
+  {
+    "name": "SteamMatchmakingServers_RequestHistoryServerList",
+    "slot": 9457284,
+    "string": 7282140,
+    "site": 7267825
+  },
+  {
+    "name": "SteamMatchmakingServers_RequestSpectatorServerList",
+    "slot": 9457288,
+    "string": 7282192,
+    "site": 7267840
+  },
+  {
+    "name": "SteamMathmaking_ReleaseRequest",
+    "slot": 9457292,
+    "string": 7282244,
+    "site": 7267855
+  },
+  {
+    "name": "SteamMathmaking_GetServerDetails",
+    "slot": 9457296,
+    "string": 7282276,
+    "site": 7267870
+  },
+  {
+    "name": "SteamMathmaking_SetServerDetails",
+    "slot": 9457300,
+    "string": 7282312,
+    "site": 7267885
+  },
+  {
+    "name": "SteamMathmaking_CancelQuery",
+    "slot": 9457304,
+    "string": 7282348,
+    "site": 7267900
+  },
+  {
+    "name": "SteamMathmaking_RefreshQuery",
+    "slot": 9457308,
+    "string": 7282376,
+    "site": 7267915
+  },
+  {
+    "name": "SteamMathmaking_IsRefreshing",
+    "slot": 9457312,
+    "string": 7282408,
+    "site": 7267930
+  },
+  {
+    "name": "SteamMathmaking_GetServerCount",
+    "slot": 9457316,
+    "string": 7282440,
+    "site": 7267945
+  },
+  {
+    "name": "SteamMathmaking_RefreshServer",
+    "slot": 9457320,
+    "string": 7282472,
+    "site": 7267960
+  },
+  {
+    "name": "SteamMathmaking_GetPingServer",
+    "slot": 9457324,
+    "string": 7282504,
+    "site": 7267975
+  },
+  {
+    "name": "SteamMathmaking_GetPlayerDetails",
+    "slot": 9457328,
+    "string": 7282536,
+    "site": 7267990
+  },
+  {
+    "name": "SteamMathmaking_GetServerRules",
+    "slot": 9457332,
+    "string": 7282572,
+    "site": 7268005
+  },
+  {
+    "name": "SteamMathmaking_CancelServerQuery",
+    "slot": 9457336,
+    "string": 7282604,
+    "site": 7268020
+  },
+  {
+    "name": "SteamHTTP_CreateHTTPRequest",
+    "slot": 9457340,
+    "string": 7282640,
+    "site": 7268035
+  },
+  {
+    "name": "SteamHTTP_SetHTTPRequestContextValue",
+    "slot": 9457344,
+    "string": 7282668,
+    "site": 7268050
+  },
+  {
+    "name": "SteamHTTP_SetHTTPRequestNetworkActivityTimeout",
+    "slot": 9457348,
+    "string": 7282708,
+    "site": 7268065
+  },
+  {
+    "name": "SteamHTTP_SetHTTPRequestHeaderValue",
+    "slot": 9457352,
+    "string": 7282756,
+    "site": 7268080
+  },
+  {
+    "name": "SteamHTTP_SetHTTPRequestGetOrPostParameter",
+    "slot": 9457356,
+    "string": 7282792,
+    "site": 7268095
+  },
+  {
+    "name": "SteamHTTP_SendHTTPRequest",
+    "slot": 9457360,
+    "string": 7282836,
+    "site": 7268110
+  },
+  {
+    "name": "SteamHTTP_SendHTTPRequestAndStreamResponse",
+    "slot": 9457364,
+    "string": 7282864,
+    "site": 7268125
+  },
+  {
+    "name": "SteamHTTP_DeferHTTPRequest",
+    "slot": 9457368,
+    "string": 7282908,
+    "site": 7268140
+  },
+  {
+    "name": "SteamHTTP_PrioritizeHTTPRequest",
+    "slot": 9457372,
+    "string": 7282936,
+    "site": 7268155
+  },
+  {
+    "name": "SteamHTTP_GetHTTPResponseHeaderSize",
+    "slot": 9457376,
+    "string": 7282968,
+    "site": 7268170
+  },
+  {
+    "name": "SteamHTTP_GetHTTPResponseHeaderValue",
+    "slot": 9457380,
+    "string": 7283004,
+    "site": 7268185
+  },
+  {
+    "name": "SteamHTTP_GetHTTPResponseBodySize",
+    "slot": 9457384,
+    "string": 7283044,
+    "site": 7268200
+  },
+  {
+    "name": "SteamHTTP_GetHTTPResponseBodyData",
+    "slot": 9457388,
+    "string": 7283080,
+    "site": 7268215
+  },
+  {
+    "name": "SteamHTTP_GetHTTPStreamingResponseBodyData",
+    "slot": 9457392,
+    "string": 7283116,
+    "site": 7268230
+  },
+  {
+    "name": "SteamHTTP_ReleaseHTTPRequest",
+    "slot": 9457396,
+    "string": 7283160,
+    "site": 7268245
+  },
+  {
+    "name": "SteamHTTP_GetHTTPDownloadProgressPct",
+    "slot": 9457400,
+    "string": 7283192,
+    "site": 7268260
+  },
+  {
+    "name": "SteamHTTP_SetHTTPRequestRawPostBody",
+    "slot": 9457404,
+    "string": 7283232,
+    "site": 7268275
+  },
+  {
+    "name": "SteamServer_Init",
+    "slot": 9457408,
+    "string": 7283268,
+    "site": 7268290
+  },
+  {
+    "name": "SteamServer_SetProduct",
+    "slot": 9457412,
+    "string": 7283288,
+    "site": 7268305
+  },
+  {
+    "name": "SteamServer_SetGameDescription",
+    "slot": 9457416,
+    "string": 7283312,
+    "site": 7268320
+  },
+  {
+    "name": "SteamServer_SetModDir",
+    "slot": 9457420,
+    "string": 7283344,
+    "site": 7268335
+  },
+  {
+    "name": "SetDedicatedServer",
+    "slot": 9457424,
+    "string": 7283368,
+    "site": 7268350
+  },
+  {
+    "name": "SteamServer_LogOn",
+    "slot": 9457428,
+    "string": 7283388,
+    "site": 7268365
+  },
+  {
+    "name": "SteamServer_LogOnAnonymous",
+    "slot": 9457432,
+    "string": 7283408,
+    "site": 7268380
+  },
+  {
+    "name": "SteamServer_LogOff",
+    "slot": 9457436,
+    "string": 7283436,
+    "site": 7268395
+  },
+  {
+    "name": "SteamServer_IsLoggedOn",
+    "slot": 9457440,
+    "string": 7283456,
+    "site": 7268410
+  },
+  {
+    "name": "SteamServer_IsSecure",
+    "slot": 9457444,
+    "string": 7283480,
+    "site": 7268425
+  },
+  {
+    "name": "SteamServer_GetSteamID",
+    "slot": 9457448,
+    "string": 7283504,
+    "site": 7268440
+  },
+  {
+    "name": "SteamServer_WasRestartRequested",
+    "slot": 9457452,
+    "string": 7283528,
+    "site": 7268455
+  },
+  {
+    "name": "SteamServer_SetMaxPlayerCount",
+    "slot": 9457456,
+    "string": 7283560,
+    "site": 7268470
+  },
+  {
+    "name": "SteamServer_SetBotPlayerCount",
+    "slot": 9457460,
+    "string": 7283592,
+    "site": 7268485
+  },
+  {
+    "name": "SteamServer_SetServerName",
+    "slot": 9457464,
+    "string": 7283624,
+    "site": 7268500
+  },
+  {
+    "name": "SteamServer_SetMapName",
+    "slot": 9457468,
+    "string": 7283652,
+    "site": 7268515
+  },
+  {
+    "name": "SteamServer_SetPasswordProtected",
+    "slot": 9457472,
+    "string": 7283676,
+    "site": 7268530
+  },
+  {
+    "name": "SteamServer_SetSpectatorPort",
+    "slot": 9457476,
+    "string": 7283712,
+    "site": 7268545
+  },
+  {
+    "name": "SteamServer_SetSpectatorServerName",
+    "slot": 9457480,
+    "string": 7283744,
+    "site": 7268560
+  },
+  {
+    "name": "SteamServer_ClearAllKeyValues",
+    "slot": 9457484,
+    "string": 7283780,
+    "site": 7268575
+  },
+  {
+    "name": "SteamServer_SetKeyValue",
+    "slot": 9457488,
+    "string": 7283812,
+    "site": 7268590
+  },
+  {
+    "name": "SteamServer_SetGameTags",
+    "slot": 9457492,
+    "string": 7283836,
+    "site": 7268605
+  },
+  {
+    "name": "SteamServer_SetGameData",
+    "slot": 9457496,
+    "string": 7283860,
+    "site": 7268620
+  },
+  {
+    "name": "SteamServer_SetRegion",
+    "slot": 9457500,
+    "string": 7283884,
+    "site": 7268635
+  },
+  {
+    "name": "SteamServer_SendUserConnectAndAuthenticate",
+    "slot": 9457504,
+    "string": 7283908,
+    "site": 7268650
+  },
+  {
+    "name": "SteamServer_CreateUnauthenticatedUserConnection",
+    "slot": 9457508,
+    "string": 7283952,
+    "site": 7268665
+  },
+  {
+    "name": "SteamServer_SendUserDisconnect",
+    "slot": 9457512,
+    "string": 7284000,
+    "site": 7268680
+  },
+  {
+    "name": "SteamServer_UpdateUserData",
+    "slot": 9457516,
+    "string": 7284032,
+    "site": 7268695
+  },
+  {
+    "name": "SteamServer_GetAuthSessionTicket",
+    "slot": 9457520,
+    "string": 7284060,
+    "site": 7268710
+  },
+  {
+    "name": "SteamServer_BeginAuthSession",
+    "slot": 9457524,
+    "string": 7284096,
+    "site": 7268725
+  },
+  {
+    "name": "SteamServer_EndAuthSession",
+    "slot": 9457528,
+    "string": 7284128,
+    "site": 7268740
+  },
+  {
+    "name": "SteamServer_CancelAuthTicket",
+    "slot": 9457532,
+    "string": 7284156,
+    "site": 7268755
+  },
+  {
+    "name": "SteamServer_UserHasLicenseForApp",
+    "slot": 9457536,
+    "string": 7284188,
+    "site": 7268770
+  },
+  {
+    "name": "SteamServer_RequestUserGroupStatus",
+    "slot": 9457540,
+    "string": 7284224,
+    "site": 7268785
+  },
+  {
+    "name": "SteamServer_GetPublicIP",
+    "slot": 9457544,
+    "string": 7284260,
+    "site": 7268800
+  },
+  {
+    "name": "SteamServer_HandleIncomingPacket",
+    "slot": 9457548,
+    "string": 7284284,
+    "site": 7268815
+  },
+  {
+    "name": "SteamServer_GetNextOutgoingPacket",
+    "slot": 9457552,
+    "string": 7284320,
+    "site": 7268830
+  },
+  {
+    "name": "SteamServer_EnableHeartbeats",
+    "slot": 9457556,
+    "string": 7284356,
+    "site": 7268845
+  },
+  {
+    "name": "SteamServer_SetHeartbeatInterval",
+    "slot": 9457560,
+    "string": 7284388,
+    "site": 7268860
+  },
+  {
+    "name": "SteamServer_ForceHeartbeat",
+    "slot": 9457564,
+    "string": 7284424,
+    "site": 7268875
+  },
+  {
+    "name": "SteamServer_AssociateWithClan",
+    "slot": 9457568,
+    "string": 7284452,
+    "site": 7268890
+  },
+  {
+    "name": "SteamServer_ComputeNewPlayerCompatibility",
+    "slot": 9457572,
+    "string": 7284484,
+    "site": 7268905
+  },
+  {
+    "name": "SteamFriends_GetPersonaName",
+    "slot": 9457576,
+    "string": 7284528,
+    "site": 7268920
+  },
+  {
+    "name": "SteamFriends_SetPersonaName",
+    "slot": 9457580,
+    "string": 7284556,
+    "site": 7268935
+  },
+  {
+    "name": "SteamFriends_GetPersonaState",
+    "slot": 9457584,
+    "string": 7284584,
+    "site": 7268950
+  },
+  {
+    "name": "SteamFriends_GetFriendCount",
+    "slot": 9457588,
+    "string": 7284616,
+    "site": 7268965
+  },
+  {
+    "name": "SteamFriends_GetFriendByIndex",
+    "slot": 9457592,
+    "string": 7284644,
+    "site": 7268980
+  },
+  {
+    "name": "SteamFriends_GetFriendRelationship",
+    "slot": 9457596,
+    "string": 7284676,
+    "site": 7268995
+  },
+  {
+    "name": "SteamFriends_GetFriendPersonaState",
+    "slot": 9457600,
+    "string": 7284712,
+    "site": 7269010
+  },
+  {
+    "name": "SteamFriends_GetFriendPersonaName",
+    "slot": 9457604,
+    "string": 7284748,
+    "site": 7269025
+  },
+  {
+    "name": "SteamFriends_GetFriendGamePlayed",
+    "slot": 9457608,
+    "string": 7284784,
+    "site": 7269040
+  },
+  {
+    "name": "SteamFriends_GetFriendPersonaNameHistory",
+    "slot": 9457612,
+    "string": 7284820,
+    "site": 7269055
+  },
+  {
+    "name": "SteamFriends_GetPlayerNickname",
+    "slot": 9457616,
+    "string": 7284864,
+    "site": 7269070
+  },
+  {
+    "name": "SteamFriends_HasFriend",
+    "slot": 9457620,
+    "string": 7284896,
+    "site": 7269085
+  },
+  {
+    "name": "SteamFriends_GetClanCount",
+    "slot": 9457624,
+    "string": 7284920,
+    "site": 7269100
+  },
+  {
+    "name": "SteamFriends_GetClanByIndex",
+    "slot": 9457628,
+    "string": 7284948,
+    "site": 7269115
+  },
+  {
+    "name": "SteamFriends_GetClanName",
+    "slot": 9457632,
+    "string": 7284976,
+    "site": 7269130
+  },
+  {
+    "name": "SteamFriends_GetClanTag",
+    "slot": 9457636,
+    "string": 7285004,
+    "site": 7269145
+  },
+  {
+    "name": "SteamFriends_GetClanActivityCounts",
+    "slot": 9457640,
+    "string": 7285028,
+    "site": 7269160
+  },
+  {
+    "name": "SteamFriends_DownloadClanActivityCounts",
+    "slot": 9457644,
+    "string": 7285064,
+    "site": 7269175
+  },
+  {
+    "name": "SteamFriends_GetFriendCountFromSource",
+    "slot": 9457648,
+    "string": 7285104,
+    "site": 7269190
+  },
+  {
+    "name": "SteamFriends_GetFriendFromSourceByIndex",
+    "slot": 9457652,
+    "string": 7285144,
+    "site": 7269205
+  },
+  {
+    "name": "SteamFriends_IsUserInSource",
+    "slot": 9457656,
+    "string": 7285184,
+    "site": 7269220
+  },
+  {
+    "name": "SteamFriends_SetInGameVoiceSpeaking",
+    "slot": 9457660,
+    "string": 7285212,
+    "site": 7269235
+  },
+  {
+    "name": "SteamFriends_ActivateGameOverlay",
+    "slot": 9457664,
+    "string": 7285248,
+    "site": 7269250
+  },
+  {
+    "name": "SteamFriends_ActivateGameOverlayToUser",
+    "slot": 9457668,
+    "string": 7285284,
+    "site": 7269265
+  },
+  {
+    "name": "SteamFriends_ActivateGameOverlayToWebPage",
+    "slot": 9457672,
+    "string": 7285324,
+    "site": 7269280
+  },
+  {
+    "name": "SteamFriends_ActivateGameOverlayToStore",
+    "slot": 9457676,
+    "string": 7285368,
+    "site": 7269295
+  },
+  {
+    "name": "SteamFriends_SetPlayedWith",
+    "slot": 9457680,
+    "string": 7285408,
+    "site": 7269310
+  },
+  {
+    "name": "SteamFriends_ActivateGameOverlayInviteDialog",
+    "slot": 9457684,
+    "string": 7285436,
+    "site": 7269325
+  },
+  {
+    "name": "SteamFriends_GetSmallFriendAvatar",
+    "slot": 9457688,
+    "string": 7285484,
+    "site": 7269340
+  },
+  {
+    "name": "SteamFriends_GetMediumFriendAvatar",
+    "slot": 9457692,
+    "string": 7285520,
+    "site": 7269355
+  },
+  {
+    "name": "SteamFriends_GetLargeFriendAvatar",
+    "slot": 9457696,
+    "string": 7285556,
+    "site": 7269370
+  },
+  {
+    "name": "SteamFriends_RequestUserInformation",
+    "slot": 9457700,
+    "string": 7285592,
+    "site": 7269385
+  },
+  {
+    "name": "SteamFriends_RequestClanOfficerList",
+    "slot": 9457704,
+    "string": 7285628,
+    "site": 7269400
+  },
+  {
+    "name": "SteamFriends_GetClanOwner",
+    "slot": 9457708,
+    "string": 7285664,
+    "site": 7269415
+  },
+  {
+    "name": "SteamFriends_GetClanOfficerCount",
+    "slot": 9457712,
+    "string": 7285692,
+    "site": 7269430
+  },
+  {
+    "name": "SteamFriends_GetClanOfficerByIndex",
+    "slot": 9457716,
+    "string": 7285728,
+    "site": 7269445
+  },
+  {
+    "name": "SteamFriends_GetUserRestrictions",
+    "slot": 9457720,
+    "string": 7285764,
+    "site": 7269460
+  },
+  {
+    "name": "SteamFriends_SetRichPresence",
+    "slot": 9457724,
+    "string": 7285800,
+    "site": 7269475
+  },
+  {
+    "name": "SteamFriends_ClearRichPresence",
+    "slot": 9457728,
+    "string": 7285832,
+    "site": 7269490
+  },
+  {
+    "name": "SteamFriends_GetFriendRichPresence",
+    "slot": 9457732,
+    "string": 7285864,
+    "site": 7269505
+  },
+  {
+    "name": "SteamFriends_GetFriendRichPresenceKeyCount",
+    "slot": 9457736,
+    "string": 7285900,
+    "site": 7269520
+  },
+  {
+    "name": "SteamFriends_GetFriendRichPresenceKeyByIndex",
+    "slot": 9457740,
+    "string": 7285944,
+    "site": 7269535
+  },
+  {
+    "name": "SteamFriends_RequestFriendRichPresence",
+    "slot": 9457744,
+    "string": 7285992,
+    "site": 7269550
+  },
+  {
+    "name": "SteamFriends_InviteUserToGame",
+    "slot": 9457748,
+    "string": 7286032,
+    "site": 7269565
+  },
+  {
+    "name": "SteamFriends_GetCoplayFriendCount",
+    "slot": 9457752,
+    "string": 7286064,
+    "site": 7269580
+  },
+  {
+    "name": "SteamFriends_GetCoplayFriend",
+    "slot": 9457756,
+    "string": 7286100,
+    "site": 7269595
+  },
+  {
+    "name": "SteamFriends_GetFriendCoplayTime",
+    "slot": 9457760,
+    "string": 7286132,
+    "site": 7269610
+  },
+  {
+    "name": "SteamFriends_GetFriendCoplayGame",
+    "slot": 9457764,
+    "string": 7286168,
+    "site": 7269625
+  },
+  {
+    "name": "SteamFriends_JoinClanChatRoom",
+    "slot": 9457768,
+    "string": 7286204,
+    "site": 7269640
+  },
+  {
+    "name": "SteamFriends_LeaveClanChatRoom",
+    "slot": 9457772,
+    "string": 7286236,
+    "site": 7269655
+  },
+  {
+    "name": "SteamFriends_GetClanChatMemberCount",
+    "slot": 9457776,
+    "string": 7286268,
+    "site": 7269670
+  },
+  {
+    "name": "SteamFriends_GetChatMemberByIndex",
+    "slot": 9457780,
+    "string": 7286304,
+    "site": 7269685
+  },
+  {
+    "name": "SteamFriends_SendClanChatMessage",
+    "slot": 9457784,
+    "string": 7286340,
+    "site": 7269700
+  },
+  {
+    "name": "SteamFriends_GetClanChatMessage",
+    "slot": 9457788,
+    "string": 7286376,
+    "site": 7269715
+  },
+  {
+    "name": "SteamFriends_IsClanChatAdmin",
+    "slot": 9457792,
+    "string": 7286408,
+    "site": 7269730
+  },
+  {
+    "name": "SteamFriends_IsClanChatWindowOpenInSteam",
+    "slot": 9457796,
+    "string": 7286440,
+    "site": 7269745
+  },
+  {
+    "name": "SteamFriends_OpenClanChatWindowInSteam",
+    "slot": 9457800,
+    "string": 7286484,
+    "site": 7269760
+  },
+  {
+    "name": "SteamFriends_CloseClanChatWindowInSteam",
+    "slot": 9457804,
+    "string": 7286524,
+    "site": 7269775
+  },
+  {
+    "name": "SteamFriends_SetListenForFriendsMessages",
+    "slot": 9457808,
+    "string": 7286564,
+    "site": 7269790
+  },
+  {
+    "name": "SteamFriends_ReplyToFriendMessage",
+    "slot": 9457812,
+    "string": 7286608,
+    "site": 7269805
+  },
+  {
+    "name": "SteamFriends_GetFriendMessage",
+    "slot": 9457816,
+    "string": 7286644,
+    "site": 7269820
+  },
+  {
+    "name": "SteamFriends_GetFollowerCount",
+    "slot": 9457820,
+    "string": 7286676,
+    "site": 7269835
+  },
+  {
+    "name": "SteamFriends_IsFollowing",
+    "slot": 9457824,
+    "string": 7286708,
+    "site": 7269850
+  },
+  {
+    "name": "SteamFriends_EnumerateFollowingList",
+    "slot": 9457828,
+    "string": 7286736,
+    "site": 7269865
+  },
+  {
+    "name": "SteamController_Init",
+    "slot": 9457832,
+    "string": 7286772,
+    "site": 7269880
+  },
+  {
+    "name": "SteamController_Shutdown",
+    "slot": 9457836,
+    "string": 7286796,
+    "site": 7269895
+  },
+  {
+    "name": "SteamController_TriggerHapticPulse",
+    "slot": 9457840,
+    "string": 7286824,
+    "site": 7269910
+  },
+  {
+    "name": "SteamApps_IsSubscribed",
+    "slot": 9457844,
+    "string": 7286860,
+    "site": 7269925
+  },
+  {
+    "name": "SteamApps_IsLowViolence",
+    "slot": 9457848,
+    "string": 7286884,
+    "site": 7269940
+  },
+  {
+    "name": "SteamApps_IsCybercafe",
+    "slot": 9457852,
+    "string": 7286908,
+    "site": 7269955
+  },
+  {
+    "name": "SteamApps_IsVACBanned",
+    "slot": 9457856,
+    "string": 7286932,
+    "site": 7269970
+  },
+  {
+    "name": "SteamApps_GetCurrentGameLanguage",
+    "slot": 9457860,
+    "string": 7286956,
+    "site": 7269985
+  },
+  {
+    "name": "SteamApps_GetAvailableGameLanguages",
+    "slot": 9457864,
+    "string": 7286992,
+    "site": 7270000
+  },
+  {
+    "name": "SteamApps_IsSubscribedApp",
+    "slot": 9457868,
+    "string": 7287028,
+    "site": 7270015
+  },
+  {
+    "name": "SteamApps_IsDlcInstalled",
+    "slot": 9457872,
+    "string": 7287056,
+    "site": 7270030
+  },
+  {
+    "name": "SteamApps_GetEarliestPurchaseUnixTime",
+    "slot": 9457876,
+    "string": 7287084,
+    "site": 7270045
+  },
+  {
+    "name": "SteamApps_IsSubscribedFromFreeWeekend",
+    "slot": 9457880,
+    "string": 7287124,
+    "site": 7270060
+  },
+  {
+    "name": "SteamApps_GetDLCCount",
+    "slot": 9457884,
+    "string": 7287164,
+    "site": 7270075
+  },
+  {
+    "name": "SteamApps_GetDLCDataByIndex",
+    "slot": 9457888,
+    "string": 7287188,
+    "site": 7270090
+  },
+  {
+    "name": "SteamApps_InstallDLC",
+    "slot": 9457892,
+    "string": 7287216,
+    "site": 7270105
+  },
+  {
+    "name": "SteamApps_UninstallDLC",
+    "slot": 9457896,
+    "string": 7287240,
+    "site": 7270120
+  },
+  {
+    "name": "SteamApps_RequestAppProofOfPurchaseKey",
+    "slot": 9457900,
+    "string": 7287264,
+    "site": 7270135
+  },
+  {
+    "name": "SteamApps_GetCurrentBetaName",
+    "slot": 9457904,
+    "string": 7287304,
+    "site": 7270150
+  },
+  {
+    "name": "SteamApps_MarkContentCorrupt",
+    "slot": 9457908,
+    "string": 7287336,
+    "site": 7270165
+  },
+  {
+    "name": "SteamApps_GetInstalledDepots",
+    "slot": 9457912,
+    "string": 7287368,
+    "site": 7270180
+  },
+  {
+    "name": "SteamApps_GetAppInstallDir",
+    "slot": 9457916,
+    "string": 7287400,
+    "site": 7270195
+  },
+  {
+    "name": "SteamApps_IsAppInstalled",
+    "slot": 9457920,
+    "string": 7287428,
+    "site": 7270210
+  },
+  {
+    "name": "SteamApps_GetAppOwner",
+    "slot": 9457924,
+    "string": 7287456,
+    "site": 7270225
+  },
+  {
+    "name": "SteamApps_GetLaunchQueryParam",
+    "slot": 9457928,
+    "string": 7287480,
+    "site": 7270240
+  },
+  {
+    "name": "SteamAppList_GetNumInstalledApps",
+    "slot": 9457932,
+    "string": 7287512,
+    "site": 7270255
+  },
+  {
+    "name": "SteamAppList_GetInstalledApps",
+    "slot": 9457936,
+    "string": 7287548,
+    "site": 7270270
+  },
+  {
+    "name": "SteamAppList_GetAppName",
+    "slot": 9457940,
+    "string": 7287580,
+    "site": 7270285
+  },
+  {
+    "name": "SteamAppList_GetAppInstallDir",
+    "slot": 9457944,
+    "string": 7287604,
+    "site": 7270300
+  },
+  {
+    "name": "SteamAppList_GetAppBuildId",
+    "slot": 9457948,
+    "string": 7287636,
+    "site": 7270315
+  }
+]

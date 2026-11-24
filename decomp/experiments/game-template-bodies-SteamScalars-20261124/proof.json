@@ -1,0 +1,3735 @@
+{
+  "accepted_count": 12,
+  "behavior_tested": false,
+  "cell_bindings": [
+    {
+      "compiled_va": 4210864,
+      "compiled_variable": 4216452,
+      "native_va": 9422816,
+      "native_variable": 9457892
+    },
+    {
+      "compiled_va": 4210868,
+      "compiled_variable": 4216424,
+      "native_va": 9423316,
+      "native_variable": 9457588
+    },
+    {
+      "compiled_va": 4210872,
+      "compiled_variable": 4216416,
+      "native_va": 9423344,
+      "native_variable": 9457908
+    },
+    {
+      "compiled_va": 4210876,
+      "compiled_variable": 4216460,
+      "native_va": 9423408,
+      "native_variable": 9456192
+    },
+    {
+      "compiled_va": 4210880,
+      "compiled_variable": 4216440,
+      "native_va": 9423600,
+      "native_variable": 9457948
+    },
+    {
+      "compiled_va": 4210884,
+      "compiled_variable": 4216436,
+      "native_va": 9423804,
+      "native_variable": 9457872
+    },
+    {
+      "compiled_va": 4210888,
+      "compiled_variable": 4216448,
+      "native_va": 9423896,
+      "native_variable": 9456560
+    },
+    {
+      "compiled_va": 4210892,
+      "compiled_variable": 4216420,
+      "native_va": 9420004,
+      "native_variable": 9457920
+    },
+    {
+      "compiled_va": 4210896,
+      "compiled_variable": 4216432,
+      "native_va": 9420328,
+      "native_variable": 9457876
+    },
+    {
+      "compiled_va": 4210900,
+      "compiled_variable": 4216444,
+      "native_va": 9420660,
+      "native_variable": 9455968
+    },
+    {
+      "compiled_va": 4210904,
+      "compiled_variable": 4216456,
+      "native_va": 9421268,
+      "native_variable": 9457896
+    },
+    {
+      "compiled_va": 4210908,
+      "compiled_variable": 4216428,
+      "native_va": 9422364,
+      "native_variable": 9457868
+    }
+  ],
+  "eliminated_declarations": [],
+  "float_bindings": [],
+  "full_image_tested": false,
+  "full_native_bytes": 408,
+  "functions": [
+    {
+      "bounds": "ordinary",
+      "code": "558beca1b840400083380074108a450850a1b84040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "60148d42bb63e0271de18c19e5e29bd676bb6028d079846e77785e3ac7777334",
+      "compiled_va": 4207760,
+      "graph": {
+        "MAP_upper": 4207796,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210872,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207789,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210872,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207791,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FAC24",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapMarkContentCorrupt",
+      "name": "SteamwrapMarkContentCorrupt",
+      "native": "558beca1f0c98f0083380074108a450850a1f0c98f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7318599,
+          "start": 7318564
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7318599,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423344,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318593,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423344,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318595,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "a86089c3a566e46187bc47ef19c3769cc7362806f335f00a39311867d64de5f2",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210872,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "f0c98f00",
+          "native_target": 9423344,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207789,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7318593,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210872,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "f0c98f00",
+          "native_target": 9423344,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207791,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7318595,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapMarkContentCorrupt",
+      "va": 7318564
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1cc40400083380074108b450850a1cc4040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "af2b6828a8ccca421f088d782a0f76f0b73c3be1ca7e099e07f1109cdf148f10",
+      "compiled_va": 4207796,
+      "graph": {
+        "MAP_upper": 4207832,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207825,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210892,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207827,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FACBC",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapIsAppInstalled",
+      "name": "SteamwrapIsAppInstalled",
+      "native": "558beca1e4bc8f0083380074108b450850a1e4bc8f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7318751,
+          "start": 7318716
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7318751,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9420004,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318745,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9420004,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318747,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "1fa102051e33022e890ccc26e47b05f79707396a111225600ae67cc3256c45d7",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210892,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "e4bc8f00",
+          "native_target": 9420004,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207825,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7318745,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210892,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "e4bc8f00",
+          "native_target": 9420004,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207827,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7318747,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapIsAppInstalled",
+      "va": 7318716
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1b440400083380074108b450850a1b44040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ae2c5abb71933331ba9583216de9de112cf8c67d77fa7151f1dd6277a317b120",
+      "compiled_va": 4207832,
+      "graph": {
+        "MAP_upper": 4207868,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210868,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207861,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210868,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207863,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FA788",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapFriendsGetFriendCount",
+      "name": "SteamwrapFriendsGetFriendCount",
+      "native": "558beca1d4c98f0083380074108b450850a1d4c98f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7317419,
+          "start": 7317384
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7317419,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423316,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7317413,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423316,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7317415,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "f8f93e9761b9114efd68acd79b697e4eddeff0594642da1bcf9e977bf9f1c5b4",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210868,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "d4c98f00",
+          "native_target": 9423316,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207861,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7317413,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210868,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "d4c98f00",
+          "native_target": 9423316,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207863,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7317415,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapFriendsGetFriendCount",
+      "va": 7317384
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1dc40400083380074108b450850a1dc4040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "68f34b608fe6c9e658172e30c2022dcf47de4ee823206cacd711b29b09dcf116",
+      "compiled_va": 4207868,
+      "graph": {
+        "MAP_upper": 4207904,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210908,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207897,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210908,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207899,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FAA9C",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapIsSubscribedApp",
+      "name": "SteamwrapIsSubscribedApp",
+      "native": "558beca11cc68f0083380074108b450850a11cc68f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7318207,
+          "start": 7318172
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7318207,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9422364,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318201,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9422364,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318203,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "3380aa614d5582aaef349d9cf19eef367dd2bcb0197694cd9156339ed57c6469",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210908,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "1cc68f00",
+          "native_target": 9422364,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207897,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7318201,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210908,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "1cc68f00",
+          "native_target": 9422364,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207899,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7318203,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapIsSubscribedApp",
+      "va": 7318172
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1d040400083380074108b450850a1d04040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "2176d93b2007f7c56389a497904189727428bdbf65011d11b497a82bccd886b5",
+      "compiled_va": 4207904,
+      "graph": {
+        "MAP_upper": 4207940,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207933,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207935,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FAAE4",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapGetEarliestPurchaseUnixTime",
+      "name": "SteamwrapGetEarliestPurchaseUnixTime",
+      "native": "558beca128be8f0083380074108b450850a128be8f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7318279,
+          "start": 7318244
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7318279,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9420328,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318273,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9420328,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318275,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "41f9e06e0009c5a6c91a45510fa51eb1894f7b6d0a131452cf33a462db8390e5",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210896,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "28be8f00",
+          "native_target": 9420328,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207933,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7318273,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210896,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "28be8f00",
+          "native_target": 9420328,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207935,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7318275,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapGetEarliestPurchaseUnixTime",
+      "va": 7318244
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1c440400083380074108b450850a1c44040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "ee712168b4f7467115ddb22a58050c25b129980c28313e69b11730515437b23f",
+      "compiled_va": 4207940,
+      "graph": {
+        "MAP_upper": 4207976,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207969,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210884,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4207971,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FAAC0",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapIsDlcInstalled",
+      "name": "SteamwrapIsDlcInstalled",
+      "native": "558beca1bccb8f0083380074108b450850a1bccb8f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7318243,
+          "start": 7318208
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7318243,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423804,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318237,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423804,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318239,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "3470afbf24ebfab4f398023eba42181f84b9d71c754df6ef835c74b7b9c08488",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210884,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "bccb8f00",
+          "native_target": 9423804,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207969,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7318237,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210884,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "bccb8f00",
+          "native_target": 9423804,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4207971,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7318239,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapIsDlcInstalled",
+      "va": 7318208
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1c040400083380074108b450850a1c04040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "1555612336802348542a4583cbc47033c7524eb36a043a73acb639387ee60987",
+      "compiled_va": 4207976,
+      "graph": {
+        "MAP_upper": 4208012,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210880,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208005,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210880,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208007,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FAE30",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapAppListGetAppBuildId",
+      "name": "SteamwrapAppListGetAppBuildId",
+      "native": "558beca1f0ca8f0083380074108b450850a1f0ca8f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7319123,
+          "start": 7319088
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7319123,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423600,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7319117,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423600,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7319119,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "0cf768e4f924ed21afe18d15c0a4c027321b2438cdd186dad646eda0e71e082d",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210880,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "f0ca8f00",
+          "native_target": 9423600,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208005,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7319117,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210880,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "f0ca8f00",
+          "native_target": 9423600,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208007,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7319119,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapAppListGetAppBuildId",
+      "va": 7319088
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1d440400083380074108b450850a1d44040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "e8ef5819160d34b93c7ff302418ca9b8bc83b430c414160ec5e4d99003f08d95",
+      "compiled_va": 4208012,
+      "graph": {
+        "MAP_upper": 4208048,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210900,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208041,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210900,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208043,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006F8BE0",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapRestartAppIfNecessary",
+      "name": "SteamwrapRestartAppIfNecessary",
+      "native": "558beca174bf8f0083380074108b450850a174bf8f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7310339,
+          "start": 7310304
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7310339,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9420660,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7310333,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9420660,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7310335,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "a6c9530f34369952fba25d4f4e497b732a68138b491cad3a710c24b87449010a",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210900,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "74bf8f00",
+          "native_target": 9420660,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208041,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7310333,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210900,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "74bf8f00",
+          "native_target": 9420660,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208043,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7310335,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapRestartAppIfNecessary",
+      "va": 7310304
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1c840400083380074108a450850a1c84040008b00ffd059eb0233c05dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "19146bf7e7c6743ac530324c132bf6471f8bd9fcbdaae89518b926e3075e48c4",
+      "compiled_va": 4208048,
+      "graph": {
+        "MAP_upper": 4208084,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208077,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210888,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208079,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FA008",
+      "indexed_bytes": 35,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapResetAllStats",
+      "name": "SteamwrapResetAllStats",
+      "native": "558beca118cc8f0083380074108a450850a118cc8f008b00ffd059eb0233c05dc20400",
+      "native_chunks": [
+        {
+          "end": 7315499,
+          "start": 7315464
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7315499,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7315493,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423896,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 28,
+            "read_width": 0,
+            "relative": true,
+            "target": 7315495,
+            "width": 1
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            29,
+            2
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 35
+      },
+      "native_sha256": "3eee811d111941f808897b4a4cf6e8c1ccc749bec99de19f4e794d31d2f5bc5e",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "18cc8f00",
+          "native_target": 9423896,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208077,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 7315493,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210888,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "18cc8f00",
+          "native_target": 9423896,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208079,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 7315495,
+          "offset": 28,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "size": 35,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapResetAllStats",
+      "va": 7315464
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1b0404000833800740e8b450850a1b04040008b00ffd0595dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "d21539bca3109fe0ed53b4d209e6f35fe06de43829dfda8c2935192020d54800",
+      "compiled_va": 4208084,
+      "graph": {
+        "MAP_upper": 4208116,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210864,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208111,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210864,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FAB84",
+      "indexed_bytes": 31,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapInstallDLC",
+      "name": "SteamwrapInstallDLC",
+      "native": "558beca1e0c78f00833800740e8b450850a1e0c78f008b00ffd0595dc20400",
+      "native_chunks": [
+        {
+          "end": 7318435,
+          "start": 7318404
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7318435,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9422816,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318431,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9422816,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "native_sha256": "1b64517fe4562487d14f67ed6077cab809a0001664a116ee6e84d9e6cedbbbbd",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210864,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "e0c78f00",
+          "native_target": 9422816,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208111,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "native_target": 7318431,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210864,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "e0c78f00",
+          "native_target": 9422816,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 31,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapInstallDLC",
+      "va": 7318404
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1d8404000833800740e8b450850a1d84040008b00ffd0595dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "4738b56f5455f1ff3c26de19843c2b770d26a5eb4bbf13df1ac374160b07b7ac",
+      "compiled_va": 4208116,
+      "graph": {
+        "MAP_upper": 4208148,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210904,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208143,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210904,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006FABA4",
+      "indexed_bytes": 31,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapUninstallDLC",
+      "name": "SteamwrapUninstallDLC",
+      "native": "558beca1d4c18f00833800740e8b450850a1d4c18f008b00ffd0595dc20400",
+      "native_chunks": [
+        {
+          "end": 7318467,
+          "start": 7318436
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7318467,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9421268,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7318463,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9421268,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "native_sha256": "1a140335852af5f2ea4b76ec74831493cee4a3871da356eb45256dc0f470ef30",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "d4c18f00",
+          "native_target": 9421268,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208143,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "native_target": 7318463,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210904,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "d4c18f00",
+          "native_target": 9421268,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 31,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapUninstallDLC",
+      "va": 7318436
+    },
+    {
+      "bounds": "ordinary",
+      "code": "558beca1bc404000833800740e8a450850a1bc4040008b00ffd0595dc20400",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "06385bf8e95a9186b4343a7a5503b676624aa16ec035ccfbb90452d104c9f20b",
+      "compiled_va": 4208148,
+      "graph": {
+        "MAP_upper": 4208180,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210876,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 4208175,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 4210876,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "idr_name": "XDScriptSteamAPP.sub_006F9098",
+      "indexed_bytes": 31,
+      "instruction_sizes": [
+        1,
+        2,
+        5,
+        3,
+        2,
+        3,
+        1,
+        5,
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "map_symbol": "SteamAppScalars.SteamwrapSetOverlayNotificationPosition",
+      "name": "SteamwrapSetOverlayNotificationPosition",
+      "native": "558beca130ca8f00833800740e8a450850a130ca8f008b00ffd0595dc20400",
+      "native_chunks": [
+        {
+          "end": 7311543,
+          "start": 7311512
+        }
+      ],
+      "native_graph": {
+        "MAP_upper": 7311543,
+        "fields": [
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 4,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423408,
+            "width": 4
+          },
+          {
+            "kind": "relative_branch",
+            "literal_read": false,
+            "offset": 12,
+            "read_width": 0,
+            "relative": true,
+            "target": 7311539,
+            "width": 1
+          },
+          {
+            "kind": "image_memory",
+            "literal_read": true,
+            "offset": 18,
+            "read_width": 4,
+            "relative": false,
+            "target": 9423408,
+            "width": 4
+          }
+        ],
+        "frames": [],
+        "instructions": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            5
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            3
+          ]
+        ],
+        "profile": "d7-regex-bitset-finally62-v1",
+        "size": 31
+      },
+      "native_sha256": "ce73fba915b0311b88730f28e0d59133277e7f9630af03605975928fc5edf323",
+      "outside_index_bytes": 0,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4210876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "30ca8f00",
+          "native_target": 9423408,
+          "offset": 4,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4208175,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0e",
+          "native_target": 7311539,
+          "offset": 12,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 4210876,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "30ca8f00",
+          "native_target": 9423408,
+          "offset": 18,
+          "relative": false,
+          "width": 4
+        }
+      ],
+      "size": 31,
+      "status": "full_pascal_exact",
+      "symbol": "SteamAppScalars.SteamwrapSetOverlayNotificationPosition",
+      "va": 7311512
+    }
+  ],
+  "indexed_bytes": 408,
+  "literal_bindings": [],
+  "module": "game-template-bodies-SteamScalars-20261124",
+  "native_boundaries": [
+    {
+      "body_installed": false,
+      "native_va": 9457948,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamAppList_GetAppBuildId"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457876,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamApps_GetEarliestPurchaseUnixTime"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457892,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamApps_InstallDLC"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457920,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamApps_IsAppInstalled"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457872,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamApps_IsDlcInstalled"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457868,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamApps_IsSubscribedApp"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457908,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamApps_MarkContentCorrupt"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457896,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamApps_UninstallDLC"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9457588,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamFriends_GetFriendCount"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9456560,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamUserStats_ResetAllStats"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9456192,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSteamUtils_SetOverlayNotificationPosition"
+    },
+    {
+      "body_installed": false,
+      "native_va": 9455968,
+      "prefix_sha256": null,
+      "source_credit": 0,
+      "symbol": "GCSteamAppBindings.BindSystem_RestartAppIfNecessary"
+    }
+  ],
+  "outside_index_bytes": 0,
+  "pins": {
+    "abi_helper_sha256": "f3fc09f81f2573592d446fd4065d37883f6c99ff69520e9e2f8324f05ad7775e",
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "bounds_checker_sha256": "5aee238220fdbe7cf3da4d47a806a207079fa0b067f192e928c63f5eb3572666",
+    "checker_sha256": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "ghidra_rpc_revision": "5b5cb7ba4666215122718ce1ac5a1299ea3db722",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
+    "recovery_gate_sha256": "8899abe13d8fea1cea502c3b3a70fdecbf80d37cc86381f792598cdfafa5ebef",
+    "runtime_catalog_sha256": "16869c86e64644c2bca567b5a903093fa7f12008283f9c802b6e275d14b71826",
+    "seh_checker_sha256": "7b086aee1324f9ba46634ff3ef4341fb8c22cd0dea2829544391ecc706291aa4",
+    "seh_shape_sha256": "c4e61452a1966523c83586aebddb215190d389c92258e62e32fc48bd8c7acdb4"
+  },
+  "runtime_bindings": {},
+  "schema": 1,
+  "source_edit_completed": false,
+  "sources": {
+    "pascal-game-template-bodies-SteamScalars-20261124/GCSteamAppBindings.pas": "140aef595b75aa9d4ed0baede010808756253255a6eeb40702c9715865de8af9",
+    "pascal-game-template-bodies-SteamScalars-20261124/GameTemplateBodiesSteamScalars.dpr": "feffc620193c3f1356f63d9df86c97f4b8de23ee8d30a4145178a56f50e8213f",
+    "pascal-game-template-bodies-SteamScalars-20261124/SteamAppScalars.pas": "e3b4dd4fac7e15a83f99b9da30280cd2480c3482dcc87ae20c2cc434a17416bd"
+  },
+  "tconst_bindings": [],
+  "typeinfo_bindings": [],
+  "unit_counter_bindings": [],
+  "vmt_bindings": []
+}

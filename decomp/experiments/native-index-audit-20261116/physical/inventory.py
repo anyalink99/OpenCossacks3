@@ -53,18 +53,87 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
-    resource_tables = 'delphi-library-resource-table-storage-20261124'
-    if any(row.get('resource_import_table_proof') == resource_tables for row in manifest['chunks']):
-        adapter = load_storage_adapter(resource_tables, read)
-        # The new assembly reproduces the preceding sources outside three checked
-        # table spans. Reuse the original names and hashes for existing owners.
+    extension = None
+    if any(row["source"].startswith("asm/class_reflection_") for row in manifest["chunks"]) and (
+            b"from zlib104_source_install import mixed_main" in read("decomp/decomp.py")):
+        path = "decomp/experiments/delphi-wave2-checkpoint-20261124/mixed_extension.py"
+        read(path)
+        spec = importlib.util.spec_from_file_location("_source_storage_zlib_transition", ROOT / path)
+        extension = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(extension)
+
+    for name, adapter in _storage_adapters(manifest, read):
+        if extension is not None and name in extension.AFFECTED:
+            def historic(reader, current, blob, original=adapter.owners):
+                return original(extension.historic_reader(reader), current, blob)
+            yield name, SimpleNamespace(owners=historic)
+        else:
+            yield name, adapter
+
+
+def _storage_adapters(manifest, read):
+    class_reflection = 'composed-class-reflection-20261124'
+    if any(r['source'].startswith('asm/class_reflection_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(class_reflection, read)
         prior = adapter.prior_manifest(read, manifest)
-        for experiment, existing in storage_adapters(prior, read):
-            def preserved(reader, current, blob, *, previous=existing):
-                return previous.owners(reader, prior, blob)
-            yield experiment, SimpleNamespace(owners=preserved)
-        yield resource_tables, adapter
+        for name, original in _storage_adapters(prior, read):
+            def inherited(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=inherited)
+        yield class_reflection, adapter
         return
+    inherited_slots = 'composed-inherited-slots-20261124'
+    if any(r['source'].startswith('asm/inherited_slots_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(inherited_slots, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in _storage_adapters(prior, read):
+            def inherited(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=inherited)
+        yield inherited_slots, adapter
+        return
+    rtti = 'composed-delphi-rtti-20261124'
+    if any(r['source'].startswith('asm/rtti_fields_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(rtti, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in _storage_adapters(prior, read):
+            def inherited(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=inherited)
+        yield rtti, adapter
+        return
+    class_storage = 'composed-vmt-storage-20261124'
+    if any(r['source'].startswith('asm/class_storage_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(class_storage, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in _storage_adapters(prior, read):
+            def inherited(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different class storage manifest")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=inherited)
+        yield class_storage, adapter
+        return
+    ansi_name = 'installed-ansi-literals-20261124'
+    if any(row.get('installed_ansi_literal_proof') == ansi_name for row in manifest['chunks']):
+        ansi = load_storage_adapter(ansi_name, read)
+        previous = ansi.prior_manifest(read, manifest)
+        for name, adapter in _storage_adapters(previous, read):
+            def existing(reader, current, blob, original=adapter.owners):
+                return original(reader, ansi.prior_manifest(reader, current), blob)
+            yield name, SimpleNamespace(owners=existing)
+        yield ansi_name, ansi
+        return
+    steam_name = 'steamwrap-export-storage-20261124'
+    steam = None
+    if any(row['source'].endswith('_steam_exports.asm') for row in manifest['chunks']):
+        steam = load_storage_adapter(steam_name, read)
+    gl_name = 'opengl-loader-export-storage-20261124'
+    gl = None
+    if any(row['source'].endswith('_gl_exports.asm') for row in manifest['chunks']):
+        gl = load_storage_adapter(gl_name, read)
     extensions = {name: load_storage_adapter(name, read)
                   for name in ('synedit-command-name-storage-20261122', 'library-ansi-storage-20261122',
                                'regex-error-literals-20261122')
@@ -73,6 +142,8 @@ def storage_adapters(manifest, read):
                                ('_script_decls.asm', 'script-declaration-storage-20261121'),
                                ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
                                ('asm/owned_opaque_audit_', 'opaque-source-audit-20261122'),
+                               ('asm/composed_relocation_records.asm', 'composed-relocations-20261124'),
+                               ('asm/vmt_relocation_records.asm', 'vmt-relocation-records-20261124'),
                                ('asm/resource_fields_', 'resource-section-20261122'),
                                ('asm/initialized_data_', 'data-section-20261122'),
                                ('asm/delphi_extctrls_color_table_', 'delphi-extctrls-color-storage-20261122'),
@@ -85,6 +156,14 @@ def storage_adapters(manifest, read):
                    for row in manifest['chunks']):
             continue
         adapter = load_storage_adapter(experiment, read)
+        if steam is not None and experiment == 'script-declaration-storage-20261121':
+            def declaration_owners(reader, current, blob, previous=adapter.owners):
+                return previous(reader, steam.prior_manifest(reader, current), blob)
+            adapter = SimpleNamespace(owners=declaration_owners)
+        if gl is not None and experiment == 'pascal-constant-storage-20261121':
+            def constant_owners(reader, current, blob, previous=adapter.owners):
+                return previous(reader, gl.prior_manifest(reader, current), blob)
+            adapter = SimpleNamespace(owners=constant_owners)
         if extensions and experiment == 'opaque-source-audit-20261122':
             def previous_owners(reader, current, blob, previous=adapter.owners):
                 for extension in extensions.values():
@@ -93,6 +172,10 @@ def storage_adapters(manifest, read):
             adapter = SimpleNamespace(owners=previous_owners)
         yield experiment, adapter
     yield from extensions.items()
+    if steam is not None:
+        yield steam_name, steam
+    if gl is not None:
+        yield gl_name, gl
     operand_names = 'pascal-string-operand-storage-20261122'
     if any(row.get('source_operand_proof') == operand_names for row in manifest['chunks']):
         yield operand_names, load_storage_adapter(operand_names, read)
