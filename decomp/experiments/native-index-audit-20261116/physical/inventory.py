@@ -53,6 +53,28 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    alignment = 'linker-alignment-fill-20261125'
+    if any(r.get('alignment_fill_proof') == alignment for r in manifest['chunks']):
+        adapter = load_storage_adapter(alignment, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, adapter.historic_reader(read)):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(adapter.historic_reader(reader), dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield alignment, adapter
+        return
+    relocations2 = 'pascal-operand-relocations-2-20261125'
+    if any(r.get('relocations2_proof') == relocations2 for r in manifest['chunks']):
+        adapter = load_storage_adapter(relocations2, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield relocations2, adapter
+        return
     extension = None
     if any(row["source"].startswith("asm/class_reflection_") for row in manifest["chunks"]) and (
             b"from zlib104_source_install import mixed_main" in read("decomp/decomp.py")):

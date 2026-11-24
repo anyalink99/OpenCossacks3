@@ -52,6 +52,8 @@ def main():
         if args[:1] == ['build']:
             sys.path.insert(0,str(ROOT/'experiments/fixed-map-bindings-127'))
             from zlib104_source_install import mixed_main as build_mixed
+            # Delphi linker alignment fill on top of the zlib chain (delegates everything else).
+            from alignment_fill_install import mixed_main as build_mixed
             return build_mixed(args, legacy_without_owner=True)
         from fixed_image_3ds_material import main as mixed
         return mixed(args)
