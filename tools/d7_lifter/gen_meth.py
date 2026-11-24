@@ -58,6 +58,7 @@ BOOLWIN = __import__('os').environ.get('BOOLWIN', '1') == '1'
 EMPTYTHEN = __import__('os').environ.get('EMPTYTHEN', '1') == '1'
 OBJPLUS = __import__('os').environ.get('OBJPLUS', '1') == '1'
 OBJRES = __import__('os').environ.get('OBJRES', '1') == '1'
+ADDRSIZE = __import__('os').environ.get('ADDRSIZE', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -415,6 +416,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         return {1: 'Byte', 2: 'Word'}.get(w[2] if e.k == 'field' else 4, 'Integer')
 
     params = {}
+    addr_only, inaddr = {}, [0]   # fields used only by address (untyped var arguments)
     strings = [ev[1] for ev in stmts if ev[0] == 'store' and getattr(ev[1], 'string', False)]
 
     def expr(e):
@@ -444,6 +446,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return nm_
         if e.k == 'field':
             base, off, w = e.a
+            if not inaddr[0]:
+                addr_only[(ukey(base), off)] = False
             c = cls_of(base)
             t = typ_of(e) if (e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)) else {1: 'Byte', 2: 'Word'}.get(w, 'Integer')
             if w == 8 and DBLFIELD and getattr(e, 'double', False) and t == 'Integer':
@@ -528,6 +532,13 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if e.k == 'empty':
             return "''"
         if e.k == 'addr':
+            if e.a[0].k == 'field':
+                addr_only.setdefault((ukey(e.a[0].a[0]), e.a[0].a[1]), True)
+                inaddr[0] += 1
+                try:
+                    return expr(e.a[0])
+                finally:
+                    inaddr[0] -= 1
             return expr(e.a[0])
         if e.k == 'cond':
             return '(' + ctext(e.a[0], expr) + ')'  # a Boolean expression computed by setCC
@@ -1242,10 +1253,18 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     impl = []
     for c in uniq:
         parts, pos, pi = [], (0 if c['name'] in recs or c['name'] in valrecs else 4), 0
+        akey_ = next((k_ for k_, c_ in classes.items() if c_ is c), None)
+        prev_ = None
         for off in sorted(c['fields']):
             nm, t = c['fields'][off]
+            if off < pos and ADDRSIZE and prev_ is not None and addr_only.get((akey_, prev_[0])) and t in ('Integer', 'Byte', 'Word', 'Boolean', 'Single')                     and prev_[2] == 'Integer' and off > prev_[0]:
+                # the previous field is only passed by address: it is as long as the gap to this one
+                gap_ = off - prev_[0]
+                parts[-1] = f"{prev_[1]}: {({1: 'Byte', 2: 'Word'}.get(gap_) or f'array[0..{gap_ - 1}] of Byte')};"
+                pos = off
             if off < pos:
                 raise Fail('field overlap')
+            prev_ = (off, nm, t)
             if off > pos:
                 parts.append(f'Pad{pi}: array[0..{off - pos - 1}] of Byte;'); pi += 1
             parts.append(f'{nm}: {t};')
