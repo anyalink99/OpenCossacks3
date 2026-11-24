@@ -62,6 +62,15 @@ def storage_adapters(manifest, read):
                 return previous.owners(reader, prior, blob)
             yield name, SimpleNamespace(owners=inherited)
         yield class_storage, adapter
+    ansi_name = 'installed-ansi-literals-20261124'
+    if any(row.get('installed_ansi_literal_proof') == ansi_name for row in manifest['chunks']):
+        ansi = load_storage_adapter(ansi_name, read)
+        previous = ansi.prior_manifest(read, manifest)
+        for name, adapter in storage_adapters(previous, read):
+            def existing(reader, current, blob, original=adapter.owners):
+                return original(reader, ansi.prior_manifest(reader, current), blob)
+            yield name, SimpleNamespace(owners=existing)
+        yield ansi_name, ansi
         return
     steam_name = 'steamwrap-export-storage-20261124'
     steam = None
