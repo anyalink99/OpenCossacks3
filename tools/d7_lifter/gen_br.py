@@ -1182,7 +1182,7 @@ class Lifter(fpu.FPU):
                 nreg = callee.regargs(t) if CALLEE else 3
                 # a method whose Self is unused still gets Self loaded by the caller: only a value that
                 # the caller did not load for this call is left over
-                if nreg == 0 and 'eax' not in loaded and not (pushes and not loaded):
+                if nreg == 0 and 'eax' not in loaded and (not (pushes and not loaded) or (KEEPPUSH and CALLEE and callee.stack_bytes(t) == 0)):
                     # the callee reads no register argument: whatever eax/edx/ecx hold is left over;
                     # pushes are its arguments only if it pops them (ret N)
                     sb = callee.stack_bytes(t) if CALLEE else None
