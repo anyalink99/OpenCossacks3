@@ -532,19 +532,35 @@ class Lifter(fpu.FPU):
                 nxt = else_part[1] if else_part else ti
                 join = (frozenset([ins[nxt][0]]) if nxt < len(ins) else frozenset()) | (outer_ends if nxt == stop else frozenset())
                 self._ends = join | (frozenset([ins[ti][0]]) if not else_part and ti < len(ins) else frozenset())
+                self._depth = getattr(self, '_depth', 0) + 1
+                self.__dict__.setdefault('_brlive', []).append(set(saved_regs))
                 then_stmts, r1 = self.block(k, then_end, dict(regs), set())
                 stmt = ('if', conds, then_stmts, None)
+                r2 = None
                 if else_part:
                     self._ends = join
                     else_stmts, r2 = self.block(else_part[0], else_part[1], dict(regs), set())
                     stmt = ('if', conds, then_stmts, else_stmts)
+                self._depth -= 1
+                self._brlive.pop()
                 self._ends = outer_ends
+                merged = {}
                 for r in saved_regs:
-                    if r1.get(r) is not saved_regs[r]:
-                        raise Fail('callee-saved changed in branch')
+                    a_, b_ = r1.get(r), (r2.get(r) if r2 is not None else saved_regs[r])
+                    if a_ is saved_regs[r] and b_ is saved_regs[r]:
+                        continue
+                    # a local assigned in a branch: L := old before the if, L := new inside (BRLOC)
+                    locs_ = {id(x): x for x in (a_, b_) if x is not saved_regs[r]}
+                    if BRLOC and len(locs_) == 1:
+                        loc_ = next(iter(locs_.values()))
+                        if loc_ is not None and loc_.k == 'local' and getattr(loc_, 'brloc', False):
+                            self.consume(saved_regs[r]); out.append(('store_local', loc_, saved_regs[r])); merged[r] = loc_
+                            continue
+                    raise Fail('callee-saved changed in branch')
                 out.append(stmt)
                 self.last_if = (stmt, r1, r2 if else_part else None)
                 regs = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp')}
+                regs.update(merged)
                 i = nxt
                 continue
             i += 1
@@ -620,6 +636,17 @@ class Lifter(fpu.FPU):
                         continue
                     v = self.val(src, regs)
                     copy_ = REGCOPY and r32 in ('ebx', 'esi', 'edi', 'ebp') and src in ('ebx', 'esi', 'edi', 'ebp') and v.k in ('param', 'local')
+                    brloc_ = (BRLOC and getattr(self, '_brlive', None) and r32 in self._brlive[-1] and r32 in ('ebx', 'esi', 'edi')
+                              and v.k in ('param', 'sparam', 'imm', 'local', 'bin'))
+                    if brloc_ and r32 in getattr(self, 'reglocals', {}) and getattr(self.reglocals[r32], 'brloc', False):
+                        loc = self.reglocals[r32]; self.consume(v); out.append(('store_local', loc, v)); regs[r32] = loc
+                        continue
+                    if brloc_:
+                        self.consume(v)
+                        loc = E('local', f'L{len(self.locals)}'); self.locals.append(loc); loc.brloc = True
+                        self.__dict__.setdefault('reglocals', {})[r32] = loc
+                        out.append(('store_local', loc, v)); regs[r32] = loc
+                        continue
                     if r32 in ('ebx', 'esi', 'edi', 'ebp') and (v.k in ('field', 'glob', 'ret') or copy_):
                         self.consume(v)
                         if REUSE and r32 in getattr(self, 'reglocals', {}):
@@ -931,6 +958,8 @@ ORCOND = __import__('os').environ.get('ORCOND', '1') == '1'
 VMTREG = os.environ.get('VMTREG', '1') == '1'
 # P^[I]: [base + index*w] with scale = element width is an element of a pointer to an array
 ARRAYS = os.environ.get('ARRAYS', '1') == '1'
+# a callee-saved register assigned inside a branch is a local: L := old; if c then L := new
+BRLOC = os.environ.get('BRLOC', '1') == '1'
 THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
 # a copy between callee-saved registers is a second local in the source (S := TFoo(Source))
