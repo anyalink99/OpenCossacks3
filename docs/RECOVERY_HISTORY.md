@@ -1,5 +1,9 @@
 # История восстановления
 
+24 ноября 2026. Установлены четыре процедуры ComCtrls для текста вкладок, создания и перестановки колонок и обновления кнопок (+965 байт, 114 вне исторического индекса). У `UpdateColumnOrder` подтверждены родительский кадр и RTTI динамического массива Integer. [Доказательство](../decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/README.md).
+
+24 ноября 2026. Вложенная функция `Classes.ReadCustomVariant` восстановлена по Delphi 7 (+437 байт, 86 вне исторического индекса). Связь с `TReader.ReadVariant` подтверждена по вызывающей инструкции, скрытому аргументу кадра и слоту результата Variant. [Доказательство](../decomp/experiments/stock-classes-custom-variant-reader-20261124/README.md).
+
 24 ноября 2026. Восстановлен поиск типа Variant по имени класса (+231 байт). [Доказательство](../decomp/experiments/stock-variant-name-lookup-20261124/README.md).
 
 24 ноября 2026. Установлена штатная процедура `TMenuItem.Clear` (+42 байта вне исторического индекса). [Доказательство](../decomp/experiments/stock-menus-clear-20261124/README.md).

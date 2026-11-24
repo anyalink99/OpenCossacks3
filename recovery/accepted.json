@@ -596,6 +596,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
+    "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json": "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/verify.py",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json": "decomp/experiments/stock-d7-paired-abi-20261124/verify.py",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json": "decomp/experiments/stock-d7-writer-object-prop-20261124/verify.py",
@@ -1505,6 +1506,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/static-list-notifications-20261118/proof.json",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
+    "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json",
@@ -34574,6 +34576,25 @@
       "va": 4526304
     },
     {
+      "indexed_ranges": [
+        [
+          4526464,
+          4526674
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1069"
+      ],
+      "ranges": [
+        [
+          4526464,
+          4526688
+        ]
+      ],
+      "va": 4526464
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-item-objects-20261120/proof.json",
@@ -36958,6 +36979,25 @@
       "va": 4538956
     },
     {
+      "indexed_ranges": [
+        [
+          4538976,
+          4539142
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1069"
+      ],
+      "ranges": [
+        [
+          4538976,
+          4539142
+        ]
+      ],
+      "va": 4538976
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-list-view-persistence-20261120/proof.json",
@@ -38652,6 +38692,25 @@
         ]
       ],
       "va": 4548480
+    },
+    {
+      "indexed_ranges": [
+        [
+          4548596,
+          4548865
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1069"
+      ],
+      "ranges": [
+        [
+          4548596,
+          4548912
+        ]
+      ],
+      "va": 4548596
     },
     {
       "indexed_ranges": [],
@@ -41249,6 +41308,25 @@
         ]
       ],
       "va": 4569412
+    },
+    {
+      "indexed_ranges": [
+        [
+          4569664,
+          4569870
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1069"
+      ],
+      "ranges": [
+        [
+          4569664,
+          4569923
+        ]
+      ],
+      "va": 4569664
     },
     {
       "indexed_ranges": [
@@ -338176,11 +338254,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.049726116337,
-    "full_proved_bytes": 1789806,
-    "indexed_bytes": 1530092,
-    "outside_index_bytes": 259714,
-    "unique_bodies": 18350,
-    "unique_indexed_bodies": 15707
+    "byte_percentage": 51.07811873385608,
+    "full_proved_bytes": 1790771,
+    "indexed_bytes": 1530943,
+    "outside_index_bytes": 259828,
+    "unique_bodies": 18354,
+    "unique_indexed_bodies": 15711
   }
 }
