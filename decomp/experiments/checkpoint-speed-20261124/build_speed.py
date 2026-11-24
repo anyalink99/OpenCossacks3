@@ -33,7 +33,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 EXP = ROOT / 'decomp/experiments'
 PROFILE = EXP / 'recovery-iteration-126/profile_baseline.py'
-VERSION = 'checkpoint-speed-build-v2'
+VERSION = 'checkpoint-speed-build-v3'
 STATS = dict(memo_hits=0, memo_misses=0, map_hits=0, map_misses=0, prefetched=0, prefetch_failed=0)
 
 
@@ -223,6 +223,61 @@ def patch_map_index(store_root):
     cls.load = load
 
 
+def patch_resolve():
+    """Path.resolve memo for existing paths. The build resolves the same project paths about 980,000
+    times (fixed_image.inside, cache54 inputs.resolve), each a Windows final-path query. Only non-strict
+    calls are cached, keyed by the path text (and the working directory for a relative path), and only
+    when the resolved path exists: Windows returns the on-disk letter case, which can differ from the
+    spelling of a path that does not exist yet."""
+    import pathlib
+    original = pathlib.Path.resolve
+    if getattr(original, 'checkpoint_speed', None) == VERSION:
+        return
+    memo = {}
+    lock = threading.Lock()
+
+    def resolve(self, strict=False):
+        if strict:
+            return original(self, strict)
+        text = str(self)
+        key = text if self.is_absolute() else (os.getcwd(), text)
+        hit = memo.get(key)
+        if hit is not None:
+            STATS['resolve_hits'] = STATS.get('resolve_hits', 0) + 1
+            return hit
+        value = original(self, strict)
+        if os.path.exists(value):
+            with lock:
+                memo[key] = value
+        return value
+    resolve.checkpoint_speed = VERSION
+    pathlib.Path.resolve = resolve
+
+
+def patch_load_pe():
+    """address_link.load_pe memo for immutable image bytes, keyed by their SHA-256 (409 full PE parses
+    with relocations per build). Mutable buffers are parsed fresh."""
+    sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
+    import address_link
+    original = address_link.load_pe
+    if getattr(original, 'checkpoint_speed', None) == VERSION:
+        return
+    memo = {}
+
+    def load_pe(data):
+        if not isinstance(data, bytes):
+            return original(data)
+        key = hashlib.sha256(data).digest()
+        hit = memo.get(key)
+        if hit is None:
+            hit = memo[key] = original(data)
+        else:
+            STATS['pe_hits'] = STATS.get('pe_hits', 0) + 1
+        return hit
+    load_pe.checkpoint_speed = VERSION
+    address_link.load_pe = load_pe
+
+
 def layer_roots(project, settings, resolve):
     project = Path(project).resolve()
     roots = {resolve(project, settings.get('source_directory', 'pascal'))}
@@ -309,10 +364,15 @@ def main():
     args = sys.argv[1:]
     cache = Path(args[args.index('--cache') + 1]) if '--cache' in args else ROOT / '.local/cache310'
     workers = int(args[args.index('--workers') + 1]) if '--workers' in args else 4
-    sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
-    import fixed_image_cached
     # The MAP index missed all 519 entries on every run (its key is not stable across builds); off.
     off = set(os.environ.get('CHECKPOINT_SPEED_OFF', 'map').split(','))
+    # before any builder module imports load_pe or resolves a path
+    if 'resolve' not in off:
+        patch_resolve()
+    if 'pe' not in off:
+        patch_load_pe()
+    sys.path.insert(0, str(ROOT / 'decomp/toolchain/c3'))
+    import fixed_image_cached
     if 'memo' not in off:
         patch_files(fixed_image_cached.backend.inputs)
         patch_source_reads()
