@@ -298,6 +298,26 @@ compile keeps it in a register), record copies by default (an `Assign` copying f
 compiles to the same instruction pairs; kept as the variant `RECCOPY=1`), `with Self`/`with F`/`Exit`
 shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed routines have one).
 
+**Rounds 46–50** (same day, 186 bodies, 18.4 KB):
+- `with TX(Source) do` (`permute.py --mode with`, round 47: 66 bodies). The commonest cause of
+  "the native saves one register more": an `Assign`-style body reading another object's members
+  through a `with` on a *typecast*. The cast is an expression the compiler evaluates into a register
+  of its own; `with Source do` on the variable itself does not reproduce it, and neither does
+  `with TX(Self) do`.
+- `var` AnsiString parameters (`VARSTR`): a string assignment whose target address is a parameter.
+  It added about 100 branch lifts (round 49).
+- A register set in both arms of an `if/else` but not live before it is one local (`BRMERGE`); a
+  field or call value assigned inside a branch to a register live before it is a branch local.
+- The esp local at offset 0 (`fstp dword ptr [esp]`, `mov r, esp`; round 50); `for` loops whose count
+  lives in a frame slot (`MEMLOOP`, mostly in routines that fail elsewhere).
+- Exception rows get the same checked literal, cell and float binders as ordinary rows (round 48's
+  `build.py`); `pool_ext.py` continues after `jmp @HandleFinally` (the runtime returns into the next
+  tail instruction), which closed 291 more named out-of-index rows (round 46).
+- Measured without yield: parameter reuse (`--mode param`), unused leading locals, per-value
+  temporaries, `{$O-}`, enum or Boolean setter parameters for the "Self kept in a register" setters.
+  Nested procedures (frame routines with a plain `ret` that read the parent frame through `[ebp+8]`,
+  about 74) need their parent routine and are not lifted.
+
 **What remains.** Of 6,129 pool routines left after round 44, 4,804 (1.22 MB) are lifted by no
 lifter, 210 lift but do not compile and 1,115 compile and differ. The largest mismatch classes are
 register choice (228) and one saved register more in the native (225), where the source kept a
