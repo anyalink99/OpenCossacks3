@@ -11,7 +11,43 @@ import importlib.util,json,re,shutil,sys,tempfile,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];D=ROOT/'decomp';E=D/'experiments';HERE=Path(os.environ.get('LIFT_OUT','.')).resolve()
 spec=importlib.util.spec_from_file_location('_b65',E/'script-object-api-65/build.py');base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
-from graph_link import code_symbols
+from graph_link import code_symbols as _code_symbols_slow
+from graph_link import LinkFailure as _LinkFailure, map_entries as base_map_entries
+import bisect as _bisect
+_CS={}
+def code_symbols(text,pe,unit,allow_methods=False):
+    """graph_link.code_symbols with the MAP parsed once per (text, image): the same contributions,
+    points and entry filter, grouped by unit (a batch of N units no longer scans the MAP N times)."""
+    key=(id(text),id(pe))
+    if key not in _CS:
+        section=next(s_ for s_ in pe.sections if s_.Characteristics & 0x20)
+        base=pe.OPTIONAL_HEADER.ImageBase+section.VirtualAddress
+        contrib={};points=set()
+        for line in text.splitlines():
+            mm=re.match(r'\s*0001:([0-9a-fA-F]{8})\s+(.*)',line)
+            if not mm:continue
+            off=int(mm[1],16);words=mm[2].split()
+            if len(words)>1 and any(w.startswith('M=') for w in words):
+                owner=next(w[2:] for w in words if w.startswith('M='))
+                contrib.setdefault(owner.lower(),[]).append((base+off,base+off+int(words[0],16)))
+            elif len(words)==1:points.add(base+off)
+        rows={}
+        for row in base_map_entries(text,pe):
+            if row['segment']==1 and '.' in row['symbol']:
+                rows.setdefault(row['symbol'].split('.',1)[0].lower(),[]).append(row)
+        _CS.clear();_CS[key]=(contrib,sorted(points),rows)
+    contrib,points,rows=_CS[key]
+    cs=contrib.get(unit.lower(),[]);result={}
+    pat=r'[A-Za-z_][A-Za-z_0-9]*(?:\.[A-Za-z_][A-Za-z_0-9]*)*' if allow_methods else r'[A-Za-z_][A-Za-z_0-9]*'
+    for row in rows.get(unit.lower(),[]):
+        name=row['symbol'][len(unit)+1:]
+        if name.lower()==unit.lower() or not re.fullmatch(pat,name):continue
+        address=row['address'];owners=[(lo,hi) for lo,hi in cs if lo<=address<hi]
+        if len(owners)!=1 or address in result:raise _LinkFailure('ambiguous_compiled_body_ownership',name)
+        j=_bisect.bisect_right(points,address)
+        upper=min([owners[0][1]]+([points[j]] if j<len(points) and points[j]<owners[0][1] else []))
+        result[address]={'name':name,'va':address,'upper_bound':upper}
+    return result
 SRCP=Path(sys.argv[1]).resolve();gen=json.loads(SRCP.read_bytes())
 out=Path(tempfile.mkdtemp(prefix='g1-',dir=ROOT/'.local'));U='pascal-game-probe'
 NL='\n'
@@ -30,7 +66,8 @@ items=list(gen);dropped=[]
 # Result cache: a unit's probe result is a function of its text, companions, bindings and this
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
-_PV='probe-cache-v1:'+hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+# bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
+_PV='probe-cache-v2:typeinfo-cells'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
