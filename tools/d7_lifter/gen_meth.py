@@ -1029,7 +1029,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if i_ > 2:
             raise Fail('param index')
         e = params.get(i_)
-        if e is not None and getattr(e, 'valuestring', False):
+        if e is not None and getattr(e, 'varstring', False):
+            ps.append(f"var {'ABC'[i_]}: AnsiString")
+        elif e is not None and getattr(e, 'valuestring', False):
             ps.append(f"{'ABC'[i_]}: AnsiString")
         elif e is not None and getattr(e, 'string', False):
             ps.append(f"const {'ABC'[i_]}: AnsiString")
@@ -1054,6 +1056,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = typ_of(e) if e is not None and isobj(e) else ('Byte' if e is not None and getattr(e, 'byteparam', False) else 'Integer')
             if CMPFIX and e is not None and getattr(e, 'single', False) and t == 'Integer':
                 t = 'Single'
+            if e is not None and getattr(e, 'varstring', False):
+                ps.append(f'var S{j_}: AnsiString'); continue
             if e is not None and getattr(e, 'valuestring', False):
                 t = 'AnsiString'
             elif e is not None and getattr(e, 'string', False) and t == 'Integer':

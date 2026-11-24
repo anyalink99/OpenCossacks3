@@ -910,6 +910,10 @@ class Lifter(fpu.FPU):
                 t = N(ops)
                 if t in (0x405454, 0x405400):
                     a = regs.get('eax')
+                    if VARSTR and a is not None and a.k in ('param', 'sparam') and not a.used_as_obj:
+                        # the address of the target is a parameter: a var AnsiString parameter
+                        a.varstring = True; a.string = True
+                        a = E('addr', a)
                     if a is None or a.k != 'addr':
                         raise Fail('string target')
                     f = a.a[0]; f.string = True
@@ -1026,6 +1030,7 @@ RECCOPY = os.environ.get('RECCOPY', '0') == '1'
 ESPPUSH = os.environ.get('ESPPUSH', '1') == '1'
 # a pushed immediate whose bits are not a plausible Single (denormal or tiny) is an integer argument
 PUSHINT = os.environ.get('PUSHINT', '1') == '1'
+VARSTR = os.environ.get('VARSTR', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
