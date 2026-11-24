@@ -76,7 +76,7 @@ def discover(native, section, metadata, sections):
 def emit(runs, section, classes):
     names = {c["vmt"]: c["name"] for c in classes}
     lines = ["; PE IMAGE_REL_BASED_HIGHLOW for Delphi 32-bit virtual method pointer slots.",
-             "bits 32", "%macro vmt_slots 3", "  %assign slot %2", "  %rep %3",
+             "bits 32", "%macro opaque 3", '    incbin "../opaque.bin", %2, %3', "%endmacro", "%macro vmt_slots 3", "  %assign slot %2", "  %rep %3",
              "    dw (3 << 12) | ((%1 + slot * 4) & 0xfff)",
              "    %assign slot slot + 1", "  %endrep", "%endmacro"]
     cursor = section["raw_offset"]
@@ -84,11 +84,11 @@ def emit(runs, section, classes):
     for offset, table, slot, count in runs:
         require(cursor <= offset < end and count > 0 and offset + count*2 <= end, "Overlapping output spans")
         if cursor < offset:
-            lines.append(f'  incbin "../opaque.bin", {cursor}, {offset-cursor}')
+            lines.append(f"opaque {cursor-section['raw_offset']:#x}, {cursor:#x}, {offset-cursor:#x}")
         lines.append(f"  vmt_slots 0x{table:x}, {slot}, {count} ; {names[table]}")
         cursor = offset + count * 2
     if cursor < end:
-        lines.append(f'  incbin "../opaque.bin", {cursor}, {end-cursor}')
+        lines.append(f"opaque {cursor-section['raw_offset']:#x}, {cursor:#x}, {end-cursor:#x}")
     return ("\n".join(lines) + "\n").encode("ascii")
 
 
@@ -145,7 +145,7 @@ def main(install, discover_only):
         LAYOUT.write_bytes(encode(runs))
         PROOF.write_bytes(encode(report))
         if row not in manifest["chunks"]:
-            manifest["chunks"].append(row)
+            manifest["chunks"] = [r for r in manifest["chunks"] if r["source"] != ASM] + [row]
             manifest_file.write_bytes(encode(manifest))
             pack(REC)
     else:
