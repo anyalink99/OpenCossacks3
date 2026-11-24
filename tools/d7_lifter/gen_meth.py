@@ -25,6 +25,7 @@ CMPFIX = os.environ.get('CMPFIX', '1') == '1'
 # objectness belongs to an object path: if one use of a path (field chain, results of one call
 # target, a parameter) is an object, every use of it is (one declaration, one view)
 PATHOBJ = os.environ.get('PATHOBJ', '1') == '1'
+CLSMETH = os.environ.get('CLSMETH', '1') == '1'
 USIGBYTE = os.environ.get('USIGBYTE', '1') == '1'
 # a local holding a constructed object whose fields are used takes the object path's view (the
 # constructor's class has no fields); the constructor result is cast to it
@@ -579,6 +580,17 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             rest = list(args)
             if rest and rest[0].k == 'imm' and rest[0].a[0] == 1:
                 rest = rest[1:]
+            elif CLSMETH:
+                # a class method called on a class reference (no allocation flag): TX.M(...)
+                msig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(args)) + ')' if args else ''
+                mk = 'class function' if as_value else 'class procedure'
+                rt_ = rt if as_value else ''
+                if rt_ not in ('', ': Integer', ': Boolean', ': AnsiString'):
+                    raise Fail('class method result')
+                plain[f'type TM{t} = class(TObject) {mk} dep_{t}{msig}{rt_}; end; TM{t}C = class of TM{t};'] = 1
+                plain[f'var dep_{cl_}: TM{t}C;'] = 1
+                cmeth_impls[t] = (mk, msig, rt_)
+                return f'dep_{cl_}.dep_{t}' + ('(' + ', '.join(expr(a) for a in args) + ')' if args else '')
             else:
                 raise Fail('class call without alloc flag')
             csig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(rest)) + ')' if rest else ''
@@ -650,6 +662,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     boolkeys = set()
     isclasses = {}
     ctor_impls = {}
+    cmeth_impls = {}
     locs, srcs = {}, {}
     sparams = {}
 
@@ -1069,6 +1082,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     vs = [p for p in plain if p.startswith('var ')]
     for t_, csig in ctor_impls.items():
         impl[:0] = [f'constructor TD{t_}.dep_{t_}{csig};', 'begin end;']
+    for t_, (mk_, msig_, rt_) in cmeth_impls.items():
+        impl[:0] = [f'{mk_} TM{t_}.dep_{t_}{msig_}{rt_};', 'begin end;' if not rt_ else stubbody(f'function x{rt_};')]
     for p in pl:
         impl += [p, stubbody(p)]
     pl = [p for p in pl]

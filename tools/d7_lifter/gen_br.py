@@ -592,6 +592,10 @@ class Lifter(fpu.FPU):
                             raise Fail('undefined eax')
                         obj.used_as_obj = True
                         args = [regs.get(r) for r in ('edx', 'ecx') if r in loaded and r != r32 and regs.get(r) is not None]
+                        if VMTREG and r32 == 'ecx' and 'edx' not in loaded and regs.get('edx') is not None:
+                            # Delphi loads the VMT into edx unless edx holds an argument: a VMT in ecx
+                            # means the value already in edx (here one passed through) is the first argument
+                            args = [regs['edx']] + args
                         for a in [obj] + args:
                             self.consume(a)
                         self.calls.append(dict(kind='virtual', obj=obj, slot=N(mm[1]) if mm[1] else 0, args=args))
@@ -902,6 +906,7 @@ TRYEXC = __import__('os').environ.get('TRYEXC', '1') == '1'
 STRADDR = __import__('os').environ.get('STRADDR', '1') == '1'
 DOWNTO = __import__('os').environ.get('DOWNTO', '1') == '1'
 ORCOND = __import__('os').environ.get('ORCOND', '1') == '1'
+VMTREG = os.environ.get('VMTREG', '1') == '1'
 THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
 # a copy between callee-saved registers is a second local in the source (S := TFoo(Source))
