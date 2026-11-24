@@ -275,13 +275,12 @@ class Lifter(fpu.FPU):
 
     def espslot(self, off, width=4, check=True):
         """A frameless stack local at [esp + off] (only while no argument push is pending)."""
-        if check and getattr(self, 'saves', None):
-            raise Fail('esp slot under pushes')
-        if check and getattr(self, '_pushes', None):
-            # each pending argument push moved esp down by 4: [esp + off] is slot off - 4 * pushes
+        if check and (getattr(self, '_pushes', None) or getattr(self, 'saves', None)):
+            # each pending argument push or saved value (push X ... pop R) moved esp down by 4:
+            # [esp + off] is slot off - 4 * (pushes + saves)
             if not ESPPUSH:
                 raise Fail('esp slot under pushes')
-            off -= 4 * len(self._pushes)
+            off -= 4 * (len(getattr(self, '_pushes', None) or ()) + len(getattr(self, 'saves', None) or {}))
             if off < 0:
                 raise Fail('esp slot under pushes')
         if off % 4 or off >= self.esp_size:
