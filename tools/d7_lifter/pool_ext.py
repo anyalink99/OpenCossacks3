@@ -19,6 +19,9 @@ from accepted import accepted_vas, taken_ranges
 from pool import LIB
 
 
+HANDLERS = {0x404D1C, 0x404A68, 0x404B94}  # System.@HandleFinally, @HandleAnyException, @HandleOnException
+
+
 def extent(pe, md, va, limit, blocked):
     """(end, instructions) of the closed span from va, or None."""
     seen, todo, ins = set(), [va], {}
@@ -47,6 +50,11 @@ def extent(pe, md, va, limit, blocked):
                 t = int(op, 16)
                 if va <= t < va + limit:
                     a = t
+                    continue
+                if t in HANDLERS:
+                    # jmp @HandleFinally / @HandleAnyException: the runtime returns into the next
+                    # instruction of the handler tail (jmp back into the finally block)
+                    a = nxt
                     continue
                 break  # tail jump out of the span
             if m.startswith('j') or m in ('loop', 'jecxz'):
