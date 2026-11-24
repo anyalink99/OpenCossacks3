@@ -53,8 +53,8 @@
       "before": "b9d51f031568a7fae7ce5f9548e72666b554e5a4"
     },
     "tools/d7_lifter/README.md": {
-      "after": "7d959d81df3abee3e7b6ceeb3c68d4766199c8b7",
-      "before": "ac549cf64883d87082d88529ee700c65ab5f18a3"
+      "after": "6ad91439e301e0b82bebd0f5c85d4e40871e6817",
+      "before": "7d959d81df3abee3e7b6ceeb3c68d4766199c8b7"
     },
     "tools/d7_lifter/accepted.py": {
       "after": "7286ee286b469d74d3577bc3bea182f9941d420e",
@@ -77,52 +77,76 @@
       "before": null
     },
     "tools/d7_lifter/drive.py": {
-      "after": "bfc4330d5e7540cc9cd9655c1c787e880a8a2652",
-      "before": null
+      "after": "86126a85d1650b03e8c8f5021340af37c2f245ba",
+      "before": "bfc4330d5e7540cc9cd9655c1c787e880a8a2652"
     },
     "tools/d7_lifter/finalize.sh": {
-      "after": "bf15a1fd0859ba2574e07064087104f472a03fe5",
-      "before": "bc9bfb0fd3ac91d161864818d400d627b8f24f85"
+      "after": "7eb3606baf9c8259fbe902e68f17e541f9ef1075",
+      "before": "bf15a1fd0859ba2574e07064087104f472a03fe5"
     },
     "tools/d7_lifter/fpu.py": {
       "after": "90dea43a5060fef07f4863ae6d1654592f909710",
       "before": null
     },
     "tools/d7_lifter/gen_br.py": {
-      "after": "b89ff32594979be12453072440783923f7f6c7ea",
-      "before": null
+      "after": "8b2dc5c1358b37a7ce8e21932d43cc862be2f896",
+      "before": "b89ff32594979be12453072440783923f7f6c7ea"
     },
     "tools/d7_lifter/gen_ctor2.py": {
-      "after": "aef905f5048f40702e8fdc818d22e0cc04a8f793",
+      "after": "3190c951386e0ae22001364b0aa4224c28c1217e",
+      "before": "aef905f5048f40702e8fdc818d22e0cc04a8f793"
+    },
+    "tools/d7_lifter/gen_dtor.py": {
+      "after": "2750b7649393817752c9dd4664e3369ebfa41362",
+      "before": null
+    },
+    "tools/d7_lifter/gen_fin.py": {
+      "after": "ea9bd235a01e363eae68b113ab1447de95637045",
       "before": null
     },
     "tools/d7_lifter/gen_frame.py": {
       "after": "f34caa1e941863fc0075f0254786f5174c43c2bc",
       "before": null
     },
-    "tools/d7_lifter/gen_meth.py": {
-      "after": "391dd61d82088e32877d581297acc8b713c6e30d",
+    "tools/d7_lifter/gen_init.py": {
+      "after": "c9a2311c5daf5acdcedaa9ce105b34b4b395cc89",
       "before": null
     },
+    "tools/d7_lifter/gen_meth.py": {
+      "after": "2637944daec4423385cc64819209646f46e5d52d",
+      "before": "391dd61d82088e32877d581297acc8b713c6e30d"
+    },
     "tools/d7_lifter/gen_try.py": {
-      "after": "d1418338a9d51340c183af1fe14a670ac43aa415",
-      "before": null
+      "after": "b635d53e6b3fb4d7d43122ee2c0e41bdb4edb903",
+      "before": "d1418338a9d51340c183af1fe14a670ac43aa415"
     },
     "tools/d7_lifter/image.py": {
       "after": "3c151c75ab65e29a1ae705c79665f47a3bc6c042",
       "before": null
     },
+    "tools/d7_lifter/mismatch.py": {
+      "after": "7346e8a543b185ce3e0f61a6d8c1debc25c9fcb0",
+      "before": null
+    },
     "tools/d7_lifter/pack.py": {
-      "after": "e8f33881da8e3b63c116f959d4a89950134b7676",
-      "before": "6397d1f37488c6af1732bfd911f5324622e2addf"
+      "after": "6fa799b7b13eaa1209b95df6c7d84ff115b0891b",
+      "before": "e8f33881da8e3b63c116f959d4a89950134b7676"
+    },
+    "tools/d7_lifter/permute.py": {
+      "after": "fef01b422fd0ee541af5f2182c154d5a939b67a6",
+      "before": null
     },
     "tools/d7_lifter/pool.py": {
       "after": "5e6c4ec18ef423537fe247a4b8cb95b2138a8b12",
       "before": null
     },
-    "tools/d7_lifter/probe.py": {
-      "after": "c0f925b81df9083717b032e57aa3e1b6b0993e16",
+    "tools/d7_lifter/pool_ext.py": {
+      "after": "28e070284944aa2cea92090fc515a016d6c90a14",
       "before": null
+    },
+    "tools/d7_lifter/probe.py": {
+      "after": "1412570e0c52ab2fab5d5ac73ee2b26834bc46ab",
+      "before": "c0f925b81df9083717b032e57aa3e1b6b0993e16"
     },
     "tools/recovery_class_oracle.py": {
       "after": "22c85aac1077430b9775102aa684e2beb67ac13a",
