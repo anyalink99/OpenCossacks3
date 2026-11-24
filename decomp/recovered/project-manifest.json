@@ -1,9 +1,9 @@
 {
   "base": {
     "path": "project-manifest/base.json",
-    "sha256": "1fae45c035bc1641ddb23a37625e5a6d5dc6d014cff3aefccd4c0bcb3ae55152"
+    "sha256": "18cb6df16104a79cb33236b51b8402e0f386b01850df7ca019640b3e530c794c"
   },
-  "expanded_sha256": "db7da5b4a052f646c2e104e9208cd2ea0af1532a48f374f9a49ae944578f9115",
+  "expanded_sha256": "fcbc4b61a0ec6f8955d0f83601a060c33c38632d593d90a4bef8909f33ac68d0",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -4581,6 +4581,10 @@
     {
       "path": "project-manifest/layers/1142-pascal-stock-sysutils-av-object.json",
       "sha256": "f939c0b6be407e26e67d168fd76193963a64ac038529f2c819f2771125587686"
+    },
+    {
+      "path": "project-manifest/layers/1143-pascal-sysutils-locale-initializer.json",
+      "sha256": "9169269a116bf8fe8c66ba2a3d307a7999767096066cb3181fd5ce211c96da9f"
     }
   ]
 }

@@ -1,0 +1,266 @@
+{
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/combined-main-20261122/proof.json": "38b3e2e8385044b51daea9317c836e1603c57db447d4059bb370cb2256ac587c",
+    "decomp/experiments/delphi-library-resource-table-storage-20261124/resource_tables.py": "0ebe405237fc5d6cadabbe4c72cd0f63cb47e27658faa9764920ba0b506070c5",
+    "decomp/experiments/delphi-resource-array-initial-storage-20261124/verify.py": "f96236ab799be1c83c4d833e5e783786137b005ab4c5550d668bdcae2cc01359",
+    "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json": "7bab95c5c72a9ba67dddfae9de7d4093375f77a4f2dca00ec6e2b48179953be2",
+    "decomp/experiments/delphi-sysutils-pe-initial-state-20261124/cases.json": "0979a41711402a3ae16f867a42acccbfb98bcdbca17ab05b9be970a653c05059",
+    "decomp/experiments/delphi-sysutils-pe-initial-state-20261124/physical.py": "512d0701cf5d6cc8e67967b224d52819d559e8906b724dce163500eecbe88fbb",
+    "decomp/experiments/delphi-sysutils-pe-initial-state-20261124/verify.py": "acd68a0a93234277e86d59e96805ce93a99554ebb95a34f54ca5fb981f1a2064",
+    "decomp/experiments/fast-rtl-123/proof.json": "712657864698cdbd260a1f89fb48e0bea06e3f19188dda36935a908e44f90694",
+    "decomp/experiments/fast-sysutils-138/proof.json": "ea3a74938311ab941fd8d39f218e1f8cde77ee69b39c985b64cb9ba50747a331",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json": "c5ca19aeece1a790bfb1f5ccb4f593d20212f839ed5b9fac82acb529f1280029",
+    "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json": "b60e6a4d9b85943f0e0a90995bd15b388486154d416b1cff6ac61cadb61b0ef6",
+    "decomp/experiments/sysutils-locale-settings-20261120/proof.json": "7cec0eb736a8235c5983ad863e91e2e4a726bca8c568898721e59ad43edc4eaa",
+    "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/recovered/pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-fast-rtl-123/RTLProbe123.dpr": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243",
+    "decomp/recovered/pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/recovered/pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "decomp/recovered/pascal-library-sysutils-exit-callback-20261121/ExitCallbackProbe.dpr": "52790b043cf53b5ea1ecf6668ed7aae70916e7521b4f86d99b7614519cceca49",
+    "decomp/recovered/pascal-library-sysutils-exit-callback-20261121/SysUtils.pas": "a10968d6fc8f056a16dc4aa35356d093e99a22a02909793e57fdfa44d00f7274",
+    "decomp/reference/delphi7/Source/Rtl/Sys/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/fixed_image.py": "f76052d163856a1c51047ced7527e6b4899ef45ea1d58157b44842fe557d6fd1",
+    "tools/recovery_carriers.py": "cdbce664bd2e9c8bb00a95fb98e2aac5dfd487a7f622f63eaaf2a7c5f13a7eec",
+    "tools/recovery_opaque_audit.py": "6a368e656965fec64f825034745f6f541419e05af586d401cd716c95a5820c97"
+  },
+  "module": "delphi-sysutils-pe-initial-state-20261124",
+  "physical_bytes": 72,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "source": "pascal-fast-rtl-123/SysUtils.pas",
+  "substitution": {
+    "control_sha256": "e92ea5276632028889b199f5c954f02b6bc94b42f1da380182dd799803da43dc",
+    "inverted_bytes": 72,
+    "restored_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa"
+  },
+  "tables": [
+    {
+      "compiled_va": 4337876,
+      "compiled_values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "file_offset": 5183984,
+      "size": 20,
+      "source": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.Win32VersionInitialState",
+      "va": 9381872,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_proof": "decomp/experiments/fast-sysutils-138/proof.json",
+          "body_sha256": "e2e58511ec0e5ab106229caf205997ea53447c4536e77b551b3a57da1d7c81e4",
+          "compiled_operands": [
+            28,
+            52
+          ],
+          "native_operand": 28,
+          "retained_body": 4265444
+        },
+        {
+          "accepted_proof": "decomp/experiments/fast-sysutils-138/proof.json",
+          "body_sha256": "e2e58511ec0e5ab106229caf205997ea53447c4536e77b551b3a57da1d7c81e4",
+          "compiled_operands": [
+            37,
+            114
+          ],
+          "native_operand": 37,
+          "retained_body": 4265444
+        },
+        {
+          "accepted_proof": "decomp/experiments/fast-sysutils-138/proof.json",
+          "body_sha256": "e2e58511ec0e5ab106229caf205997ea53447c4536e77b551b3a57da1d7c81e4",
+          "compiled_operands": [
+            46
+          ],
+          "native_operand": 46,
+          "retained_body": 4265444
+        },
+        {
+          "accepted_proof": "decomp/experiments/fast-sysutils-138/proof.json",
+          "body_sha256": "e2e58511ec0e5ab106229caf205997ea53447c4536e77b551b3a57da1d7c81e4",
+          "compiled_operands": [
+            69,
+            80
+          ],
+          "native_operand": 69,
+          "retained_body": 4265444
+        },
+        {
+          "accepted_proof": "decomp/experiments/fast-sysutils-138/proof.json",
+          "body_sha256": "e2e58511ec0e5ab106229caf205997ea53447c4536e77b551b3a57da1d7c81e4",
+          "compiled_operands": [
+            85
+          ],
+          "native_operand": 85,
+          "retained_body": 4265444
+        }
+      ]
+    },
+    {
+      "compiled_va": 4337948,
+      "compiled_values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "file_offset": 5184056,
+      "size": 32,
+      "source": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.LeadBytes",
+      "va": 9381944,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_proof": "decomp/experiments/fast-rtl-123/proof.json",
+          "body_sha256": "5f02a54a4f3df20095d36ed27e0fd17c13b9cbaf17b6438321ec9321a4083d64",
+          "compiled_operands": [
+            61
+          ],
+          "native_operand": 61,
+          "retained_body": 4267676
+        }
+      ]
+    },
+    {
+      "compiled_va": 4337980,
+      "compiled_values": [
+        4222792
+      ],
+      "file_offset": 5184088,
+      "size": 4,
+      "source": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.HexDisplayPrefix",
+      "va": 9381976,
+      "values": [
+        4242092
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_proof": "decomp/experiments/delphi-sysutils-bootstrap-20261121/proof.json",
+          "body_sha256": "dcb4a87ff26b5f09d024b2149ae301edc0422d043bf5ac48e1f9fe5f9b7ea7bd",
+          "compiled_operands": [
+            56
+          ],
+          "native_operand": 56,
+          "retained_body": 4272396
+        }
+      ]
+    },
+    {
+      "compiled_va": 4227324,
+      "compiled_values": [
+        0
+      ],
+      "file_offset": 5184096,
+      "size": 4,
+      "source": "pascal-library-sysutils-exit-callback-20261121/SysUtils.pas",
+      "symbol": "SysUtils.ExitProcList",
+      "va": 9381984,
+      "values": [
+        0
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_proof": "decomp/experiments/library-sysutils-exit-callback-20261121/proof.json",
+          "body_sha256": "f8924a2ac47d263c1745dc3e318d5fe16119544e5e6be888ed4cef0a0cd963ce",
+          "compiled_operands": [
+            15,
+            36
+          ],
+          "native_operand": 15,
+          "retained_body": 4242612
+        }
+      ]
+    },
+    {
+      "compiled_va": 4337988,
+      "compiled_values": [
+        4226488,
+        4226500
+      ],
+      "file_offset": 5184100,
+      "size": 8,
+      "source": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.cSimpleBoolStrs",
+      "va": 9381988,
+      "values": [
+        4246508,
+        4246520
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_proof": "decomp/experiments/sysutils-bool-and-exception-display-20261120/proof.json",
+          "body_sha256": "884fdd83c532b2ecf536cfd51dc1cf819aff7048d3e77c18f6f8d259253b6bfb",
+          "compiled_operands": [
+            63
+          ],
+          "native_operand": 63,
+          "retained_body": 4246524
+        }
+      ]
+    },
+    {
+      "compiled_va": 4338452,
+      "compiled_values": [
+        542711489
+      ],
+      "file_offset": 5184564,
+      "size": 4,
+      "source": "pascal-fast-rtl-123/SysUtils.pas",
+      "symbol": "SysUtils.WesternGroups",
+      "va": 9382452,
+      "values": [
+        542711489
+      ],
+      "width": 4,
+      "witnesses": [
+        {
+          "accepted_proof": "decomp/experiments/sysutils-locale-settings-20261120/proof.json",
+          "body_sha256": "f1d6393e0facd2d3e06be6c05fcdb85307a466d2556d87ce0464ad6f0a9528c2",
+          "compiled_operands": [
+            13
+          ],
+          "native_operand": 13,
+          "retained_body": 4267772
+        }
+      ]
+    }
+  ]
+}

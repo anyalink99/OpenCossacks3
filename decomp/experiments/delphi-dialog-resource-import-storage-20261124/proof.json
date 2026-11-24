@@ -1,0 +1,5440 @@
+{
+  "baseline_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "functions": [],
+  "inputs": {
+    "decomp/experiments/combined-main-20261122/proof.json": "38b3e2e8385044b51daea9317c836e1603c57db447d4059bb370cb2256ac587c",
+    "decomp/experiments/delphi-dialog-resource-import-storage-20261124/cases.json": "52e26877b44ba1e9df0d49b1412aedcc92c37d224e7b7cb0bed38f85cc3669de",
+    "decomp/experiments/delphi-dialog-resource-import-storage-20261124/physical.py": "664654f2dc182af1d4cc341054286de4232913ea52ecd3daeb7324d8a4becdad",
+    "decomp/experiments/delphi-dialog-resource-import-storage-20261124/verify.py": "9ad55f1bd6f74e11f134220b6c5f51de22b622224c1338c755d20f43e57a0981",
+    "decomp/experiments/delphi-library-resource-table-storage-20261124/resource_tables.py": "0ebe405237fc5d6cadabbe4c72cd0f63cb47e27658faa9764920ba0b506070c5",
+    "decomp/experiments/delphi-unit-import-tables-20261121/imports_scope.py": "d773b1d6f870184e91f351199aaaec4abf277b1a9f1d810acf4858c802f1bbb2",
+    "decomp/experiments/delphi-unit-import-tables-20261121/proof.json": "f198c2a58d9799c5e108eff1bae85fac7f090dd4bdc8f833f9f923ce840cb6e6",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/library-dialog-tables-20261121/proof.json": "6ce312d13cc8cc1ace3cd2a0f351388f8fc8d452c3d877b3813162132ee813f6",
+    "decomp/recovered/asm/00_00431002.asm": "695f2eadf873ba8560a966d92dd74b80046559f2aa3c7f8a706d674198080db3",
+    "decomp/recovered/asm/00_00441002_library_resources.asm": "6b81a5b1b69dbc29862a4766b81a0982c3d157076a44ca72f291252c86b624f7",
+    "decomp/recovered/pascal-vcl-142/AppEvnts.pas": "83c6b240ecd459d5ab5a9d8b14f9acf1d06c6260bdc875d486df108a3233dc79",
+    "decomp/recovered/pascal-vcl-142/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-vcl-142/Buttons.pas": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da",
+    "decomp/recovered/pascal-vcl-142/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+    "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/recovered/pascal-vcl-142/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-vcl-142/ExtCtrls.pas": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707",
+    "decomp/recovered/pascal-vcl-142/ExtDlgs.pas": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20",
+    "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+    "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+    "decomp/recovered/pascal-vcl-142/MultiMon.pas": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545",
+    "decomp/recovered/pascal-vcl-142/OleServer.pas": "908b0615365d1f37534ac761a625287ad7b909be3120cfe7f05adf277f23a106",
+    "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+    "decomp/recovered/pascal-vcl-142/SyncObjs.pas": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153",
+    "decomp/recovered/pascal-vcl-142/Themes.pas": "784afb5b38b6008d9d06c1588a91a15617eb9a1c170a74cc19f1eef56ba15246",
+    "decomp/recovered/pascal-vcl-142/UxTheme.pas": "ab4120bddfd3155706e2f8f5cd95ee7705dce3e0a3c7960dfa7b80b30b5f8237",
+    "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa",
+    "decomp/recovered/pascal-vcl-window-graphics/VCLWindowGraphicsProbe.dpr": "2e607ce39fccf57c598797434d2fae162957f8b6212ce1518d5805648451c06e",
+    "decomp/reference/delphi7/Source/Vcl/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/d7_unit_lifecycle.py": "1e17773ad957505422bb676a34aec79000b1cc37bb55f693f3da5316feba7f36",
+    "decomp/toolchain/c3/fixed_image.py": "f76052d163856a1c51047ced7527e6b4899ef45ea1d58157b44842fe557d6fd1",
+    "tools/recovery_carriers.py": "cdbce664bd2e9c8bb00a95fb98e2aac5dfd487a7f622f63eaaf2a7c5f13a7eec",
+    "tools/recovery_opaque_audit.py": "6a368e656965fec64f825034745f6f541419e05af586d401cd716c95a5820c97"
+  },
+  "module": "delphi-dialog-resource-import-storage-20261124",
+  "physical_bytes": 184,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "previous_chunks": [
+    {
+      "baseline_sha256": "018fc93526f2e9eb291fbd74964803b60b6341de09427911a719534cc80b82f3",
+      "fallbacks": [
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4396507
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4397043
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398290
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398291
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398292
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398293
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 8,
+          "va": 4398493
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398596
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398597
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398598
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4398599
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399018
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399019
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399020
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399021
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399128
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399129
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399130
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4399131
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 8,
+          "va": 4400945
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4401594
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4401595
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4401596
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4401597
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4402086
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4402087
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 2,
+          "va": 4402316
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 2,
+          "va": 4402493
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 8,
+          "va": 4402700
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4403306
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4403307
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 3,
+          "va": 4403646
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4406760
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 3,
+          "va": 4410545
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4413125
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4413126
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4413127
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4413128
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4417771
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4420065
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4420346
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4422805
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4425075
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 2,
+          "va": 4425156
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4425181
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 2,
+          "va": 4425482
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4425564
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 2,
+          "va": 4426789
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4428375
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4428376
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4428377
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4428378
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431654
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 6,
+          "va": 4431657
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431665
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431669
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431698
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 6,
+          "va": 4431701
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431709
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431713
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431750
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431787
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 2,
+          "va": 4431792
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 2,
+          "va": 4431794
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431808
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431818
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431856
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431866
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431905
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431922
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431959
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4431973
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432001
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432020
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 6,
+          "va": 4432025
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432049
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432062
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432068
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432077
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432087
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432091
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432306
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432309
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432361
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432490
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432493
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432545
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432631
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432645
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432653
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432657
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432665
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 6,
+          "va": 4432674
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432685
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432709
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432713
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432716
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432726
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432729
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432734
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432747
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432750
+        },
+        {
+          "reason": "NASM rejects encoding: symbol `xword' not defined",
+          "size": 3,
+          "va": 4432755
+        },
+        {
+          "reason": "NASM selects another encoding; original bytes retained explicitly",
+          "size": 3,
+          "va": 4432904
+        }
+      ],
+      "file_offset": 197634,
+      "instructions": 14214,
+      "opaque_instruction_bytes": 258,
+      "reassembled_bytes": 38386,
+      "reassembled_instructions": 14110,
+      "size": 65536,
+      "source": "asm/00_00431002.asm",
+      "source_sha256": "695f2eadf873ba8560a966d92dd74b80046559f2aa3c7f8a706d674198080db3",
+      "source_string_proof": "library-ansi-storage-20261122",
+      "source_strings": [
+        {
+          "offset": 2550,
+          "size": 16,
+          "text": "Default",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 12974,
+          "size": 13,
+          "text": "Data",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 13998,
+          "size": 12,
+          "text": "wmf",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14010,
+          "size": 12,
+          "text": "emf",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14022,
+          "size": 12,
+          "text": "ico",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 14034,
+          "size": 12,
+          "text": "bmp",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15042,
+          "size": 10,
+          "text": "|",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15054,
+          "size": 10,
+          "text": ";",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15066,
+          "size": 27,
+          "text": "%s%s (*.%s)|*.%2:s",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15094,
+          "size": 15,
+          "text": "%s*.%s",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 15110,
+          "size": 24,
+          "text": "%s (%s)|%1:s|%s",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 17642,
+          "size": 13,
+          "text": "Data",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 19534,
+          "size": 13,
+          "text": ".wmf",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 21042,
+          "size": 14,
+          "text": "TBitmapCanvas",
+          "type": "ShortString"
+        },
+        {
+          "offset": 21063,
+          "size": 14,
+          "text": "TBitmapCanvas",
+          "type": "ShortString"
+        },
+        {
+          "offset": 21087,
+          "size": 9,
+          "text": "Graphics",
+          "type": "ShortString"
+        },
+        {
+          "offset": 38750,
+          "size": 20,
+          "text": "TComponentListNexus",
+          "type": "ShortString"
+        },
+        {
+          "offset": 38775,
+          "size": 20,
+          "text": "TComponentListNexus",
+          "type": "ShortString"
+        },
+        {
+          "offset": 38805,
+          "size": 8,
+          "text": "Contnrs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49932,
+          "size": 12,
+          "text": "TToolWindow",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49951,
+          "size": 12,
+          "text": "TToolWindow",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49973,
+          "size": 8,
+          "text": "ToolWin",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50344,
+          "size": 14,
+          "text": "TToolDockForm",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50363,
+          "size": 14,
+          "text": "TToolDockForm",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50387,
+          "size": 8,
+          "text": "ToolWin",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53046,
+          "size": 14,
+          "text": "TCommonDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53067,
+          "size": 14,
+          "text": "TCommonDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53091,
+          "size": 8,
+          "text": "Dialogs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53127,
+          "size": 6,
+          "text": "Ctl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53159,
+          "size": 12,
+          "text": "HelpContext",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53197,
+          "size": 8,
+          "text": "OnClose",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53231,
+          "size": 7,
+          "text": "OnShow",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54080,
+          "size": 12,
+          "text": "TOpenDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54099,
+          "size": 12,
+          "text": "TOpenDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54121,
+          "size": 8,
+          "text": "Dialogs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54157,
+          "size": 11,
+          "text": "DefaultExt",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54194,
+          "size": 9,
+          "text": "FileName",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54229,
+          "size": 7,
+          "text": "Filter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54262,
+          "size": 12,
+          "text": "FilterIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54300,
+          "size": 11,
+          "text": "InitialDir",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54337,
+          "size": 8,
+          "text": "Options",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54371,
+          "size": 10,
+          "text": "OptionsEx",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54407,
+          "size": 6,
+          "text": "Title",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54439,
+          "size": 11,
+          "text": "OnCanClose",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54476,
+          "size": 15,
+          "text": "OnFolderChange",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54517,
+          "size": 18,
+          "text": "OnSelectionChange",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54561,
+          "size": 13,
+          "text": "OnTypeChange",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54600,
+          "size": 14,
+          "text": "OnIncludeItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54774,
+          "size": 12,
+          "text": "TSaveDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54791,
+          "size": 12,
+          "text": "TSaveDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54813,
+          "size": 8,
+          "text": "Dialogs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55220,
+          "size": 12,
+          "text": "TFindDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55239,
+          "size": 12,
+          "text": "TFindDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55261,
+          "size": 8,
+          "text": "Dialogs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55297,
+          "size": 9,
+          "text": "FindText",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55332,
+          "size": 8,
+          "text": "Options",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55366,
+          "size": 7,
+          "text": "OnFind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55514,
+          "size": 15,
+          "text": "TReplaceDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55535,
+          "size": 15,
+          "text": "TReplaceDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55560,
+          "size": 8,
+          "text": "Dialogs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55596,
+          "size": 12,
+          "text": "ReplaceText",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55634,
+          "size": 10,
+          "text": "OnReplace",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57398,
+          "size": 22,
+          "text": "FileEditStyle",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 57490,
+          "size": 10,
+          "text": "\u0000",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 58526,
+          "size": 10,
+          "text": "\\",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 58986,
+          "size": 10,
+          "text": ":",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 59358,
+          "size": 18,
+          "text": "TRedirectorWindow",
+          "type": "ShortString"
+        },
+        {
+          "offset": 59383,
+          "size": 18,
+          "text": "TRedirectorWindow",
+          "type": "ShortString"
+        },
+        {
+          "offset": 59411,
+          "size": 8,
+          "text": "Dialogs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61410,
+          "size": 13,
+          "text": "TMessageForm",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61431,
+          "size": 13,
+          "text": "TMessageForm",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61454,
+          "size": 8,
+          "text": "Dialogs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62482,
+          "size": 11,
+          "text": "\r\n",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62498,
+          "size": 10,
+          "text": "&",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 62510,
+          "size": 29,
+          "text": "%s%s%s%s%s%s%s%s%s%s",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64118,
+          "size": 14,
+          "text": "Image",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 64134,
+          "size": 16,
+          "text": "Message",
+          "type": "AnsiString"
+        }
+      ],
+      "va": 4395010
+    },
+    {
+      "baseline_sha256": "f3d237dce9defb454c240556a70ba6eec29e6a45da367ba2b187164adf025420",
+      "fallbacks": [
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4475976
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4475977
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4475978
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4475979
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488371
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488372
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488373
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488374
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488759
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488760
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488761
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488762
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488850
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488851
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488852
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4488853
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490332
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490333
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490334
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490335
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490427
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490428
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490429
+        },
+        {
+          "reason": "NASM rejects encoding: invalid combination of opcode and operands",
+          "size": 1,
+          "va": 4490430
+        }
+      ],
+      "file_offset": 263170,
+      "instructions": 6334,
+      "opaque_instruction_bytes": 24,
+      "reassembled_bytes": 17841,
+      "reassembled_instructions": 6310,
+      "resource_import_table_proof": "delphi-library-resource-table-storage-20261124",
+      "size": 65536,
+      "source": "asm/00_00441002_library_resources.asm",
+      "source_sha256": "6b81a5b1b69dbc29862a4766b81a0982c3d157076a44ca72f291252c86b624f7",
+      "source_strings": [
+        {
+          "offset": 472,
+          "size": 7,
+          "text": "TImage",
+          "type": "ShortString"
+        },
+        {
+          "offset": 487,
+          "size": 7,
+          "text": "TImage",
+          "type": "ShortString"
+        },
+        {
+          "offset": 504,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 541,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 573,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 607,
+          "size": 9,
+          "text": "AutoSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 642,
+          "size": 7,
+          "text": "Center",
+          "type": "ShortString"
+        },
+        {
+          "offset": 675,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 713,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 750,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 785,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 820,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 854,
+          "size": 19,
+          "text": "IncrementalDisplay",
+          "type": "ShortString"
+        },
+        {
+          "offset": 899,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 940,
+          "size": 8,
+          "text": "Picture",
+          "type": "ShortString"
+        },
+        {
+          "offset": 974,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1010,
+          "size": 13,
+          "text": "Proportional",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1049,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1084,
+          "size": 8,
+          "text": "Stretch",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1118,
+          "size": 12,
+          "text": "Transparent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1156,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1190,
+          "size": 8,
+          "text": "OnClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1224,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1265,
+          "size": 11,
+          "text": "OnDblClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1302,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1339,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1376,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1412,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1448,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1486,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1524,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1560,
+          "size": 11,
+          "text": "OnProgress",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1597,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 1635,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2038,
+          "size": 7,
+          "text": "TBevel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2051,
+          "size": 7,
+          "text": "TBevel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2068,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2105,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2137,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2171,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2209,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2250,
+          "size": 6,
+          "text": "Shape",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2282,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2317,
+          "size": 6,
+          "text": "Style",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2349,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2490,
+          "size": 7,
+          "text": "TTimer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2503,
+          "size": 7,
+          "text": "TTimer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2520,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2557,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2591,
+          "size": 9,
+          "text": "Interval",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2626,
+          "size": 8,
+          "text": "OnTimer",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2958,
+          "size": 13,
+          "text": "TCustomPanel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 2979,
+          "size": 13,
+          "text": "TCustomPanel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3002,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3294,
+          "size": 7,
+          "text": "TPanel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3307,
+          "size": 7,
+          "text": "TPanel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3324,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3361,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3393,
+          "size": 10,
+          "text": "Alignment",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3429,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3463,
+          "size": 9,
+          "text": "AutoSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3498,
+          "size": 11,
+          "text": "BevelInner",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3535,
+          "size": 11,
+          "text": "BevelOuter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3572,
+          "size": 11,
+          "text": "BevelWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3609,
+          "size": 9,
+          "text": "BiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3644,
+          "size": 12,
+          "text": "BorderWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3682,
+          "size": 12,
+          "text": "BorderStyle",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3720,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3754,
+          "size": 6,
+          "text": "Color",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3786,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3824,
+          "size": 6,
+          "text": "Ctl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3856,
+          "size": 15,
+          "text": "UseDockManager",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3897,
+          "size": 9,
+          "text": "DockSite",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3932,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 3969,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4004,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4039,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4073,
+          "size": 12,
+          "text": "FullRepaint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4111,
+          "size": 5,
+          "text": "Font",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4142,
+          "size": 7,
+          "text": "Locked",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4175,
+          "size": 15,
+          "text": "ParentBiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4216,
+          "size": 17,
+          "text": "ParentBackground",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4259,
+          "size": 12,
+          "text": "ParentColor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4297,
+          "size": 12,
+          "text": "ParentCtl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4335,
+          "size": 11,
+          "text": "ParentFont",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4372,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4413,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4449,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4484,
+          "size": 9,
+          "text": "TabOrder",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4519,
+          "size": 8,
+          "text": "TabStop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4553,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4587,
+          "size": 12,
+          "text": "OnCanResize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4625,
+          "size": 8,
+          "text": "OnClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4659,
+          "size": 20,
+          "text": "OnConstrainedResize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4705,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4746,
+          "size": 11,
+          "text": "OnDockDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4783,
+          "size": 11,
+          "text": "OnDockOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4820,
+          "size": 11,
+          "text": "OnDblClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4857,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4894,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4931,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 4967,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5003,
+          "size": 8,
+          "text": "OnEnter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5037,
+          "size": 7,
+          "text": "OnExit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5070,
+          "size": 14,
+          "text": "OnGetSiteInfo",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5110,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5148,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5186,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5222,
+          "size": 9,
+          "text": "OnResize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5257,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5295,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5333,
+          "size": 9,
+          "text": "OnUnDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5794,
+          "size": 10,
+          "text": "TSplitter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5811,
+          "size": 10,
+          "text": "TSplitter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5831,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5868,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5900,
+          "size": 9,
+          "text": "AutoSnap",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5935,
+          "size": 8,
+          "text": "Beveled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 5969,
+          "size": 6,
+          "text": "Color",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6001,
+          "size": 7,
+          "text": "Cursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6034,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6072,
+          "size": 8,
+          "text": "MinSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6106,
+          "size": 12,
+          "text": "ParentColor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6144,
+          "size": 12,
+          "text": "ResizeStyle",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6182,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6216,
+          "size": 6,
+          "text": "Width",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6248,
+          "size": 12,
+          "text": "OnCanResize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6286,
+          "size": 8,
+          "text": "OnMoved",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6320,
+          "size": 8,
+          "text": "OnPaint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6562,
+          "size": 12,
+          "text": "TBoundLabel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6579,
+          "size": 12,
+          "text": "TBoundLabel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6601,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6638,
+          "size": 9,
+          "text": "BiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6673,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6707,
+          "size": 6,
+          "text": "Color",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6739,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6776,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6811,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6846,
+          "size": 5,
+          "text": "Font",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6877,
+          "size": 7,
+          "text": "Height",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6910,
+          "size": 5,
+          "text": "Left",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6941,
+          "size": 15,
+          "text": "ParentBiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 6982,
+          "size": 12,
+          "text": "ParentColor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7020,
+          "size": 11,
+          "text": "ParentFont",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7057,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7098,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7134,
+          "size": 14,
+          "text": "ShowAccelChar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7174,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7209,
+          "size": 4,
+          "text": "Top",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7239,
+          "size": 12,
+          "text": "Transparent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7277,
+          "size": 7,
+          "text": "Layout",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7310,
+          "size": 9,
+          "text": "WordWrap",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7345,
+          "size": 6,
+          "text": "Width",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7377,
+          "size": 8,
+          "text": "OnClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7411,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7452,
+          "size": 11,
+          "text": "OnDblClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7489,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7526,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7563,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7599,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7635,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7673,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7711,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7747,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 7785,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8202,
+          "size": 19,
+          "text": "TCustomLabeledEdit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8227,
+          "size": 19,
+          "text": "TCustomLabeledEdit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8256,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8578,
+          "size": 13,
+          "text": "TLabeledEdit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8599,
+          "size": 13,
+          "text": "TLabeledEdit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8622,
+          "size": 9,
+          "text": "ExtCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8659,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8693,
+          "size": 11,
+          "text": "AutoSelect",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8730,
+          "size": 9,
+          "text": "AutoSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8765,
+          "size": 11,
+          "text": "BevelEdges",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8802,
+          "size": 11,
+          "text": "BevelInner",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8839,
+          "size": 10,
+          "text": "BevelKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8875,
+          "size": 11,
+          "text": "BevelOuter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8912,
+          "size": 9,
+          "text": "BiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8947,
+          "size": 12,
+          "text": "BorderStyle",
+          "type": "ShortString"
+        },
+        {
+          "offset": 8985,
+          "size": 9,
+          "text": "CharCase",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9020,
+          "size": 6,
+          "text": "Color",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9052,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9090,
+          "size": 6,
+          "text": "Ctl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9122,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9159,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9194,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9229,
+          "size": 10,
+          "text": "EditLabel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9265,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9299,
+          "size": 5,
+          "text": "Font",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9330,
+          "size": 14,
+          "text": "HideSelection",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9370,
+          "size": 8,
+          "text": "ImeMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9404,
+          "size": 8,
+          "text": "ImeName",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9438,
+          "size": 14,
+          "text": "LabelPosition",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9478,
+          "size": 13,
+          "text": "LabelSpacing",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9517,
+          "size": 10,
+          "text": "MaxLength",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9553,
+          "size": 11,
+          "text": "OEMConvert",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9590,
+          "size": 15,
+          "text": "ParentBiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9631,
+          "size": 12,
+          "text": "ParentColor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9669,
+          "size": 12,
+          "text": "ParentCtl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9707,
+          "size": 11,
+          "text": "ParentFont",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9744,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9785,
+          "size": 13,
+          "text": "PasswordChar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9824,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9860,
+          "size": 9,
+          "text": "ReadOnly",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9895,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9930,
+          "size": 9,
+          "text": "TabOrder",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9965,
+          "size": 8,
+          "text": "TabStop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 9999,
+          "size": 5,
+          "text": "Text",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10030,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10064,
+          "size": 9,
+          "text": "OnChange",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10099,
+          "size": 8,
+          "text": "OnClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10133,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10174,
+          "size": 11,
+          "text": "OnDblClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10211,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10248,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10285,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10321,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10357,
+          "size": 8,
+          "text": "OnEnter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10391,
+          "size": 7,
+          "text": "OnExit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10424,
+          "size": 10,
+          "text": "OnKeyDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10460,
+          "size": 11,
+          "text": "OnKeyPress",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10497,
+          "size": 8,
+          "text": "OnKeyUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10531,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10569,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10607,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10643,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 10681,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 15114,
+          "size": 10,
+          "text": "W",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 18570,
+          "size": 17,
+          "text": "SubLabel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 20682,
+          "size": 11,
+          "text": "TClipboard",
+          "type": "ShortString"
+        },
+        {
+          "offset": 20699,
+          "size": 11,
+          "text": "TClipboard",
+          "type": "ShortString"
+        },
+        {
+          "offset": 20720,
+          "size": 8,
+          "text": "Clipbrd",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23468,
+          "size": 13,
+          "text": "TSpeedButton",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23487,
+          "size": 13,
+          "text": "TSpeedButton",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23510,
+          "size": 8,
+          "text": "Buttons",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23546,
+          "size": 7,
+          "text": "Action",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23579,
+          "size": 11,
+          "text": "AllowAllUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23616,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23650,
+          "size": 9,
+          "text": "BiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23685,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23723,
+          "size": 11,
+          "text": "GroupIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23760,
+          "size": 5,
+          "text": "Down",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23791,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23825,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23859,
+          "size": 5,
+          "text": "Flat",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23890,
+          "size": 5,
+          "text": "Font",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23921,
+          "size": 6,
+          "text": "Glyph",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23953,
+          "size": 7,
+          "text": "Layout",
+          "type": "ShortString"
+        },
+        {
+          "offset": 23986,
+          "size": 7,
+          "text": "Margin",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24019,
+          "size": 10,
+          "text": "NumGlyphs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24055,
+          "size": 11,
+          "text": "ParentFont",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24092,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24133,
+          "size": 15,
+          "text": "ParentBiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24174,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24210,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24245,
+          "size": 8,
+          "text": "Spacing",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24279,
+          "size": 12,
+          "text": "Transparent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24317,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24351,
+          "size": 8,
+          "text": "OnClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24385,
+          "size": 11,
+          "text": "OnDblClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24422,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24460,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24498,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24654,
+          "size": 11,
+          "text": "TGlyphList",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24671,
+          "size": 11,
+          "text": "TGlyphList",
+          "type": "ShortString"
+        },
+        {
+          "offset": 24692,
+          "size": 8,
+          "text": "Buttons",
+          "type": "ShortString"
+        },
+        {
+          "offset": 33028,
+          "size": 19,
+          "text": "TOpenPictureDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 33055,
+          "size": 19,
+          "text": "TOpenPictureDialog",
+          "type": "ShortString"
+        },
+        {
+          "offset": 33084,
+          "size": 8,
+          "text": "ExtDlgs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 33120,
+          "size": 7,
+          "text": "Filter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 33418,
+          "size": 18,
+          "text": "TSilentPaintPanel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 33443,
+          "size": 18,
+          "text": "TSilentPaintPanel",
+          "type": "ShortString"
+        },
+        {
+          "offset": 33471,
+          "size": 8,
+          "text": "ExtDlgs",
+          "type": "ShortString"
+        },
+        {
+          "offset": 35930,
+          "size": 20,
+          "text": "PreviewForm",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35950,
+          "size": 14,
+          "text": "Panel",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 35966,
+          "size": 14,
+          "text": "Image",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 37198,
+          "size": 10,
+          "text": "\\",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 37638,
+          "size": 10,
+          "text": "\\",
+          "type": "AnsiString"
+        },
+        {
+          "offset": 38936,
+          "size": 17,
+          "text": "TListControlItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 38959,
+          "size": 17,
+          "text": "TListControlItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 38986,
+          "size": 10,
+          "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39024,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39058,
+          "size": 11,
+          "text": "ImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39390,
+          "size": 18,
+          "text": "TListControlItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39415,
+          "size": 18,
+          "text": "TListControlItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39443,
+          "size": 10,
+          "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39481,
+          "size": 14,
+          "text": "CaseSensitive",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39521,
+          "size": 9,
+          "text": "SortType",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39556,
+          "size": 10,
+          "text": "OnCompare",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39894,
+          "size": 18,
+          "text": "TCustomListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39919,
+          "size": 18,
+          "text": "TCustomListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 39947,
+          "size": 10,
+          "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40274,
+          "size": 19,
+          "text": "TVirtualListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40299,
+          "size": 19,
+          "text": "TVirtualListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40328,
+          "size": 10,
+          "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40366,
+          "size": 7,
+          "text": "Active",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40399,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40433,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40467,
+          "size": 12,
+          "text": "HelpContext",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40505,
+          "size": 5,
+          "text": "Hint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40536,
+          "size": 7,
+          "text": "Images",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40569,
+          "size": 10,
+          "text": "ItemIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40605,
+          "size": 9,
+          "text": "ShortCut",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40640,
+          "size": 19,
+          "text": "SecondaryShortCuts",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40685,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40719,
+          "size": 10,
+          "text": "OnGetItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40755,
+          "size": 15,
+          "text": "OnGetItemCount",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40796,
+          "size": 15,
+          "text": "OnItemSelected",
+          "type": "ShortString"
+        },
+        {
+          "offset": 40837,
+          "size": 7,
+          "text": "OnHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41066,
+          "size": 17,
+          "text": "TStaticListItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41091,
+          "size": 17,
+          "text": "TStaticListItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41118,
+          "size": 10,
+          "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41306,
+          "size": 18,
+          "text": "TStaticListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41331,
+          "size": 18,
+          "text": "TStaticListAction",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41359,
+          "size": 10,
+          "text": "ListActns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41397,
+          "size": 7,
+          "text": "Active",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41430,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41464,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41498,
+          "size": 12,
+          "text": "HelpContext",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41536,
+          "size": 5,
+          "text": "Hint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41567,
+          "size": 7,
+          "text": "Images",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41600,
+          "size": 10,
+          "text": "ItemIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41636,
+          "size": 6,
+          "text": "Items",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41668,
+          "size": 9,
+          "text": "ShortCut",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41703,
+          "size": 19,
+          "text": "SecondaryShortCuts",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41748,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41782,
+          "size": 10,
+          "text": "OnGetItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41818,
+          "size": 15,
+          "text": "OnItemSelected",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41859,
+          "size": 7,
+          "text": "OnHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 41892,
+          "size": 9,
+          "text": "OnUpdate",
+          "type": "ShortString"
+        },
+        {
+          "offset": 46816,
+          "size": 18,
+          "text": "TCustomTabControl",
+          "type": "ShortString"
+        },
+        {
+          "offset": 46839,
+          "size": 18,
+          "text": "TCustomTabControl",
+          "type": "ShortString"
+        },
+        {
+          "offset": 46867,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47192,
+          "size": 10,
+          "text": "TTabSheet",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47207,
+          "size": 10,
+          "text": "TTabSheet",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47227,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47264,
+          "size": 12,
+          "text": "BorderWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47302,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47336,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47371,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47405,
+          "size": 5,
+          "text": "Font",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47436,
+          "size": 7,
+          "text": "Height",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47469,
+          "size": 12,
+          "text": "Highlighted",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47507,
+          "size": 11,
+          "text": "ImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47544,
+          "size": 5,
+          "text": "Left",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47575,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47613,
+          "size": 10,
+          "text": "PageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47649,
+          "size": 11,
+          "text": "ParentFont",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47686,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47727,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47763,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47798,
+          "size": 11,
+          "text": "TabVisible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47835,
+          "size": 4,
+          "text": "Top",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47865,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47899,
+          "size": 6,
+          "text": "Width",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47931,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 47972,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48009,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48046,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48082,
+          "size": 8,
+          "text": "OnEnter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48116,
+          "size": 7,
+          "text": "OnExit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48149,
+          "size": 7,
+          "text": "OnHide",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48182,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48220,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48258,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48294,
+          "size": 9,
+          "text": "OnResize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48329,
+          "size": 7,
+          "text": "OnShow",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48362,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48762,
+          "size": 13,
+          "text": "TPageControl",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48783,
+          "size": 13,
+          "text": "TPageControl",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48806,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48843,
+          "size": 11,
+          "text": "ActivePage",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48880,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48912,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48946,
+          "size": 9,
+          "text": "BiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 48981,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49019,
+          "size": 9,
+          "text": "DockSite",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49054,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49091,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49126,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49161,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49195,
+          "size": 5,
+          "text": "Font",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49226,
+          "size": 9,
+          "text": "HotTrack",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49261,
+          "size": 7,
+          "text": "Images",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49294,
+          "size": 10,
+          "text": "MultiLine",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49330,
+          "size": 10,
+          "text": "OwnerDraw",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49366,
+          "size": 15,
+          "text": "ParentBiDiMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49407,
+          "size": 11,
+          "text": "ParentFont",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49444,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49485,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49521,
+          "size": 12,
+          "text": "RaggedRight",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49559,
+          "size": 15,
+          "text": "ScrollOpposite",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49600,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49635,
+          "size": 6,
+          "text": "Style",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49667,
+          "size": 10,
+          "text": "TabHeight",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49703,
+          "size": 9,
+          "text": "TabIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49738,
+          "size": 9,
+          "text": "TabOrder",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49773,
+          "size": 12,
+          "text": "TabPosition",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49811,
+          "size": 8,
+          "text": "TabStop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49845,
+          "size": 9,
+          "text": "TabWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49880,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49914,
+          "size": 9,
+          "text": "OnChange",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49949,
+          "size": 11,
+          "text": "OnChanging",
+          "type": "ShortString"
+        },
+        {
+          "offset": 49986,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50027,
+          "size": 11,
+          "text": "OnDockDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50064,
+          "size": 11,
+          "text": "OnDockOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50101,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50138,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50175,
+          "size": 10,
+          "text": "OnDrawTab",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50211,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50247,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50283,
+          "size": 8,
+          "text": "OnEnter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50317,
+          "size": 7,
+          "text": "OnExit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50350,
+          "size": 16,
+          "text": "OnGetImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50392,
+          "size": 14,
+          "text": "OnGetSiteInfo",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50432,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50470,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50508,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50544,
+          "size": 9,
+          "text": "OnResize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50579,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50617,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 50655,
+          "size": 9,
+          "text": "OnUnDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51430,
+          "size": 10,
+          "text": "TTrackBar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51447,
+          "size": 10,
+          "text": "TTrackBar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51467,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51504,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51536,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51570,
+          "size": 12,
+          "text": "BorderWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51608,
+          "size": 6,
+          "text": "Ctl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51640,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51677,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51712,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51747,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51781,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51819,
+          "size": 9,
+          "text": "LineSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51854,
+          "size": 4,
+          "text": "Max",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51884,
+          "size": 4,
+          "text": "Min",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51914,
+          "size": 12,
+          "text": "Orientation",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51952,
+          "size": 12,
+          "text": "ParentCtl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 51990,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52031,
+          "size": 9,
+          "text": "PageSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52066,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52102,
+          "size": 10,
+          "text": "Frequency",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52138,
+          "size": 9,
+          "text": "Position",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52173,
+          "size": 14,
+          "text": "SliderVisible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52213,
+          "size": 7,
+          "text": "SelEnd",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52246,
+          "size": 9,
+          "text": "SelStart",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52281,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52316,
+          "size": 9,
+          "text": "TabOrder",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52351,
+          "size": 8,
+          "text": "TabStop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52385,
+          "size": 12,
+          "text": "ThumbLength",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52423,
+          "size": 10,
+          "text": "TickMarks",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52459,
+          "size": 10,
+          "text": "TickStyle",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52495,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52529,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52570,
+          "size": 9,
+          "text": "OnChange",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52605,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52642,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52679,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52715,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52751,
+          "size": 8,
+          "text": "OnEnter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52785,
+          "size": 7,
+          "text": "OnExit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52818,
+          "size": 10,
+          "text": "OnKeyDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52854,
+          "size": 11,
+          "text": "OnKeyPress",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52891,
+          "size": 8,
+          "text": "OnKeyUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52925,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 52963,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53330,
+          "size": 13,
+          "text": "TProgressBar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53351,
+          "size": 13,
+          "text": "TProgressBar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53374,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53411,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53443,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53477,
+          "size": 12,
+          "text": "BorderWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53515,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53552,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53587,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53622,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53656,
+          "size": 5,
+          "text": "Hint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53687,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53725,
+          "size": 4,
+          "text": "Min",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53755,
+          "size": 4,
+          "text": "Max",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53785,
+          "size": 12,
+          "text": "Orientation",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53823,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53864,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53900,
+          "size": 9,
+          "text": "Position",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53935,
+          "size": 7,
+          "text": "Smooth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53968,
+          "size": 5,
+          "text": "Step",
+          "type": "ShortString"
+        },
+        {
+          "offset": 53999,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54034,
+          "size": 9,
+          "text": "TabOrder",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54069,
+          "size": 8,
+          "text": "TabStop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54103,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54137,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54178,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54215,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54252,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54288,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54324,
+          "size": 8,
+          "text": "OnEnter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54358,
+          "size": 7,
+          "text": "OnExit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54391,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54429,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54467,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54503,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54541,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54840,
+          "size": 12,
+          "text": "TListColumn",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54859,
+          "size": 12,
+          "text": "TListColumn",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54881,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54918,
+          "size": 10,
+          "text": "Alignment",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54954,
+          "size": 9,
+          "text": "AutoSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 54989,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55023,
+          "size": 11,
+          "text": "ImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55060,
+          "size": 9,
+          "text": "MaxWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55095,
+          "size": 9,
+          "text": "MinWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55130,
+          "size": 4,
+          "text": "Tag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55160,
+          "size": 6,
+          "text": "Width",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55290,
+          "size": 13,
+          "text": "TListColumns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55311,
+          "size": 13,
+          "text": "TListColumns",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55334,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55452,
+          "size": 10,
+          "text": "TListItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55467,
+          "size": 10,
+          "text": "TListItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55487,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55586,
+          "size": 11,
+          "text": "TListItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55603,
+          "size": 11,
+          "text": "TListItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55624,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55764,
+          "size": 10,
+          "text": "TWorkArea",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55779,
+          "size": 10,
+          "text": "TWorkArea",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55799,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55926,
+          "size": 11,
+          "text": "TWorkAreas",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55943,
+          "size": 11,
+          "text": "TWorkAreas",
+          "type": "ShortString"
+        },
+        {
+          "offset": 55964,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56126,
+          "size": 13,
+          "text": "TIconOptions",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56147,
+          "size": 13,
+          "text": "TIconOptions",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56170,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56207,
+          "size": 12,
+          "text": "Arrangement",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56245,
+          "size": 12,
+          "text": "AutoArrange",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56283,
+          "size": 9,
+          "text": "WrapText",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56840,
+          "size": 16,
+          "text": "TCustomListView",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56863,
+          "size": 16,
+          "text": "TCustomListView",
+          "type": "ShortString"
+        },
+        {
+          "offset": 56889,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57784,
+          "size": 12,
+          "text": "TToolButton",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57803,
+          "size": 12,
+          "text": "TToolButton",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57825,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57862,
+          "size": 7,
+          "text": "Action",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57895,
+          "size": 11,
+          "text": "AllowAllUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57932,
+          "size": 9,
+          "text": "AutoSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 57967,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58001,
+          "size": 5,
+          "text": "Down",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58032,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58069,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58104,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58139,
+          "size": 13,
+          "text": "DropdownMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58178,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58212,
+          "size": 8,
+          "text": "Grouped",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58246,
+          "size": 7,
+          "text": "Height",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58279,
+          "size": 11,
+          "text": "ImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58316,
+          "size": 14,
+          "text": "Indeterminate",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58356,
+          "size": 7,
+          "text": "Marked",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58389,
+          "size": 9,
+          "text": "MenuItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58424,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58465,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58501,
+          "size": 5,
+          "text": "Wrap",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58532,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58567,
+          "size": 6,
+          "text": "Style",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58599,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58633,
+          "size": 6,
+          "text": "Width",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58665,
+          "size": 8,
+          "text": "OnClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58699,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58740,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58777,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58814,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58850,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58886,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58924,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58962,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 58998,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 59036,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60502,
+          "size": 9,
+          "text": "TToolBar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60519,
+          "size": 9,
+          "text": "TToolBar",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60538,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60575,
+          "size": 6,
+          "text": "Align",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60607,
+          "size": 8,
+          "text": "Anchors",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60641,
+          "size": 9,
+          "text": "AutoSize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60676,
+          "size": 12,
+          "text": "BorderWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60714,
+          "size": 13,
+          "text": "ButtonHeight",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60753,
+          "size": 12,
+          "text": "ButtonWidth",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60791,
+          "size": 8,
+          "text": "Caption",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60825,
+          "size": 6,
+          "text": "Color",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60857,
+          "size": 12,
+          "text": "Constraints",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60895,
+          "size": 6,
+          "text": "Ctl3D",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60927,
+          "size": 13,
+          "text": "Customizable",
+          "type": "ShortString"
+        },
+        {
+          "offset": 60966,
+          "size": 15,
+          "text": "DisabledImages",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61007,
+          "size": 9,
+          "text": "DockSite",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61042,
+          "size": 11,
+          "text": "DragCursor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61079,
+          "size": 9,
+          "text": "DragKind",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61114,
+          "size": 9,
+          "text": "DragMode",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61149,
+          "size": 12,
+          "text": "EdgeBorders",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61187,
+          "size": 10,
+          "text": "EdgeInner",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61223,
+          "size": 10,
+          "text": "EdgeOuter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61259,
+          "size": 8,
+          "text": "Enabled",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61293,
+          "size": 5,
+          "text": "Flat",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61324,
+          "size": 5,
+          "text": "Font",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61355,
+          "size": 7,
+          "text": "Height",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61388,
+          "size": 19,
+          "text": "HideClippedButtons",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61433,
+          "size": 10,
+          "text": "HotImages",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61469,
+          "size": 7,
+          "text": "Images",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61502,
+          "size": 7,
+          "text": "Indent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61535,
+          "size": 5,
+          "text": "List",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61566,
+          "size": 5,
+          "text": "Menu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61597,
+          "size": 12,
+          "text": "ParentColor",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61635,
+          "size": 11,
+          "text": "ParentFont",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61672,
+          "size": 15,
+          "text": "ParentShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61713,
+          "size": 10,
+          "text": "PopupMenu",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61749,
+          "size": 13,
+          "text": "ShowCaptions",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61788,
+          "size": 9,
+          "text": "ShowHint",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61823,
+          "size": 9,
+          "text": "TabOrder",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61858,
+          "size": 8,
+          "text": "TabStop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61892,
+          "size": 12,
+          "text": "Transparent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61930,
+          "size": 8,
+          "text": "Visible",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61964,
+          "size": 9,
+          "text": "Wrapable",
+          "type": "ShortString"
+        },
+        {
+          "offset": 61999,
+          "size": 21,
+          "text": "OnAdvancedCustomDraw",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62046,
+          "size": 27,
+          "text": "OnAdvancedCustomDrawButton",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62099,
+          "size": 8,
+          "text": "OnClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62133,
+          "size": 15,
+          "text": "OnContextPopup",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62174,
+          "size": 13,
+          "text": "OnCustomDraw",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62213,
+          "size": 19,
+          "text": "OnCustomDrawButton",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62258,
+          "size": 17,
+          "text": "OnCustomizeAdded",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62301,
+          "size": 21,
+          "text": "OnCustomizeCanInsert",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62348,
+          "size": 21,
+          "text": "OnCustomizeCanDelete",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62395,
+          "size": 13,
+          "text": "OnCustomized",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62434,
+          "size": 18,
+          "text": "OnCustomizeDelete",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62478,
+          "size": 14,
+          "text": "OnCustomizing",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62518,
+          "size": 21,
+          "text": "OnCustomizeNewButton",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62565,
+          "size": 17,
+          "text": "OnCustomizeReset",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62608,
+          "size": 11,
+          "text": "OnDblClick",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62645,
+          "size": 11,
+          "text": "OnDockDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62682,
+          "size": 11,
+          "text": "OnDockOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62719,
+          "size": 11,
+          "text": "OnDragDrop",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62756,
+          "size": 11,
+          "text": "OnDragOver",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62793,
+          "size": 10,
+          "text": "OnEndDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62829,
+          "size": 10,
+          "text": "OnEndDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62865,
+          "size": 8,
+          "text": "OnEnter",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62899,
+          "size": 7,
+          "text": "OnExit",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62932,
+          "size": 14,
+          "text": "OnGetSiteInfo",
+          "type": "ShortString"
+        },
+        {
+          "offset": 62972,
+          "size": 12,
+          "text": "OnMouseDown",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63010,
+          "size": 12,
+          "text": "OnMouseMove",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63048,
+          "size": 10,
+          "text": "OnMouseUp",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63084,
+          "size": 9,
+          "text": "OnResize",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63119,
+          "size": 12,
+          "text": "OnStartDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63157,
+          "size": 12,
+          "text": "OnStartDrag",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63195,
+          "size": 9,
+          "text": "OnUnDock",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63334,
+          "size": 13,
+          "text": "TComboExItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63355,
+          "size": 13,
+          "text": "TComboExItem",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63378,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63415,
+          "size": 7,
+          "text": "Indent",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63448,
+          "size": 18,
+          "text": "OverlayImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63492,
+          "size": 19,
+          "text": "SelectedImageIndex",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63638,
+          "size": 14,
+          "text": "TComboExItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63659,
+          "size": 14,
+          "text": "TComboExItems",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63683,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63906,
+          "size": 19,
+          "text": "TComboBoxExStrings",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63931,
+          "size": 19,
+          "text": "TComboBoxExStrings",
+          "type": "ShortString"
+        },
+        {
+          "offset": 63960,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 64384,
+          "size": 18,
+          "text": "TCustomComboBoxEx",
+          "type": "ShortString"
+        },
+        {
+          "offset": 64407,
+          "size": 18,
+          "text": "TCustomComboBoxEx",
+          "type": "ShortString"
+        },
+        {
+          "offset": 64435,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        },
+        {
+          "offset": 65138,
+          "size": 12,
+          "text": "TTabStrings",
+          "type": "ShortString"
+        },
+        {
+          "offset": 65155,
+          "size": 12,
+          "text": "TTabStrings",
+          "type": "ShortString"
+        },
+        {
+          "offset": 65177,
+          "size": 9,
+          "text": "ComCtrls",
+          "type": "ShortString"
+        }
+      ],
+      "va": 4460546
+    }
+  ],
+  "substitution": {
+    "control_sha256": "a28580000562c7456a88383536c9a7a12ff3ff1366294a54db60033e3816144a",
+    "inverted_bytes": 184,
+    "restored_sha256": "7aa66206d39ec60389d1d390136bdd98954cd2a8d52d81573223badc94a3c13f"
+  },
+  "table": {
+    "arrays": {
+      "ButtonCaptions": {
+        "compiled_base": 5003648,
+        "native_base": 9385540,
+        "resources": [
+          "SMsgDlgYes",
+          "SMsgDlgNo",
+          "SMsgDlgOK",
+          "SMsgDlgCancel",
+          "SMsgDlgAbort",
+          "SMsgDlgRetry",
+          "SMsgDlgIgnore",
+          "SMsgDlgAll",
+          "SMsgDlgNoToAll",
+          "SMsgDlgYesToAll",
+          "SMsgDlgHelp"
+        ],
+        "values": [
+          {
+            "0": "&Yes"
+          },
+          {
+            "0": "&No"
+          },
+          {
+            "0": "OK"
+          },
+          {
+            "0": "Cancel"
+          },
+          {
+            "0": "&Abort"
+          },
+          {
+            "0": "&Retry"
+          },
+          {
+            "0": "&Ignore"
+          },
+          {
+            "0": "&All"
+          },
+          {
+            "0": "N&o to All"
+          },
+          {
+            "0": "Yes to &All"
+          },
+          {
+            "0": "&Help"
+          }
+        ]
+      },
+      "Captions": {
+        "compiled_base": 5003564,
+        "native_base": 9385456,
+        "resources": [
+          "SMsgDlgWarning",
+          "SMsgDlgError",
+          "SMsgDlgInformation",
+          "SMsgDlgConfirm",
+          null
+        ],
+        "values": [
+          {
+            "0": "Warning"
+          },
+          {
+            "0": "Error"
+          },
+          {
+            "0": "Information"
+          },
+          {
+            "0": "Confirm"
+          },
+          null
+        ]
+      }
+    },
+    "compiled_table": 4419708,
+    "descriptor_delta": 51680,
+    "import_delta": null,
+    "initializer": {
+      "compiled_sha256": "0eace1a8d32c41ce022271f451a6cb975aca78344d2914dfe8e1475d110fe7f1",
+      "instructions": 13,
+      "native_sha256": "ce6920033cb16721e291136ad7b59f0502134479681e9086f189d3bf3ffd9573",
+      "patches": 12,
+      "size": 61,
+      "va": 4460720
+    },
+    "loader": {
+      "compiled": 4210188,
+      "native": 4215052,
+      "sha256": "be3ae11717de826234f2ed57f552213374d4922546bedb16dca465c16cb9b8f7"
+    },
+    "records": [
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337464,
+        "compiled_import": 5006716,
+        "index": 10,
+        "native_descriptor": 4389144,
+        "native_import": 9419516
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337512,
+        "compiled_import": 5007404,
+        "index": 9,
+        "native_descriptor": 4389192,
+        "native_import": 9422204
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337504,
+        "compiled_import": 5006648,
+        "index": 8,
+        "native_descriptor": 4389184,
+        "native_import": 9419340
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337496,
+        "compiled_import": 5007764,
+        "index": 7,
+        "native_descriptor": 4389176,
+        "native_import": 9423580
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337488,
+        "compiled_import": 5007436,
+        "index": 6,
+        "native_descriptor": 4389168,
+        "native_import": 9422308
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337480,
+        "compiled_import": 5007308,
+        "index": 5,
+        "native_descriptor": 4389160,
+        "native_import": 9421760
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337472,
+        "compiled_import": 5007608,
+        "index": 4,
+        "native_descriptor": 4389152,
+        "native_import": 9422984
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337456,
+        "compiled_import": 5007112,
+        "index": 3,
+        "native_descriptor": 4389136,
+        "native_import": 9420976
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337448,
+        "compiled_import": 5007340,
+        "index": 2,
+        "native_descriptor": 4389128,
+        "native_import": 9421928
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337440,
+        "compiled_import": 5007148,
+        "index": 1,
+        "native_descriptor": 4389120,
+        "native_import": 9421128
+      },
+      {
+        "addend": 0,
+        "array": "ButtonCaptions",
+        "compiled_descriptor": 4337432,
+        "compiled_import": 5007908,
+        "index": 0,
+        "native_descriptor": 4389112,
+        "native_import": 9424136
+      },
+      {
+        "addend": 0,
+        "array": "Captions",
+        "compiled_descriptor": 4337424,
+        "compiled_import": 5006816,
+        "index": 3,
+        "native_descriptor": 4389104,
+        "native_import": 9419916
+      },
+      {
+        "addend": 0,
+        "array": "Captions",
+        "compiled_descriptor": 4337416,
+        "compiled_import": 5007720,
+        "index": 2,
+        "native_descriptor": 4389096,
+        "native_import": 9423480
+      },
+      {
+        "addend": 0,
+        "array": "Captions",
+        "compiled_descriptor": 4337408,
+        "compiled_import": 5007808,
+        "index": 1,
+        "native_descriptor": 4389088,
+        "native_import": 9423716
+      },
+      {
+        "addend": 0,
+        "array": "Captions",
+        "compiled_descriptor": 4337400,
+        "compiled_import": 5007224,
+        "index": 0,
+        "native_descriptor": 4389080,
+        "native_import": 9421428
+      }
+    ],
+    "sha256": "ceec01a35ea554785629f71a826ffd3c62d1a8014c792b41e5da0b407515dcb3",
+    "size": 184,
+    "source": "pascal-vcl-142/Dialogs.pas",
+    "va": 4460444
+  }
+}

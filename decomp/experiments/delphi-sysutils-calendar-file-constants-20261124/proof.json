@@ -1,0 +1,133 @@
+{
+  "functions": [],
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/experiments/combined-main-20261122/proof.json": "38b3e2e8385044b51daea9317c836e1603c57db447d4059bb370cb2256ac587c",
+    "decomp/experiments/delphi-library-resource-table-storage-20261124/resource_tables.py": "0ebe405237fc5d6cadabbe4c72cd0f63cb47e27658faa9764920ba0b506070c5",
+    "decomp/experiments/delphi-resource-array-initial-storage-20261124/verify.py": "f96236ab799be1c83c4d833e5e783786137b005ab4c5550d668bdcae2cc01359",
+    "decomp/experiments/delphi-sysutils-calendar-file-constants-20261124/cases.json": "0fdab971e32a0446c2a99e9a586d6a63073d0018adda3a6d1301c8124572706f",
+    "decomp/experiments/delphi-sysutils-calendar-file-constants-20261124/physical.py": "0c9d329f3f0a5921b969a96b8d6fcfd4050c02b2a3098e9c4d0e82c6abdb73a7",
+    "decomp/experiments/delphi-sysutils-calendar-file-constants-20261124/verify.py": "677097d4737de80ab06020c58d74bd2bfef142c3f71d8fdb7f3e2b57a4101b72",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/rtl-date-tables-20261121/proof.json": "6efb8996ccd17cfc49ff2b4c46f7d585c7cda19fe8ccbcf4b9581ed130614f50",
+    "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json": "c644cafeaa22a30eec653c4b3454130eac42b1ea1bfa56d93b286bda6bdd6d1e",
+    "decomp/recovered/pascal-fast-rtl-123/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-fast-rtl-123/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-fast-rtl-123/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/recovered/pascal-fast-rtl-123/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-fast-rtl-123/RTLProbe123.dpr": "9e5cf06dce7e8efd434108d7f575602689cac6463d8fb0d2a923093f762cb243",
+    "decomp/recovered/pascal-fast-rtl-123/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/recovered/pascal-fast-rtl-123/TypInfo.pas": "2c023ebb33cf4802eadef7f950dce2c14724ba19f2371ef0c90a310c1fff75c4",
+    "decomp/reference/delphi7/Source/Rtl/Sys/SysUtils.pas": "a9d2ae6a5df749a44b4fb25caed779f200ce47640666aecd63d48eaae8b33660",
+    "decomp/reference/delphi7/Source/Rtl/Win/Windows.pas": "3c6326eff42b8e131347769f9b36f9300241e9fef3fbb7b55eb9e3bfdb6c7e6e",
+    "decomp/toolchain/c3/address_link.py": "b403f64cc13eb3e5304a6797694cb50235a7c20ad7f0bcaa6f64cb9d5fdced65",
+    "decomp/toolchain/c3/fixed_image.py": "f76052d163856a1c51047ced7527e6b4899ef45ea1d58157b44842fe557d6fd1",
+    "tools/recovery_carriers.py": "cdbce664bd2e9c8bb00a95fb98e2aac5dfd487a7f622f63eaaf2a7c5f13a7eec",
+    "tools/recovery_opaque_audit.py": "6a368e656965fec64f825034745f6f541419e05af586d401cd716c95a5820c97"
+  },
+  "module": "delphi-sysutils-calendar-file-constants-20261124",
+  "physical_bytes": 84,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "source": "pascal-fast-rtl-123/SysUtils.pas",
+  "substitution": {
+    "control_sha256": "30d202983c2841f40f6a6a6318096fd2fde00f882f2758bdf59c412a6af0fcaf",
+    "inverted_bytes": 84,
+    "restored_sha256": "9d35ba263c856841504f3e344f0c0858d70626c8786f23de36de341da8e9f1fa"
+  },
+  "tables": [
+    {
+      "compiled_operand": 39,
+      "compiled_va": 4337900,
+      "consumer": 4255016,
+      "consumer_hash": "5d36f168d3c33a4140e0a9c2f46383a52ce0bfa8dae6e497845084d78865db8a",
+      "file_offset": 5184008,
+      "operand": 35,
+      "size": 48,
+      "symbol": "SysUtils.MonthDays",
+      "va": 9381896,
+      "values": [
+        31,
+        28,
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        29,
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31
+      ],
+      "width": 2
+    },
+    {
+      "compiled_operand": 65,
+      "compiled_va": 4337996,
+      "consumer": 4246828,
+      "consumer_hash": "018a1b53413d6197528126c1230e273fa132e679a7458ca29169fbf24e888102",
+      "file_offset": 5184108,
+      "operand": 65,
+      "size": 12,
+      "symbol": "SysUtils.AccessMode",
+      "va": 9381996,
+      "values": [
+        2147483648,
+        1073741824,
+        3221225472
+      ],
+      "width": 4
+    },
+    {
+      "compiled_operand": 57,
+      "compiled_va": 4338008,
+      "consumer": 4246828,
+      "consumer_hash": "018a1b53413d6197528126c1230e273fa132e679a7458ca29169fbf24e888102",
+      "file_offset": 5184120,
+      "operand": 57,
+      "size": 20,
+      "symbol": "SysUtils.ShareMode",
+      "va": 9382008,
+      "values": [
+        0,
+        0,
+        1,
+        2,
+        3
+      ],
+      "width": 4
+    },
+    {
+      "compiled_operand": 39,
+      "compiled_va": 4338064,
+      "consumer": 4255952,
+      "consumer_hash": "4401e73198a4a56f5729052a77e0e80c241b3aa829332052813378ed44045118",
+      "file_offset": 5184176,
+      "operand": 39,
+      "size": 4,
+      "symbol": "SysUtils.Format",
+      "va": 9382064,
+      "values": [
+        37,
+        46,
+        42,
+        100
+      ],
+      "width": 1
+    }
+  ]
+}
