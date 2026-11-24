@@ -368,6 +368,24 @@ shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed rout
   routines fail elsewhere); type-info cells in general (dynamic arrays, string arrays already
   bound since round 41, a few records).
 
+**Rounds 62–63** (2026-11-24, evening; 13 bodies, 3.8 KB):
+- `NOPAD`: a framed method declares padding register parameters only before stack parameters. An
+  unused `B: Integer` occupies `ecx`, so the compiler clears string locals with `push 0` instead
+  of `xor ecx, ecx; push ecx` and assigns callee-saved registers differently (+15 in one sweep).
+- `FORINL`: `for I := Obj.Count - 1 downto 0` has no bound local when the bound register becomes
+  the index (+1).
+- `TRYFIN`/`TRYFIN2`: an inner try/finally inside a block, and the outer finally of nested tries
+  chosen by the handler stub the outer try registered (try lifts +8, 4 proved).
+- `CELLREC`/`RECGLOB`: fields of an imported record variable read through one load of its cell
+  (`mov edx, [cell]; mov ecx, [edx + 4]`) are `dep_V.F4` of a record view aliased (`absolute`)
+  over the companion unit's variable. Before, the fold misread `[edx + 4]` as a field of the
+  parameter that had been in `edx`. 132 pool routines contain the shape; 14 now lift, none prove
+  yet (frame layout, record copies).
+- Measured and left: 218 import thunks (`jmp [IAT]`, library DLL imports, 1.3 KB); framed
+  constructors (131, 36 KB) and constructors with a try (26) remain the recorded dead end; 7
+  out-of-index try rows (one 166-byte template) whose thunk layout the shared bound helper does
+  not accept.
+
 **Process notes.**
 - Never edit a file a frozen round pins (README, `build.py`, sources): the publication checkpoint
   refuses with `Proof pin mismatch` after its setup. Corrections go into a later README.
