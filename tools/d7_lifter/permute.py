@@ -93,6 +93,7 @@ def inline_variants(g, cap):
 
 
 WITH_VAR = re.compile(r'(?<![A-Za-z_0-9.])([AB]|S[0-9]+|L[0-9A-F]+|T[0-9]+)\.')
+WITH_MIN = int(os.environ.get('WITH_MIN', '2'))
 SELF_FIELD = re.compile(r'(?<![A-Za-z_0-9.])(F[0-9A-F]+)(?![A-Za-z_0-9])')
 
 
@@ -131,7 +132,7 @@ def with_variants(g, cap):
             while j < len(lines) and simple.fullmatch(lines[j]) and v in set(WITH_VAR.findall(lines[j])):
                 j += 1
             run = lines[i:j]
-            if not run or sum(len(re.findall(r'(?<![A-Za-z_0-9.])' + v + r'\.', l)) for l in run) < 2:
+            if not run or sum(len(re.findall(r'(?<![A-Za-z_0-9.])' + v + r'\.', l)) for l in run) < WITH_MIN:
                 continue
             # the with-object is a typecast of V (with TX(Source) do): an expression the compiler
             # evaluates into a register of its own, unlike V itself
