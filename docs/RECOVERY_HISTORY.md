@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Из Variants.pas установлены VarCompareAny, VarCompareRare и рекурсивный диспетчер VarCompare. Прирост составил 1 368 уникальных байт, включая 59 вне исторического индекса. [Доказательство](../decomp/experiments/stock-variants-comparison-20261124/README.md).
+
 24 ноября 2026. Из stock-исходников Forms и Controls установлены TCustomForm.SetLayeredAttribs и SetImeMode. Прирост составил 432 уникальных байта. [Доказательство](../decomp/experiments/stock-forms-controls-window-attributes-20261124/README.md).
 
 24 ноября 2026. Из Classes.pas установлены CheckSynchronize и перегрузка TThread.Synchronize для PSynchronizeRecord. Восстановлены очередь вызовов и ожидание их выполнения главным потоком. Уникальный прирост составил 734 байта, из них 175 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-thread-dispatch-20261124/README.md).

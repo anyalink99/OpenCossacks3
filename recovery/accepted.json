@@ -611,6 +611,7 @@
     "decomp/experiments/stock-menus-error-20261124/proof.json": "decomp/experiments/stock-menus-error-20261124/verify.py",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json": "decomp/experiments/stock-rtl-variant-bindings-20261124/verify.py",
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json": "decomp/experiments/stock-variant-name-lookup-20261124/verify.py",
+    "decomp/experiments/stock-variants-comparison-20261124/proof.json": "decomp/experiments/stock-variants-comparison-20261124/verify.py",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json": "decomp/experiments/stock-vcl-address-witnesses-20261124/verify.py",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json": "decomp/experiments/stock-vcl-hide-rectangle-20261124/verify.py",
     "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json": "decomp/experiments/stock-vcl-stream-window-graphics-20261124/verify.py",
@@ -1529,6 +1530,7 @@
     "decomp/experiments/stock-menus-error-20261124/proof.json",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json",
+    "decomp/experiments/stock-variants-comparison-20261124/proof.json",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
     "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
@@ -9636,6 +9638,29 @@
     {
       "indexed_ranges": [
         [
+          4322156,
+          4322307
+        ],
+        [
+          4322314,
+          4322351
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+        "recovered/project.json:set1084"
+      ],
+      "ranges": [
+        [
+          4322156,
+          4322368
+        ]
+      ],
+      "va": 4322156
+    },
+    {
+      "indexed_ranges": [
+        [
           4322368,
           4322387
         ]
@@ -9807,6 +9832,64 @@
         ]
       ],
       "va": 4322932
+    },
+    {
+      "indexed_ranges": [
+        [
+          4323328,
+          4323595
+        ],
+        [
+          4323602,
+          4323737
+        ],
+        [
+          4323744,
+          4323977
+        ],
+        [
+          4323984,
+          4324139
+        ],
+        [
+          4324146,
+          4324321
+        ],
+        [
+          4324328,
+          4324381
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+        "recovered/project.json:set1084"
+      ],
+      "ranges": [
+        [
+          4323328,
+          4324381
+        ]
+      ],
+      "va": 4323328
+    },
+    {
+      "indexed_ranges": [
+        [
+          4324384,
+          4324487
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+        "recovered/project.json:set1084"
+      ],
+      "ranges": [
+        [
+          4324384,
+          4324487
+        ]
+      ],
+      "va": 4324384
     },
     {
       "indexed_ranges": [
@@ -338680,11 +338763,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.26111932973404,
-    "full_proved_bytes": 1797396,
-    "indexed_bytes": 1536428,
-    "outside_index_bytes": 260968,
-    "unique_bodies": 18372,
-    "unique_indexed_bodies": 15729
+    "byte_percentage": 51.3047925804185,
+    "full_proved_bytes": 1798764,
+    "indexed_bytes": 1537737,
+    "outside_index_bytes": 261027,
+    "unique_bodies": 18375,
+    "unique_indexed_bodies": 15732
   }
 }
