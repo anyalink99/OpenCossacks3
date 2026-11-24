@@ -57,6 +57,7 @@ SINGLEWIN = __import__('os').environ.get('SINGLEWIN', '1') == '1'
 BOOLWIN = __import__('os').environ.get('BOOLWIN', '1') == '1'
 EMPTYTHEN = __import__('os').environ.get('EMPTYTHEN', '1') == '1'
 OBJPLUS = __import__('os').environ.get('OBJPLUS', '1') == '1'
+OBJRES = __import__('os').environ.get('OBJRES', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -1052,7 +1053,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 if getattr(v, 'boolres', False):
                     lines.append(f'Result := {"True" if v.a[0] else "False"};')
                     continue
-                lines.append(f'Result := {"Integer(" + expr(v) + ")" if isobj(v) else expr(v)};')
+                cast_ = isobj(v) or (OBJRES and v.k in ('local', 'ret') and classy(typ_of(v)))
+                lines.append(f'Result := {"Integer(" + expr(v) + ")" if cast_ else expr(v)};')
             elif st[0] == 'store_local':
                 if PATHOBJ and CMPFIX and not isobj(st[1]) and st[2].k in ('ret', 'field', 'glob') and pathobj(st[2]) and not getattr(st[1], 'loopvar', False):
                     st[1].used_as_obj = True  # it holds an object path's value (its declaration follows the source)
