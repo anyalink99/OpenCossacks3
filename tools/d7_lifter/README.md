@@ -352,6 +352,31 @@ shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed rout
 - Dead ends measured: the "mov/cmp" class (native `cmp [reg+N], 0` where the compiled code caches
   the path in a register) is a local or `with` the native keeps for the object, not a compare form.
 
+**Rounds 60–61** (2026-11-24, afternoon; 54 bodies, 4.0 KB):
+- Code after a try/finally that the index entry leaves out (`TRYCONT`, `gen_try.extend_cont`):
+  the entry pushes the address right after the handler stub as its continuation, the tail decodes
+  contiguously to the routine's `ret`, every jump stays inside, no index row or ledger range starts
+  inside. Round 60's `build.py` checks the same rule (`.local` patch kept in the round README).
+  47 of the 50 refused routines extend; 2 prove so far (an x87 `Result` read from the frame after
+  the finally). The rest are nested try/finally (18) and constructors with a try (8).
+- Plain routines without `Self` (`gen_br.py 11` and `12`: `eax`, `edx`, `ecx` are parameters 0–2):
+  28 bodies in round 60. A parameter used at offset 0 points to a record view.
+- Objects returned as function results are cast (`OBJRES`); addresses inside objects (`RECADDR`,
+  `OBJPLUS`); a field used only by address is as long as the gap to the next field (`ADDRSIZE`,
+  `Stream.Read(F, 1)`), round 61.
+- Measured and dropped: dynamic arrays (with the type-info cells allowed, 7 lifts / 224 B: the
+  routines fail elsewhere); type-info cells in general (dynamic arrays, string arrays already
+  bound since round 41, a few records).
+
+**Process notes.**
+- Never edit a file a frozen round pins (README, `build.py`, sources): the publication checkpoint
+  refuses with `Proof pin mismatch` after its setup. Corrections go into a later README.
+  `check_frozen.py` (run by `finalize.sh` before the claim and after the freeze) refuses an edited
+  pin and pinned files with CRLF line ends: Git commits LF, so a pin of a CRLF working copy never
+  matches a checkout. Write patched round files with LF.
+- Before the first validate of a publication, expect the runner to ask for the regenerated
+  coverage map and daily history; copy them, update the README metric and PROGRESS, then validate.
+
 **What remains.** Of 6,129 pool routines left after round 44, 4,804 (1.22 MB) are lifted by no
 lifter, 210 lift but do not compile and 1,115 compile and differ. The largest mismatch classes are
 register choice (228) and one saved register more in the native (225), where the source kept a

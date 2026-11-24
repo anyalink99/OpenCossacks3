@@ -10,6 +10,7 @@ cd "$(dirname "$0")/../.."
 R=$1; F=$2; TASK=$3; MSG=$4; DATE=${DATE:-20261123}; STATE=${STATE:-.local/d7-lift}; mkdir -p "$STATE"
 export PATH="$PWD/.local/recovery310/Scripts:$PATH"
 V=$PWD/.local/recovery-venv/Scripts/python.exe
+python tools/d7_lifter/check_frozen.py >/dev/null || { echo "a frozen round input changed: restore it (corrections go to a later README)" >&2; exit 1; }
 E=decomp/experiments/game-template-bodies-$R-$DATE
 ARGS=$(python -c "
 import json, os
@@ -33,6 +34,7 @@ python -c "import json;d=json.load(open('$STATE/claim-$R.json'));assert d.get('s
 $V $E/build.py | tail -1
 $V $E/verify.py --freeze | tail -1
 $V $E/verify.py | tail -1
+python tools/d7_lifter/check_frozen.py | tail -1  # pins must match the files as committed (LF), and no frozen round edited
 python tools/project_manifest.py pack >/dev/null
 python tools/project_manifest.py check | tail -1
 python tools/recovery.py ledger --experiment $E/proof.json --experiment-verifier $E/proof.json=$E/verify.py | grep -E "unique_bodies|full_proved"
