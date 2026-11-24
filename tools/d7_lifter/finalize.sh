@@ -44,7 +44,7 @@ git log --oneline -1 | cat
 # not while the publication window is held). Log: .local/checkpoint-prepare/warm-<commit>.log
 if [ "$WARM" = 1 ]; then
   H=$(git rev-parse HEAD); mkdir -p .local/checkpoint-prepare
-  nohup python tools/checkpoint_prepare.py --runner ${RUNNER:-decomp/experiments/checkpoint-speed-20261124/runner.py}     --warm-only --fast-build > .local/checkpoint-prepare/warm-$H.log 2>&1 &
+  nohup python tools/checkpoint_prepare.py --runner ${RUNNER:-decomp/experiments/checkpoint-speed-2-20261124/runner.py}     --warm-only --fast-build > .local/checkpoint-prepare/warm-$H.log 2>&1 &
   echo "background warm-up started for ${H:0:12}"
 fi
 [ -n "$JOURNAL" ] && echo "- $(date +%H:%M) Round $R committed ($(git log -1 --format=%h)); claim in $STATE/claim-$R.json" >> "$JOURNAL"

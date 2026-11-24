@@ -129,7 +129,7 @@ WARM_INPUTS = (
     'decomp/experiments/canonical-pe-cache-20261120', 'decomp/experiments/canonical-input-audit-20261120',
     'decomp/experiments/checkpoint-performance-20261120', 'decomp/experiments/validation-manifest-121',
     'decomp/experiments/validation-baseline-95', 'decomp/experiments/save-replay-19',
-    'decomp/experiments/save-replay-38', 'decomp/experiments/checkpoint-speed-20261124/build_speed.py',
+    'decomp/experiments/save-replay-38', 'decomp/experiments/checkpoint-speed-2-20261124/build_speed.py',
     'tools/recovery_pe_index.py',
 )
 
@@ -162,7 +162,7 @@ def warm(head, cache, workers, fast=False, build=True):
         run = lambda args, log: subprocess.run(args, cwd=tree, stdout=open(work / log, 'w'), stderr=subprocess.STDOUT, check=True)
         run([sys.executable, str(ROOT / 'tools/recovery.py'), '--repo', str(tree), 'setup', '--skip-venv'], 'setup.log')
         if build:
-            script = 'checkpoint-speed-20261124/build_speed.py' if fast else 'recovery-iteration-126/profile_baseline.py'
+            script = 'checkpoint-speed-2-20261124/build_speed.py' if fast else 'recovery-iteration-126/profile_baseline.py'
             run([sys.executable, 'decomp/experiments/' + script, '--cache', str(Path(cache).resolve()),
                  '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
         # fill the commit-keyed map snapshot cache that the checkpoint's map build reads
@@ -187,7 +187,7 @@ def main():
     ap.add_argument('--warm-only', action='store_true',
                     help='only a clean tree is required; for a background warm-up right after a finalized round')
     ap.add_argument('--force-build', action='store_true', help='warm the build even if its inputs are unchanged')
-    ap.add_argument('--fast-build', action='store_true', help='warm through checkpoint-speed-20261124/build_speed.py')
+    ap.add_argument('--fast-build', action='store_true', help='warm through checkpoint-speed-2-20261124/build_speed.py')
     ap.add_argument('--min-free-gb', type=float, default=20)
     a = ap.parse_args()
     failures = []
