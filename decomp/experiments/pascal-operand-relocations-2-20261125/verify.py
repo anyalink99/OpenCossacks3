@@ -5,6 +5,7 @@ INVENTORY_DIR holds physical-ranges.csv from
 decomp/experiments/native-index-audit-20261116/physical/inventory.py --output INVENTORY_DIR.
 Each data word must relocate a four-byte field that lies wholly inside one range built by a
 source data route (`source_owned_data`), and the word itself must be owned by this step.
+Each C word must relocate an absolute fixup site of a fresh compile of the installed C layers.
 """
 import bisect
 import csv
@@ -30,7 +31,13 @@ def main(directory):
         if not (row['source_availability'] == 'source_owned_data' and lo <= offset and offset + 4 <= hi
                 and wrow['source_availability'] == 'source_owned_data'):
             bad += 1
-    print(json.dumps(dict(data_words=len(data), failing=bad)))
+    sys.path.insert(0, str(HERE))
+    import c_layers
+    sites = c_layers.absolute_sites(HERE.parents[2])
+    c_rows = json.loads((HERE / 'c-selection.json').read_bytes())
+    c_bad = sum(site not in sites for _, site in c_rows)
+    bad += c_bad
+    print(json.dumps(dict(data_words=len(data), c_words=len(c_rows), failing=bad)))
     if bad:
         raise SystemExit(1)
 
