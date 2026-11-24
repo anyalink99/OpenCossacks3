@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Установлены шесть тел Delphi 7 Classes, Controls, Forms и Grids (+1 060 байт). [Доказательство](../decomp/experiments/stock-d7-constructor-finally-20261124/README.md).
+
 24 ноября 2026. Установлено тело `Controls.TControl.Hide` из Delphi 7 (+8 байт). [Доказательство](../decomp/experiments/stock-vcl-hide-rectangle-20261124/README.md).
 
 23 ноября 2026. Ещё 907 процедур игрового кода по шаблонам (60 029 байт) из расширенного лифтера `tools/d7_lifter`, включая `try/except`, процедуры из нескольких фрагментов и процедуры вне фиксированного индекса; всего 42,964%. [Лифтер](../tools/d7_lifter/README.md) · [раунд 36](../decomp/experiments/game-template-bodies-36-20261123/README.md)
