@@ -595,6 +595,7 @@
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json": "decomp/experiments/state-machine-neighbor-api-20261116/verify.py",
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
+    "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json": "decomp/experiments/stock-classes-classfinder-constructor-20261124/verify.py",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json": "decomp/experiments/stock-classes-component-properties-20261124/verify.py",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json": "decomp/experiments/stock-classes-reader-property-value-20261124/verify.py",
@@ -1508,6 +1509,7 @@
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/static-list-notifications-20261118/proof.json",
+    "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
@@ -11470,6 +11472,25 @@
         ]
       ],
       "va": 4341592
+    },
+    {
+      "indexed_ranges": [
+        [
+          4341672,
+          4341927
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json",
+        "recovered/project.json:set1076"
+      ],
+      "ranges": [
+        [
+          4341672,
+          4341970
+        ]
+      ],
+      "va": 4341672
     },
     {
       "indexed_ranges": [],
@@ -338437,11 +338458,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.1910886550307,
-    "full_proved_bytes": 1794795,
-    "indexed_bytes": 1534329,
-    "outside_index_bytes": 260466,
-    "unique_bodies": 18361,
-    "unique_indexed_bodies": 15718
+    "byte_percentage": 51.19959643113806,
+    "full_proved_bytes": 1795093,
+    "indexed_bytes": 1534584,
+    "outside_index_bytes": 260509,
+    "unique_bodies": 18362,
+    "unique_indexed_bodies": 15719
   }
 }
