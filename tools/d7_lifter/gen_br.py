@@ -286,6 +286,24 @@ class Lifter(fpu.FPU):
                 rv = [li[1]['eax'], li[2]['eax']]
                 if BYTERES and any(_bytefield(v_) for v_ in rv) and all(_bytefield(v_) or (v_.k == 'imm' and 0 <= v_.a[0] < 256) for v_ in rv):
                     rtype = 'Byte'
+            elif (RESFIRST and v is None and body and body[0][0] == 'exit_if' and _cond_on(body[0][1], body[0][1][1])
+                  and sum(st[0] == 'exit_if' for st in body) == 1 and li and body[-1] is li[0] and li[2] is not None
+                  and li[1].get('eax') is not None and li[2].get('eax') is not None):
+                # Result := X; if Result <> nil then Exit; ... (X stays in eax on the early exit)
+                x_ = body[0][1][1]; rv_ = E('resv')
+                self.consume(x_)
+                body[0:1] = [('result', x_), ('exit_if', _cond_sub(body[0][1], x_, rv_))]
+                for branch, rr in ((li[0][2], li[1]), (li[0][3], li[2])):
+                    self.consume(rr['eax']); branch.append(('result', rr['eax']))
+            elif (RESFIRST and v is None and body and li and body[-1] is li[0] and li[2] is None and len(li) > 3
+                  and li[3] is not None and li[1].get('eax') is not None and body[-1][0] == 'if' and len(body[-1][1]) == 1
+                  and _cond_on(body[-1][1][0], li[3]) and not any(st[0] == 'exit_if' for st in body)):
+                # Result := X; if Result = nil then begin ...; Result := Y end (Result lives in eax)
+                x_, st_ = li[3], body[-1]
+                rv_ = E('resv'); rv_.resv_of = x_
+                self.consume(x_); self.consume(li[1]['eax'])
+                body[-1] = ('if', [_cond_sub(st_[1][0], x_, rv_)], st_[2] + [('result', li[1]['eax'])], None)
+                body.insert(len(body) - 1, ('result', x_))
             elif (RESLOC and v is not None and v.k == 'local' and getattr(v, 'brloc', False)
                   and not any(st[0] == 'exit_if' for st in body) and _only_stored(body, v, self.calls)):
                 # a branch local only assigned and returned at the end is Result itself
@@ -874,7 +892,7 @@ class Lifter(fpu.FPU):
                                 self.consume(val); side.append(('store_local', loc_, val))
                         merged[r] = loc_
                 out.append(stmt)
-                self.last_if = (stmt, r1, r2 if else_part else None)
+                self.last_if = (stmt, r1, r2 if else_part else None, regs.get('eax'))
                 regs = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp')}
                 regs.update(merged)
                 i = nxt
@@ -1369,6 +1387,19 @@ ZEROPOS = __import__('os').environ.get('ZEROPOS', '1') == '1'
 ZERO8I = __import__('os').environ.get('ZERO8I', '1') == '1'
 SAVEDEAX = __import__('os').environ.get('SAVEDEAX', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
+
+
+def _cond_on(c, x):
+    return (c[0] == 'cmp' and c[1] is x and c[3].k == 'imm' and c[3].a[0] == 0) or (c[0] == 'bool' and c[1] is x)
+
+
+def _cond_sub(c, x, y):
+    if c[0] == 'cmp':
+        return ('cmp', y if c[1] is x else c[1], c[2], c[3], c[4])
+    return ('bool', y, c[2])
+
+
+RESFIRST = __import__('os').environ.get('RESFIRST', '1') == '1'
 
 
 def _only_stored(body, v, calls):

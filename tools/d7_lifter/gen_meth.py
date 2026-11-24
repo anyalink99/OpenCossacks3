@@ -574,6 +574,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return expr(e.a[0])
         if e.k == 'cond':
             return '(' + ctext(e.a[0], expr) + ')'  # a Boolean expression computed by setCC
+        if e.k == 'resv':
+            return 'Result'  # the function result read back (Result := X; if Result = nil ...)
         if e.k == 'procaddr':
             # the address of a routine: a stub bound to the native entry by its name
             plain[f'procedure dep_{H(e.a[0])};'] = 1
