@@ -1383,7 +1383,15 @@ RESLOC = __import__('os').environ.get('RESLOC', '1') == '1'
 
 
 def _bytefield(v):
-    return v is not None and v.k == 'field' and v.a[2] == 1 and not getattr(v, 'boolean', False)
+    if v is None or getattr(v, 'boolean', False):
+        return False
+    if v.k == 'field':
+        return v.a[2] == 1
+    # a byte global or a byte array element returned as is (BYTERES3)
+    return BYTERES3 and ((v.k == 'glob' and getattr(v, 'gw', 4) == 1) or (v.k == 'index' and len(v.a) > 2 and v.a[2] == 1))
+
+
+BYTERES3 = __import__('os').environ.get('BYTERES3', '1') == '1'
 # a call result used twice is a local in the source, never a second call
 RETTEMPS = __import__('os').environ.get('RETTEMPS', '1') == '1'
 ESPLOC = __import__('os').environ.get('ESPLOC', '1') == '1'
