@@ -1095,7 +1095,22 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             ps.append(f'S{j_}: {t}')
     head = f'procedure sub_{k}' + (f"({'; '.join(ps)})" if ps else '') + ';'
     if frame and frame.get('result'):
-        head = 'function' + head[len('procedure'):-1] + ': ' + frame.get('rtype', 'Integer') + ';'
+        rtype_ = frame.get('rtype', 'Integer')
+        if rtype_ == 'Byte' and structured is not None:
+            # a Byte result whose every value is a field declared Boolean is a Boolean function
+            rv_ = []
+
+            def rwalk(tree):
+                for st_ in tree:
+                    if st_[0] == 'result':
+                        rv_.append(st_[1])
+                    for ch_ in ([st_[2], st_[3] or []] if st_[0] == 'if' else [st_[3]] if st_[0] == 'for' else [st_[1], st_[2]] if st_[0] == 'try' else
+                                [a_ for _, a_ in st_[2]] + [st_[3] or []] if st_[0] == 'case' else []):
+                        rwalk(ch_)
+            rwalk(structured[0])
+            if rv_ and all(v_.k == 'field' and decl_type(v_) == 'Boolean' for v_ in rv_):
+                rtype_ = 'Boolean'
+        head = 'function' + head[len('procedure'):-1] + ': ' + rtype_ + ';'
     if frame and frame.get('stdcall'):
         head = head[:-1] + '; stdcall;'
     uniq = []
