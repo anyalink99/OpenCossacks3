@@ -29,13 +29,13 @@ E = ROOT / f'decomp/experiments/game-template-bodies-{rnd}-{DATE}'
 U = ROOT / f'decomp/recovered/pascal-game-template-bodies-{rnd}-{DATE}'
 E.mkdir(parents=True, exist_ok=True); U.mkdir(parents=True, exist_ok=True)
 sel, targets = [], {}
-DECL = re.compile(r'\s*(function|procedure|constructor) ')
+DECL = re.compile(r'\s*(?:class )?(function|procedure|constructor) ')
 for g in items:
     (U / (g['unit'] + '.pas')).write_bytes(g['text'].replace('\r\n', '\n').encode('latin-1'))
     sel.append(dict(idr_name=g['name'], symbol=g['symbol'], unit=g['unit'], va=g['va'], size=g['size'], **({'profile': g['profile']} if g.get('profile') else {})))
     iface, impl = g['text'].split('\nimplementation\n', 1)
     calls_text = '\n'.join(l for l in impl.split('\n') if not DECL.match(l))
-    for m in re.finditer(r'^(?:function|procedure|constructor) (?:(T[VWDP][0-9A-F]{8}(?:_\d+)?)\.)?(dep_([0-9A-F]{8}))', impl, re.M):
+    for m in re.finditer(r'^(?:class )?(?:function|procedure|constructor) (?:(T[VWDPM][0-9A-F]{8}(?:_\d+)?)\.)?(dep_([0-9A-F]{8}))', impl, re.M):
         # a stub method left on a class view that nothing calls is dropped by the linker
         if m[1] and m[1].startswith('TW') and not re.search(r'\b' + m[2] + r'\b', calls_text):
             continue
