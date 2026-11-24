@@ -53,6 +53,7 @@ DBLFIELD = __import__('os').environ.get('DBLFIELD', '1') == '1'
 ASSIGNED = __import__('os').environ.get('ASSIGNED', '0') == '1'
 VARINT = __import__('os').environ.get('VARINT', '1') == '1'
 LSTRFIELD = __import__('os').environ.get('LSTRFIELD', '1') == '1'
+SINGLEWIN = __import__('os').environ.get('SINGLEWIN', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -463,7 +464,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     t = ot
             old = c['fields'].get(off)
             if old and old[1] != t:
-                if LSTRFIELD and {old[1], t} == {'AnsiString', 'Integer'}:
+                if SINGLEWIN and {old[1], t} == {'Single', 'Integer'} and not e.used_as_obj:
+                    t = 'Single'  # a Single field also written with dword moves (0, constants, copies)
+                elif LSTRFIELD and {old[1], t} == {'AnsiString', 'Integer'}:
                     t = 'AnsiString'  # a string field read elsewhere as a plain dword (Length, argument)
                 elif {old[1], t} <= {'Integer', 'Pointer'} or old[1].startswith('TW') or t.startswith('TW'):
                     t = old[1] if old[1].startswith('TW') else t
@@ -976,6 +979,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     lines.append(call_expr(st[1], False) + ';')
             elif st[0] == 'store':
                 lhs = expr(st[1]); v = st[2]
+                if SINGLEWIN and st[1].k == 'field' and v.k == 'imm' and decl_type(st[1]) == 'Single':
+                    v.single = True  # the dword constant is the Single's bits
                 if (STOREBOOL and st[1].k == 'field' and v.k == 'ret' and decl_type(st[1]) == 'Boolean'
                         and not isobj(v) and not getattr(v, 'string', False)):
                     v.boolean = True  # a call result stored into a Boolean field: the function returns Boolean
