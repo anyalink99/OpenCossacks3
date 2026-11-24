@@ -51,6 +51,7 @@ STORETYPE = __import__('os').environ.get('STORETYPE', '1') == '1'
 BYTEBOOL = __import__('os').environ.get('BYTEBOOL', '1') == '1'
 DBLFIELD = __import__('os').environ.get('DBLFIELD', '1') == '1'
 ASSIGNED = __import__('os').environ.get('ASSIGNED', '0') == '1'
+VARINT = __import__('os').environ.get('VARINT', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -431,6 +432,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 del plain[k_]
             plain[f'var dep_{H(e.a[0])}: {gt_};'] = 1
             return f'dep_{H(e.a[0])}'
+        if e.k == 'field' and varint and isinstance(e.a[0], E) and e.a[0].k in ('param', 'sparam') and (e.a[0].k, e.a[0].a[0]) in varint:
+            nm_ = expr(e.a[0])  # registers the parameter
+            cls_of(e.a[0])['fields'][0] = ('F0', varint[(e.a[0].k, e.a[0].a[0])])
+            return nm_
         if e.k == 'field':
             base, off, w = e.a
             c = cls_of(base)
@@ -727,6 +732,35 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     cmeth_impls = {}
     locs, srcs = {}, {}
     sparams = {}
+    varint = {}
+    if VARINT and structured is not None:
+        # a parameter read and written only at offset 0 as a dword is a var parameter (out values)
+        cand_, disq_ = {}, set()
+
+        def vw_(x, under_addr=False):
+            if isinstance(x, E):
+                if x.k == 'field' and isinstance(x.a[0], E) and x.a[0].k in ('param', 'sparam'):
+                    kk_ = (x.a[0].k, x.a[0].a[0])
+                    if (x.a[1] == 0 and x.a[2] == 4 and not under_addr and not x.used_as_obj and not getattr(x, 'string', False)
+                            and not getattr(x, 'double', False) and not getattr(x.a[0], 'string', False)):
+                        cand_.setdefault(kk_, []).append(x)
+                    else:
+                        disq_.add(kk_)
+                    return
+                if x.k in ('param', 'sparam'):
+                    disq_.add((x.k, x.a[0])); return
+                for y_ in x.a:
+                    vw_(y_, under_addr or x.k == 'addr')
+            elif isinstance(x, (list, tuple)):
+                for y_ in x:
+                    vw_(y_, under_addr)
+            elif isinstance(x, dict):
+                for y_ in x.values():
+                    vw_(y_, under_addr)
+        vw_(structured[0]); vw_(calls)
+        for kk_, fs_ in cand_.items():
+            if kk_ not in disq_:
+                varint[kk_] = 'Single' if any(getattr(f_, 'single', False) for f_ in fs_) else 'Integer'
 
     def decl_type(e):
         if e.k == 'field' and getattr(e.a[0], 'k', None) is not None:
@@ -1107,7 +1141,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if i_ > 2:
             raise Fail('param index')
         e = params.get(i_)
-        if e is not None and getattr(e, 'varstring', False):
+        if e is not None and ('param', i_) in varint:
+            ps.append(f"var {'ABC'[i_]}: {varint[('param', i_)]}")
+        elif e is not None and getattr(e, 'varstring', False):
             ps.append(f"var {'ABC'[i_]}: AnsiString")
         elif e is not None and getattr(e, 'valuestring', False):
             ps.append(f"{'ABC'[i_]}: AnsiString")
@@ -1134,6 +1170,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = typ_of(e) if e is not None and isobj(e) else ('Byte' if e is not None and getattr(e, 'byteparam', False) else 'Integer')
             if CMPFIX and e is not None and getattr(e, 'single', False) and t == 'Integer':
                 t = 'Single'
+            if e is not None and ('sparam', j_) in varint:
+                ps.append(f"var S{j_}: {varint[('sparam', j_)]}"); continue
             if e is not None and getattr(e, 'varstring', False):
                 ps.append(f'var S{j_}: AnsiString'); continue
             if e is not None and getattr(e, 'valuestring', False):
