@@ -49,6 +49,7 @@ UNIFY = __import__('os').environ.get('UNIFY', '1') == '1'
 ISOP = __import__('os').environ.get('ISOP', '1') == '1'
 STORETYPE = __import__('os').environ.get('STORETYPE', '1') == '1'
 BYTEBOOL = __import__('os').environ.get('BYTEBOOL', '1') == '1'
+DBLFIELD = __import__('os').environ.get('DBLFIELD', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -422,7 +423,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if e.k == 'glob' and e.a[0] in pvars:
             return f'Integer(@dep_{H(e.a[0])})'
         if e.k == 'glob':
-            gt_ = typ_of(e) if (CMPFIX and isobj(e)) else 'Byte' if getattr(e, 'gw', 4) == 1 else 'Single' if getattr(e, 'single', False) else 'Integer'
+            gt_ = 'AnsiString' if (DBLFIELD and getattr(e, 'string', False) and getattr(e, 'gw', 4) == 4) else typ_of(e) if (CMPFIX and isobj(e)) else 'Byte' if getattr(e, 'gw', 4) == 1 else 'Single' if getattr(e, 'single', False) else 'Integer'
             for k_ in [k_ for k_ in plain if k_.startswith(f'var dep_{H(e.a[0])}:')]:
                 if gt_ == 'Integer':
                     gt_ = k_.split(': ', 1)[1].rstrip(';')
@@ -433,7 +434,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             base, off, w = e.a
             c = cls_of(base)
             t = typ_of(e) if (e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)) else {1: 'Byte', 2: 'Word'}.get(w, 'Integer')
-            if w > 4:
+            if w == 8 and DBLFIELD and getattr(e, 'double', False) and t == 'Integer':
+                t = 'Double'  # an 8-byte field the FPU reads as a qword
+            elif w > 4:
                 # a record copied as a whole (RECCOPY): its own record type of that size
                 t = f'TR{w}'
                 plain[f'type TR{w} = record ' + ' '.join(f'D{j_}: Integer;' for j_ in range(w // 4)) + ' end;'] = 1
