@@ -1,0 +1,101 @@
+unit GB00795E18;
+interface
+type
+TW00795E18_0 = class;
+TW00795E18_1 = class;
+TW00795E18_2 = class;
+TW00795E18_0 = class(TObject)
+  F4: Integer;
+  F8: Boolean;
+  Pad0: array[0..54] of Byte;
+  F40: Byte;
+  procedure dep_0079B074;
+end;
+TW00795E18_1 = class(TObject)
+  Pad0: array[0..155] of Byte;
+  FA0: TW00795E18_2;
+  FA4: Byte;
+  FA5: Byte;
+end;
+TW00795E18_2 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure dep_0079ACA8(P0: Integer);
+end;
+procedure sub_00795E18(A: TW00795E18_1; B: TW00795E18_0);
+implementation
+procedure TW00795E18_0.dep_0079B074;
+begin end;
+procedure TW00795E18_2.V0;
+begin end;
+procedure TW00795E18_2.V1;
+begin end;
+procedure TW00795E18_2.V2;
+begin end;
+procedure TW00795E18_2.V3;
+begin end;
+procedure TW00795E18_2.V4;
+begin end;
+procedure TW00795E18_2.V5;
+begin end;
+procedure TW00795E18_2.V6;
+begin end;
+procedure TW00795E18_2.V7;
+begin end;
+procedure TW00795E18_2.V8;
+begin end;
+procedure TW00795E18_2.V9;
+begin end;
+procedure TW00795E18_2.V10;
+begin end;
+procedure TW00795E18_2.V11;
+begin end;
+procedure TW00795E18_2.V12;
+begin end;
+procedure TW00795E18_2.V13;
+begin end;
+procedure TW00795E18_2.V14;
+begin end;
+procedure TW00795E18_2.V15;
+begin end;
+procedure TW00795E18_2.V16;
+begin end;
+procedure TW00795E18_2.V17;
+begin end;
+procedure TW00795E18_2.V18;
+begin end;
+procedure TW00795E18_2.V19;
+begin end;
+procedure TW00795E18_2.dep_0079ACA8(P0: Integer);
+begin end;
+procedure sub_00795E18(A: TW00795E18_1; B: TW00795E18_0);
+begin
+  if (B <> nil) and (B.F8) then begin
+B.dep_0079B074;
+A.FA0.dep_0079ACA8(B.F4);
+A.FA4 := Byte(B.F8);
+A.FA5 := B.F40;
+Exit;
+end;
+  A.FA4 := 0;
+  A.FA0.V19;
+end;
+end.
