@@ -244,7 +244,7 @@ class Lifter(fpu.FPU):
             elif j - k != len(saved) + nloc:
                 raise Fail('esp locals pops')
             mr = re.fullmatch(r'(eax|al), (dword|byte) ptr \[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', ins[k - 1][2]) if ins[k - 1][1] == 'mov' else None
-            if mr and R in (6, 7):
+            if mr and R in (6, 7, 12):
                 self.result_slot = self.espslot(N(mr[3]) if mr[3] else 0, 1 if mr[2] == 'byte' else 4, check=False)
                 if mr[2] == 'byte':
                     self.result_slot.boolean = True
@@ -253,8 +253,11 @@ class Lifter(fpu.FPU):
         self.end = ins[j][0] + 1
         self.saved = saved
         self.stdcall = self.frame and R in (4, 5, 7)
-        self.isfunc = R in (6, 7)
+        self.isfunc = R in (6, 7, 12)
         regs = {} if (self.stdcall or R == 10) else {'eax': E('self'), 'edx': E('param', 0), 'ecx': E('param', 1)}
+        if R in (11, 12):
+            # a plain procedure or function (no Self): eax, edx and ecx are its first three parameters
+            regs = {'eax': E('param', 0), 'edx': E('param', 1), 'ecx': E('param', 2)}
         if R == 10 and self.frame:
             raise Fail('plain procedure with frame')
         body, regs = self.block(i, k, regs, {'edx', 'ecx'} if R in (1, 3) else set())
@@ -271,10 +274,10 @@ class Lifter(fpu.FPU):
             body = self.result_stores(body)
             if getattr(self.result_slot, 'boolean', False):
                 rtype = 'Boolean'
-        elif R in (6, 7) and regs.get('eax') is None and len(self.__dict__.get('fst', [])) == 1:
+        elif R in (6, 7, 12) and regs.get('eax') is None and len(self.__dict__.get('fst', [])) == 1:
             v = self.fst.pop(); self.consume(v)
             body.append(('result', v)); rtype = 'Double' if getattr(v, 'double', False) else 'Single'
-        elif R in (6, 7):
+        elif R in (6, 7, 12):
             v = regs.get('eax')
             li = getattr(self, 'last_if', None)
             if v is None and body and li and body[-1] is li[0] and li[2] is not None and li[1].get('eax') is not None and li[2].get('eax') is not None                     and not any(st[0] == 'exit_if' for st in body):
@@ -290,7 +293,7 @@ class Lifter(fpu.FPU):
                 body.append(('result', v))
                 if BYTERES and _bytefield(v):
                     rtype = 'Byte'
-        if BOOLRES and R in (6, 7) and rtype == 'Integer':
+        if BOOLRES and R in (6, 7, 12) and rtype == 'Integer':
             # results that are all 0/1 with at least one written as al: a Boolean function
             res = []
 
@@ -323,7 +326,11 @@ class Lifter(fpu.FPU):
             return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=False)
         if self.__dict__.get('fst'):
             raise Fail('fpu left')
-        return body, self.calls, self.pending, saved, dict(frame=self.frame, nstack=self.nstack, stdcall=self.stdcall, result=R in (6, 7), rtype=rtype)
+        if R in (11, 12):
+            if self.frame:
+                raise Fail('plain routine with frame')
+            return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=R == 12, rtype=rtype)
+        return body, self.calls, self.pending, saved, dict(frame=self.frame, nstack=self.nstack, stdcall=self.stdcall, result=R in (6, 7, 12), rtype=rtype)
 
     def espslot(self, off, width=4, check=True):
         """A frameless stack local at [esp + off] (only while no argument push is pending)."""
@@ -831,7 +838,7 @@ class Lifter(fpu.FPU):
                 # an inline copy of the epilogue (pops of the saved registers, ret) ends a path: Exit
                 tail = [f'{m_} {o_}'.strip() for _, m_, o_ in ins[i - 1:i - 1 + len(self.saved) + 1]]
                 if tail == [f'pop {r_}' for r_ in reversed(self.saved)] + [f'{ins[-1][1]} {ins[-1][2]}'.strip()]:
-                    if R in (6, 7):
+                    if R in (6, 7, 12):
                         v = regs.get('eax')
                         if v is None:
                             raise Fail('inline exit without result')
