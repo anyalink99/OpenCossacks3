@@ -309,6 +309,7 @@
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json": "decomp/experiments/imagelist-lifecycle-20261118/verify.py",
     "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json": "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json": "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/verify.py",
+    "decomp/experiments/indy-status-array-finalization-20261124/proof.json": "decomp/experiments/indy-status-array-finalization-20261124/verify.py",
     "decomp/experiments/indy-virtual-socket-options-and-errors-20261120/proof.json": "decomp/experiments/indy-virtual-socket-options-and-errors-20261120/verify.py",
     "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json": "decomp/experiments/jpeg-ownership-and-image-size-20261120/verify.py",
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
@@ -1238,6 +1239,7 @@
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json",
     "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json",
+    "decomp/experiments/indy-status-array-finalization-20261124/proof.json",
     "decomp/experiments/indy-virtual-socket-options-and-errors-20261120/proof.json",
     "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
     "decomp/experiments/lan-client-records-20261116/proof.json",
@@ -137522,6 +137524,20 @@
         ]
       ],
       "va": 5968704
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/indy-status-array-finalization-20261124/proof.json",
+        "recovered/project.json:set1095"
+      ],
+      "ranges": [
+        [
+          5968828,
+          5968897
+        ]
+      ],
+      "va": 5968828
     },
     {
       "indexed_ranges": [],
@@ -339074,10 +339090,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 51.41319165717466,
-    "full_proved_bytes": 1802364,
+    "full_proved_bytes": 1802433,
     "indexed_bytes": 1540986,
-    "outside_index_bytes": 261378,
-    "unique_bodies": 18389,
+    "outside_index_bytes": 261447,
+    "unique_bodies": 18390,
     "unique_indexed_bodies": 15746
   }
 }

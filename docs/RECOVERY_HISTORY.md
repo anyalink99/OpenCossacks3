@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Восстановлен финализатор Indy IdComponent, освобождающий девять управляемых строк массива IdStati. Прирост составил 69 уникальных байт. [Доказательство](../decomp/experiments/indy-status-array-finalization-20261124/README.md).
+
 24 ноября 2026. Восстановлена вложенная функция Next из SysUtils.ExtractRelativePath, которая делит путь на компоненты и передвигает указатель вызывающей стороны. Прирост составил 48 уникальных байт. [Доказательство](../decomp/experiments/sysutils-relative-path-token-20261124/README.md).
 
 24 ноября 2026. Восстановлен Graphics.TBitmap.Assign с освобождением старого контекста рисования перед захватом BitmapImageLock. Прирост составил 247 уникальных байт. [Доказательство](../decomp/experiments/stock-graphics-bitmap-assign-context-20261124/README.md).
