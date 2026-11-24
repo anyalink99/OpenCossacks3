@@ -1105,10 +1105,15 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     names = [c['name'] for c in uniq]
     # a view read at offset 0..3 that has no methods is a pointer to a record, not an object
     recs = {c['name'] for c in uniq if RECVIEW and c['name'] != TV and c['slots'] == 0 and not c['meths'] and any(o < 4 for o in c['fields'])}
-    decl = ['type'] + [f'{n} = ^{n}R;' if n in recs else f'{n} = class;' for n in names]
+    # a record parameter passed by value (VALREC): the view is a plain record of the parameter's size
+    valrecs = {}
+    for e_ in allE:
+        if getattr(e_, 'valrec', 0):
+            valrecs[cls_of(e_)['name']] = e_.valrec
+    decl = ['type'] + [f'{n} = ^{n}R;' if n in recs else f'{n} = class;' for n in names if n not in valrecs]
     impl = []
     for c in uniq:
-        parts, pos, pi = [], (0 if c['name'] in recs else 4), 0
+        parts, pos, pi = [], (0 if c['name'] in recs or c['name'] in valrecs else 4), 0
         for off in sorted(c['fields']):
             nm, t = c['fields'][off]
             if off < pos:
@@ -1127,6 +1132,14 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             meths.append(head)
         if c['name'] in recs:
             decl.append(f"{c['name']}R = record" + chr(10) + chr(10).join('  ' + p for p in parts) + chr(10) + 'end;')
+            continue
+        if c['name'] in valrecs:
+            size_ = valrecs[c['name']]
+            if pos > size_ or meths:
+                raise Fail('value record layout')
+            if size_ > pos:
+                parts.append(f'Pad{pi}: array[0..{size_ - pos - 1}] of Byte;')
+            decl.insert(1, f"{c['name']} = record" + chr(10) + chr(10).join('  ' + p for p in parts) + chr(10) + 'end;')
             continue
         decl.append(f"{c['name']} = class(TObject)" + chr(10) + chr(10).join('  ' + p for p in parts + meths) + chr(10) + 'end;')
         for d in meths:

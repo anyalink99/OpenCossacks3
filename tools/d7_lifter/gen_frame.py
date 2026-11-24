@@ -28,6 +28,7 @@ from gen_br import E, Fail, N
 
 FUNC = bool(R & 1)
 CONV = R // 2
+VALREC = os.environ.get('VALREC', '1') == '1'
 
 
 class FrameLifter(gt.TryLifter):
@@ -100,6 +101,26 @@ class FrameLifter(gt.TryLifter):
                     and self.slots[N(mm[1])].k == 'local' and N(mm[1]) != getattr(self, 'result_slot', None):
                 self.slots[N(mm[1])] = regs[mm[2]]; n += 1; continue
             break
+        # a record parameter passed by value: the callee copies it into its frame (VALREC):
+        # mov esi, P ; lea edi, [ebp - M] ; movsd * k -- P is a record of 4k bytes, [ebp - M + b] its field b
+        while VALREC and n + 2 < body_end:
+            mv = re.fullmatch(r'mov esi, (dword ptr \[ebp \+ (?:0x[0-9a-f]+|\d+)\]|eax|edx|ecx)', txt[n])
+            ml = re.fullmatch(r'lea edi, \[ebp - (0x[0-9a-f]+|\d+)\]', txt[n + 1])
+            if not mv or not ml or 'esi' not in saved or 'edi' not in saved:
+                break
+            k_ = 0
+            while n + 2 + k_ < body_end and txt[n + 2 + k_] == 'movsd dword ptr es:[edi], dword ptr [esi]':
+                k_ += 1
+            if not 2 <= k_ <= 8:
+                break
+            p_ = self.val(mv[1], regs) if mv[1].startswith('dword') else regs.get(mv[1])
+            m_ = N(ml[1])
+            if p_ is None or p_.k not in ('param', 'sparam') or any(o_ in self.slots and self.slots[o_].k != 'local' for o_ in range(m_ - 4 * k_ + 4, m_ + 1, 4)):
+                raise Fail('value record')
+            p_.valrec = 4 * k_; p_.used_as_obj = True
+            for b_ in range(0, 4 * k_, 4):
+                self.slots[m_ - b_] = E('field', p_, b_, 4)
+            n += 2 + k_
         if getattr(self, 'result_slot', None) is not None:
             self.slots.setdefault(self.result_slot, E('local', 'RES'))
             self.result_e = self.slots[self.result_slot]

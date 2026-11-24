@@ -920,6 +920,8 @@ class Lifter(fpu.FPU):
                     v = self.val(src, regs); self.consume(v)
                     if slot.k == 'param':
                         raise Fail('store to parameter slot')
+                    if slot.k == 'field':
+                        out.append(('store', slot, v)); continue  # a field of a value record parameter's copy
                     out.append(('store_local', slot, v))
                     continue
                 m = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', dst)
@@ -1007,6 +1009,8 @@ class Lifter(fpu.FPU):
                 if ms and hasattr(self, 'slots') and mn not in ('neg', 'not'):
                     # read-modify-write of a stack local: L := L op rhs
                     slot = self.slot(N(ms[2]), 1 if ms[1] == 'byte' else 4)
+                    if slot.k == 'field':
+                        out.append(('store', slot, E('bin', op, slot, rhs))); continue
                     if slot.k != 'local':
                         raise Fail('rmw parameter slot')
                     out.append(('store_local', slot, E('bin', op, slot, rhs)))
