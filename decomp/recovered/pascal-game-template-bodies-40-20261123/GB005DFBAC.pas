@@ -1,0 +1,77 @@
+unit GB005DFBAC;
+interface
+type
+TV005DFBAC = class;
+TP005DFBAC = class(TObject) destructor Destroy; override; end;
+TV005DFBAC = class(TP005DFBAC)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  destructor Destroy; override;
+end;
+implementation
+procedure TV005DFBAC.V0;
+begin end;
+procedure TV005DFBAC.V1;
+begin end;
+procedure TV005DFBAC.V2;
+begin end;
+procedure TV005DFBAC.V3;
+begin end;
+procedure TV005DFBAC.V4;
+begin end;
+procedure TV005DFBAC.V5;
+begin end;
+procedure TV005DFBAC.V6;
+begin end;
+procedure TV005DFBAC.V7;
+begin end;
+procedure TV005DFBAC.V8;
+begin end;
+procedure TV005DFBAC.V9;
+begin end;
+procedure TV005DFBAC.V10;
+begin end;
+procedure TV005DFBAC.V11;
+begin end;
+procedure TV005DFBAC.V12;
+begin end;
+procedure TV005DFBAC.V13;
+begin end;
+procedure TV005DFBAC.V14;
+begin end;
+procedure TV005DFBAC.V15;
+begin end;
+procedure TV005DFBAC.V16;
+begin end;
+procedure TV005DFBAC.V17;
+begin end;
+procedure TV005DFBAC.V18;
+begin end;
+procedure TV005DFBAC.V19;
+begin end;
+destructor TP005DFBAC.Destroy;
+begin end;
+destructor TV005DFBAC.Destroy;
+begin
+  V19;
+  inherited Destroy;
+end;
+end.

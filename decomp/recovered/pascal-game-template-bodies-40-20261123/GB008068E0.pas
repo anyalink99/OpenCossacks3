@@ -1,0 +1,78 @@
+unit GB008068E0;
+interface
+type
+TV008068E0 = class;
+TP008068E0 = class(TObject) destructor Destroy; override; end;
+TV008068E0 = class(TP008068E0)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  destructor Destroy; override;
+end;
+implementation
+procedure TV008068E0.V0;
+begin end;
+procedure TV008068E0.V1;
+begin end;
+procedure TV008068E0.V2;
+begin end;
+procedure TV008068E0.V3;
+begin end;
+procedure TV008068E0.V4;
+begin end;
+procedure TV008068E0.V5;
+begin end;
+procedure TV008068E0.V6;
+begin end;
+procedure TV008068E0.V7;
+begin end;
+procedure TV008068E0.V8;
+begin end;
+procedure TV008068E0.V9;
+begin end;
+procedure TV008068E0.V10;
+begin end;
+procedure TV008068E0.V11;
+begin end;
+procedure TV008068E0.V12;
+begin end;
+procedure TV008068E0.V13;
+begin end;
+procedure TV008068E0.V14;
+begin end;
+procedure TV008068E0.V15;
+begin end;
+procedure TV008068E0.V16;
+begin end;
+procedure TV008068E0.V17;
+begin end;
+procedure TV008068E0.V18;
+begin end;
+procedure TV008068E0.V19;
+begin end;
+destructor TP008068E0.Destroy;
+begin end;
+destructor TV008068E0.Destroy;
+begin
+  V19;
+  V18;
+  inherited Destroy;
+end;
+end.

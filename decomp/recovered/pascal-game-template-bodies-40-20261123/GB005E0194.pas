@@ -1,0 +1,77 @@
+unit GB005E0194;
+interface
+type
+TV005E0194 = class;
+TP005E0194 = class(TObject) destructor Destroy; override; end;
+TV005E0194 = class(TP005E0194)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  destructor Destroy; override;
+end;
+implementation
+procedure TV005E0194.V0;
+begin end;
+procedure TV005E0194.V1;
+begin end;
+procedure TV005E0194.V2;
+begin end;
+procedure TV005E0194.V3;
+begin end;
+procedure TV005E0194.V4;
+begin end;
+procedure TV005E0194.V5;
+begin end;
+procedure TV005E0194.V6;
+begin end;
+procedure TV005E0194.V7;
+begin end;
+procedure TV005E0194.V8;
+begin end;
+procedure TV005E0194.V9;
+begin end;
+procedure TV005E0194.V10;
+begin end;
+procedure TV005E0194.V11;
+begin end;
+procedure TV005E0194.V12;
+begin end;
+procedure TV005E0194.V13;
+begin end;
+procedure TV005E0194.V14;
+begin end;
+procedure TV005E0194.V15;
+begin end;
+procedure TV005E0194.V16;
+begin end;
+procedure TV005E0194.V17;
+begin end;
+procedure TV005E0194.V18;
+begin end;
+procedure TV005E0194.V19;
+begin end;
+destructor TP005E0194.Destroy;
+begin end;
+destructor TV005E0194.Destroy;
+begin
+  V19;
+  inherited Destroy;
+end;
+end.

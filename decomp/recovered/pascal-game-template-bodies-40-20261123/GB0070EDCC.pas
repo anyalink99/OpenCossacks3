@@ -1,0 +1,77 @@
+unit GB0070EDCC;
+interface
+type
+TV0070EDCC = class;
+TP0070EDCC = class(TObject) destructor Destroy; override; end;
+TV0070EDCC = class(TP0070EDCC)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  destructor Destroy; override;
+end;
+implementation
+procedure TV0070EDCC.V0;
+begin end;
+procedure TV0070EDCC.V1;
+begin end;
+procedure TV0070EDCC.V2;
+begin end;
+procedure TV0070EDCC.V3;
+begin end;
+procedure TV0070EDCC.V4;
+begin end;
+procedure TV0070EDCC.V5;
+begin end;
+procedure TV0070EDCC.V6;
+begin end;
+procedure TV0070EDCC.V7;
+begin end;
+procedure TV0070EDCC.V8;
+begin end;
+procedure TV0070EDCC.V9;
+begin end;
+procedure TV0070EDCC.V10;
+begin end;
+procedure TV0070EDCC.V11;
+begin end;
+procedure TV0070EDCC.V12;
+begin end;
+procedure TV0070EDCC.V13;
+begin end;
+procedure TV0070EDCC.V14;
+begin end;
+procedure TV0070EDCC.V15;
+begin end;
+procedure TV0070EDCC.V16;
+begin end;
+procedure TV0070EDCC.V17;
+begin end;
+procedure TV0070EDCC.V18;
+begin end;
+procedure TV0070EDCC.V19;
+begin end;
+destructor TP0070EDCC.Destroy;
+begin end;
+destructor TV0070EDCC.Destroy;
+begin
+  V19;
+  inherited Destroy;
+end;
+end.

@@ -1,0 +1,294 @@
+unit GB004C980C;
+interface
+type
+TV004C980C = class;
+TW004C980C_1 = class;
+TW004C980C_2 = class;
+TW004C980C_3 = class;
+TW004C980C_4 = class;
+TW004C980C_5 = class;
+TW004C980C_6 = class;
+TW004C980C_7 = class;
+TW004C980C_8 = class;
+TW004C980C_9 = class;
+TW004C980C_10 = class;
+TW004C980C_11 = class;
+TP004C980C = class(TObject) destructor Destroy; override; end;
+TV004C980C = class(TP004C980C)
+  Pad0: array[0..51] of Byte;
+  F38: TW004C980C_1;
+  Pad1: array[0..3] of Byte;
+  F40: TW004C980C_4;
+  F44: TW004C980C_5;
+  F48: TW004C980C_7;
+  F4C: TW004C980C_8;
+  F50: TW004C980C_9;
+  Pad2: array[0..3] of Byte;
+  F58: TW004C980C_10;
+  Pad3: array[0..3] of Byte;
+  F60: TW004C980C_11;
+  Pad4: array[0..11] of Byte;
+  F70: TW004C980C_6;
+  Pad5: array[0..27] of Byte;
+  F90: TW004C980C_3;
+  F94: TW004C980C_2;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure dep_004C9A10;
+  procedure dep_004C96D4;
+  destructor Destroy; override;
+end;
+TW004C980C_1 = class(TObject)
+  procedure dep_00402EAC;
+end;
+TW004C980C_2 = class(TObject)
+
+end;
+TW004C980C_3 = class(TObject)
+
+end;
+TW004C980C_4 = class(TObject)
+
+end;
+TW004C980C_5 = class(TObject)
+
+end;
+TW004C980C_6 = class(TObject)
+
+end;
+TW004C980C_7 = class(TObject)
+
+end;
+TW004C980C_8 = class(TObject)
+
+end;
+TW004C980C_9 = class(TObject)
+
+end;
+TW004C980C_10 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  procedure V20; virtual;
+  procedure V21; virtual;
+  procedure V22; virtual;
+  procedure V23; virtual;
+  procedure V24; virtual;
+  procedure V25; virtual;
+  procedure V26; virtual;
+  procedure V27; virtual;
+  procedure V28; virtual;
+  procedure V29; virtual;
+  procedure V30; virtual;
+  procedure V31; virtual;
+  procedure V32(P0: TObject; P1: Integer); virtual;
+end;
+TW004C980C_11 = class(TObject)
+
+end;
+implementation
+procedure TV004C980C.V0;
+begin end;
+procedure TV004C980C.V1;
+begin end;
+procedure TV004C980C.V2;
+begin end;
+procedure TV004C980C.V3;
+begin end;
+procedure TV004C980C.V4;
+begin end;
+procedure TV004C980C.V5;
+begin end;
+procedure TV004C980C.V6;
+begin end;
+procedure TV004C980C.V7;
+begin end;
+procedure TV004C980C.V8;
+begin end;
+procedure TV004C980C.V9;
+begin end;
+procedure TV004C980C.V10;
+begin end;
+procedure TV004C980C.V11;
+begin end;
+procedure TV004C980C.V12;
+begin end;
+procedure TV004C980C.V13;
+begin end;
+procedure TV004C980C.V14;
+begin end;
+procedure TV004C980C.V15;
+begin end;
+procedure TV004C980C.V16;
+begin end;
+procedure TV004C980C.V17;
+begin end;
+procedure TV004C980C.V18;
+begin end;
+procedure TV004C980C.V19;
+begin end;
+procedure TV004C980C.V20;
+begin end;
+procedure TV004C980C.V21;
+begin end;
+procedure TV004C980C.V22;
+begin end;
+procedure TV004C980C.V23;
+begin end;
+procedure TV004C980C.V24;
+begin end;
+procedure TV004C980C.V25;
+begin end;
+procedure TV004C980C.V26;
+begin end;
+procedure TV004C980C.V27;
+begin end;
+procedure TV004C980C.V28;
+begin end;
+procedure TV004C980C.V29;
+begin end;
+procedure TV004C980C.V30;
+begin end;
+procedure TV004C980C.dep_004C9A10;
+begin end;
+procedure TV004C980C.dep_004C96D4;
+begin end;
+procedure TW004C980C_1.dep_00402EAC;
+begin end;
+procedure TW004C980C_10.V0;
+begin end;
+procedure TW004C980C_10.V1;
+begin end;
+procedure TW004C980C_10.V2;
+begin end;
+procedure TW004C980C_10.V3;
+begin end;
+procedure TW004C980C_10.V4;
+begin end;
+procedure TW004C980C_10.V5;
+begin end;
+procedure TW004C980C_10.V6;
+begin end;
+procedure TW004C980C_10.V7;
+begin end;
+procedure TW004C980C_10.V8;
+begin end;
+procedure TW004C980C_10.V9;
+begin end;
+procedure TW004C980C_10.V10;
+begin end;
+procedure TW004C980C_10.V11;
+begin end;
+procedure TW004C980C_10.V12;
+begin end;
+procedure TW004C980C_10.V13;
+begin end;
+procedure TW004C980C_10.V14;
+begin end;
+procedure TW004C980C_10.V15;
+begin end;
+procedure TW004C980C_10.V16;
+begin end;
+procedure TW004C980C_10.V17;
+begin end;
+procedure TW004C980C_10.V18;
+begin end;
+procedure TW004C980C_10.V19;
+begin end;
+procedure TW004C980C_10.V20;
+begin end;
+procedure TW004C980C_10.V21;
+begin end;
+procedure TW004C980C_10.V22;
+begin end;
+procedure TW004C980C_10.V23;
+begin end;
+procedure TW004C980C_10.V24;
+begin end;
+procedure TW004C980C_10.V25;
+begin end;
+procedure TW004C980C_10.V26;
+begin end;
+procedure TW004C980C_10.V27;
+begin end;
+procedure TW004C980C_10.V28;
+begin end;
+procedure TW004C980C_10.V29;
+begin end;
+procedure TW004C980C_10.V30;
+begin end;
+procedure TW004C980C_10.V31;
+begin end;
+procedure TW004C980C_10.V32(P0: TObject; P1: Integer);
+begin end;
+destructor TP004C980C.Destroy;
+begin end;
+destructor TV004C980C.Destroy;
+begin
+  dep_004C9A10;
+  F38.dep_00402EAC;
+  dep_004C96D4;
+  F94.Free;
+  F90.Free;
+  F40.Free;
+  F44.Free;
+  F70.Free;
+  F48.Free;
+  F4C.Free;
+  F50.Free;
+  if F58 <> nil then begin
+F58.V32(Self, 0);
+end;
+  if F60 <> nil then begin
+V30;
+F60.Free;
+end;
+  inherited Destroy;
+end;
+end.

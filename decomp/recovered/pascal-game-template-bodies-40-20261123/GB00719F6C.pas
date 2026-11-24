@@ -1,0 +1,77 @@
+unit GB00719F6C;
+interface
+type
+TV00719F6C = class;
+TP00719F6C = class(TObject) destructor Destroy; override; end;
+TV00719F6C = class(TP00719F6C)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  destructor Destroy; override;
+end;
+implementation
+procedure TV00719F6C.V0;
+begin end;
+procedure TV00719F6C.V1;
+begin end;
+procedure TV00719F6C.V2;
+begin end;
+procedure TV00719F6C.V3;
+begin end;
+procedure TV00719F6C.V4;
+begin end;
+procedure TV00719F6C.V5;
+begin end;
+procedure TV00719F6C.V6;
+begin end;
+procedure TV00719F6C.V7;
+begin end;
+procedure TV00719F6C.V8;
+begin end;
+procedure TV00719F6C.V9;
+begin end;
+procedure TV00719F6C.V10;
+begin end;
+procedure TV00719F6C.V11;
+begin end;
+procedure TV00719F6C.V12;
+begin end;
+procedure TV00719F6C.V13;
+begin end;
+procedure TV00719F6C.V14;
+begin end;
+procedure TV00719F6C.V15;
+begin end;
+procedure TV00719F6C.V16;
+begin end;
+procedure TV00719F6C.V17;
+begin end;
+procedure TV00719F6C.V18;
+begin end;
+procedure TV00719F6C.V19;
+begin end;
+destructor TP00719F6C.Destroy;
+begin end;
+destructor TV00719F6C.Destroy;
+begin
+  V19;
+  inherited Destroy;
+end;
+end.
