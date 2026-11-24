@@ -56,6 +56,7 @@ LSTRFIELD = __import__('os').environ.get('LSTRFIELD', '1') == '1'
 SINGLEWIN = __import__('os').environ.get('SINGLEWIN', '1') == '1'
 BOOLWIN = __import__('os').environ.get('BOOLWIN', '1') == '1'
 EMPTYTHEN = __import__('os').environ.get('EMPTYTHEN', '1') == '1'
+OBJPLUS = __import__('os').environ.get('OBJPLUS', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -508,6 +509,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             sparams[e.a[0]] = e
             return f'S{e.a[0]}'
         if e.k == 'bin':
+            if OBJPLUS and e.a[0] in ('+', '-') and e.a[2].k == 'imm' and (isobj(e.a[1]) or e.a[1].k == 'self'):
+                return f'(Integer({expr(e.a[1])}) {e.a[0]} {expr(e.a[2])})'  # an address inside the object
             return f'({expr(e.a[1])} {e.a[0]} {expr(e.a[2])})'
         if e.k == 'un':
             if e.a[0] in ('Sqr', 'Sqrt', 'Abs'):

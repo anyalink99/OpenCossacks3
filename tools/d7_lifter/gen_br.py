@@ -1028,6 +1028,14 @@ class Lifter(fpu.FPU):
                         cur.used_as_obj = True
                         regs['eax'] = E('addr', E('field', cur, rhs.a[0], 4)); loaded.add('eax')
                         continue
+                    if (RECADDR and mn == 'add' and rhs.k == 'imm' and 0 < rhs.a[0] < 0x10000
+                            and (cur.k == 'self' or cur.used_as_obj) and cur.k in ('self', 'param', 'sparam', 'field', 'local', 'ret', 'glob')):
+                        # the address of a record field inside the object (passed by reference)
+                        cur.used_as_obj = True; self.consume(cur)
+                        regs[r32] = E('addr', E('field', cur, rhs.a[0], 4))
+                        if r32 in ('eax', 'edx', 'ecx'):
+                            loaded.add(r32)
+                        continue
                     if cur.k in ('self',) or cur.used_as_obj:
                         raise Fail('pointer arithmetic')
                     self.consume(cur)
@@ -1268,6 +1276,7 @@ BOOLRES = __import__('os').environ.get('BOOLRES', '1') == '1'
 KEEPPUSH = __import__('os').environ.get('KEEPPUSH', '1') == '1'
 BYTERES2 = __import__('os').environ.get('BYTERES2', '1') == '1'
 LSTRLEN = __import__('os').environ.get('LSTRLEN', '1') == '1'
+RECADDR = __import__('os').environ.get('RECADDR', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
