@@ -16,6 +16,8 @@ Every other layer is delegated unchanged to the existing chain underneath.
 """
 from bisect import bisect_left
 from functools import partial
+import re
+import struct
 
 import zlib104_source_install as prior
 from operand_storage_install import specialize
@@ -24,6 +26,7 @@ KEY = 'source_alignment_fill'
 CODE_PADDING = (b'', b'\x90', b'\x8b\xc0', b'\x8d\x40\x00')
 STRING_KEYS = ('source_strings', 'source_typed_fields', 'source_operand_fields')
 STRING_TYPES = ('AnsiString', 'PAnsiChar', 'ShortString')
+DECLARED = ('code', 'string', 'struct')
 
 
 def fill_bytes(row):
@@ -35,6 +38,49 @@ def fill_bytes(row):
     if row['fill'] == 'zero':
         return bytes(size)
     raise ValueError('Unknown alignment fill kind')
+
+
+ENUM_KEY = 'source_enum_typeinfo'
+IDENT = re.compile(r'^[A-Za-z_][A-Za-z0-9_]*$')
+
+
+def short_string(text):
+    raw = text.encode('ascii')
+    if not 0 < len(raw) < 256:
+        raise ValueError('Invalid ShortString')
+    return bytes([len(raw)]) + raw
+
+
+def parse_enum(decl):
+    """`TName = (a, b, c)` -> (name, [a, b, c])."""
+    name, sep, body = decl.partition('=')
+    body = body.strip()
+    if not sep or not body.startswith('(') or not body.endswith(')'):
+        raise ValueError('Invalid enumeration declaration')
+    values = [v.strip() for v in body[1:-1].split(',')]
+    name = name.strip()
+    if not IDENT.match(name) or not values or not all(IDENT.match(v) for v in values):
+        raise ValueError('Invalid enumeration identifier')
+    return name, values
+
+
+def enum_typeinfo(row):
+    """Delphi 7 PPTypeInfo cell followed by the tkEnumeration record of a declared enumeration.
+
+    cell: address of the record; record: kind 3, name, ordinal type, MinValue 0,
+    MaxValue count-1, BaseType = address of the cell, value names, unit name."""
+    name, values = parse_enum(row['decl'])
+    if not IDENT.match(row['unit']) and not all(IDENT.match(p) for p in row['unit'].split('.')):
+        raise ValueError('Invalid unit name')
+    if len(values) > 256:
+        raise ValueError('Only byte-sized enumerations are supported')
+    va = row['va']
+    data = (struct.pack('<I', va + 4) + b'\x03' + short_string(name) + b'\x01'
+            + struct.pack('<iiI', 0, len(values) - 1, va)
+            + b''.join(short_string(v) for v in values) + short_string(row['unit']))
+    if len(data) != row['size']:
+        raise ValueError('Enumeration type information has a different size')
+    return data
 
 
 def owners(manifest):
@@ -74,10 +120,21 @@ def check(manifest):
             start, end = chunk['file_offset'] + offset, chunk['file_offset'] + offset + row['size']
             if (chunk['va'] + offset + row['size']) % 4:
                 raise ValueError('Alignment fill does not end on a four-byte boundary')
-            if start not in ends or end not in begins:
-                raise ValueError('Alignment fill is not between two source-built items')
-            if (begins[end] == 'code') != (row['fill'] == 'code'):
-                raise ValueError('Alignment fill kind differs from the following item')
+            if 'next' in row:
+                # Neighbours built by other source data producers (declaration strings, constants,
+                # class structures) are not visible in the manifest; the row declares them and the
+                # ownership verifier checks the declaration against the physical inventory.
+                if row.get('prev') not in DECLARED or row['next'] not in DECLARED:
+                    raise ValueError('Invalid declared alignment neighbours')
+                if end in begins and (begins[end] == 'string') != (row['next'] == 'string'):
+                    raise ValueError('Declared following item differs from the manifest')
+                if (row['next'] == 'string') == (row['fill'] == 'code'):
+                    raise ValueError('Alignment fill kind differs from the declared following item')
+            else:
+                if start not in ends or end not in begins:
+                    raise ValueError('Alignment fill is not between two source-built items')
+                if (begins[end] == 'code') != (row['fill'] == 'code'):
+                    raise ValueError('Alignment fill kind differs from the following item')
             index = bisect_left(starts, end)
             if index and items[index - 1][1] > start:
                 raise ValueError('Alignment fill overlaps a source-built item')
@@ -86,17 +143,53 @@ def check(manifest):
     return total
 
 
+def check_enums(manifest):
+    chunks = [chunk for chunk in manifest['chunks'] if chunk.get(ENUM_KEY)]
+    if not chunks:
+        return 0
+    items = owners(manifest)
+    starts = [start for start, _, _ in items]
+    total = 0
+    for chunk in chunks:
+        if not chunk.get('source_strings'):
+            raise ValueError('Type information requires a chunk with a checked opaque emission route')
+        spans = [(f['offset'], f['offset'] + f['size']) for key in (*STRING_KEYS, KEY) for f in chunk.get(key, ())]
+        for row in chunk[ENUM_KEY]:
+            data = enum_typeinfo(row)
+            lo, hi = row['offset'], row['offset'] + len(data)
+            if row['va'] != chunk['va'] + lo or lo < 0 or hi > chunk['size']:
+                raise ValueError('Type information outside its chunk')
+            spans.append((lo, hi))
+            start, end = chunk['file_offset'] + lo, chunk['file_offset'] + hi
+            index = bisect_left(starts, end)
+            if index and items[index - 1][1] > start:
+                raise ValueError('Type information overlaps a source-built item')
+            total += len(data)
+        spans.sort()
+        if any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
+            raise ValueError('Type information overlaps other source fields')
+    return total
+
+
 def validate(manifest, previous):
     previous(manifest)
     check(manifest)
+    check_enums(manifest)
 
 
 def emit(chunk, assembled, closed_ranges, previous):
     result = previous(chunk, assembled, closed_ranges)
     rows = chunk.get(KEY, ())
-    if not rows:
+    enums = chunk.get(ENUM_KEY, ())
+    if not rows and not enums:
         return result
     result = bytearray(result)
+    for row in enums:
+        data = enum_typeinfo(row)
+        lo, hi = row['offset'], row['offset'] + len(data)
+        if not any(left <= lo and hi <= right for left, right in closed_ranges):
+            raise ValueError('Type information is outside the chunk opaque reads')
+        result[lo:hi] = data
     for row in rows:
         lo = row['offset']
         data = fill_bytes(row)
