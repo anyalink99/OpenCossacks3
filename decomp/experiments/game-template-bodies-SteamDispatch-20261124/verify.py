@@ -44,7 +44,7 @@ def ownership(report):
                 assert int(k) in vas, k
     m = json.loads((D / 'recovered/project.json').read_bytes())
     for layer in [m['pascal']] + m['pascal_layers']:
-        if layer.get('module') != build.MODULE:
+        if layer.get('module') not in (build.MODULE, build.MODULE + '-loader'):
             for q in layer.get('functions', []):
                 assert not overlaps(q['va'], q['va'] + q['size']), hex(q['va'])
     for q in json.loads((ROOT / 'recovery/accepted.json').read_bytes())['functions']:
@@ -68,13 +68,17 @@ def install(report, n, write):
     layer.pop('skipped', None)
     layer.pop('unit_directories', None)
     layer['claim'] = 'Exact game routines written from shape templates over declared native call boundaries; edited behavior pending'
-    old = [q for q in m['pascal_layers'] if q.get('module') == build.MODULE]
+    resolver, loader = functions
+    assert 'cfg_profile' not in resolver['link_proof']
+    assert loader['link_proof']['cfg_profile'] == 'd7-except-multiframe-stack-v2'
+    layers = [dict(layer, functions=[resolver]), dict(layer, module=build.MODULE + '-loader', functions=[loader])]
+    old = [q for q in m['pascal_layers'] if q.get('module') in (build.MODULE, build.MODULE + '-loader')]
     if write:
         assert not old
-        m['pascal_layers'].append(layer)
+        m['pascal_layers'].extend(layers)
         p.write_bytes((json.dumps(m, indent=2) + '\n').encode())
     else:
-        assert old == [json.loads(ENC(layer))]
+        assert old == json.loads(ENC(layers))
 
 
 def main():
