@@ -29,3 +29,16 @@ cell and float binders in the exception path (round 48), typed constants in the 
     python decomp/experiments/run-20261124-publication/runner.py validate --claim UUID --cache .local/cache310 --workers 4
 
 Source edits and runtime behavior of the recovered bodies are pending.
+
+## Second publication of the day (pending)
+
+Local `main` adds, on top of the published 43419b64:
+
+- template rounds 60–61: 54 bodies, 4,015 bytes (plain routines, object results, addresses inside
+  objects, fields passed by address; round 60 adds the checked TRYCONT rule for code after a
+  try/finally that the index entry leaves out, see its README);
+- the second agent's RTL/VCL batch of 2026-11-24 (`work/niotid/rtl-vcl-scan-20261124`, 65 bodies,
+  16,436 bytes), merged with its manifest layers appended after the template rounds and the ledger
+  regenerated (`recovery.py ledger`, preflight passed).
+
+The same route applies; refresh the coverage map and daily history before the first validate.
