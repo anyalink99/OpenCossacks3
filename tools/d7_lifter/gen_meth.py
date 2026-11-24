@@ -801,6 +801,13 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             if {tl, tr} == {'Boolean', 'Byte'}:
                 # one byte compared with another: the Byte side read as Boolean (no code)
                 return (f'Boolean({lx}) {op} {rx}' if tl == 'Byte' else f'{lx} {op} Boolean({rx})')
+            if BYTEBOOL and tl == 'Boolean' and r.k == 'ret' and not isobj(r) and not getattr(r, 'string', False):
+                r.boolean = True  # a call result compared with a Boolean: the function returns Boolean
+                return f'{lx} {op} {ex(r)}'
+            if BYTEBOOL and tl == 'Boolean' and r.k == 'glob' and getattr(r, 'gw', 4) == 1:
+                return f'{lx} {op} Boolean({rx})'  # a byte global compared with a Boolean
+            if BYTEBOOL and tr == 'Boolean' and l.k == 'glob' and getattr(l, 'gw', 4) == 1:
+                return f'Boolean({lx}) {op} {rx}'
         if c[0] == 'cmp':
             _, l, op, r, uns = c
             if objish(l) or objish(r):
@@ -959,11 +966,13 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                             if vf.get(v.a[1], (None, None))[1] == 'Byte':
                                 vf[v.a[1]] = (vf[v.a[1]][0], 'Boolean')
                         if BYTEBOOL:
-                            t2_ = fc[st[1].a[1]][1]; sv_ = stype(v)
+                            t2_ = fc[st[1].a[1]][1]; sv_ = 'Boolean' if v.k == 'cond' else stype(v)
                             if t2_ == 'Boolean' and sv_ == 'Byte':
                                 rhs = f'Boolean({rhs})'  # a byte value stored into a Boolean field (no code)
                             elif t2_ == 'Byte' and sv_ == 'Boolean':
                                 rhs = f'Byte({rhs})'
+                    elif BYTEBOOL and v.k == 'cond' and st[1].k != 'field' and stype(st[1]) != 'Boolean':
+                        rhs = f'Byte({rhs})'  # a setCC truth value stored into a byte variable
                 lines.append(f'{lhs} := {rhs};')
             elif st[0] == 'gstore':
                 if not any(k_.startswith(f'var dep_{H(st[1])}:') for k_ in plain):
