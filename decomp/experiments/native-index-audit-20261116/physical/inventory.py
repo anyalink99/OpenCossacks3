@@ -53,6 +53,10 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    steam_name = 'steamwrap-export-storage-20261124'
+    steam = None
+    if any(row['source'].endswith('_steam_exports.asm') for row in manifest['chunks']):
+        steam = load_storage_adapter(steam_name, read)
     extensions = {name: load_storage_adapter(name, read)
                   for name in ('synedit-command-name-storage-20261122', 'library-ansi-storage-20261122',
                                'regex-error-literals-20261122')
@@ -73,6 +77,10 @@ def storage_adapters(manifest, read):
                    for row in manifest['chunks']):
             continue
         adapter = load_storage_adapter(experiment, read)
+        if steam is not None and experiment == 'script-declaration-storage-20261121':
+            def declaration_owners(reader, current, blob, previous=adapter.owners):
+                return previous(reader, steam.prior_manifest(reader, current), blob)
+            adapter = SimpleNamespace(owners=declaration_owners)
         if extensions and experiment == 'opaque-source-audit-20261122':
             def previous_owners(reader, current, blob, previous=adapter.owners):
                 for extension in extensions.values():
@@ -81,6 +89,8 @@ def storage_adapters(manifest, read):
             adapter = SimpleNamespace(owners=previous_owners)
         yield experiment, adapter
     yield from extensions.items()
+    if steam is not None:
+        yield steam_name, steam
     operand_names = 'pascal-string-operand-storage-20261122'
     if any(row.get('source_operand_proof') == operand_names for row in manifest['chunks']):
         yield operand_names, load_storage_adapter(operand_names, read)
