@@ -335,6 +335,23 @@ shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed rout
   tkRecord 44, tkVariant 23) by matching RTTI records; code after a try/finally that the index entry
   leaves out (about 41 routines) needs an ownership decision first.
 
+**Rounds 55–57 and after** (same day):
+- Routine addresses as arguments and method pointers assigned by halves (`PROCADDR`, round 56).
+- Comparisons stored with `setCC` are Boolean expressions, and functions returning them Boolean
+  functions (`SETCC`); a `movzx` of a call result makes a Word function (`WORDRES`); round 57.
+- Stack arguments pushed before a call that pops nothing (plain `ret`, read from the callee) belong to
+  the later call whose register argument that call computes (`KEEPPUSH`, round 57: +25 compiling,
+  +17 proved in one sweep).
+- Byte values stored into Boolean fields, byte globals and call results compared with Booleans, and
+  truth values stored into byte variables are cast (`BYTEBOOL`); 8-byte fields read by the FPU are
+  Double, globals assigned to strings AnsiString (`DBLFIELD`); byte fields and small constants
+  returned on every path make a Byte function (`BYTERES2`).
+- Parameters read and written only as a dword at offset 0 are `var` parameters (`VARINT`).
+- `ASSIGNED=1` (variant, with `TEMPS=1` in the matrix) writes nil tests of fields as `Assigned()`;
+  it compiles to the same code as `<> nil`, so it helps only through the temporaries it comes with.
+- Dead ends measured: the "mov/cmp" class (native `cmp [reg+N], 0` where the compiled code caches
+  the path in a register) is a local or `with` the native keeps for the object, not a compare form.
+
 **What remains.** Of 6,129 pool routines left after round 44, 4,804 (1.22 MB) are lifted by no
 lifter, 210 lift but do not compile and 1,115 compile and differ. The largest mismatch classes are
 register choice (228) and one saved register more in the native (225), where the source kept a
