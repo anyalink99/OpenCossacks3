@@ -7,7 +7,7 @@ the earlier proofs.
 | Kind | Words | Bytes | Derivation |
 | --- | ---: | ---: | --- |
 | Pascal operands of 239 bodies accepted after the 2026-11-24 selection | 2,220 | 4,440 | `generate`/`source_fields` of [pascal-operand-relocations-20261124](../pascal-operand-relocations-20261124/operands.py): typed absolute fields of accepted link proofs |
-| Four-byte address fields inside source-owned data (RTTI property and type cells, reflection, dynamic method tables, pointer tables) | 9,026 | 18,052 | location of a field emitted by a source data route; the image holds an image address there |
+| Four-byte address fields inside source-owned data (RTTI property and type cells, reflection, dynamic method tables, pointer tables, enumeration cells) | 9,246 | 18,492 | location of a field emitted by a source data route; the image holds an image address there |
 
 Each word is `(3 << 12) | ((owner + delta) & 0xfff)` or `(3 << 12) | (field & 0xfff)`.
 [physical.py](physical.py) restores the earlier chunk row, re-derives the Pascal words,

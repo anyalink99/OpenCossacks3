@@ -789,6 +789,7 @@
       ],
       "file_offset": 1024,
       "instructions": 18995,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 331,
       "reassembled_bytes": 51183,
       "reassembled_instructions": 18840,
@@ -1533,6 +1534,30 @@
           "size": 2
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4254688,
+            83
+          ],
+          "offset": 56396,
+          "size": 4,
+          "type": "Single",
+          "va": 4254796,
+          "value": "86400000.0"
+        },
+        {
+          "binding": [
+            4261132,
+            94
+          ],
+          "offset": 62868,
+          "size": 4,
+          "type": "Single",
+          "va": 4261268,
+          "value": "0.0"
+        }
+      ],
       "source_sha256": "d31785ba7f522ee4f34741e7d836b59a12d5d6190752756d9d6af6e09812d190",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
@@ -1863,6 +1888,7 @@
       ],
       "file_offset": 66561,
       "instructions": 13037,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 137,
       "reassembled_bytes": 38419,
       "reassembled_instructions": 12993,
@@ -2642,6 +2668,74 @@
           "size": 1
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4302860,
+            280
+          ],
+          "offset": 40023,
+          "size": 4,
+          "type": "Single",
+          "va": 4303960,
+          "value": "10000.0"
+        },
+        {
+          "binding": [
+            4305616,
+            284
+          ],
+          "offset": 42767,
+          "size": 4,
+          "type": "Single",
+          "va": 4306704,
+          "value": "10000.0"
+        },
+        {
+          "binding": [
+            4307148,
+            182
+          ],
+          "offset": 44047,
+          "size": 4,
+          "type": "Single",
+          "va": 4307984,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4311736,
+            167
+          ],
+          "offset": 48767,
+          "size": 4,
+          "type": "Single",
+          "va": 4312704,
+          "value": "10000.0"
+        },
+        {
+          "binding": [
+            4320984,
+            138
+          ],
+          "offset": 57435,
+          "size": 4,
+          "type": "Single",
+          "va": 4321372,
+          "value": "10000.0"
+        },
+        {
+          "binding": [
+            4329312,
+            17
+          ],
+          "offset": 65427,
+          "size": 4,
+          "type": "Single",
+          "va": 4329364,
+          "value": "0.0"
+        }
+      ],
       "source_sha256": "545b83b0897b76b877b0ef7186149334b01c0303691fe123f4049d183c188ba6",
       "source_strings": [
         {
@@ -2988,6 +3082,7 @@
       ],
       "file_offset": 132098,
       "instructions": 15510,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 123,
       "reassembled_bytes": 39996,
       "reassembled_instructions": 15465,
@@ -4992,6 +5087,129 @@
           "size": 1
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4330828,
+            144
+          ],
+          "offset": 1630,
+          "size": 4,
+          "type": "Single",
+          "va": 4331104,
+          "value": "10000.0"
+        },
+        {
+          "binding": [
+            4331108,
+            154
+          ],
+          "offset": 2134,
+          "size": 4,
+          "type": "Single",
+          "va": 4331608,
+          "value": "10000.0"
+        },
+        {
+          "binding": [
+            4347380,
+            39
+          ],
+          "offset": 18022,
+          "size": 4,
+          "type": "Bytes",
+          "va": 4347496,
+          "value": "ffffffff"
+        },
+        {
+          "binding": [
+            4365964,
+            57
+          ],
+          "offset": 36566,
+          "size": 4,
+          "type": "Single",
+          "va": 4366040,
+          "value": "10000.0"
+        },
+        {
+          "binding": [
+            4366560,
+            10
+          ],
+          "offset": 37146,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4366620,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4373692,
+            137
+          ],
+          "offset": 45222,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4374696,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4373692,
+            920
+          ],
+          "offset": 45238,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4374712,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4375316,
+            11
+          ],
+          "offset": 45906,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4375380,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4375720,
+            71
+          ],
+          "offset": 46334,
+          "size": 4,
+          "type": "Single",
+          "va": 4375808,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4383680,
+            22
+          ],
+          "offset": 54278,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4383752,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4384264,
+            24
+          ],
+          "offset": 54874,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4384348,
+          "value": "1002"
+        }
+      ],
       "source_sha256": "d2e562e30dedcce0913b246a83ae2d99803b863c0802c431b6850443fde52255",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
@@ -6090,6 +6308,7 @@
       ],
       "file_offset": 197634,
       "instructions": 14214,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 258,
       "reassembled_bytes": 38386,
       "reassembled_instructions": 14110,
@@ -8124,6 +8343,580 @@
           "size": 2
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4399496,
+            144
+          ],
+          "offset": 4678,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4399688,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4399784,
+            62
+          ],
+          "offset": 5470,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4400480,
+          "value": "09"
+        },
+        {
+          "binding": [
+            4399784,
+            236
+          ],
+          "offset": 5474,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4400484,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4400488,
+            26
+          ],
+          "offset": 5606,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4400616,
+          "value": "0b"
+        },
+        {
+          "binding": [
+            4400488,
+            39
+          ],
+          "offset": 5610,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4400620,
+          "value": "09"
+        },
+        {
+          "binding": [
+            4400624,
+            47
+          ],
+          "offset": 5782,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4400792,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4400796,
+            15
+          ],
+          "offset": 5834,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4400844,
+          "value": "09"
+        },
+        {
+          "binding": [
+            4400848,
+            15
+          ],
+          "offset": 5894,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4400904,
+          "value": "09"
+        },
+        {
+          "binding": [
+            4400988,
+            15
+          ],
+          "offset": 6034,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401044,
+          "value": "09"
+        },
+        {
+          "binding": [
+            4401048,
+            18
+          ],
+          "offset": 6090,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401100,
+          "value": "0d"
+        },
+        {
+          "binding": [
+            4401144,
+            11
+          ],
+          "offset": 6174,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401184,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4401188,
+            18
+          ],
+          "offset": 6230,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401240,
+          "value": "0d"
+        },
+        {
+          "binding": [
+            4401244,
+            21
+          ],
+          "offset": 6302,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401312,
+          "value": "0d"
+        },
+        {
+          "binding": [
+            4401336,
+            22
+          ],
+          "offset": 6382,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401392,
+          "value": "0f"
+        },
+        {
+          "binding": [
+            4401440,
+            26
+          ],
+          "offset": 6566,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401576,
+          "value": "0b"
+        },
+        {
+          "binding": [
+            4401580,
+            35
+          ],
+          "offset": 6726,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401736,
+          "value": "0b"
+        },
+        {
+          "binding": [
+            4401740,
+            11
+          ],
+          "offset": 6794,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4401804,
+          "value": "03"
+        },
+        {
+          "binding": [
+            4402040,
+            8
+          ],
+          "offset": 7062,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4402072,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4402108,
+            11
+          ],
+          "offset": 7138,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4402148,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4402152,
+            21
+          ],
+          "offset": 7210,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4402220,
+          "value": "05"
+        },
+        {
+          "binding": [
+            4402224,
+            8
+          ],
+          "offset": 7246,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4402256,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4402260,
+            12
+          ],
+          "offset": 7278,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4402288,
+          "value": "0f"
+        },
+        {
+          "binding": [
+            4402292,
+            12
+          ],
+          "offset": 7370,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4402380,
+          "value": "0e"
+        },
+        {
+          "binding": [
+            4402472,
+            17
+          ],
+          "offset": 7574,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4402584,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4420400,
+            21
+          ],
+          "offset": 25978,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4420988,
+          "value": "0f"
+        },
+        {
+          "binding": [
+            4425992,
+            230
+          ],
+          "offset": 31674,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4426684,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4427208,
+            11
+          ],
+          "offset": 32258,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4427268,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4429720,
+            74
+          ],
+          "offset": 34918,
+          "size": 24,
+          "type": "AnsiString",
+          "va": 4429928,
+          "value": "GetMonitorInfoA"
+        },
+        {
+          "binding": [
+            4429952,
+            17
+          ],
+          "offset": 35050,
+          "size": 25,
+          "type": "AnsiString",
+          "va": 4430060,
+          "value": "GetSystemMetrics"
+        },
+        {
+          "binding": [
+            4430088,
+            22
+          ],
+          "offset": 35198,
+          "size": 24,
+          "type": "AnsiString",
+          "va": 4430208,
+          "value": "MonitorFromRect"
+        },
+        {
+          "binding": [
+            4430232,
+            24
+          ],
+          "offset": 35346,
+          "size": 26,
+          "type": "AnsiString",
+          "va": 4430356,
+          "value": "MonitorFromWindow"
+        },
+        {
+          "binding": [
+            4430384,
+            19
+          ],
+          "offset": 35498,
+          "size": 25,
+          "type": "AnsiString",
+          "va": 4430508,
+          "value": "MonitorFromPoint"
+        },
+        {
+          "binding": [
+            4430536,
+            25
+          ],
+          "offset": 35706,
+          "size": 23,
+          "type": "AnsiString",
+          "va": 4430716,
+          "value": "GetMonitorInfo"
+        },
+        {
+          "binding": [
+            4430748,
+            25
+          ],
+          "offset": 35918,
+          "size": 24,
+          "type": "AnsiString",
+          "va": 4430928,
+          "value": "GetMonitorInfoA"
+        },
+        {
+          "binding": [
+            4430960,
+            25
+          ],
+          "offset": 36130,
+          "size": 24,
+          "type": "AnsiString",
+          "va": 4431140,
+          "value": "GetMonitorInfoW"
+        },
+        {
+          "binding": [
+            4431172,
+            25
+          ],
+          "offset": 36438,
+          "size": 28,
+          "type": "AnsiString",
+          "va": 4431448,
+          "value": "EnumDisplayMonitors"
+        },
+        {
+          "binding": [
+            4431648,
+            11
+          ],
+          "offset": 36670,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4431680,
+          "value": "aec8e9941235fa8ef93f"
+        },
+        {
+          "binding": [
+            4431692,
+            11
+          ],
+          "offset": 36714,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4431724,
+          "value": "c3bd0f1ed3e02ee50440"
+        },
+        {
+          "binding": [
+            4431804,
+            24
+          ],
+          "offset": 36838,
+          "size": 4,
+          "type": "Single",
+          "va": 4431848,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4431852,
+            24
+          ],
+          "offset": 36886,
+          "size": 4,
+          "type": "Single",
+          "va": 4431896,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4431916,
+            11
+          ],
+          "offset": 37090,
+          "size": 4,
+          "type": "Single",
+          "va": 4432100,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4431916,
+            111
+          ],
+          "offset": 37094,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4432104,
+          "value": "00000000feffffff1d40"
+        },
+        {
+          "binding": [
+            4432628,
+            8
+          ],
+          "offset": 37762,
+          "size": 4,
+          "type": "Single",
+          "va": 4432772,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4432628,
+            48
+          ],
+          "offset": 37766,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4432776,
+          "value": "5be14dc4be9495e6c93f"
+        },
+        {
+          "binding": [
+            4445408,
+            28
+          ],
+          "offset": 50478,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4445488,
+          "value": "0f"
+        },
+        {
+          "binding": [
+            4451696,
+            43
+          ],
+          "offset": 56802,
+          "size": 4,
+          "type": "Single",
+          "va": 4451812,
+          "value": "7.34689574457787e-40"
+        },
+        {
+          "binding": [
+            4451696,
+            51
+          ],
+          "offset": 56806,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4451816,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4454912,
+            33
+          ],
+          "offset": 60070,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4455080,
+          "value": "0100"
+        },
+        {
+          "binding": [
+            4455632,
+            60
+          ],
+          "offset": 60846,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4455856,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            4456620,
+            26
+          ],
+          "offset": 61714,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4456724,
+          "value": "04"
+        },
+        {
+          "binding": [
+            4457044,
+            185
+          ],
+          "offset": 62494,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4457504,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4459420,
+            9
+          ],
+          "offset": 64430,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4459440,
+          "value": "0400"
+        }
+      ],
       "source_sha256": "298efcf618cfb8dac9bd818f0d8271887354f8934e33e9f1f838b8c4e0e41510",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
@@ -8721,6 +9514,7 @@
       "file_offset": 263170,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 6334,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 24,
       "reassembled_bytes": 17841,
       "reassembled_instructions": 6310,
@@ -10168,6 +10962,96 @@
           "fill": "code",
           "offset": 65479,
           "size": 3
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4471532,
+            37
+          ],
+          "offset": 11134,
+          "size": 4,
+          "type": "Single",
+          "va": 4471680,
+          "value": "2.8698592549372254e-42"
+        },
+        {
+          "binding": [
+            4472624,
+            199
+          ],
+          "offset": 12370,
+          "size": 4,
+          "type": "Single",
+          "va": 4472916,
+          "value": "8.96831017167883e-44"
+        },
+        {
+          "binding": [
+            4473024,
+            32
+          ],
+          "offset": 12582,
+          "size": 4,
+          "type": "Single",
+          "va": 4473128,
+          "value": "2.8698592549372254e-42"
+        },
+        {
+          "binding": [
+            4474608,
+            28
+          ],
+          "offset": 14246,
+          "size": 4,
+          "type": "Single",
+          "va": 4474792,
+          "value": "3.1991643940535574e-42"
+        },
+        {
+          "binding": [
+            4474608,
+            54
+          ],
+          "offset": 14250,
+          "size": 4,
+          "type": "Single",
+          "va": 4474796,
+          "value": "3.6734198463196485e-40"
+        },
+        {
+          "binding": [
+            4474608,
+            60
+          ],
+          "offset": 14254,
+          "size": 4,
+          "type": "Single",
+          "va": 4474800,
+          "value": "8.96831017167883e-44"
+        },
+        {
+          "binding": [
+            4476272,
+            11
+          ],
+          "offset": 15782,
+          "size": 4,
+          "type": "Single",
+          "va": 4476328,
+          "value": "8.96831017167883e-44"
+        },
+        {
+          "binding": [
+            4489728,
+            89
+          ],
+          "offset": 29370,
+          "size": 4,
+          "type": "Single",
+          "va": 4489916,
+          "value": "1.821688003622262e-43"
         }
       ],
       "source_sha256": "6e7c631d211a78eab7d5fd10b2cbba8e6381660af6b968976f36f6b5db7ffce1",
@@ -14477,6 +15361,7 @@
       ],
       "file_offset": 328706,
       "instructions": 12085,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 87,
       "reassembled_bytes": 34410,
       "reassembled_instructions": 12035,
@@ -16420,6 +17305,261 @@
           "size": 1
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4527140,
+            66
+          ],
+          "offset": 1246,
+          "size": 4,
+          "type": "Single",
+          "va": 4527328,
+          "value": "1.807675018979014e-43"
+        },
+        {
+          "binding": [
+            4530640,
+            41
+          ],
+          "offset": 4658,
+          "size": 4,
+          "type": "Single",
+          "va": 4530740,
+          "value": "3.687783155578978e-40"
+        },
+        {
+          "binding": [
+            4532040,
+            28
+          ],
+          "offset": 6038,
+          "size": 4,
+          "type": "Single",
+          "va": 4532120,
+          "value": "2.6904930515036488e-43"
+        },
+        {
+          "binding": [
+            4535324,
+            164
+          ],
+          "offset": 9454,
+          "size": 4,
+          "type": "Single",
+          "va": 4535536,
+          "value": "1.793662034335766e-43"
+        },
+        {
+          "binding": [
+            4546488,
+            33
+          ],
+          "offset": 20886,
+          "size": 4,
+          "type": "Single",
+          "va": 4546968,
+          "value": "2.802596928649634e-45"
+        },
+        {
+          "binding": [
+            4546488,
+            44
+          ],
+          "offset": 20890,
+          "size": 4,
+          "type": "Single",
+          "va": 4546972,
+          "value": "3.4438311059246704e-41"
+        },
+        {
+          "binding": [
+            4549448,
+            155
+          ],
+          "offset": 23610,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4549692,
+          "value": "06"
+        },
+        {
+          "binding": [
+            4549448,
+            167
+          ],
+          "offset": 23614,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4549696,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4551648,
+            6
+          ],
+          "offset": 25638,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4551720,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4556132,
+            63
+          ],
+          "offset": 30174,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4556256,
+          "value": "0100"
+        },
+        {
+          "binding": [
+            4557576,
+            2
+          ],
+          "offset": 31514,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4557596,
+          "value": "10"
+        },
+        {
+          "binding": [
+            4557600,
+            4
+          ],
+          "offset": 31550,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4557632,
+          "value": "04"
+        },
+        {
+          "binding": [
+            4562168,
+            39
+          ],
+          "offset": 36210,
+          "size": 4,
+          "type": "Single",
+          "va": 4562292,
+          "value": "5.605193857299268e-44"
+        },
+        {
+          "binding": [
+            4562168,
+            49
+          ],
+          "offset": 36214,
+          "size": 4,
+          "type": "Single",
+          "va": 4562296,
+          "value": "5.885453550164232e-44"
+        },
+        {
+          "binding": [
+            4565728,
+            35
+          ],
+          "offset": 40078,
+          "size": 4,
+          "type": "Single",
+          "va": 4566160,
+          "value": "9.207511819539076e-41"
+        },
+        {
+          "binding": [
+            4565728,
+            77
+          ],
+          "offset": 40082,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4566164,
+          "value": "02"
+        },
+        {
+          "binding": [
+            4571516,
+            30
+          ],
+          "offset": 45806,
+          "size": 4,
+          "type": "Single",
+          "va": 4571888,
+          "value": "9.207371689692643e-41"
+        },
+        {
+          "binding": [
+            4571892,
+            10
+          ],
+          "offset": 45878,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4571960,
+          "value": "0900"
+        },
+        {
+          "binding": [
+            4571892,
+            17
+          ],
+          "offset": 45882,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4571964,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            4576460,
+            1034
+          ],
+          "offset": 52510,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4578592,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4585204,
+            145
+          ],
+          "offset": 59386,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4585468,
+          "value": "02"
+        },
+        {
+          "binding": [
+            4587460,
+            12
+          ],
+          "offset": 61430,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4587512,
+          "value": "1100"
+        },
+        {
+          "binding": [
+            4587460,
+            23
+          ],
+          "offset": 61434,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4587516,
+          "value": "0000"
+        }
+      ],
       "source_sha256": "4b7ab02a83bed318fabc22a3f3157e91488351c5947fb1a5d535f001d5882568",
       "source_strings": [
         {
@@ -16601,6 +17741,7 @@
       ],
       "file_offset": 394242,
       "instructions": 6878,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 27,
       "reassembled_bytes": 19684,
       "reassembled_instructions": 6854,
@@ -18302,6 +19443,195 @@
           "offset": 65405,
           "prev": "string",
           "size": 1
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4618968,
+            28
+          ],
+          "offset": 27438,
+          "size": 4,
+          "type": "Single",
+          "va": 4619056,
+          "value": "3.704514659243016e-40"
+        },
+        {
+          "binding": [
+            4620320,
+            32
+          ],
+          "offset": 28846,
+          "size": 4,
+          "type": "Single",
+          "va": 4620464,
+          "value": "2.8698592549372254e-42"
+        },
+        {
+          "binding": [
+            4620320,
+            92
+          ],
+          "offset": 28850,
+          "size": 4,
+          "type": "Single",
+          "va": 4620468,
+          "value": "8.96831017167883e-44"
+        },
+        {
+          "binding": [
+            4621928,
+            38
+          ],
+          "offset": 30470,
+          "size": 4,
+          "type": "Single",
+          "va": 4622088,
+          "value": "9.528829557408756e-43"
+        },
+        {
+          "binding": [
+            4621928,
+            48
+          ],
+          "offset": 30474,
+          "size": 4,
+          "type": "Single",
+          "va": 4622092,
+          "value": "9.753037311700727e-43"
+        },
+        {
+          "binding": [
+            4623704,
+            22
+          ],
+          "offset": 32142,
+          "size": 4,
+          "type": "Single",
+          "va": 4623760,
+          "value": "7.174648137343064e-43"
+        },
+        {
+          "binding": [
+            4627024,
+            43
+          ],
+          "offset": 35642,
+          "size": 4,
+          "type": "Single",
+          "va": 4627260,
+          "value": "2.390334920445273e-41"
+        },
+        {
+          "binding": [
+            4627024,
+            53
+          ],
+          "offset": 35646,
+          "size": 4,
+          "type": "Single",
+          "va": 4627264,
+          "value": "2.3925769979881927e-41"
+        },
+        {
+          "binding": [
+            4629208,
+            67
+          ],
+          "offset": 37858,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4629476,
+          "value": "0100"
+        },
+        {
+          "binding": [
+            4631180,
+            23
+          ],
+          "offset": 39622,
+          "size": 4,
+          "type": "Single",
+          "va": 4631240,
+          "value": "7.174648137343064e-43"
+        },
+        {
+          "binding": [
+            4635300,
+            28
+          ],
+          "offset": 43778,
+          "size": 4,
+          "type": "Single",
+          "va": 4635396,
+          "value": "2.2420775429197073e-43"
+        },
+        {
+          "binding": [
+            4635680,
+            49
+          ],
+          "offset": 44170,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4635788,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4636128,
+            61
+          ],
+          "offset": 44614,
+          "size": 4,
+          "type": "Single",
+          "va": 4636232,
+          "value": "2.2420775429197073e-43"
+        },
+        {
+          "binding": [
+            4638484,
+            43
+          ],
+          "offset": 47094,
+          "size": 4,
+          "type": "Single",
+          "va": 4638712,
+          "value": "3.1389085600875902e-43"
+        },
+        {
+          "binding": [
+            4638484,
+            53
+          ],
+          "offset": 47098,
+          "size": 4,
+          "type": "Single",
+          "va": 4638716,
+          "value": "3.363116314379561e-43"
+        },
+        {
+          "binding": [
+            4644328,
+            28
+          ],
+          "offset": 52818,
+          "size": 4,
+          "type": "Single",
+          "va": 4644436,
+          "value": "3.108079993872444e-42"
+        },
+        {
+          "binding": [
+            4646196,
+            124
+          ],
+          "offset": 54774,
+          "size": 10,
+          "type": "AnsiString",
+          "va": 4646392,
+          "value": "\\"
         }
       ],
       "source_sha256": "29ee0f9cffa763b68fe0eb49c1dc3e61c7c8a822dcf142ba30bba5c4ab846a26",
@@ -21930,6 +23260,7 @@
       ],
       "file_offset": 459778,
       "instructions": 11687,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 51,
       "reassembled_bytes": 32932,
       "reassembled_instructions": 11657,
@@ -23560,6 +24891,228 @@
           "fill": "code",
           "offset": 65479,
           "size": 3
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4667196,
+            6
+          ],
+          "offset": 10122,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4667276,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4667280,
+            6
+          ],
+          "offset": 10182,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4667336,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4667340,
+            6
+          ],
+          "offset": 10258,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4667412,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4668008,
+            36
+          ],
+          "offset": 10954,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4668108,
+          "value": "05"
+        },
+        {
+          "binding": [
+            4668008,
+            45
+          ],
+          "offset": 10958,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4668112,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4668116,
+            30
+          ],
+          "offset": 11058,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4668212,
+          "value": "0a"
+        },
+        {
+          "binding": [
+            4668116,
+            39
+          ],
+          "offset": 11062,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4668216,
+          "value": "02"
+        },
+        {
+          "binding": [
+            4670684,
+            32
+          ],
+          "offset": 13646,
+          "size": 4,
+          "type": "Single",
+          "va": 4670800,
+          "value": "1.8367099231598242e-40"
+        },
+        {
+          "binding": [
+            4672780,
+            28
+          ],
+          "offset": 15718,
+          "size": 4,
+          "type": "Single",
+          "va": 4672872,
+          "value": "2.396220373995437e-43"
+        },
+        {
+          "binding": [
+            4673480,
+            33
+          ],
+          "offset": 16698,
+          "size": 4,
+          "type": "Single",
+          "va": 4673852,
+          "value": "2.396220373995437e-43"
+        },
+        {
+          "binding": [
+            4673480,
+            192
+          ],
+          "offset": 16702,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4673856,
+          "value": "07"
+        },
+        {
+          "binding": [
+            4674740,
+            527
+          ],
+          "offset": 18214,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4675368,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4676600,
+            16
+          ],
+          "offset": 19490,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4676644,
+          "value": "04"
+        },
+        {
+          "binding": [
+            4676648,
+            16
+          ],
+          "offset": 19538,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4676692,
+          "value": "08"
+        },
+        {
+          "binding": [
+            4676988,
+            276
+          ],
+          "offset": 20906,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4678060,
+          "value": "1100"
+        },
+        {
+          "binding": [
+            4676988,
+            283
+          ],
+          "offset": 20910,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4678064,
+          "value": "0100"
+        },
+        {
+          "binding": [
+            4681956,
+            223
+          ],
+          "offset": 25330,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4682484,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4681956,
+            335
+          ],
+          "offset": 25334,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4682488,
+          "value": "09"
+        },
+        {
+          "binding": [
+            4681956,
+            377
+          ],
+          "offset": 25338,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4682492,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4721180,
+            16
+          ],
+          "offset": 64078,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4721232,
+          "value": "00"
         }
       ],
       "source_sha256": "498a470a575a0ceed916456f88324fa342b0c6230a9016dd3d934203d716df8d",
@@ -25483,6 +27036,7 @@
       ],
       "file_offset": 525314,
       "instructions": 16447,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 146,
       "reassembled_bytes": 44802,
       "reassembled_instructions": 16338,
@@ -27640,6 +29194,305 @@
           "size": 3
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4725812,
+            1980
+          ],
+          "offset": 5462,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4728152,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4728156,
+            1988
+          ],
+          "offset": 7838,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4730528,
+          "value": "01"
+        },
+        {
+          "binding": [
+            4738980,
+            11
+          ],
+          "offset": 16342,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4739032,
+          "value": "0900"
+        },
+        {
+          "binding": [
+            4738980,
+            22
+          ],
+          "offset": 16346,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4739036,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            4762636,
+            44
+          ],
+          "offset": 40154,
+          "size": 4,
+          "type": "Single",
+          "va": 4762844,
+          "value": "2.382207389352189e-43"
+        },
+        {
+          "binding": [
+            4762636,
+            79
+          ],
+          "offset": 40158,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4762848,
+          "value": "03"
+        },
+        {
+          "binding": [
+            4764000,
+            31
+          ],
+          "offset": 41590,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4764280,
+          "value": "03"
+        },
+        {
+          "binding": [
+            4765396,
+            37
+          ],
+          "offset": 42806,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4765496,
+          "value": "0900"
+        },
+        {
+          "binding": [
+            4765396,
+            48
+          ],
+          "offset": 42810,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4765500,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            4765520,
+            39
+          ],
+          "offset": 43250,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4765940,
+          "value": "1f"
+        },
+        {
+          "binding": [
+            4765520,
+            279
+          ],
+          "offset": 43254,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4765944,
+          "value": "05"
+        },
+        {
+          "binding": [
+            4765520,
+            285
+          ],
+          "offset": 43258,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4765948,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4765520,
+            320
+          ],
+          "offset": 43262,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4765952,
+          "value": "0a"
+        },
+        {
+          "binding": [
+            4772288,
+            51
+          ],
+          "offset": 49670,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4772360,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4772392,
+            58
+          ],
+          "offset": 49782,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4772472,
+          "value": "40"
+        },
+        {
+          "binding": [
+            4772636,
+            16
+          ],
+          "offset": 49982,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4772672,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4772676,
+            16
+          ],
+          "offset": 50022,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4772712,
+          "value": "40"
+        },
+        {
+          "binding": [
+            4772716,
+            16
+          ],
+          "offset": 50062,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4772752,
+          "value": "00"
+        },
+        {
+          "binding": [
+            4772756,
+            16
+          ],
+          "offset": 50102,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4772792,
+          "value": "40"
+        },
+        {
+          "binding": [
+            4773412,
+            17
+          ],
+          "offset": 50890,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4773580,
+          "value": "0300"
+        },
+        {
+          "binding": [
+            4773412,
+            28
+          ],
+          "offset": 50894,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4773584,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            4776016,
+            185
+          ],
+          "offset": 53614,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4776304,
+          "value": "0f"
+        },
+        {
+          "binding": [
+            4778080,
+            162
+          ],
+          "offset": 55754,
+          "size": 4,
+          "type": "Single",
+          "va": 4778444,
+          "value": "1.4363309259329375e-42"
+        },
+        {
+          "binding": [
+            4778448,
+            55
+          ],
+          "offset": 55838,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4778528,
+          "value": "03"
+        },
+        {
+          "binding": [
+            4781452,
+            115
+          ],
+          "offset": 58974,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4781664,
+          "value": "03"
+        },
+        {
+          "binding": [
+            4786368,
+            9
+          ],
+          "offset": 63750,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4786440,
+          "value": "0a00"
+        },
+        {
+          "binding": [
+            4786368,
+            20
+          ],
+          "offset": 63754,
+          "size": 2,
+          "type": "Bytes",
+          "va": 4786444,
+          "value": "0000"
+        }
+      ],
       "source_sha256": "00bb72073055aed6e34cdd220bffad26ace77ab6cda448c9ce81f573893d5105",
       "source_strings": [
         {
@@ -28313,6 +30166,7 @@
       ],
       "file_offset": 590850,
       "instructions": 16158,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 52,
       "reassembled_bytes": 51200,
       "reassembled_instructions": 16116,
@@ -29194,6 +31048,41 @@
           "fill": "code",
           "offset": 27941,
           "size": 1
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4794844,
+            358
+          ],
+          "offset": 7598,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4795824,
+          "value": "05"
+        },
+        {
+          "binding": [
+            4794844,
+            460
+          ],
+          "offset": 7602,
+          "size": 1,
+          "type": "Bytes",
+          "va": 4795828,
+          "value": "0a"
+        },
+        {
+          "binding": [
+            4797740,
+            22
+          ],
+          "offset": 9574,
+          "size": 4,
+          "type": "Single",
+          "va": 4797800,
+          "value": "3.6734198463196485e-40"
         }
       ],
       "source_sha256": "6ebfb9eceef1ac59ee82cef970c08eb73dadf9f366b47dc3c139d8bf5061e882",
@@ -30661,6 +32550,7 @@
       ],
       "file_offset": 656386,
       "instructions": 18374,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 691,
       "reassembled_bytes": 51426,
       "reassembled_instructions": 18086,
@@ -31983,6 +33873,305 @@
           "fill": "code",
           "offset": 62412,
           "size": 2
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4864528,
+            25
+          ],
+          "offset": 10818,
+          "size": 4,
+          "type": "Single",
+          "va": 4864580,
+          "value": "-2.0"
+        },
+        {
+          "binding": [
+            4865844,
+            32
+          ],
+          "offset": 12346,
+          "size": 4,
+          "type": "Single",
+          "va": 4866108,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            4870680,
+            34
+          ],
+          "offset": 17998,
+          "size": 4,
+          "type": "Single",
+          "va": 4871760,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4874396,
+            17
+          ],
+          "offset": 20742,
+          "size": 4,
+          "type": "Single",
+          "va": 4874504,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            4875448,
+            11
+          ],
+          "offset": 21718,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4875480,
+          "value": "aec8e9941235fa8ef93f"
+        },
+        {
+          "binding": [
+            4875568,
+            40
+          ],
+          "offset": 21910,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4875672,
+          "value": "35c26821a2da0fc90040"
+        },
+        {
+          "binding": [
+            4875568,
+            54
+          ],
+          "offset": 21922,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4875684,
+          "value": "35c26821a2da0fc90140"
+        },
+        {
+          "binding": [
+            4875568,
+            69
+          ],
+          "offset": 21934,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4875696,
+          "value": "35c26821a2da0fc900c0"
+        },
+        {
+          "binding": [
+            4876156,
+            13
+          ],
+          "offset": 22450,
+          "size": 4,
+          "type": "Single",
+          "va": 4876212,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            4876244,
+            24
+          ],
+          "offset": 22538,
+          "size": 4,
+          "type": "Single",
+          "va": 4876300,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            4876360,
+            26
+          ],
+          "offset": 22798,
+          "size": 4,
+          "type": "Single",
+          "va": 4876560,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4877048,
+            8
+          ],
+          "offset": 23338,
+          "size": 4,
+          "type": "Single",
+          "va": 4877100,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4877600,
+            68
+          ],
+          "offset": 23926,
+          "size": 4,
+          "type": "Single",
+          "va": 4877688,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            4878244,
+            49
+          ],
+          "offset": 24818,
+          "size": 4,
+          "type": "Single",
+          "va": 4878580,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            4878244,
+            132
+          ],
+          "offset": 24822,
+          "size": 4,
+          "type": "Single",
+          "va": 4878584,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            4878588,
+            118
+          ],
+          "offset": 25806,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4879568,
+          "value": "b8e4b8533a58fffffe3f"
+        },
+        {
+          "binding": [
+            4881280,
+            53
+          ],
+          "offset": 27610,
+          "size": 4,
+          "type": "Single",
+          "va": 4881372,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            4883528,
+            23
+          ],
+          "offset": 29850,
+          "size": 4,
+          "type": "Single",
+          "va": 4883612,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            4883616,
+            21
+          ],
+          "offset": 30094,
+          "size": 4,
+          "type": "Single",
+          "va": 4883856,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            4883616,
+            41
+          ],
+          "offset": 30098,
+          "size": 4,
+          "type": "Single",
+          "va": 4883860,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            4883616,
+            50
+          ],
+          "offset": 30102,
+          "size": 4,
+          "type": "Single",
+          "va": 4883864,
+          "value": "-2.0"
+        },
+        {
+          "binding": [
+            4903144,
+            634
+          ],
+          "offset": 51946,
+          "size": 16,
+          "type": "Bytes",
+          "va": 4905708,
+          "value": "1000880010008800ffffffff21000000"
+        },
+        {
+          "binding": [
+            4903144,
+            745
+          ],
+          "offset": 51998,
+          "size": 42,
+          "type": "AnsiString",
+          "va": 4905760,
+          "value": "\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00a8\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df"
+        },
+        {
+          "binding": [
+            4912844,
+            76
+          ],
+          "offset": 59570,
+          "size": 4,
+          "type": "Single",
+          "va": 4913332,
+          "value": "3.0"
+        },
+        {
+          "binding": [
+            4912844,
+            253
+          ],
+          "offset": 59574,
+          "size": 4,
+          "type": "Single",
+          "va": 4913336,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            4912844,
+            285
+          ],
+          "offset": 59578,
+          "size": 4,
+          "type": "Single",
+          "va": 4913340,
+          "value": "-2.0"
+        },
+        {
+          "binding": [
+            4913344,
+            21
+          ],
+          "offset": 59698,
+          "size": 4,
+          "type": "Single",
+          "va": 4913460,
+          "value": "0.0"
         }
       ],
       "source_operand_fields": [
@@ -34112,6 +36301,7 @@
       "file_offset": 787461,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 15363,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 485,
       "reassembled_bytes": 42023,
       "reassembled_instructions": 15033,
@@ -35278,6 +37468,239 @@
           "va": 5016272
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            4988992,
+            29
+          ],
+          "offset": 4355,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4989192,
+          "value": "cdccccccccccccccfb3f"
+        },
+        {
+          "binding": [
+            4988992,
+            52
+          ],
+          "offset": 4367,
+          "size": 4,
+          "type": "Single",
+          "va": 4989204,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            4988992,
+            85
+          ],
+          "offset": 4371,
+          "size": 10,
+          "type": "Bytes",
+          "va": 4989208,
+          "value": "8180808080808080f73f"
+        },
+        {
+          "binding": [
+            4988992,
+            108
+          ],
+          "offset": 4383,
+          "size": 4,
+          "type": "Single",
+          "va": 4989220,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            4991928,
+            454
+          ],
+          "offset": 7799,
+          "size": 4,
+          "type": "Single",
+          "va": 4992636,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            4991928,
+            472
+          ],
+          "offset": 7803,
+          "size": 4,
+          "type": "Single",
+          "va": 4992640,
+          "value": "127.0"
+        },
+        {
+          "binding": [
+            4991928,
+            513
+          ],
+          "offset": 7807,
+          "size": 4,
+          "type": "Single",
+          "va": 4992644,
+          "value": "128.0"
+        },
+        {
+          "binding": [
+            5004856,
+            138
+          ],
+          "offset": 20639,
+          "size": 4,
+          "type": "Single",
+          "va": 5005476,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5019380,
+            39
+          ],
+          "offset": 34815,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5019652,
+          "value": "00"
+        },
+        {
+          "binding": [
+            5019380,
+            47
+          ],
+          "offset": 34819,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5019656,
+          "value": "0f"
+        },
+        {
+          "binding": [
+            5024128,
+            114
+          ],
+          "offset": 39663,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5024500,
+          "value": "3bdf4f8d976e1283f53f"
+        },
+        {
+          "binding": [
+            5024128,
+            199
+          ],
+          "offset": 39675,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5024512,
+          "value": "48e17a14ae47e1fafe3f"
+        },
+        {
+          "binding": [
+            5034456,
+            37
+          ],
+          "offset": 49695,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5034532,
+          "value": "01"
+        },
+        {
+          "binding": [
+            5040316,
+            10
+          ],
+          "offset": 55543,
+          "size": 4,
+          "type": "Single",
+          "va": 5040380,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5040856,
+            10
+          ],
+          "offset": 56043,
+          "size": 4,
+          "type": "Single",
+          "va": 5040880,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5041796,
+            32
+          ],
+          "offset": 57027,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5041864,
+          "value": "03"
+        },
+        {
+          "binding": [
+            5042440,
+            32
+          ],
+          "offset": 57679,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5042516,
+          "value": "02"
+        },
+        {
+          "binding": [
+            5042440,
+            40
+          ],
+          "offset": 57683,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5042520,
+          "value": "07"
+        },
+        {
+          "binding": [
+            5043956,
+            24
+          ],
+          "offset": 59195,
+          "size": 4,
+          "type": "Single",
+          "va": 5044032,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5043956,
+            38
+          ],
+          "offset": 59199,
+          "size": 4,
+          "type": "Single",
+          "va": 5044036,
+          "value": "90.0"
+        },
+        {
+          "binding": [
+            5043956,
+            52
+          ],
+          "offset": 59203,
+          "size": 4,
+          "type": "Single",
+          "va": 5044040,
+          "value": "180.0"
+        }
+      ],
       "source_sha256": "56e71a4f4b75da5e72282a94f50b56ed4f53297f77a06780787a8c0d593b1dc5",
       "source_strings": [
         {
@@ -35562,6 +37985,7 @@
       ],
       "file_offset": 852997,
       "instructions": 18588,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 61,
       "reassembled_bytes": 54920,
       "reassembled_instructions": 18553,
@@ -35878,6 +38302,41 @@
           "fill": "code",
           "offset": 13105,
           "size": 2
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5054396,
+            11
+          ],
+          "offset": 4087,
+          "size": 2,
+          "type": "Bytes",
+          "va": 5054460,
+          "value": "c000"
+        },
+        {
+          "binding": [
+            5054396,
+            25
+          ],
+          "offset": 4091,
+          "size": 2,
+          "type": "Bytes",
+          "va": 5054464,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            5059172,
+            152
+          ],
+          "offset": 9039,
+          "size": 4,
+          "type": "Single",
+          "va": 5059412,
+          "value": "100.0"
         }
       ],
       "source_sha256": "d5a387d76e8914c370c8aa8b0b288a8aa41b907a0ab1c589e1d7fa3494f74609",
@@ -36358,6 +38817,7 @@
       "file_offset": 918533,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13742,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 102,
       "reassembled_bytes": 39164,
       "reassembled_instructions": 13653,
@@ -37632,6 +40092,52 @@
           "va": 5146764
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5151036,
+            19
+          ],
+          "offset": 35191,
+          "size": 10,
+          "type": "AnsiString",
+          "va": 5151100,
+          "value": "\\"
+        },
+        {
+          "binding": [
+            5151540,
+            56
+          ],
+          "offset": 35703,
+          "size": 14,
+          "type": "AnsiString",
+          "va": 5151612,
+          "value": "Color"
+        },
+        {
+          "binding": [
+            5165612,
+            12
+          ],
+          "offset": 49731,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5165640,
+          "value": "03"
+        },
+        {
+          "binding": [
+            5172876,
+            160
+          ],
+          "offset": 57463,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5173372,
+          "value": "00"
+        }
+      ],
       "source_sha256": "f934f6a840d7620b2ef2de317990ef069cc27ff50dab062f6523de5c4a2c356f",
       "source_strings": [
         {
@@ -38812,6 +41318,7 @@
       "file_offset": 984069,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 16959,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 278,
       "reassembled_bytes": 50167,
       "reassembled_instructions": 16744,
@@ -39437,6 +41944,173 @@
           "size": 150,
           "unit": "OSWVectorFileObjects",
           "va": 5205552
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5185732,
+            28
+          ],
+          "offset": 4391,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5185836,
+          "value": "8180808080808080f73f"
+        },
+        {
+          "binding": [
+            5190624,
+            204
+          ],
+          "offset": 9419,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5190864,
+          "value": "35c26821a2da0fc90140"
+        },
+        {
+          "binding": [
+            5190624,
+            215
+          ],
+          "offset": 9431,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5190876,
+          "value": "0ad7a3703d0ad7a3f73f"
+        },
+        {
+          "binding": [
+            5190888,
+            84
+          ],
+          "offset": 9635,
+          "size": 4,
+          "type": "Single",
+          "va": 5191080,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5191320,
+            176
+          ],
+          "offset": 10275,
+          "size": 4,
+          "type": "Single",
+          "va": 5191720,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5191724,
+            204
+          ],
+          "offset": 10735,
+          "size": 4,
+          "type": "Single",
+          "va": 5192180,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5192300,
+            373
+          ],
+          "offset": 11275,
+          "size": 4,
+          "type": "Single",
+          "va": 5192720,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5193028,
+            14
+          ],
+          "offset": 11887,
+          "size": 4,
+          "type": "Single",
+          "va": 5193332,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5193368,
+            151
+          ],
+          "offset": 12751,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5194196,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            5193368,
+            238
+          ],
+          "offset": 12763,
+          "size": 4,
+          "type": "Single",
+          "va": 5194208,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5194580,
+            9
+          ],
+          "offset": 13171,
+          "size": 4,
+          "type": "Single",
+          "va": 5194616,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            5196660,
+            29
+          ],
+          "offset": 16159,
+          "size": 4,
+          "type": "Single",
+          "va": 5197604,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5209288,
+            100
+          ],
+          "offset": 28619,
+          "size": 4,
+          "type": "Single",
+          "va": 5210064,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5212180,
+            32
+          ],
+          "offset": 30883,
+          "size": 4,
+          "type": "Single",
+          "va": 5212328,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            5218324,
+            274
+          ],
+          "offset": 37851,
+          "size": 4,
+          "type": "Single",
+          "va": 5219296,
+          "value": "0.0"
         }
       ],
       "source_sha256": "c9da71f1d85618fe3c8f7afcb2e4d71bfadaa9b98b237a29a1ac3d74e008a114",
@@ -42075,6 +44749,7 @@
       "file_offset": 1049608,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 17171,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 785,
       "reassembled_bytes": 52207,
       "reassembled_instructions": 16654,
@@ -42495,6 +45170,52 @@
           "size": 94,
           "unit": "OSWCadencer",
           "va": 5284260
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5287432,
+            7
+          ],
+          "offset": 40468,
+          "size": 4,
+          "type": "Single",
+          "va": 5287452,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5299184,
+            43
+          ],
+          "offset": 52284,
+          "size": 4,
+          "type": "Single",
+          "va": 5299268,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5307724,
+            14
+          ],
+          "offset": 60820,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5307804,
+          "value": "2384471b47acc5a7ee3f"
+        },
+        {
+          "binding": [
+            5311420,
+            120
+          ],
+          "offset": 64596,
+          "size": 4,
+          "type": "Single",
+          "va": 5311580,
+          "value": "0.0"
         }
       ],
       "source_sha256": "4139f55c50676a9b71da84f005b4e4dfe8459d18f03095628640da1d06ef0d2a",
@@ -43013,6 +45734,7 @@
       "file_offset": 1115144,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 12526,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 133,
       "reassembled_bytes": 33225,
       "reassembled_instructions": 12445,
@@ -44433,6 +47155,96 @@
           "size": 330,
           "unit": "OSWSound",
           "va": 5325920
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5329892,
+            11
+          ],
+          "offset": 17424,
+          "size": 4,
+          "type": "Single",
+          "va": 5329944,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5329948,
+            11
+          ],
+          "offset": 17480,
+          "size": 4,
+          "type": "Single",
+          "va": 5330000,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5346040,
+            22
+          ],
+          "offset": 33600,
+          "size": 4,
+          "type": "Single",
+          "va": 5346120,
+          "value": "5.409012072293794e-43"
+        },
+        {
+          "binding": [
+            5372164,
+            5
+          ],
+          "offset": 59688,
+          "size": 4,
+          "type": "Single",
+          "va": 5372208,
+          "value": "1.401298464324817e-45"
+        },
+        {
+          "binding": [
+            5372164,
+            14
+          ],
+          "offset": 59692,
+          "size": 4,
+          "type": "Single",
+          "va": 5372212,
+          "value": "8.407790785948902e-45"
+        },
+        {
+          "binding": [
+            5372780,
+            22
+          ],
+          "offset": 60300,
+          "size": 4,
+          "type": "Single",
+          "va": 5372820,
+          "value": "2.802596928649634e-45"
+        },
+        {
+          "binding": [
+            5372840,
+            4
+          ],
+          "offset": 60336,
+          "size": 4,
+          "type": "Single",
+          "va": 5372856,
+          "value": "5.605193857299268e-45"
+        },
+        {
+          "binding": [
+            5376708,
+            30
+          ],
+          "offset": 64280,
+          "size": 4,
+          "type": "Single",
+          "va": 5376800,
+          "value": "1.1210387714598537e-44"
         }
       ],
       "source_sha256": "50e71f1cba04729a2a25114e1e9b4f0bfad58d0005b430b04b82113f64676465",
@@ -46211,6 +49023,7 @@
       "file_offset": 1311759,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 14936,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 93,
       "reassembled_bytes": 47063,
       "reassembled_instructions": 14861,
@@ -47033,6 +49846,107 @@
           "va": 5572676
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5512972,
+            10
+          ],
+          "offset": 3885,
+          "size": 4,
+          "type": "Single",
+          "va": 5513020,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5539016,
+            53
+          ],
+          "offset": 30025,
+          "size": 4,
+          "type": "Single",
+          "va": 5539160,
+          "value": "100.0"
+        },
+        {
+          "binding": [
+            5539164,
+            220
+          ],
+          "offset": 31233,
+          "size": 4,
+          "type": "Single",
+          "va": 5540368,
+          "value": "100.0"
+        },
+        {
+          "binding": [
+            5539164,
+            681
+          ],
+          "offset": 31237,
+          "size": 4,
+          "type": "Single",
+          "va": 5540372,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            5540376,
+            845
+          ],
+          "offset": 34077,
+          "size": 4,
+          "type": "Single",
+          "va": 5543212,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            5540376,
+            1703
+          ],
+          "offset": 34081,
+          "size": 4,
+          "type": "Single",
+          "va": 5543216,
+          "value": "100.0"
+        },
+        {
+          "binding": [
+            5566424,
+            1
+          ],
+          "offset": 57297,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5566432,
+          "value": "01"
+        },
+        {
+          "binding": [
+            5566436,
+            258
+          ],
+          "offset": 57821,
+          "size": 4,
+          "type": "Single",
+          "va": 5566956,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5566436,
+            302
+          ],
+          "offset": 57825,
+          "size": 4,
+          "type": "Single",
+          "va": 5566960,
+          "value": "128.0"
+        }
+      ],
       "source_sha256": "6bbcd081d409258d459f78d71d031b97dddaeb491a6e34bb127dac9762b61648",
       "source_strings": [
         {
@@ -47828,6 +50742,7 @@
       "file_offset": 1377295,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13270,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 179,
       "reassembled_bytes": 38800,
       "reassembled_instructions": 13138,
@@ -48915,6 +51830,140 @@
           "size": 95,
           "unit": "OSWImposter",
           "va": 5618884
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5590920,
+            11
+          ],
+          "offset": 16293,
+          "size": 4,
+          "type": "Single",
+          "va": 5590964,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5591252,
+            41
+          ],
+          "offset": 16685,
+          "size": 4,
+          "type": "Single",
+          "va": 5591356,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5591252,
+            52
+          ],
+          "offset": 16689,
+          "size": 4,
+          "type": "Single",
+          "va": 5591360,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5592540,
+            2
+          ],
+          "offset": 17885,
+          "size": 4,
+          "type": "Single",
+          "va": 5592556,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5597660,
+            292
+          ],
+          "offset": 23621,
+          "size": 4,
+          "type": "Single",
+          "va": 5598292,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5608668,
+            1
+          ],
+          "offset": 34005,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5608676,
+          "value": "03"
+        },
+        {
+          "binding": [
+            5615820,
+            106
+          ],
+          "offset": 41341,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5616012,
+          "value": "02"
+        },
+        {
+          "binding": [
+            5629268,
+            53
+          ],
+          "offset": 54665,
+          "size": 27,
+          "type": "AnsiString",
+          "va": 5629336,
+          "value": "%.1f\u00b0 / %d samples"
+        },
+        {
+          "binding": [
+            5629852,
+            263
+          ],
+          "offset": 55529,
+          "size": 4,
+          "type": "Single",
+          "va": 5630200,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            5632744,
+            53
+          ],
+          "offset": 58157,
+          "size": 4,
+          "type": "Single",
+          "va": 5632828,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5632832,
+            10
+          ],
+          "offset": 58185,
+          "size": 4,
+          "type": "Single",
+          "va": 5632856,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5632900,
+            10
+          ],
+          "offset": 58253,
+          "size": 4,
+          "type": "Single",
+          "va": 5632924,
+          "value": "1.0"
         }
       ],
       "source_sha256": "90ab7b988673782d3188b28c23e0817eb0810ab2fdcca4e5e99053879b158904",
@@ -51233,6 +54282,7 @@
       "file_offset": 1508368,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 12077,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 234,
       "reassembled_bytes": 35084,
       "reassembled_instructions": 11883,
@@ -52144,6 +55194,30 @@
           "size": 90,
           "unit": "OSWLensFlare",
           "va": 5763260
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5767988,
+            38
+          ],
+          "offset": 62828,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5768572,
+          "value": "09"
+        },
+        {
+          "binding": [
+            5767988,
+            139
+          ],
+          "offset": 62832,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5768576,
+          "value": "1f"
         }
       ],
       "source_sha256": "f914d3d768f9266c7a8e5d7dc5cd2e7e62f2de53e3ba4b80371874c712ee159a",
@@ -53405,6 +56479,7 @@
       "file_offset": 1573905,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 14793,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 302,
       "reassembled_bytes": 47545,
       "reassembled_instructions": 14580,
@@ -53883,6 +56958,30 @@
           "fill": "code",
           "offset": 63946,
           "size": 1
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5770776,
+            10
+          ],
+          "offset": 87,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5771368,
+          "value": "8988888888888888fb3f"
+        },
+        {
+          "binding": [
+            5770776,
+            81
+          ],
+          "offset": 99,
+          "size": 10,
+          "type": "Bytes",
+          "va": 5771380,
+          "value": "9a99999999999999fe3f"
         }
       ],
       "source_sha256": "4c5ea6d7165e69cb6b4db000c3b61f0bf79f37a59d532a7221bbddc42472ca8f",
@@ -54465,6 +57564,7 @@
       "file_offset": 1639441,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13905,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 240,
       "reassembled_bytes": 44030,
       "reassembled_instructions": 13793,
@@ -54871,6 +57971,63 @@
           "va": 5850160
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5896840,
+            323
+          ],
+          "offset": 63427,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5900244,
+          "value": "01"
+        },
+        {
+          "binding": [
+            5896840,
+            368
+          ],
+          "offset": 63431,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5900248,
+          "value": "02"
+        },
+        {
+          "binding": [
+            5896840,
+            413
+          ],
+          "offset": 63435,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5900252,
+          "value": "04"
+        },
+        {
+          "binding": [
+            5896840,
+            458
+          ],
+          "offset": 63439,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5900256,
+          "value": "08"
+        },
+        {
+          "binding": [
+            5896840,
+            503
+          ],
+          "offset": 63443,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5900260,
+          "value": "10"
+        }
+      ],
       "source_sha256": "6a51e62789e38dbd9873ce2f0c48c2d4a472244ecbb660edba81c8bf905656dc",
       "source_strings": [
         {
@@ -55189,6 +58346,7 @@
       ],
       "file_offset": 1704978,
       "instructions": 9163,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 60,
       "reassembled_bytes": 26660,
       "reassembled_instructions": 9120,
@@ -56202,6 +59360,85 @@
           "size": 2
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5934192,
+            38
+          ],
+          "offset": 32006,
+          "size": 4,
+          "type": "Single",
+          "va": 5934360,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5943188,
+            51
+          ],
+          "offset": 40950,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5943304,
+          "value": "33"
+        },
+        {
+          "binding": [
+            5944512,
+            11
+          ],
+          "offset": 42246,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5944600,
+          "value": "00"
+        },
+        {
+          "binding": [
+            5946408,
+            224
+          ],
+          "offset": 44442,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5946796,
+          "value": "00"
+        },
+        {
+          "binding": [
+            5948132,
+            47
+          ],
+          "offset": 45946,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5948300,
+          "value": "00"
+        },
+        {
+          "binding": [
+            5948356,
+            78
+          ],
+          "offset": 46114,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5948468,
+          "value": "08"
+        },
+        {
+          "binding": [
+            5949072,
+            172
+          ],
+          "offset": 46974,
+          "size": 1,
+          "type": "Bytes",
+          "va": 5949328,
+          "value": "00"
+        }
+      ],
       "source_sha256": "fb669c2f9d0a226d8d2cfc473a38d21da70695f7f7a86d65d9cb4c04c6b359a3",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
@@ -56694,6 +59931,7 @@
       "file_offset": 1770514,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 12518,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 36,
       "reassembled_bytes": 36384,
       "reassembled_instructions": 12503,
@@ -57751,6 +60989,63 @@
           "fill": "code",
           "offset": 51316,
           "size": 2
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            5977860,
+            190
+          ],
+          "offset": 10370,
+          "size": 4,
+          "type": "Single",
+          "va": 5978260,
+          "value": "86400000.0"
+        },
+        {
+          "binding": [
+            5979912,
+            44
+          ],
+          "offset": 12086,
+          "size": 4,
+          "type": "Single",
+          "va": 5979976,
+          "value": "65535.0"
+        },
+        {
+          "binding": [
+            5981920,
+            32
+          ],
+          "offset": 14146,
+          "size": 4,
+          "type": "Single",
+          "va": 5982036,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            5981920,
+            55
+          ],
+          "offset": 14150,
+          "size": 4,
+          "type": "Single",
+          "va": 5982040,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            5981920,
+            74
+          ],
+          "offset": 14154,
+          "size": 4,
+          "type": "Single",
+          "va": 5982044,
+          "value": "65535.0"
         }
       ],
       "source_sha256": "4c527a24e01e25015aa691306ed82f2ebcaa8bed64eb3f3a56bce27ffbd6d851",
@@ -60341,6 +63636,7 @@
       "file_offset": 1967124,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 15284,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 91,
       "reassembled_bytes": 43055,
       "reassembled_instructions": 15235,
@@ -62265,6 +65561,217 @@
           "size": 3
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            6180252,
+            12
+          ],
+          "offset": 15872,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6180372,
+          "value": "00"
+        },
+        {
+          "binding": [
+            6200352,
+            43
+          ],
+          "offset": 36172,
+          "size": 4,
+          "type": "Single",
+          "va": 6200672,
+          "value": "1.8394284421806144e-40"
+        },
+        {
+          "binding": [
+            6200352,
+            53
+          ],
+          "offset": 36176,
+          "size": 4,
+          "type": "Single",
+          "va": 6200676,
+          "value": "1.8396526499349063e-40"
+        },
+        {
+          "binding": [
+            6200352,
+            119
+          ],
+          "offset": 36180,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6200680,
+          "value": "1f00"
+        },
+        {
+          "binding": [
+            6200352,
+            132
+          ],
+          "offset": 36184,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6200684,
+          "value": "c000"
+        },
+        {
+          "binding": [
+            6201548,
+            13
+          ],
+          "offset": 37132,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6201632,
+          "value": "0014"
+        },
+        {
+          "binding": [
+            6201548,
+            20
+          ],
+          "offset": 37136,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6201636,
+          "value": "0004"
+        },
+        {
+          "binding": [
+            6203668,
+            294
+          ],
+          "offset": 39980,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6204480,
+          "value": "2010"
+        },
+        {
+          "binding": [
+            6203668,
+            301
+          ],
+          "offset": 39984,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6204484,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            6203668,
+            613
+          ],
+          "offset": 39988,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6204488,
+          "value": "0024"
+        },
+        {
+          "binding": [
+            6206264,
+            38
+          ],
+          "offset": 41904,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6206404,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            6206408,
+            54
+          ],
+          "offset": 42032,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6206532,
+          "value": "0500"
+        },
+        {
+          "binding": [
+            6206408,
+            109
+          ],
+          "offset": 42036,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6206536,
+          "value": "0a00"
+        },
+        {
+          "binding": [
+            6207136,
+            70
+          ],
+          "offset": 42840,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6207340,
+          "value": "c000"
+        },
+        {
+          "binding": [
+            6207136,
+            77
+          ],
+          "offset": 42844,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6207344,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            6211692,
+            19
+          ],
+          "offset": 47320,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6211820,
+          "value": "1004"
+        },
+        {
+          "binding": [
+            6211692,
+            26
+          ],
+          "offset": 47324,
+          "size": 2,
+          "type": "Bytes",
+          "va": 6211824,
+          "value": "1000"
+        },
+        {
+          "binding": [
+            6214836,
+            754
+          ],
+          "offset": 51468,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6215968,
+          "value": "00"
+        },
+        {
+          "binding": [
+            6221592,
+            75
+          ],
+          "offset": 57428,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6221928,
+          "value": "00"
+        }
+      ],
       "source_sha256": "a9d89cedd6a1920271d13c8427882554bbba04057afd9c8fb310a13cdba4f81a",
       "source_strings": [
         {
@@ -63641,6 +67148,7 @@
       "file_offset": 2032661,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 11055,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 168,
       "reassembled_bytes": 33711,
       "reassembled_instructions": 10959,
@@ -65566,6 +69074,74 @@
           "size": 2
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            6231800,
+            21
+          ],
+          "offset": 1895,
+          "size": 4,
+          "type": "Single",
+          "va": 6231932,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            6232016,
+            12
+          ],
+          "offset": 2115,
+          "size": 10,
+          "type": "Bytes",
+          "va": 6232152,
+          "value": "0ad7a3703d0ad7a3f83f"
+        },
+        {
+          "binding": [
+            6232016,
+            103
+          ],
+          "offset": 2127,
+          "size": 4,
+          "type": "Single",
+          "va": 6232164,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            6235824,
+            10
+          ],
+          "offset": 5927,
+          "size": 4,
+          "type": "Single",
+          "va": 6235964,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            6235968,
+            48
+          ],
+          "offset": 6319,
+          "size": 4,
+          "type": "Single",
+          "va": 6236356,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            6292864,
+            15
+          ],
+          "offset": 62879,
+          "size": 4,
+          "type": "Single",
+          "va": 6292916,
+          "value": "0.0"
+        }
+      ],
       "source_sha256": "05abd50b6f14e614d00619e75a4eac2a148e6c0cff730715a39e0de9ba5d4f4e",
       "source_strings": [
         {
@@ -66017,6 +69593,7 @@
       "file_offset": 2098199,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 12202,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 127,
       "reassembled_bytes": 34971,
       "reassembled_instructions": 12123,
@@ -69237,6 +72814,30 @@
           "fill": "code",
           "offset": 62362,
           "size": 3
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            6307376,
+            88
+          ],
+          "offset": 11969,
+          "size": 4,
+          "type": "Single",
+          "va": 6307544,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            6350928,
+            45
+          ],
+          "offset": 55449,
+          "size": 4,
+          "type": "Single",
+          "va": 6351024,
+          "value": "0.0"
         }
       ],
       "source_sha256": "915cb71daca0f9b99f6f81bb46389871aef26a39d48fb555c05bc85e6751263a",
@@ -73159,6 +76760,7 @@
       ],
       "file_offset": 2425884,
       "instructions": 10920,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 38,
       "reassembled_bytes": 33088,
       "reassembled_instructions": 10883,
@@ -76164,6 +79766,41 @@
           "size": 2
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            6641036,
+            31
+          ],
+          "offset": 17876,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6641136,
+          "value": "00"
+        },
+        {
+          "binding": [
+            6641036,
+            55
+          ],
+          "offset": 17880,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6641140,
+          "value": "01"
+        },
+        {
+          "binding": [
+            6641036,
+            79
+          ],
+          "offset": 17884,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6641144,
+          "value": "02"
+        }
+      ],
       "source_sha256": "f53072f57aa0a5880dfe9b81b6a967369dbc59491192064cdc5e5b8b9b58be6a",
       "source_strings": [
         {
@@ -76648,6 +80285,7 @@
       ],
       "file_offset": 2556957,
       "instructions": 14941,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 96,
       "reassembled_bytes": 46173,
       "reassembled_instructions": 14853,
@@ -80286,6 +83924,63 @@
           "offset": 65446,
           "prev": "string",
           "size": 1
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            6774288,
+            52
+          ],
+          "offset": 20063,
+          "size": 4,
+          "type": "Single",
+          "va": 6774396,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            6774400,
+            57
+          ],
+          "offset": 20163,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6774496,
+          "value": "01"
+        },
+        {
+          "binding": [
+            6774500,
+            57
+          ],
+          "offset": 20263,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6774596,
+          "value": "02"
+        },
+        {
+          "binding": [
+            6774732,
+            57
+          ],
+          "offset": 20495,
+          "size": 1,
+          "type": "Bytes",
+          "va": 6774828,
+          "value": "04"
+        },
+        {
+          "binding": [
+            6775236,
+            41
+          ],
+          "offset": 20987,
+          "size": 4,
+          "type": "Single",
+          "va": 6775320,
+          "value": "0.0"
         }
       ],
       "source_sha256": "f2e4452d4bd8fd44e4019a83b28cd4748aaee172d8b3f2c8ad895eb609aa69a3",
@@ -84935,6 +88630,7 @@
       "file_offset": 2753565,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 9790,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 166,
       "reassembled_bytes": 30018,
       "reassembled_instructions": 9740,
@@ -88383,6 +92079,41 @@
           "size": 2
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            6997508,
+            8
+          ],
+          "offset": 46615,
+          "size": 4,
+          "type": "Single",
+          "va": 6997556,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            6997664,
+            87
+          ],
+          "offset": 46899,
+          "size": 4,
+          "type": "Single",
+          "va": 6997840,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7011784,
+            95
+          ],
+          "offset": 61023,
+          "size": 4,
+          "type": "Single",
+          "va": 7011964,
+          "value": "0.0"
+        }
+      ],
       "source_sha256": "c2c706434cf6706d4a613312b40adab66fe0730d9bdbefafc1592881fd5259f5",
       "source_strings": [
         {
@@ -88998,6 +92729,7 @@
       "file_offset": 2819101,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 14692,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 126,
       "reassembled_bytes": 42967,
       "reassembled_instructions": 14651,
@@ -91684,6 +95416,206 @@
           "size": 3
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7017044,
+            431
+          ],
+          "offset": 1035,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7017512,
+          "value": "d268fd663c9ec9ff7e40"
+        },
+        {
+          "binding": [
+            7017524,
+            431
+          ],
+          "offset": 1515,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7017992,
+          "value": "d268fd663c9ec9ff7ec0"
+        },
+        {
+          "binding": [
+            7018004,
+            554
+          ],
+          "offset": 2151,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7018628,
+          "value": "d268fd663c9ec9ff7ec0"
+        },
+        {
+          "binding": [
+            7018004,
+            577
+          ],
+          "offset": 2163,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7018640,
+          "value": "d268fd663c9ec9ff7e40"
+        },
+        {
+          "binding": [
+            7018700,
+            76
+          ],
+          "offset": 2399,
+          "size": 4,
+          "type": "Single",
+          "va": 7018876,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            7019292,
+            37
+          ],
+          "offset": 3019,
+          "size": 4,
+          "type": "Single",
+          "va": 7019496,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            7019500,
+            30
+          ],
+          "offset": 3111,
+          "size": 4,
+          "type": "Single",
+          "va": 7019588,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            7019592,
+            8
+          ],
+          "offset": 3179,
+          "size": 4,
+          "type": "Single",
+          "va": 7019656,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            7020024,
+            142
+          ],
+          "offset": 4135,
+          "size": 4,
+          "type": "Single",
+          "va": 7020612,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            7020616,
+            243
+          ],
+          "offset": 4707,
+          "size": 4,
+          "type": "Single",
+          "va": 7021184,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            7021296,
+            118
+          ],
+          "offset": 5067,
+          "size": 4,
+          "type": "Single",
+          "va": 7021544,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            7035820,
+            308
+          ],
+          "offset": 20175,
+          "size": 1,
+          "type": "Bytes",
+          "va": 7036652,
+          "value": "01"
+        },
+        {
+          "binding": [
+            7035820,
+            365
+          ],
+          "offset": 20179,
+          "size": 1,
+          "type": "Bytes",
+          "va": 7036656,
+          "value": "02"
+        },
+        {
+          "binding": [
+            7035820,
+            422
+          ],
+          "offset": 20183,
+          "size": 1,
+          "type": "Bytes",
+          "va": 7036660,
+          "value": "04"
+        },
+        {
+          "binding": [
+            7035820,
+            479
+          ],
+          "offset": 20187,
+          "size": 1,
+          "type": "Bytes",
+          "va": 7036664,
+          "value": "08"
+        },
+        {
+          "binding": [
+            7038676,
+            50
+          ],
+          "offset": 22423,
+          "size": 4,
+          "type": "Single",
+          "va": 7038900,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            7039988,
+            42
+          ],
+          "offset": 23655,
+          "size": 4,
+          "type": "Single",
+          "va": 7040132,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            7043204,
+            45
+          ],
+          "offset": 26875,
+          "size": 4,
+          "type": "Single",
+          "va": 7043352,
+          "value": "2.0"
+        }
+      ],
       "source_sha256": "b63e279a8f85b918090e8b11a800d9967313daa978956ea855eff18d2c23be39",
       "source_strings": [
         {
@@ -92815,6 +96747,7 @@
       "file_offset": 2884637,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 9178,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 210,
       "reassembled_bytes": 25114,
       "reassembled_instructions": 8969,
@@ -95261,6 +99194,30 @@
           "fill": "zero",
           "offset": 55713,
           "size": 2
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7125144,
+            46
+          ],
+          "offset": 43307,
+          "size": 4,
+          "type": "Single",
+          "va": 7125320,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7125324,
+            130
+          ],
+          "offset": 43531,
+          "size": 4,
+          "type": "Single",
+          "va": 7125544,
+          "value": "0.0"
         }
       ],
       "source_sha256": "5d0abe4fbef6e503cbc5cc72df1eb424270a9b25f9adbec38b11a852ef6107ac",
@@ -98868,6 +102825,7 @@
       "file_offset": 3146783,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 12982,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 10,
       "reassembled_bytes": 38591,
       "reassembled_instructions": 12976,
@@ -99499,6 +103457,41 @@
           "fill": "code",
           "offset": 62082,
           "size": 3
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7365896,
+            10
+          ],
+          "offset": 21777,
+          "size": 4,
+          "type": "Single",
+          "va": 7365936,
+          "value": "4.484155085839415e-43"
+        },
+        {
+          "binding": [
+            7365896,
+            18
+          ],
+          "offset": 21781,
+          "size": 4,
+          "type": "Single",
+          "va": 7365940,
+          "value": "5.3809861030072976e-43"
+        },
+        {
+          "binding": [
+            7365896,
+            27
+          ],
+          "offset": 21785,
+          "size": 4,
+          "type": "Single",
+          "va": 7365944,
+          "value": "9.183549615799121e-41"
         }
       ],
       "source_sha256": "abbed861f66d4abc525bcb4c829d007e89499d6f70c39ef3d68e082f9bd9578c",
@@ -100298,6 +104291,7 @@
       "file_offset": 3212319,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13046,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 208,
       "reassembled_bytes": 41863,
       "reassembled_instructions": 12941,
@@ -101021,6 +105015,140 @@
           "fill": "code",
           "offset": 51343,
           "size": 2
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7424320,
+            249
+          ],
+          "offset": 19945,
+          "size": 17,
+          "type": "AnsiString",
+          "va": 7429640,
+          "value": "Core.Ver"
+        },
+        {
+          "binding": [
+            7424320,
+            290
+          ],
+          "offset": 19965,
+          "size": 10,
+          "type": "AnsiString",
+          "va": 7429660,
+          "value": "]"
+        },
+        {
+          "binding": [
+            7424320,
+            366
+          ],
+          "offset": 19977,
+          "size": 17,
+          "type": "AnsiString",
+          "va": 7429672,
+          "value": "OSWMap13"
+        },
+        {
+          "binding": [
+            7424320,
+            870
+          ],
+          "offset": 19997,
+          "size": 29,
+          "type": "AnsiString",
+          "va": 7429692,
+          "value": "GameMapSnapShotBegin"
+        },
+        {
+          "binding": [
+            7424320,
+            957
+          ],
+          "offset": 20029,
+          "size": 27,
+          "type": "AnsiString",
+          "va": 7429724,
+          "value": "GameMapSnapShotEnd"
+        },
+        {
+          "binding": [
+            7424320,
+            971
+          ],
+          "offset": 20057,
+          "size": 27,
+          "type": "AnsiString",
+          "va": 7429752,
+          "value": "GameMapRecordBegin"
+        },
+        {
+          "binding": [
+            7424320,
+            1021
+          ],
+          "offset": 20085,
+          "size": 25,
+          "type": "AnsiString",
+          "va": 7429780,
+          "value": "GameMapRecordEnd"
+        },
+        {
+          "binding": [
+            7424320,
+            1033
+          ],
+          "offset": 20113,
+          "size": 21,
+          "type": "AnsiString",
+          "va": 7429808,
+          "value": "GameMapBegin"
+        },
+        {
+          "binding": [
+            7424320,
+            2055
+          ],
+          "offset": 20137,
+          "size": 25,
+          "type": "AnsiString",
+          "va": 7429832,
+          "value": "EnvironmentBegin"
+        },
+        {
+          "binding": [
+            7424320,
+            2086
+          ],
+          "offset": 20165,
+          "size": 23,
+          "type": "AnsiString",
+          "va": 7429860,
+          "value": "EnvironmentEnd"
+        },
+        {
+          "binding": [
+            7424320,
+            2305
+          ],
+          "offset": 20189,
+          "size": 19,
+          "type": "AnsiString",
+          "va": 7429884,
+          "value": "GameMapEnd"
+        },
+        {
+          "binding": [
+            7424320,
+            3283
+          ],
+          "offset": 20209,
+          "size": 4,
+          "type": "Single",
+          "va": 7429904,
+          "value": "100.0"
         }
       ],
       "source_sha256": "9e6f3b52dfcd28bf951894d8887cbe280f7e3553d7f5b923647f09920dea213a",
@@ -102886,6 +107014,7 @@
       "file_offset": 3343395,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 15523,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 94,
       "reassembled_bytes": 51378,
       "reassembled_instructions": 15485,
@@ -103408,6 +107537,63 @@
           "fill": "code",
           "offset": 63544,
           "size": 1
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7557180,
+            487
+          ],
+          "offset": 17029,
+          "size": 1,
+          "type": "Bytes",
+          "va": 7557800,
+          "value": "10"
+        },
+        {
+          "binding": [
+            7557180,
+            498
+          ],
+          "offset": 17033,
+          "size": 1,
+          "type": "Bytes",
+          "va": 7557804,
+          "value": "08"
+        },
+        {
+          "binding": [
+            7566212,
+            66
+          ],
+          "offset": 25593,
+          "size": 4,
+          "type": "Single",
+          "va": 7566364,
+          "value": "-2212211458048.0"
+        },
+        {
+          "binding": [
+            7583100,
+            44
+          ],
+          "offset": 42433,
+          "size": 4,
+          "type": "Single",
+          "va": 7583204,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            7583208,
+            13
+          ],
+          "offset": 42553,
+          "size": 4,
+          "type": "Single",
+          "va": 7583324,
+          "value": "0.5"
         }
       ],
       "source_sha256": "486b019a83ebb343c01295dc2d84d99308005ec0fb903967cffdb6b4069f4028",
@@ -103953,6 +108139,7 @@
       "file_offset": 3408931,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13695,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 149,
       "reassembled_bytes": 43094,
       "reassembled_instructions": 13617,
@@ -104591,6 +108778,41 @@
           "size": 71,
           "unit": "XCastleCollection",
           "va": 7636316
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7630228,
+            460
+          ],
+          "offset": 24569,
+          "size": 14,
+          "type": "AnsiString",
+          "va": 7630876,
+          "value": "EXT.0"
+        },
+        {
+          "binding": [
+            7631252,
+            641
+          ],
+          "offset": 25865,
+          "size": 14,
+          "type": "AnsiString",
+          "va": 7632172,
+          "value": "EXT.0"
+        },
+        {
+          "binding": [
+            7632400,
+            184
+          ],
+          "offset": 26965,
+          "size": 4,
+          "type": "Single",
+          "va": 7633272,
+          "value": "2.0"
         }
       ],
       "source_sha256": "f0973a73778413a71717f11b7c168245e3731cf02b78befd8812d1ed08430b56",
@@ -106018,6 +110240,7 @@
       "file_offset": 3474469,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 15717,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 1196,
       "reassembled_bytes": 51141,
       "reassembled_instructions": 15465,
@@ -107420,6 +111643,129 @@
           "size": 147,
           "unit": "XParticleFX",
           "va": 7727172
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7691208,
+            44
+          ],
+          "offset": 19507,
+          "size": 4,
+          "type": "Single",
+          "va": 7691352,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7691208,
+            55
+          ],
+          "offset": 19511,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7691356,
+          "value": "35c26821a2da0fc90140"
+        },
+        {
+          "binding": [
+            7691208,
+            76
+          ],
+          "offset": 19523,
+          "size": 4,
+          "type": "Single",
+          "va": 7691368,
+          "value": "90.0"
+        },
+        {
+          "binding": [
+            7691372,
+            36
+          ],
+          "offset": 19683,
+          "size": 4,
+          "type": "Single",
+          "va": 7691528,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7691372,
+            47
+          ],
+          "offset": 19687,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7691532,
+          "value": "35c26821a2da0fc90140"
+        },
+        {
+          "binding": [
+            7691372,
+            68
+          ],
+          "offset": 19699,
+          "size": 4,
+          "type": "Single",
+          "va": 7691544,
+          "value": "90.0"
+        },
+        {
+          "binding": [
+            7691548,
+            36
+          ],
+          "offset": 19835,
+          "size": 4,
+          "type": "Single",
+          "va": 7691680,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7691548,
+            47
+          ],
+          "offset": 19839,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7691684,
+          "value": "35c26821a2da0fc90140"
+        },
+        {
+          "binding": [
+            7691548,
+            68
+          ],
+          "offset": 19851,
+          "size": 4,
+          "type": "Single",
+          "va": 7691696,
+          "value": "90.0"
+        },
+        {
+          "binding": [
+            7691700,
+            253
+          ],
+          "offset": 20159,
+          "size": 4,
+          "type": "Single",
+          "va": 7692004,
+          "value": "4.0"
+        },
+        {
+          "binding": [
+            7725668,
+            112
+          ],
+          "offset": 54159,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7726004,
+          "value": "cdccccccccccccccfb3f"
         }
       ],
       "source_sha256": "a4fba02c7d0b4af10a0c649273c5977ff1d5c58f09cd15bbb8d9efdbad6617ee",
@@ -109222,6 +113568,7 @@
       "file_offset": 3605542,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 11463,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 124,
       "reassembled_bytes": 39962,
       "reassembled_instructions": 11392,
@@ -109382,6 +113729,41 @@
           "fill": "code",
           "offset": 42685,
           "size": 1
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7835876,
+            134
+          ],
+          "offset": 33138,
+          "size": 4,
+          "type": "Single",
+          "va": 7836056,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            7842348,
+            27
+          ],
+          "offset": 41922,
+          "size": 4,
+          "type": "Single",
+          "va": 7844840,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            7842348,
+            69
+          ],
+          "offset": 41926,
+          "size": 4,
+          "type": "Single",
+          "va": 7844844,
+          "value": "0.5"
         }
       ],
       "source_sha256": "9112ff9d13d2b7c45dfcc06d920d838920f74044078ac58cd37af0ad6705fd5f",
@@ -109569,6 +113951,7 @@
       "file_offset": 3671078,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 16853,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 83,
       "reassembled_bytes": 53817,
       "reassembled_instructions": 16820,
@@ -110057,6 +114440,151 @@
           "fill": "code",
           "offset": 65175,
           "size": 3
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            7904476,
+            119
+          ],
+          "offset": 36234,
+          "size": 4,
+          "type": "Single",
+          "va": 7904688,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            7910316,
+            1191
+          ],
+          "offset": 43134,
+          "size": 4,
+          "type": "Single",
+          "va": 7911588,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7911592,
+            383
+          ],
+          "offset": 46010,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7914464,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            7911592,
+            1234
+          ],
+          "offset": 46022,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7914476,
+          "value": "b6696caf05bd3786ebbf"
+        },
+        {
+          "binding": [
+            7911592,
+            2592
+          ],
+          "offset": 46034,
+          "size": 4,
+          "type": "Single",
+          "va": 7914488,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7914492,
+            111
+          ],
+          "offset": 46302,
+          "size": 10,
+          "type": "Bytes",
+          "va": 7914756,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            7917384,
+            164
+          ],
+          "offset": 49418,
+          "size": 4,
+          "type": "Single",
+          "va": 7917872,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            7917384,
+            460
+          ],
+          "offset": 49422,
+          "size": 4,
+          "type": "Single",
+          "va": 7917876,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            7920148,
+            37
+          ],
+          "offset": 52090,
+          "size": 4,
+          "type": "Single",
+          "va": 7920544,
+          "value": "1000.0"
+        },
+        {
+          "binding": [
+            7920148,
+            81
+          ],
+          "offset": 52094,
+          "size": 4,
+          "type": "Single",
+          "va": 7920548,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            7921620,
+            35
+          ],
+          "offset": 53286,
+          "size": 4,
+          "type": "Single",
+          "va": 7921740,
+          "value": "1000.0"
+        },
+        {
+          "binding": [
+            7921620,
+            58
+          ],
+          "offset": 53290,
+          "size": 4,
+          "type": "Single",
+          "va": 7921744,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            7922880,
+            379
+          ],
+          "offset": 55054,
+          "size": 4,
+          "type": "Single",
+          "va": 7923508,
+          "value": "1024.0"
         }
       ],
       "source_sha256": "6726a411efdc75d0371b5a6d30d37aedecc98b80e13f13cb192c46bd77626711",
@@ -111007,6 +115535,7 @@
       "file_offset": 3802150,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 14320,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 437,
       "reassembled_bytes": 48614,
       "reassembled_instructions": 14205,
@@ -111917,6 +116446,536 @@
           "fill": "code",
           "offset": 62687,
           "size": 3
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8019268,
+            70
+          ],
+          "offset": 20606,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8020132,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8019268,
+            645
+          ],
+          "offset": 20618,
+          "size": 4,
+          "type": "Single",
+          "va": 8020144,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8019268,
+            814
+          ],
+          "offset": 20622,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8020148,
+          "value": "1000"
+        },
+        {
+          "binding": [
+            8020152,
+            361
+          ],
+          "offset": 21014,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8020540,
+          "value": "0700"
+        },
+        {
+          "binding": [
+            8020592,
+            283
+          ],
+          "offset": 21502,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8021028,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8021040,
+            145
+          ],
+          "offset": 22178,
+          "size": 4,
+          "type": "Single",
+          "va": 8021704,
+          "value": "1000.0"
+        },
+        {
+          "binding": [
+            8021040,
+            178
+          ],
+          "offset": 22182,
+          "size": 4,
+          "type": "Single",
+          "va": 8021708,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8021712,
+            48
+          ],
+          "offset": 22674,
+          "size": 4,
+          "type": "Single",
+          "va": 8022200,
+          "value": "1000.0"
+        },
+        {
+          "binding": [
+            8021712,
+            123
+          ],
+          "offset": 22678,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8022204,
+          "value": "35c26821a2da0fc90040"
+        },
+        {
+          "binding": [
+            8021712,
+            138
+          ],
+          "offset": 22690,
+          "size": 4,
+          "type": "Single",
+          "va": 8022216,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8021712,
+            144
+          ],
+          "offset": 22694,
+          "size": 4,
+          "type": "Single",
+          "va": 8022220,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8021712,
+            409
+          ],
+          "offset": 22698,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8022224,
+          "value": "55302aa913d044d8f63f"
+        },
+        {
+          "binding": [
+            8022236,
+            486
+          ],
+          "offset": 24062,
+          "size": 4,
+          "type": "Single",
+          "va": 8023588,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8023592,
+            72
+          ],
+          "offset": 24482,
+          "size": 4,
+          "type": "Single",
+          "va": 8024008,
+          "value": "1000.0"
+        },
+        {
+          "binding": [
+            8023592,
+            93
+          ],
+          "offset": 24486,
+          "size": 4,
+          "type": "Single",
+          "va": 8024012,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8023592,
+            376
+          ],
+          "offset": 24490,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8024016,
+          "value": "0001"
+        },
+        {
+          "binding": [
+            8024020,
+            9
+          ],
+          "offset": 24598,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8024124,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8024136,
+            34
+          ],
+          "offset": 26650,
+          "size": 4,
+          "type": "Single",
+          "va": 8026176,
+          "value": "1000.0"
+        },
+        {
+          "binding": [
+            8024136,
+            120
+          ],
+          "offset": 26654,
+          "size": 4,
+          "type": "Single",
+          "va": 8026180,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8024136,
+            284
+          ],
+          "offset": 26658,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8026184,
+          "value": "0100"
+        },
+        {
+          "binding": [
+            8024136,
+            362
+          ],
+          "offset": 26662,
+          "size": 4,
+          "type": "Single",
+          "va": 8026188,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8024136,
+            381
+          ],
+          "offset": 26666,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8026192,
+          "value": "0600"
+        },
+        {
+          "binding": [
+            8024136,
+            811
+          ],
+          "offset": 26670,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8026196,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8024136,
+            868
+          ],
+          "offset": 26682,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8026208,
+          "value": "1000"
+        },
+        {
+          "binding": [
+            8026552,
+            428
+          ],
+          "offset": 28894,
+          "size": 4,
+          "type": "Single",
+          "va": 8028420,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8026552,
+            719
+          ],
+          "offset": 28898,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8028424,
+          "value": "35c26821a2da0fc90040"
+        },
+        {
+          "binding": [
+            8026552,
+            736
+          ],
+          "offset": 28910,
+          "size": 4,
+          "type": "Single",
+          "va": 8028436,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8026552,
+            747
+          ],
+          "offset": 28914,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8028440,
+          "value": "35c26821a2da0fc90140"
+        },
+        {
+          "binding": [
+            8028948,
+            9
+          ],
+          "offset": 29526,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8029052,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8029064,
+            17
+          ],
+          "offset": 31670,
+          "size": 4,
+          "type": "Single",
+          "va": 8031196,
+          "value": "1000.0"
+        },
+        {
+          "binding": [
+            8029064,
+            103
+          ],
+          "offset": 31674,
+          "size": 4,
+          "type": "Single",
+          "va": 8031200,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8029064,
+            267
+          ],
+          "offset": 31678,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8031204,
+          "value": "0100"
+        },
+        {
+          "binding": [
+            8029064,
+            345
+          ],
+          "offset": 31682,
+          "size": 4,
+          "type": "Single",
+          "va": 8031208,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8029064,
+            364
+          ],
+          "offset": 31686,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8031212,
+          "value": "0600"
+        },
+        {
+          "binding": [
+            8029064,
+            754
+          ],
+          "offset": 31690,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8031216,
+          "value": "0ad7a3703d0ad7a3f83f"
+        },
+        {
+          "binding": [
+            8029064,
+            1194
+          ],
+          "offset": 31702,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8031228,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8029064,
+            1311
+          ],
+          "offset": 31714,
+          "size": 2,
+          "type": "Bytes",
+          "va": 8031240,
+          "value": "1000"
+        },
+        {
+          "binding": [
+            8044956,
+            20
+          ],
+          "offset": 45502,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8045028,
+          "value": "35c26821a2da0fc9ff3f"
+        },
+        {
+          "binding": [
+            8044956,
+            47
+          ],
+          "offset": 45514,
+          "size": 4,
+          "type": "Single",
+          "va": 8045040,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8046336,
+            625
+          ],
+          "offset": 47798,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8047324,
+          "value": "b6696caf05bd3786ebbf"
+        },
+        {
+          "binding": [
+            8046336,
+            652
+          ],
+          "offset": 47810,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8047336,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8047348,
+            689
+          ],
+          "offset": 50046,
+          "size": 4,
+          "type": "Single",
+          "va": 8049572,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8047348,
+            1673
+          ],
+          "offset": 50050,
+          "size": 4,
+          "type": "Single",
+          "va": 8049576,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8047348,
+            1839
+          ],
+          "offset": 50054,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8049580,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8049592,
+            200
+          ],
+          "offset": 50606,
+          "size": 4,
+          "type": "Single",
+          "va": 8050132,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8050688,
+            65
+          ],
+          "offset": 51586,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8051112,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8055704,
+            514
+          ],
+          "offset": 56786,
+          "size": 4,
+          "type": "Single",
+          "va": 8056312,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8062360,
+            2014
+          ],
+          "offset": 65038,
+          "size": 4,
+          "type": "Single",
+          "va": 8064564,
+          "value": "0.0"
         }
       ],
       "source_sha256": "44caae0d949d2f5e8ba2bd001465e889406cade150ee6ac0445234182be009b2",
@@ -114399,6 +119458,7 @@
       "file_offset": 3933222,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 18652,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 528,
       "reassembled_bytes": 58755,
       "reassembled_instructions": 18296,
@@ -114791,6 +119851,195 @@
           "offset": 63657,
           "prev": "struct",
           "size": 1
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8130552,
+            38
+          ],
+          "offset": 570,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8131168,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8159652,
+            3687
+          ],
+          "offset": 34354,
+          "size": 4,
+          "type": "Single",
+          "va": 8164952,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8168472,
+            18
+          ],
+          "offset": 38038,
+          "size": 4,
+          "type": "Single",
+          "va": 8168636,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8168820,
+            24
+          ],
+          "offset": 38294,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8168892,
+          "value": "12"
+        },
+        {
+          "binding": [
+            8168896,
+            35
+          ],
+          "offset": 38374,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8168972,
+          "value": "12"
+        },
+        {
+          "binding": [
+            8168976,
+            21
+          ],
+          "offset": 38430,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8169028,
+          "value": "14"
+        },
+        {
+          "binding": [
+            8177428,
+            217
+          ],
+          "offset": 47070,
+          "size": 4,
+          "type": "Single",
+          "va": 8177668,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8177672,
+            17
+          ],
+          "offset": 47346,
+          "size": 4,
+          "type": "Single",
+          "va": 8177944,
+          "value": "90.0"
+        },
+        {
+          "binding": [
+            8177672,
+            167
+          ],
+          "offset": 47350,
+          "size": 4,
+          "type": "Single",
+          "va": 8177948,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8177672,
+            211
+          ],
+          "offset": 47354,
+          "size": 4,
+          "type": "Single",
+          "va": 8177952,
+          "value": "180.0"
+        },
+        {
+          "binding": [
+            8177672,
+            249
+          ],
+          "offset": 47358,
+          "size": 4,
+          "type": "Single",
+          "va": 8177956,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8177960,
+            14
+          ],
+          "offset": 47638,
+          "size": 4,
+          "type": "Single",
+          "va": 8178236,
+          "value": "90.0"
+        },
+        {
+          "binding": [
+            8177960,
+            171
+          ],
+          "offset": 47642,
+          "size": 4,
+          "type": "Single",
+          "va": 8178240,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8177960,
+            215
+          ],
+          "offset": 47646,
+          "size": 4,
+          "type": "Single",
+          "va": 8178244,
+          "value": "180.0"
+        },
+        {
+          "binding": [
+            8177960,
+            253
+          ],
+          "offset": 47650,
+          "size": 4,
+          "type": "Single",
+          "va": 8178248,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8178308,
+            103
+          ],
+          "offset": 48102,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8178700,
+          "value": "3bdf4f8d976e1283f53f"
+        },
+        {
+          "binding": [
+            8191696,
+            246
+          ],
+          "offset": 61638,
+          "size": 4,
+          "type": "Single",
+          "va": 8192236,
+          "value": "3.0"
         }
       ],
       "source_sha256": "c587426e9d22ebe958f348243a70ea588227bfd95a6a875a58aeb418f24902b4",
@@ -116508,6 +121757,7 @@
       "file_offset": 4064299,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 12380,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 262,
       "reassembled_bytes": 38863,
       "reassembled_instructions": 12188,
@@ -117377,6 +122627,118 @@
           "va": 8308836
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8261004,
+            1069
+          ],
+          "offset": 9373,
+          "size": 4,
+          "type": "Single",
+          "va": 8271048,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8261004,
+            3074
+          ],
+          "offset": 9377,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8271052,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8261004,
+            9824
+          ],
+          "offset": 9389,
+          "size": 4,
+          "type": "Single",
+          "va": 8271064,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8271068,
+            268
+          ],
+          "offset": 9809,
+          "size": 4,
+          "type": "Single",
+          "va": 8271484,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8276900,
+            75
+          ],
+          "offset": 15413,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8277088,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8278692,
+            912
+          ],
+          "offset": 18053,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8279728,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8279804,
+            179
+          ],
+          "offset": 18397,
+          "size": 4,
+          "type": "Single",
+          "va": 8280072,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8280396,
+            55
+          ],
+          "offset": 18869,
+          "size": 4,
+          "type": "Single",
+          "va": 8280544,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8280396,
+            61
+          ],
+          "offset": 18873,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8280548,
+          "value": "35c26821a2da0fc90040"
+        },
+        {
+          "binding": [
+            8281464,
+            115
+          ],
+          "offset": 19949,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8281624,
+          "value": "cdccccccccccccccfebf"
+        }
+      ],
       "source_sha256": "724174574aa06cd512caefbc001749748c310fa9e570a06eebaddfa1a005367d",
       "source_strings": [
         {
@@ -117576,6 +122938,7 @@
       "file_offset": 4129837,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 4580,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 90,
       "reassembled_bytes": 14052,
       "reassembled_instructions": 4549,
@@ -118247,6 +123610,30 @@
           "size": 99,
           "unit": "OSWAtmosphere",
           "va": 8381668
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8387048,
+            30
+          ],
+          "offset": 59887,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8387100,
+          "value": "ae47e17a14ae4781ff3f"
+        },
+        {
+          "binding": [
+            8387112,
+            30
+          ],
+          "offset": 59951,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8387164,
+          "value": "ae47e17a14ae4781ff3f"
         }
       ],
       "source_sha256": "eb603e200274d405c18bfb43f109ddb80df2868e51e4517278b1d78c774e3f9e",
@@ -119488,6 +124875,7 @@
       "file_offset": 4195373,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13068,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 163,
       "reassembled_bytes": 40295,
       "reassembled_instructions": 12978,
@@ -120331,6 +125719,85 @@
           "size": 68,
           "unit": "OSWTrail",
           "va": 8395044
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8443436,
+            894
+          ],
+          "offset": 52479,
+          "size": 4,
+          "type": "Single",
+          "va": 8445228,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8445400,
+            587
+          ],
+          "offset": 53619,
+          "size": 4,
+          "type": "Single",
+          "va": 8446368,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8454112,
+            323
+          ],
+          "offset": 62559,
+          "size": 4,
+          "type": "Single",
+          "va": 8455308,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8454112,
+            466
+          ],
+          "offset": 62563,
+          "size": 4,
+          "type": "Single",
+          "va": 8455312,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8454112,
+            1072
+          ],
+          "offset": 62567,
+          "size": 4,
+          "type": "Single",
+          "va": 8455316,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8455320,
+            38
+          ],
+          "offset": 63799,
+          "size": 4,
+          "type": "Single",
+          "va": 8456548,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8455320,
+            464
+          ],
+          "offset": 63803,
+          "size": 4,
+          "type": "Single",
+          "va": 8456552,
+          "value": "2.0"
         }
       ],
       "source_sha256": "ceaebb6b7fcc1498ed66119f35dc4fa736cad2ff653fabbeb5fa842dce87bd86",
@@ -123477,6 +128944,7 @@
       "file_offset": 4391982,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 8910,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 106,
       "reassembled_bytes": 24801,
       "reassembled_instructions": 8857,
@@ -124174,6 +129642,30 @@
           "va": 8598820
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8595648,
+            108
+          ],
+          "offset": 6650,
+          "size": 4,
+          "type": "Single",
+          "va": 8596008,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8596012,
+            108
+          ],
+          "offset": 7018,
+          "size": 4,
+          "type": "Single",
+          "va": 8596376,
+          "value": "0.5"
+        }
+      ],
       "source_sha256": "0886307a78258af39e4717e6340d7df4294d808320642fed44af57652de31635",
       "source_strings": [
         {
@@ -124552,6 +130044,7 @@
       "file_offset": 4457518,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13531,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 248,
       "reassembled_bytes": 39303,
       "reassembled_instructions": 13475,
@@ -125231,6 +130724,272 @@
           "size": 117,
           "unit": "XCollisionMask",
           "va": 8689756
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8680212,
+            46
+          ],
+          "offset": 25718,
+          "size": 4,
+          "type": "Single",
+          "va": 8680612,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8680212,
+            64
+          ],
+          "offset": 25722,
+          "size": 4,
+          "type": "Single",
+          "va": 8680616,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8680212,
+            350
+          ],
+          "offset": 25726,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8680620,
+          "value": "0ad7a3703d0ad7a3f83f"
+        },
+        {
+          "binding": [
+            8680632,
+            40
+          ],
+          "offset": 25910,
+          "size": 4,
+          "type": "Single",
+          "va": 8680804,
+          "value": "180.0"
+        },
+        {
+          "binding": [
+            8680632,
+            46
+          ],
+          "offset": 25914,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8680808,
+          "value": "35c26821a2da0fc90040"
+        },
+        {
+          "binding": [
+            8680632,
+            72
+          ],
+          "offset": 25926,
+          "size": 4,
+          "type": "Single",
+          "va": 8680820,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8680632,
+            133
+          ],
+          "offset": 25930,
+          "size": 4,
+          "type": "Single",
+          "va": 8680824,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8699020,
+            72
+          ],
+          "offset": 45566,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8700460,
+          "value": "b6696caf05bd3786eb3f"
+        },
+        {
+          "binding": [
+            8699020,
+            182
+          ],
+          "offset": 45578,
+          "size": 4,
+          "type": "Single",
+          "va": 8700472,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8699020,
+            318
+          ],
+          "offset": 45582,
+          "size": 4,
+          "type": "Single",
+          "va": 8700476,
+          "value": "0.25"
+        },
+        {
+          "binding": [
+            8699020,
+            533
+          ],
+          "offset": 45586,
+          "size": 4,
+          "type": "Single",
+          "va": 8700480,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8699020,
+            593
+          ],
+          "offset": 45590,
+          "size": 4,
+          "type": "Single",
+          "va": 8700484,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8699020,
+            604
+          ],
+          "offset": 45594,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8700488,
+          "value": "cdccccccccccccccfa3f"
+        },
+        {
+          "binding": [
+            8707100,
+            82
+          ],
+          "offset": 52686,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8707580,
+          "value": "01"
+        },
+        {
+          "binding": [
+            8707100,
+            128
+          ],
+          "offset": 52690,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8707584,
+          "value": "02"
+        },
+        {
+          "binding": [
+            8707100,
+            174
+          ],
+          "offset": 52694,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8707588,
+          "value": "04"
+        },
+        {
+          "binding": [
+            8713872,
+            7
+          ],
+          "offset": 59062,
+          "size": 4,
+          "type": "Single",
+          "va": 8713956,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8714300,
+            172
+          ],
+          "offset": 59798,
+          "size": 4,
+          "type": "Single",
+          "va": 8714692,
+          "value": "2.0"
+        },
+        {
+          "binding": [
+            8714300,
+            184
+          ],
+          "offset": 59802,
+          "size": 4,
+          "type": "Single",
+          "va": 8714696,
+          "value": "100.0"
+        },
+        {
+          "binding": [
+            8714300,
+            190
+          ],
+          "offset": 59806,
+          "size": 4,
+          "type": "Single",
+          "va": 8714700,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8714704,
+            12
+          ],
+          "offset": 59918,
+          "size": 4,
+          "type": "Single",
+          "va": 8714812,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8717012,
+            10
+          ],
+          "offset": 62150,
+          "size": 4,
+          "type": "Single",
+          "va": 8717044,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8717048,
+            10
+          ],
+          "offset": 62186,
+          "size": 4,
+          "type": "Single",
+          "va": 8717080,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8717084,
+            10
+          ],
+          "offset": 62222,
+          "size": 4,
+          "type": "Single",
+          "va": 8717116,
+          "value": "0.0"
         }
       ],
       "source_sha256": "a6a9a0d4e2a39831254748ce27bd9f1c42d018a29c0b2e1de66a73d52d3bce1f",
@@ -126358,6 +132117,7 @@
       "file_offset": 4523058,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 13938,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 238,
       "reassembled_bytes": 42488,
       "reassembled_instructions": 13758,
@@ -127404,6 +133164,30 @@
           "va": 8780400
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8721060,
+            37
+          ],
+          "offset": 698,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8721132,
+          "value": "08"
+        },
+        {
+          "binding": [
+            8721272,
+            28
+          ],
+          "offset": 946,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8721380,
+          "value": "01"
+        }
+      ],
       "source_sha256": "812c1c574a3da34c8296549c59087cb4b65272fe185ce35084cb85d12c0a6fe2",
       "source_strings": [
         {
@@ -128389,6 +134173,7 @@
       "file_offset": 4588594,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 15445,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 198,
       "reassembled_bytes": 43878,
       "reassembled_instructions": 15275,
@@ -129464,6 +135249,85 @@
           "va": 8837256
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8831556,
+            43
+          ],
+          "offset": 46070,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8832040,
+          "value": "00"
+        },
+        {
+          "binding": [
+            8833244,
+            61
+          ],
+          "offset": 47578,
+          "size": 4,
+          "type": "Single",
+          "va": 8833548,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8833244,
+            99
+          ],
+          "offset": 47582,
+          "size": 4,
+          "type": "Single",
+          "va": 8833552,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8839052,
+            52
+          ],
+          "offset": 53150,
+          "size": 4,
+          "type": "Single",
+          "va": 8839120,
+          "value": "233280.0"
+        },
+        {
+          "binding": [
+            8839124,
+            52
+          ],
+          "offset": 53226,
+          "size": 4,
+          "type": "Single",
+          "va": 8839196,
+          "value": "233280.0"
+        },
+        {
+          "binding": [
+            8839124,
+            58
+          ],
+          "offset": 53230,
+          "size": 4,
+          "type": "Single",
+          "va": 8839200,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8840932,
+            47
+          ],
+          "offset": 55158,
+          "size": 1,
+          "type": "Bytes",
+          "va": 8841128,
+          "value": "00"
+        }
+      ],
       "source_sha256": "a3e44481747975fdca977a1a31e65bffc8fc1e3f1b3460611f9877d3713469d2",
       "source_strings": [
         {
@@ -130411,6 +136275,7 @@
       "file_offset": 4654130,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 8592,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 398,
       "reassembled_bytes": 26541,
       "reassembled_instructions": 8438,
@@ -131322,6 +137187,74 @@
           "size": 61,
           "unit": "OSWObjects",
           "va": 8867180
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8869088,
+            16
+          ],
+          "offset": 17626,
+          "size": 4,
+          "type": "Single",
+          "va": 8869132,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8874972,
+            24
+          ],
+          "offset": 23550,
+          "size": 4,
+          "type": "Single",
+          "va": 8875056,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8874972,
+            48
+          ],
+          "offset": 23554,
+          "size": 4,
+          "type": "Single",
+          "va": 8875060,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8877036,
+            10
+          ],
+          "offset": 25554,
+          "size": 4,
+          "type": "Single",
+          "va": 8877060,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8884392,
+            71
+          ],
+          "offset": 33238,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8884744,
+          "value": "3bdf4f8d976e1283f53f"
+        },
+        {
+          "binding": [
+            8884392,
+            156
+          ],
+          "offset": 33250,
+          "size": 10,
+          "type": "Bytes",
+          "va": 8884756,
+          "value": "35c26821a2da0fc90140"
         }
       ],
       "source_sha256": "a5433a5a45e74c5a6c37bc684601ed2e61fb42d76239bc793a9498979d56983c",
@@ -132654,6 +138587,7 @@
       "file_offset": 4719666,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 11391,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 260,
       "reassembled_bytes": 32578,
       "reassembled_instructions": 11200,
@@ -133506,6 +139440,96 @@
           "size": 96,
           "unit": "OSWMisc",
           "va": 8978532
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            8937200,
+            147
+          ],
+          "offset": 20686,
+          "size": 4,
+          "type": "Single",
+          "va": 8937728,
+          "value": "-0.5"
+        },
+        {
+          "binding": [
+            8937200,
+            226
+          ],
+          "offset": 20690,
+          "size": 4,
+          "type": "Single",
+          "va": 8937732,
+          "value": "0.5"
+        },
+        {
+          "binding": [
+            8954396,
+            27
+          ],
+          "offset": 37418,
+          "size": 4,
+          "type": "Single",
+          "va": 8954460,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8962356,
+            27
+          ],
+          "offset": 45374,
+          "size": 4,
+          "type": "Single",
+          "va": 8962416,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8962356,
+            45
+          ],
+          "offset": 45378,
+          "size": 4,
+          "type": "Single",
+          "va": 8962420,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8962424,
+            27
+          ],
+          "offset": 45426,
+          "size": 4,
+          "type": "Single",
+          "va": 8962468,
+          "value": "1.0"
+        },
+        {
+          "binding": [
+            8962472,
+            27
+          ],
+          "offset": 45474,
+          "size": 4,
+          "type": "Single",
+          "va": 8962516,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            8981008,
+            56
+          ],
+          "offset": 64038,
+          "size": 20,
+          "type": "AnsiString",
+          "va": 8981080,
+          "value": "Coordinates"
         }
       ],
       "source_sha256": "2bbabef002733019672b4b70cb28f3473e7869b95973e7d9d871b155931a6458",
@@ -134443,6 +140467,7 @@
       "file_offset": 4785202,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 16601,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 228,
       "reassembled_bytes": 45987,
       "reassembled_instructions": 16441,
@@ -136003,6 +142028,261 @@
           "va": 8982880
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            9001080,
+            49
+          ],
+          "offset": 18566,
+          "size": 10,
+          "type": "Bytes",
+          "va": 9001144,
+          "value": "ffffffff010000000000"
+        },
+        {
+          "binding": [
+            9001156,
+            78
+          ],
+          "offset": 18694,
+          "size": 10,
+          "type": "Bytes",
+          "va": 9001272,
+          "value": "ffffffff010000000000"
+        },
+        {
+          "binding": [
+            9001464,
+            147
+          ],
+          "offset": 19230,
+          "size": 10,
+          "type": "AnsiString",
+          "va": 9001808,
+          "value": "."
+        },
+        {
+          "binding": [
+            9013316,
+            413
+          ],
+          "offset": 31594,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9014172,
+          "value": "01"
+        },
+        {
+          "binding": [
+            9017152,
+            278
+          ],
+          "offset": 35374,
+          "size": 21,
+          "type": "AnsiString",
+          "va": 9017952,
+          "value": "struct.begin"
+        },
+        {
+          "binding": [
+            9017152,
+            377
+          ],
+          "offset": 35426,
+          "size": 11,
+          "type": "AnsiString",
+          "va": 9018004,
+          "value": "; "
+        },
+        {
+          "binding": [
+            9018076,
+            225
+          ],
+          "offset": 36134,
+          "size": 11,
+          "type": "AnsiString",
+          "va": 9018712,
+          "value": "; "
+        },
+        {
+          "binding": [
+            9020352,
+            153
+          ],
+          "offset": 38282,
+          "size": 4,
+          "type": "Single",
+          "va": 9020860,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            9020352,
+            179
+          ],
+          "offset": 38286,
+          "size": 4,
+          "type": "Single",
+          "va": 9020864,
+          "value": "10.0"
+        },
+        {
+          "binding": [
+            9020352,
+            200
+          ],
+          "offset": 38290,
+          "size": 4,
+          "type": "Single",
+          "va": 9020868,
+          "value": "48.0"
+        },
+        {
+          "binding": [
+            9020352,
+            430
+          ],
+          "offset": 38294,
+          "size": 10,
+          "type": "Bytes",
+          "va": 9020872,
+          "value": "00000000000000a00240"
+        },
+        {
+          "binding": [
+            9021112,
+            27
+          ],
+          "offset": 38606,
+          "size": 4,
+          "type": "Single",
+          "va": 9021184,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            9021972,
+            53
+          ],
+          "offset": 39646,
+          "size": 4,
+          "type": "Single",
+          "va": 9022224,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            9022228,
+            149
+          ],
+          "offset": 40058,
+          "size": 4,
+          "type": "Single",
+          "va": 9022636,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            9022640,
+            141
+          ],
+          "offset": 40774,
+          "size": 4,
+          "type": "Single",
+          "va": 9023352,
+          "value": "255.0"
+        },
+        {
+          "binding": [
+            9024008,
+            190
+          ],
+          "offset": 42170,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9024748,
+          "value": "01"
+        },
+        {
+          "binding": [
+            9028176,
+            127
+          ],
+          "offset": 45918,
+          "size": 4,
+          "type": "Single",
+          "va": 9028496,
+          "value": "1.373985807794176e+16"
+        },
+        {
+          "binding": [
+            9028176,
+            137
+          ],
+          "offset": 45922,
+          "size": 4,
+          "type": "Single",
+          "va": 9028500,
+          "value": "12796240.0"
+        },
+        {
+          "binding": [
+            9028176,
+            178
+          ],
+          "offset": 45926,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9028504,
+          "value": "03"
+        },
+        {
+          "binding": [
+            9029220,
+            114
+          ],
+          "offset": 46786,
+          "size": 4,
+          "type": "Single",
+          "va": 9029364,
+          "value": "1.373985807794176e+16"
+        },
+        {
+          "binding": [
+            9029220,
+            124
+          ],
+          "offset": 46790,
+          "size": 4,
+          "type": "Single",
+          "va": 9029368,
+          "value": "12796240.0"
+        },
+        {
+          "binding": [
+            9029412,
+            31
+          ],
+          "offset": 47034,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9029612,
+          "value": "03"
+        },
+        {
+          "binding": [
+            9046724,
+            204
+          ],
+          "offset": 64394,
+          "size": 4,
+          "type": "Single",
+          "va": 9046972,
+          "value": "1.5"
+        }
+      ],
       "source_sha256": "779b42b160ccb386b31bc040976c93ca505f574f5bc19fd03325f4c66915ed0b",
       "source_strings": [
         {
@@ -137160,6 +143440,7 @@
       ],
       "file_offset": 4850738,
       "instructions": 12391,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 54,
       "reassembled_bytes": 35328,
       "reassembled_instructions": 12353,
@@ -139023,6 +145304,371 @@
           "fill": "code",
           "offset": 65351,
           "size": 3
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            9048064,
+            78
+          ],
+          "offset": 54,
+          "size": 48,
+          "type": "AnsiString",
+          "va": 9048168,
+          "value": "SetBaseFont: 'Value' must be specified."
+        },
+        {
+          "binding": [
+            9050388,
+            387
+          ],
+          "offset": 2950,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9051064,
+          "value": "00"
+        },
+        {
+          "binding": [
+            9050388,
+            424
+          ],
+          "offset": 2966,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9051080,
+          "value": "01"
+        },
+        {
+          "binding": [
+            9050388,
+            467
+          ],
+          "offset": 2982,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9051096,
+          "value": "02"
+        },
+        {
+          "binding": [
+            9050388,
+            510
+          ],
+          "offset": 2998,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9051112,
+          "value": "04"
+        },
+        {
+          "binding": [
+            9053392,
+            16
+          ],
+          "offset": 5398,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9053512,
+          "value": "00"
+        },
+        {
+          "binding": [
+            9053392,
+            31
+          ],
+          "offset": 5402,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9053516,
+          "value": "01"
+        },
+        {
+          "binding": [
+            9053392,
+            52
+          ],
+          "offset": 5406,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9053520,
+          "value": "02"
+        },
+        {
+          "binding": [
+            9053392,
+            76
+          ],
+          "offset": 5410,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9053524,
+          "value": "04"
+        },
+        {
+          "binding": [
+            9053392,
+            100
+          ],
+          "offset": 5414,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9053528,
+          "value": "08"
+        },
+        {
+          "binding": [
+            9054732,
+            1
+          ],
+          "offset": 6626,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9054740,
+          "value": "02"
+        },
+        {
+          "binding": [
+            9060692,
+            79
+          ],
+          "offset": 12826,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9060940,
+          "value": "00"
+        },
+        {
+          "binding": [
+            9067064,
+            221
+          ],
+          "offset": 19290,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9067404,
+          "value": "04"
+        },
+        {
+          "binding": [
+            9068844,
+            124
+          ],
+          "offset": 20878,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9068992,
+          "value": "04"
+        },
+        {
+          "binding": [
+            9068996,
+            191
+          ],
+          "offset": 21158,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9069272,
+          "value": "04"
+        },
+        {
+          "binding": [
+            9076400,
+            11
+          ],
+          "offset": 30022,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9078136,
+          "value": "00"
+        },
+        {
+          "binding": [
+            9076400,
+            32
+          ],
+          "offset": 30026,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9078140,
+          "value": "01"
+        },
+        {
+          "binding": [
+            9076400,
+            53
+          ],
+          "offset": 30030,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9078144,
+          "value": "04"
+        },
+        {
+          "binding": [
+            9076400,
+            200
+          ],
+          "offset": 30034,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9078148,
+          "value": "05"
+        },
+        {
+          "binding": [
+            9076400,
+            809
+          ],
+          "offset": 30038,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9078152,
+          "value": "02"
+        },
+        {
+          "binding": [
+            9076400,
+            830
+          ],
+          "offset": 30042,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9078156,
+          "value": "03"
+        },
+        {
+          "binding": [
+            9092784,
+            82
+          ],
+          "offset": 44926,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9093040,
+          "value": "0600"
+        },
+        {
+          "binding": [
+            9092784,
+            89
+          ],
+          "offset": 44930,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9093044,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            9100312,
+            242
+          ],
+          "offset": 54266,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9102380,
+          "value": "00"
+        },
+        {
+          "binding": [
+            9104016,
+            712
+          ],
+          "offset": 56874,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9104988,
+          "value": "00"
+        },
+        {
+          "binding": [
+            9108464,
+            1271
+          ],
+          "offset": 61730,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9109844,
+          "value": "8000"
+        },
+        {
+          "binding": [
+            9109848,
+            131
+          ],
+          "offset": 61914,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9110028,
+          "value": "8000"
+        },
+        {
+          "binding": [
+            9110032,
+            446
+          ],
+          "offset": 62414,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9110528,
+          "value": "8000"
+        },
+        {
+          "binding": [
+            9110532,
+            533
+          ],
+          "offset": 63006,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9111120,
+          "value": "8000"
+        },
+        {
+          "binding": [
+            9112736,
+            268
+          ],
+          "offset": 64966,
+          "size": 4,
+          "type": "Single",
+          "va": 9113080,
+          "value": "3.6734758982582215e-40"
+        },
+        {
+          "binding": [
+            9112736,
+            325
+          ],
+          "offset": 64970,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9113084,
+          "value": "0800"
+        },
+        {
+          "binding": [
+            9113232,
+            30
+          ],
+          "offset": 65274,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9113388,
+          "value": "1100"
+        },
+        {
+          "binding": [
+            9113232,
+            41
+          ],
+          "offset": 65278,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9113392,
+          "value": "1000"
         }
       ],
       "source_operand_fields": [
@@ -140903,6 +147549,7 @@
       ],
       "file_offset": 4916275,
       "instructions": 11198,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 31,
       "reassembled_bytes": 34923,
       "reassembled_instructions": 11181,
@@ -141893,6 +148540,393 @@
           "size": 1
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            9117212,
+            162
+          ],
+          "offset": 3741,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9117392,
+          "value": "1000"
+        },
+        {
+          "binding": [
+            9122936,
+            276
+          ],
+          "offset": 9629,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9123280,
+          "value": "8000"
+        },
+        {
+          "binding": [
+            9130916,
+            33
+          ],
+          "offset": 17313,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9130964,
+          "value": "2000"
+        },
+        {
+          "binding": [
+            9131812,
+            158
+          ],
+          "offset": 18337,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9131988,
+          "value": "00"
+        },
+        {
+          "binding": [
+            9132488,
+            2111
+          ],
+          "offset": 28233,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9141884,
+          "value": "0100"
+        },
+        {
+          "binding": [
+            9132488,
+            2128
+          ],
+          "offset": 28237,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9141888,
+          "value": "0200"
+        },
+        {
+          "binding": [
+            9143280,
+            59
+          ],
+          "offset": 29705,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9143356,
+          "value": "8000"
+        },
+        {
+          "binding": [
+            9146908,
+            110
+          ],
+          "offset": 33581,
+          "size": 4,
+          "type": "Single",
+          "va": 9147232,
+          "value": "5.524591169631305e-40"
+        },
+        {
+          "binding": [
+            9148864,
+            97
+          ],
+          "offset": 35569,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9149220,
+          "value": "03"
+        },
+        {
+          "binding": [
+            9156184,
+            81
+          ],
+          "offset": 42629,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9156280,
+          "value": "4000"
+        },
+        {
+          "binding": [
+            9156564,
+            17
+          ],
+          "offset": 42941,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9156592,
+          "value": "0001"
+        },
+        {
+          "binding": [
+            9158408,
+            36
+          ],
+          "offset": 44809,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9158460,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            9166328,
+            4
+          ],
+          "offset": 52761,
+          "size": 11,
+          "type": "AnsiString",
+          "va": 9166412,
+          "value": "Or"
+        },
+        {
+          "binding": [
+            9166328,
+            24
+          ],
+          "offset": 52773,
+          "size": 12,
+          "type": "AnsiString",
+          "va": 9166424,
+          "value": "Asm"
+        },
+        {
+          "binding": [
+            9166328,
+            58
+          ],
+          "offset": 52785,
+          "size": 13,
+          "type": "AnsiString",
+          "va": 9166436,
+          "value": "name"
+        },
+        {
+          "binding": [
+            9168980,
+            4
+          ],
+          "offset": 55393,
+          "size": 18,
+          "type": "AnsiString",
+          "va": 9169044,
+          "value": "Assembler"
+        },
+        {
+          "binding": [
+            9168980,
+            39
+          ],
+          "offset": 55413,
+          "size": 17,
+          "type": "AnsiString",
+          "va": 9169064,
+          "value": "Readonly"
+        },
+        {
+          "binding": [
+            9169416,
+            4
+          ],
+          "offset": 55793,
+          "size": 17,
+          "type": "AnsiString",
+          "va": 9169444,
+          "value": "External"
+        },
+        {
+          "binding": [
+            9171464,
+            160
+          ],
+          "offset": 58593,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9172244,
+          "value": "02"
+        },
+        {
+          "binding": [
+            9171464,
+            329
+          ],
+          "offset": 58597,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9172248,
+          "value": "01"
+        },
+        {
+          "binding": [
+            9174208,
+            50
+          ],
+          "offset": 60709,
+          "size": 33,
+          "type": "AnsiString",
+          "va": 9174360,
+          "value": "\\SOFTWARE\\Unicorn\\Unicor"
+        },
+        {
+          "binding": [
+            9174396,
+            105
+          ],
+          "offset": 60937,
+          "size": 34,
+          "type": "AnsiString",
+          "va": 9174588,
+          "value": "\\Software\\Unicorn\\Unicor\\"
+        },
+        {
+          "binding": [
+            9174396,
+            113
+          ],
+          "offset": 60973,
+          "size": 19,
+          "type": "AnsiString",
+          "va": 9174624,
+          "value": "\\Highlight"
+        },
+        {
+          "binding": [
+            9174644,
+            57
+          ],
+          "offset": 61133,
+          "size": 34,
+          "type": "AnsiString",
+          "va": 9174784,
+          "value": "\\Software\\Unicorn\\Unicor\\"
+        },
+        {
+          "binding": [
+            9174644,
+            65
+          ],
+          "offset": 61169,
+          "size": 26,
+          "type": "AnsiString",
+          "va": 9174820,
+          "value": "\\Editor\\Highlight"
+        },
+        {
+          "binding": [
+            9175020,
+            282
+          ],
+          "offset": 62165,
+          "size": 18,
+          "type": "AnsiString",
+          "va": 9175816,
+          "value": "Assembler"
+        },
+        {
+          "binding": [
+            9175020,
+            306
+          ],
+          "offset": 62185,
+          "size": 16,
+          "type": "AnsiString",
+          "va": 9175836,
+          "value": "Comment"
+        },
+        {
+          "binding": [
+            9175020,
+            325
+          ],
+          "offset": 62201,
+          "size": 19,
+          "type": "AnsiString",
+          "va": 9175852,
+          "value": "Identifier"
+        },
+        {
+          "binding": [
+            9175020,
+            345
+          ],
+          "offset": 62221,
+          "size": 22,
+          "type": "AnsiString",
+          "va": 9175872,
+          "value": "Reserved word"
+        },
+        {
+          "binding": [
+            9175020,
+            365
+          ],
+          "offset": 62245,
+          "size": 15,
+          "type": "AnsiString",
+          "va": 9175896,
+          "value": "Number"
+        },
+        {
+          "binding": [
+            9175020,
+            384
+          ],
+          "offset": 62261,
+          "size": 19,
+          "type": "AnsiString",
+          "va": 9175912,
+          "value": "Whitespace"
+        },
+        {
+          "binding": [
+            9175020,
+            404
+          ],
+          "offset": 62281,
+          "size": 15,
+          "type": "AnsiString",
+          "va": 9175932,
+          "value": "String"
+        },
+        {
+          "binding": [
+            9175020,
+            423
+          ],
+          "offset": 62297,
+          "size": 15,
+          "type": "AnsiString",
+          "va": 9175948,
+          "value": "Symbol"
+        },
+        {
+          "binding": [
+            9176036,
+            6
+          ],
+          "offset": 62405,
+          "size": 32,
+          "type": "AnsiString",
+          "va": 9176056,
+          "value": "{ Syntax highlighting }"
+        },
+        {
+          "binding": [
+            9176108,
+            15
+          ],
+          "offset": 62481,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9176132,
+          "value": "01"
+        }
+      ],
       "source_sha256": "ebcfe813d3e346ba022352519746ccb78fffde2562cc7ceed977033ccf95e20e",
       "source_string_proof": "library-ansi-storage-20261122",
       "source_strings": [
@@ -142809,6 +149843,7 @@
       ],
       "file_offset": 5047348,
       "instructions": 9923,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 28,
       "reassembled_bytes": 26129,
       "reassembled_instructions": 9905,
@@ -144870,6 +151905,96 @@
           "va": 9246556
         }
       ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            9256860,
+            31
+          ],
+          "offset": 12288,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9257012,
+          "value": "0b"
+        },
+        {
+          "binding": [
+            9257064,
+            12
+          ],
+          "offset": 12388,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9257112,
+          "value": "03"
+        },
+        {
+          "binding": [
+            9259552,
+            46
+          ],
+          "offset": 15040,
+          "size": 4,
+          "type": "Single",
+          "va": 9259764,
+          "value": "2.8698592549372254e-42"
+        },
+        {
+          "binding": [
+            9260664,
+            60
+          ],
+          "offset": 16168,
+          "size": 4,
+          "type": "Single",
+          "va": 9260892,
+          "value": "7.174648137343064e-43"
+        },
+        {
+          "binding": [
+            9260664,
+            114
+          ],
+          "offset": 16172,
+          "size": 4,
+          "type": "Single",
+          "va": 9260896,
+          "value": "0.0"
+        },
+        {
+          "binding": [
+            9260900,
+            57
+          ],
+          "offset": 16424,
+          "size": 4,
+          "type": "Single",
+          "va": 9261148,
+          "value": "7.174648137343064e-43"
+        },
+        {
+          "binding": [
+            9266724,
+            217
+          ],
+          "offset": 22348,
+          "size": 12,
+          "type": "AnsiString",
+          "va": 9267072,
+          "value": "\u00ef\u00bb\u00bf"
+        },
+        {
+          "binding": [
+            9309636,
+            65
+          ],
+          "offset": 65364,
+          "size": 4,
+          "type": "Single",
+          "va": 9310088,
+          "value": "-1.807757173110847e+38"
+        }
+      ],
       "source_sha256": "bb564a7a8ef80c536fe122f0ce5812d559e670646e17776347e7ae804a77e371",
       "source_strings": [
         {
@@ -146848,6 +153973,7 @@
       "file_offset": 5112884,
       "installed_ansi_literal_proof": "installed-ansi-literals-20261124",
       "instructions": 6798,
+      "literal_constants_proof": "pascal-literal-constants-20261125",
       "opaque_instruction_bytes": 50,
       "reassembled_bytes": 19538,
       "reassembled_instructions": 6776,
@@ -147705,6 +154831,63 @@
           "fill": "code",
           "offset": 64150,
           "size": 2
+        }
+      ],
+      "source_literal_constants": [
+        {
+          "binding": [
+            9311180,
+            9
+          ],
+          "offset": 1016,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9311276,
+          "value": "0a00"
+        },
+        {
+          "binding": [
+            9311180,
+            20
+          ],
+          "offset": 1020,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9311280,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            9312372,
+            139
+          ],
+          "offset": 2528,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9312788,
+          "value": "0a00"
+        },
+        {
+          "binding": [
+            9312372,
+            146
+          ],
+          "offset": 2532,
+          "size": 2,
+          "type": "Bytes",
+          "va": 9312792,
+          "value": "0000"
+        },
+        {
+          "binding": [
+            9314288,
+            256
+          ],
+          "offset": 4544,
+          "size": 1,
+          "type": "Bytes",
+          "va": 9314804,
+          "value": "01"
         }
       ],
       "source_sha256": "6edd2f37f60fb9df3b46039d2781308e934cfab5ec1eecafa3a94a8c8ff5cc10",
@@ -150252,7 +157435,7 @@
       "relocations2_proof": "pascal-operand-relocations-2-20261125",
       "size": 248320,
       "source": "asm/composed_relocation_records_2.asm",
-      "source_sha256": "50966408dcbb37d4141f7a038aec648865e4e6363cf07be6c6b68423d57efdeb",
+      "source_sha256": "7be4ce6c4dc6a1e1329699a20d002f608cd9ee10f3c8b27e5a45a5eb942d7234",
       "va": 9498624
     }
   ],

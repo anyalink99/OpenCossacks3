@@ -53,6 +53,17 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    literals = 'pascal-literal-constants-20261125'
+    if any(r.get('literal_constants_proof') == literals for r in manifest['chunks']):
+        adapter = load_storage_adapter(literals, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield literals, adapter
+        return
     enums = 'enum-typeinfo-20261125'
     if any(r.get('enum_typeinfo_proof') == enums for r in manifest['chunks']):
         adapter = load_storage_adapter(enums, read)
