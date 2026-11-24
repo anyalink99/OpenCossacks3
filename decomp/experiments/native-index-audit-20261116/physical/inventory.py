@@ -69,7 +69,8 @@ def storage_adapters(manifest, read):
         prior = adapter.prior_manifest(read, manifest)
         for name, original in storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
-                return previous.owners(reader, prior, blob)
+                require(current["chunks"] == manifest["chunks"], "Different class storage manifest")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
             yield name, SimpleNamespace(owners=inherited)
         yield class_storage, adapter
         return
