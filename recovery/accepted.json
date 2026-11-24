@@ -610,6 +610,7 @@
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json": "decomp/experiments/stock-variant-name-lookup-20261124/verify.py",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json": "decomp/experiments/stock-vcl-address-witnesses-20261124/verify.py",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json": "decomp/experiments/stock-vcl-hide-rectangle-20261124/verify.py",
+    "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json": "decomp/experiments/stock-vcl-stream-window-graphics-20261124/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
@@ -1524,6 +1525,7 @@
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
+    "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
@@ -19611,6 +19613,29 @@
       "va": 4386580
     },
     {
+      "indexed_ranges": [
+        [
+          4386636,
+          4386715
+        ],
+        [
+          4386730,
+          4386739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1077"
+      ],
+      "ranges": [
+        [
+          4386636,
+          4386739
+        ]
+      ],
+      "va": 4386636
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/combined-main-20261122/proof.json",
@@ -22810,6 +22835,25 @@
     {
       "indexed_ranges": [
         [
+          4409132,
+          4409263
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1078"
+      ],
+      "ranges": [
+        [
+          4409132,
+          4409279
+        ]
+      ],
+      "va": 4409132
+    },
+    {
+      "indexed_ranges": [
+        [
           4409280,
           4409415
         ]
@@ -25070,6 +25114,29 @@
         ]
       ],
       "va": 4426740
+    },
+    {
+      "indexed_ranges": [
+        [
+          4426748,
+          4426870
+        ],
+        [
+          4426896,
+          4426905
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1079"
+      ],
+      "ranges": [
+        [
+          4426748,
+          4426905
+        ]
+      ],
+      "va": 4426748
     },
     {
       "indexed_ranges": [],
@@ -67680,6 +67747,25 @@
         ]
       ],
       "va": 4782680
+    },
+    {
+      "indexed_ranges": [
+        [
+          4782816,
+          4782887
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1079"
+      ],
+      "ranges": [
+        [
+          4782816,
+          4782935
+        ]
+      ],
+      "va": 4782816
     },
     {
       "indexed_ranges": [
@@ -338458,11 +338544,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.19959643113806,
-    "full_proved_bytes": 1795093,
-    "indexed_bytes": 1534584,
-    "outside_index_bytes": 260509,
-    "unique_bodies": 18362,
-    "unique_indexed_bodies": 15719
+    "byte_percentage": 51.213642602672174,
+    "full_proved_bytes": 1795619,
+    "indexed_bytes": 1535005,
+    "outside_index_bytes": 260614,
+    "unique_bodies": 18366,
+    "unique_indexed_bodies": 15723
   }
 }
