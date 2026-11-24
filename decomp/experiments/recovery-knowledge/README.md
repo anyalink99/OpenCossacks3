@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+Для Classes.TReader.ReadComponent привязку общей ячейки подтверждает операнд +66 принятого CheckSubComponents. Для ReadProperty перегрузку TypInfo.GetPropInfo можно определить через вызов +6 в принятой обёртке и подтвердить строгой проверкой всех десяти внутренних операндов целевой процедуры. Сама привязка дополнительных байтов не даёт. [Проверка](../stock-classes-component-properties-20261124/README.md).
+
 `archive-evidence library GLScene` проверяет полный хеш исторического манифеста `6b275dea`. В отдельной копии ревизии `3494991e` команда после `project_manifest.py materialize` подтвердила четыре файла версий 091 и 1000714, включая 37 ранее принятых тел Geometry и три VectorGeometry. Их байты уже учтены. [Архивное доказательство](../archive-evidence-20261119/README.md).
 
 У `SynEdit.TCustomSynEdit.MouseDown` в носителях SynProbe и SynGutterProbe полная граница равна 661 байту, нативная — 663. Для повторной пробы нужна иная подтверждённая ревизия исходника или различие параметров компиляции. Для `SynEditHighlighter.LoadNewStyle` имя нативного тела `008A1C88` уже привязано родительским вызовом. Профили исключений v3/v4 распознали 1 048 байт носителя, но отказались на segment-access оригинала. [Родитель и привязки](../synedit-font-selection-and-highlighter-registry-20261120/setup_owners.py).
