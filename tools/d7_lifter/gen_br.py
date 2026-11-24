@@ -1006,6 +1006,12 @@ class Lifter(fpu.FPU):
                     if r32 in ('eax', 'edx', 'ecx'):
                         loaded.add(r32)
                     continue
+                me_ = re.fullmatch(r'(dword|byte) ptr \[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', dst)
+                if me_ and ESPRMW and getattr(self, 'espslots', None) is not None and mn not in ('neg', 'not'):
+                    # read-modify-write of an esp local: L := L op rhs
+                    slot = self.espslot(N(me_[2]) if me_[2] else 0, 1 if me_[1] == 'byte' else 4)
+                    out.append(('store_local', slot, E('bin', op, slot, rhs)))
+                    continue
                 mm = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', dst)
                 if mm and mn not in ('neg', 'not'):
                     base = regs.get(mm[2])
@@ -1252,6 +1258,7 @@ MOVSD = os.environ.get('MOVSD', '1') == '1'
 NOINDEX = os.environ.get('NOINDEX', '1') == '1'
 TCONST = os.environ.get('TCONST', '1') == '1'
 PROCADDR = os.environ.get('PROCADDR', '1') == '1'
+ESPRMW = os.environ.get('ESPRMW', '1') == '1'
 _ENTRIES = []
 
 
