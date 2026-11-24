@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+Для строковой перегрузки `Variants.FindCustomVariantType` обычный MAP штатного DCU помогает найти совпадение, а две типизированные ссылки в Pascal-носителе удерживают обе перегрузки для свежей сборки. Три адреса данных можно перенести по смещениям операндов ранее принятой числовой перегрузки с проверкой имён и всех обращений. Полный finally-CFG строки занимает 231 байт. Это также даёт именованную цель вызова для вложенной `Classes.ReadCustomVariant`. [Доказательство](../stock-variant-name-lookup-20261124/README.md).
+
 ```powershell
 python tools/recovery_knowledge.py --limit 5
 python tools/recovery_knowledge.py --dependency 0048D078

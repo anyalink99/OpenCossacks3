@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Восстановлен поиск типа Variant по имени класса (+231 байт). [Доказательство](../decomp/experiments/stock-variant-name-lookup-20261124/README.md).
+
 24 ноября 2026. Установлена штатная процедура `TMenuItem.Clear` (+42 байта вне исторического индекса). [Доказательство](../decomp/experiments/stock-menus-clear-20261124/README.md).
 
 24 ноября 2026. Установлена штатная процедура `Menus.Error` (+28 байт). [Доказательство](../decomp/experiments/stock-menus-error-20261124/README.md).
