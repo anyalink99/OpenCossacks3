@@ -397,6 +397,19 @@ class Lifter(fpu.FPU):
         if not t(k + 1).startswith('jl ') or t(k + 2) != f'inc {creg}':
             return None
         m3 = re.fullmatch(r'xor (ebx|esi|edi|ebp), (ebx|esi|edi|ebp)', t(k + 3))
+        if not m3 and NOINDEX:
+            # for I := .. do with I unused: no index register, the tail is `dec C ; jne LOOP`
+            body_from = k + 3; loop_addr = ins[body_from][0]; skip = N(t(k + 1).split()[1])
+            j = next((q for q in range(body_from, stop) if t(q) == f'dec {creg}' and t(q + 1) == f'jne {hex(loop_addr)}'), None)
+            if j is None or (ins[j + 2][0] if j + 2 < len(ins) else self.end) != skip:
+                return None
+            v = regs.get(creg)
+            if v is None:
+                raise Fail('loop bound')
+            self.consume(v)
+            hi = E('bin', '-', v, E('imm', 1)) if dec else v
+            ivar = E('local', f'I{len(self.locals)}'); self.locals.append(ivar); ivar.loopvar = True
+            return ivar, hi, body_from, j, j + 2, creg, None
         if not m3 or m3[1] != m3[2] or m3[1] == creg:
             return None
         ireg = m3[1]
@@ -632,7 +645,8 @@ class Lifter(fpu.FPU):
             if lp:
                 ivar, hi, body_from, tail_at, nxt, creg, ireg = lp
                 inner = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp') and r not in (creg, ireg)}
-                inner[ireg] = ivar
+                if ireg is not None:
+                    inner[ireg] = ivar
                 outer_exit = getattr(self, 'loop_exit', None)
                 self.loop_exit = ins[nxt][0] if nxt < len(ins) else self.end
                 outer_ends = getattr(self, '_ends', frozenset()); self._ends = frozenset()
@@ -1219,6 +1233,7 @@ MEMLOOP = os.environ.get('MEMLOOP', '1') == '1'
 MPTR = os.environ.get('MPTR', '1') == '1'
 CASE = os.environ.get('CASE', '1') == '1'
 MOVSD = os.environ.get('MOVSD', '1') == '1'
+NOINDEX = os.environ.get('NOINDEX', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
