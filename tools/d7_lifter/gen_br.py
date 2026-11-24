@@ -958,7 +958,7 @@ class Lifter(fpu.FPU):
                     if pushes:
                         if len(args) != 2:
                             for p_ in pushes:
-                                if p_.k != 'lit' and not getattr(p_, 'string', False):
+                                if p_.k != 'lit' and not getattr(p_, 'string', False) and not (PUSHINT and intlike(p_)):
                                     p_.single = True
                         args += pushes
                     for a in [obj] + args:
@@ -1015,6 +1015,16 @@ BRLOC = os.environ.get('BRLOC', '1') == '1'
 # variant, since an Assign copying fields one by one compiles to the same pairs
 RECCOPY = os.environ.get('RECCOPY', '0') == '1'
 ESPPUSH = os.environ.get('ESPPUSH', '1') == '1'
+# a pushed immediate whose bits are not a plausible Single (denormal or tiny) is an integer argument
+PUSHINT = os.environ.get('PUSHINT', '1') == '1'
+
+
+def intlike(e):
+    if e.k != 'imm':
+        return False
+    v = e.a[0] & 0xffffffff
+    exp = (v >> 23) & 0xff
+    return v != 0 and (exp == 0 or exp < 127 - 40 or exp > 127 + 40)
 THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
 # a copy between callee-saved registers is a second local in the source (S := TFoo(Source))
