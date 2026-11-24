@@ -124,6 +124,18 @@ class TryLifter(Lifter):
         epi = txt[ret_at + 3:]
         if not epi or not epi[-1].startswith('ret'):
             raise Fail('epilogue')
+        post_at = None
+        if TRYCONT and self.x.get('cont_extended'):
+            # code after the try statement (TRYCONT): everything between the handler stub and the
+            # epilogue (pops, frame release, ret; one `mov eax, X` result load just before them)
+            e0 = len(epi) - 1
+            while e0 > 0 and re.fullmatch(r'pop e[a-z]{2}|mov esp, ebp', epi[e0 - 1]):
+                e0 -= 1
+            if e0 > 0 and epi[e0 - 1].startswith('mov eax, '):
+                e0 -= 1
+            if e0 > 0:
+                post_at = (ret_at + 3, ret_at + 3 + e0)
+                epi = epi[e0:]
         resreg = next((e_.split(', ')[1] for e_ in epi if e_.startswith('mov eax, ')), None)
         if any(e_ == 'mov esp, ebp' for e_ in epi) and not any(re.fullmatch(r'add esp, -.*', t_) for t_ in txt[:12]):
             pass
@@ -194,6 +206,23 @@ class TryLifter(Lifter):
             body = self.fold_string_results(pre) + [('try', body, self.fold_string_results(fin_body))]
             regs2 = keep
         res = False
+        if post_at is not None:
+            keep = {r_: v_ for r_, v_ in regs2.items() if r_ in ('ebx', 'esi', 'edi')}
+            post, regs3 = self.block(post_at[0], post_at[1], dict(keep), set())
+            body = body + self.fold_string_results(post)
+            regs2 = {**keep, **{r_: v_ for r_, v_ in regs3.items() if v_ is not None}}
+            if not resreg and len(self.__dict__.get('fst', [])) == 1:  # an x87 value left on the stack is the result
+                v = self.fst.pop()
+                rt_ = 'Double' if getattr(v, 'double', False) else 'Single'
+                if TRYRES and v.k == 'local' and self.only_stored(body, v):
+                    # the frame slot read by fld after the finally is Result itself
+                    self.result_slot = v
+                    return self.result_stores(body), self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall,
+                                                                                           plain=self.plainfn, result=True, rtype=rt_)
+                self.consume(v)
+                body.append(('result', v)); res = True
+                return body, self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall, plain=self.plainfn, result=True,
+                                                                     rtype='Double' if getattr(v, 'double', False) else 'Single')
         if resreg:
             v = self.val(resreg, regs2) if resreg.startswith('dword ptr [ebp') else regs2.get(resreg)
             if v is None:
@@ -339,6 +368,90 @@ def emit(x, lifted):
 SPSTR = os.environ.get('SPSTR', '1') == '1'
 TRYTAIL = os.environ.get('TRYTAIL', '1') == '1'
 TRYRES = os.environ.get('TRYRES', '1') == '1'
+TRYCONT = os.environ.get('TRYCONT', '1') == '1'
+_STARTS = None
+
+
+def _index_starts():
+    """Every address at which the working index, the fixed index or the ledger starts something."""
+    global _STARTS
+    if _STARTS is None:
+        root = Path(__file__).resolve().parents[2]
+        s = set()
+        for r in json.loads((root / 'decomp/reference/native_index_v2.json').read_bytes())['rows']:
+            s.add(int(r['va']))
+            for q in (r.get('ranges') or []) + (r.get('candidate_ranges') or []):
+                s.add(int(q['start'] if isinstance(q, dict) else q[0]))
+        for k, v in json.loads((root / 'decomp/reference/native_ranges.json').read_bytes())['ranges'].items():
+            s.add(int(k))
+            for c in v.get('chunks', []):
+                s.add(int(c['start']))
+        taken = [tuple(r) for f in json.loads((root / 'recovery/accepted.json').read_bytes())['functions'] for r in f['ranges']]
+        _STARTS = (s, taken)
+    return _STARTS
+
+
+def extend_cont(x):
+    """Ownership rule for code after a try/finally that the index entry leaves out (TRYCONT).
+
+    The entry ends at the `ret` that leaves its finally block; the routine continues after the
+    handler stub (`jmp @HandleFinally; jmp <finally>`) with the code after the try statement.
+    The bytes are taken into the routine only when all of these hold:
+    - the entry's own continuation (`push <addr>` before the finally block) is exactly the address
+      after the handler stub, so the routine itself jumps there;
+    - decoding from there reaches the routine's last `ret` with every jump target inside the
+      extended routine (further try/finally stubs of the same routine included);
+    - no row of the working or fixed index, and no accepted ledger range, starts or lies inside
+      the added bytes.
+    The exactly compiled body must then reproduce every added byte (the prover's job)."""
+    import capstone
+    from image import IMG, B
+    if not x['asm'] or x['asm'][-1].strip() != 'ret':
+        return x
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    va, end = x['va'], x['va'] + x['size']
+    stub = list(md.disasm(bytes(IMG[end - B:end - B + 10]), end))[:2]
+    if len(stub) != 2 or f'{stub[0].mnemonic} {stub[0].op_str}' != 'jmp 0x404d1c' or stub[1].mnemonic != 'jmp':
+        return x
+    cont = stub[1].address + stub[1].size
+    if not any(a.strip() == f'push {hex(cont)}' for a in x['asm']):
+        return x
+    pushes = {cont}
+    out = []
+    pc, reach, limit = cont, cont, cont + 0x800
+    for i in md.disasm(bytes(IMG[cont - B:limit - B]), cont):
+        if i.address != pc:
+            return x
+        out.append(i); pc = i.address + i.size
+        m, op = i.mnemonic, i.op_str
+        if m == 'push' and re.fullmatch(r'0x[0-9a-f]+', op) and va < int(op, 16) < limit:
+            pushes.add(int(op, 16)); reach = max(reach, int(op, 16))
+        if (m.startswith('j') or m == 'call') and re.fullmatch(r'0x[0-9a-f]+', op):
+            t = int(op, 16)
+            if m != 'call' and t != 0x404d1c:
+                if not (va <= t < limit):
+                    return x  # a jump out of the routine: not this rule
+                reach = max(reach, t)
+        if m.startswith('j') and not re.fullmatch(r'0x[0-9a-f]+', op):
+            return x  # indirect jump
+        if m in ('ret', 'retn') and pc > reach:
+            nxt = list(md.disasm(bytes(IMG[pc - B:pc - B + 10]), pc))[:2]
+            if (len(nxt) == 2 and f'{nxt[0].mnemonic} {nxt[0].op_str}' == 'jmp 0x404d1c' and nxt[1].mnemonic == 'jmp'
+                    and nxt[1].address + nxt[1].size in pushes):
+                continue  # another finally block of the same routine
+            break
+    else:
+        return x
+    if not out or out[-1].mnemonic not in ('ret', 'retn') or pc <= reach:
+        return x
+    starts, taken = _index_starts()
+    if any(end < s < pc for s in starts) or any(a < pc and end < b for a, b in taken):
+        return x
+    size = pc - va
+    asm = x['asm'] + [f'{i.mnemonic} {i.op_str}' for i in stub]
+    asm += [f'{i.mnemonic} {i.op_str}' for i in out]
+    return dict(x, size=size, asm=asm, hex=x['hex'] + bytes(IMG[end - B:pc - B]).hex(),
+                tail_extended=size - x['size'], cont_extended=True)
 
 
 def extend_tail(x):
@@ -369,7 +482,8 @@ def extend_tail(x):
 if __name__ == '__main__':
     import collections
     src0 = json.loads(Path(SRCFILE).read_bytes())
-    src = gm.prepare([extend_tail(x) for x in src0] if TRYTAIL else src0)
+    src = [extend_tail(x) for x in src0] if TRYTAIL else src0
+    src = gm.prepare([extend_cont(x) if TRYCONT and not x.get('tail_extended') else x for x in src])
     out, why = [], collections.Counter()
     for x in src:
         try:
