@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Установлена штатная вложенная процедура `Classes.WriteObjectProp` (+511 байт). [Доказательство](../decomp/experiments/stock-d7-writer-object-prop-20261124/README.md).
+
 24 ноября 2026. Установлены штатные `TBitmap.Create` и `TApplication.MessageBox` (+464 байта). [Доказательство](../decomp/experiments/stock-vcl-address-witnesses-20261124/README.md).
 
 24 ноября 2026. Установлены три вложенные процедуры Classes и перегрузка Graphics с параметром TRect (+612 байт). [Доказательство](../decomp/experiments/stock-d7-paired-abi-20261124/README.md).
