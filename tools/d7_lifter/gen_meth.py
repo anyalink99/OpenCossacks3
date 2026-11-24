@@ -52,6 +52,7 @@ BYTEBOOL = __import__('os').environ.get('BYTEBOOL', '1') == '1'
 DBLFIELD = __import__('os').environ.get('DBLFIELD', '1') == '1'
 ASSIGNED = __import__('os').environ.get('ASSIGNED', '0') == '1'
 VARINT = __import__('os').environ.get('VARINT', '1') == '1'
+LSTRFIELD = __import__('os').environ.get('LSTRFIELD', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -462,7 +463,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     t = ot
             old = c['fields'].get(off)
             if old and old[1] != t:
-                if {old[1], t} <= {'Integer', 'Pointer'} or old[1].startswith('TW') or t.startswith('TW'):
+                if LSTRFIELD and {old[1], t} == {'AnsiString', 'Integer'}:
+                    t = 'AnsiString'  # a string field read elsewhere as a plain dword (Length, argument)
+                elif {old[1], t} <= {'Integer', 'Pointer'} or old[1].startswith('TW') or t.startswith('TW'):
                     t = old[1] if old[1].startswith('TW') else t
                 elif CMPFIX and old[1].startswith(('TD', 'TV')) and t in ('Integer', 'Pointer'):
                     t = old[1]
@@ -623,6 +626,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             if isclasses.setdefault(cn, base) != base:
                 raise Fail('is against two views')
             return f'({expr(obj)} is {cn})'
+        if c['kind'] == 'strlen':
+            if not as_value:
+                raise Fail('Length as statement')
+            return f'Length({expr(args[0])})'
         argtxt = ', '.join(expr(a) if a.k != 'self' else 'Self' for a in args)
         sig = '(' + '; '.join(pdecl(i, a) for i, a in enumerate(args)) + ')' if args else ''
         if c['kind'] in ('stdcall', 'plain0') and usig(c['target'], c['kind'], False):

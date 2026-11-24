@@ -1180,6 +1180,14 @@ class Lifter(fpu.FPU):
                     ci = len(self.calls) - 1; out.append(('call', ci)); self.pending.append(ci)
                     regs = {k2: v for k2, v in regs.items() if k2 not in ('eax', 'ecx', 'edx')}; loaded = set(); pushes = []
                     continue
+                if t == 0x4056C0 and LSTRLEN and regs.get('eax') is not None and 'eax' in loaded and not regs['eax'].used_as_obj:
+                    # System.@LStrLen: Length(S) of an AnsiString
+                    v = regs['eax']; v.string = True; self.consume(v)
+                    self.calls.append(dict(kind='strlen', target=t, obj=None, args=[v]))
+                    ci = len(self.calls) - 1; self.pending.append(ci); out.append(('call', ci))
+                    regs = {k2: v2 for k2, v2 in regs.items() if k2 not in ('eax', 'ecx', 'edx')}
+                    regs['eax'] = E('ret', ci); self.calls[ci]['ret_e'] = regs['eax']; loaded = set(); pushes = []
+                    continue
                 if t in (0x404574, 0x40493c, 0x404954, 0x4048ec, 0x404944):
                     raise Fail('runtime call')
                 nreg = callee.regargs(t) if CALLEE else 3
@@ -1257,6 +1265,7 @@ LOOPBRK = __import__('os').environ.get('LOOPBRK', '1') == '1'
 BOOLRES = __import__('os').environ.get('BOOLRES', '1') == '1'
 KEEPPUSH = __import__('os').environ.get('KEEPPUSH', '1') == '1'
 BYTERES2 = __import__('os').environ.get('BYTERES2', '1') == '1'
+LSTRLEN = __import__('os').environ.get('LSTRLEN', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
