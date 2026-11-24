@@ -78,7 +78,8 @@ def _storage_adapters(manifest, read):
         prior = adapter.prior_manifest(read, manifest)
         for name, original in _storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
-                return previous.owners(reader, prior, blob)
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
             yield name, SimpleNamespace(owners=inherited)
         yield class_reflection, adapter
         return
@@ -88,7 +89,8 @@ def _storage_adapters(manifest, read):
         prior = adapter.prior_manifest(read, manifest)
         for name, original in _storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
-                return previous.owners(reader, prior, blob)
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
             yield name, SimpleNamespace(owners=inherited)
         yield inherited_slots, adapter
         return
@@ -98,7 +100,8 @@ def _storage_adapters(manifest, read):
         prior = adapter.prior_manifest(read, manifest)
         for name, original in _storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
-                return previous.owners(reader, prior, blob)
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
             yield name, SimpleNamespace(owners=inherited)
         yield rtti, adapter
         return
