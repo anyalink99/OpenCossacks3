@@ -1,0 +1,90 @@
+unit GB008C5FE4;
+interface
+type
+TV008C5FE4 = class;
+TW008C5FE4_1 = class;
+TW008C5FE4_2 = class;
+TV008C5FE4 = class(TObject)
+  Pad0: array[0..963] of Byte;
+  F3C8: TW008C5FE4_2;
+  Pad1: array[0..63] of Byte;
+  F40C: TW008C5FE4_1;
+  procedure sub_008C5FE4;
+end;
+TW008C5FE4_1 = class(TObject)
+  procedure dep_0043FB00;
+end;
+TW008C5FE4_2 = class(TObject)
+  Pad0: array[0..7] of Byte;
+  FC: Integer;
+  Pad1: array[0..95] of Byte;
+  F70: Pointer;
+  F74: TV008C5FE4;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure dep_0043FB00;
+end;
+procedure dep_008C601C;
+implementation
+procedure TW008C5FE4_1.dep_0043FB00;
+begin end;
+procedure TW008C5FE4_2.V0;
+begin end;
+procedure TW008C5FE4_2.V1;
+begin end;
+procedure TW008C5FE4_2.V2;
+begin end;
+procedure TW008C5FE4_2.V3;
+begin end;
+procedure TW008C5FE4_2.V4;
+begin end;
+procedure TW008C5FE4_2.V5;
+begin end;
+procedure TW008C5FE4_2.V6;
+begin end;
+procedure TW008C5FE4_2.V7;
+begin end;
+procedure TW008C5FE4_2.V8;
+begin end;
+procedure TW008C5FE4_2.V9;
+begin end;
+procedure TW008C5FE4_2.V10;
+begin end;
+procedure TW008C5FE4_2.V11;
+begin end;
+procedure TW008C5FE4_2.V12;
+begin end;
+procedure TW008C5FE4_2.V13;
+begin end;
+procedure TW008C5FE4_2.V14;
+begin end;
+procedure TW008C5FE4_2.V15;
+begin end;
+procedure TW008C5FE4_2.dep_0043FB00;
+begin end;
+procedure dep_008C601C;
+begin end;
+procedure TV008C5FE4.sub_008C5FE4;
+begin
+  F40C.dep_0043FB00;
+  F3C8.dep_0043FB00;
+  F3C8.FC := 0;
+  F3C8.F74 := Self;
+  F3C8.F70 := @dep_008C601C;
+  F3C8.V15;
+end;
+end.
