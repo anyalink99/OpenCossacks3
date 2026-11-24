@@ -1284,7 +1284,9 @@ class Lifter(fpu.FPU):
                 nreg = callee.regargs(t) if CALLEE else 3
                 # a method whose Self is unused still gets Self loaded by the caller: only a value that
                 # the caller did not load for this call is left over
-                if nreg == 0 and ('eax' not in loaded or (KEEPPUSH and CALLEE and pushes and regs.get('eax') is not None and (regs['eax'] is pushes[-1] or regs['eax'].key() == pushes[-1].key())
+                if nreg == 0 and ('eax' not in loaded or (SAVEDEAX and CALLEE and regs.get('eax') is not None and callee.stack_bytes(t) == 0
+                                                          and any(sv_ is regs['eax'] for sv_ in getattr(self, 'saves', {}).values()))
+                                  or (KEEPPUSH and CALLEE and pushes and regs.get('eax') is not None and (regs['eax'] is pushes[-1] or regs['eax'].key() == pushes[-1].key())
                                                        and callee.stack_bytes(t) == 0))                         and (not (pushes and not loaded) or (KEEPPUSH and CALLEE and callee.stack_bytes(t) == 0)):
                     # (eax loaded only to be pushed for a later call is no argument of this one)
                     # the callee reads no register argument: whatever eax/edx/ecx hold is left over;
@@ -1365,6 +1367,7 @@ TRYFIN = __import__('os').environ.get('TRYFIN', '1') == '1'
 ZERO8 = __import__('os').environ.get('ZERO8', '1') == '1'
 ZEROPOS = __import__('os').environ.get('ZEROPOS', '1') == '1'
 ZERO8I = __import__('os').environ.get('ZERO8I', '1') == '1'
+SAVEDEAX = __import__('os').environ.get('SAVEDEAX', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 

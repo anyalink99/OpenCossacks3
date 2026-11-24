@@ -27,6 +27,7 @@ import gen_try as gt
 from gen_br import E, Fail, N
 
 FUNC = bool(R & 1)
+FBOOLRES = os.environ.get('FBOOLRES', '1') == '1'
 CONV = R // 2
 VALREC = os.environ.get('VALREC', '1') == '1'
 
@@ -154,6 +155,21 @@ class FrameLifter(gt.TryLifter):
                         raise Fail('no result')
                     self.consume(v); body.append(('result', v))
                 res = True
+            if FBOOLRES and rtype == 'Integer':
+                # results that are all 0/1 with at least one written as al: a Boolean function
+                rs_ = []
+
+                def walk_(t_):
+                    for s_ in t_:
+                        if s_[0] == 'result':
+                            rs_.append(s_[1])
+                        for ch_ in gb._children(s_):
+                            walk_(ch_)
+                walk_(body)
+                if rs_ and all(v_.k == 'imm' and v_.a[0] in (0, 1) for v_ in rs_) and any(getattr(v_, 'byte', False) for v_ in rs_):
+                    for v_ in rs_:
+                        v_.boolres = True
+                    rtype = 'Boolean'
         if self.__dict__.get('fst'):
             raise Fail('fpu left')
         return body, self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall, plain=self.plainfn, result=res, rtype=rtype)
