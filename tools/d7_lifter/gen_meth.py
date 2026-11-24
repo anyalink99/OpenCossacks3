@@ -26,6 +26,7 @@ CMPFIX = os.environ.get('CMPFIX', '1') == '1'
 # target, a parameter) is an object, every use of it is (one declaration, one view)
 PATHOBJ = os.environ.get('PATHOBJ', '1') == '1'
 CLSMETH = os.environ.get('CLSMETH', '1') == '1'
+STOREBOOL = os.environ.get('STOREBOOL', '1') == '1'
 USIGBYTE = os.environ.get('USIGBYTE', '1') == '1'
 # a local holding a constructed object whose fields are used takes the object path's view (the
 # constructor's class has no fields); the constructor result is cast to it
@@ -878,6 +879,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     lines.append(call_expr(st[1], False) + ';')
             elif st[0] == 'store':
                 lhs = expr(st[1]); v = st[2]
+                if (STOREBOOL and st[1].k == 'field' and v.k == 'ret' and decl_type(st[1]) == 'Boolean'
+                        and not isobj(v) and not getattr(v, 'string', False)):
+                    v.boolean = True  # a call result stored into a Boolean field: the function returns Boolean
                 if st[1].key() in boolkeys and v.k == 'imm':
                     rhs = 'True' if v.a[0] else 'False'
                 elif objish(st[1]) and v.k == 'imm' and v.a[0] == 0:
