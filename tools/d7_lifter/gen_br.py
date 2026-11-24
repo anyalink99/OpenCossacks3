@@ -101,6 +101,16 @@ class Lifter(fpu.FPU):
             return g
         if m and kind(N(m[1])) == 'CLS' and op.startswith('dword'):
             return E('cls', N(m[1]))
+        if m and TCONST and kind(N(m[1])) == 'CODE':
+            # a constant kept in the code section (a typed constant): read only, its bytes are the value
+            from image import IMG, B
+            a_ = N(m[1]); w_ = 1 if op.startswith('byte') else 4
+            raw_ = bytes(IMG[a_ - B:a_ - B + w_])
+            val_ = int.from_bytes(raw_, 'little')
+            if w_ == 4 and val_ == a_ + 4:
+                raise Fail('typeinfo cell')  # a TypeInfo pointer cell, not a constant
+            e_ = E('tconst', a_, w_, val_)
+            return e_
         m = re.fullmatch(r'(-?0x[0-9a-f]+|-?\d+)', op)
         if m:
             v = N(m[1]) if not m[1].startswith('-') else -N(m[1][1:])
@@ -1238,6 +1248,7 @@ MPTR = os.environ.get('MPTR', '1') == '1'
 CASE = os.environ.get('CASE', '1') == '1'
 MOVSD = os.environ.get('MOVSD', '1') == '1'
 NOINDEX = os.environ.get('NOINDEX', '1') == '1'
+TCONST = os.environ.get('TCONST', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 

@@ -503,6 +503,13 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return "''"
         if e.k == 'addr':
             return expr(e.a[0])
+        if e.k == 'tconst':
+            # a typed constant with the native value (bound to the native constant by equal bytes)
+            a_, w_, val_ = e.a
+            t_ = 'Byte' if w_ == 1 else 'Integer'
+            v_ = val_ if w_ == 1 else (val_ - (1 << 32) if val_ & 0x80000000 else val_)
+            plain[f'const dep_{H(a_)}: {t_} = {v_};'] = 1
+            return f'dep_{H(a_)}'
         if e.k == 'cls' and CLSVAL:
             # a class reference as a value: the VMT pointer slot, as for constructor calls
             if not any(k_.startswith(f'var dep_{H(e.a[0])}:') for k_ in plain):
@@ -1171,10 +1178,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             raise Fail('is on a record view')
         decl.append(f'{cn_} = class({base_}) end;')
     tys = [p for p in plain if p.startswith('type ')]
-    pl = [p for p in plain if not p.startswith('var ') and not p.startswith('type ')]
+    pl = [p for p in plain if not p.startswith(('var ', 'type ', 'const '))]
     if USIG:
         pl = merge_decls(pl)
-    vs = [p for p in plain if p.startswith('var ')]
+    vs = [p for p in plain if p.startswith(('var ', 'const '))]
     for t_, csig in ctor_impls.items():
         impl[:0] = [f'constructor TD{t_}.dep_{t_}{csig};', 'begin end;']
     for t_, (mk_, msig_, rt_) in cmeth_impls.items():

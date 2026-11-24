@@ -67,7 +67,7 @@ items=list(gen);dropped=[]
 # prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
 import hashlib
 # bump when what the prover accepts changes (bindings, bounds, profiles), not for speed-ups
-_PV='probe-cache-v2:typeinfo-cells'
+_PV='probe-cache-v3:typed-constants'
 CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
 def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
 BYUNIT={g['unit']:g for g in items};CACHED=[]
@@ -240,6 +240,24 @@ def typeinfo_bindings(cc,at,code,n,va,raw,bind):
             ok=all(pe.get_section_by_rva(x-pe.OPTIONAL_HEADER.ImageBase).Characteristics&0x20000000 and int.from_bytes(_ib(pe,x,4),'little')==x+4 and _ib(pe,x+4,8)==bytes([10,6])+b'String' for pe,x in ((cc,ct),(n,nt)))
         except Exception:continue
         if ok:assert bind.setdefault(ct,nt)==nt,('typeinfo bound twice',hex(ct))
+def tconst_bindings(cc,at,code,n,va,raw,bind):
+    """Typed constants: bind the memory operand of a compiled non-x87 instruction to the native operand
+    of the same instruction when the native constant lies in a code section, the compiled one in an
+    initialized section of the probe image, and both hold the same bytes (operand width)."""
+    from address_link import decode as _dec
+    W={'dword':4,'word':2,'byte':1}
+    for a,b in zip(_dec(code,at),_dec(raw,va)):
+        if a.mnemonic!=b.mnemonic or a.mnemonic.startswith('f'):continue
+        ma=re.search(r'(dword|word|byte) ptr \[(0x[0-9a-f]+)\]',a.op_str);mb=re.search(r'(dword|word|byte) ptr \[(0x[0-9a-f]+)\]',b.op_str)
+        if not ma or not mb or ma[1]!=mb[1] or a.op_str.replace(ma[2],'A')!=b.op_str.replace(mb[2],'A'):continue
+        ct,nt=int(ma[2],16),int(mb[2],16);w=W[ma[1]]
+        if ct in bind:continue
+        ns=n.get_section_by_rva(nt-n.OPTIONAL_HEADER.ImageBase);cs=cc.get_section_by_rva(ct-cc.OPTIONAL_HEADER.ImageBase)
+        if ns is None or cs is None or not ns.Characteristics&0x20000000 or cs.Characteristics&0x80:continue  # native in code; compiled initialized
+        try:
+            if _ib(cc,ct,w)!=_ib(n,nt,w):continue
+        except Exception:continue
+        bind[ct]=nt
 def bound2(pe,at,up,h):
     try:return base.bound(pe,at,up,h)[0]
     except Exception as e:
@@ -284,7 +302,7 @@ for g in items:
         sy=code_symbols(text,cc,g['unit'],allow_methods=True)
         ch=index['ranges'].get(str(va),{}).get('chunks');up=max([q['end'] for q in ch]+[va+g['size']]) if ch else va+g['size']
         raw=bound2(n,va,up,0x404d1c);code=bound2(cc,at,sy[at]['upper_bound'] if at in sy else at+g['size'],names['System.@HandleFinally'])
-        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind)
+        if len(code)==len(raw):literal_bindings(cc,at,code,n,va,raw,bind);counter_binding(cc,at,code,n,va,raw,bind,g['symbol']);cell_bindings(cc,at,code,n,va,raw,bind);float_bindings(cc,at,code,n,va,raw,bind);vmt_bindings(cc,at,code,n,va,raw,bind);typeinfo_bindings(cc,at,code,n,va,raw,bind);tconst_bindings(cc,at,code,n,va,raw,bind)
         try:
             p=base.base.p.prove_body(code,at,cc,raw,va,n,bind,finally_handlers=[0x404d1c])
             r.update(ok=True,size=len(raw))
