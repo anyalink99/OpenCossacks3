@@ -28,6 +28,7 @@ PATHOBJ = os.environ.get('PATHOBJ', '1') == '1'
 CLSMETH = os.environ.get('CLSMETH', '1') == '1'
 MPTR = os.environ.get('MPTR', '1') == '1'
 STOREBOOL = os.environ.get('STOREBOOL', '1') == '1'
+VIEWCAST = os.environ.get('VIEWCAST', '1') == '1'
 USIGBYTE = os.environ.get('USIGBYTE', '1') == '1'
 # a local holding a constructed object whose fields are used takes the object path's view (the
 # constructor's class has no fields); the constructor result is cast to it
@@ -921,6 +922,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     rhs = f'{decl_type(st[1])}({expr(v)})'
                 elif isobj(st[1]) and isobj(v) and (decl_type(st[1]) or typ_of(st[1])) != (rtype(v) if CMPFIX else typ_of(v)):
                     rhs = f'{decl_type(st[1]) or typ_of(st[1])}({expr(v)})'
+                elif (VIEWCAST and classy(decl_type(st[1])) and (objish(v) or v.k == 'self')
+                      and decl_type(st[1]) != (TV if v.k == 'self' else rtype(v) or typ_of(v))):
+                    rhs = f'{decl_type(st[1])}({expr(v)})'  # an object stored into a field of another view type
                 else:
                     rhs = expr(v)
                     isstr = getattr(v, 'string', False) or v.k == 'lit' or (v.k == 'ret' and calls[v.a[0]].get('strres'))
@@ -978,6 +982,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 elif (CTORVIEW and st[2].k == 'ret' and calls[st[2].a[0]]['obj'] is not None and calls[st[2].a[0]]['obj'].k == 'cls'
                       and isobj(st[1]) and typ_of(st[1]) != typ_of(st[2])):
                     lines.append(f'{expr(st[1])} := {typ_of(st[1])}({expr(st[2])});')
+                elif (VIEWCAST and isobj(st[1]) and (objish(st[2]) or st[2].k == 'self')
+                      and typ_of(st[1]) != (TV if st[2].k == 'self' else rtype(st[2]) or typ_of(st[2]))):
+                    lines.append(f'{expr(st[1])} := {typ_of(st[1])}({expr(st[2])});')  # a local of another view type
                 else:
                     lines.append(f'{expr(st[1])} := {expr(st[2])};')
                 srcs[st[1].a[0]] = st[2]
