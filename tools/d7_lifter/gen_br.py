@@ -1212,6 +1212,10 @@ class Lifter(fpu.FPU):
                     keep_pushes = None
                     if DEFER and pushes and len(args) >= 1 and args[-1].k == 'addr' and args[-1].a[0].k == 'local' and getattr(args[-1].a[0], 'string', False):
                         keep_pushes, pushes = pushes, []
+                    if KEEPPUSH and CALLEE and pushes and callee.stack_bytes(t) == 0:
+                        # the callee pops nothing (plain ret): the pushes are stack arguments of a later
+                        # call whose register argument this call computes
+                        keep_pushes, pushes = pushes, []
                     if pushes:
                         if len(args) != 2:
                             for p_ in pushes:
@@ -1248,6 +1252,7 @@ TEMPS = __import__('os').environ.get('TEMPS', '0') == '1'
 # a function whose result is a byte field (mov al, [r + N]) returns Byte
 LOOPBRK = __import__('os').environ.get('LOOPBRK', '1') == '1'
 BOOLRES = __import__('os').environ.get('BOOLRES', '1') == '1'
+KEEPPUSH = __import__('os').environ.get('KEEPPUSH', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
