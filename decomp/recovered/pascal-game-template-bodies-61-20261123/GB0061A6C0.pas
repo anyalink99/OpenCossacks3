@@ -1,0 +1,85 @@
+unit GB0061A6C0;
+interface
+type
+TV0061A6C0 = class;
+TW0061A6C0_1 = class;
+TV0061A6C0 = class(TObject)
+  Pad0: array[0..43] of Byte;
+  F30: Single;
+  F34: Single;
+  F38: Single;
+  F3C: Single;
+  F40: Single;
+  F44: Single;
+  F48: Single;
+  F4C: Single;
+  F50: Single;
+  F54: Single;
+  F58: Single;
+  F5C: Single;
+  F60: Byte;
+  F61: Byte;
+  F62: Byte;
+  F63: Byte;
+  F64: Byte;
+  Pad1: array[0..2] of Byte;
+  F68: AnsiString;
+  F6C: AnsiString;
+  F70: AnsiString;
+  F74: Byte;
+  F75: Byte;
+  F76: Word;
+  F78: Single;
+  procedure dep_00605A98(P0: TObject);
+  procedure sub_0061A6C0(A: TW0061A6C0_1; B: Integer);
+end;
+TW0061A6C0_1 = class(TObject)
+  procedure dep_0042A020;
+  function dep_00429E48: Single;
+  procedure dep_004294D4(var P0; P1: Integer);
+  function dep_0042955C: Integer;
+  function dep_0042AD70: AnsiString;
+end;
+implementation
+procedure TV0061A6C0.dep_00605A98(P0: TObject);
+begin end;
+procedure TW0061A6C0_1.dep_0042A020;
+begin end;
+function TW0061A6C0_1.dep_00429E48: Single;
+begin Result := 0; end;
+procedure TW0061A6C0_1.dep_004294D4(var P0; P1: Integer);
+begin end;
+function TW0061A6C0_1.dep_0042955C: Integer;
+begin Result := 0; end;
+function TW0061A6C0_1.dep_0042AD70: AnsiString;
+begin Result := ''; end;
+procedure TV0061A6C0.sub_0061A6C0(A: TW0061A6C0_1; B: Integer);
+begin
+  dep_00605A98(A);
+  A.dep_0042A020;
+  F30 := A.dep_00429E48;
+  F34 := A.dep_00429E48;
+  F38 := A.dep_00429E48;
+  F3C := A.dep_00429E48;
+  F40 := A.dep_00429E48;
+  F44 := A.dep_00429E48;
+  F48 := A.dep_00429E48;
+  F4C := A.dep_00429E48;
+  F50 := A.dep_00429E48;
+  F54 := A.dep_00429E48;
+  F58 := A.dep_00429E48;
+  F5C := A.dep_00429E48;
+  A.dep_004294D4(F60, 1);
+  A.dep_004294D4(F61, 1);
+  A.dep_004294D4(F62, 1);
+  F63 := A.dep_0042955C;
+  F64 := A.dep_0042955C;
+  F68 := A.dep_0042AD70;
+  F6C := A.dep_0042AD70;
+  F70 := A.dep_0042AD70;
+  A.dep_004294D4(F74, 1);
+  A.dep_004294D4(F75, 1);
+  A.dep_004294D4(F76, 1);
+  F78 := A.dep_00429E48;
+end;
+end.

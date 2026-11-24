@@ -1,0 +1,85 @@
+unit GB0061A594;
+interface
+type
+TV0061A594 = class;
+TW0061A594_1 = class;
+TV0061A594 = class(TObject)
+  Pad0: array[0..43] of Byte;
+  F30: Single;
+  F34: Single;
+  F38: Single;
+  F3C: Single;
+  F40: Single;
+  F44: Single;
+  F48: Single;
+  F4C: Single;
+  F50: Single;
+  F54: Single;
+  F58: Single;
+  F5C: Single;
+  F60: Byte;
+  F61: Byte;
+  F62: Byte;
+  F63: Byte;
+  F64: Byte;
+  Pad1: array[0..2] of Byte;
+  F68: AnsiString;
+  F6C: AnsiString;
+  F70: AnsiString;
+  F74: Byte;
+  F75: Byte;
+  F76: Word;
+  F78: Single;
+  procedure dep_006059F8(P0: TObject);
+  procedure sub_0061A594(A: TW0061A594_1);
+end;
+TW0061A594_1 = class(TObject)
+  procedure dep_0042C238(P0: Integer);
+  procedure dep_0042C108(P0: Single);
+  procedure dep_0042B928(var P0; P1: Integer);
+  procedure dep_0042BA14(P0: Byte);
+  procedure dep_0042DA78(const P0: AnsiString);
+end;
+implementation
+procedure TV0061A594.dep_006059F8(P0: TObject);
+begin end;
+procedure TW0061A594_1.dep_0042C238(P0: Integer);
+begin end;
+procedure TW0061A594_1.dep_0042C108(P0: Single);
+begin end;
+procedure TW0061A594_1.dep_0042B928(var P0; P1: Integer);
+begin end;
+procedure TW0061A594_1.dep_0042BA14(P0: Byte);
+begin end;
+procedure TW0061A594_1.dep_0042DA78(const P0: AnsiString);
+begin end;
+procedure TV0061A594.sub_0061A594(A: TW0061A594_1);
+begin
+  dep_006059F8(A);
+  A.dep_0042C238(0);
+  A.dep_0042C108(F30);
+  A.dep_0042C108(F34);
+  A.dep_0042C108(F38);
+  A.dep_0042C108(F3C);
+  A.dep_0042C108(F40);
+  A.dep_0042C108(F44);
+  A.dep_0042C108(F48);
+  A.dep_0042C108(F4C);
+  A.dep_0042C108(F50);
+  A.dep_0042C108(F54);
+  A.dep_0042C108(F58);
+  A.dep_0042C108(F5C);
+  A.dep_0042B928(F60, 1);
+  A.dep_0042B928(F61, 1);
+  A.dep_0042B928(F62, 1);
+  A.dep_0042BA14(F63);
+  A.dep_0042BA14(F64);
+  A.dep_0042DA78(F68);
+  A.dep_0042DA78(F6C);
+  A.dep_0042DA78(F70);
+  A.dep_0042B928(F74, 1);
+  A.dep_0042B928(F75, 1);
+  A.dep_0042B928(F76, 1);
+  A.dep_0042C108(F78);
+end;
+end.
