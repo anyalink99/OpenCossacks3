@@ -28,6 +28,18 @@
       "after": "b6e42c01a0734787224e9088a5115b690040a671",
       "before": "133c7f2b7e96d6baab2575e96c201663c09cb4f5"
     },
+    "decomp/experiments/recovery-knowledge/README.md": {
+      "after": "0cd3ed5ccc543294e6338a7f7f680c8edd404cc9",
+      "before": "178dc28853da460d939ab49f4c8f4d4415a8a995"
+    },
+    "decomp/experiments/run-20261124-publication/README.md": {
+      "after": "5c6717f287f0fa25423e949218b19208b7f232ae",
+      "before": "4fed40a0496bf99de2ef44c2e7f2c6c14339fb53"
+    },
+    "decomp/experiments/run-20261124-publication/reviewed-inputs.json": {
+      "after": "f10eb45b5419bbc3ac0273f459f2083ac47ecf57",
+      "before": "607bc31e6ce5319d8738bcc1dac171fe579b864a"
+    },
     "decomp/experiments/semantic-coverage-map/README.md": {
       "after": "98ef06383eae2baf8d786b2835269a4ed0555dff",
       "before": "786d020b3363753747728fec60facbca051eff29"
@@ -973,8 +985,8 @@
       "before": "6aa24b6870fc9dba834f96be05fd206d49494ca0"
     },
     "tools/d7_lifter/README.md": {
-      "after": "936003a77665ac7f76bf47fb31e6a73889aff6fc",
-      "before": "7d959d81df3abee3e7b6ceeb3c68d4766199c8b7"
+      "after": "94b3f26c0883cb538a4eb2af2bf3d1e5936cf6f8",
+      "before": "936003a77665ac7f76bf47fb31e6a73889aff6fc"
     },
     "tools/d7_lifter/accepted.py": {
       "after": "7286ee286b469d74d3577bc3bea182f9941d420e",
@@ -985,7 +997,11 @@
       "before": null
     },
     "tools/d7_lifter/cells.py": {
-      "after": "036f417d697c2de1d2495e91249ff9b725c2cd35",
+      "after": "77c1653c9407142b466d7d99c195d36ad084edf0",
+      "before": "036f417d697c2de1d2495e91249ff9b725c2cd35"
+    },
+    "tools/d7_lifter/check_frozen.py": {
+      "after": "0c99d6fa26907fda88bd741c160ce36446fffe88",
       "before": null
     },
     "tools/d7_lifter/class_resolver.py": {
@@ -1001,20 +1017,20 @@
       "before": "bfc4330d5e7540cc9cd9655c1c787e880a8a2652"
     },
     "tools/d7_lifter/finalize.sh": {
-      "after": "7eb3606baf9c8259fbe902e68f17e541f9ef1075",
-      "before": "bf15a1fd0859ba2574e07064087104f472a03fe5"
+      "after": "4b3189dab9dab31f158a5246f022d3db5b9b679b",
+      "before": "7eb3606baf9c8259fbe902e68f17e541f9ef1075"
     },
     "tools/d7_lifter/fpu.py": {
       "after": "d913070b2a849ad83182bc3d6561b391e1f77fbd",
       "before": "90dea43a5060fef07f4863ae6d1654592f909710"
     },
     "tools/d7_lifter/gen_br.py": {
-      "after": "402ee03109965083d10702e50348c093b4f17321",
-      "before": "b89ff32594979be12453072440783923f7f6c7ea"
+      "after": "037b059dee82c653e1e85d521218f266db373f47",
+      "before": "402ee03109965083d10702e50348c093b4f17321"
     },
     "tools/d7_lifter/gen_ctor2.py": {
-      "after": "3190c951386e0ae22001364b0aa4224c28c1217e",
-      "before": "aef905f5048f40702e8fdc818d22e0cc04a8f793"
+      "after": "84972f8f8a779fe3f0e4df1f6aa44cc2241fb711",
+      "before": "3190c951386e0ae22001364b0aa4224c28c1217e"
     },
     "tools/d7_lifter/gen_dtor.py": {
       "after": "2750b7649393817752c9dd4664e3369ebfa41362",
@@ -1025,20 +1041,20 @@
       "before": null
     },
     "tools/d7_lifter/gen_frame.py": {
-      "after": "3855a717e37967a7d0ce3c6d7e99660dba07551c",
-      "before": "f34caa1e941863fc0075f0254786f5174c43c2bc"
+      "after": "46bf87400a9d708d726a80b04f9adbc877b1b071",
+      "before": "3855a717e37967a7d0ce3c6d7e99660dba07551c"
     },
     "tools/d7_lifter/gen_init.py": {
       "after": "c9a2311c5daf5acdcedaa9ce105b34b4b395cc89",
       "before": null
     },
     "tools/d7_lifter/gen_meth.py": {
-      "after": "41c4f55976872e387cf758e699d92f780c07bde3",
-      "before": "391dd61d82088e32877d581297acc8b713c6e30d"
+      "after": "225eb1dc8fc3e67b59e01176aa75c1f4ef7702e2",
+      "before": "41c4f55976872e387cf758e699d92f780c07bde3"
     },
     "tools/d7_lifter/gen_try.py": {
-      "after": "b635d53e6b3fb4d7d43122ee2c0e41bdb4edb903",
-      "before": "d1418338a9d51340c183af1fe14a670ac43aa415"
+      "after": "56f26ed323d1f265947e44f5d6725719974c2364",
+      "before": "b635d53e6b3fb4d7d43122ee2c0e41bdb4edb903"
     },
     "tools/d7_lifter/image.py": {
       "after": "3c151c75ab65e29a1ae705c79665f47a3bc6c042",
