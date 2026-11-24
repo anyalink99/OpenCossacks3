@@ -833,6 +833,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 mark(st[1]); mark(st[2]); continue
             if st[0] == 'for':
                 mark(st[3]); continue
+            if st[0] == 'case':
+                for _, a_ in st[2]:
+                    mark(a_)
+                mark(st[3] or []); continue
             if st[0] in ('if',):
                 for c in st[1]:
                     if c[0] == 'bool' and c[1].k == 'field':
@@ -975,6 +979,14 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     lines.append(f'for {expr(st[1])} := {expr(st[2])} downto 0 do begin' + chr(10) + chr(10).join(render(st[3], cond_text)) + chr(10) + 'end;')
                 else:
                     lines.append(f'for {expr(st[1])} := 0 to {expr(st[2])} do begin' + chr(10) + chr(10).join(render(st[3], cond_text)) + chr(10) + 'end;')
+            elif st[0] == 'case':
+                # case V of l1, l2: begin .. end; ... else begin .. end end
+                parts_ = [f'case {expr(st[1])} of']
+                for labels_, arm_ in st[2]:
+                    parts_.append(', '.join(str(x) for x in labels_) + ': begin' + chr(10) + chr(10).join(render(arm_, cond_text)) + chr(10) + 'end;')
+                if st[3] is not None:
+                    parts_.append('else begin' + chr(10) + chr(10).join(render(st[3], cond_text)) + chr(10) + 'end;')
+                lines.append(chr(10).join(parts_) + chr(10) + 'end;')
             elif st[0] == 'break':
                 lines.append('Break;')
             elif st[0] == 'exit':

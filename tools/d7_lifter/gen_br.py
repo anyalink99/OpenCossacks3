@@ -258,6 +258,10 @@ class Lifter(fpu.FPU):
                         walk_(s_[2]); walk_(s_[3] or [])
                     elif s_[0] == 'for':
                         walk_(s_[3])
+                    elif s_[0] == 'case':
+                        for _, a_ in s_[2]:
+                            walk_(a_)
+                        walk_(s_[3] or [])
             walk_(body)
             if res and all(v_.k == 'imm' and v_.a[0] in (0, 1) for v_ in res) and any(getattr(v_, 'byte', False) for v_ in res):
                 for v_ in res:
@@ -304,6 +308,8 @@ class Lifter(fpu.FPU):
                 out.append(('for', st[1], st[2], self.result_stores(st[3]))); continue
             if st[0] == 'try':
                 out.append(('try', self.result_stores(st[1]), self.result_stores(st[2])) + tuple(st[3:])); continue
+            if st[0] == 'case':
+                out.append(('case', st[1], [(l_, self.result_stores(a_)) for l_, a_ in st[2]], self.result_stores(st[3]) if st[3] is not None else None)); continue
             out.append(st)
         return out
 
@@ -380,6 +386,71 @@ class Lifter(fpu.FPU):
         hi = E('bin', '-', v, E('imm', 1)) if dec else v
         ivar = E('local', f'I{len(self.locals)}'); self.locals.append(ivar); ivar.loopvar = True
         return ivar, hi, body_from, j, nxt, creg, ireg
+
+    CASE_STEP = re.compile(r'(?:sub (al|bl|cl|dl|eax|ebx|ecx|edx|esi|edi), (\d+|0x[0-9a-f]+)|dec (al|bl|cl|dl|eax|ebx|ecx|edx|esi|edi)|test (al|bl|cl|dl|eax|ebx|ecx|edx|esi|edi), (al|bl|cl|dl|eax|ebx|ecx|edx|esi|edi))')
+
+    def case_at(self, i, stop, regs):
+        """case V of: a linear chain of `test R,R | dec R | sub R,k` each followed by `je ARM`, then
+        `jmp ELSE` or the else part. Returns (V, [(labels, start, end)], else (start, end) or None,
+        join index) or None. Arms end with `jmp JOIN` (the last one may fall through)."""
+        ins = self.ins
+        t = lambda k: f'{ins[k][1]} {ins[k][2]}'.strip() if k < len(ins) else ''
+        reg, cum, arms, j = None, 0, [], i
+        while j + 1 < stop:
+            m = self.CASE_STEP.fullmatch(t(j))
+            if not m or not t(j + 1).startswith('je '):
+                break
+            r_ = m[1] or m[3] or m[4]
+            if m[4] and m[4] != m[5]:
+                break
+            if reg is None:
+                reg = r_
+            elif r_ != reg:
+                break
+            cum += N(m[2]) if m[1] else 1 if m[3] else 0
+            arms.append((cum, N(t(j + 1).split()[1])))
+            j += 2
+        if len(arms) < 2 or (reg in LOW and self.CASE_STEP is None):
+            return None
+        v = regs.get(LOW.get(reg, reg))
+        if v is None:
+            return None
+        if t(j).startswith('jmp '):
+            dflt = N(t(j).split()[1]); after = j + 1
+        else:
+            dflt = ins[j][0]; after = j
+        starts = sorted({a for _, a in arms} | {dflt})
+        try:
+            idx = {a: self.idx_of(a) for a in starts}
+        except Fail:
+            return None
+        if any(idx[a] < after or idx[a] > stop for a in starts):
+            return None
+        # the join: where the arms jump when they end
+        joins = set()
+        for n_, a in enumerate(starts):
+            e = idx[starts[n_ + 1]] if n_ + 1 < len(starts) else None
+            if e is not None and e > 0 and ins[e - 1][1] == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ins[e - 1][2]):
+                joins.add(N(ins[e - 1][2]))
+        if len(joins) > 1:
+            return None
+        if joins:
+            jaddr = joins.pop()
+            try:
+                jidx = self.idx_of(jaddr)
+            except Fail:
+                return None
+        else:
+            jidx = stop
+        if jidx > stop or any(idx[a] > jidx for a in starts):
+            return None
+        bodies = []
+        for n_, a in enumerate(starts):
+            e = idx[starts[n_ + 1]] if n_ + 1 < len(starts) else jidx
+            labels = [c for c, x in arms if x == a]
+            bodies.append((labels, idx[a], e))
+        width = 1 if reg in LOW else 4
+        return v, [b for b in bodies if b[0]], next(((s_, e_) for l_, s_, e_ in bodies if not l_ and s_ != jidx), None), jidx, width
 
     def idx_of(self, addr):
         for n, (a, _, _) in enumerate(self.ins):
@@ -499,6 +570,28 @@ class Lifter(fpu.FPU):
                 dst_e, src_e, i = rc
                 self.consume(src_e)
                 out.append(('store', dst_e, src_e))
+                continue
+            cs = self.case_at(i, stop, regs) if CASE else None
+            if cs:
+                v, arms, els, jidx, width = cs
+                self.consume(v)
+                if width == 1 and v.k in ('param', 'local', 'sparam'):
+                    v.byteparam = True
+                saved_regs = {r: regs[r] for r in ('ebx', 'esi', 'edi', 'ebp') if r in regs}
+                outer_ends = getattr(self, '_ends', frozenset())
+                self._ends = frozenset([ins[jidx][0]]) if jidx < len(ins) else frozenset()
+                arms_out = []
+                for labels, s_, e_ in arms + ([((), els[0], els[1])] if els else []):
+                    st_, r_ = self.block(s_, e_, dict(regs), set())
+                    if any(r_.get(r) is not saved_regs[r] for r in saved_regs):
+                        raise Fail('callee-saved changed in case')
+                    arms_out.append((labels, st_))
+                self._ends = outer_ends
+                els_out = arms_out.pop()[1] if els else None
+                out.append(('case', v, arms_out, els_out))
+                regs = {r: v_ for r, v_ in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp')}
+                loaded = set()
+                i = jidx
                 continue
             lp = self.loop_at(i, stop, regs)
             if lp:
@@ -1089,6 +1182,7 @@ BRMERGE = os.environ.get('BRMERGE', '1') == '1'
 ESPADDR = os.environ.get('ESPADDR', '1') == '1'
 MEMLOOP = os.environ.get('MEMLOOP', '1') == '1'
 MPTR = os.environ.get('MPTR', '1') == '1'
+CASE = os.environ.get('CASE', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
@@ -1135,6 +1229,8 @@ def _exprs_of_stmt(st, calls):
         return [e for c in st[1] for e in _cond_exprs(c)]
     if k == 'for':
         return [st[2]]
+    if k == 'case':
+        return [st[1]]
     return []
 
 
@@ -1156,6 +1252,8 @@ def _walk_e(e, calls, f, seen_calls):
 
 
 def _children(st):
+    if st[0] == 'case':
+        return [a_ for _, a_ in st[2]] + ([st[3]] if st[3] is not None else [])
     if st[0] == 'for':
         return [st[3]]
     if st[0] == 'if':
@@ -1398,6 +1496,10 @@ def emit(x, lifted):
                 walk(s[3])
             elif s[0] == 'try':
                 walk(s[1]); walk(s[2])
+            elif s[0] == 'case':
+                for _, a_ in s[2]:
+                    walk(a_)
+                walk(s[3] or [])
             elif s[0] not in ('exit_if', 'break', 'exit'):
                 flat.append(s)
     walk(body_tree)
