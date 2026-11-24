@@ -1,0 +1,90 @@
+unit GB007607DCW0;
+interface
+type
+TV007607DC = class;
+TW007607DC_1 = class;
+TV007607DC = class(TObject)
+  Pad0: array[0..19] of Byte;
+  F18: Boolean;
+  procedure dep_00425C8C(P0: TObject);
+  procedure dep_007604FC(P0: Integer);
+  procedure dep_00760534(P0: Integer);
+  procedure dep_0076056C(P0: Integer);
+  procedure dep_007605A4(P0: Integer);
+  procedure dep_007605DC(P0: Integer);
+  procedure dep_00760614(P0: Integer);
+  procedure dep_0076064C(P0: Integer);
+  procedure dep_00760684(P0: Integer);
+  procedure dep_007606BC(P0: Integer);
+  procedure dep_007606F4(P0: Integer);
+  procedure dep_00760DA4(P0: Integer);
+  procedure dep_00760DF4(P0: Single; P1: Single);
+  procedure sub_007607DC(A: TW007607DC_1);
+end;
+TW007607DC_1 = class(TObject)
+  Pad0: array[0..27] of Byte;
+  F20: Integer;
+  F24: Integer;
+  F28: Integer;
+  F2C: Integer;
+  F30: Integer;
+  F34: Integer;
+  F38: Integer;
+  F3C: Integer;
+  F40: Integer;
+  F44: Integer;
+  F48: Single;
+  F4C: Single;
+  function dep_007604F8: Integer;
+end;
+TC0075ECFC = class(TW007607DC_1) end;
+implementation
+procedure TV007607DC.dep_00425C8C(P0: TObject);
+begin end;
+procedure TV007607DC.dep_007604FC(P0: Integer);
+begin end;
+procedure TV007607DC.dep_00760534(P0: Integer);
+begin end;
+procedure TV007607DC.dep_0076056C(P0: Integer);
+begin end;
+procedure TV007607DC.dep_007605A4(P0: Integer);
+begin end;
+procedure TV007607DC.dep_007605DC(P0: Integer);
+begin end;
+procedure TV007607DC.dep_00760614(P0: Integer);
+begin end;
+procedure TV007607DC.dep_0076064C(P0: Integer);
+begin end;
+procedure TV007607DC.dep_00760684(P0: Integer);
+begin end;
+procedure TV007607DC.dep_007606BC(P0: Integer);
+begin end;
+procedure TV007607DC.dep_007606F4(P0: Integer);
+begin end;
+procedure TV007607DC.dep_00760DA4(P0: Integer);
+begin end;
+procedure TV007607DC.dep_00760DF4(P0: Single; P1: Single);
+begin end;
+function TW007607DC_1.dep_007604F8: Integer;
+begin Result := 0; end;
+procedure TV007607DC.sub_007607DC(A: TW007607DC_1);
+begin
+  dep_00425C8C(A);
+  if not (A is TC0075ECFC) then Exit;
+  F18 := False;
+with TW007607DC_1(A) do begin
+  dep_007604FC(dep_007604F8);
+  dep_00760534(F20);
+  dep_0076056C(F24);
+  dep_007605A4(F28);
+  dep_007605DC(F2C);
+  dep_00760614(F30);
+  dep_0076064C(F34);
+  dep_00760684(F38);
+  dep_007606BC(F3C);
+  dep_007606F4(F40);
+  dep_00760DA4(F44);
+  dep_00760DF4(F4C, F48);
+end;
+end;
+end.
