@@ -299,7 +299,9 @@ def patch_prefetch(workers):
     if install.apply_pascal.__code__ is apply_pascal_hook.__code__:
         return
     PREFETCH.update(workers=workers, original=install.apply_pascal, backend=fixed_image_cached.backend)
-    sys.modules['_checkpoint_speed_build'] = sys.modules[__name__]
+    import types
+    # explicit, not sys.modules[__name__]: under cProfile or runpy __main__ is another module
+    sys.modules['_checkpoint_speed_build'] = types.SimpleNamespace(prefetching_apply=prefetching_apply)
     install.apply_pascal = type(apply_pascal_hook)(apply_pascal_hook.__code__, install.__dict__, 'apply_pascal')
 
 

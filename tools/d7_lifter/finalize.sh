@@ -1,7 +1,8 @@
 #!/bin/bash
 # Claim, build, freeze, verify, ledger, preflight and local commit of a round packed by pack.py.
 # usage: ACTOR=name tools/d7_lifter/finalize.sh ROUND FINAL_JSON "claim task" "commit message"
-# Env: DATE (default 20261123), STATE (claim records, default .local/d7-lift), JOURNAL (optional file).
+# Env: DATE (default 20261123), STATE (claim records, default .local/d7-lift), JOURNAL (optional file),
+#      WARM=1 (background checkpoint warm-up after the commit; RUNNER picks the batch runner).
 # This commits locally only; publication to main goes through the guarded checkpoint (CONTRIBUTING.md).
 set -eo pipefail
 cd "$(dirname "$0")/../.."
@@ -39,5 +40,12 @@ timeout 900 python tools/recovery.py preflight | grep -E '"passed"'
 git add $E decomp/recovered/pascal-game-template-bodies-$R-$DATE decomp/recovered/project-manifest decomp/recovered/project-manifest.json decomp/reference/native_index_recovery_overlay_v2.json recovery/accepted.json
 git commit -q -m "$MSG"
 git log --oneline -1 | cat
+# WARM=1: warm the checkpoint cache for this commit in the background (new layers compile now,
+# not while the publication window is held). Log: .local/checkpoint-prepare/warm-<commit>.log
+if [ "$WARM" = 1 ]; then
+  H=$(git rev-parse HEAD); mkdir -p .local/checkpoint-prepare
+  nohup python tools/checkpoint_prepare.py --runner ${RUNNER:-decomp/experiments/checkpoint-speed-20261124/runner.py}     --warm-only --fast-build > .local/checkpoint-prepare/warm-$H.log 2>&1 &
+  echo "background warm-up started for ${H:0:12}"
+fi
 [ -n "$JOURNAL" ] && echo "- $(date +%H:%M) Round $R committed ($(git log -1 --format=%h)); claim in $STATE/claim-$R.json" >> "$JOURNAL"
 true

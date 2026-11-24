@@ -112,7 +112,35 @@ def marker_gate(fix):
     return stale
 
 
-def warm(head, cache, workers, fast=False):
+# Everything the canonical build's cache keys depend on, as Git tree/blob ids at a commit: the
+# recovered layers, decomp/reference (hashed into every key), the toolchain and the builder
+# experiments listed in the route's implementation inventory. Equal fingerprints mean the cache
+# filled for the earlier commit already holds every artifact the checkpoint will look up.
+WARM_INPUTS = (
+    'decomp/recovered', 'decomp/reference', 'decomp/toolchain',
+    'decomp/experiments/validation-cache-54', 'decomp/experiments/recovery-iteration-126',
+    'decomp/experiments/fixed-map-bindings-127', 'decomp/experiments/compiler-inventory-20261120',
+    'decomp/experiments/canonical-pe-cache-20261120', 'decomp/experiments/canonical-input-audit-20261120',
+    'decomp/experiments/checkpoint-performance-20261120', 'decomp/experiments/validation-manifest-121',
+    'decomp/experiments/validation-baseline-95', 'decomp/experiments/save-replay-19',
+    'decomp/experiments/save-replay-38', 'decomp/experiments/checkpoint-speed-20261124/build_speed.py',
+    'tools/recovery_pe_index.py',
+)
+
+
+def fingerprint(head):
+    ids = {path: blob(head, path) for path in WARM_INPUTS}
+    carriers = [line for line in git('ls-tree', '-r', head, 'decomp/experiments').splitlines()
+                if line.endswith('/carrier_compile.py')]
+    return dict(inputs=ids, carriers=carriers, python=str(Path(sys.executable).resolve()))
+
+
+def warm_state():
+    path = ROOT / '.local/checkpoint-prepare/warm.json'
+    return path, (json.loads(path.read_bytes()) if path.is_file() else {})
+
+
+def warm(head, cache, workers, fast=False, build=True):
     work = ROOT / '.local/checkpoint-prepare' / head
     tree = work / 'wt'
     if tree.exists():
@@ -127,9 +155,10 @@ def warm(head, cache, workers, fast=False):
     try:
         run = lambda args, log: subprocess.run(args, cwd=tree, stdout=open(work / log, 'w'), stderr=subprocess.STDOUT, check=True)
         run([sys.executable, str(ROOT / 'tools/recovery.py'), '--repo', str(tree), 'setup', '--skip-venv'], 'setup.log')
-        script = 'checkpoint-speed-20261124/build_speed.py' if fast else 'recovery-iteration-126/profile_baseline.py'
-        run([sys.executable, 'decomp/experiments/' + script, '--cache', str(Path(cache).resolve()),
-             '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
+        if build:
+            script = 'checkpoint-speed-20261124/build_speed.py' if fast else 'recovery-iteration-126/profile_baseline.py'
+            run([sys.executable, 'decomp/experiments/' + script, '--cache', str(Path(cache).resolve()),
+                 '--workers', str(workers), '--nonce', 'prepare-' + head[:16]], 'baseline.log')
         # fill the commit-keyed map snapshot cache that the checkpoint's map build reads
         run([sys.executable, 'decomp/experiments/checkpoint-speed-20261124/map_speed.py', str(work / 'map')], 'map.log')
         physical = work / 'physical'
@@ -149,12 +178,20 @@ def main():
     ap.add_argument('--refresh-inventory', action='store_true')
     ap.add_argument('--fix-markers', action='store_true')
     ap.add_argument('--gates-only', action='store_true')
+    ap.add_argument('--warm-only', action='store_true',
+                    help='only a clean tree is required; for a background warm-up right after a finalized round')
+    ap.add_argument('--force-build', action='store_true', help='warm the build even if its inputs are unchanged')
     ap.add_argument('--fast-build', action='store_true', help='warm through checkpoint-speed-20261124/build_speed.py')
     ap.add_argument('--min-free-gb', type=float, default=20)
     a = ap.parse_args()
     failures = []
     if git('status', '--porcelain', '--untracked-files=no').strip():
         failures.append('tracked changes are not committed')
+    if a.warm_only:
+        if failures:
+            print('NOT READY'); [print(' -', f) for f in failures]
+            return 1
+        return warm_step(a)
     subprocess.run(['git', 'fetch', '-q', 'origin'], cwd=ROOT)
     if subprocess.run(['git', 'merge-base', '--is-ancestor', 'origin/main', 'HEAD'], cwd=ROOT).returncode:
         failures.append('origin/main is not an ancestor of HEAD: integrate first')
@@ -178,9 +215,20 @@ def main():
     print('gates passed')
     if a.gates_only:
         return 0
+    return warm_step(a)
+
+
+def warm_step(a):
     head = git('rev-parse', 'HEAD').strip()
-    work = warm(head, a.cache, a.workers, a.fast_build)
-    print('warmed', head, '->', work)
+    path, state = warm_state()
+    current = fingerprint(head)
+    build = a.force_build or state.get('fingerprint') != current
+    if not build:
+        print(f"build inputs unchanged since {state.get('head', '?')[:12]}: cache already warm, build skipped")
+    work = warm(head, a.cache, a.workers, a.fast_build, build)
+    if build:
+        path.write_text(json.dumps(dict(head=head, fingerprint=current), indent=1), encoding='utf-8')
+    print('prepared', head, '->', work, '(build warmed)' if build else '(map and inventory only)')
     return 0
 
 
