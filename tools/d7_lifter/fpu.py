@@ -90,6 +90,8 @@ class FPU:
             if c is None:
                 raise Fail('fpu constant')
             return c
+        if inner == 'esp' and getattr(self, 'espslots', None) is not None and not getattr(self, '_pushes', None):
+            inner = 'esp + 0'  # the esp local at offset 0
         if width not in (4, 8) or inner == 'esp':
             raise Fail('fpu width')
         v = self.val(f'dword ptr [{inner}]', regs)
