@@ -1,0 +1,25 @@
+# Publication of the 2026-11-24 day run
+
+The checkpoint route of [checkpoint-speed-2-20261124](../checkpoint-speed-2-20261124/README.md), unchanged,
+with this batch's reviewed inventory (`reviewed-inputs.json`). It publishes template rounds 39–55:
+1,263 bodies, 89,215 bytes, of which 55,279 bytes lie outside the fixed index (named working-index
+rows whose extent the exactly compiled body fixes).
+
+| Rounds | Bodies | Bytes | What |
+| --- | ---: | ---: | --- |
+| 39 | 172 | 14,219 | typing by object path; named out-of-index entries (`pool_ext.py`) |
+| 40 | 361 | 20,184 | destructors |
+| 41–42 | 320 | 17,706 | unit finalization and initialization sections, class-method calls |
+| 43–45 | 138 | 10,685 | arrays, declaration order, inlined locals, Result in the frame |
+| 46–48 | 105 | 11,973 | handler tails of out-of-index routines, `with TX(Source) do`, try/except rows with literals |
+| 49–55 | 167 | 14,448 | var string parameters, event handler calls, record copies, typed constants, loops |
+
+New checked rules live in the rounds' own `build.py`: TypeInfo(AnsiString) cells (round 41), literal,
+cell and float binders in the exception path (round 48), typed constants in the code section (round
+54). The lifter and its tools are described in [tools/d7_lifter](../../../tools/d7_lifter/README.md).
+
+    python tools/checkpoint_prepare.py --runner decomp/experiments/run-20261124-publication/runner.py --refresh-inventory --gates-only
+    python tools/checkpoint_prepare.py --runner decomp/experiments/run-20261124-publication/runner.py --fast-build
+    python decomp/experiments/run-20261124-publication/runner.py validate --claim UUID --cache .local/cache310 --workers 4
+
+Source edits and runtime behavior of the recovered bodies are pending.
