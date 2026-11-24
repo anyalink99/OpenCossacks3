@@ -43,5 +43,43 @@ class SourceData(unittest.TestCase):
         for name in ("source-rtti-property-fields-20261124","delphi-type-descriptors-20261124","inherited-virtual-slots-20261124","class-reflection-tables-20261124","game-template-bodies-SteamDispatch-20261124"):
             subprocess.run([sys.executable,str(HERE.parent/name/"verify.py")],cwd=ROOT,check=True)
 
+
+    def test_zlib_extension_preserves_data(self):
+        from importlib.util import spec_from_file_location,module_from_spec
+        from types import SimpleNamespace
+        from mixed_extension import AFFECTED, historic_reader
+        path=HERE.parent/"native-index-audit-20261116"/"physical"/"inventory.py"
+        spec=spec_from_file_location("inventory_storage",path)
+        inv=module_from_spec(spec);spec.loader.exec_module(inv)
+        manifest=load(ROOT/"decomp/recovered")
+        native=read("decomp/game/cossacks.exe")
+        rows=[]
+        found=set()
+        for name,adapter in inv.storage_adapters(manifest,read):
+            if name not in AFFECTED:
+                continue
+            members=list(adapter.owners(historic_reader(read),manifest,native))
+            self.assertTrue(members)
+            found.add(name)
+            for obj in members:
+                a=obj["file_offset"]
+                rows.append(SimpleNamespace(offset=a,payload=native[a:a+obj["size"]]))
+        self.assertEqual(found,AFFECTED)
+        affected=[]
+        for c in manifest["chunks"]:
+            a=c["file_offset"];b=a+c["size"]
+            if any(f.offset<b and f.offset+len(f.payload)>a for f in rows):
+                affected.append((None,c,None,read("decomp/recovered/"+c["source"])))
+        directory=HERE.parent/"composed-delphi-rtti-20261124"
+        sys.path.insert(0,str(directory))
+        for key in ("verify","producer"):
+            sys.modules.pop(key,None)
+        try:
+            from verify import challenge
+            challenge(native,affected,rows)
+        finally:
+            sys.path.pop(0)
+        print("Replayed",len(rows),"historical data owners through",len(affected),"live chunks.")
+
 if __name__=="__main__":
     unittest.main()
