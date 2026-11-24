@@ -212,7 +212,14 @@ class TryLifter(Lifter):
             body = body + self.fold_string_results(post)
             regs2 = {**keep, **{r_: v_ for r_, v_ in regs3.items() if v_ is not None}}
             if not resreg and len(self.__dict__.get('fst', [])) == 1:  # an x87 value left on the stack is the result
-                v = self.fst.pop(); self.consume(v)
+                v = self.fst.pop()
+                rt_ = 'Double' if getattr(v, 'double', False) else 'Single'
+                if TRYRES and v.k == 'local' and self.only_stored(body, v):
+                    # the frame slot read by fld after the finally is Result itself
+                    self.result_slot = v
+                    return self.result_stores(body), self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall,
+                                                                                           plain=self.plainfn, result=True, rtype=rt_)
+                self.consume(v)
                 body.append(('result', v)); res = True
                 return body, self.calls, self.pending, saved, dict(frame=True, nstack=self.nstack, stdcall=self.stdcall, plain=self.plainfn, result=True,
                                                                      rtype='Double' if getattr(v, 'double', False) else 'Single')
