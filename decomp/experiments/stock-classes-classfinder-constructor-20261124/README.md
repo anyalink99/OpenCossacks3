@@ -1,7 +1,0 @@
-# TClassFinder constructor
-
-The [Delphi Classes unit](../../recovered/pascal-fast-rtl-123/Classes.pas) supplies TClassFinder.Create at 00423FA8. Construction creates a list of eligible groups for a persistent class, traverses the shared class registry under its lock, and releases the lock on the normal and exceptional paths. The finder owns its list. The registration groups retain their existing owner.
-
-The [verifier](verify.py) builds the fast-rtl-123 carrier with a fresh detailed MAP. It locates the implementation declaration and checks every instruction, reference and edge in the 298-byte body. The [accepted RegisterClass proof](../delphi-stock-class-registration-20261120/proof.json) independently identifies the registry in the native image. The new build identifies its named data cell by the single typed constructor store on the initialization source line, including the VMT self-reference, constructor call, zero-initialized data region and relocations. The body replays all 33 fields. The historical index accounts for 255 bytes and the constructor cleanup adds 43 further bytes.
-
-To exercise a source edit, adjust group selection in the Pascal constructor, preserve its ABI and slot, then follow the [build guide](../../recovered/README.md). Exercise empty and populated registries, with an explicit persistent class and with the active class, and destroy each finder. Source-edit and runtime checks are pending.

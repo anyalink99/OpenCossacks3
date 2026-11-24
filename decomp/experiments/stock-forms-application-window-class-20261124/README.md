@@ -1,7 +1,0 @@
-# Delphi application window creation
-
-Forms.TApplication.CreateHandle registers the window class, creates the application window, installs its message handler and updates the system menu. The stock Delphi 7 source is compiled in the official-vcl-130 carrier. The native index calls the entry Forms.sub_0047B500. The call from TApplication.Create tests IsLibrary and passes Self in EAX. The call is followed by the same member assignment in both constructors.
-
-The native WNDCLASS is located by the complete stock initializer, including the imported default window procedure, all eight zero-valued fields, its two relocations and the TApplication class-name string. Previously accepted methods identify the Delphi module instance, imported data cells and default procedure. The localized string resource identifies the window-class error descriptor. The Windows.CreateWindow wrapper is replayed with its floating-point control-word functions and named CreateWindowExA import. These dependencies remain external and receive no code credit here.
-
-The [verifier](verify.py) rebuilds the editable Forms.pas and checks the complete 429-byte routine against both control-flow graphs and the relocation/replay evidence. To test a source edit, follow the [recovered project build guide](../../recovered/README.md), then start a windowed application and check its title, icon and system menu. Source-edit and runtime testing remain pending.

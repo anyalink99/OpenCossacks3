@@ -1,7 +1,0 @@
-# TNT Unicode application message dispatch
-
-[TTntApplication.ProcessMessage](../../recovered/pascal-fast-tnt-112/TntForms.pas) installs the application's idle helper when needed, filters Unicode WM_CHAR messages and invokes the application's message hook before dialog or Unicode dispatch. TntForms.pas matches the unmodified, SHA-256-pinned TntUnicode 2.3.0 source in the [mirror inventory](../../recovered/pascal-fast-tnt-112/upstream.json).
-
-[The Pascal producer](../../recovered/pascal-stock-tnt-message-dispatch/TntMessageProbe.dpr) retains the application singleton. The stock unit initialization retains the thread hook and its call to ProcessMessage. The broad TntProbe112 producer explicitly retained TTntForm, which changed the class-reference operand in the earlier comparison. In the minimal producer the Delphi linker selects SysInit.PtrToNil. The native operand points to the same typed nil storage as a previously accepted TNT action-propagation routine.
-
-The [verifier](verify.py) rebuilds the original source and proves the complete 249-byte interval at 008E0850. It checks the previously accepted hook's incoming call, application and nil cells, idle-control VMT, Win32 call identities, source line ownership, the complete control-flow graph and byte-for-byte relocation replay. All 249 bytes fall inside the historical index. The process message method retains its existing Win32, application singleton and VCL dependencies. No class metadata or dependencies receive new source credit. Source-edit and runtime checks are pending. [Frozen proof](proof.json)

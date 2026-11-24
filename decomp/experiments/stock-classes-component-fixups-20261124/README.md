@@ -1,7 +1,0 @@
-# Inherited components and global reference fixups
-
-[Classes.pas](../../recovered/pascal-fast-rtl-123/Classes.pas) supplies both methods. InitInheritedComponent at 00424934 occupies 188 bytes and invokes the nested resource loader while holding the component namespace lock. GlobalFixupReferences at 00428CBC occupies 423 bytes. It locks the namespace and pending-fixup list, resolves references, groups completed instances and frees its temporary lists on the original cleanup paths.
-
-The [verifier](verify.py) restores every operand in four previously accepted donors before applying their identities to these two new methods. The unit initializer establishes GlobalNameSpace. RemoveGlobalFixup establishes GlobalFixupList. The GetOrdProp overload is identified by the accepted IsDefaultOrdProp call. The inherited-component helper retains its previously proved parent and body. No donor is credited twice.
-
-The fresh MAP, complete graphs and native replay cover 20 and 49 address fields respectively. The two intervals add 611 unique bytes, including 179 outside the historical index. The global locks, registry, streams and created components keep their existing owners. To exercise source edits, modify the corresponding Pascal method and follow the [build guide](../../recovered/README.md). Load a descendant form with an inherited resource, then check resolved and unresolved cross-component references and the error path. Runtime and source-edit verification are pending.

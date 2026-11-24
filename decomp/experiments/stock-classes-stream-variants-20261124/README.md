@@ -1,9 +1,0 @@
-# Delphi component streams and Variants
-
-The stock [Classes.pas](../../recovered/pascal-fast-classes-103/Classes.pas) supplies both sides of Variant serialization. `TReader.ReadVariant` at `0042B628` occupies 518 bytes, including its dispatch table and managed cleanup. `TWriter.WriteVariant` at `0042D538` occupies 1,002 bytes, including its sparse dispatch, nested finally handlers and exception path. The [verifier](verify.py) rebuilds a single detailed MAP carrier and installs the two profiles in separate layers.
-
-The reader takes Self and caller-provided Variant result storage. It dispatches the stream type, writes the result and calls the [nested custom reader](../stock-classes-custom-variant-reader-20261124/README.md) for binary Variants. The writer borrows the input Variant by reference. Its custom path acquires an `IVarStreamable` interface, creates temporary streams and a component writer, and releases them through the cleanup graph. The three numeric conversion targets are independently identified by their runtime MAP names and complete accepted operator graphs. For each, the verifier checks every operand's offset, kind and width against the frozen proof and reconstructs the original donor bytes. The donors are not re-credited.
-
-`TReader.ReadBuffer` and `TStream.WriteBuffer` identify the read/write error-string reference cells. The GUID after the writer body matches the Pascal interface declaration. Stream objects, type registration, Variant runtime, interfaces and resource strings retain their existing owners.
-
-Run the verifier under the interval claim to reproduce the baseline. To test an edit, change the relevant case arm in the installed unit, keep the method ABI and available slot, and follow the [build guide](../../recovered/README.md). Exercise both reading and writing with empty, Null, ordinal, string, currency, date and custom streamable values, plus malformed input. Source-edit and in-game execution are pending.
