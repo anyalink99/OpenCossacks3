@@ -78,7 +78,7 @@ class Lifter(fpu.FPU):
             base.used_as_obj = True
             w = 1 if op.startswith('byte') else 2 if op.startswith('word') else 4
             return E('field', base, N(m[2]) if m[2] else 0, w)
-        m = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2}) \+ (e[a-z]{2})(?:\*([248]))?\]', op)
+        m = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2}) \+ (e[a-z]{2})(?:\*([248]))?(?: \+ (0x[0-9a-f]+|\d+))?\]', op)
         if m and ARRAYS:
             w = {'dword': 4, 'word': 2, 'byte': 1}[m[1]]
             if int(m[4] or 1) != w:
@@ -86,6 +86,10 @@ class Lifter(fpu.FPU):
             base, ix = regs.get(m[2]), regs.get(m[3])
             if base is None or ix is None:
                 raise Fail('undefined index')
+            if m[5]:
+                # a static array field of an object: Obj.F<disp>[I] = [obj + index*w + disp]
+                base.used_as_obj = True
+                return E('index', base, ix, w, N(m[5]))
             return E('index', base, ix, w)
         m = re.fullmatch(r'(?:dword|byte) ptr \[(0x[0-9a-f]+)\]', op)
         if m and kind(N(m[1])) == 'G':
@@ -674,7 +678,7 @@ class Lifter(fpu.FPU):
                 if m and kind(N(m[2])) == 'G':
                     v = self.val(src, regs); self.consume(v)
                     out.append(('gstore', N(m[2]), v, {'dword': 4, 'byte': 1}[m[1]])); continue
-                if ARRAYS and re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2}) \+ (e[a-z]{2})(?:\*([248]))?\]', dst):
+                if ARRAYS and re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2}) \+ (e[a-z]{2})(?:\*([248]))?(?: \+ (0x[0-9a-f]+|\d+))?\]', dst):
                     ie = self.val(dst, regs)  # P^[I] := V
                     v = self.val(src, regs); self.consume(v); self.consume(ie.a[0]); self.consume(ie.a[1])
                     out.append(('store', ie, v))

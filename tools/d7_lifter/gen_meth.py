@@ -458,14 +458,23 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return call_expr(e.a[0], True)
         if e.k == 'index':
             # P^[I] through a pointer-to-array cast: compiles to [base + index*w]
-            b_, i_, w_ = e.a
+            b_, i_, w_ = e.a[:3]
             et = {4: 'Integer', 2: 'Word', 1: 'Byte'}[w_]
-            plain[f'type TA{w_} = array[0..{0x7fffffff // w_ // 4}] of {et}; PA{w_} = ^TA{w_};'] = 1
             bx = 'Self' if b_.k == 'self' else expr(b_)
             ix = expr(i_)
             if isobj(i_) or getattr(i_, 'string', False):
                 raise Fail('index type')
-            raw = f'PA{w_}({bx})^[{ix}]'
+            if len(e.a) > 3:
+                # static array field: one element declared (the layout keeps the following fields)
+                d_ = e.a[3]; c_ = cls_of(b_); ft_ = f'array[0..0] of {et}'
+                old_ = c_['fields'].get(d_)
+                if old_ and old_[1] != ft_:
+                    raise Fail('array field type')
+                c_['fields'][d_] = (f'F{d_:X}', ft_)
+                raw = (f'F{d_:X}' if bx == 'Self' else f'{bx}.F{d_:X}') + f'[{ix}]'
+            else:
+                plain[f'type TA{w_} = array[0..{0x7fffffff // w_ // 4}] of {et}; PA{w_} = ^TA{w_};'] = 1
+                raw = f'PA{w_}({bx})^[{ix}]'
             return f'{typ_of(e)}({raw})' if isobj(e) else raw
         if e.k == 'sparam':
             sparams[e.a[0]] = e
