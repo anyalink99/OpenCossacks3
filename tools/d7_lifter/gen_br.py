@@ -1365,6 +1365,13 @@ class Lifter(fpu.FPU):
                 if tj == self.exit_addr and not getattr(self, 'isfunc', True) and not self.__dict__.get('fst'):
                     out.append(('exit',))
                     continue
+                if (RESEXIT and tj == self.exit_addr and getattr(self, 'isfunc', False) and not self.__dict__.get('fst')
+                        and regs.get('eax') is not None and getattr(self, 'result_slot', None) is None):
+                    # Result := X; Exit (the value is left in eax for the epilogue)
+                    v_ = regs['eax']; self.consume(v_)
+                    out.append(('result', v_)); out.append(('exit',))
+                    self.__dict__['resexit'] = True
+                    continue
             if mn == 'jmp':
                 raise Fail('stray jmp')
             self.fail_at = (mn, ops, ins[i - 2][1:] if i >= 2 else None)
@@ -1400,6 +1407,7 @@ def _cond_sub(c, x, y):
 
 
 RESFIRST = __import__('os').environ.get('RESFIRST', '1') == '1'
+RESEXIT = __import__('os').environ.get('RESEXIT', '1') == '1'
 
 
 def _only_stored(body, v, calls):
