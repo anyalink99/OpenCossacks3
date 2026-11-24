@@ -1,0 +1,7 @@
+# Steam callback argument adapters
+
+TSteamCallbacksManager.Create installs 145 cdecl entry points in callback-table order. This layer implements 126 entries that forward a dynamic array of borrowed argument addresses to the script dispatcher. The host keeps the argument values on its caller stack. Each adapter allocates the temporary array only while a script handler exists and the dispatcher consumes it synchronously. The 0-, 1-, 2-, 3-, 4-, 5-, 6- and 7-argument layouts are included.
+
+The Pascal exposes only the stack storage widths that these callbacks address. The script consumer determines the pointed-to types. The game's data/scripts/lib/steam.script independently supplies the names for slots 13, 14, 15, 47, 48 and 54. The other entry points use their stable slot numbers. The procedure that would have a large by-value first argument and the callback forms with different prologues remain native. The manager, handler list and dispatcher are borrowed and remain native boundaries.
+
+The experiment freshly compiles the unit, checks the IDR-identified constructor and all 145 slot positions, matches each included store and relocated entry address, and replays its complete callback CFG. Every dynamic-array type-info binding verifies both self pointers, relocated operands, kind, element size, optional type pointers, variant type and defining unit. The receipt pins the full native and compiled descriptors. Runtime checks and the source-edit full-EXE workflow are pending.
