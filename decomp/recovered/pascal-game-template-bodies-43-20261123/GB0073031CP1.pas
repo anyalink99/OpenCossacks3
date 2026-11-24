@@ -1,0 +1,95 @@
+unit GB0073031CP1;
+interface
+type
+TW0073031C_0 = class;
+TV0073031C = class;
+TW0073031C_0 = class(TObject)
+  function dep_008959B0: Integer;
+  function dep_00895D5C(P0: Integer): Integer;
+end;
+TV0073031C = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  function dep_00730274: Integer;
+  procedure sub_0073031C(A: TW0073031C_0);
+end;
+procedure dep_00730188(P0: Integer; P1: Integer);
+implementation
+function TW0073031C_0.dep_008959B0: Integer;
+begin Result := 0; end;
+function TW0073031C_0.dep_00895D5C(P0: Integer): Integer;
+begin Result := 0; end;
+procedure TV0073031C.V0;
+begin end;
+procedure TV0073031C.V1;
+begin end;
+procedure TV0073031C.V2;
+begin end;
+procedure TV0073031C.V3;
+begin end;
+procedure TV0073031C.V4;
+begin end;
+procedure TV0073031C.V5;
+begin end;
+procedure TV0073031C.V6;
+begin end;
+procedure TV0073031C.V7;
+begin end;
+procedure TV0073031C.V8;
+begin end;
+procedure TV0073031C.V9;
+begin end;
+procedure TV0073031C.V10;
+begin end;
+procedure TV0073031C.V11;
+begin end;
+procedure TV0073031C.V12;
+begin end;
+procedure TV0073031C.V13;
+begin end;
+procedure TV0073031C.V14;
+begin end;
+procedure TV0073031C.V15;
+begin end;
+procedure TV0073031C.V16;
+begin end;
+procedure TV0073031C.V17;
+begin end;
+procedure TV0073031C.V18;
+begin end;
+procedure TV0073031C.V19;
+begin end;
+function TV0073031C.dep_00730274: Integer;
+begin Result := 0; end;
+procedure dep_00730188(P0: Integer; P1: Integer);
+begin end;
+procedure TV0073031C.sub_0073031C(A: TW0073031C_0);
+var L0: Integer; L2: Integer; I1: Integer;
+begin
+  if A = nil then Exit;
+  V19;
+  L0 := A.dep_008959B0;
+  for I1 := 0 to (L0 - 1) do begin
+L2 := A.dep_00895D5C(I1);
+dep_00730188(dep_00730274, L2);
+end;
+end;
+end.

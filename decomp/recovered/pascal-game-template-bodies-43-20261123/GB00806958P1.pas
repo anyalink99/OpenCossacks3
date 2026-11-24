@@ -1,0 +1,104 @@
+unit GB00806958P1;
+interface
+type
+TW00806958_0 = class;
+TV00806958 = class;
+TW00806958_2 = class;
+TW00806958_0 = class(TObject)
+  function dep_008959B0: Integer;
+  function dep_00895D5C(P0: Integer): Integer;
+end;
+TV00806958 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure V11; virtual;
+  procedure V12; virtual;
+  procedure V13; virtual;
+  procedure V14; virtual;
+  procedure V15; virtual;
+  procedure V16; virtual;
+  procedure V17; virtual;
+  procedure V18; virtual;
+  procedure V19; virtual;
+  function dep_00806938: TW00806958_2;
+  procedure sub_00806958(A: TW00806958_0);
+end;
+TW00806958_2 = class(TObject)
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2(P0: Integer); virtual;
+end;
+implementation
+function TW00806958_0.dep_008959B0: Integer;
+begin Result := 0; end;
+function TW00806958_0.dep_00895D5C(P0: Integer): Integer;
+begin Result := 0; end;
+procedure TV00806958.V0;
+begin end;
+procedure TV00806958.V1;
+begin end;
+procedure TV00806958.V2;
+begin end;
+procedure TV00806958.V3;
+begin end;
+procedure TV00806958.V4;
+begin end;
+procedure TV00806958.V5;
+begin end;
+procedure TV00806958.V6;
+begin end;
+procedure TV00806958.V7;
+begin end;
+procedure TV00806958.V8;
+begin end;
+procedure TV00806958.V9;
+begin end;
+procedure TV00806958.V10;
+begin end;
+procedure TV00806958.V11;
+begin end;
+procedure TV00806958.V12;
+begin end;
+procedure TV00806958.V13;
+begin end;
+procedure TV00806958.V14;
+begin end;
+procedure TV00806958.V15;
+begin end;
+procedure TV00806958.V16;
+begin end;
+procedure TV00806958.V17;
+begin end;
+procedure TV00806958.V18;
+begin end;
+procedure TV00806958.V19;
+begin end;
+function TV00806958.dep_00806938: TW00806958_2;
+begin Result := nil; end;
+procedure TW00806958_2.V0;
+begin end;
+procedure TW00806958_2.V1;
+begin end;
+procedure TW00806958_2.V2(P0: Integer);
+begin end;
+procedure TV00806958.sub_00806958(A: TW00806958_0);
+var L0: Integer; L2: TW00806958_2; I1: Integer;
+begin
+  if A = nil then Exit;
+  V19;
+  L0 := A.dep_008959B0;
+  for I1 := 0 to (L0 - 1) do begin
+L2 := dep_00806938;
+L2.V2(A.dep_00895D5C(I1));
+end;
+end;
+end.
