@@ -597,6 +597,7 @@
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json": "decomp/experiments/stock-classes-component-properties-20261124/verify.py",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
+    "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json": "decomp/experiments/stock-classes-reader-property-value-20261124/verify.py",
     "decomp/experiments/stock-classes-stream-variants-20261124/proof.json": "decomp/experiments/stock-classes-stream-variants-20261124/verify.py",
     "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json": "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/verify.py",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
@@ -1509,6 +1510,7 @@
     "decomp/experiments/static-list-notifications-20261118/proof.json",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
+    "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
     "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
     "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
@@ -16589,6 +16591,29 @@
         ]
       ],
       "va": 4367616
+    },
+    {
+      "indexed_ranges": [
+        [
+          4367808,
+          4367952
+        ],
+        [
+          4368020,
+          4368571
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
+        "recovered/project.json:set1075"
+      ],
+      "ranges": [
+        [
+          4367808,
+          4368583
+        ]
+      ],
+      "va": 4367808
     },
     {
       "indexed_ranges": [
@@ -338412,11 +338437,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.16790079465965,
-    "full_proved_bytes": 1794020,
-    "indexed_bytes": 1533634,
-    "outside_index_bytes": 260386,
-    "unique_bodies": 18360,
-    "unique_indexed_bodies": 15717
+    "byte_percentage": 51.1910886550307,
+    "full_proved_bytes": 1794795,
+    "indexed_bytes": 1534329,
+    "outside_index_bytes": 260466,
+    "unique_bodies": 18361,
+    "unique_indexed_bodies": 15718
   }
 }

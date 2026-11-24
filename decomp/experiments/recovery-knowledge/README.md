@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+В профиле case_finally адреса SEH в двух графах абсолютные. Сравнение графов как JSON отбрасывает совпадающие тела. Для Classes.TReader.ReadPropValue штатный prove проверяет нормализованные пути, таблицу и операнды. Якорем NilMethod служит принятая ссылка TWriter.WriteSignature на TPF0 перед записью; тип записи подтверждается аргументом SetMethodProp в ветке vaNil. [Проверка](../stock-classes-reader-property-value-20261124/README.md).
+
 Для Classes.TReader.ReadComponent привязку общей ячейки подтверждает операнд +66 принятого CheckSubComponents. Для ReadProperty перегрузку TypInfo.GetPropInfo можно определить через вызов +6 в принятой обёртке и подтвердить строгой проверкой всех десяти внутренних операндов целевой процедуры. Сама привязка дополнительных байтов не даёт. [Проверка](../stock-classes-component-properties-20261124/README.md).
 
 `archive-evidence library GLScene` проверяет полный хеш исторического манифеста `6b275dea`. В отдельной копии ревизии `3494991e` команда после `project_manifest.py materialize` подтвердила четыре файла версий 091 и 1000714, включая 37 ранее принятых тел Geometry и три VectorGeometry. Их байты уже учтены. [Архивное доказательство](../archive-evidence-20261119/README.md).

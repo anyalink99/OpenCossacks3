@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Установлено тело Classes.TReader.ReadPropValue для чтения значений опубликованных свойств. Прирост составил 775 уникальных байт, из них 80 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-reader-property-value-20261124/README.md).
+
 24 ноября 2026. Из исходника Delphi 7 установлены четыре тела для чтения компонентов и свойств, сравнения с умолчанием и записи свойств. Прирост составил 1 729 уникальных байт, из них 290 вне исторического индекса. [Доказательства](../decomp/experiments/stock-classes-component-properties-20261124/README.md).
 
 24 ноября 2026. Штатные `TReader.ReadVariant` и `TWriter.WriteVariant` установлены из Delphi 7 Classes. Два тела дают 1 520 уникальных байт, включая 268 байт вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-stream-variants-20261124/README.md).
