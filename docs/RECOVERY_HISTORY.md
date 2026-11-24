@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Восстановлен Forms.TApplication.CreateHandle. Процедура регистрирует класс окна, создаёт окно приложения и настраивает системное меню. Прирост составил 429 уникальных байт. [Доказательство](../decomp/experiments/stock-forms-application-window-class-20261124/README.md).
+
 24 ноября 2026. Проверены Classes.IsUniqueGlobalComponentName, TStrings.SetNameValueSeparator и TStringList.ExchangeItems. Две последние процедуры заменили слоты штатного DCU. Прирост составил 98 уникальных байт. [Доказательство](../decomp/experiments/stock-classes-names-and-string-items-20261124/README.md).
 
 24 ноября 2026. Из TntUnicode 2.3.0 установлен TTntApplication.ProcessMessage. Прирост составил 249 уникальных байт. [Доказательство](../decomp/experiments/stock-tnt-message-dispatch-20261124/README.md).

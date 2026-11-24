@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+В Forms структуру WindowClass можно определить по полному инициализатору TWndClass, двум relocation и имени TApplication. Историческую метку sub_0047B500 уточняет вызов после проверки IsLibrary в конструкторе приложения. [Проверка](../stock-forms-application-window-class-20261124/README.md).
+
 Для Classes.IsUniqueGlobalComponentName адрес callback подтверждают два соседних глобальных объекта. Принятые инициализатор Classes и ResetSyncEvent указывают на границы, а в MAP между ними ровно один указатель IsUniqueGlobalComponentNameProc. Для строковых методов с уже установленным DCU применяется штатная замена слотов. [Проверка](../stock-classes-names-and-string-items-20261124/README.md).
 
 Если единственная спорная привязка проверки класса ведёт к SysInit.PtrToNil, проверьте, явно ли тестовый проект удерживает класс. В TntProbe112 массив Refs удерживал TTntForm. Проект с одним TntApplication позволил компоновщику воспроизвести исходную ссылку на nil, которую независимо подтверждает принятый обработчик TNT. [Проверка](../stock-tnt-message-dispatch-20261124/README.md).
