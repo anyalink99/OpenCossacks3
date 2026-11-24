@@ -177,6 +177,10 @@ class FPU:
         """`add esp, -4|-8` then `fstp dword|qword ptr [esp]`: a Single/Double argument."""
         fst = self.__dict__.setdefault('fst', [])
         w = {'esp, -4': 'dword', 'esp, -8': 'qword', 'esp, -0xc': 'xword'}.get(ops)
+        if (w is not None and i < stop and ins[i][1:] == ('fstp', f'{w} ptr [esp]') and not fst and FRESULT and self.calls
+                and self.calls[-1].get('ret_e') is not None and (len(self.calls) - 1) in self.pending):
+            # the argument is the Single result the last call left in st(0)
+            r_ = self.calls[-1]['ret_e']; r_.single = True; self.consume(r_); fst.append(r_)
         if w is None or i >= stop or ins[i][1:] != ('fstp', f'{w} ptr [esp]') or not fst:
             return None
         v = fst.pop()
