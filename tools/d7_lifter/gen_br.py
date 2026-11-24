@@ -608,6 +608,19 @@ class Lifter(fpu.FPU):
                             self.consume(saved_regs[r]); out.append(('store_local', loc_, saved_regs[r])); merged[r] = loc_
                             continue
                     raise Fail('callee-saved changed in branch')
+                if BRMERGE and else_part and r2 is not None:
+                    # a register not live before the if but set in both arms: one local, stored in each arm
+                    for r in ('ebx', 'esi', 'edi'):
+                        if r in saved_regs or r1.get(r) is None or r2.get(r) is None or r1.get(r) is r2.get(r):
+                            continue
+                        a_, b_ = r1[r], r2[r]
+                        loc_ = a_ if a_.k == 'local' and not getattr(a_, 'loopvar', False) else b_ if b_.k == 'local' and not getattr(b_, 'loopvar', False) else None
+                        if loc_ is None:
+                            loc_ = E('local', f'L{len(self.locals)}'); self.locals.append(loc_)
+                        for side, val in ((stmt[2], a_), (stmt[3], b_)):
+                            if val is not loc_:
+                                self.consume(val); side.append(('store_local', loc_, val))
+                        merged[r] = loc_
                 out.append(stmt)
                 self.last_if = (stmt, r1, r2 if else_part else None)
                 regs = {r: v for r, v in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp')}
@@ -1031,6 +1044,7 @@ ESPPUSH = os.environ.get('ESPPUSH', '1') == '1'
 # a pushed immediate whose bits are not a plausible Single (denormal or tiny) is an integer argument
 PUSHINT = os.environ.get('PUSHINT', '1') == '1'
 VARSTR = os.environ.get('VARSTR', '1') == '1'
+BRMERGE = os.environ.get('BRMERGE', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
