@@ -24,6 +24,8 @@ def main(package):
         project=Path(tmp)
         (project/"project.json").write_bytes(encode(previous))
         paths=[Path(c["source"]) for c in previous["chunks"]]
+        report=json.loads((destination/"proof.json").read_bytes())
+        paths += [Path(pair[version]["source"]) for pair in report["chunks"] for version in ("old","new")]
         paths += [Path("tools/nasm.exe"),Path("opaque.bin")]
         for relative in set(paths):
             dest=project/relative;dest.parent.mkdir(parents=True,exist_ok=True)
