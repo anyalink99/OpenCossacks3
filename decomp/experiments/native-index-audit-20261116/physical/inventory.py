@@ -53,11 +53,30 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    extension = None
+    if any(row["source"].startswith("asm/class_reflection_") for row in manifest["chunks"]) and (
+            b"from zlib104_source_install import mixed_main" in read("decomp/decomp.py")):
+        path = "decomp/experiments/delphi-wave2-checkpoint-20261124/mixed_extension.py"
+        read(path)
+        spec = importlib.util.spec_from_file_location("_source_storage_zlib_transition", ROOT / path)
+        extension = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(extension)
+
+    for name, adapter in _storage_adapters(manifest, read):
+        if extension is not None and name in extension.AFFECTED:
+            def historic(reader, current, blob, original=adapter.owners):
+                return original(extension.historic_reader(reader), current, blob)
+            yield name, SimpleNamespace(owners=historic)
+        else:
+            yield name, adapter
+
+
+def _storage_adapters(manifest, read):
     class_reflection = 'composed-class-reflection-20261124'
     if any(r['source'].startswith('asm/class_reflection_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_reflection, read)
         prior = adapter.prior_manifest(read, manifest)
-        for name, original in storage_adapters(prior, read):
+        for name, original in _storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
                 return previous.owners(reader, prior, blob)
             yield name, SimpleNamespace(owners=inherited)
@@ -67,7 +86,7 @@ def storage_adapters(manifest, read):
     if any(r['source'].startswith('asm/inherited_slots_') for r in manifest['chunks']):
         adapter = load_storage_adapter(inherited_slots, read)
         prior = adapter.prior_manifest(read, manifest)
-        for name, original in storage_adapters(prior, read):
+        for name, original in _storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
                 return previous.owners(reader, prior, blob)
             yield name, SimpleNamespace(owners=inherited)
@@ -77,7 +96,7 @@ def storage_adapters(manifest, read):
     if any(r['source'].startswith('asm/rtti_fields_') for r in manifest['chunks']):
         adapter = load_storage_adapter(rtti, read)
         prior = adapter.prior_manifest(read, manifest)
-        for name, original in storage_adapters(prior, read):
+        for name, original in _storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
                 return previous.owners(reader, prior, blob)
             yield name, SimpleNamespace(owners=inherited)
@@ -87,7 +106,7 @@ def storage_adapters(manifest, read):
     if any(r['source'].startswith('asm/class_storage_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_storage, read)
         prior = adapter.prior_manifest(read, manifest)
-        for name, original in storage_adapters(prior, read):
+        for name, original in _storage_adapters(prior, read):
             def inherited(reader, current, blob, previous=original):
                 require(current["chunks"] == manifest["chunks"], "Different class storage manifest")
                 return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
@@ -98,7 +117,7 @@ def storage_adapters(manifest, read):
     if any(row.get('installed_ansi_literal_proof') == ansi_name for row in manifest['chunks']):
         ansi = load_storage_adapter(ansi_name, read)
         previous = ansi.prior_manifest(read, manifest)
-        for name, adapter in storage_adapters(previous, read):
+        for name, adapter in _storage_adapters(previous, read):
             def existing(reader, current, blob, original=adapter.owners):
                 return original(reader, ansi.prior_manifest(reader, current), blob)
             yield name, SimpleNamespace(owners=existing)
@@ -293,19 +312,10 @@ def main():
     owner_ids[lo:hi] = array('I', [len(owners)-1]) * 4
     origin[lo:hi], available[lo:hi] = bytes([5])*4, bytes([3])*4
 
-    extension = None
-    if any(layer.get("compiler_profile") == "bcc50-zlib104-omf-replay-v1" for layer in manifest["pascal_layers"]):
-        path = "decomp/experiments/delphi-wave2-checkpoint-20261124/mixed_extension.py"
-        read(path)
-        spec = importlib.util.spec_from_file_location("_source_storage_zlib_transition", ROOT / path)
-        extension = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(extension)
-
     source_storage = {}
     for experiment, adapter in storage_adapters(manifest, read):
         emitted = 0
-        reader = extension.historic_reader(read) if extension and experiment in extension.AFFECTED else read
-        for item in adapter.owners(reader, manifest, blob):
+        for item in adapter.owners(read, manifest, blob):
             lo, hi = offsets(item['va'], item['va'] + item['size'])
             require(lo == item['file_offset'] and not any(owner_ids[lo:hi])
                     and not any(origin[lo:hi]), 'Overlapping source-owned storage')
