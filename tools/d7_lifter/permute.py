@@ -106,6 +106,22 @@ def with_variants(g, cap):
         return []
     out = []
     simple = re.compile(r'[ \t]*[A-Za-z_][A-Za-z_0-9.\[\]()]* := .*;[ \t]*$|[ \t]*[A-Za-z_][A-Za-z_0-9.]*(\(.*\))?;[ \t]*$')
+    # with TX(Self) do: a cast of Self is an expression too (its own register); Self's fields keep
+    # their names inside the block
+    tv = re.match(r'(?:procedure|function) (TV[0-9A-F]{8})\.', lines[start])
+    i = start + 1
+    while tv and i < len(lines):
+        if simple.fullmatch(lines[i]) and SELF_FIELD.search(lines[i]):
+            j = i
+            while j < len(lines) and simple.fullmatch(lines[j]) and SELF_FIELD.search(lines[j]):
+                j += 1
+            if sum(len(SELF_FIELD.findall(l)) for l in lines[i:j]) >= 2:
+                new = lines[:i] + [f'with {tv[1]}(Self) do begin'] + lines[i:j] + ['end;'] + lines[j:]
+                u = f"{g['unit']}Z{len(out)}"
+                out.append(dict(g, unit=u, text=NL.join(new).replace(g['unit'], u), symbol=g['symbol'].replace(g['unit'], u)))
+            i = j
+        else:
+            i += 1
     for i in range(start, len(lines)):
         vs = set(WITH_VAR.findall(lines[i]))
         for v in vs:
@@ -179,6 +195,44 @@ def with_variants(g, cap):
     return out
 
 
+def param_variants(g, cap):
+    """A local renamed to a same-typed parameter that is not used after the local's first use: the
+    source assigned to the (value) parameter instead of declaring a local, so no register more."""
+    t = g['text']
+    m = VAR.search(t)
+    hm = re.search(r'\n(?:procedure|function) TV[0-9A-F]{8}\.sub_[0-9A-F]{8}\(([^)]*)\)', t)
+    if not m or not hm:
+        return []
+    params = []
+    for p in hm[1].split(';'):
+        p = p.strip()
+        if ':' in p and not p.startswith(('const ', 'var ')):
+            n_, ty = [x.strip() for x in p.split(':', 1)]
+            params.append((n_, ty))
+    decls = [d.strip() for d in m[1].split(';') if d.strip()]
+    body_at = m.end(); body = t[body_at:]
+    out = []
+    for d in decls:
+        ln, lt = [x.strip() for x in d.split(':', 1)]
+        lpos = [mm.start() for mm in re.finditer(WORD + re.escape(ln) + WEND, body)]
+        if not lpos:
+            continue
+        for pn, pt in params:
+            if pt != lt:
+                continue
+            ppos = [mm.start() for mm in re.finditer(WORD + re.escape(pn) + WEND, body)]
+            if ppos and max(ppos) > min(lpos):
+                continue  # the parameter is still read after the local starts
+            keep = [x for x in decls if x != d]
+            nb = re.sub(WORD + re.escape(ln) + WEND, pn, body)
+            nt = t[:m.start()] + ((NL + 'var ' + ' '.join(x + ';' for x in keep)) if keep else '') + NL + 'begin' + NL + nb
+            u = f"{g['unit']}R{len(out)}"
+            out.append(dict(g, unit=u, text=nt.replace(g['unit'], u), symbol=g['symbol'].replace(g['unit'], u)))
+            if len(out) >= cap:
+                return out
+    return out
+
+
 def _pure_locals(g):
     """(name, expression) of locals assigned exactly once from a pure expression (inline mode's test)."""
     m = VAR.search(g['text'])
@@ -200,7 +254,7 @@ def _pure_locals(g):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('lifts'); ap.add_argument('proved')
-    ap.add_argument('--max', type=int, default=24); ap.add_argument('--mode', default='order', choices=('order', 'inline', 'with'))
+    ap.add_argument('--max', type=int, default=24); ap.add_argument('--mode', default='order', choices=('order', 'inline', 'with', 'param'))
     a = ap.parse_args()
     work = Path(a.work); work.mkdir(parents=True, exist_ok=True)
     W = work / 'winners.json'; win = json.loads(W.read_text()) if W.exists() else {}
@@ -214,7 +268,7 @@ def main():
         for r in json.loads(Path(f).read_bytes())['results']:
             if not r['ok'] and r.get('diff'):
                 failed.add(r['key'])
-    gen = {'order': variants, 'inline': inline_variants, 'with': with_variants}[a.mode]
+    gen = {'order': variants, 'inline': inline_variants, 'with': with_variants, 'param': param_variants}[a.mode]
     items = [v for k in sorted(failed) if k in lifts and k not in win for v in gen(lifts[k], a.max)]
     print('routines', len({v['key'] for v in items}), 'variants', len(items), flush=True)
     if not items:
