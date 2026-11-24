@@ -92,9 +92,50 @@ def inline_variants(g, cap):
     return out
 
 
+WITH_VAR = re.compile(r'(?<![A-Za-z_0-9.])([AB]|S[0-9]+|L[0-9A-F]+|T[0-9]+)\.')
+SELF_FIELD = re.compile(r'(?<![A-Za-z_0-9.])(F[0-9A-F]+)(?![A-Za-z_0-9])')
+
+
+def with_variants(g, cap):
+    """`with V do begin ... end` around a run of consecutive statements reading V's members: the
+    compiler keeps the with-object in a register of its own (Assign: with TX(Source) do ...)."""
+    lines = g['text'].split(NL)
+    try:
+        start = max(i for i, l in enumerate(lines) if re.match(r'(procedure|function) TV[0-9A-F]{8}\.sub_', l))
+    except ValueError:
+        return []
+    out = []
+    simple = re.compile(r'[ \t]*[A-Za-z_][A-Za-z_0-9.\[\]()]* := .*;[ \t]*$|[ \t]*[A-Za-z_][A-Za-z_0-9.]*(\(.*\))?;[ \t]*$')
+    for i in range(start, len(lines)):
+        vs = set(WITH_VAR.findall(lines[i]))
+        for v in vs:
+            if i > start and v in set(WITH_VAR.findall(lines[i - 1])) and simple.fullmatch(lines[i - 1]):
+                continue  # the run starts earlier
+            j = i
+            while j < len(lines) and simple.fullmatch(lines[j]) and v in set(WITH_VAR.findall(lines[j])):
+                j += 1
+            run = lines[i:j]
+            if not run or sum(len(re.findall(r'(?<![A-Za-z_0-9.])' + v + r'\.', l)) for l in run) < 2:
+                continue
+            # the with-object is a typecast of V (with TX(Source) do): an expression the compiler
+            # evaluates into a register of its own, unlike V itself
+            mt = re.search(r'(?<![A-Za-z_0-9])' + v + r': (T[WVD][0-9A-F]{8}(?:_[0-9]+)?)', NL.join(lines))
+            if not mt:
+                continue
+            body = [SELF_FIELD.sub(lambda m: 'Self.' + m[1], l) for l in run]
+            body = [re.sub(r'(?<![A-Za-z_0-9.])' + v + r'\.', '', l) for l in body]
+            new = lines[:i] + [f'with {mt[1]}({v}) do begin'] + body + ['end;'] + lines[j:]
+            u = f"{g['unit']}W{len(out)}"
+            t = NL.join(new).replace(g['unit'], u)
+            out.append(dict(g, unit=u, text=t, symbol=g['symbol'].replace(g['unit'], u)))
+            if len(out) >= cap:
+                return out
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('work'); ap.add_argument('lifts'); ap.add_argument('proved')
-    ap.add_argument('--max', type=int, default=24); ap.add_argument('--mode', default='order', choices=('order', 'inline'))
+    ap.add_argument('--max', type=int, default=24); ap.add_argument('--mode', default='order', choices=('order', 'inline', 'with'))
     a = ap.parse_args()
     work = Path(a.work); work.mkdir(parents=True, exist_ok=True)
     W = work / 'winners.json'; win = json.loads(W.read_text()) if W.exists() else {}
@@ -108,7 +149,7 @@ def main():
         for r in json.loads(Path(f).read_bytes())['results']:
             if not r['ok'] and r.get('diff'):
                 failed.add(r['key'])
-    gen = variants if a.mode == 'order' else inline_variants
+    gen = {'order': variants, 'inline': inline_variants, 'with': with_variants}[a.mode]
     items = [v for k in sorted(failed) if k in lifts and k not in win for v in gen(lifts[k], a.max)]
     print('routines', len({v['key'] for v in items}), 'variants', len(items), flush=True)
     if not items:
