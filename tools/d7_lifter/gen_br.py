@@ -70,6 +70,8 @@ class Lifter(fpu.FPU):
         m = re.fullmatch(r'(dword|byte) ptr \[esp(?: \+ (0x[0-9a-f]+|\d+))?\]', op)
         if m and getattr(self, 'espslots', None) is not None:
             return self.espslot(N(m[2]) if m[2] else 0, 1 if m[1] == 'byte' else 4)
+        if op == 'esp' and ESPADDR and getattr(self, 'espslots', None) is not None:
+            return E('addr', self.espslot(0))  # mov r, esp: the address of the esp local at offset 0
         m = re.fullmatch(r'(?:dword|byte|word) ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', op)
         if m:
             base = regs.get(m[1])
@@ -1045,6 +1047,7 @@ ESPPUSH = os.environ.get('ESPPUSH', '1') == '1'
 PUSHINT = os.environ.get('PUSHINT', '1') == '1'
 VARSTR = os.environ.get('VARSTR', '1') == '1'
 BRMERGE = os.environ.get('BRMERGE', '1') == '1'
+ESPADDR = os.environ.get('ESPADDR', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 

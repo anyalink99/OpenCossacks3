@@ -143,6 +143,8 @@ class FPU:
         if mn == 'fstp':
             v = fst.pop()
             m = re.fullmatch(r'(dword|qword) ptr \[(.+)\]', ops)
+            if m and m[2] == 'esp' and getattr(self, 'espslots', None) is not None and not getattr(self, '_pushes', None):
+                m = re.fullmatch(r'(dword|qword) ptr \[(.+)\]', ops.replace('[esp]', '[esp + 0]'))  # esp local at offset 0
             if not m or m[2] == 'esp':
                 raise Fail('fstp target')
             dst = self.val(f'dword ptr [{m[2]}]', regs)
