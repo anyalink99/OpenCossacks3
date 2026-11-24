@@ -318,6 +318,23 @@ shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed rout
   Nested procedures (frame routines with a plain `ret` that read the parent frame through `[ebp+8]`,
   about 74) need their parent routine and are not lifted.
 
+**Rounds 51–54** (same day, 82 bodies, 7.7 KB):
+- Method pointers (`MPTR`): `mov eax, [obj + N + 4] ; call [obj + N]` calls an `of object` field;
+  `cmp word ptr [obj + N + 2], 0` is `Assigned(F<N>)` (round 51, 38 bodies).
+- Single arguments that are the previous call's x87 result; record copies with `movsd` between
+  fields (round 52); loops with ebp registers and without an index register (round 53).
+- Typed constants kept in the code section (`TCONST`, round 54): read as a typed constant with the
+  native value and bound by a checked rule (`tconst_bindings` in the prover and round 54's build:
+  same instruction, native address in a code section, equal bytes).
+- Also added, so far without proved bodies of their own: `case` statements compiled as linear
+  `test/dec/sub + je` chains (`CASE`), by-value record parameters whose frame copy is the parameter
+  (`VALREC`; the copy now compiles exactly, the bodies differ elsewhere), Boolean field results,
+  casts between view types (`VIEWCAST`), path objectness for arguments.
+- Next: dynamic arrays (`SetLength` in 82 remaining routines, `@DynArrayClear` 60, `High` 46) need the
+  runtime operations and a checked binding of the type-info cells of game types (tkDynArray 288 uses,
+  tkRecord 44, tkVariant 23) by matching RTTI records; code after a try/finally that the index entry
+  leaves out (about 41 routines) needs an ownership decision first.
+
 **What remains.** Of 6,129 pool routines left after round 44, 4,804 (1.22 MB) are lifted by no
 lifter, 210 lift but do not compile and 1,115 compile and differ. The largest mismatch classes are
 register choice (228) and one saved register more in the native (225), where the source kept a
