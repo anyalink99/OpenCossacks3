@@ -1068,6 +1068,12 @@ def introduce_temps(body, calls, pending, kinds=('field', 'ret', 'glob')):
                 walk(ch)
     walk(body)
     multi = [objs[i] for i, c in counts.items() if c > 1]
+    sel_ = os.environ.get('TEMPSEL')
+    if sel_ is not None:
+        # one value at a time (in order of first use): the source kept only some of them in locals
+        if int(sel_) >= len(multi):
+            return body, 0
+        multi = [multi[int(sel_)]]
     n = 0
     for e in multi:
         loc = E('local', f'T{n}'); n += 1
