@@ -419,7 +419,8 @@ class Lifter(fpu.FPU):
             dflt = N(t(j).split()[1]); after = j + 1
         else:
             dflt = ins[j][0]; after = j
-        starts = sorted({a for _, a in arms} | {dflt})
+        exit_dflt = dflt == getattr(self, 'exit_addr', None) or dflt in getattr(self, 'exit_addrs', ()) or dflt >= self.end - 1
+        starts = sorted({a for _, a in arms} | (set() if exit_dflt else {dflt}))
         try:
             idx = {a: self.idx_of(a) for a in starts}
         except Fail:
@@ -450,7 +451,8 @@ class Lifter(fpu.FPU):
             labels = [c for c, x in arms if x == a]
             bodies.append((labels, idx[a], e))
         width = 1 if reg in LOW else 4
-        return v, [b for b in bodies if b[0]], next(((s_, e_) for l_, s_, e_ in bodies if not l_ and s_ != jidx), None), jidx, width
+        els = 'exit' if exit_dflt else next(((s_, e_) for l_, s_, e_ in bodies if not l_ and s_ != jidx), None)
+        return v, [b for b in bodies if b[0]], els, jidx, width
 
     def idx_of(self, addr):
         for n, (a, _, _) in enumerate(self.ins):
@@ -581,13 +583,13 @@ class Lifter(fpu.FPU):
                 outer_ends = getattr(self, '_ends', frozenset())
                 self._ends = frozenset([ins[jidx][0]]) if jidx < len(ins) else frozenset()
                 arms_out = []
-                for labels, s_, e_ in arms + ([((), els[0], els[1])] if els else []):
+                for labels, s_, e_ in arms + ([((), els[0], els[1])] if els and els != 'exit' else []):
                     st_, r_ = self.block(s_, e_, dict(regs), set())
                     if any(r_.get(r) is not saved_regs[r] for r in saved_regs):
                         raise Fail('callee-saved changed in case')
                     arms_out.append((labels, st_))
                 self._ends = outer_ends
-                els_out = arms_out.pop()[1] if els else None
+                els_out = [('exit',)] if els == 'exit' else arms_out.pop()[1] if els else None
                 out.append(('case', v, arms_out, els_out))
                 regs = {r: v_ for r, v_ in regs.items() if r in ('ebx', 'esi', 'edi', 'ebp')}
                 loaded = set()
