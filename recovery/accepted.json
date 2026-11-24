@@ -598,6 +598,7 @@
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json": "decomp/experiments/stock-d7-paired-abi-20261124/verify.py",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json": "decomp/experiments/stock-d7-writer-object-prop-20261124/verify.py",
+    "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json": "decomp/experiments/stock-rtl-variant-bindings-20261124/verify.py",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json": "decomp/experiments/stock-vcl-address-witnesses-20261124/verify.py",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json": "decomp/experiments/stock-vcl-hide-rectangle-20261124/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
@@ -1502,6 +1503,7 @@
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json",
+    "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
@@ -6774,6 +6776,25 @@
     {
       "indexed_ranges": [
         [
+          4270048,
+          4270063
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1064"
+      ],
+      "ranges": [
+        [
+          4270048,
+          4270063
+        ]
+      ],
+      "va": 4270048
+    },
+    {
+      "indexed_ranges": [
+        [
           4270148,
           4270262
         ]
@@ -8861,6 +8882,29 @@
     {
       "indexed_ranges": [
         [
+          4313320,
+          4313437
+        ],
+        [
+          4313444,
+          4313452
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1062"
+      ],
+      "ranges": [
+        [
+          4313320,
+          4313452
+        ]
+      ],
+      "va": 4313320
+    },
+    {
+      "indexed_ranges": [
+        [
           4314792,
           4314933
         ]
@@ -8895,6 +8939,29 @@
         ]
       ],
       "va": 4314976
+    },
+    {
+      "indexed_ranges": [
+        [
+          4315076,
+          4315231
+        ],
+        [
+          4315238,
+          4315260
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1062"
+      ],
+      "ranges": [
+        [
+          4315076,
+          4315275
+        ]
+      ],
+      "va": 4315076
     },
     {
       "indexed_ranges": [
@@ -9897,6 +9964,25 @@
     {
       "indexed_ranges": [
         [
+          4326232,
+          4326236
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1063"
+      ],
+      "ranges": [
+        [
+          4326232,
+          4326236
+        ]
+      ],
+      "va": 4326232
+    },
+    {
+      "indexed_ranges": [
+        [
           4326264,
           4326377
         ]
@@ -9988,6 +10074,44 @@
         ]
       ],
       "va": 4326536
+    },
+    {
+      "indexed_ranges": [
+        [
+          4326604,
+          4326612
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1062"
+      ],
+      "ranges": [
+        [
+          4326604,
+          4326612
+        ]
+      ],
+      "va": 4326604
+    },
+    {
+      "indexed_ranges": [
+        [
+          4326612,
+          4326650
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1062"
+      ],
+      "ranges": [
+        [
+          4326612,
+          4326650
+        ]
+      ],
+      "va": 4326612
     },
     {
       "indexed_ranges": [
@@ -337973,11 +338097,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.01866439258816,
-    "full_proved_bytes": 1788672,
-    "indexed_bytes": 1529161,
-    "outside_index_bytes": 259511,
-    "unique_bodies": 18340,
-    "unique_indexed_bodies": 15698
+    "byte_percentage": 51.030908917417186,
+    "full_proved_bytes": 1789068,
+    "indexed_bytes": 1529528,
+    "outside_index_bytes": 259540,
+    "unique_bodies": 18346,
+    "unique_indexed_bodies": 15704
   }
 }

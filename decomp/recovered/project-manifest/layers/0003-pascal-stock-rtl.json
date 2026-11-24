@@ -7174,38 +7174,6 @@
       "va": 4249740
     },
     {
-      "baseline_sha256": "606808abacd67cc8083090e3c7fd22e34ab9e6d2e8f5850d5c46cd0b159d84d3",
-      "file_offset": 72672,
-      "instructions": 7,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "606808abacd67cc8083090e3c7fd22e34ab9e6d2e8f5850d5c46cd0b159d84d3",
-        "compiled_va": 4240668,
-        "instruction_sizes": [
-          2,
-          2,
-          3,
-          2,
-          2,
-          3,
-          1
-        ],
-        "native_sha256": "606808abacd67cc8083090e3c7fd22e34ab9e6d2e8f5850d5c46cd0b159d84d3",
-        "native_va": 4270048,
-        "patches": [],
-        "schema": 1,
-        "size": 15
-      },
-      "map_symbol": "SysUtils.TThreadLocalCounter.Delete",
-      "name": "SysUtils.TThreadLocalCounter.Delete",
-      "origin": "stock_dcu",
-      "size": 15,
-      "unit": "SysUtils",
-      "va": 4270048
-    },
-    {
       "baseline_sha256": "fbf403a0b6f5620bb69cb49140fe92253b0b8a0b73d28448fc53bf8c62f4dc60",
       "file_offset": 131992,
       "instructions": 35,
@@ -7389,33 +7357,6 @@
       "size": 10,
       "unit": "Variants",
       "va": 4327300
-    },
-    {
-      "baseline_sha256": "357e0d832513e2a5f4ebf9ea32ad4a0f462cb8586e9b30aba6f3f2785344762d",
-      "file_offset": 128856,
-      "instructions": 2,
-      "link_proof": {
-        "compiled_finally_handlers": [
-          4207716
-        ],
-        "compiled_sha256": "357e0d832513e2a5f4ebf9ea32ad4a0f462cb8586e9b30aba6f3f2785344762d",
-        "compiled_va": 4269108,
-        "instruction_sizes": [
-          3,
-          1
-        ],
-        "native_sha256": "357e0d832513e2a5f4ebf9ea32ad4a0f462cb8586e9b30aba6f3f2785344762d",
-        "native_va": 4326232,
-        "patches": [],
-        "schema": 1,
-        "size": 4
-      },
-      "map_symbol": "Variants.VarType",
-      "name": "Variants.VarType",
-      "origin": "stock_dcu",
-      "size": 4,
-      "unit": "Variants",
-      "va": 4326232
     }
   ],
   "libraries": {
