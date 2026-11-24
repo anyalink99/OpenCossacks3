@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+Forms.cUseAlpha и cUseColorKey образуют единственную выровненную пару таблиц (0, 2), (0, 1) в записываемых секциях оригинала без внутренних релокаций. Имена в MAP закрепляют порядок. Пять динамических указателей IMM32 подтверждаются разными операндами одного принятого Controls.InitIMM32. [Проверка](../stock-forms-controls-window-attributes-20261124/README.md).
+
 Финализатор Classes передаёт адрес SyncList в FreeAndNil через операнд +116. У WakeMainThread три релокации со смещениями 0, 2 и 4 относятся к одной записи TNotifyEvent. Два слова события привязывает принятый HookSynchronizeWakeup. Для дублированных импортов Win32 точную точку входа выбирает операнд ранее принятого вызова с тем же именем PE. [Проверка](../stock-classes-thread-dispatch-20261124/README.md).
 
 В fast-rtl-123 инициализатор Classes подтверждает GlobalNameSpace по операнду +63, RemoveGlobalFixup подтверждает GlobalFixupList по +9, а IsDefaultOrdProp выбирает перегрузку GetOrdProp по +17. Семантика каждой привязки переносится после повторного сопоставления формы и полного побайтового replay тела-донора. [Проверка](../stock-classes-component-fixups-20261124/README.md).

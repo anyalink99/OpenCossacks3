@@ -606,6 +606,7 @@
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json": "decomp/experiments/stock-d7-paired-abi-20261124/verify.py",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json": "decomp/experiments/stock-d7-writer-object-prop-20261124/verify.py",
+    "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json": "decomp/experiments/stock-forms-controls-window-attributes-20261124/verify.py",
     "decomp/experiments/stock-menus-clear-20261124/proof.json": "decomp/experiments/stock-menus-clear-20261124/verify.py",
     "decomp/experiments/stock-menus-error-20261124/proof.json": "decomp/experiments/stock-menus-error-20261124/verify.py",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json": "decomp/experiments/stock-rtl-variant-bindings-20261124/verify.py",
@@ -1523,6 +1524,7 @@
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json",
+    "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json",
     "decomp/experiments/stock-menus-clear-20261124/proof.json",
     "decomp/experiments/stock-menus-error-20261124/proof.json",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
@@ -55203,6 +55205,25 @@
       "va": 4692312
     },
     {
+      "indexed_ranges": [
+        [
+          4692328,
+          4692543
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json",
+        "recovered/project.json:set1083"
+      ],
+      "ranges": [
+        [
+          4692328,
+          4692543
+        ]
+      ],
+      "va": 4692328
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-published-accessors-20261119/proof.json",
@@ -72850,6 +72871,25 @@
         ]
       ],
       "va": 4812100
+    },
+    {
+      "indexed_ranges": [
+        [
+          4812744,
+          4812961
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json",
+        "recovered/project.json:set1083"
+      ],
+      "ranges": [
+        [
+          4812744,
+          4812961
+        ]
+      ],
+      "va": 4812744
     },
     {
       "indexed_ranges": [
@@ -338640,11 +338680,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.24670615609334,
-    "full_proved_bytes": 1796964,
-    "indexed_bytes": 1535996,
+    "byte_percentage": 51.26111932973404,
+    "full_proved_bytes": 1797396,
+    "indexed_bytes": 1536428,
     "outside_index_bytes": 260968,
-    "unique_bodies": 18370,
-    "unique_indexed_bodies": 15727
+    "unique_bodies": 18372,
+    "unique_indexed_bodies": 15729
   }
 }

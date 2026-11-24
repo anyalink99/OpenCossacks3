@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Из stock-исходников Forms и Controls установлены TCustomForm.SetLayeredAttribs и SetImeMode. Прирост составил 432 уникальных байта. [Доказательство](../decomp/experiments/stock-forms-controls-window-attributes-20261124/README.md).
+
 24 ноября 2026. Из Classes.pas установлены CheckSynchronize и перегрузка TThread.Synchronize для PSynchronizeRecord. Восстановлены очередь вызовов и ожидание их выполнения главным потоком. Уникальный прирост составил 734 байта, из них 175 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-thread-dispatch-20261124/README.md).
 
 24 ноября 2026. Подключены InitInheritedComponent и GlobalFixupReferences из Classes.pas. Восстановлена инициализация наследуемого компонента и обработка ссылок между компонентами. Прирост составил 611 уникальных байт, из них 179 вне исторического индекса. [Доказательство](../decomp/experiments/stock-classes-component-fixups-20261124/README.md).
