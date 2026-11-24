@@ -1,0 +1,113 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 20,
+  "functions": [
+    {
+      "code": "538bd88bc3ff1550d841008bc3e82e0000005bc3",
+      "compiled_finally_handlers": [],
+      "compiled_sha256": "be11e76f9c9dabe531f485e90955a9082f3414338d93aa9c60d891c1d2c556c8",
+      "compiled_va": 4297876,
+      "graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 20
+      },
+      "indexed_bytes": 20,
+      "instruction_sizes": [
+        1,
+        2,
+        2,
+        6,
+        2,
+        5,
+        1,
+        1
+      ],
+      "native": "538bd88bc3ff15d4fc8f008bc3e82e0000005bc3",
+      "native_chunks": [
+        {
+          "end": 4324680,
+          "start": 4324660
+        }
+      ],
+      "native_graph": {
+        "constructor_pops": [],
+        "frames": [],
+        "profile": "d7-frames-bounds-v1",
+        "size": 20
+      },
+      "native_sha256": "bbc17ef4cd11661747c6d6b052beacec4dd368197ef72a07c1d7675f8576277e",
+      "native_va": 4324660,
+      "outside_index_bytes": 0,
+      "ownership": {
+        "abi": "The caller passes Dest by reference in EAX. EBX preserves it across ChangeAnyProc; _VarNeg receives the same address.",
+        "compiled_dispatcher": 4297940,
+        "compiled_initializer": 4305732,
+        "dispatcher": 4324724,
+        "incoming_call_operand": 330,
+        "native_initializer": 4328060,
+        "storage": [
+          4315216,
+          9436372
+        ]
+      },
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 4315216,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "d4fc8f00",
+          "native_target": 9436372,
+          "offset": 7,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4297940,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "2e000000",
+          "native_target": 4324724,
+          "offset": 14,
+          "relative": true,
+          "width": 4
+        }
+      ],
+      "schema": 1,
+      "size": 20,
+      "source": {
+        "declaration": "procedure NegateAny(var Dest: TVarData);",
+        "end_line": 3756,
+        "file": "C3StockVariants.pas",
+        "first_line": 3750,
+        "map_lines": [
+          3751,
+          3752,
+          3753,
+          3754
+        ],
+        "parent": null,
+        "path": "pascal-variant-source-probe-20261121/C3StockVariants.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "C3StockVariants.NegateAny",
+      "va": 4324660
+    }
+  ],
+  "indexed_bytes": 20,
+  "module": "variants-negate-any-20261124",
+  "outside_index_bytes": 0,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false
+}

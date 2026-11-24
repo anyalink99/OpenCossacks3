@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Восстановлен обработчик Variants.NegateAny. Он преобразует пользовательское значение через ChangeAnyProc и передаёт результат в диспетчер отрицания. Прирост составил 20 уникальных байт. [Доказательство](../decomp/experiments/variants-negate-any-20261124/README.md).
+
 24 ноября 2026. Из объявлений Pascal восстановлены таблицы загрузки ресурсов ExtCtrls (380 байт), Menus (148) и Indy IdComponent (76). Обычная сборка восстановила 604 из 604 подменённых байт в трёх блоках. [Доказательство](../decomp/experiments/delphi-library-resource-table-storage-20261124/README.md).
 
 24 ноября 2026. Восстановлен финализатор Indy IdComponent, освобождающий девять управляемых строк массива IdStati. Прирост составил 69 уникальных байт. [Доказательство](../decomp/experiments/indy-status-array-finalization-20261124/README.md).

@@ -750,6 +750,7 @@
     "decomp/experiments/variants-custom-type-20261121/proof.json": "decomp/experiments/variants-custom-type-20261121/verify.py",
     "decomp/experiments/variants-dcu-slots-20261122/proof.json": "decomp/experiments/variants-dcu-slots-20261122/verify.py",
     "decomp/experiments/variants-error-paths-20261121/proof.json": "decomp/experiments/variants-error-paths-20261121/verify.py",
+    "decomp/experiments/variants-negate-any-20261124/proof.json": "decomp/experiments/variants-negate-any-20261124/verify.py",
     "decomp/experiments/variants-pascal-remainder-20261122/proof.json": "decomp/experiments/variants-pascal-remainder-20261122/verify.py",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json": "decomp/experiments/variants-stock-string-conversions-20261120/verify.py",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json": "decomp/experiments/variants-typed-conversion-paths-20261120/verify.py",
@@ -1681,6 +1682,7 @@
     "decomp/experiments/variants-custom-type-20261121/proof.json",
     "decomp/experiments/variants-dcu-slots-20261122/proof.json",
     "decomp/experiments/variants-error-paths-20261121/proof.json",
+    "decomp/experiments/variants-negate-any-20261124/proof.json",
     "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json",
@@ -10135,6 +10137,25 @@
         ]
       ],
       "va": 4324616
+    },
+    {
+      "indexed_ranges": [
+        [
+          4324660,
+          4324680
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-negate-any-20261124/proof.json",
+        "recovered/project.json:set1096"
+      ],
+      "ranges": [
+        [
+          4324660,
+          4324680
+        ]
+      ],
+      "va": 4324660
     },
     {
       "indexed_ranges": [
@@ -339091,11 +339112,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.41319165717466,
-    "full_proved_bytes": 1802433,
-    "indexed_bytes": 1540986,
+    "byte_percentage": 51.4138589337321,
+    "full_proved_bytes": 1802453,
+    "indexed_bytes": 1541006,
     "outside_index_bytes": 261447,
-    "unique_bodies": 18390,
-    "unique_indexed_bodies": 15746
+    "unique_bodies": 18391,
+    "unique_indexed_bodies": 15747
   }
 }
