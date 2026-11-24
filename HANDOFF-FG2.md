@@ -119,6 +119,11 @@ Checks on this tree: all 47 new verifiers (46 from the ledger plus `niotid-chunk
 bytes); `preflight` passes (54 layers, 83 bodies, 20,099 preserved); inventory passes with
 3,130,486 / 5,768,048 bytes (54.273%).
 
-Not verified here: the mixed build. Borland C++ 5.0 is not on this machine (`Set COSSACKS_BC50_ROOT`).
+Mixed build (`C3_NASM` set) passes with whole-file byte exactness: SHA-256 1a88936e…, 5,768,048
+bytes, 305 chunks, the same hash as `decomp/game/cossacks.exe`. The build-rewritten tracked
+artifacts were restored afterwards. Compilers: Borland C++ 5.0 from the pinned
+`earthsiege2/borland-cpp-ide` archive (archive SHA-256 matches; extracted with `extract_tools`
+into `.local/tools/bc50`), and BCC32 5.6 from `bcb_6_ent_en_disk1.iso` (Embarcadero; ISO SHA-256
+93a7052c…, `bcc32.exe` b6132ef6… matches the pin) under `.local/tools/bcb6/…/CBuilder6/{Bin,Include}`.
 Environment note: with a long worktree path, DCC32 crashes (0xC0000005, no output) on the Dialogs
 carrier because of its search paths. This tree was moved to `C:\ni24`.
