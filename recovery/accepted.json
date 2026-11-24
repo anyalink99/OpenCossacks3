@@ -600,6 +600,7 @@
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json": "decomp/experiments/stock-classes-component-properties-20261124/verify.py",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
     "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json": "decomp/experiments/stock-classes-names-and-string-items-20261124/verify.py",
+    "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/proof.json": "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/verify.py",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json": "decomp/experiments/stock-classes-reader-property-value-20261124/verify.py",
     "decomp/experiments/stock-classes-stream-variants-20261124/proof.json": "decomp/experiments/stock-classes-stream-variants-20261124/verify.py",
     "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json": "decomp/experiments/stock-classes-thread-dispatch-20261124/verify.py",
@@ -1524,6 +1525,7 @@
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
     "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+    "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/proof.json",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
     "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
     "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json",
@@ -15931,6 +15933,29 @@
         ]
       ],
       "va": 4361828
+    },
+    {
+      "indexed_ranges": [
+        [
+          4362000,
+          4362119
+        ],
+        [
+          4362126,
+          4362132
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/proof.json",
+        "recovered/project.json:set1090"
+      ],
+      "ranges": [
+        [
+          4362000,
+          4362132
+        ]
+      ],
+      "va": 4362000
     },
     {
       "indexed_ranges": [
@@ -338956,11 +338981,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.370986414916565,
-    "full_proved_bytes": 1801024,
-    "indexed_bytes": 1539721,
-    "outside_index_bytes": 261303,
-    "unique_bodies": 18384,
-    "unique_indexed_bodies": 15741
+    "byte_percentage": 51.375156893400565,
+    "full_proved_bytes": 1801156,
+    "indexed_bytes": 1539846,
+    "outside_index_bytes": 261310,
+    "unique_bodies": 18385,
+    "unique_indexed_bodies": 15742
   }
 }

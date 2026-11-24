@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+Имена TPersistent.Destroy и TMemoryStream.Destroy в старом отчёте terra-classes-20261116 переставлены. Установите истинного владельца по имени, размеру и слоту Destroy обеих VMT, затем проверьте, куда ведёт вызов с Self. Исправление привязок двух ранее учтённых деструкторов остаётся открытым и не меняет прирост RemoveFixups. [Проверка](../stock-classes-persistent-remove-fixups-20261124/README.md).
+
 В Forms структуру WindowClass можно определить по полному инициализатору TWndClass, двум relocation и имени TApplication. Историческую метку sub_0047B500 уточняет вызов после проверки IsLibrary в конструкторе приложения. [Проверка](../stock-forms-application-window-class-20261124/README.md).
 
 Для Classes.IsUniqueGlobalComponentName адрес callback подтверждают два соседних глобальных объекта. Принятые инициализатор Classes и ResetSyncEvent указывают на границы, а в MAP между ними ровно один указатель IsUniqueGlobalComponentNameProc. Для строковых методов с уже установленным DCU применяется штатная замена слотов. [Проверка](../stock-classes-names-and-string-items-20261124/README.md).
