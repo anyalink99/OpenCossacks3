@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Установлена штатная процедура `Menus.Error` (+28 байт). [Доказательство](../decomp/experiments/stock-menus-error-20261124/README.md).
+
 24 ноября 2026. Установлены шесть штатных тел Delphi 7 Variants и SysUtils (+396 байт). [Доказательство](../decomp/experiments/stock-rtl-variant-bindings-20261124/README.md).
 
 24 ноября 2026. Установлена штатная вложенная процедура `Classes.WriteObjectProp` (+511 байт). [Доказательство](../decomp/experiments/stock-d7-writer-object-prop-20261124/README.md).
