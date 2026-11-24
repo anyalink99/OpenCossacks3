@@ -595,6 +595,7 @@
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json": "decomp/experiments/state-machine-neighbor-api-20261116/verify.py",
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
+    "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json": "decomp/experiments/stock-vcl-hide-rectangle-20261124/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
@@ -1494,6 +1495,7 @@
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/static-list-notifications-20261118/proof.json",
+    "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
@@ -64112,6 +64114,25 @@
         ]
       ],
       "va": 4767768
+    },
+    {
+      "indexed_ranges": [
+        [
+          4767836,
+          4767844
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
+        "recovered/project.json:set1054"
+      ],
+      "ranges": [
+        [
+          4767836,
+          4767844
+        ]
+      ],
+      "va": 4767836
     },
     {
       "indexed_ranges": [],
@@ -337669,11 +337690,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 50.94059303536766,
-    "full_proved_bytes": 1786017,
-    "indexed_bytes": 1526821,
+    "byte_percentage": 50.94085994599064,
+    "full_proved_bytes": 1786025,
+    "indexed_bytes": 1526829,
     "outside_index_bytes": 259196,
-    "unique_bodies": 18326,
-    "unique_indexed_bodies": 15684
+    "unique_bodies": 18327,
+    "unique_indexed_bodies": 15685
   }
 }

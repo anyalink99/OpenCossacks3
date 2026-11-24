@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Установлено тело `Controls.TControl.Hide` из Delphi 7 (+8 байт). [Доказательство](../decomp/experiments/stock-vcl-hide-rectangle-20261124/README.md).
+
 23 ноября 2026. Ещё 907 процедур игрового кода по шаблонам (60 029 байт) из расширенного лифтера `tools/d7_lifter`, включая `try/except`, процедуры из нескольких фрагментов и процедуры вне фиксированного индекса; всего 42,964%. [Лифтер](../tools/d7_lifter/README.md) · [раунд 36](../decomp/experiments/game-template-bodies-36-20261123/README.md)
 
 23 ноября 2026. C-ядро JPEG 6b собирается Borland C++ 5.6 из исходников IJG (72 740 байт) и ещё 2 117 процедур игрового кода по шаблонам (79 708 байт); всего 41,923%. [JPEG](../decomp/experiments/c-jpeg6b-core-20261123/README.md) · [шаблоны](../decomp/experiments/game-template-bodies-29-20261123/README.md)
