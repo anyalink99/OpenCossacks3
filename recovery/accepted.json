@@ -598,6 +598,7 @@
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json": "decomp/experiments/stock-d7-paired-abi-20261124/verify.py",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json": "decomp/experiments/stock-d7-writer-object-prop-20261124/verify.py",
+    "decomp/experiments/stock-menus-clear-20261124/proof.json": "decomp/experiments/stock-menus-clear-20261124/verify.py",
     "decomp/experiments/stock-menus-error-20261124/proof.json": "decomp/experiments/stock-menus-error-20261124/verify.py",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json": "decomp/experiments/stock-rtl-variant-bindings-20261124/verify.py",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json": "decomp/experiments/stock-vcl-address-witnesses-20261124/verify.py",
@@ -1504,6 +1505,7 @@
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
     "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json",
+    "decomp/experiments/stock-menus-clear-20261124/proof.json",
     "decomp/experiments/stock-menus-error-20261124/proof.json",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
     "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
@@ -60043,6 +60045,20 @@
         ]
       ],
       "va": 4734360
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/stock-menus-clear-20261124/proof.json",
+        "recovered/project.json:set1066"
+      ],
+      "ranges": [
+        [
+          4734380,
+          4734422
+        ]
+      ],
+      "va": 4734380
     },
     {
       "indexed_ranges": [
@@ -338119,10 +338135,10 @@
   "schema": 1,
   "source": {
     "byte_percentage": 51.031843104597606,
-    "full_proved_bytes": 1789096,
+    "full_proved_bytes": 1789138,
     "indexed_bytes": 1529556,
-    "outside_index_bytes": 259540,
-    "unique_bodies": 18347,
+    "outside_index_bytes": 259582,
+    "unique_bodies": 18348,
     "unique_indexed_bodies": 15705
   }
 }
