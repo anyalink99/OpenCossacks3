@@ -65,6 +65,7 @@ def storage_adapters(manifest, read):
                                ('_script_decls.asm', 'script-declaration-storage-20261121'),
                                ('_pascal_strings.asm', 'pascal-constant-storage-20261121'),
                                ('asm/owned_opaque_audit_', 'opaque-source-audit-20261122'),
+                               ('asm/composed_relocation_records.asm', 'composed-relocations-20261124'),
                                ('asm/vmt_relocation_records.asm', 'vmt-relocation-records-20261124'),
                                ('asm/resource_fields_', 'resource-section-20261122'),
                                ('asm/initialized_data_', 'data-section-20261122'),
