@@ -293,10 +293,19 @@ def main():
     owner_ids[lo:hi] = array('I', [len(owners)-1]) * 4
     origin[lo:hi], available[lo:hi] = bytes([5])*4, bytes([3])*4
 
+    extension = None
+    if any(layer.get("compiler_profile") == "bcc50-zlib104-omf-replay-v1" for layer in manifest["pascal_layers"]):
+        path = "decomp/experiments/delphi-wave2-checkpoint-20261124/mixed_extension.py"
+        read(path)
+        spec = importlib.util.spec_from_file_location("_source_storage_zlib_transition", ROOT / path)
+        extension = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(extension)
+
     source_storage = {}
     for experiment, adapter in storage_adapters(manifest, read):
         emitted = 0
-        for item in adapter.owners(read, manifest, blob):
+        reader = extension.historic_reader(read) if extension and experiment in extension.AFFECTED else read
+        for item in adapter.owners(reader, manifest, blob):
             lo, hi = offsets(item['va'], item['va'] + item['size'])
             require(lo == item['file_offset'] and not any(owner_ids[lo:hi])
                     and not any(origin[lo:hi]), 'Overlapping source-owned storage')
