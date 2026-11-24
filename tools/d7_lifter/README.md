@@ -255,6 +255,57 @@ lifter does not yet produce (`with`, `Include`, repeated expressions instead of 
 - On the 7,122 routines of the main, deferred and VMT pools these took compiling lifts from 1,191 to
   1,302 (branch), 308 to 349 (`try`) and 273 to 298 (frame), with no unit newly failing.
 
+## Compiler-generated families, the mismatch tools and variant searches (rounds 39–45)
+
+Rounds 39–45 (2026-11-24) credited 991 bodies, 63.3 KB. Most came from compiler-generated families
+found by grouping what failed, not from general lifter work:
+
+| Round | Bodies | Bytes | What |
+| --- | ---: | ---: | --- |
+| 39 | 172 | 14,219 | typing by object path; named out-of-index entries (`pool_ext.py`) |
+| 40 | 361 | 20,184 | destructors (`gen_dtor.py`) |
+| 41 | 225 | 12,421 | unit finalizations (`gen_fin.py`), TypeInfo(AnsiString) cell binding |
+| 42 | 95 | 5,285 | unit sections with user code (`gen_init.py`), class-method calls, edx passed through |
+| 43 | 37 | 2,106 | arrays, branch locals, declaration order |
+| 44 | 72 | 5,086 | locals the original did not have (`permute.py --mode inline`) |
+| 45 | 29 | 3,493 | Result in the frame (`TRYRES`), record copies, constructors |
+
+**Tools.**
+- `probe.py` caches each unit's result under an explicit prover version (`probe-cache-v2`; bump it
+  when what the prover accepts changes) and records the first difference and both prologues of every
+  unit that compiles and does not prove. It parses the MAP once per batch: a pass over ~1,100 units
+  took over an hour before and about a minute after.
+- `mismatch.py` groups those records: frame layout (ebp frame, reserved bytes, saved registers),
+  register choice, or the first differing instruction pair.
+- `permute.py` searches source shapes of locals for the units that compile and differ:
+  `--mode order` (declaration order, which Delphi 7 uses to assign callee-saved registers) and
+  `--mode inline` (a local assigned once from a pure expression read again instead). Measured on the
+  same mismatches: order fixed 17 of 316 routines, inline 71 of 284.
+
+**Families.**
+- Destructors: `@BeforeDestruction`, body, the parent's `Destroy` with `and dl, 0FCh`, then
+  `@ClassDestroy` when the flag is set; 361 of 366 proved.
+- Unit finalizations: `inc [InitCount]` in an implicit try/finally, then AnsiString globals cleared
+  in reverse declaration order (`@LStrClr`, or `@FinalizeArray` with TypeInfo(AnsiString) for arrays).
+  Unit initializations: `sub [InitCount], 1 ; jae @done ; <body>`.
+- Functions with an implicit try/finally keep `Result` in a frame slot loaded into eax after the
+  finally: the slot is `Result`, not a local (`TRYRES`).
+
+**Tried and dropped** (measured, no or little yield): per-value temporaries (`TEMPSEL`, 0 of ~550),
+`{$O-}` on all 1,201 mismatches (0; the ~10 frame-spilling routines are parents of nested procedures),
+constructors whose allocation flag lives in `[ebp - 1]` (1 of 45: the native spills the flag where the
+compile keeps it in a register), record copies by default (an `Assign` copying fields one by one
+compiles to the same instruction pairs; kept as the variant `RECCOPY=1`), `with Self`/`with F`/`Exit`
+shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed routines have one).
+
+**What remains.** Of 6,129 pool routines left after round 44, 4,804 (1.22 MB) are lifted by no
+lifter, 210 lift but do not compile and 1,115 compile and differ. The largest mismatch classes are
+register choice (228) and one saved register more in the native (225), where the source kept a
+value the lift does not see in a local; for frame routines, locals the native keeps in memory
+(address taken later, or not register-allocatable). The rejections are a long tail of instruction
+forms (`movzx`, `test mem, imm`, `cdq`/`idiv`, `rep movsd`) and stack-argument shapes. Literal
+records used only by owned code (~13 KB) need the shared `operand_storage_fields` route extended.
+
 ## Known gaps, largest first
 
 - **Field typing.** Most remaining compile errors are incompatible types between a field's uses
