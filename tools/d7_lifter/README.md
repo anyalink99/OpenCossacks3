@@ -386,7 +386,7 @@ shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed rout
   out-of-index try rows (one 166-byte template) whose thunk layout the shared bound helper does
   not accept.
 
-**Rounds 64–68** (2026-11-24, evening; 90 bodies, 7.3 KB):
+**Rounds 64–68** (2026-11-24, evening; 90 bodies, 7.4 KB):
 - `FRAMEDR`: framed constructors whose allocation flag stays in `bl` (the frame is only for stack
   parameters such as `Single`); `BYTESET`: `F := F or <typed byte constant>` is a set union,
   `Byte(TS8(F) + TS8(Const))`. A byte `or` loads the constant first, a set operation the left
