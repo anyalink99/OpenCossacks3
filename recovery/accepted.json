@@ -670,6 +670,7 @@
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json": "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/verify.py",
     "decomp/experiments/sysutils-exception-resource-maps-20261120/proof.json": "decomp/experiments/sysutils-exception-resource-maps-20261120/verify.py",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json": "decomp/experiments/sysutils-locale-settings-20261120/verify.py",
+    "decomp/experiments/sysutils-relative-path-token-20261124/proof.json": "decomp/experiments/sysutils-relative-path-token-20261124/verify.py",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json": "decomp/experiments/sysutils-sync-file-and-format-20261120/verify.py",
     "decomp/experiments/terra-classes-20261116/proof.json": "decomp/experiments/terra-classes-20261116/verify.py",
     "decomp/experiments/terra-classes-tls-20261116/proof.json": "decomp/experiments/terra-classes-tls-20261116/verify.py",
@@ -1598,6 +1599,7 @@
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
     "decomp/experiments/sysutils-exception-resource-maps-20261120/proof.json",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json",
+    "decomp/experiments/sysutils-relative-path-token-20261124/proof.json",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
     "decomp/experiments/terra-classes-20261116/proof.json",
     "decomp/experiments/terra-classes-tls-20261116/proof.json",
@@ -4603,6 +4605,25 @@
         ]
       ],
       "va": 4248188
+    },
+    {
+      "indexed_ranges": [
+        [
+          4248288,
+          4248336
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-relative-path-token-20261124/proof.json",
+        "recovered/project.json:set1094"
+      ],
+      "ranges": [
+        [
+          4248288,
+          4248336
+        ]
+      ],
+      "va": 4248288
     },
     {
       "indexed_ranges": [],
@@ -339052,11 +339073,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.4115901934368,
-    "full_proved_bytes": 1802316,
-    "indexed_bytes": 1540938,
+    "byte_percentage": 51.41319165717466,
+    "full_proved_bytes": 1802364,
+    "indexed_bytes": 1540986,
     "outside_index_bytes": 261378,
-    "unique_bodies": 18388,
-    "unique_indexed_bodies": 15745
+    "unique_bodies": 18389,
+    "unique_indexed_bodies": 15746
   }
 }

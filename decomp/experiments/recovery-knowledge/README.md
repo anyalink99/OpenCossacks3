@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+Для Next адрес определяется двумя вызовами принятого ExtractFilePathNoDrive и пятью вызовами Next в одной родительской процедуре. Оба коротких перехода ведут к возврату начального указателя из ячейки стека. Внешний вызов определяется по MAP и IDR как SysUtils.AnsiStrScan. [Проверка](../sysutils-relative-path-token-20261124/README.md).
+
 У TBitmap.Assign первые восемь дополнительных байт объясняет вызов FreeContext с Self в EAX. Адрес независимо подтверждён уже принятой процедурой FreeContext. Остальная часть совпала с исходником Delphi 7, включая управление счётчиками ссылок и обработку исключений. [Проверка](../stock-graphics-bitmap-assign-context-20261124/README.md).
 
 У TWinControl.UpdateShowing адрес отсутствует в именном индексе. Принятый UpdateControlState вызывает его по смещению операнда 55. Профиль d7-except-sparse-case-v6 проверяет все ветви, включая повторное возбуждение исключения. [Проверка](../stock-controls-update-showing-20261124/README.md).
