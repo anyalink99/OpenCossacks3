@@ -60,6 +60,7 @@ OBJPLUS = __import__('os').environ.get('OBJPLUS', '1') == '1'
 OBJRES = __import__('os').environ.get('OBJRES', '1') == '1'
 ADDRSIZE = __import__('os').environ.get('ADDRSIZE', '1') == '1'
 NOPAD = __import__('os').environ.get('NOPAD', '1') == '1'
+RECGLOB = __import__('os').environ.get('RECGLOB', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -418,6 +419,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
 
     params = {}
     addr_only, inaddr = {}, [0]   # fields used only by address (untyped var arguments)
+    recglobs = {int(V): ks for V, ks in (x.get('imported_records') or {}).items()}
+    recfields = {}
     strings = [ev[1] for ev in stmts if ev[0] == 'store' and getattr(ev[1], 'string', False)]
 
     def expr(e):
@@ -431,6 +434,22 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 import struct as _st
                 return repr(_st.unpack('<f', (e.a[0] & 0xffffffff).to_bytes(4, 'little'))[0])
             return str(e.a[0] - (1 << 32) if e.a[0] >= 0 and e.a[0] & 0x80000000 else e.a[0])
+        if e.k == 'glob' and RECGLOB and recglobs:
+            a_ = e.a[0]
+            rv_ = next((V for V, ks in recglobs.items() if V <= a_ <= V + max(ks)), None)
+            if rv_ is not None:
+                # a field of an imported record variable (one cell, field offsets): dep_V.F<k>
+                off_ = a_ - rv_
+                t_ = ('AnsiString' if getattr(e, 'string', False) else 'Byte' if getattr(e, 'gw', 4) == 1
+                      else 'Single' if getattr(e, 'single', False) else 'Integer')
+                old_ = recfields.setdefault(rv_, {}).get(off_)
+                if old_ and old_ != t_:
+                    if {old_, t_} == {'Single', 'Integer'}:
+                        t_ = 'Single'
+                    else:
+                        raise Fail('record field type ' + old_ + '/' + t_)
+                recfields[rv_][off_] = t_
+                return f'dep_{H(rv_)}.F{off_:X}'
         if e.k == 'glob' and e.a[0] in pvars:
             return f'Integer(@dep_{H(e.a[0])})'
         if e.k == 'glob':
@@ -1320,6 +1339,20 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     # Imported-data cells: a variable read through a cell lives in the companion unit GC<k>;
     # a class-typed view of it is an absolute alias in this unit (still compiled through the cell).
     imported, gc, alias = set(x.get('imported', ())), [], []
+    for rv_, fs_ in sorted(recfields.items()):
+        # an imported record variable: a record view aliased over the companion unit's variable
+        parts_, pos_, pi_ = [], 0, 0
+        for off_ in sorted(fs_):
+            if off_ < pos_:
+                raise Fail('record field overlap')
+            if off_ > pos_:
+                parts_.append(f'Pad{pi_}: array[0..{off_ - pos_ - 1}] of Byte;'); pi_ += 1
+            parts_.append(f'F{off_:X}: {fs_[off_]};')
+            pos_ = off_ + {'Byte': 1}.get(fs_[off_], 4)
+        tys.append(f'type TG{H(rv_)} = record ' + ' '.join(parts_) + ' end;')
+        gc.append(f'  dep_{H(rv_)}: Pointer;')
+        alias.append(f'  dep_{H(rv_)}: TG{H(rv_)} absolute GC{k}.dep_{H(rv_)};')
+        vs[:] = [p_ for p_ in vs if not p_.startswith(f'var dep_{H(rv_)}:')]
     for p in list(vs):
         mv = re.fullmatch(r'var dep_([0-9A-F]{8}): (.+);', p)
         if mv and int(mv[1], 16) in imported:

@@ -64,20 +64,72 @@ def fold(ins):
         if (mn.startswith('j') or mn == 'call') and re.fullmatch(r'0x[0-9a-f]+', op):
             targets.add(int(op, 16))
     out, imported, i = [], set(), 0
+    records = {}
     while i < len(ins):
         a, mn, op = ins[i]
         m = re.fullmatch(r'(e[a-d]x|e[sd]i), dword ptr \[(0x[0-9a-f]+)\]', op) if mn == 'mov' else None
         v = target(int(m[2], 16)) if m and i + 1 < len(ins) else None
         if v is not None:
             a2, mn2, op2 = ins[i + 1]
-            if a2 not in targets and _uses_only_deref(m[1], op2):
+            run_ = _record_run(ins, i + 1, m[1], targets) if RECORDS else None
+            if not run_ and a2 not in targets and _uses_only_deref(m[1], op2):
                 out.append((a, mn2, op2.replace(f'[{m[1]}]', f'[{v:#x}]')))
                 imported.add(v)
                 i += 2
                 continue
+            run = run_
+            if run:
+                # fields of an imported record variable read through one load of its cell
+                for k in range(i + 1, run):
+                    a3, mn3, op3 = ins[k]
+                    op3 = re.sub(r'\[' + m[1] + r'(?: \+ (0x[0-9a-f]+|\d+))?\]',
+                                 lambda mm: f'[{v + (int(mm[1], 0) if mm[1] else 0):#x}]', op3)
+                    out.append((a3, mn3, op3))
+                    for mm in re.finditer(r'\[(0x[0-9a-f]+)\]', op3):
+                        if v <= int(mm[1], 16) < v + 0x1000:
+                            records.setdefault(v, set()).add(int(mm[1], 16) - v)
+                imported.add(v)
+                i = run
+                continue
         out.append((a, mn, op))
         i += 1
+    fold.records = records
     return out, imported
+
+
+RECORDS = __import__('os').environ.get('CELLREC', '1') == '1'
+
+
+def _record_run(ins, j, r, targets):
+    """End index of the straight-line run from j in which r is read only as a base [r + k] and at
+    least one read has k > 0; r must be dead afterwards (overwritten, or the run ends in a call or
+    ret). None when that does not hold."""
+    names = (r,) + LOWS.get(r, ())
+    seen_k, k = False, j
+    while k < len(ins):
+        a, mn, op = ins[k]
+        if k > j and a in targets:
+            return None
+        if mn.startswith('j') or mn in ('ret', 'retn'):
+            return k if seen_k and mn in ('ret', 'retn') else None
+        mentions = [n for n in names if re.search(r'\b' + n + r'\b', op)]
+        if mn == 'call':
+            return k if seen_k and r in ('eax', 'ecx', 'edx') else None
+        if not mentions:
+            k += 1; continue
+        stripped = re.sub(r'\[' + r + r'(?: \+ (0x[0-9a-f]+|\d+))?\]', '[]', op)
+        if re.search(r'\[' + r + r' \+ ', op):
+            seen_k = True
+        dest = op.split(',')[0].strip()
+        if dest in names and not re.search(r'\b(' + '|'.join(names) + r')\b', op.split(',', 1)[1] if ',' in op else ''):
+            # r overwritten (its old value not read here): the run ends before this instruction
+            if mn in ('mov', 'movzx', 'movsx', 'lea', 'xor') and seen_k:
+                return k if mn != 'xor' else None
+            return None
+        if any(re.search(r'\b' + n + r'\b', stripped) for n in names):
+            return None  # r used as a value
+        k += 1
+    return None
 
 
 def prepare(src):
@@ -89,4 +141,6 @@ def prepare(src):
             x['ins'] = folded
             x['asm'] = [f'{mn} {op}'.strip() for _, mn, op in folded]
             x['imported'] = sorted(imported)
+            if fold.records:
+                x['imported_records'] = {str(v): sorted(ks) for v, ks in fold.records.items()}
     return src
