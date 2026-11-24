@@ -91,3 +91,34 @@ Commit on this branch. Do not publish, do not push to `main`; FG integrates and 
 - Verifier list files written on Windows have CRLF: strip `\r` before `while read`.
 - New experiments to verify (names): see `git diff --name-only origin/main -- recovery/accepted.json`
   and `python -c` over `recovery/accepted.json` `experiments` minus those in `origin/main`.
+
+## Result from FG2 (local commit, not pushed)
+
+Task 1 done with option A; task 2 (resource import tables) not started.
+
+- The four data verifiers failed only because their rows were not last in the manifest. Their
+  input hashes matched this tree. Each check is now version `own-rows-v2` (field `check` in
+  `proof.json`): the experiment's own rows must equal the derived rows and the remaining rows
+  must equal `prior`. Every other assertion is unchanged. Each README records the choice.
+- Re-freeze in install order: remove own rows, `asm/<prefix>*.asm` and `proof.json`, run
+  `verify.py --install`, assert that the re-derived rows and asm are byte-identical, and put the rows
+  back at their original position. `project.json` and the packed manifest stay byte-identical, so
+  `pack` was not needed. In the proofs only the `verify.py` input hashes and `check` changed.
+- Cascade of pinned hashes: `delphi-vcl-initial-window-storage` and
+  `delphi-vcl-ordinal-and-initial-state` pin `delphi-resource-array-…/verify.py` (it is imported
+  as a library). Both were re-frozen the same way; only that input hash changed.
+  `delphi-sysutils-locale-initializer/inputs-sha256.json` pins the pe-initial-state proof: that hash
+  was updated, and its check recomputes every pin and passes.
+- Not changed: `delphi-rtl-vcl-procedure-literals` (reference only, not in the ledger) pins the
+  vcl-initial proof. Its verifier already failed on this tree before these changes
+  (`install_plan`: `key not in before`). `delphi-vcl-initial-window-storage` check mode still has
+  the old "rows last" form; it is not in the ledger, and inventory checks it through `physical.py`.
+
+Checks on this tree: all 47 new verifiers (46 from the ledger plus `niotid-chunk-fields`) pass;
+`project_manifest.py check` passes; `ledger --check` reports current (20,182 bodies, 1,990,448
+bytes); `preflight` passes (54 layers, 83 bodies, 20,099 preserved); inventory passes with
+3,130,486 / 5,768,048 bytes (54.273%).
+
+Not verified here: the mixed build. Borland C++ 5.0 is not on this machine (`Set COSSACKS_BC50_ROOT`).
+Environment note: with a long worktree path, DCC32 crashes (0xC0000005, no output) on the Dialogs
+carrier because of its search paths. This tree was moved to `C:\ni24`.

@@ -165,6 +165,18 @@ def predict(work,manifest,cases,native,ledger):
     pins.update(EXP/folder/'proof.json' for folder,_,_ in WITNESSES.values())
     return source,results,pins
 
+# Check v2 (integration on main): experiments installed later may append their rows
+# after this experiment's rows, so the check compares this experiment's rows and
+# the remaining rows separately instead of requiring this experiment to be last.
+CHECK = 'own-rows-v2'
+
+
+def installed_as(project, prior, rows):
+    own = [r for r in project['chunks'] if r['source'].startswith(physical.ASM)]
+    others = [r for r in project['chunks'] if not r['source'].startswith(physical.ASM)]
+    return own == rows and dict(project, chunks=others) == prior
+
+
 def verify(install,preview):
     assert not sys.flags.optimize and not (install and preview)
     path = REC/'project.json'
@@ -198,7 +210,7 @@ def verify(install,preview):
                 ROOT/'tools/recovery_carriers.py',ROOT/'tools/recovery_opaque_audit.py',
                 ROOT/'decomp/toolchain/c3/fixed_image.py',ROOT/'decomp/toolchain/c3/address_link.py',
                 EXP/'fixed-map-bindings-127/mixed_data_image.py'})
-    proof = dict(module=HERE.name,functions=[],physical_bytes=72,image_sha256=sha(baseline),
+    proof = dict(module=HERE.name,check=CHECK,functions=[],physical_bytes=72,image_sha256=sha(baseline),
                  source=source,tables=tables,substitution=checked,
                  inputs={p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in sorted(pins)},
                  pins=dict(index_sha256=sha((ROOT/'decomp/reference/native_ranges.json').read_bytes())))
@@ -213,7 +225,7 @@ def verify(install,preview):
         report.write_bytes(data)
         path.write_bytes(encode(after))
     elif not preview:
-        assert report.read_bytes()==data and after==project
+        assert report.read_bytes()==data and installed_as(project,prior,[r for r,_,_ in rows])
     if not preview:
         high,_=dependencies(after,baseline,2,False)
         assert sum(low)-sum(high)==72

@@ -182,6 +182,18 @@ def contents(case,witness,manifest):
                 compiled_sha256=sha(image_bytes(compiled,ca,size)))
 
 
+# Check v2 (integration on main): experiments installed later may append their rows
+# after this experiment's rows, so the check compares this experiment's rows and
+# the remaining rows separately instead of requiring this experiment to be last.
+CHECK = 'own-rows-v2'
+
+
+def installed_as(project, prior, rows):
+    own = [r for r in project['chunks'] if r['source'].startswith(physical.ASM)]
+    others = [r for r in project['chunks'] if not r['source'].startswith(physical.ASM)]
+    return own == rows and dict(project, chunks=others) == prior
+
+
 def verify(install,preview):
     assert not sys.flags.optimize and not (install and preview)
     path = REC/'project.json'
@@ -220,7 +232,7 @@ def verify(install,preview):
                    ROOT/'tools/recovery_carriers.py',ROOT/'tools/recovery_opaque_audit.py',
                    ROOT/'decomp/toolchain/c3/address_link.py',ROOT/'decomp/toolchain/c3/fixed_image.py',
                    EXP/'fixed-map-bindings-127/mixed_data_image.py'})
-    report = dict(module=HERE.name,functions=[],physical_bytes=444,image_sha256=sha(blob),
+    report = dict(module=HERE.name,check=CHECK,functions=[],physical_bytes=444,image_sha256=sha(blob),
                   tables=tables,substitution=poison,
                   inputs={p.relative_to(ROOT).as_posix():sha(p.read_bytes()) for p in sorted(inputs)},
                   pins=dict(index_sha256=sha((ROOT/'decomp/reference/native_ranges.json').read_bytes())))
@@ -235,7 +247,7 @@ def verify(install,preview):
         proof_path.write_bytes(data)
         path.write_bytes(encode(after))
     elif not preview:
-        assert proof_path.read_bytes()==data and after==current
+        assert proof_path.read_bytes()==data and installed_as(current,prior,[r for r,_,_ in packages])
     if not preview:
         new_mask,_ = dependencies(after,blob,2,False)
         assert sum(old_mask)-sum(new_mask)==444
