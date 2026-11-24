@@ -48,6 +48,7 @@ UNIFY = __import__('os').environ.get('UNIFY', '1') == '1'
 
 ISOP = __import__('os').environ.get('ISOP', '1') == '1'
 STORETYPE = __import__('os').environ.get('STORETYPE', '1') == '1'
+BYTEBOOL = __import__('os').environ.get('BYTEBOOL', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -954,6 +955,12 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                             vf = cls_of(v.a[0])['fields']  # a Byte field copied into a Boolean one is Boolean
                             if vf.get(v.a[1], (None, None))[1] == 'Byte':
                                 vf[v.a[1]] = (vf[v.a[1]][0], 'Boolean')
+                        if BYTEBOOL:
+                            t2_ = fc[st[1].a[1]][1]; sv_ = stype(v)
+                            if t2_ == 'Boolean' and sv_ == 'Byte':
+                                rhs = f'Boolean({rhs})'  # a byte value stored into a Boolean field (no code)
+                            elif t2_ == 'Byte' and sv_ == 'Boolean':
+                                rhs = f'Byte({rhs})'
                 lines.append(f'{lhs} := {rhs};')
             elif st[0] == 'gstore':
                 if not any(k_.startswith(f'var dep_{H(st[1])}:') for k_ in plain):
