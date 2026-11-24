@@ -78,6 +78,15 @@ class Lifter(fpu.FPU):
             base.used_as_obj = True
             w = 1 if op.startswith('byte') else 2 if op.startswith('word') else 4
             return E('field', base, N(m[2]) if m[2] else 0, w)
+        m = re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2}) \+ (e[a-z]{2})(?:\*([248]))?\]', op)
+        if m and ARRAYS:
+            w = {'dword': 4, 'word': 2, 'byte': 1}[m[1]]
+            if int(m[4] or 1) != w:
+                raise Fail('index scale')
+            base, ix = regs.get(m[2]), regs.get(m[3])
+            if base is None or ix is None:
+                raise Fail('undefined index')
+            return E('index', base, ix, w)
         m = re.fullmatch(r'(?:dword|byte) ptr \[(0x[0-9a-f]+)\]', op)
         if m and kind(N(m[1])) == 'G':
             g = E('glob', N(m[1]))
@@ -103,6 +112,8 @@ class Lifter(fpu.FPU):
             self.consume(v.a[0])
         if v.k == 'bin':
             self.consume(v.a[1]); self.consume(v.a[2])
+        if v.k == 'index':
+            self.consume(v.a[0]); self.consume(v.a[1])
         if v.k == 'un':
             self.consume(v.a[1])
 
@@ -663,6 +674,13 @@ class Lifter(fpu.FPU):
                 if m and kind(N(m[2])) == 'G':
                     v = self.val(src, regs); self.consume(v)
                     out.append(('gstore', N(m[2]), v, {'dword': 4, 'byte': 1}[m[1]])); continue
+                if ARRAYS and re.fullmatch(r'(dword|byte|word) ptr \[(e[a-z]{2}) \+ (e[a-z]{2})(?:\*([248]))?\]', dst):
+                    ie = self.val(dst, regs)  # P^[I] := V
+                    v = self.val(src, regs); self.consume(v); self.consume(ie.a[0]); self.consume(ie.a[1])
+                    out.append(('store', ie, v))
+                    if STOREFIX and LOW.get(src, src) in ('eax', 'ecx', 'edx'):
+                        loaded.discard(LOW.get(src, src))
+                    continue
                 raise Fail('mov ' + ops)
             if mn == 'xor' and ops.split(',')[0].strip() == ops.split(',')[1].strip():
                 a = ops.split(',')[0].strip()
@@ -907,6 +925,8 @@ STRADDR = __import__('os').environ.get('STRADDR', '1') == '1'
 DOWNTO = __import__('os').environ.get('DOWNTO', '1') == '1'
 ORCOND = __import__('os').environ.get('ORCOND', '1') == '1'
 VMTREG = os.environ.get('VMTREG', '1') == '1'
+# P^[I]: [base + index*w] with scale = element width is an element of a pointer to an array
+ARRAYS = os.environ.get('ARRAYS', '1') == '1'
 THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
 # a copy between callee-saved registers is a second local in the source (S := TFoo(Source))

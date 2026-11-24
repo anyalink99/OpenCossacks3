@@ -456,6 +456,17 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return f'F{off:X}' if b == 'Self' else f'{b}.F{off:X}'
         if e.k == 'ret':
             return call_expr(e.a[0], True)
+        if e.k == 'index':
+            # P^[I] through a pointer-to-array cast: compiles to [base + index*w]
+            b_, i_, w_ = e.a
+            et = {4: 'Integer', 2: 'Word', 1: 'Byte'}[w_]
+            plain[f'type TA{w_} = array[0..{0x7fffffff // w_ // 4}] of {et}; PA{w_} = ^TA{w_};'] = 1
+            bx = 'Self' if b_.k == 'self' else expr(b_)
+            ix = expr(i_)
+            if isobj(i_) or getattr(i_, 'string', False):
+                raise Fail('index type')
+            raw = f'PA{w_}({bx})^[{ix}]'
+            return f'{typ_of(e)}({raw})' if isobj(e) else raw
         if e.k == 'sparam':
             sparams[e.a[0]] = e
             return f'S{e.a[0]}'
