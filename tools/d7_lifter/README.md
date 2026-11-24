@@ -386,6 +386,28 @@ shapes for the "Self saved in esi" cluster (0), jump tables (only 2 indexed rout
   out-of-index try rows (one 166-byte template) whose thunk layout the shared bound helper does
   not accept.
 
+**Rounds 64–68** (2026-11-24, evening; 90 bodies, 7.3 KB):
+- `FRAMEDR`: framed constructors whose allocation flag stays in `bl` (the frame is only for stack
+  parameters such as `Single`); `BYTESET`: `F := F or <typed byte constant>` is a set union,
+  `Byte(TS8(F) + TS8(Const))`. A byte `or` loads the constant first, a set operation the left
+  operand (+22 in one sweep, mostly constructors); `ASOP`: `System.@AsClass` is `(X as TC<VMT>)`,
+  bound like `is` (+5).
+- `ZERO8`: two adjacent dwords stored from one zeroed register are a `Double := 0` (+19, 11
+  constructors); `ZERO8I`: two immediate zero dwords are an `Int64 := 0` (+3).
+- `ZEROPOS`/`RESLOC`: a branch local's zero initialisation stays where the register was zeroed, and
+  a branch local only assigned and returned is `Result` (+6); `RESFIRST`: `Result := X; if Result
+  <> nil then Exit` (+1); `RESEXIT`: a jump to the epilogue with a value in `eax` is
+  `Result := X; Exit`, and such a then-branch is no else unless the else ends at the same
+  epilogue (function lifts +40, +11 proved).
+- `BYTERES3`: byte globals and byte array elements returned as Byte (+11); `SAVEDEAX`: a call that
+  reads no register takes nothing from a value saved by `push ... pop` for a later call;
+  `FBOOLRES`: Boolean results in the frame lifter (+5).
+- `ESPMEM` (variant, in the matrix): native stack-slot locals declared `array[0..0] of T`, never
+  register-allocated, so the other variables get the native registers (+4).
+- Parked after measurement: imported global records copied whole; the `0x844258` family (both
+  parameters saved without a call in between; `with`, `Exit` and local variants probed); byte
+  parameters kept in `ebx` (registers match once typed `Byte`, not inferable in general).
+
 **Process notes.**
 - Never edit a file a frozen round pins (README, `build.py`, sources): the publication checkpoint
   refuses with `Proof pin mismatch` after its setup. Corrections go into a later README.
