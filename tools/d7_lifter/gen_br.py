@@ -369,6 +369,7 @@ class Lifter(fpu.FPU):
             raise Fail('esp slot offset')
         if off not in self.espslots:
             self.espslots[off] = E('local', f'S{off:X}')
+            self.espslots[off].espmem = True  # a stack slot in the native code: memory, never a register
         e = self.espslots[off]
         if width == 1:
             e.byteparam = True

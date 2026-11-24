@@ -63,6 +63,7 @@ NOPAD = __import__('os').environ.get('NOPAD', '1') == '1'
 RECGLOB = __import__('os').environ.get('RECGLOB', '1') == '1'
 BYTESET = __import__('os').environ.get('BYTESET', '1') == '1'
 ASOP = __import__('os').environ.get('ASOP', '1') == '1'
+ESPMEM = __import__('os').environ.get('ESPMEM', '0') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -558,6 +559,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return fpu.text(e)
         if e.k == 'local':
             locs[e.a[0]] = e
+            if ESPMEM and getattr(e, 'espmem', False) and not getattr(e, 'arrsize', 0):
+                return e.a[0] + '[0]'  # a one-element array: the compiler keeps it in its stack slot
             return e.a[0]
         if e.k == 'lit':
             return pas(lit(e.a[0]))
@@ -1208,6 +1211,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             lv.append(f'{nm}: array[0..{e.arrsize - 1}] of Byte;')
             continue
         t = 'AnsiString' if getattr(e, 'string', False) else (typ_of(e) if isobj(e) else ('Byte' if getattr(e, 'byteparam', False) else ('Boolean' if getattr(e, 'boolean', False) else ('Single' if getattr(e, 'single', False) else 'Integer'))))
+        if ESPMEM and getattr(e, 'espmem', False) and t != 'AnsiString':
+            lv.append(f'{nm}: array[0..0] of {t};')
+            continue
         lv.append(f'{nm}: {t};')
     if STORETYPE:
         # a local declared ordinal but assigned a class cast in the body takes that class
