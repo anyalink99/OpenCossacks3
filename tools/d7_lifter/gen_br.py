@@ -749,6 +749,10 @@ class Lifter(fpu.FPU):
                     base.used_as_obj = True
                     v = self.val(src, regs); self.consume(v)
                     fe = E('field', base, N(m[3]) if m[3] else 0, {'dword': 4, 'byte': 1, 'word': 2}[m[1]])
+                    if ZEROSINGLE and m[1] == 'dword' and v.k == 'imm' and v.a[0] == 0 and src.strip() == '0':
+                        # Delphi stores an Integer 0 through a zeroed register; an immediate 0 dword is a
+                        # Single 0.0 (its bits are an immediate operand)
+                        v = E('imm', 0); v.single = True
                     out.append(('store', fe, v))
                     if STOREFIX and LOW.get(src, src) in ('eax', 'ecx', 'edx'):
                         loaded.discard(LOW.get(src, src))
@@ -1022,6 +1026,7 @@ RECCOPY = os.environ.get('RECCOPY', '0') == '1'
 ESPPUSH = os.environ.get('ESPPUSH', '1') == '1'
 # a pushed immediate whose bits are not a plausible Single (denormal or tiny) is an integer argument
 PUSHINT = os.environ.get('PUSHINT', '1') == '1'
+ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
 def intlike(e):
