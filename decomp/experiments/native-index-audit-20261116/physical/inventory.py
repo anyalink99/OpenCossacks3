@@ -53,6 +53,16 @@ def load_storage_adapter(experiment, read):
 
 
 def storage_adapters(manifest, read):
+    class_reflection = 'composed-class-reflection-20261124'
+    if any(r['source'].startswith('asm/class_reflection_') for r in manifest['chunks']):
+        adapter = load_storage_adapter(class_reflection, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in storage_adapters(prior, read):
+            def inherited(reader, current, blob, previous=original):
+                return previous.owners(reader, prior, blob)
+            yield name, SimpleNamespace(owners=inherited)
+        yield class_reflection, adapter
+        return
     inherited_slots = 'composed-inherited-slots-20261124'
     if any(r['source'].startswith('asm/inherited_slots_') for r in manifest['chunks']):
         adapter = load_storage_adapter(inherited_slots, read)

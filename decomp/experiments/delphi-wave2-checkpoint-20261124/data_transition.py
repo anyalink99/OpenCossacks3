@@ -4,7 +4,7 @@ import importlib.util
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OVERLAYS = ("composed-inherited-slots-20261124", "composed-delphi-rtti-20261124")
+OVERLAYS = ("composed-class-reflection-20261124", "composed-inherited-slots-20261124", "composed-delphi-rtti-20261124")
 
 def read(path):
     return (ROOT / path).read_bytes()
