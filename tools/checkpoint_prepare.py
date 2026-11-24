@@ -69,6 +69,12 @@ def inventory_gate(runner, base, refresh):
     data = json.loads(path.read_bytes())
     rows = data['files']
     problems = []
+    # the batch runner's own directory (its inventory included) is not reviewed against itself
+    own = path.parent.relative_to(ROOT).as_posix() + '/'
+    for name in [n for n in rows if n.startswith(own)]:
+        problems.append(('self-referential', name))
+        if refresh:
+            del rows[name]
     for name, row in rows.items():
         head, prev = blob('HEAD', name), blob(base, name)
         if row.get('after') != head or prev not in (row.get('before'), row.get('after')):
@@ -78,7 +84,7 @@ def inventory_gate(runner, base, refresh):
     changed = [line.split('\t') for line in git('diff', '--name-status', f'{base}..HEAD').splitlines()]
     for status, name, *rest in changed:
         name = rest[-1] if rest else name
-        if name in rows or name in GENERATED or name.startswith(GENERATED_PREFIXES):
+        if name in rows or name in GENERATED or name.startswith(GENERATED_PREFIXES) or name.startswith(own):
             continue
         if status.startswith('M') or (status.startswith('A') and name.startswith('tools/')):
             problems.append(('unreviewed', name))
