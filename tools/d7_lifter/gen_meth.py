@@ -22,6 +22,15 @@ import os
 ALIAS = os.environ.get('ALIAS', '1') == '1'
 TWOPASS = os.environ.get('TWOPASS', '1') == '1'
 CMPFIX = os.environ.get('CMPFIX', '1') == '1'
+# objectness belongs to an object path: if one use of a path (field chain, results of one call
+# target, a parameter) is an object, every use of it is (one declaration, one view)
+PATHOBJ = os.environ.get('PATHOBJ', '1') == '1'
+USIGBYTE = os.environ.get('USIGBYTE', '1') == '1'
+# a local holding a constructed object whose fields are used takes the object path's view (the
+# constructor's class has no fields); the constructor result is cast to it
+CTORVIEW = os.environ.get('CTORVIEW', '1') == '1'
+BOOLFIX = os.environ.get('BOOLFIX', '1') == '1'
+OBJVER = [0]
 ORC = os.environ.get('ORC', '1') == '1'
 if ORC:
     import class_resolver as CR
@@ -90,6 +99,8 @@ class E:
 
     @used_as_obj.setter
     def used_as_obj(self, v):
+        if v and not self._uao:
+            OBJVER[0] += 1
         self._uao = v
         al = self.__dict__.get('alias')
         if v and al is not None and ALIAS:
@@ -378,6 +389,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     def typ_of(e):
         if getattr(e, 'alias', None) is not None and ALIAS and (e.used_as_obj or isobj(e.alias)):
             if e.alias.k == 'ret' and calls[e.alias.a[0]]['obj'] is not None and calls[e.alias.a[0]]['obj'].k == 'cls':
+                if CTORVIEW and e.k == 'local' and (cls_of(e)['fields'] or cls_of(e)['slots']):
+                    return cls_of(e)['name']
                 return typ_of(e.alias)
             return cls_of(e)['name']
         if e.k == 'ret' and calls[e.a[0]]['obj'] is not None and calls[e.a[0]]['obj'].k == 'cls':
@@ -489,7 +502,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return 'Byte'
         if a.k in ('bin', 'un', 'imm'):
             return 'Integer'
-        if CMPFIX and a.k == 'ret' and not a.used_as_obj and not (calls[a.a[0]]['obj'] is not None and calls[a.a[0]]['obj'].k == 'cls') and not calls[a.a[0]].get('strres'):
+        if CMPFIX and a.k == 'ret' and not (a.used_as_obj or pathobj(a)) and not (calls[a.a[0]]['obj'] is not None and calls[a.a[0]]['obj'].k == 'cls') and not calls[a.a[0]].get('strres'):
             return 'Integer'
         dt_ = decl_type(a) if a.k == 'field' else (decl_type(a.alias) if a.k == 'local' and getattr(a, 'alias', None) is not None and a.alias.k == 'field' and not a.used_as_obj else None)
         if dt_:
@@ -525,6 +538,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                         res.append(col[0])
                     elif s_ <= {'Integer', 'TObject', 'Byte', 'Boolean', 'TClass'} and not ({'Byte', 'Boolean'} & s_ and s_ - {'Byte', 'Boolean'}):
                         res.append('Integer' if s_ & {'Integer', 'TObject', 'TClass'} else 'Byte')
+                    elif USIGBYTE and s_ == {'Integer', 'Byte'}:
+                        res.append('Byte')  # a byte parameter: the callee reads only the low byte; Integer callers cast
                     else:
                         res = None
                         break
@@ -556,7 +571,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         if c['kind'] in ('stdcall', 'plain0') and usig(c['target'], c['kind'], False):
             sig, txt_ = usig_render(args, usig(c['target'], c['kind'], False)); argtxt = ', '.join(txt_)
         re_ = c.get('ret_e')
-        rt = (': AnsiString' if c.get('strres') else ': Single' if re_ is not None and getattr(re_, 'single', False) and re_.k == 'ret' else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else (': ' + cls_of(re_)['name']) if re_ is not None and re_.used_as_obj and ALIAS and not (c['obj'] is not None and c['obj'].k == 'cls') else ': Integer') if as_value else ''
+        rt = (': AnsiString' if c.get('strres') else ': Single' if re_ is not None and getattr(re_, 'single', False) and re_.k == 'ret' else ': Boolean' if re_ is not None and getattr(re_, 'boolean', False) else (': ' + cls_of(re_)['name']) if re_ is not None and (re_.used_as_obj or pathobj(re_)) and ALIAS and not (c['obj'] is not None and c['obj'].k == 'cls') else ': Integer') if as_value else ''
         kw = 'function' if as_value else 'procedure'
         obj = c['obj']
         if obj is not None and obj.k == 'cls':
@@ -697,6 +712,15 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             if (classy(tl) or l.k == 'self') and (classy(tr) or r.k == 'self') and op in ('=', '<>'):
                 to = lambda e_: 'Self' if e_.k == 'self' else f'TObject({ex(e_)})'
                 return f'{to(r)} {MIRROR[op]} {to(l)}'
+        if c[0] == 'cmp' and BOOLFIX and c[2] in ('=', '<>'):
+            _, l, op, r, uns = c
+            lx, rx = ex(l), ex(r)
+            tl, tr = stype(l), stype(r)
+            if r.k == 'imm' and r.a[0] == 0 and tl == 'AnsiString':
+                return f"{lx} {op} ''"  # the string's pointer against nil
+            if {tl, tr} == {'Boolean', 'Byte'}:
+                # one byte compared with another: the Byte side read as Boolean (no code)
+                return (f'Boolean({lx}) {op} {rx}' if tl == 'Byte' else f'{lx} {op} Boolean({rx})')
         if c[0] == 'cmp':
             _, l, op, r, uns = c
             if objish(l) or objish(r):
@@ -705,11 +729,33 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 return f'{lt} {op} {rt_}'
             return f'{ex(l)} {op} {ex(r)}'
         if c[0] == 'bool':
+            if BOOLFIX:
+                # a truth test of a value declared other than Boolean is a comparison with zero
+                x_ = ex(c[1]); t_ = vtype(c[1])
+                if t_ and t_ != 'Boolean':
+                    z_ = 'nil' if classy(t_) else '0'
+                    return f'{x_} = {z_}' if c[2] else f'{x_} <> {z_}'
+                return f'not {x_}' if c[2] else x_
             return f'not {ex(c[1])}' if c[2] else ex(c[1])
         if c[0] == 'bit':
             _, v, bit, jz = c
             return f'({ex(v)} and {1 << bit}) <> 0' if jz else f'({ex(v)} and {1 << bit}) = 0'
         raise Fail('cond')
+
+    def stype(e):
+        if e.k in ('param', 'sparam'):
+            return 'Boolean' if getattr(e, 'boolean', False) else 'Byte' if getattr(e, 'byteparam', False) else None
+        if getattr(e, 'string', False):
+            return 'AnsiString'
+        return vtype(e)
+
+    def vtype(e):
+        """The declared type of a field or global, when known."""
+        if e.k == 'field':
+            return decl_type(e)
+        if e.k == 'glob':
+            return next((k_.split(': ', 1)[1].rstrip(';') for k_ in plain if k_.startswith(f'var dep_{H(e.a[0])}:')), None)
+        return None
 
     def objcmp(c):
         if CMPFIX and c[0] == 'cmp' and c[1].k != 'imm' and c[3].k != 'imm' and c[2] in ('=', '<>'):
@@ -744,7 +790,48 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return False
         if e.k == 'ret' and calls[e.a[0]]['obj'] is not None and calls[e.a[0]]['obj'].k == 'cls':
             return True
-        return e.k in ('self',) or e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)
+        if e.k in ('self',) or e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls):
+            return True
+        return pathobj(e)
+
+    def pathobj(e):
+        return (PATHOBJ and pathlike(e) and not getattr(e, 'single', False) and not getattr(e, 'double', False)
+                and not getattr(e, 'string', False) and ukey(e) in objpaths())
+
+    def pathlike(e):
+        # a local without an alias is a register reused for unrelated values: not a path
+        return e.k in PATHKINDS and (e.k != 'local' or (e.__dict__.get('alias') is not None and ALIAS))
+
+    # every symbolic value of the routine, for path objectness
+    PATHKINDS = ('field', 'ret', 'glob', 'param', 'sparam', 'local')
+    allE, _seen = [], set()
+
+    def _walk(o):
+        if isinstance(o, E):
+            if id(o) in _seen:
+                return
+            _seen.add(id(o)); allE.append(o)
+            for y in o.a:
+                _walk(y)
+            if o.__dict__.get('alias') is not None:
+                _walk(o.__dict__['alias'])
+        elif isinstance(o, (list, tuple)):
+            for y in o:
+                _walk(y)
+        elif isinstance(o, dict):
+            for y in o.values():
+                _walk(y)
+    _walk((stmts, calls, structured, pending))
+    _paths = {}
+
+    def objpaths():
+        if _paths.get('ver') != OBJVER[0]:
+            # only values really used as objects (dereferenced, or the receiver of a method call);
+            # the eax argument of a plain routine is not evidence
+            _paths['set'] = {ukey(x) for x in allE if pathlike(x) and not getattr(x, 'loopvar', False)
+                             and not getattr(x, 'string', False) and x.used_as_obj}
+            _paths['ver'] = OBJVER[0]
+        return _paths['set']
 
     def render(tree, cond_text):
         lines = []
@@ -803,6 +890,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     continue
                 lines.append(f'Result := {"Integer(" + expr(v) + ")" if isobj(v) else expr(v)};')
             elif st[0] == 'store_local':
+                if PATHOBJ and CMPFIX and not isobj(st[1]) and st[2].k in ('ret', 'field', 'glob') and pathobj(st[2]) and not getattr(st[1], 'loopvar', False):
+                    st[1].used_as_obj = True  # it holds an object path's value (its declaration follows the source)
                 if CMPFIX and (getattr(st[1], 'reused', False) or getattr(st[1], 'alias', None) is None) and isobj(st[1]) and st[2].k in ('field', 'ret', 'glob'):
                     if not st[1].used_as_obj:
                         st[1].used_as_obj = True
@@ -813,6 +902,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 if CMPFIX and isobj(st[1]) and st[2].k == 'imm' and st[2].a[0] == 0:
                     lines.append(f'{expr(st[1])} := nil;')
                 elif CMPFIX and isobj(st[1]) and st[2].k in ('ret', 'field', 'glob', 'param', 'sparam') and not objish(st[2]) and not getattr(st[2], 'string', False):
+                    lines.append(f'{expr(st[1])} := {typ_of(st[1])}({expr(st[2])});')
+                elif (CTORVIEW and st[2].k == 'ret' and calls[st[2].a[0]]['obj'] is not None and calls[st[2].a[0]]['obj'].k == 'cls'
+                      and isobj(st[1]) and typ_of(st[1]) != typ_of(st[2])):
                     lines.append(f'{expr(st[1])} := {typ_of(st[1])}({expr(st[2])});')
                 else:
                     lines.append(f'{expr(st[1])} := {expr(st[2])};')

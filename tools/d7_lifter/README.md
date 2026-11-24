@@ -32,6 +32,7 @@ need their own round) and prepare the HEAD with `tools/checkpoint_prepare.py` fi
 | File | Role |
 | --- | --- |
 | `pool.py` | Pool builder. It takes single-chunk game routines of the frozen index that no one has accepted or claimed, and records their IDR names, instructions and bytes. Library units are skipped. |
+| `pool_ext.py` | Pool of working-index rows outside the fixed index whose entry is named (VMT slot or IDR) but whose decoder CFG never closed, mostly because of an SEH frame (`fs:`). Its own recursive decode follows branches and the handler address a `try` pushes, and must close contiguously before any other known entry or owned range. Discovery only: the proved body fixes the extent. |
 | `gen_meth.py` | Straight-line lifter and the shared Pascal emitter. It builds symbolic values (Self, parameters, field chains, globals, call results), class views and typed declarations. |
 | `gen_br.py` | Branch-aware lifter: `if`/`else`, `and`, `Exit`, local variables kept in callee-saved registers, and compiler temporaries (`TEMPS=1`). |
 | `gen_try.py` | Routines with string locals finalized by an implicit `try`/`finally`. An entry that ends at the finally block's `ret` is extended over its handler tail (`jmp @HandleFinally; jmp …; pops; ret`) decoded from the image (`TRYTAIL=1`), and the zeroing loop that parks the ecx parameter (`push ecx; mov ecx, N; …; xchg [ebp - 4], ecx`) is a prologue. |
@@ -230,6 +231,29 @@ lifter does not yet produce (`with`, `Include`, repeated expressions instead of 
   bound. Package later winners from base round 37.
 - **Library units** are not lifted: about 30 KB of unaccepted indexed Pascal RTL/VCL routines have
   real Delphi 7 sources (`decomp/reference/delphi7`), which the scan route should use instead.
+
+## Out-of-index entries without an extent, and typing by object path (2026-11-24)
+
+- **No unnamed call-site candidates remain.** Every direct `call` target in fixed-index code and in
+  candidate ranges is already an entry of the working index; the unresolved CODE regions
+  (1.23 MB) are not reached by direct calls. The remaining out-of-index pool is the deferred rows
+  with a named entry and no extent: 545 game rows, 244 of which close under `pool_ext.py`
+  (58 KB; 125 constructors, whose `@ClassCreate` exception frame stopped the index decoder).
+- **Objectness by path** (`PATHOBJ=1`). Views were already one per object path; whether a value is an
+  object was still decided per occurrence, so one call result compared with `0` and another use
+  of the same function's result as an object gave two declarations. Now a path (field chain,
+  results of one call target, a parameter, an aliased local) is an object when any occurrence is
+  dereferenced or receives a method call. The eax argument of a plain routine is no evidence. A
+  local without an alias is a register reused for unrelated values and is not a path; a local that
+  receives an object path's value becomes an object.
+- **Further compile fixes.** `USIGBYTE`: a shared-signature column of Byte and Integer arguments is
+  `Byte` (Delphi passes `xor edx, edx` for a Byte 0). `CTORVIEW`: a local holding a constructed
+  object whose fields are used takes the path's view, with the constructor result cast to it.
+  `BOOLFIX`: a truth test of a field or global not declared Boolean is a comparison with 0 or nil,
+  a Boolean compared with a Byte reads the Byte side as Boolean, and an AnsiString compared with 0
+  is `''`.
+- On the 7,122 routines of the main, deferred and VMT pools these took compiling lifts from 1,191 to
+  1,302 (branch), 308 to 349 (`try`) and 273 to 298 (frame), with no unit newly failing.
 
 ## Known gaps, largest first
 

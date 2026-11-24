@@ -1,7 +1,7 @@
 #!/bin/bash
 # Claim, build, freeze, verify, ledger, preflight and local commit of a round packed by pack.py.
 # usage: ACTOR=name tools/d7_lifter/finalize.sh ROUND FINAL_JSON "claim task" "commit message"
-# Env: DATE (default 20261123), STATE (claim records, default .local/d7-lift), JOURNAL (optional file),
+# Env: OWNERSHIP (ownership note for ranges outside the fixed index), DATE (default 20261123), STATE (claim records, default .local/d7-lift), JOURNAL (optional file),
 #      WARM=1 (background checkpoint warm-up after the commit; RUNNER picks the batch runner).
 # This commits locally only; publication to main goes through the guarded checkpoint (CONTRIBUTING.md).
 set -eo pipefail
@@ -12,7 +12,7 @@ export PATH="$PWD/.local/recovery310/Scripts:$PATH"
 V=$PWD/.local/recovery-venv/Scripts/python.exe
 E=decomp/experiments/game-template-bodies-$R-$DATE
 ARGS=$(python -c "
-import json
+import json, os
 idx=json.load(open('decomp/reference/native_ranges.json'))['ranges']
 out=[]
 for g in {x['va']:x for f in r'$F'.split(',') for x in json.load(open(f))}.values():
@@ -23,7 +23,8 @@ for g in {x['va']:x for f in r'$F'.split(',') for x in json.load(open(f))}.value
         for c in idx[str(g['va'])]['chunks']+[dict(start=g['va']+g['size'],end=g['va']+g['size'])]:
             if c['start']>cur: out.append('--range %X:%X'%(cur,c['start']))
             cur=max(cur,c['end'])
-if any(o.startswith('--range') for o in out): out+=['--ownership','\"Compiler-generated unit routines outside the fixed index (IDR names; working-index VMT-slot candidates with a validated VMT entry and closed CFG) and exception handlers outside their index entry; extent fixed by the exact compiled body to its terminal ret\"']
+own=os.environ.get('OWNERSHIP') or 'Compiler-generated unit routines outside the fixed index (IDR names; working-index VMT-slot candidates with a validated VMT entry and closed CFG) and exception handlers outside their index entry; extent fixed by the exact compiled body to its terminal ret'
+if any(o.startswith('--range') for o in out): out+=['--ownership','\"'+own+'\"']
 print(' '.join(out))")
 if ! python -c "import json,sys;d=json.load(open('$STATE/claim-$R.json'));sys.exit(d.get('status')!='active')" 2>/dev/null; then
   eval python tools/recovery.py claim --actor \"$ACTOR\" --task \"$TASK\" $ARGS > $STATE/claim-$R.json 2>&1
