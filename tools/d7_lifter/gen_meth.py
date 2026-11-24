@@ -474,6 +474,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = typ_of(e) if (e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)) else {1: 'Byte', 2: 'Word'}.get(w, 'Integer')
             if w == 8 and DBLFIELD and getattr(e, 'double', False) and t == 'Integer':
                 t = 'Double'  # an 8-byte field the FPU reads as a qword
+            elif w == 8 and getattr(e, 'zero8', False) and t == 'Integer':
+                t = 'Int64'  # cleared through one zeroed register: an 8-byte ordinal
             elif w > 4:
                 # a record copied as a whole (RECCOPY): its own record type of that size
                 t = f'TR{w}'
@@ -494,7 +496,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     t = ot
             old = c['fields'].get(off)
             if old and old[1] != t:
-                if BOOLWIN and {old[1], t} == {'Boolean', 'Byte'}:
+                if {old[1], t} == {'Int64', 'Double'}:
+                    t = 'Double'
+                elif BOOLWIN and {old[1], t} == {'Boolean', 'Byte'}:
                     t = 'Boolean'  # a Boolean field also read or written as a byte
                     boolkeys.add(e.key())
                 elif SINGLEWIN and {old[1], t} == {'Single', 'Integer'} and not e.used_as_obj:
@@ -1306,7 +1310,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 parts.append(f'Pad{pi}: array[0..{off - pos - 1}] of Byte;'); pi += 1
             parts.append(f'{nm}: {t};')
             mr_ = re.fullmatch(r'TR([0-9]+)', t)
-            pos = off + (8 if t.startswith('TMP') else int(mr_[1]) if mr_ else {'Byte': 1, 'Word': 2, 'Boolean': 1, 'Double': 8}.get(t, 4))
+            pos = off + (8 if t.startswith('TMP') else int(mr_[1]) if mr_ else {'Byte': 1, 'Word': 2, 'Boolean': 1, 'Double': 8, 'Int64': 8}.get(t, 4))
         meths = []
         for i_ in range(c['slots']):
             found = [d for d, sl in c['meths'].values() if sl == i_]

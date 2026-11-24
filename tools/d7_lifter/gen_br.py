@@ -1030,6 +1030,13 @@ class Lifter(fpu.FPU):
                         # Delphi stores an Integer 0 through a zeroed register; an immediate 0 dword is a
                         # Single 0.0 (its bits are an immediate operand)
                         v = E('imm', 0); v.single = True
+                    if (ZERO8 and m[1] == 'dword' and v.k == 'imm' and v.a[0] == 0 and out and out[-1][0] == 'store'
+                            and out[-1][2] is v and out[-1][1].k == 'field' and out[-1][1].a[0] is base
+                            and out[-1][1].a[2] == 4 and out[-1][1].a[1] + 4 == fe.a[1] and not getattr(out[-1][1], 'zero8', False)):
+                        # one zeroed register stored into two adjacent dwords: an 8-byte field set to 0
+                        f8 = E('field', base, out[-1][1].a[1], 8); f8.zero8 = True
+                        out[-1] = ('store', f8, v)
+                        continue
                     out.append(('store', fe, v))
                     if STOREFIX and LOW.get(src, src) in ('eax', 'ecx', 'edx'):
                         loaded.discard(LOW.get(src, src))
@@ -1332,6 +1339,7 @@ LSTRLEN = __import__('os').environ.get('LSTRLEN', '1') == '1'
 RECADDR = __import__('os').environ.get('RECADDR', '1') == '1'
 FORINL = __import__('os').environ.get('FORINL', '1') == '1'
 TRYFIN = __import__('os').environ.get('TRYFIN', '1') == '1'
+ZERO8 = __import__('os').environ.get('ZERO8', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
