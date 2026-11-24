@@ -474,6 +474,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = typ_of(e) if (e.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == e.key() for cc in calls)) else {1: 'Byte', 2: 'Word'}.get(w, 'Integer')
             if w == 8 and DBLFIELD and getattr(e, 'double', False) and t == 'Integer':
                 t = 'Double'  # an 8-byte field the FPU reads as a qword
+            elif w == 8 and getattr(e, 'int64', False) and t == 'Integer':
+                t = 'Int64'  # two immediate zero dwords: Int64 := 0
             elif w == 8 and getattr(e, 'zero8', False) and t == 'Integer':
                 t = 'Double'  # cleared through one zeroed register: an 8-byte float (Double := 0)
             elif w > 4:

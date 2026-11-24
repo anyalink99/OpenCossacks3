@@ -1041,6 +1041,15 @@ class Lifter(fpu.FPU):
                         # Delphi stores an Integer 0 through a zeroed register; an immediate 0 dword is a
                         # Single 0.0 (its bits are an immediate operand)
                         v = E('imm', 0); v.single = True
+                    if (ZERO8I and m[1] == 'dword' and src.strip() == '0' and out and out[-1][0] == 'store'
+                            and getattr(out[-1][2], 'imm0', False) and out[-1][1].k == 'field' and out[-1][1].a[0] is base
+                            and out[-1][1].a[2] == 4 and out[-1][1].a[1] + 4 == fe.a[1]):
+                        # two immediate zero dwords at adjacent offsets: an Int64 field set to 0
+                        f8 = E('field', base, out[-1][1].a[1], 8); f8.int64 = True
+                        out[-1] = ('store', f8, E('imm', 0))
+                        continue
+                    if m[1] == 'dword' and src.strip() == '0' and v.k == 'imm':
+                        v.imm0 = True
                     if (ZERO8 and m[1] == 'dword' and v.k == 'imm' and v.a[0] == 0 and out and out[-1][0] == 'store'
                             and out[-1][2] is v and out[-1][1].k == 'field' and out[-1][1].a[0] is base
                             and out[-1][1].a[2] == 4 and out[-1][1].a[1] + 4 == fe.a[1] and not getattr(out[-1][1], 'zero8', False)):
@@ -1355,6 +1364,7 @@ FORINL = __import__('os').environ.get('FORINL', '1') == '1'
 TRYFIN = __import__('os').environ.get('TRYFIN', '1') == '1'
 ZERO8 = __import__('os').environ.get('ZERO8', '1') == '1'
 ZEROPOS = __import__('os').environ.get('ZEROPOS', '1') == '1'
+ZERO8I = __import__('os').environ.get('ZERO8I', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
