@@ -635,6 +635,7 @@
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json": "decomp/experiments/synedit-font-and-highlighter-data-20261120/verify.py",
     "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json": "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/verify.py",
+    "decomp/experiments/synedit-gutter-mouse-state-20261124/proof.json": "decomp/experiments/synedit-gutter-mouse-state-20261124/verify.py",
     "decomp/experiments/synedit-highlighter-construction-20261121/proof.json": "decomp/experiments/synedit-highlighter-construction-20261121/verify.py",
     "decomp/experiments/synedit-highlighter-registration-20261121/proof.json": "decomp/experiments/synedit-highlighter-registration-20261121/verify.py",
     "decomp/experiments/synedit-internal-bitmap-20261121/proof.json": "decomp/experiments/synedit-internal-bitmap-20261121/verify.py",
@@ -1560,6 +1561,7 @@
     "decomp/experiments/synedit-editing-20261115/proof.json",
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
     "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+    "decomp/experiments/synedit-gutter-mouse-state-20261124/proof.json",
     "decomp/experiments/synedit-highlighter-construction-20261121/proof.json",
     "decomp/experiments/synedit-highlighter-registration-20261121/proof.json",
     "decomp/experiments/synedit-internal-bitmap-20261121/proof.json",
@@ -318032,6 +318034,25 @@
     {
       "indexed_ranges": [
         [
+          9097536,
+          9098199
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-gutter-mouse-state-20261124/proof.json",
+        "recovered/project.json:set1091"
+      ],
+      "ranges": [
+        [
+          9097536,
+          9098199
+        ]
+      ],
+      "va": 9097536
+    },
+    {
+      "indexed_ranges": [
+        [
           9098200,
           9098542
         ]
@@ -338981,11 +339002,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.375156893400565,
-    "full_proved_bytes": 1801156,
-    "indexed_bytes": 1539846,
+    "byte_percentage": 51.397277111279706,
+    "full_proved_bytes": 1801819,
+    "indexed_bytes": 1540509,
     "outside_index_bytes": 261310,
-    "unique_bodies": 18385,
-    "unique_indexed_bodies": 15742
+    "unique_bodies": 18386,
+    "unique_indexed_bodies": 15743
   }
 }

@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Восстановлен TCustomSynEdit.MouseDown с исходным поведением поля редактора. Проверены динамический индекс −43 и двенадцать вызовов уже принятых процедур SynEdit. Прирост составил 663 уникальных байт. [Доказательство](../decomp/experiments/synedit-gutter-mouse-state-20261124/README.md).
+
 24 ноября 2026. Восстановлен Classes.RemoveFixups по вызову из слота Destroy класса TPersistent и привязке GlobalFixupList. Прирост составил 132 уникальных байт. [Доказательство](../decomp/experiments/stock-classes-persistent-remove-fixups-20261124/README.md).
 
 24 ноября 2026. Восстановлен Forms.TApplication.CreateHandle. Процедура регистрирует класс окна, создаёт окно приложения и настраивает системное меню. Прирост составил 429 уникальных байт. [Доказательство](../decomp/experiments/stock-forms-application-window-class-20261124/README.md).
