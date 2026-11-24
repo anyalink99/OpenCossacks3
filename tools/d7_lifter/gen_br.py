@@ -286,6 +286,11 @@ class Lifter(fpu.FPU):
                 rv = [li[1]['eax'], li[2]['eax']]
                 if BYTERES and any(_bytefield(v_) for v_ in rv) and all(_bytefield(v_) or (v_.k == 'imm' and 0 <= v_.a[0] < 256) for v_ in rv):
                     rtype = 'Byte'
+            elif (RESLOC and v is not None and v.k == 'local' and getattr(v, 'brloc', False)
+                  and not any(st[0] == 'exit_if' for st in body) and _only_stored(body, v, self.calls)):
+                # a branch local only assigned and returned at the end is Result itself
+                self.result_slot = v
+                body = self.result_stores(body)
             else:
                 if v is None or any(st[0] == 'exit_if' for st in body):
                     raise Fail('no result')
@@ -846,7 +851,13 @@ class Lifter(fpu.FPU):
                     if BRLOC and len(locs_) == 1:
                         loc_ = next(iter(locs_.values()))
                         if loc_ is not None and loc_.k == 'local' and getattr(loc_, 'brloc', False):
-                            self.consume(saved_regs[r]); out.append(('store_local', loc_, saved_regs[r])); merged[r] = loc_
+                            self.consume(saved_regs[r])
+                            zp_ = self.__dict__.get('_zpos', {}).get(id(saved_regs[r]))
+                            if ZEROPOS and zp_ is not None and zp_[0] == id(out) and zp_[1] <= len(out):
+                                out.insert(zp_[1], ('store_local', loc_, saved_regs[r]))  # at the zeroing, not at the if
+                            else:
+                                out.append(('store_local', loc_, saved_regs[r]))
+                            merged[r] = loc_
                             continue
                     raise Fail('callee-saved changed in branch')
                 if BRMERGE and else_part and r2 is not None:
@@ -1062,6 +1073,9 @@ class Lifter(fpu.FPU):
                 if a in REG32 or a in LOW:
                     r32 = LOW.get(a, a)
                     regs[r32] = E('imm', 0)
+                    if r32 in ('ebx', 'esi', 'edi'):
+                        # where a callee-saved register was zeroed: a branch local's `L := 0` goes here
+                        self.__dict__.setdefault('_zpos', {})[id(regs[r32])] = (id(out), len(out))
                     if r32 in ('eax', 'edx', 'ecx'):
                         loaded.add(r32)
                     continue
@@ -1340,7 +1354,32 @@ RECADDR = __import__('os').environ.get('RECADDR', '1') == '1'
 FORINL = __import__('os').environ.get('FORINL', '1') == '1'
 TRYFIN = __import__('os').environ.get('TRYFIN', '1') == '1'
 ZERO8 = __import__('os').environ.get('ZERO8', '1') == '1'
+ZEROPOS = __import__('os').environ.get('ZEROPOS', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
+
+
+def _only_stored(body, v, calls):
+    """v occurs only as the target of store_local statements in body."""
+    found = [False]
+
+    def f(e):
+        if e is v:
+            found[0] = True
+
+    def walk(tree):
+        for st in tree:
+            es = _exprs_of_stmt(st, calls)
+            if st[0] == 'store_local' and st[1] is v:
+                es = [st[2]]
+            for e in es:
+                _walk_e(e, calls, f, set())
+            for ch in _children(st):
+                walk(ch)
+    walk(body)
+    return not found[0]
+
+
+RESLOC = __import__('os').environ.get('RESLOC', '1') == '1'
 
 
 def _bytefield(v):
