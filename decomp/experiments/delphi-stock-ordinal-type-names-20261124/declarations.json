@@ -1,0 +1,137 @@
+{
+  "types": [
+    {
+      "va": 4332905,
+      "size": 13,
+      "type": "THelpContext",
+      "source": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+      "unit": "Classes",
+      "kind": 1,
+      "lexical": "-MaxLongint..MaxLongint",
+      "chunk": "asm/00_00421002.asm",
+      "anchors": [
+        {
+          "class_name": "TCommonDialog",
+          "class_vmt": 4447960,
+          "class_typeinfo": 4448076,
+          "prop": "HelpContext",
+          "prop_va": 4448143,
+          "pointer_cell": 4332900,
+          "unit": "Dialogs"
+        },
+        {
+          "class_name": "TVirtualListAction",
+          "class_vmt": 4500724,
+          "class_typeinfo": 4500844,
+          "prop": "HelpContext",
+          "prop_va": 4500987,
+          "pointer_cell": 4332900,
+          "unit": "ListActns"
+        },
+        {
+          "class_name": "TStaticListAction",
+          "class_vmt": 4501752,
+          "class_typeinfo": 4501876,
+          "prop": "HelpContext",
+          "prop_va": 4502018,
+          "pointer_cell": 4332900,
+          "unit": "ListActns"
+        }
+      ],
+      "symbol": "Classes.THelpContext.RTTI"
+    },
+    {
+      "va": 4332989,
+      "size": 10,
+      "type": "TShortCut",
+      "source": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+      "unit": "Classes",
+      "kind": 1,
+      "lexical": "Low(Word)..High(Word)",
+      "chunk": "asm/00_00421002.asm",
+      "anchors": [
+        {
+          "class_name": "TVirtualListAction",
+          "class_vmt": 4500724,
+          "class_typeinfo": 4500844,
+          "prop": "ShortCut",
+          "prop_va": 4501125,
+          "pointer_cell": 4332984,
+          "unit": "ListActns"
+        },
+        {
+          "class_name": "TStaticListAction",
+          "class_vmt": 4501752,
+          "class_typeinfo": 4501876,
+          "prop": "ShortCut",
+          "prop_va": 4502188,
+          "pointer_cell": 4332984,
+          "unit": "ListActns"
+        },
+        {
+          "class_name": "TAction",
+          "class_vmt": 4650872,
+          "class_typeinfo": 4650968,
+          "prop": "ShortCut",
+          "prop_va": 4651352,
+          "pointer_cell": 4332984,
+          "unit": "ActnList"
+        }
+      ],
+      "symbol": "Classes.TShortCut.RTTI"
+    },
+    {
+      "va": 4239081,
+      "size": 10,
+      "type": "TFileName",
+      "source": "decomp/reference/delphi7/Source/Rtl/Sys/SysUtils.pas",
+      "unit": "SysUtils",
+      "kind": 10,
+      "lexical": "type string",
+      "chunk": "asm/00_00401000.asm",
+      "anchors": [
+        {
+          "class_name": "TOpenDialog",
+          "class_vmt": 4448940,
+          "class_typeinfo": 4449108,
+          "prop": "FileName",
+          "prop_va": 4449178,
+          "pointer_cell": 4239076,
+          "unit": "Dialogs"
+        }
+      ],
+      "symbol": "SysUtils.TFileName.RTTI"
+    },
+    {
+      "va": 4227049,
+      "size": 5,
+      "type": "HWND",
+      "source": "decomp/reference/delphi7/Source/Rtl/Win/Windows.pas",
+      "unit": "Windows",
+      "kind": 1,
+      "lexical": "type LongWord",
+      "chunk": "asm/00_00401000.asm",
+      "anchors": [
+        {
+          "class_name": "TXViewer",
+          "class_vmt": 5749980,
+          "class_typeinfo": 5750044,
+          "prop": "Handle",
+          "prop_va": 5750105,
+          "pointer_cell": 4227044,
+          "unit": "XViewer"
+        },
+        {
+          "class_name": "TXVideoPlayer",
+          "class_vmt": 9247196,
+          "class_typeinfo": 9247360,
+          "prop": "Handle",
+          "prop_va": 9247400,
+          "pointer_cell": 4227044,
+          "unit": "XVideoPlayer"
+        }
+      ],
+      "symbol": "Windows.HWND.RTTI"
+    }
+  ]
+}

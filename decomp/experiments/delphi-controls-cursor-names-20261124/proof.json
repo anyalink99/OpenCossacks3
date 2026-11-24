@@ -1,0 +1,608 @@
+{
+  "functions": [],
+  "groups": {
+    "asm/00_00481002_library_resources.asm": [
+      {
+        "offset": 31258,
+        "size": 18,
+        "text": "crDefault",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31278,
+        "size": 16,
+        "text": "crArrow",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31294,
+        "size": 16,
+        "text": "crCross",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31310,
+        "size": 16,
+        "text": "crIBeam",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31326,
+        "size": 19,
+        "text": "crSizeNESW",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31346,
+        "size": 17,
+        "text": "crSizeNS",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31366,
+        "size": 19,
+        "text": "crSizeNWSE",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31386,
+        "size": 17,
+        "text": "crSizeWE",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31406,
+        "size": 18,
+        "text": "crUpArrow",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31426,
+        "size": 20,
+        "text": "crHourGlass",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31446,
+        "size": 15,
+        "text": "crDrag",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31462,
+        "size": 17,
+        "text": "crNoDrop",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31482,
+        "size": 17,
+        "text": "crHSplit",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31502,
+        "size": 17,
+        "text": "crVSplit",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31522,
+        "size": 20,
+        "text": "crMultiDrag",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31542,
+        "size": 18,
+        "text": "crSQLWait",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31562,
+        "size": 13,
+        "text": "crNo",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31578,
+        "size": 19,
+        "text": "crAppStart",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31598,
+        "size": 15,
+        "text": "crHelp",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31614,
+        "size": 20,
+        "text": "crHandPoint",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31634,
+        "size": 18,
+        "text": "crSizeAll",
+        "type": "AnsiString"
+      },
+      {
+        "offset": 31654,
+        "size": 15,
+        "text": "crSize",
+        "type": "AnsiString"
+      }
+    ]
+  },
+  "image_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+  "inputs": {
+    "decomp/decomp.py": "6b35d573ba86fc5eb9e084d960023c11eff530517b6972c0eaef049428822828",
+    "decomp/experiments/data-section-20261122/proof.json": "e5887627d8de683c1db2fd7925999de0a530ce4c68ad07d6230a551f9a3d11ac",
+    "decomp/experiments/delphi-controls-cursor-names-20261124/cases.json": "1868fc4169ab76628906c0c38d7f027ddd6a95800adcdf8393bbbaa91106cc98",
+    "decomp/experiments/delphi-controls-cursor-names-20261124/physical.py": "5d754d1c8afafb8ba50416322b7f1b7fec07923f12a724ab744871efdcb1484b",
+    "decomp/experiments/delphi-controls-cursor-names-20261124/verify.py": "e98672f8ced17c7c2c1d2f1be9e1d262d8ec1dffd4822cd5237a8033be6921e8",
+    "decomp/experiments/delphi-graphics-identifier-names-20261124/verify.py": "7818dd7773c05c1cf3afdbbc9c5fc6270b01132ffcd68da2fee9342aa2b70437",
+    "decomp/experiments/fixed-map-bindings-127/mixed_data_image.py": "bba424fc73a32c9c52cabec12c2103e1e6fbea074d9fae9916ad3127483f7db9",
+    "decomp/experiments/vcl-property-writes-and-identifiers-20261120/proof.json": "1cbb069c68668292e0a246169c2e102cca50bb13040081cc12ebd23a766ac984",
+    "decomp/recovered/asm/00_00481002_library_resources.asm": "015d5619ca7b2a25b02c3be130b5117492d9993d6963326b73f82b9249a68e8d",
+    "decomp/recovered/asm/initialized_data_008f3e64.asm": "0c47f67614c18ef1dc162e67b084c5821f96b276c1f2d31a8e23cea42e19b57c",
+    "decomp/recovered/pascal-vcl-142/AppEvnts.pas": "83c6b240ecd459d5ab5a9d8b14f9acf1d06c6260bdc875d486df108a3233dc79",
+    "decomp/recovered/pascal-vcl-142/BUTTONS.RES": "dbe02d91846d0469cd271167f073ab681b9ec2c48615e7a6e5ff81e3dfdd835d",
+    "decomp/recovered/pascal-vcl-142/Buttons.pas": "fdb1f1c25749ba4838f66381338dcb9d4d7868058d1573930c4b9735dd5a22da",
+    "decomp/recovered/pascal-vcl-142/CONTROLS.RES": "0510a80da4958c1992f29cfc8c39c194326b10dd02b6c424ff7bdce0b710d067",
+    "decomp/recovered/pascal-vcl-142/ComCtrls.pas": "d7d1273edd8e38d7d46564ffa1bdf43c8817ffce7096cf237b1c744ee4f7d28a",
+    "decomp/recovered/pascal-vcl-142/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/recovered/pascal-vcl-142/Dialogs.pas": "210df885b316f0584b4cc4e32f68466d9ee70549f9269d5ce0876673c154c98a",
+    "decomp/recovered/pascal-vcl-142/EXTDLGS.RES": "3d8fc38dcc9e61f08eb21592656dbfe09cddb632ff8112f4d3bfbaf6ed761353",
+    "decomp/recovered/pascal-vcl-142/ExtCtrls.pas": "7d0c0411779660a500121c98dc72af6d86d863f3e049bb4ae9312f2c447c0707",
+    "decomp/recovered/pascal-vcl-142/ExtDlgs.pas": "48eac5a27987d322403b8c73edc56785040afe7f7111bdc6f52dd653eaafed20",
+    "decomp/recovered/pascal-vcl-142/Forms.pas": "1bc77970ca3816b35765cb43738014b993274fe5a7424e3ab482e7889be9e65b",
+    "decomp/recovered/pascal-vcl-142/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/recovered/pascal-vcl-142/Grids.pas": "5acb223d70da972c4831e3069de4c9aacffb9fe4f35c777f950d952c1c6a136d",
+    "decomp/recovered/pascal-vcl-142/Mask.pas": "ee727639672d6c2e6e2e29c6999a95bd3fcdd8cab721e0592d937caaa069193d",
+    "decomp/recovered/pascal-vcl-142/MultiMon.pas": "a42112ce7cfd66ef225a23c4aeed8356297ea01e5c918dd766cc3db0506db545",
+    "decomp/recovered/pascal-vcl-142/OleServer.pas": "908b0615365d1f37534ac761a625287ad7b909be3120cfe7f05adf277f23a106",
+    "decomp/recovered/pascal-vcl-142/StdCtrls.pas": "6ca1fd55d12b539ad7ee359e6ea2ab10cec640108033835b6090a9254a06b2d6",
+    "decomp/recovered/pascal-vcl-142/SyncObjs.pas": "ab5867063301fc5974e18ba463461f84030d5b3a62a1fe1f2510a157dfe05153",
+    "decomp/recovered/pascal-vcl-142/Themes.pas": "784afb5b38b6008d9d06c1588a91a15617eb9a1c170a74cc19f1eef56ba15246",
+    "decomp/recovered/pascal-vcl-142/UxTheme.pas": "ab4120bddfd3155706e2f8f5cd95ee7705dce3e0a3c7960dfa7b80b30b5f8237",
+    "decomp/recovered/pascal-vcl-142/VCLProbe142.dpr": "1fed2edfd874837a6e7d45d83aa3a6973afe99240daf8a7617675e98f570b696",
+    "decomp/recovered/pascal-vcl-142/WinHelpViewer.pas": "ee38ba0702ea7c6b18a6538ebdccab7a85197ee6ac5eb5d7498a12e33960b8fa",
+    "decomp/recovered/tools/nasm.exe": "5f59c792cc3b92316a4e6d61cae192588a0d8f8fa30b33988a0f2230e5a9c22c",
+    "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas": "5d6d76d8f9eb7da823cef09e111d15fe00f3fa5f11cf25dfef20980fd5b8d79e",
+    "decomp/reference/delphi7/Source/Vcl/Controls.pas": "6d665cf612f0b11e87a8f3ba09202bd3429cb064dcdbebe840913b7bb7379c97",
+    "decomp/reference/delphi7/Source/Vcl/Graphics.pas": "1b987c279cdcbfb78a517ed836e780e934fca61ddad6654f83a86da569dbbd38",
+    "decomp/toolchain/c3/operand_storage_fields.py": "6318d981e60afc0b55376e190b5c2cd9621af82deba8738d4bddf28ae6f0b65f",
+    "decomp/toolchain/c3/typed_opaque_fields.py": "eb9685aa8ce4efe52a57ac98cbc347e1dcbc241556819498e3cbd1d44613d914",
+    "tools/recovery_carriers.py": "cdbce664bd2e9c8bb00a95fb98e2aac5dfd487a7f622f63eaaf2a7c5f13a7eec",
+    "tools/recovery_opaque_audit.py": "6a368e656965fec64f825034745f6f541419e05af586d401cd716c95a5820c97"
+  },
+  "module": "delphi-controls-cursor-names-20261124",
+  "objects": [
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4824900,
+      "field": {
+        "offset": 31258,
+        "size": 18,
+        "text": "crDefault",
+        "type": "AnsiString"
+      },
+      "file_offset": 556572,
+      "ordinal": 0,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crDefault",
+      "text": "crDefault",
+      "va": 4753948,
+      "value": 0
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4824920,
+      "field": {
+        "offset": 31278,
+        "size": 16,
+        "text": "crArrow",
+        "type": "AnsiString"
+      },
+      "file_offset": 556592,
+      "ordinal": 1,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crArrow",
+      "text": "crArrow",
+      "va": 4753968,
+      "value": 4294967294
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4824936,
+      "field": {
+        "offset": 31294,
+        "size": 16,
+        "text": "crCross",
+        "type": "AnsiString"
+      },
+      "file_offset": 556608,
+      "ordinal": 2,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crCross",
+      "text": "crCross",
+      "va": 4753984,
+      "value": 4294967293
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4824952,
+      "field": {
+        "offset": 31310,
+        "size": 16,
+        "text": "crIBeam",
+        "type": "AnsiString"
+      },
+      "file_offset": 556624,
+      "ordinal": 3,
+      "size": 16,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crIBeam",
+      "text": "crIBeam",
+      "va": 4754000,
+      "value": 4294967292
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4824968,
+      "field": {
+        "offset": 31326,
+        "size": 19,
+        "text": "crSizeNESW",
+        "type": "AnsiString"
+      },
+      "file_offset": 556640,
+      "ordinal": 4,
+      "size": 19,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crSizeNESW",
+      "text": "crSizeNESW",
+      "va": 4754016,
+      "value": 4294967290
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4824988,
+      "field": {
+        "offset": 31346,
+        "size": 17,
+        "text": "crSizeNS",
+        "type": "AnsiString"
+      },
+      "file_offset": 556660,
+      "ordinal": 5,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crSizeNS",
+      "text": "crSizeNS",
+      "va": 4754036,
+      "value": 4294967289
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825008,
+      "field": {
+        "offset": 31366,
+        "size": 19,
+        "text": "crSizeNWSE",
+        "type": "AnsiString"
+      },
+      "file_offset": 556680,
+      "ordinal": 6,
+      "size": 19,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crSizeNWSE",
+      "text": "crSizeNWSE",
+      "va": 4754056,
+      "value": 4294967288
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825028,
+      "field": {
+        "offset": 31386,
+        "size": 17,
+        "text": "crSizeWE",
+        "type": "AnsiString"
+      },
+      "file_offset": 556700,
+      "ordinal": 7,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crSizeWE",
+      "text": "crSizeWE",
+      "va": 4754076,
+      "value": 4294967287
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825048,
+      "field": {
+        "offset": 31406,
+        "size": 18,
+        "text": "crUpArrow",
+        "type": "AnsiString"
+      },
+      "file_offset": 556720,
+      "ordinal": 8,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crUpArrow",
+      "text": "crUpArrow",
+      "va": 4754096,
+      "value": 4294967286
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825068,
+      "field": {
+        "offset": 31426,
+        "size": 20,
+        "text": "crHourGlass",
+        "type": "AnsiString"
+      },
+      "file_offset": 556740,
+      "ordinal": 9,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crHourGlass",
+      "text": "crHourGlass",
+      "va": 4754116,
+      "value": 4294967285
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825088,
+      "field": {
+        "offset": 31446,
+        "size": 15,
+        "text": "crDrag",
+        "type": "AnsiString"
+      },
+      "file_offset": 556760,
+      "ordinal": 10,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crDrag",
+      "text": "crDrag",
+      "va": 4754136,
+      "value": 4294967284
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825104,
+      "field": {
+        "offset": 31462,
+        "size": 17,
+        "text": "crNoDrop",
+        "type": "AnsiString"
+      },
+      "file_offset": 556776,
+      "ordinal": 11,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crNoDrop",
+      "text": "crNoDrop",
+      "va": 4754152,
+      "value": 4294967283
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825124,
+      "field": {
+        "offset": 31482,
+        "size": 17,
+        "text": "crHSplit",
+        "type": "AnsiString"
+      },
+      "file_offset": 556796,
+      "ordinal": 12,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crHSplit",
+      "text": "crHSplit",
+      "va": 4754172,
+      "value": 4294967282
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825144,
+      "field": {
+        "offset": 31502,
+        "size": 17,
+        "text": "crVSplit",
+        "type": "AnsiString"
+      },
+      "file_offset": 556816,
+      "ordinal": 13,
+      "size": 17,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crVSplit",
+      "text": "crVSplit",
+      "va": 4754192,
+      "value": 4294967281
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825164,
+      "field": {
+        "offset": 31522,
+        "size": 20,
+        "text": "crMultiDrag",
+        "type": "AnsiString"
+      },
+      "file_offset": 556836,
+      "ordinal": 14,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crMultiDrag",
+      "text": "crMultiDrag",
+      "va": 4754212,
+      "value": 4294967280
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825184,
+      "field": {
+        "offset": 31542,
+        "size": 18,
+        "text": "crSQLWait",
+        "type": "AnsiString"
+      },
+      "file_offset": 556856,
+      "ordinal": 15,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crSQLWait",
+      "text": "crSQLWait",
+      "va": 4754232,
+      "value": 4294967279
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825204,
+      "field": {
+        "offset": 31562,
+        "size": 13,
+        "text": "crNo",
+        "type": "AnsiString"
+      },
+      "file_offset": 556876,
+      "ordinal": 16,
+      "size": 13,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crNo",
+      "text": "crNo",
+      "va": 4754252,
+      "value": 4294967278
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825220,
+      "field": {
+        "offset": 31578,
+        "size": 19,
+        "text": "crAppStart",
+        "type": "AnsiString"
+      },
+      "file_offset": 556892,
+      "ordinal": 17,
+      "size": 19,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crAppStart",
+      "text": "crAppStart",
+      "va": 4754268,
+      "value": 4294967277
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825240,
+      "field": {
+        "offset": 31598,
+        "size": 15,
+        "text": "crHelp",
+        "type": "AnsiString"
+      },
+      "file_offset": 556912,
+      "ordinal": 18,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crHelp",
+      "text": "crHelp",
+      "va": 4754288,
+      "value": 4294967276
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825256,
+      "field": {
+        "offset": 31614,
+        "size": 20,
+        "text": "crHandPoint",
+        "type": "AnsiString"
+      },
+      "file_offset": 556928,
+      "ordinal": 19,
+      "size": 20,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crHandPoint",
+      "text": "crHandPoint",
+      "va": 4754304,
+      "value": 4294967275
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825276,
+      "field": {
+        "offset": 31634,
+        "size": 18,
+        "text": "crSizeAll",
+        "type": "AnsiString"
+      },
+      "file_offset": 556948,
+      "ordinal": 20,
+      "size": 18,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crSizeAll",
+      "text": "crSizeAll",
+      "va": 4754324,
+      "value": 4294967274
+    },
+    {
+      "chunk": "asm/00_00481002_library_resources.asm",
+      "compiled_header": 4825296,
+      "field": {
+        "offset": 31654,
+        "size": 15,
+        "text": "crSize",
+        "type": "AnsiString"
+      },
+      "file_offset": 556968,
+      "ordinal": 21,
+      "size": 15,
+      "source": "decomp/recovered/pascal-vcl-142/Controls.pas",
+      "symbol": "Controls.Cursors.crSize",
+      "text": "crSize",
+      "va": 4754344,
+      "value": 4294967274
+    }
+  ],
+  "physical_bytes": 380,
+  "pins": {
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "substitution": {
+    "control_sha256": "2b9adae1bdd0736a1ac4146e946f35e61a42e3e85ccd696a5e131c4154ec450d",
+    "inverted_bytes": 380,
+    "restored_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040"
+  },
+  "table_witnesses": [
+    {
+      "compiled_table": 5001800,
+      "native": 4754360,
+      "native_table": 9387620,
+      "operand": 3,
+      "sha256": "d429cf10ee910f934ca15b496cc3cc136c32301c359ba15e3dbb9add582bb862",
+      "symbol": "Controls.cursortoident"
+    },
+    {
+      "compiled_table": 5001800,
+      "native": 4754376,
+      "native_table": 9387620,
+      "operand": 3,
+      "sha256": "2bcb90a2eeed752519d16bb354bae9e8ac577cfb628c11da9ac61c01b73e2028",
+      "symbol": "Controls.identtocursor"
+    }
+  ]
+}

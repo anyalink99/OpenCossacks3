@@ -1,0 +1,229 @@
+{
+  "enums": [
+    {
+      "unit": "Classes",
+      "name": "TAlignment",
+      "items": [
+        "taLeftJustify",
+        "taRightJustify",
+        "taCenter"
+      ],
+      "source": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+      "header": 4332568,
+      "enum_unit": true,
+      "fields": [
+        {
+          "va": 4332569,
+          "file_offset": 135193,
+          "size": 11,
+          "role": "type_name",
+          "text": "TAlignment",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332593,
+          "file_offset": 135217,
+          "size": 14,
+          "role": "enumerators",
+          "text": "taLeftJustify",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332607,
+          "file_offset": 135231,
+          "size": 15,
+          "role": "enumerators",
+          "text": "taRightJustify",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332622,
+          "file_offset": 135246,
+          "size": 9,
+          "role": "enumerators",
+          "text": "taCenter",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332631,
+          "file_offset": 135255,
+          "size": 8,
+          "role": "unit",
+          "text": "Classes",
+          "chunk": "asm/00_00421002.asm"
+        }
+      ]
+    },
+    {
+      "unit": "Classes",
+      "name": "TBiDiMode",
+      "items": [
+        "bdLeftToRight",
+        "bdRightToLeft",
+        "bdRightToLeftNoAlign",
+        "bdRightToLeftReadingOnly"
+      ],
+      "source": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+      "header": 4332684,
+      "enum_unit": true,
+      "fields": [
+        {
+          "va": 4332685,
+          "file_offset": 135309,
+          "size": 10,
+          "role": "type_name",
+          "text": "TBiDiMode",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332708,
+          "file_offset": 135332,
+          "size": 14,
+          "role": "enumerators",
+          "text": "bdLeftToRight",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332722,
+          "file_offset": 135346,
+          "size": 14,
+          "role": "enumerators",
+          "text": "bdRightToLeft",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332736,
+          "file_offset": 135360,
+          "size": 21,
+          "role": "enumerators",
+          "text": "bdRightToLeftNoAlign",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332757,
+          "file_offset": 135381,
+          "size": 25,
+          "role": "enumerators",
+          "text": "bdRightToLeftReadingOnly",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332782,
+          "file_offset": 135406,
+          "size": 8,
+          "role": "unit",
+          "text": "Classes",
+          "chunk": "asm/00_00421002.asm"
+        }
+      ]
+    },
+    {
+      "unit": "Classes",
+      "name": "THelpType",
+      "items": [
+        "htKeyword",
+        "htContext"
+      ],
+      "source": "decomp/reference/delphi7/Source/Rtl/Common/Classes.pas",
+      "header": 4332932,
+      "enum_unit": true,
+      "fields": [
+        {
+          "va": 4332933,
+          "file_offset": 135557,
+          "size": 10,
+          "role": "type_name",
+          "text": "THelpType",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332956,
+          "file_offset": 135580,
+          "size": 10,
+          "role": "enumerators",
+          "text": "htKeyword",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332966,
+          "file_offset": 135590,
+          "size": 10,
+          "role": "enumerators",
+          "text": "htContext",
+          "chunk": "asm/00_00421002.asm"
+        },
+        {
+          "va": 4332976,
+          "file_offset": 135600,
+          "size": 8,
+          "role": "unit",
+          "text": "Classes",
+          "chunk": "asm/00_00421002.asm"
+        }
+      ]
+    },
+    {
+      "unit": "ListActns",
+      "name": "TListItemsSortType",
+      "items": [
+        "stNone",
+        "stData",
+        "stText",
+        "stBoth"
+      ],
+      "source": "decomp/reference/delphi7/Source/Vcl/ListActns.pas",
+      "header": 4499620,
+      "enum_unit": true,
+      "fields": [
+        {
+          "va": 4499621,
+          "file_offset": 302245,
+          "size": 19,
+          "role": "type_name",
+          "text": "TListItemsSortType",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm"
+        },
+        {
+          "va": 4499653,
+          "file_offset": 302277,
+          "size": 7,
+          "role": "enumerators",
+          "text": "stNone",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm"
+        },
+        {
+          "va": 4499660,
+          "file_offset": 302284,
+          "size": 7,
+          "role": "enumerators",
+          "text": "stData",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm"
+        },
+        {
+          "va": 4499667,
+          "file_offset": 302291,
+          "size": 7,
+          "role": "enumerators",
+          "text": "stText",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm"
+        },
+        {
+          "va": 4499674,
+          "file_offset": 302298,
+          "size": 7,
+          "role": "enumerators",
+          "text": "stBoth",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm"
+        },
+        {
+          "va": 4499681,
+          "file_offset": 302305,
+          "size": 10,
+          "role": "unit",
+          "text": "ListActns",
+          "chunk": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm"
+        }
+      ]
+    }
+  ]
+}

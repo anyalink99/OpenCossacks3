@@ -1,0 +1,308 @@
+{
+  "targets": [
+    {
+      "va": 4256548,
+      "size": 11,
+      "text": "gg",
+      "asm": "asm/00_00401000.asm",
+      "witness": {
+        "body": 4256196,
+        "symbol": "SysUtils.ConvertEraString",
+        "unit": "sysutils",
+        "layer": "delphi-toolbar-wrap-and-locale-era-20261121-02",
+        "offset": 84,
+        "source": "pascal-rtl-locale/SysUtils.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "SysUtils.ConvertEraString.literal.84"
+    },
+    {
+      "va": 5958812,
+      "size": 19,
+      "text": "WS2_32.DLL",
+      "asm": "asm/00_005a1012.asm",
+      "witness": {
+        "body": 5958576,
+        "symbol": "IdWinSock2.WSAStartup",
+        "unit": "idwinsock2",
+        "layer": "library-indy-startup-20261121",
+        "offset": 94,
+        "source": "pascal-fast-script-98ab/IdWinsock2.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "IdWinSock2.WSAStartup.literal.94"
+    },
+    {
+      "va": 9048168,
+      "size": 48,
+      "text": "SetBaseFont: 'Value' must be specified.",
+      "asm": "asm/00_008a1032.asm",
+      "witness": {
+        "body": 9048064,
+        "symbol": "SynTextDrawer.TheTextDrawer.SetBaseFont",
+        "unit": "syntextdrawer",
+        "layer": "synedit-font-selection-and-highlighter-registry-20261120",
+        "offset": 78,
+        "source": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+        "evidence": "immortal_ansi_string_186ebecfc7d0f46cb0b0c7389d4b84ccb60c8554df7d2b66981ed980fb6acbbd"
+      },
+      "symbol": "SynTextDrawer.TheTextDrawer.SetBaseFont.literal.78"
+    },
+    {
+      "va": 9092624,
+      "size": 23,
+      "text": "SynEditWrapped",
+      "asm": "asm/00_008a1032.asm",
+      "witness": {
+        "body": 9091588,
+        "symbol": "SynEdit.TCustomSynEdit.Create",
+        "unit": "synedit",
+        "layer": "delphi-synedit-construction-and-input-20261121-01",
+        "offset": 347,
+        "source": "pascal-synedit79/upstream/SynEdit.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "SynEdit.TCustomSynEdit.Create.literal.347"
+    },
+    {
+      "va": 9092652,
+      "size": 20,
+      "text": "Courier New",
+      "asm": "asm/00_008a1032.asm",
+      "witness": {
+        "body": 9091588,
+        "symbol": "SynEdit.TCustomSynEdit.Create",
+        "unit": "synedit",
+        "layer": "delphi-synedit-construction-and-input-20261121-01",
+        "offset": 473,
+        "source": "pascal-synedit79/upstream/SynEdit.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "SynEdit.TCustomSynEdit.Create.literal.473"
+    },
+    {
+      "va": 9174360,
+      "size": 33,
+      "text": "\\SOFTWARE\\Unicorn\\Unicor",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9174208,
+        "symbol": "SynHighlighterPas.TSynPasSyn.EnumUserSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-native-registry-20261121",
+        "offset": 50,
+        "source": "pascal-synedit-registry-20261121/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_987cb781d458ffc7eb8d955ad4f23ca1333ac5fab1a79432c1efbbf3e2eff60c"
+      },
+      "symbol": "SynHighlighterPas.TSynPasSyn.EnumUserSettings.literal.50"
+    },
+    {
+      "va": 9174588,
+      "size": 34,
+      "text": "\\Software\\Unicorn\\Unicor\\",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9174396,
+        "symbol": "SynHighlighterPas.ReadDelphi2Or3",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-native-registry-20261121",
+        "offset": 105,
+        "source": "pascal-synedit-registry-20261121/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_93ea82993dc5015b03e9365f32b1d271ebc304172e1aa66cfcf832d9759fb3ea"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphi2Or3.literal.105"
+    },
+    {
+      "va": 9174624,
+      "size": 19,
+      "text": "\\Highlight",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9174396,
+        "symbol": "SynHighlighterPas.ReadDelphi2Or3",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-native-registry-20261121",
+        "offset": 113,
+        "source": "pascal-synedit-registry-20261121/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_c561eabd4b723d739ca3c8e4b0a7118e724d453181217038af6c744044384920"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphi2Or3.literal.113"
+    },
+    {
+      "va": 9174784,
+      "size": 34,
+      "text": "\\Software\\Unicorn\\Unicor\\",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9174644,
+        "symbol": "SynHighlighterPas.ReadDelphi4OrMore",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-native-registry-20261121",
+        "offset": 57,
+        "source": "pascal-synedit-registry-20261121/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_93ea82993dc5015b03e9365f32b1d271ebc304172e1aa66cfcf832d9759fb3ea"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphi4OrMore.literal.57"
+    },
+    {
+      "va": 9174820,
+      "size": 26,
+      "text": "\\Editor\\Highlight",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9174644,
+        "symbol": "SynHighlighterPas.ReadDelphi4OrMore",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-native-registry-20261121",
+        "offset": 65,
+        "source": "pascal-synedit-registry-20261121/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_0fd8f38eda2193024ac5acefecb899bbd76324816273ea636cc5dca812eeae4f"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphi4OrMore.literal.65"
+    },
+    {
+      "va": 9175816,
+      "size": 18,
+      "text": "Assembler",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 282,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_a645e1a26970b7569eeb150184bd2ad51b574acaf2e64e3cd99b6ff4a17a8fde"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.282"
+    },
+    {
+      "va": 9175836,
+      "size": 16,
+      "text": "Comment",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 306,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_6ee98f4ca68603183c8b9107c20dd5329a53d4c3abc04dd02cf15b6c451e3275"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.306"
+    },
+    {
+      "va": 9175852,
+      "size": 19,
+      "text": "Identifier",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 325,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_59bae7e20a523dd6bd65533acebd06bd80bd7ade8ddc04abb465cfd0aa673992"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.325"
+    },
+    {
+      "va": 9175872,
+      "size": 22,
+      "text": "Reserved word",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 345,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_ac5a04ba00aa04800f750cfea0221e4194172c1379e9accdf9ca1ac44047d4a9"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.345"
+    },
+    {
+      "va": 9175896,
+      "size": 15,
+      "text": "Number",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 365,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_cd61cc79d4ba842bccb321139a1553575fe43ab33f4322846dc61df3ca8019a1"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.365"
+    },
+    {
+      "va": 9175912,
+      "size": 19,
+      "text": "Whitespace",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 384,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_98255deef91fe3fce80e0c43ddaeb2cff7dfea4d044ac3d19ccc41c02c9cb725"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.384"
+    },
+    {
+      "va": 9175932,
+      "size": 15,
+      "text": "String",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 404,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_8599f08e1499e96181d9deabd5e134c08bd3259a3c3819ae3443cd93f5c3cff3"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.404"
+    },
+    {
+      "va": 9175948,
+      "size": 15,
+      "text": "Symbol",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9175020,
+        "symbol": "SynHighlighterPas.ReadDelphiSettings",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-highlighter-construction-20261121",
+        "offset": 423,
+        "source": "pascal-synedit78/upstream/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_36e33de29847dee0aa005bc62d42882e598e52f2c97283d5cef47d0d9fff563c"
+      },
+      "symbol": "SynHighlighterPas.ReadDelphiSettings.literal.423"
+    },
+    {
+      "va": 9176056,
+      "size": 32,
+      "text": "{ Syntax highlighting }",
+      "asm": "asm/00_008b1033.asm",
+      "witness": {
+        "body": 9176036,
+        "symbol": "SynHighlighterPas.TSynPasSyn.GetSampleSource",
+        "unit": "synhighlighterpas",
+        "layer": "synedit-native-registry-20261121",
+        "offset": 6,
+        "source": "pascal-synedit-registry-20261121/SynHighlighterPas.pas",
+        "evidence": "immortal_ansi_string_890af9bf58e5fd70181f29a69ffbd9cbd6bb7cc05720eb88a3a240e9fe15a342"
+      },
+      "symbol": "SynHighlighterPas.TSynPasSyn.GetSampleSource.literal.6"
+    }
+  ]
+}

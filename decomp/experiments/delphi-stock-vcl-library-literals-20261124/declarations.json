@@ -1,0 +1,1410 @@
+{
+  "targets": [
+    {
+      "va": 4431572,
+      "size": 11,
+      "text": "USER32.DLL",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4431476,
+        "symbol": "MultiMon.InitMultiMonStubs",
+        "unit": "multimon",
+        "layer": "fast-vcl-113",
+        "offset": 1,
+        "source": "pascal-fast-vcl-113/MultiMon.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "MultiMon.InitMultiMonStubs.StockLiteral.1",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/MultiMon.pas"
+    },
+    {
+      "va": 4434448,
+      "size": 21,
+      "text": "InitCommonControlsEx",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4434376,
+        "symbol": "CommCtrl.InitComCtl",
+        "unit": "commctrl",
+        "layer": "delphi-bookmarks-and-rtl-20261121-02",
+        "offset": 34,
+        "source": "pascal-commctrl-listview/CommCtrl.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "CommCtrl.InitComCtl.StockLiteral.34",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/CommCtrl.pas"
+    },
+    {
+      "va": 4440572,
+      "size": 13,
+      "text": "comctl32.dll",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 3,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.3",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440588,
+      "size": 17,
+      "text": "InitializeFlatSB",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 23,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.23",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440608,
+      "size": 19,
+      "text": "UninitializeFlatSB",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 39,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.39",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440628,
+      "size": 21,
+      "text": "FlatSB_GetScrollProp",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 55,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.55",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440652,
+      "size": 21,
+      "text": "FlatSB_SetScrollProp",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 71,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.71",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440676,
+      "size": 23,
+      "text": "FlatSB_EnableScrollBar",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 87,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.87",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440700,
+      "size": 21,
+      "text": "FlatSB_ShowScrollBar",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 120,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.120",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440724,
+      "size": 22,
+      "text": "FlatSB_GetScrollRange",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 153,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.153",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440748,
+      "size": 21,
+      "text": "FlatSB_GetScrollInfo",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 186,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.186",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440772,
+      "size": 20,
+      "text": "FlatSB_GetScrollPos",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 219,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.219",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440792,
+      "size": 20,
+      "text": "FlatSB_SetScrollPos",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 252,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.252",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440812,
+      "size": 21,
+      "text": "FlatSB_SetScrollInfo",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 285,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.285",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4440836,
+      "size": 22,
+      "text": "FlatSB_SetScrollRange",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4440216,
+        "symbol": "FlatSB.InitFlatSB",
+        "unit": "flatsb",
+        "layer": "delphi-stock-vcl-dialogs-20261120",
+        "offset": 318,
+        "source": "pascal-stock-vcl-dialogs-20261120/FlatSB.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "FlatSB.InitFlatSB.StockLiteral.318",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/FlatSB.pas"
+    },
+    {
+      "va": 4443344,
+      "size": 12,
+      "text": "uxtheme.dll",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 50,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.50",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443356,
+      "size": 14,
+      "text": "OpenThemeData",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 71,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.71",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443372,
+      "size": 15,
+      "text": "CloseThemeData",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 89,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.89",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443388,
+      "size": 20,
+      "text": "DrawThemeBackground",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 107,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.107",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443408,
+      "size": 14,
+      "text": "DrawThemeText",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 125,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.125",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443424,
+      "size": 30,
+      "text": "GetThemeBackgroundContentRect",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 143,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.143",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443456,
+      "size": 17,
+      "text": "GetThemePartSize",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 179,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.179",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443476,
+      "size": 19,
+      "text": "GetThemeTextExtent",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 197,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.197",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443496,
+      "size": 20,
+      "text": "GetThemeTextMetrics",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 215,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.215",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443516,
+      "size": 25,
+      "text": "GetThemeBackgroundRegion",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 233,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.233",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443544,
+      "size": 23,
+      "text": "HitTestThemeBackground",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 251,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.251",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443568,
+      "size": 14,
+      "text": "DrawThemeEdge",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 269,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.269",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443584,
+      "size": 14,
+      "text": "DrawThemeIcon",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 287,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.287",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443600,
+      "size": 19,
+      "text": "IsThemePartDefined",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 305,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.305",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443620,
+      "size": 38,
+      "text": "IsThemeBackgroundPartiallyTransparent",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 323,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.323",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443660,
+      "size": 14,
+      "text": "GetThemeColor",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 341,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.341",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443676,
+      "size": 15,
+      "text": "GetThemeMetric",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 359,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.359",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443692,
+      "size": 15,
+      "text": "GetThemeString",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 377,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.377",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443708,
+      "size": 13,
+      "text": "GetThemeBool",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 395,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.395",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443724,
+      "size": 12,
+      "text": "GetThemeInt",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 413,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.413",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443736,
+      "size": 18,
+      "text": "GetThemeEnumValue",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 431,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.431",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443756,
+      "size": 17,
+      "text": "GetThemePosition",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 449,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.449",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443776,
+      "size": 13,
+      "text": "GetThemeFont",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 467,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.467",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443792,
+      "size": 13,
+      "text": "GetThemeRect",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 485,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.485",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443808,
+      "size": 16,
+      "text": "GetThemeMargins",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 503,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.503",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443824,
+      "size": 16,
+      "text": "GetThemeIntList",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 521,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.521",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443840,
+      "size": 23,
+      "text": "GetThemePropertyOrigin",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 539,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.539",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443864,
+      "size": 15,
+      "text": "SetWindowTheme",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 557,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.557",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443880,
+      "size": 17,
+      "text": "GetThemeFilename",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 575,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.575",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443900,
+      "size": 17,
+      "text": "GetThemeSysColor",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 593,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.593",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443920,
+      "size": 22,
+      "text": "GetThemeSysColorBrush",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 611,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.611",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443944,
+      "size": 16,
+      "text": "GetThemeSysBool",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 629,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.629",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443960,
+      "size": 16,
+      "text": "GetThemeSysSize",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 647,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.647",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443976,
+      "size": 16,
+      "text": "GetThemeSysFont",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 665,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.665",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4443992,
+      "size": 18,
+      "text": "GetThemeSysString",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 683,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.683",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444012,
+      "size": 15,
+      "text": "GetThemeSysInt",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 701,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.701",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444028,
+      "size": 14,
+      "text": "IsThemeActive",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 719,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.719",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444044,
+      "size": 12,
+      "text": "IsAppThemed",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 737,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.737",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444056,
+      "size": 15,
+      "text": "GetWindowTheme",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 755,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.755",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444072,
+      "size": 25,
+      "text": "EnableThemeDialogTexture",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 773,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.773",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444100,
+      "size": 28,
+      "text": "IsThemeDialogTextureEnabled",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 791,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.791",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444128,
+      "size": 22,
+      "text": "GetThemeAppProperties",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 809,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.809",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444152,
+      "size": 22,
+      "text": "SetThemeAppProperties",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 827,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.827",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444176,
+      "size": 20,
+      "text": "GetCurrentThemeName",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 845,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.845",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444196,
+      "size": 30,
+      "text": "GetThemeDocumentationProperty",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 863,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.863",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444228,
+      "size": 26,
+      "text": "DrawThemeParentBackground",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 881,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.881",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4444256,
+      "size": 14,
+      "text": "EnableTheming",
+      "asm": "asm/00_00431002_dialog_resources.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4442380,
+        "symbol": "UxTheme.InitThemeLibrary",
+        "unit": "uxtheme",
+        "layer": "official-vcl-136",
+        "offset": 899,
+        "source": "pascal-vcl-136/UxTheme.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "UxTheme.InitThemeLibrary.StockLiteral.899",
+      "archive": "decomp/reference/delphi7/Source/Rtl/Win/UxTheme.pas"
+    },
+    {
+      "va": 4494896,
+      "size": 21,
+      "text": "PicturePanel",
+      "asm": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4494164,
+        "symbol": "ExtDlgs.TOpenPictureDialog.Create",
+        "unit": "extdlgs",
+        "layer": "bulk-vcl-loadres-20261121",
+        "offset": 101,
+        "source": "pascal-vcl-142/ExtDlgs.pas",
+        "evidence": "immortal_ansi_string_06d804d9ca4b937c005b1b74f2a3a1f92b787944988f17451324664d9c549283",
+        "cell": null
+      },
+      "symbol": "ExtDlgs.TOpenPictureDialog.Create.StockLiteral.101",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ExtDlgs.pas"
+    },
+    {
+      "va": 4494920,
+      "size": 21,
+      "text": "PictureLabel",
+      "asm": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4494164,
+        "symbol": "ExtDlgs.TOpenPictureDialog.Create",
+        "unit": "extdlgs",
+        "layer": "bulk-vcl-loadres-20261121",
+        "offset": 206,
+        "source": "pascal-vcl-142/ExtDlgs.pas",
+        "evidence": "immortal_ansi_string_dcd62395b9ac13110a8c3a6db705e89a9a98544a7ef59066988f23d2d445bddb",
+        "cell": null
+      },
+      "symbol": "ExtDlgs.TOpenPictureDialog.Create.StockLiteral.206",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ExtDlgs.pas"
+    },
+    {
+      "va": 4494944,
+      "size": 22,
+      "text": "PreviewButton",
+      "asm": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4494164,
+        "symbol": "ExtDlgs.TOpenPictureDialog.Create",
+        "unit": "extdlgs",
+        "layer": "bulk-vcl-loadres-20261121",
+        "offset": 307,
+        "source": "pascal-vcl-142/ExtDlgs.pas",
+        "evidence": "immortal_ansi_string_49902fa0540717b2c241ac426a32c8ec3cb524775f79a2dd5a5ed9152a007c28",
+        "cell": null
+      },
+      "symbol": "ExtDlgs.TOpenPictureDialog.Create.StockLiteral.307",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ExtDlgs.pas"
+    },
+    {
+      "va": 4494968,
+      "size": 21,
+      "text": "PREVIEWGLYPH",
+      "asm": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4494164,
+        "symbol": "ExtDlgs.TOpenPictureDialog.Create",
+        "unit": "extdlgs",
+        "layer": "bulk-vcl-loadres-20261121",
+        "offset": 359,
+        "source": "pascal-vcl-142/ExtDlgs.pas",
+        "evidence": "immortal_ansi_string_7382ef9507b16bcc3380a6eee958396e5e2197a1428feb57b48998aca40ebde2",
+        "cell": null
+      },
+      "symbol": "ExtDlgs.TOpenPictureDialog.Create.StockLiteral.359",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ExtDlgs.pas"
+    },
+    {
+      "va": 4494992,
+      "size": 19,
+      "text": "PaintPanel",
+      "asm": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4494164,
+        "symbol": "ExtDlgs.TOpenPictureDialog.Create",
+        "unit": "extdlgs",
+        "layer": "bulk-vcl-loadres-20261121",
+        "offset": 461,
+        "source": "pascal-vcl-142/ExtDlgs.pas",
+        "evidence": "immortal_ansi_string_d83daad823beb2129bc363ccec3048c857eda556c55021fc4fed84cc6aa22437",
+        "cell": null
+      },
+      "symbol": "ExtDlgs.TOpenPictureDialog.Create.StockLiteral.461",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ExtDlgs.pas"
+    },
+    {
+      "va": 4495012,
+      "size": 17,
+      "text": "PaintBox",
+      "asm": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4494164,
+        "symbol": "ExtDlgs.TOpenPictureDialog.Create",
+        "unit": "extdlgs",
+        "layer": "bulk-vcl-loadres-20261121",
+        "offset": 587,
+        "source": "pascal-vcl-142/ExtDlgs.pas",
+        "evidence": "immortal_ansi_string_dabf9d54602dab50f666da863e5900f1d27d5fb9f15b0b0498b778d5578abb82",
+        "cell": null
+      },
+      "symbol": "ExtDlgs.TOpenPictureDialog.Create.StockLiteral.587",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ExtDlgs.pas"
+    },
+    {
+      "va": 4495832,
+      "size": 12,
+      "text": "DLGTEMPLATE",
+      "asm": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4495792,
+        "symbol": "ExtDlgs.TOpenPictureDialog.Execute",
+        "unit": "extdlgs",
+        "layer": "vcl-common-controls-styles-and-links-20261120",
+        "offset": 18,
+        "source": "pascal-vcl-142/ExtDlgs.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "ExtDlgs.TOpenPictureDialog.Execute.StockLiteral.18",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ExtDlgs.pas"
+    },
+    {
+      "va": 4647660,
+      "size": 16,
+      "text": "JumpID(\"\",\"%s\")",
+      "asm": "asm/00_00461002.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4647400,
+        "symbol": "WinHelpViewer.TWinHelpViewer.DisplayTopic",
+        "unit": "winhelpviewer",
+        "layer": "vcl-help-memo-and-resource-cleanup-20261120",
+        "offset": 63,
+        "source": "pascal-vcl-142/WinHelpViewer.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "WinHelpViewer.TWinHelpViewer.DisplayTopic.StockLiteral.63",
+      "archive": "decomp/reference/delphi7/Source/Vcl/WinHelpViewer.pas"
+    },
+    {
+      "va": 4648272,
+      "size": 11,
+      "text": "MS_WINHELP",
+      "asm": "asm/00_00461002.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4648192,
+        "symbol": "WinHelpViewer.WindowEnumerationTester",
+        "unit": "winhelpviewer",
+        "layer": "vcl-winhelp-window-enumeration-20261120",
+        "offset": 36,
+        "source": "pascal-vcl-142/WinHelpViewer.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "WinHelpViewer.WindowEnumerationTester.StockLiteral.36",
+      "archive": "decomp/reference/delphi7/Source/Vcl/WinHelpViewer.pas"
+    },
+    {
+      "va": 4648364,
+      "size": 7,
+      "text": "#32770",
+      "asm": "asm/00_00461002.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4648284,
+        "symbol": "WinHelpViewer.DialogEnumerationTester",
+        "unit": "winhelpviewer",
+        "layer": "vcl-winhelp-window-enumeration-20261120",
+        "offset": 36,
+        "source": "pascal-vcl-142/WinHelpViewer.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "WinHelpViewer.DialogEnumerationTester.StockLiteral.36",
+      "archive": "decomp/reference/delphi7/Source/Vcl/WinHelpViewer.pas"
+    },
+    {
+      "va": 4716960,
+      "size": 18,
+      "text": "ImageList_WriteEx",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 4716656,
+        "symbol": "ImgList.TCustomImageList.WriteData",
+        "unit": "imglist",
+        "layer": "library-vcl-imagelist-write-20261121",
+        "offset": 64,
+        "source": "pascal-fast-vcl-117/ImgList.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "ImgList.TCustomImageList.WriteData.StockLiteral.64",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ImgList.pas"
+    },
+    {
+      "va": 5945288,
+      "size": 4,
+      "text": "tcp",
+      "asm": "asm/00_005a1012.asm",
+      "type": "PAnsiChar",
+      "witness": {
+        "body": 5945240,
+        "symbol": "ScktComp.TCustomWinSocket.LookupService",
+        "unit": "scktcomp",
+        "layer": "scktcomp-lookup-and-error-routing-20261120",
+        "offset": 4,
+        "source": "pascal-fast-vcl-120/ScktComp.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": null
+      },
+      "symbol": "ScktComp.TCustomWinSocket.LookupService.StockLiteral.4",
+      "archive": "decomp/reference/delphi7/Source/Vcl/ScktComp.pas"
+    }
+  ]
+}

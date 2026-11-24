@@ -1,0 +1,112 @@
+{
+  "targets": [
+    {
+      "va": 4328688,
+      "size": 14,
+      "text": "False",
+      "asm": "asm/00_00411001_sysutils_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4329100,
+        "symbol": "TypInfo.GetEnumValue",
+        "unit": "typinfo",
+        "layer": "typinfo-enum-value-20261120",
+        "offset": 36,
+        "source": "pascal-fast-rtl-123/TypInfo.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": 9384308
+      },
+      "symbol": "TypInfo.GetEnumValue.IndirectAnsiString.36"
+    },
+    {
+      "va": 4328704,
+      "size": 13,
+      "text": "True",
+      "asm": "asm/00_00411001_sysutils_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4329100,
+        "symbol": "TypInfo.GetEnumValue",
+        "unit": "typinfo",
+        "layer": "typinfo-enum-value-20261120",
+        "offset": 57,
+        "source": "pascal-fast-rtl-123/TypInfo.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": 9384312
+      },
+      "symbol": "TypInfo.GetEnumValue.IndirectAnsiString.57"
+    },
+    {
+      "va": 4720988,
+      "size": 45,
+      "text": "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 4734956,
+        "symbol": "Menus.TMenuItem.InternalRethinkHotkeys",
+        "unit": "menus",
+        "layer": "library-menu-hotkeys-20261121",
+        "offset": 97,
+        "source": "pascal-fast-vcl-117/Menus.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": 9387364
+      },
+      "symbol": "Menus.TMenuItem.InternalRethinkHotkeys.IndirectAnsiString.97"
+    },
+    {
+      "va": 9324108,
+      "size": 73,
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+      "asm": "asm/00_008e1034.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 9324312,
+        "symbol": "TntSystem.Initialize_UTF7_Data",
+        "unit": "tntsystem",
+        "layer": "fast-tnt-125",
+        "offset": 1,
+        "source": "pascal-fast-tnt-112/TntSystem.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": 9419112
+      },
+      "symbol": "TntSystem.Initialize_UTF7_Data.IndirectAnsiString.1"
+    },
+    {
+      "va": 9324184,
+      "size": 80,
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'(),-./:?",
+      "asm": "asm/00_008e1034.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 9324312,
+        "symbol": "TntSystem.Initialize_UTF7_Data",
+        "unit": "tntsystem",
+        "layer": "fast-tnt-125",
+        "offset": 16,
+        "source": "pascal-fast-tnt-112/TntSystem.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": 9419116
+      },
+      "symbol": "TntSystem.Initialize_UTF7_Data.IndirectAnsiString.16"
+    },
+    {
+      "va": 9324264,
+      "size": 29,
+      "text": "!\"#$%&*;<=>@[]^_`{|}",
+      "asm": "asm/00_008e1034.asm",
+      "type": "AnsiString",
+      "witness": {
+        "body": 9324312,
+        "symbol": "TntSystem.Initialize_UTF7_Data",
+        "unit": "tntsystem",
+        "layer": "fast-tnt-125",
+        "offset": 31,
+        "source": "pascal-fast-tnt-112/TntSystem.pas",
+        "evidence": "pinned_symbol_binding",
+        "cell": 9419120
+      },
+      "symbol": "TntSystem.Initialize_UTF7_Data.IndirectAnsiString.31"
+    }
+  ]
+}

@@ -1,0 +1,660 @@
+{
+  "targets": [
+    {
+      "va": 4269708,
+      "size": 20,
+      "text": "GetDiskFreeSpaceExA",
+      "asm": "asm/00_00411001_sysutils_imports.asm",
+      "witness": {
+        "body": 4269636,
+        "symbol": "SysUtils.InitDriveSpacePtr",
+        "unit": "sysutils",
+        "layer": "sysutils-exception-and-runtime-slots-20261120",
+        "offset": 18,
+        "source": "pascal-fast-rtl-123/SysUtils.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "SysUtils.InitDriveSpacePtr.PAnsiChar.18"
+    },
+    {
+      "va": 4585472,
+      "size": 10,
+      "text": "ole32.dll",
+      "asm": "asm/00_00451002.asm",
+      "witness": {
+        "body": 4585204,
+        "symbol": "ComCtrls.TCustomComboBoxEx.Create",
+        "unit": "comctrls",
+        "layer": "library-vcl-combo-ex-constructor-20261121",
+        "offset": 172,
+        "source": "pascal-fast-vcl-109/ComCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComCtrls.TCustomComboBoxEx.Create.PAnsiChar.172"
+    },
+    {
+      "va": 4585484,
+      "size": 15,
+      "text": "CoInitializeEx",
+      "asm": "asm/00_00451002.asm",
+      "witness": {
+        "body": 4585204,
+        "symbol": "ComCtrls.TCustomComboBoxEx.Create",
+        "unit": "comctrls",
+        "layer": "library-vcl-combo-ex-constructor-20261121",
+        "offset": 188,
+        "source": "pascal-fast-vcl-109/ComCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComCtrls.TCustomComboBoxEx.Create.PAnsiChar.188"
+    },
+    {
+      "va": 4623392,
+      "size": 5,
+      "text": "EDIT",
+      "asm": "asm/00_00461002.asm",
+      "witness": {
+        "body": 4623212,
+        "symbol": "StdCtrls.TCustomEdit.CreateParams",
+        "unit": "stdctrls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 16,
+        "source": "pascal-vcl-142/StdCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "StdCtrls.TCustomEdit.CreateParams.PAnsiChar.16"
+    },
+    {
+      "va": 4631368,
+      "size": 9,
+      "text": "COMBOBOX",
+      "asm": "asm/00_00461002.asm",
+      "witness": {
+        "body": 4631280,
+        "symbol": "StdCtrls.TCustomComboBox.CreateParams",
+        "unit": "stdctrls",
+        "layer": "vcl-combo-list-window-20261120",
+        "offset": 16,
+        "source": "pascal-vcl-142/StdCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "StdCtrls.TCustomComboBox.CreateParams.PAnsiChar.16"
+    },
+    {
+      "va": 4635628,
+      "size": 7,
+      "text": "BUTTON",
+      "asm": "asm/00_00461002.asm",
+      "witness": {
+        "body": 4635576,
+        "symbol": "StdCtrls.TButton.CreateParams",
+        "unit": "stdctrls",
+        "layer": "vcl-standard-control-styles-20261120",
+        "offset": 16,
+        "source": "pascal-vcl-142/StdCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "StdCtrls.TButton.CreateParams.PAnsiChar.16"
+    },
+    {
+      "va": 4636584,
+      "size": 7,
+      "text": "BUTTON",
+      "asm": "asm/00_00461002.asm",
+      "witness": {
+        "body": 4636500,
+        "symbol": "StdCtrls.TCustomCheckBox.CreateParams",
+        "unit": "stdctrls",
+        "layer": "vcl-standard-control-styles-20261120",
+        "offset": 17,
+        "source": "pascal-vcl-142/StdCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "StdCtrls.TCustomCheckBox.CreateParams.PAnsiChar.17"
+    },
+    {
+      "va": 4641408,
+      "size": 8,
+      "text": "LISTBOX",
+      "asm": "asm/00_00461002.asm",
+      "witness": {
+        "body": 4641124,
+        "symbol": "StdCtrls.TCustomListBox.CreateParams",
+        "unit": "stdctrls",
+        "layer": "delphi-listbox-hint-clipboard-20261121-01",
+        "offset": 18,
+        "source": "pascal-vcl-nxt/StdCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "StdCtrls.TCustomListBox.CreateParams.PAnsiChar.18"
+    },
+    {
+      "va": 4644560,
+      "size": 7,
+      "text": "STATIC",
+      "asm": "asm/00_00461002.asm",
+      "witness": {
+        "body": 4644440,
+        "symbol": "StdCtrls.TCustomStaticText.CreateParams",
+        "unit": "stdctrls",
+        "layer": "vcl-standard-control-styles-20261120",
+        "offset": 17,
+        "source": "pascal-vcl-142/StdCtrls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "StdCtrls.TCustomStaticText.CreateParams.PAnsiChar.17"
+    },
+    {
+      "va": 4682808,
+      "size": 10,
+      "text": "MDICLIENT",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "witness": {
+        "body": 4682496,
+        "symbol": "Forms.TCustomForm.CreateWnd",
+        "unit": "forms",
+        "layer": "vcl-form-dispatch-20261120",
+        "offset": 198,
+        "source": "pascal-vcl-142/Forms.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Forms.TCustomForm.CreateWnd.PAnsiChar.198"
+    },
+    {
+      "va": 4695756,
+      "size": 55,
+      "text": "System\\CurrentControlSet\\Control\\Keyboard Layouts\\%.8x",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "witness": {
+        "body": 4695312,
+        "symbol": "Forms.TScreen.GetImes",
+        "unit": "forms",
+        "layer": "bulk-vcl-storage-20261121",
+        "offset": 169,
+        "source": "pascal-vcl-142/Forms.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Forms.TScreen.GetImes.PAnsiChar.169"
+    },
+    {
+      "va": 4695812,
+      "size": 12,
+      "text": "layout text",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "witness": {
+        "body": 4695312,
+        "symbol": "Forms.TScreen.GetImes",
+        "unit": "forms",
+        "layer": "bulk-vcl-storage-20261121",
+        "offset": 240,
+        "source": "pascal-vcl-142/Forms.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Forms.TScreen.GetImes.PAnsiChar.240"
+    },
+    {
+      "va": 4702572,
+      "size": 19,
+      "text": "RegisterAutomation",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "witness": {
+        "body": 4700800,
+        "symbol": "Forms.TApplication.WndProc",
+        "unit": "forms",
+        "layer": "delphi-vcl-list-and-window-dispatch-20261121-01-frame_stack",
+        "offset": 1024,
+        "source": "pascal-vcl-msg/Forms.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Forms.TApplication.WndProc.PAnsiChar.1024"
+    },
+    {
+      "va": 4709816,
+      "size": 11,
+      "text": "User32.dll",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "witness": {
+        "body": 4709780,
+        "symbol": "Forms.InitProcs",
+        "unit": "forms",
+        "layer": "vcl-forms-window-startup-20261119",
+        "offset": 2,
+        "source": "pascal-vcl-142/Forms.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Forms.InitProcs.PAnsiChar.2"
+    },
+    {
+      "va": 4709828,
+      "size": 27,
+      "text": "SetLayeredWindowAttributes",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "witness": {
+        "body": 4709780,
+        "symbol": "Forms.InitProcs",
+        "unit": "forms",
+        "layer": "vcl-forms-window-startup-20261119",
+        "offset": 18,
+        "source": "pascal-vcl-142/Forms.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Forms.InitProcs.PAnsiChar.18"
+    },
+    {
+      "va": 4710064,
+      "size": 15,
+      "text": "TaskbarCreated",
+      "asm": "asm/00_00471002_vcl_imports.asm",
+      "witness": {
+        "body": 4710012,
+        "symbol": "Forms.Forms",
+        "unit": "forms",
+        "layer": "delphi-unit-import-tables-20261121-02",
+        "offset": 25,
+        "source": "pascal-vcl-142/Forms.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Forms.Forms.PAnsiChar.25"
+    },
+    {
+      "va": 4812472,
+      "size": 7,
+      "text": "USER32",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 57,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.57"
+    },
+    {
+      "va": 4812480,
+      "size": 16,
+      "text": "WINNLSEnableIME",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 69,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.69"
+    },
+    {
+      "va": 4812496,
+      "size": 10,
+      "text": "imm32.dll",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 98,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.98"
+    },
+    {
+      "va": 4812508,
+      "size": 14,
+      "text": "ImmGetContext",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 126,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.126"
+    },
+    {
+      "va": 4812524,
+      "size": 18,
+      "text": "ImmReleaseContext",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 147,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.147"
+    },
+    {
+      "va": 4812544,
+      "size": 23,
+      "text": "ImmGetConversionStatus",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 168,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.168"
+    },
+    {
+      "va": 4812568,
+      "size": 23,
+      "text": "ImmSetConversionStatus",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 189,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.189"
+    },
+    {
+      "va": 4812592,
+      "size": 17,
+      "text": "ImmSetOpenStatus",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 210,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.210"
+    },
+    {
+      "va": 4812612,
+      "size": 24,
+      "text": "ImmSetCompositionWindow",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 231,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.231"
+    },
+    {
+      "va": 4812636,
+      "size": 23,
+      "text": "ImmSetCompositionFontA",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 252,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.252"
+    },
+    {
+      "va": 4812660,
+      "size": 25,
+      "text": "ImmGetCompositionStringA",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 273,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.273"
+    },
+    {
+      "va": 4812688,
+      "size": 9,
+      "text": "ImmIsIME",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 294,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.294"
+    },
+    {
+      "va": 4812700,
+      "size": 13,
+      "text": "ImmNotifyIME",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4812100,
+        "symbol": "Controls.InitIMM32",
+        "unit": "controls",
+        "layer": "vcl-ime-edit-20261119",
+        "offset": 315,
+        "source": "pascal-vcl-142/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitIMM32.PAnsiChar.315"
+    },
+    {
+      "va": 4813556,
+      "size": 7,
+      "text": "USER32",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4813120,
+        "symbol": "Controls.InitControls",
+        "unit": "controls",
+        "layer": "vcl-unicor-controls-init-20261120",
+        "offset": 315,
+        "source": "pascal-vcl-unicor-init-20261120/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitControls.PAnsiChar.315"
+    },
+    {
+      "va": 4813564,
+      "size": 14,
+      "text": "AnimateWindow",
+      "asm": "asm/00_00491002.asm",
+      "witness": {
+        "body": 4813120,
+        "symbol": "Controls.InitControls",
+        "unit": "controls",
+        "layer": "vcl-unicor-controls-init-20261120",
+        "offset": 331,
+        "source": "pascal-vcl-unicor-init-20261120/Controls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "Controls.InitControls.PAnsiChar.331"
+    },
+    {
+      "va": 5958800,
+      "size": 11,
+      "text": "WS2_32.DLL",
+      "asm": "asm/00_005a1012.asm",
+      "witness": {
+        "body": 5958576,
+        "symbol": "IdWinSock2.WSAStartup",
+        "unit": "idwinsock2",
+        "layer": "library-indy-startup-20261121",
+        "offset": 43,
+        "source": "pascal-fast-script-98ab/IdWinsock2.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "IdWinSock2.WSAStartup.PAnsiChar.43"
+    },
+    {
+      "va": 5958832,
+      "size": 11,
+      "text": "WSAStartup",
+      "asm": "asm/00_005a1012.asm",
+      "witness": {
+        "body": 5958576,
+        "symbol": "IdWinSock2.WSAStartup",
+        "unit": "idwinsock2",
+        "layer": "library-indy-startup-20261121",
+        "offset": 137,
+        "source": "pascal-fast-script-98ab/IdWinsock2.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "IdWinSock2.WSAStartup.PAnsiChar.137"
+    },
+    {
+      "va": 6318504,
+      "size": 10,
+      "text": "ole32.dll",
+      "asm": "asm/00_00601017_script_decls.asm",
+      "witness": {
+        "body": 6318388,
+        "symbol": "ComObj.LoadComExProcs",
+        "unit": "comobj",
+        "layer": "comobj-loader-and-exceptions-20261120",
+        "offset": 2,
+        "source": "pascal-com-activation-20261120/ComObj.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComObj.LoadComExProcs.PAnsiChar.2"
+    },
+    {
+      "va": 6318516,
+      "size": 19,
+      "text": "CoCreateInstanceEx",
+      "asm": "asm/00_00601017_script_decls.asm",
+      "witness": {
+        "body": 6318388,
+        "symbol": "ComObj.LoadComExProcs",
+        "unit": "comobj",
+        "layer": "comobj-loader-and-exceptions-20261120",
+        "offset": 18,
+        "source": "pascal-com-activation-20261120/ComObj.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComObj.LoadComExProcs.PAnsiChar.18"
+    },
+    {
+      "va": 6318536,
+      "size": 15,
+      "text": "CoInitializeEx",
+      "asm": "asm/00_00601017_script_decls.asm",
+      "witness": {
+        "body": 6318388,
+        "symbol": "ComObj.LoadComExProcs",
+        "unit": "comobj",
+        "layer": "comobj-loader-and-exceptions-20261120",
+        "offset": 34,
+        "source": "pascal-com-activation-20261120/ComObj.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComObj.LoadComExProcs.PAnsiChar.34"
+    },
+    {
+      "va": 6318552,
+      "size": 22,
+      "text": "CoAddRefServerProcess",
+      "asm": "asm/00_00601017_script_decls.asm",
+      "witness": {
+        "body": 6318388,
+        "symbol": "ComObj.LoadComExProcs",
+        "unit": "comobj",
+        "layer": "comobj-loader-and-exceptions-20261120",
+        "offset": 50,
+        "source": "pascal-com-activation-20261120/ComObj.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComObj.LoadComExProcs.PAnsiChar.50"
+    },
+    {
+      "va": 6318576,
+      "size": 23,
+      "text": "CoReleaseServerProcess",
+      "asm": "asm/00_00601017_script_decls.asm",
+      "witness": {
+        "body": 6318388,
+        "symbol": "ComObj.LoadComExProcs",
+        "unit": "comobj",
+        "layer": "comobj-loader-and-exceptions-20261120",
+        "offset": 66,
+        "source": "pascal-com-activation-20261120/ComObj.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComObj.LoadComExProcs.PAnsiChar.66"
+    },
+    {
+      "va": 6318600,
+      "size": 21,
+      "text": "CoResumeClassObjects",
+      "asm": "asm/00_00601017_script_decls.asm",
+      "witness": {
+        "body": 6318388,
+        "symbol": "ComObj.LoadComExProcs",
+        "unit": "comobj",
+        "layer": "comobj-loader-and-exceptions-20261120",
+        "offset": 82,
+        "source": "pascal-com-activation-20261120/ComObj.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComObj.LoadComExProcs.PAnsiChar.82"
+    },
+    {
+      "va": 6318624,
+      "size": 22,
+      "text": "CoSuspendClassObjects",
+      "asm": "asm/00_00601017_script_decls.asm",
+      "witness": {
+        "body": 6318388,
+        "symbol": "ComObj.LoadComExProcs",
+        "unit": "comobj",
+        "layer": "comobj-loader-and-exceptions-20261120",
+        "offset": 98,
+        "source": "pascal-com-activation-20261120/ComObj.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "ComObj.LoadComExProcs.PAnsiChar.98"
+    },
+    {
+      "va": 9323764,
+      "size": 28,
+      "text": "TntUnicodeVcl.DestroyWindow",
+      "asm": "asm/00_008e1034.asm",
+      "witness": {
+        "body": 9323656,
+        "symbol": "TntControls.TntControls",
+        "unit": "tntcontrols",
+        "layer": "delphi-vcl-and-tnt-managed-lifecycle-20261121-01-lifecycle",
+        "offset": 27,
+        "source": "pascal-fast-tnt-112/TntControls.pas",
+        "evidence": "pinned_symbol_binding"
+      },
+      "symbol": "TntControls.TntControls.PAnsiChar.27"
+    }
+  ]
+}

@@ -99,6 +99,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json": "decomp/experiments/controls-dock-sites-20261119/verify.py",
     "decomp/experiments/controls-paired-20261119/proof.json": "decomp/experiments/controls-paired-20261119/verify.py",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json": "decomp/experiments/controls-window-dispatch-20261119/verify.py",
+    "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json": "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/verify.py",
     "decomp/experiments/delphi-dialogs-panel-data-20261122/proof.json": "decomp/experiments/delphi-dialogs-panel-data-20261122/verify.py",
     "decomp/experiments/delphi-extctrls-color-storage-20261122/proof.json": "decomp/experiments/delphi-extctrls-color-storage-20261122/verify.py",
     "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json": "decomp/experiments/delphi-extctrls-record-finalization-20261122/verify.py",
@@ -109,6 +110,7 @@
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json": "decomp/experiments/delphi-registry-close-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json": "decomp/experiments/delphi-stock-class-registration-20261120/verify.py",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json": "decomp/experiments/delphi-stock-clipboard-text-20261120/verify.py",
+    "decomp/experiments/delphi-stock-forms-help-events-20261124/proof.json": "decomp/experiments/delphi-stock-forms-help-events-20261124/verify.py",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json": "decomp/experiments/delphi-stock-menu-merge-20261120/verify.py",
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json": "decomp/experiments/delphi-stock-rtl-properties-20261120/verify.py",
     "decomp/experiments/delphi-stock-rtl-resources-20261120/proof.json": "decomp/experiments/delphi-stock-rtl-resources-20261120/verify.py",
@@ -118,7 +120,12 @@
     "decomp/experiments/delphi-system-allocator-cleanup-20261122/proof.json": "decomp/experiments/delphi-system-allocator-cleanup-20261122/verify.py",
     "decomp/experiments/delphi-system-unicode-overloads-20261122/proof.json": "decomp/experiments/delphi-system-unicode-overloads-20261122/verify.py",
     "decomp/experiments/delphi-system-unit-startup-20261122/proof.json": "decomp/experiments/delphi-system-unit-startup-20261122/verify.py",
+    "decomp/experiments/delphi-sysutils-av-object-20261124/proof.json": "decomp/experiments/delphi-sysutils-av-object-20261124/verify.py",
     "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json": "decomp/experiments/delphi-sysutils-calendar-exception-20261122/verify.py",
+    "decomp/experiments/delphi-sysutils-exception-message-20261124/proof.json": "decomp/experiments/delphi-sysutils-exception-message-20261124/verify.py",
+    "decomp/experiments/delphi-sysutils-locale-initializer-20261124/proof.json": "decomp/experiments/delphi-sysutils-locale-initializer-20261124/verify.py",
+    "decomp/experiments/delphi-sysutils-strlfmt-20261124/proof.json": "decomp/experiments/delphi-sysutils-strlfmt-20261124/verify.py",
+    "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/proof.json": "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/verify.py",
     "decomp/experiments/delphi-variant-null-error-20261122/proof.json": "decomp/experiments/delphi-variant-null-error-20261122/verify.py",
     "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json": "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/verify.py",
     "decomp/experiments/delphi-vcl-ordinal-options-20261122/proof.json": "decomp/experiments/delphi-vcl-ordinal-options-20261122/verify.py",
@@ -345,6 +352,7 @@
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json": "decomp/experiments/imagelist-lifecycle-20261118/verify.py",
     "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json": "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/verify.py",
     "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json": "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/verify.py",
+    "decomp/experiments/indy-status-array-finalization-20261124/proof.json": "decomp/experiments/indy-status-array-finalization-20261124/verify.py",
     "decomp/experiments/indy-virtual-socket-options-and-errors-20261120/proof.json": "decomp/experiments/indy-virtual-socket-options-and-errors-20261120/verify.py",
     "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json": "decomp/experiments/jpeg-ownership-and-image-size-20261120/verify.py",
     "decomp/experiments/lan-client-records-20261116/proof.json": "decomp/experiments/lan-client-records-20261116/verify.py",
@@ -631,6 +639,37 @@
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json": "decomp/experiments/state-machine-neighbor-api-20261116/verify.py",
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
+    "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json": "decomp/experiments/stock-classes-classfinder-constructor-20261124/verify.py",
+    "decomp/experiments/stock-classes-component-fixups-20261124/proof.json": "decomp/experiments/stock-classes-component-fixups-20261124/verify.py",
+    "decomp/experiments/stock-classes-component-properties-20261124/proof.json": "decomp/experiments/stock-classes-component-properties-20261124/verify.py",
+    "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
+    "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json": "decomp/experiments/stock-classes-names-and-string-items-20261124/verify.py",
+    "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/proof.json": "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/verify.py",
+    "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json": "decomp/experiments/stock-classes-reader-property-value-20261124/verify.py",
+    "decomp/experiments/stock-classes-stream-variants-20261124/proof.json": "decomp/experiments/stock-classes-stream-variants-20261124/verify.py",
+    "decomp/experiments/stock-classes-thread-create-20261124/proof.json": "decomp/experiments/stock-classes-thread-create-20261124/verify.py",
+    "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json": "decomp/experiments/stock-classes-thread-dispatch-20261124/verify.py",
+    "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json": "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/verify.py",
+    "decomp/experiments/stock-controls-hintwindow-activate-20261124/proof.json": "decomp/experiments/stock-controls-hintwindow-activate-20261124/verify.py",
+    "decomp/experiments/stock-controls-hintwindow-create-20261124/proof.json": "decomp/experiments/stock-controls-hintwindow-create-20261124/verify.py",
+    "decomp/experiments/stock-controls-update-showing-20261124/proof.json": "decomp/experiments/stock-controls-update-showing-20261124/verify.py",
+    "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
+    "decomp/experiments/stock-d7-paired-abi-20261124/proof.json": "decomp/experiments/stock-d7-paired-abi-20261124/verify.py",
+    "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json": "decomp/experiments/stock-d7-writer-object-prop-20261124/verify.py",
+    "decomp/experiments/stock-forms-application-window-class-20261124/proof.json": "decomp/experiments/stock-forms-application-window-class-20261124/verify.py",
+    "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json": "decomp/experiments/stock-forms-controls-window-attributes-20261124/verify.py",
+    "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/proof.json": "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/verify.py",
+    "decomp/experiments/stock-menus-clear-20261124/proof.json": "decomp/experiments/stock-menus-clear-20261124/verify.py",
+    "decomp/experiments/stock-menus-error-20261124/proof.json": "decomp/experiments/stock-menus-error-20261124/verify.py",
+    "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json": "decomp/experiments/stock-rtl-variant-bindings-20261124/verify.py",
+    "decomp/experiments/stock-tnt-message-dispatch-20261124/proof.json": "decomp/experiments/stock-tnt-message-dispatch-20261124/verify.py",
+    "decomp/experiments/stock-variant-name-lookup-20261124/proof.json": "decomp/experiments/stock-variant-name-lookup-20261124/verify.py",
+    "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json": "decomp/experiments/stock-variants-byref-ole-copy-20261124/verify.py",
+    "decomp/experiments/stock-variants-comparison-20261124/proof.json": "decomp/experiments/stock-variants-comparison-20261124/verify.py",
+    "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json": "decomp/experiments/stock-variants-double-deepcopy-20261124/verify.py",
+    "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json": "decomp/experiments/stock-vcl-address-witnesses-20261124/verify.py",
+    "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json": "decomp/experiments/stock-vcl-hide-rectangle-20261124/verify.py",
+    "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json": "decomp/experiments/stock-vcl-stream-window-graphics-20261124/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json": "decomp/experiments/synedit-archived-property-calls-20261119/verify.py",
@@ -645,6 +684,7 @@
     "decomp/experiments/synedit-editing-20261115/proof.json": "decomp/experiments/synedit-editing-20261115/verify.py",
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json": "decomp/experiments/synedit-font-and-highlighter-data-20261120/verify.py",
     "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json": "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/verify.py",
+    "decomp/experiments/synedit-gutter-mouse-state-20261124/proof.json": "decomp/experiments/synedit-gutter-mouse-state-20261124/verify.py",
     "decomp/experiments/synedit-highlighter-construction-20261121/proof.json": "decomp/experiments/synedit-highlighter-construction-20261121/verify.py",
     "decomp/experiments/synedit-highlighter-registration-20261121/proof.json": "decomp/experiments/synedit-highlighter-registration-20261121/verify.py",
     "decomp/experiments/synedit-internal-bitmap-20261121/proof.json": "decomp/experiments/synedit-internal-bitmap-20261121/verify.py",
@@ -677,6 +717,7 @@
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json": "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/verify.py",
     "decomp/experiments/sysutils-exception-resource-maps-20261120/proof.json": "decomp/experiments/sysutils-exception-resource-maps-20261120/verify.py",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json": "decomp/experiments/sysutils-locale-settings-20261120/verify.py",
+    "decomp/experiments/sysutils-relative-path-token-20261124/proof.json": "decomp/experiments/sysutils-relative-path-token-20261124/verify.py",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json": "decomp/experiments/sysutils-sync-file-and-format-20261120/verify.py",
     "decomp/experiments/terra-classes-20261116/proof.json": "decomp/experiments/terra-classes-20261116/verify.py",
     "decomp/experiments/terra-classes-tls-20261116/proof.json": "decomp/experiments/terra-classes-tls-20261116/verify.py",
@@ -754,6 +795,7 @@
     "decomp/experiments/variants-custom-type-20261121/proof.json": "decomp/experiments/variants-custom-type-20261121/verify.py",
     "decomp/experiments/variants-dcu-slots-20261122/proof.json": "decomp/experiments/variants-dcu-slots-20261122/verify.py",
     "decomp/experiments/variants-error-paths-20261121/proof.json": "decomp/experiments/variants-error-paths-20261121/verify.py",
+    "decomp/experiments/variants-negate-any-20261124/proof.json": "decomp/experiments/variants-negate-any-20261124/verify.py",
     "decomp/experiments/variants-pascal-remainder-20261122/proof.json": "decomp/experiments/variants-pascal-remainder-20261122/verify.py",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json": "decomp/experiments/variants-stock-string-conversions-20261120/verify.py",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json": "decomp/experiments/variants-typed-conversion-paths-20261120/verify.py",
@@ -1034,6 +1076,7 @@
     "decomp/experiments/controls-dock-sites-20261119/proof.json",
     "decomp/experiments/controls-paired-20261119/proof.json",
     "decomp/experiments/controls-window-dispatch-20261119/proof.json",
+    "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
     "decomp/experiments/delphi-dialogs-panel-data-20261122/proof.json",
     "decomp/experiments/delphi-extctrls-color-storage-20261122/proof.json",
     "decomp/experiments/delphi-extctrls-record-finalization-20261122/proof.json",
@@ -1044,6 +1087,7 @@
     "decomp/experiments/delphi-registry-close-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-stock-class-registration-20261120/proof.json",
     "decomp/experiments/delphi-stock-clipboard-text-20261120/proof.json",
+    "decomp/experiments/delphi-stock-forms-help-events-20261124/proof.json",
     "decomp/experiments/delphi-stock-menu-merge-20261120/proof.json",
     "decomp/experiments/delphi-stock-rtl-properties-20261120/proof.json",
     "decomp/experiments/delphi-stock-rtl-resources-20261120/proof.json",
@@ -1053,7 +1097,12 @@
     "decomp/experiments/delphi-system-allocator-cleanup-20261122/proof.json",
     "decomp/experiments/delphi-system-unicode-overloads-20261122/proof.json",
     "decomp/experiments/delphi-system-unit-startup-20261122/proof.json",
+    "decomp/experiments/delphi-sysutils-av-object-20261124/proof.json",
     "decomp/experiments/delphi-sysutils-calendar-exception-20261122/proof.json",
+    "decomp/experiments/delphi-sysutils-exception-message-20261124/proof.json",
+    "decomp/experiments/delphi-sysutils-locale-initializer-20261124/proof.json",
+    "decomp/experiments/delphi-sysutils-strlfmt-20261124/proof.json",
+    "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/proof.json",
     "decomp/experiments/delphi-variant-null-error-20261122/proof.json",
     "decomp/experiments/delphi-variants-runtime-lifecycle-20261122/proof.json",
     "decomp/experiments/delphi-vcl-ordinal-options-20261122/proof.json",
@@ -1280,6 +1329,7 @@
     "decomp/experiments/imagelist-lifecycle-20261118/proof.json",
     "decomp/experiments/indy-component-udp-dispatch-off-index-20261119/proof.json",
     "decomp/experiments/indy-stack-and-udp-lifecycle-20261120/proof.json",
+    "decomp/experiments/indy-status-array-finalization-20261124/proof.json",
     "decomp/experiments/indy-virtual-socket-options-and-errors-20261120/proof.json",
     "decomp/experiments/jpeg-ownership-and-image-size-20261120/proof.json",
     "decomp/experiments/lan-client-records-20261116/proof.json",
@@ -1566,6 +1616,37 @@
     "decomp/experiments/state-machine-neighbor-api-20261116/proof.json",
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/static-list-notifications-20261118/proof.json",
+    "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json",
+    "decomp/experiments/stock-classes-component-fixups-20261124/proof.json",
+    "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
+    "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
+    "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+    "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/proof.json",
+    "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
+    "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
+    "decomp/experiments/stock-classes-thread-create-20261124/proof.json",
+    "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json",
+    "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+    "decomp/experiments/stock-controls-hintwindow-activate-20261124/proof.json",
+    "decomp/experiments/stock-controls-hintwindow-create-20261124/proof.json",
+    "decomp/experiments/stock-controls-update-showing-20261124/proof.json",
+    "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+    "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+    "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json",
+    "decomp/experiments/stock-forms-application-window-class-20261124/proof.json",
+    "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json",
+    "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/proof.json",
+    "decomp/experiments/stock-menus-clear-20261124/proof.json",
+    "decomp/experiments/stock-menus-error-20261124/proof.json",
+    "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+    "decomp/experiments/stock-tnt-message-dispatch-20261124/proof.json",
+    "decomp/experiments/stock-variant-name-lookup-20261124/proof.json",
+    "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json",
+    "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+    "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json",
+    "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
+    "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
+    "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
     "decomp/experiments/synedit-archived-property-calls-20261119/proof.json",
@@ -1580,6 +1661,7 @@
     "decomp/experiments/synedit-editing-20261115/proof.json",
     "decomp/experiments/synedit-font-and-highlighter-data-20261120/proof.json",
     "decomp/experiments/synedit-font-selection-and-highlighter-registry-20261120/proof.json",
+    "decomp/experiments/synedit-gutter-mouse-state-20261124/proof.json",
     "decomp/experiments/synedit-highlighter-construction-20261121/proof.json",
     "decomp/experiments/synedit-highlighter-registration-20261121/proof.json",
     "decomp/experiments/synedit-internal-bitmap-20261121/proof.json",
@@ -1612,6 +1694,7 @@
     "decomp/experiments/sysutils-exception-and-runtime-slots-20261120/proof.json",
     "decomp/experiments/sysutils-exception-resource-maps-20261120/proof.json",
     "decomp/experiments/sysutils-locale-settings-20261120/proof.json",
+    "decomp/experiments/sysutils-relative-path-token-20261124/proof.json",
     "decomp/experiments/sysutils-sync-file-and-format-20261120/proof.json",
     "decomp/experiments/terra-classes-20261116/proof.json",
     "decomp/experiments/terra-classes-tls-20261116/proof.json",
@@ -1689,6 +1772,7 @@
     "decomp/experiments/variants-custom-type-20261121/proof.json",
     "decomp/experiments/variants-dcu-slots-20261122/proof.json",
     "decomp/experiments/variants-error-paths-20261121/proof.json",
+    "decomp/experiments/variants-negate-any-20261124/proof.json",
     "decomp/experiments/variants-pascal-remainder-20261122/proof.json",
     "decomp/experiments/variants-stock-string-conversions-20261120/proof.json",
     "decomp/experiments/variants-typed-conversion-paths-20261120/proof.json",
@@ -4703,6 +4787,25 @@
       "va": 4248188
     },
     {
+      "indexed_ranges": [
+        [
+          4248288,
+          4248336
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/sysutils-relative-path-token-20261124/proof.json",
+        "recovered/project.json:set1131"
+      ],
+      "ranges": [
+        [
+          4248288,
+          4248336
+        ]
+      ],
+      "va": 4248288
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/combined-main-20261122/proof.json",
@@ -4976,6 +5079,25 @@
         ]
       ],
       "va": 4250976
+    },
+    {
+      "indexed_ranges": [
+        [
+          4251052,
+          4251125
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-strlfmt-20261124/proof.json",
+        "recovered/project.json:set1141"
+      ],
+      "ranges": [
+        [
+          4251052,
+          4251125
+        ]
+      ],
+      "va": 4251052
     },
     {
       "indexed_ranges": [
@@ -6034,6 +6156,25 @@
     {
       "indexed_ranges": [
         [
+          4262736,
+          4263136
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-exception-message-20261124/proof.json",
+        "recovered/project.json:set1137"
+      ],
+      "ranges": [
+        [
+          4262736,
+          4263136
+        ]
+      ],
+      "va": 4262736
+    },
+    {
+      "indexed_ranges": [
+        [
           4263144,
           4263329
         ]
@@ -6295,6 +6436,25 @@
         ]
       ],
       "va": 4264472
+    },
+    {
+      "indexed_ranges": [
+        [
+          4264496,
+          4264947
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-av-object-20261124/proof.json",
+        "recovered/project.json:set1144"
+      ],
+      "ranges": [
+        [
+          4264496,
+          4264961
+        ]
+      ],
+      "va": 4264496
     },
     {
       "indexed_ranges": [],
@@ -6806,6 +6966,25 @@
     {
       "indexed_ranges": [
         [
+          4267796,
+          4268140
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-locale-initializer-20261124/proof.json",
+        "recovered/project.json:set1136"
+      ],
+      "ranges": [
+        [
+          4267796,
+          4268140
+        ]
+      ],
+      "va": 4267796
+    },
+    {
+      "indexed_ranges": [
+        [
           4268172,
           4268887
         ]
@@ -6916,6 +7095,44 @@
         ]
       ],
       "va": 4269876
+    },
+    {
+      "indexed_ranges": [
+        [
+          4269900,
+          4270046
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-sysutils-thread-counter-open-20261124/proof.json",
+        "recovered/project.json:set1138"
+      ],
+      "ranges": [
+        [
+          4269900,
+          4270046
+        ]
+      ],
+      "va": 4269900
+    },
+    {
+      "indexed_ranges": [
+        [
+          4270048,
+          4270063
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1101"
+      ],
+      "ranges": [
+        [
+          4270048,
+          4270063
+        ]
+      ],
+      "va": 4270048
     },
     {
       "indexed_ranges": [
@@ -8263,6 +8480,48 @@
     {
       "indexed_ranges": [
         [
+          4300704,
+          4300755
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json",
+        "recovered/project.json:set1123"
+      ],
+      "ranges": [
+        [
+          4300704,
+          4300755
+        ]
+      ],
+      "va": 4300704
+    },
+    {
+      "indexed_ranges": [
+        [
+          4300756,
+          4300809
+        ],
+        [
+          4300893,
+          4301213
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json",
+        "recovered/project.json:set1122"
+      ],
+      "ranges": [
+        [
+          4300756,
+          4301225
+        ]
+      ],
+      "va": 4300756
+    },
+    {
+      "indexed_ranges": [
+        [
           4301228,
           4301246
         ]
@@ -8958,6 +9217,33 @@
     {
       "indexed_ranges": [
         [
+          4308448,
+          4308476
+        ],
+        [
+          4308560,
+          4308953
+        ],
+        [
+          4309037,
+          4309333
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-double-deepcopy-20261124/proof.json",
+        "recovered/project.json:set1123"
+      ],
+      "ranges": [
+        [
+          4308448,
+          4309333
+        ]
+      ],
+      "va": 4308448
+    },
+    {
+      "indexed_ranges": [
+        [
           4309340,
           4309365
         ]
@@ -9343,6 +9629,29 @@
     {
       "indexed_ranges": [
         [
+          4313320,
+          4313437
+        ],
+        [
+          4313444,
+          4313452
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1099"
+      ],
+      "ranges": [
+        [
+          4313320,
+          4313452
+        ]
+      ],
+      "va": 4313320
+    },
+    {
+      "indexed_ranges": [
+        [
           4314792,
           4314933
         ]
@@ -9377,6 +9686,29 @@
         ]
       ],
       "va": 4314976
+    },
+    {
+      "indexed_ranges": [
+        [
+          4315076,
+          4315231
+        ],
+        [
+          4315238,
+          4315260
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1099"
+      ],
+      "ranges": [
+        [
+          4315076,
+          4315275
+        ]
+      ],
+      "va": 4315076
     },
     {
       "indexed_ranges": [
@@ -9761,6 +10093,25 @@
     {
       "indexed_ranges": [
         [
+          4317888,
+          4317967
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json",
+        "recovered/project.json:set1122"
+      ],
+      "ranges": [
+        [
+          4317888,
+          4317967
+        ]
+      ],
+      "va": 4317888
+    },
+    {
+      "indexed_ranges": [
+        [
           4318412,
           4318576
         ]
@@ -10025,6 +10376,29 @@
     {
       "indexed_ranges": [
         [
+          4322156,
+          4322307
+        ],
+        [
+          4322314,
+          4322351
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+        "recovered/project.json:set1121"
+      ],
+      "ranges": [
+        [
+          4322156,
+          4322368
+        ]
+      ],
+      "va": 4322156
+    },
+    {
+      "indexed_ranges": [
+        [
           4322368,
           4322387
         ]
@@ -10200,6 +10574,64 @@
     {
       "indexed_ranges": [
         [
+          4323328,
+          4323595
+        ],
+        [
+          4323602,
+          4323737
+        ],
+        [
+          4323744,
+          4323977
+        ],
+        [
+          4323984,
+          4324139
+        ],
+        [
+          4324146,
+          4324321
+        ],
+        [
+          4324328,
+          4324381
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+        "recovered/project.json:set1121"
+      ],
+      "ranges": [
+        [
+          4323328,
+          4324381
+        ]
+      ],
+      "va": 4323328
+    },
+    {
+      "indexed_ranges": [
+        [
+          4324384,
+          4324487
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variants-comparison-20261124/proof.json",
+        "recovered/project.json:set1121"
+      ],
+      "ranges": [
+        [
+          4324384,
+          4324487
+        ]
+      ],
+      "va": 4324384
+    },
+    {
+      "indexed_ranges": [
+        [
           4324488,
           4324509
         ]
@@ -10314,6 +10746,25 @@
     {
       "indexed_ranges": [
         [
+          4324660,
+          4324680
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/variants-negate-any-20261124/proof.json",
+        "recovered/project.json:set1133"
+      ],
+      "ranges": [
+        [
+          4324660,
+          4324680
+        ]
+      ],
+      "va": 4324660
+    },
+    {
+      "indexed_ranges": [
+        [
           4324680,
           4324722
         ]
@@ -10375,6 +10826,25 @@
         ]
       ],
       "va": 4325864
+    },
+    {
+      "indexed_ranges": [
+        [
+          4326232,
+          4326236
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1100"
+      ],
+      "ranges": [
+        [
+          4326232,
+          4326236
+        ]
+      ],
+      "va": 4326232
     },
     {
       "indexed_ranges": [
@@ -10470,6 +10940,44 @@
         ]
       ],
       "va": 4326536
+    },
+    {
+      "indexed_ranges": [
+        [
+          4326604,
+          4326612
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1099"
+      ],
+      "ranges": [
+        [
+          4326604,
+          4326612
+        ]
+      ],
+      "va": 4326604
+    },
+    {
+      "indexed_ranges": [
+        [
+          4326612,
+          4326650
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+        "recovered/project.json:set1099"
+      ],
+      "ranges": [
+        [
+          4326612,
+          4326650
+        ]
+      ],
+      "va": 4326612
     },
     {
       "indexed_ranges": [
@@ -10782,6 +11290,25 @@
         ]
       ],
       "va": 4327364
+    },
+    {
+      "indexed_ranges": [
+        [
+          4327548,
+          4327733
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-variant-name-lookup-20261124/proof.json",
+        "recovered/project.json:set1104"
+      ],
+      "ranges": [
+        [
+          4327548,
+          4327779
+        ]
+      ],
+      "va": 4327548
     },
     {
       "indexed_ranges": [
@@ -11828,6 +12355,25 @@
       "va": 4341592
     },
     {
+      "indexed_ranges": [
+        [
+          4341672,
+          4341927
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json",
+        "recovered/project.json:set1113"
+      ],
+      "ranges": [
+        [
+          4341672,
+          4341970
+        ]
+      ],
+      "va": 4341672
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
@@ -12198,6 +12744,25 @@
     {
       "indexed_ranges": [
         [
+          4343552,
+          4343588
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+        "recovered/project.json:set1125"
+      ],
+      "ranges": [
+        [
+          4343552,
+          4343588
+        ]
+      ],
+      "va": 4343552
+    },
+    {
+      "indexed_ranges": [
+        [
           4343588,
           4343704
         ],
@@ -12293,6 +12858,25 @@
         ]
       ],
       "va": 4343948
+    },
+    {
+      "indexed_ranges": [
+        [
+          4344116,
+          4344259
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-fixups-20261124/proof.json",
+        "recovered/project.json:set1117"
+      ],
+      "ranges": [
+        [
+          4344116,
+          4344304
+        ]
+      ],
+      "va": 4344116
     },
     {
       "indexed_ranges": [
@@ -12539,6 +13123,25 @@
         ]
       ],
       "va": 4345208
+    },
+    {
+      "indexed_ranges": [
+        [
+          4345260,
+          4345291
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1134"
+      ],
+      "ranges": [
+        [
+          4345260,
+          4345291
+        ]
+      ],
+      "va": 4345260
     },
     {
       "indexed_ranges": [
@@ -13466,6 +14069,25 @@
     {
       "indexed_ranges": [
         [
+          4349404,
+          4349411
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1134"
+      ],
+      "ranges": [
+        [
+          4349404,
+          4349411
+        ]
+      ],
+      "va": 4349404
+    },
+    {
+      "indexed_ranges": [
+        [
           4349412,
           4349431
         ]
@@ -13741,6 +14363,29 @@
         ]
       ],
       "va": 4350468
+    },
+    {
+      "indexed_ranges": [
+        [
+          4350652,
+          4350780
+        ],
+        [
+          4350787,
+          4350802
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+        "recovered/project.json:set1092"
+      ],
+      "ranges": [
+        [
+          4350652,
+          4350802
+        ]
+      ],
+      "va": 4350652
     },
     {
       "indexed_ranges": [
@@ -14455,6 +15100,25 @@
     {
       "indexed_ranges": [
         [
+          4355404,
+          4355431
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+        "recovered/project.json:set1125"
+      ],
+      "ranges": [
+        [
+          4355404,
+          4355431
+        ]
+      ],
+      "va": 4355404
+    },
+    {
+      "indexed_ranges": [
+        [
           4355432,
           4355562
         ]
@@ -14611,6 +15275,25 @@
     {
       "indexed_ranges": [
         [
+          4356100,
+          4356135
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-names-and-string-items-20261124/proof.json",
+        "recovered/project.json:set1125"
+      ],
+      "ranges": [
+        [
+          4356100,
+          4356135
+        ]
+      ],
+      "va": 4356100
+    },
+    {
+      "indexed_ranges": [
+        [
           4356136,
           4356254
         ]
@@ -14659,6 +15342,25 @@
         ]
       ],
       "va": 4356308
+    },
+    {
+      "indexed_ranges": [
+        [
+          4356312,
+          4356316
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1134"
+      ],
+      "ranges": [
+        [
+          4356312,
+          4356316
+        ]
+      ],
+      "va": 4356312
     },
     {
       "indexed_ranges": [],
@@ -15358,6 +16060,25 @@
     {
       "indexed_ranges": [
         [
+          4358984,
+          4358991
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1134"
+      ],
+      "ranges": [
+        [
+          4358984,
+          4358991
+        ]
+      ],
+      "va": 4358984
+    },
+    {
+      "indexed_ranges": [
+        [
           4358992,
           4359048
         ]
@@ -15803,6 +16524,25 @@
     {
       "indexed_ranges": [
         [
+          4360548,
+          4360552
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1134"
+      ],
+      "ranges": [
+        [
+          4360548,
+          4360552
+        ]
+      ],
+      "va": 4360548
+    },
+    {
+      "indexed_ranges": [
+        [
           4360768,
           4360855
         ]
@@ -15936,6 +16676,29 @@
     {
       "indexed_ranges": [
         [
+          4361404,
+          4361669
+        ],
+        [
+          4361758,
+          4361782
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-fixups-20261124/proof.json",
+        "recovered/project.json:set1117"
+      ],
+      "ranges": [
+        [
+          4361404,
+          4361827
+        ]
+      ],
+      "va": 4361404
+    },
+    {
+      "indexed_ranges": [
+        [
           4361828,
           4361983
         ],
@@ -15955,6 +16718,29 @@
         ]
       ],
       "va": 4361828
+    },
+    {
+      "indexed_ranges": [
+        [
+          4362000,
+          4362119
+        ],
+        [
+          4362126,
+          4362132
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-persistent-remove-fixups-20261124/proof.json",
+        "recovered/project.json:set1127"
+      ],
+      "ranges": [
+        [
+          4362000,
+          4362132
+        ]
+      ],
+      "va": 4362000
     },
     {
       "indexed_ranges": [
@@ -16479,6 +17265,129 @@
     {
       "indexed_ranges": [
         [
+          4364340,
+          4364526
+        ],
+        [
+          4364549,
+          4364570
+        ],
+        [
+          4364605,
+          4364610
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1095"
+      ],
+      "ranges": [
+        [
+          4364340,
+          4364610
+        ]
+      ],
+      "va": 4364340
+    },
+    {
+      "indexed_ranges": [
+        [
+          4364612,
+          4364732
+        ],
+        [
+          4364767,
+          4364772
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1095"
+      ],
+      "ranges": [
+        [
+          4364612,
+          4364772
+        ]
+      ],
+      "va": 4364612
+    },
+    {
+      "indexed_ranges": [
+        [
+          4364772,
+          4364895
+        ],
+        [
+          4364930,
+          4364935
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1095"
+      ],
+      "ranges": [
+        [
+          4364772,
+          4364935
+        ]
+      ],
+      "va": 4364772
+    },
+    {
+      "indexed_ranges": [
+        [
+          4364936,
+          4365367
+        ],
+        [
+          4365401,
+          4365433
+        ],
+        [
+          4365440,
+          4365481
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
+        "recovered/project.json:set1109"
+      ],
+      "ranges": [
+        [
+          4364936,
+          4365498
+        ]
+      ],
+      "va": 4364936
+    },
+    {
+      "indexed_ranges": [
+        [
+          4365508,
+          4365599
+        ],
+        [
+          4365606,
+          4365620
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+        "recovered/project.json:set1092"
+      ],
+      "ranges": [
+        [
+          4365508,
+          4365620
+        ]
+      ],
+      "va": 4365508
+    },
+    {
+      "indexed_ranges": [
+        [
           4365620,
           4365814
         ]
@@ -16702,6 +17611,33 @@
     {
       "indexed_ranges": [
         [
+          4366908,
+          4367258
+        ],
+        [
+          4367287,
+          4367297
+        ],
+        [
+          4367350,
+          4367372
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
+        "recovered/project.json:set1110"
+      ],
+      "ranges": [
+        [
+          4366908,
+          4367386
+        ]
+      ],
+      "va": 4366908
+    },
+    {
+      "indexed_ranges": [
+        [
           4367388,
           4367457
         ]
@@ -16774,6 +17710,29 @@
         ]
       ],
       "va": 4367616
+    },
+    {
+      "indexed_ranges": [
+        [
+          4367808,
+          4367952
+        ],
+        [
+          4368020,
+          4368571
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
+        "recovered/project.json:set1112"
+      ],
+      "ranges": [
+        [
+          4367808,
+          4368583
+        ]
+      ],
+      "va": 4367808
     },
     {
       "indexed_ranges": [
@@ -17077,6 +18036,48 @@
         ]
       ],
       "va": 4371480
+    },
+    {
+      "indexed_ranges": [
+        [
+          4371552,
+          4371903
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
+        "recovered/project.json:set1105"
+      ],
+      "ranges": [
+        [
+          4371552,
+          4371989
+        ]
+      ],
+      "va": 4371552
+    },
+    {
+      "indexed_ranges": [
+        [
+          4372008,
+          4372074
+        ],
+        [
+          4372158,
+          4372514
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
+        "recovered/project.json:set1107"
+      ],
+      "ranges": [
+        [
+          4372008,
+          4372526
+        ]
+      ],
+      "va": 4372008
     },
     {
       "indexed_ranges": [],
@@ -17820,6 +18821,29 @@
     {
       "indexed_ranges": [
         [
+          4377020,
+          4377214
+        ],
+        [
+          4377282,
+          4377377
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
+        "recovered/project.json:set1111"
+      ],
+      "ranges": [
+        [
+          4377020,
+          4377377
+        ]
+      ],
+      "va": 4377020
+    },
+    {
+      "indexed_ranges": [
+        [
           4377380,
           4377462
         ]
@@ -17967,6 +18991,25 @@
     {
       "indexed_ranges": [
         [
+          4378296,
+          4378318
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1134"
+      ],
+      "ranges": [
+        [
+          4378296,
+          4378318
+        ]
+      ],
+      "va": 4378296
+    },
+    {
+      "indexed_ranges": [
+        [
           4378320,
           4378572
         ]
@@ -17982,6 +19025,29 @@
         ]
       ],
       "va": 4378320
+    },
+    {
+      "indexed_ranges": [
+        [
+          4378616,
+          4378989
+        ],
+        [
+          4379089,
+          4379116
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json",
+        "recovered/project.json:set1098"
+      ],
+      "ranges": [
+        [
+          4378616,
+          4379127
+        ]
+      ],
+      "va": 4378616
     },
     {
       "indexed_ranges": [
@@ -18039,6 +19105,60 @@
         ]
       ],
       "va": 4379528
+    },
+    {
+      "indexed_ranges": [
+        [
+          4379628,
+          4379818
+        ],
+        [
+          4379886,
+          4379960
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
+        "recovered/project.json:set1111"
+      ],
+      "ranges": [
+        [
+          4379628,
+          4379960
+        ]
+      ],
+      "va": 4379628
+    },
+    {
+      "indexed_ranges": [
+        [
+          4379960,
+          4380086
+        ],
+        [
+          4380114,
+          4380749
+        ],
+        [
+          4380846,
+          4380856
+        ],
+        [
+          4380889,
+          4380948
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-stream-variants-20261124/proof.json",
+        "recovered/project.json:set1108"
+      ],
+      "ranges": [
+        [
+          4379960,
+          4380962
+        ]
+      ],
+      "va": 4379960
     },
     {
       "indexed_ranges": [
@@ -18323,6 +19443,33 @@
     {
       "indexed_ranges": [
         [
+          4381776,
+          4382042
+        ],
+        [
+          4382065,
+          4382089
+        ],
+        [
+          4382108,
+          4382143
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json",
+        "recovered/project.json:set1118"
+      ],
+      "ranges": [
+        [
+          4381776,
+          4382191
+        ]
+      ],
+      "va": 4381776
+    },
+    {
+      "indexed_ranges": [
+        [
           4382192,
           4382257
         ],
@@ -18342,6 +19489,25 @@
         ]
       ],
       "va": 4382192
+    },
+    {
+      "indexed_ranges": [
+        [
+          4382360,
+          4382530
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-thread-create-20261124/proof.json",
+        "recovered/project.json:set1142"
+      ],
+      "ranges": [
+        [
+          4382360,
+          4382568
+        ]
+      ],
+      "va": 4382360
     },
     {
       "indexed_ranges": [
@@ -18484,6 +19650,29 @@
         ]
       ],
       "va": 4382932
+    },
+    {
+      "indexed_ranges": [
+        [
+          4382976,
+          4383205
+        ],
+        [
+          4383290,
+          4383295
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-thread-dispatch-20261124/proof.json",
+        "recovered/project.json:set1119"
+      ],
+      "ranges": [
+        [
+          4382976,
+          4383295
+        ]
+      ],
+      "va": 4382976
     },
     {
       "indexed_ranges": [
@@ -19128,6 +20317,25 @@
     {
       "indexed_ranges": [
         [
+          4385252,
+          4385266
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1134"
+      ],
+      "ranges": [
+        [
+          4385252,
+          4385266
+        ]
+      ],
+      "va": 4385252
+    },
+    {
+      "indexed_ranges": [
+        [
           4385268,
           4385349
         ]
@@ -19575,6 +20783,25 @@
       "va": 4386464
     },
     {
+      "indexed_ranges": [
+        [
+          4386508,
+          4386580
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+        "recovered/project.json:set1092"
+      ],
+      "ranges": [
+        [
+          4386508,
+          4386580
+        ]
+      ],
+      "va": 4386508
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/classes-streams-readers-and-lifetime-20261120/proof.json",
@@ -19587,6 +20814,29 @@
         ]
       ],
       "va": 4386580
+    },
+    {
+      "indexed_ranges": [
+        [
+          4386636,
+          4386715
+        ],
+        [
+          4386730,
+          4386739
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1114"
+      ],
+      "ranges": [
+        [
+          4386636,
+          4386739
+        ]
+      ],
+      "va": 4386636
     },
     {
       "indexed_ranges": [],
@@ -21406,6 +22656,25 @@
     {
       "indexed_ranges": [
         [
+          4401316,
+          4401335
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1096"
+      ],
+      "ranges": [
+        [
+          4401316,
+          4401335
+        ]
+      ],
+      "va": 4401316
+    },
+    {
+      "indexed_ranges": [
+        [
           4401336,
           4401391
         ]
@@ -22765,6 +24034,25 @@
         ]
       ],
       "va": 4409056
+    },
+    {
+      "indexed_ranges": [
+        [
+          4409132,
+          4409263
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1115"
+      ],
+      "ranges": [
+        [
+          4409132,
+          4409279
+        ]
+      ],
+      "va": 4409132
     },
     {
       "indexed_ranges": [
@@ -24186,6 +25474,25 @@
     {
       "indexed_ranges": [
         [
+          4419632,
+          4419736
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
+        "recovered/project.json:set1097"
+      ],
+      "ranges": [
+        [
+          4419632,
+          4419736
+        ]
+      ],
+      "va": 4419632
+    },
+    {
+      "indexed_ranges": [
+        [
           4419736,
           4419796
         ]
@@ -24201,6 +25508,29 @@
         ]
       ],
       "va": 4419736
+    },
+    {
+      "indexed_ranges": [
+        [
+          4419796,
+          4419988
+        ],
+        [
+          4420027,
+          4420043
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/proof.json",
+        "recovered/project.json:set1130"
+      ],
+      "ranges": [
+        [
+          4419796,
+          4420043
+        ]
+      ],
+      "va": 4419796
     },
     {
       "indexed_ranges": [
@@ -25010,6 +26340,29 @@
         ]
       ],
       "va": 4426740
+    },
+    {
+      "indexed_ranges": [
+        [
+          4426748,
+          4426870
+        ],
+        [
+          4426896,
+          4426905
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1116"
+      ],
+      "ranges": [
+        [
+          4426748,
+          4426905
+        ]
+      ],
+      "va": 4426748
     },
     {
       "indexed_ranges": [],
@@ -34930,6 +36283,25 @@
       "va": 4526304
     },
     {
+      "indexed_ranges": [
+        [
+          4526464,
+          4526674
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1106"
+      ],
+      "ranges": [
+        [
+          4526464,
+          4526688
+        ]
+      ],
+      "va": 4526464
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-item-objects-20261120/proof.json",
@@ -37314,6 +38686,25 @@
       "va": 4538956
     },
     {
+      "indexed_ranges": [
+        [
+          4538976,
+          4539142
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1106"
+      ],
+      "ranges": [
+        [
+          4538976,
+          4539142
+        ]
+      ],
+      "va": 4538976
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-list-view-persistence-20261120/proof.json",
@@ -39008,6 +40399,25 @@
         ]
       ],
       "va": 4548480
+    },
+    {
+      "indexed_ranges": [
+        [
+          4548596,
+          4548865
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1106"
+      ],
+      "ranges": [
+        [
+          4548596,
+          4548912
+        ]
+      ],
+      "va": 4548596
     },
     {
       "indexed_ranges": [],
@@ -41605,6 +43015,25 @@
         ]
       ],
       "va": 4569412
+    },
+    {
+      "indexed_ranges": [
+        [
+          4569664,
+          4569870
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-comctrls-header-tabs-toolbar-20261124/proof.json",
+        "recovered/project.json:set1106"
+      ],
+      "ranges": [
+        [
+          4569664,
+          4569923
+        ]
+      ],
+      "va": 4569664
     },
     {
       "indexed_ranges": [
@@ -51669,6 +53098,25 @@
       "va": 4667600
     },
     {
+      "indexed_ranges": [
+        [
+          4667728,
+          4667864
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+        "recovered/project.json:set1093"
+      ],
+      "ranges": [
+        [
+          4667728,
+          4667864
+        ]
+      ],
+      "va": 4667728
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-property-storage-selectors-20261120/proof.json",
@@ -55109,6 +56557,25 @@
       "va": 4692312
     },
     {
+      "indexed_ranges": [
+        [
+          4692328,
+          4692543
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json",
+        "recovered/project.json:set1120"
+      ],
+      "ranges": [
+        [
+          4692328,
+          4692543
+        ]
+      ],
+      "va": 4692328
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-published-accessors-20261119/proof.json",
@@ -56371,6 +57838,25 @@
     {
       "indexed_ranges": [
         [
+          4699392,
+          4699809
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-forms-application-window-class-20261124/proof.json",
+        "recovered/project.json:set1126"
+      ],
+      "ranges": [
+        [
+          4699392,
+          4699821
+        ]
+      ],
+      "va": 4699392
+    },
+    {
+      "indexed_ranges": [
+        [
           4699824,
           4699920
         ]
@@ -57038,6 +58524,25 @@
     {
       "indexed_ranges": [
         [
+          4704788,
+          4705129
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-address-witnesses-20261124/proof.json",
+        "recovered/project.json:set1097"
+      ],
+      "ranges": [
+        [
+          4704788,
+          4705148
+        ]
+      ],
+      "va": 4704788
+    },
+    {
+      "indexed_ranges": [
+        [
           4705148,
           4705335
         ]
@@ -57072,6 +58577,44 @@
         ]
       ],
       "va": 4705364
+    },
+    {
+      "indexed_ranges": [
+        [
+          4705724,
+          4705825
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-forms-help-events-20261124/proof.json",
+        "recovered/project.json:set1143"
+      ],
+      "ranges": [
+        [
+          4705724,
+          4705825
+        ]
+      ],
+      "va": 4705724
+    },
+    {
+      "indexed_ranges": [
+        [
+          4705972,
+          4706090
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-stock-forms-help-events-20261124/proof.json",
+        "recovered/project.json:set1143"
+      ],
+      "ranges": [
+        [
+          4705972,
+          4706106
+        ]
+      ],
+      "va": 4705972
     },
     {
       "indexed_ranges": [
@@ -58618,6 +60161,25 @@
         ]
       ],
       "va": 4721036
+    },
+    {
+      "indexed_ranges": [
+        [
+          4721092,
+          4721120
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-menus-error-20261124/proof.json",
+        "recovered/project.json:set1102"
+      ],
+      "ranges": [
+        [
+          4721092,
+          4721120
+        ]
+      ],
+      "va": 4721092
     },
     {
       "indexed_ranges": [
@@ -60400,6 +61962,20 @@
         ]
       ],
       "va": 4734360
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
+        "decomp/experiments/stock-menus-clear-20261124/proof.json",
+        "recovered/project.json:set1103"
+      ],
+      "ranges": [
+        [
+          4734380,
+          4734422
+        ]
+      ],
+      "va": 4734380
     },
     {
       "indexed_ranges": [
@@ -64863,6 +66439,25 @@
       "va": 4767768
     },
     {
+      "indexed_ranges": [
+        [
+          4767836,
+          4767844
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
+        "recovered/project.json:set1091"
+      ],
+      "ranges": [
+        [
+          4767836,
+          4767844
+        ]
+      ],
+      "va": 4767836
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-control-dispatch-20261118/proof.json",
@@ -67644,6 +69239,29 @@
     {
       "indexed_ranges": [
         [
+          4782364,
+          4782578
+        ],
+        [
+          4782607,
+          4782614
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-controls-update-showing-20261124/proof.json",
+        "recovered/project.json:set1129"
+      ],
+      "ranges": [
+        [
+          4782364,
+          4782614
+        ]
+      ],
+      "va": 4782364
+    },
+    {
+      "indexed_ranges": [
+        [
           4782616,
           4782678
         ]
@@ -67678,6 +69296,25 @@
         ]
       ],
       "va": 4782680
+    },
+    {
+      "indexed_ranges": [
+        [
+          4782816,
+          4782887
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-vcl-stream-window-graphics-20261124/proof.json",
+        "recovered/project.json:set1116"
+      ],
+      "ranges": [
+        [
+          4782816,
+          4782935
+        ]
+      ],
+      "va": 4782816
     },
     {
       "indexed_ranges": [
@@ -70662,6 +72299,25 @@
       "va": 4797960
     },
     {
+      "indexed_ranges": [
+        [
+          4798132,
+          4798237
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-controls-hintwindow-create-20261124/proof.json",
+        "recovered/project.json:set1139"
+      ],
+      "ranges": [
+        [
+          4798132,
+          4798237
+        ]
+      ],
+      "va": 4798132
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/vcl-auxiliary-controls-off-index-20261119/proof.json",
@@ -70773,6 +72429,25 @@
         ]
       ],
       "va": 4798724
+    },
+    {
+      "indexed_ranges": [
+        [
+          4798876,
+          4799349
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-controls-hintwindow-activate-20261124/proof.json",
+        "recovered/project.json:set1140"
+      ],
+      "ranges": [
+        [
+          4798876,
+          4799363
+        ]
+      ],
+      "va": 4798876
     },
     {
       "indexed_ranges": [
@@ -71918,6 +73593,25 @@
     {
       "indexed_ranges": [
         [
+          4805348,
+          4805823
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+        "recovered/project.json:set1093"
+      ],
+      "ranges": [
+        [
+          4805348,
+          4805866
+        ]
+      ],
+      "va": 4805348
+    },
+    {
+      "indexed_ranges": [
+        [
           4805868,
           4805953
         ]
@@ -72647,6 +74341,44 @@
         ]
       ],
       "va": 4812100
+    },
+    {
+      "indexed_ranges": [
+        [
+          4812744,
+          4812961
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json",
+        "recovered/project.json:set1120"
+      ],
+      "ranges": [
+        [
+          4812744,
+          4812961
+        ]
+      ],
+      "va": 4812744
+    },
+    {
+      "indexed_ranges": [
+        [
+          4812964,
+          4812984
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/delphi-classes-dcu-and-ime-wrapper-20261124/proof.json",
+        "recovered/project.json:set1135"
+      ],
+      "ranges": [
+        [
+          4812964,
+          4812984
+        ]
+      ],
+      "va": 4812964
     },
     {
       "indexed_ranges": [
@@ -146103,6 +147835,20 @@
     {
       "indexed_ranges": [],
       "proof_sources": [
+        "decomp/experiments/indy-status-array-finalization-20261124/proof.json",
+        "recovered/project.json:set1132"
+      ],
+      "ranges": [
+        [
+          5968828,
+          5968897
+        ]
+      ],
+      "va": 5968828
+    },
+    {
+      "indexed_ranges": [],
+      "proof_sources": [
         "decomp/experiments/combined-main-20261122/proof.json",
         "recovered/project.json:set864"
       ],
@@ -162581,6 +164327,25 @@
         ]
       ],
       "va": 6225684
+    },
+    {
+      "indexed_ranges": [
+        [
+          6225720,
+          6225792
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+        "recovered/project.json:set1094"
+      ],
+      "ranges": [
+        [
+          6225720,
+          6225792
+        ]
+      ],
+      "va": 6225720
     },
     {
       "indexed_ranges": [
@@ -344072,6 +345837,25 @@
     {
       "indexed_ranges": [
         [
+          9097536,
+          9098199
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/synedit-gutter-mouse-state-20261124/proof.json",
+        "recovered/project.json:set1128"
+      ],
+      "ranges": [
+        [
+          9097536,
+          9098199
+        ]
+      ],
+      "va": 9097536
+    },
+    {
+      "indexed_ranges": [
+        [
           9098200,
           9098542
         ]
@@ -361414,6 +363198,25 @@
       "va": 9308228
     },
     {
+      "indexed_ranges": [
+        [
+          9308240,
+          9308489
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-tnt-message-dispatch-20261124/proof.json",
+        "recovered/project.json:set1124"
+      ],
+      "ranges": [
+        [
+          9308240,
+          9308489
+        ]
+      ],
+      "va": 9308240
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-application-title-20261119/proof.json",
@@ -366034,11 +367837,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 54.02077498833934,
-    "full_proved_bytes": 1971440,
-    "indexed_bytes": 1619142,
-    "outside_index_bytes": 352298,
-    "unique_bodies": 20099,
-    "unique_indexed_bodies": 16375
+    "byte_percentage": 54.57711681810508,
+    "full_proved_bytes": 1990448,
+    "indexed_bytes": 1635817,
+    "outside_index_bytes": 354631,
+    "unique_bodies": 20182,
+    "unique_indexed_bodies": 16456
   }
 }

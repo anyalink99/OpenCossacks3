@@ -1,0 +1,100 @@
+{
+  "targets": [
+    {
+      "va": 9047460,
+      "size": 48,
+      "text": "SetBaseFont: 'Value' must be specified.",
+      "asm": "asm/00_00891032.asm",
+      "witness": {
+        "body": 9047344,
+        "symbol": "SynTextDrawer.TheFontStock.SetBaseFont",
+        "unit": "syntextdrawer",
+        "layer": "synedit-font-selection-and-highlighter-registry-20261120",
+        "offset": 90,
+        "source": "pascal-ui-synedit-20261116c/upstream/SynTextDrawer.pas",
+        "evidence": "immortal_ansi_string_186ebecfc7d0f46cb0b0c7389d4b84ccb60c8554df7d2b66981ed980fb6acbbd"
+      },
+      "symbol": "SynTextDrawer.TheFontStock.SetBaseFont.literal.90"
+    },
+    {
+      "va": 8982084,
+      "size": 25,
+      "text": "%.4f; %.4f; %.4f",
+      "asm": "asm/00_00881032_pascal_strings.asm",
+      "witness": {
+        "body": 8981984,
+        "symbol": "GLMisc.TGLNode.GetDisplayName",
+        "unit": "glmisc",
+        "layer": "library-vmt-glscene-scene-svn-2004-06-30-GLObjects-20261121",
+        "offset": 83,
+        "source": "pascal-glscene-scene/svn-2004-06-30-GLObjects/GLMisc.pas",
+        "evidence": "immortal_ansi_string_205b33a81412267faef7ad23274ab34a9b847bb6c03df7290c4304ac1cfb592b"
+      },
+      "symbol": "GLMisc.TGLNode.GetDisplayName.literal.83"
+    },
+    {
+      "va": 5020496,
+      "size": 23,
+      "text": "BehavioursData",
+      "asm": "asm/00_004c1005.asm",
+      "witness": {
+        "body": 5020384,
+        "symbol": "GLScene.TGLBaseSceneObject.DefineProperties",
+        "unit": "glscene",
+        "layer": "glscene-osw-scene-objects-20261121-01",
+        "offset": 51,
+        "source": "pascal-glscene-native-scene-objects/GLScene.pas",
+        "evidence": "immortal_ansi_string_79c01bee57f7caf2373f8df63a4c581d810496458f8b7fee1cdfc745eaff5b55"
+      },
+      "symbol": "GLScene.TGLBaseSceneObject.DefineProperties.literal.51"
+    },
+    {
+      "va": 5032096,
+      "size": 20,
+      "text": ".Behaviours",
+      "asm": "asm/00_004c1005.asm",
+      "witness": {
+        "body": 5031940,
+        "symbol": "GLScene.TGLBehaviours.GetNamePath",
+        "unit": "glscene",
+        "layer": "library-glscene-collection-paths-20261121",
+        "offset": 108,
+        "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+        "evidence": "immortal_ansi_string_4d366d282acbced16a935e68b2adc6e1a7559bc26fccf215f7eda2601482dfd5"
+      },
+      "symbol": "GLScene.TGLBehaviours.GetNamePath.literal.108"
+    },
+    {
+      "va": 5020520,
+      "size": 20,
+      "text": "EffectsData",
+      "asm": "asm/00_004c1005.asm",
+      "witness": {
+        "body": 5020384,
+        "symbol": "GLScene.TGLBaseSceneObject.DefineProperties",
+        "unit": "glscene",
+        "layer": "glscene-osw-scene-objects-20261121-01",
+        "offset": 97,
+        "source": "pascal-glscene-native-scene-objects/GLScene.pas",
+        "evidence": "immortal_ansi_string_8e70d501cb2a6359b94036d5fc4e858e89250d0a0f51a2d85adc93d4ae89eda3"
+      },
+      "symbol": "GLScene.TGLBaseSceneObject.DefineProperties.literal.97"
+    },
+    {
+      "va": 5033092,
+      "size": 17,
+      "text": ".Effects",
+      "asm": "asm/00_004c1005.asm",
+      "witness": {
+        "body": 5032936,
+        "symbol": "GLScene.TGLObjectEffects.GetNamePath",
+        "unit": "glscene",
+        "layer": "library-glscene-collection-paths-20261121",
+        "offset": 108,
+        "source": "pascal-glscene-scene/svn-2004-06-30-GLScene/GLScene.pas",
+        "evidence": "immortal_ansi_string_02b62d7dacfd245d2c86dfee32328d59739c7dad8352b880ff29499fa3c0a3bf"
+      },
+      "symbol": "GLScene.TGLObjectEffects.GetNamePath.literal.108"
+    }
+  ]
+}

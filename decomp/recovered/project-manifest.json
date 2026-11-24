@@ -3,7 +3,7 @@
     "path": "project-manifest/base.json",
     "sha256": "1fae45c035bc1641ddb23a37625e5a6d5dc6d014cff3aefccd4c0bcb3ae55152"
   },
-  "expanded_sha256": "68e0976e4605a1be736774e3561d2b623c385cb09cf43dc15f4dcdf15884528f",
+  "expanded_sha256": "aaab2d0d70016b00a2e64c61d17f866b18646a758985c49af2dcf0d8e3be9e6c",
   "format": "cossacks-project-manifest-v1",
   "pascal": {
     "path": "project-manifest/layers/base-pascal.json",
@@ -24,7 +24,7 @@
     },
     {
       "path": "project-manifest/layers/0003-pascal-stock-rtl.json",
-      "sha256": "bc97db46641424dce428ed1f845f4a16d4208b19360f26ab4721b30c9b458e83"
+      "sha256": "efc7363350f3f393db81fe53e9dcaff034eb5ba7f19f649cb2c4a99e7801c50f"
     },
     {
       "path": "project-manifest/layers/0004-pascal-primitives-compound.json",
@@ -4369,6 +4369,222 @@
     {
       "path": "project-manifest/layers/1089-pascal-game-template-bodies-69-20261123.json",
       "sha256": "725aa69f1fc759bd4a726f651d50ec43b18dfdccb900a28bd4860138c7ebb71a"
+    },
+    {
+      "path": "project-manifest/layers/1090-pascal-stock-vcl-hide-rectangle-20261124.json",
+      "sha256": "e3a817fce65d7fe39a72fcc685a43d9f69ec628b87b713c4787dd9e176b209fd"
+    },
+    {
+      "path": "project-manifest/layers/1091-pascal-list-ownership.json",
+      "sha256": "6e813e07b4dec4b670ff8fd6b6e1835dac9725dff6870393d1b4a5e1ca48ad3d"
+    },
+    {
+      "path": "project-manifest/layers/1092-pascal-list-action-controls.json",
+      "sha256": "571eed204c83af03e763d0dd6cc316e55acf5a4192a636f1ef3138a0e5f91861"
+    },
+    {
+      "path": "project-manifest/layers/1093-pascal-vcl-142.json",
+      "sha256": "c20774dc719df8cffb43a273bb7dc43dfdbcc3dbf4d2da2f6e28f3fd73c22e26"
+    },
+    {
+      "path": "project-manifest/layers/1094-pascal-list-ownership.json",
+      "sha256": "0c8b0e0d7dbdfd919faee7796ccfc525b3c77b2a971724075e65e89f46cadc24"
+    },
+    {
+      "path": "project-manifest/layers/1095-pascal-stock-vcl-hide-rectangle-20261124.json",
+      "sha256": "0e5a53ff5e66203187c3f8bbfe4eb10660184b14dcf93557ff00c7d3678e9af8"
+    },
+    {
+      "path": "project-manifest/layers/1096-pascal-list-action-controls.json",
+      "sha256": "9c9d0ab96b85d29b4d76707f509f57cd2c47302891a8ef06343315c62fe034fa"
+    },
+    {
+      "path": "project-manifest/layers/1097-pascal-fast-classes-115.json",
+      "sha256": "a6aefcada75b7a99512a80bb6cd916c7b0c6aaaaaec1b3b3525d012731cbc245"
+    },
+    {
+      "path": "project-manifest/layers/1098-pascal-variant-source-probe-20261121.json",
+      "sha256": "5c625f9c5f996a5688d8a2cc9a1fdc0d413c5c706489f9f6b7c0c76866455dc7"
+    },
+    {
+      "path": "project-manifest/layers/1099-pascal-variant-source-probe-20261121.json",
+      "sha256": "c1837b667f9dc848341077189455167b4e1a81076c584b89f5bbe8fe8bd7c73c"
+    },
+    {
+      "path": "project-manifest/layers/1100-pascal-fast-rtl-123.json",
+      "sha256": "83532f8e5fdafda95bd3d843f83bdb355492451af4cfa561686863c6983bc768"
+    },
+    {
+      "path": "project-manifest/layers/1101-pascal-fast-vcl-129.json",
+      "sha256": "05d13c57b6448c8a1b610bc9e4de2c794c7e5abbae5ee4f6813508d175bccaf2"
+    },
+    {
+      "path": "project-manifest/layers/1102-pascal-stock-menus-clear.json",
+      "sha256": "4ea1ad75d4b0f6e0c3178fce70a978ec35a701b6719fa67dbc7b92ef3c6ea308"
+    },
+    {
+      "path": "project-manifest/layers/1103-pascal-stock-variant-name.json",
+      "sha256": "1c5e2ccc98287a614e6731c6e767aad933b0996a3de95a495408a5228261474a"
+    },
+    {
+      "path": "project-manifest/layers/1104-pascal-fast-classes-103.json",
+      "sha256": "c6aa03b6751b89b7b9eab1484fa810f0234b58291e488ba25418fb8623d46cb7"
+    },
+    {
+      "path": "project-manifest/layers/1105-pascal-vcl-130.json",
+      "sha256": "54e82e5e7865f0a9bff1d27b1905f72455318689f066aa6f4eed646c3c4be886"
+    },
+    {
+      "path": "project-manifest/layers/1106-pascal-fast-classes-103.json",
+      "sha256": "69a93ba0192b50330fb1a8280ad972ead3673f80dd5b5c307ec85338401be4dc"
+    },
+    {
+      "path": "project-manifest/layers/1107-pascal-fast-classes-103.json",
+      "sha256": "1c58d9b31bb1defd25c195a0f4aa4a2dedb844fbe703fa0a5f9ab9c9139d0b89"
+    },
+    {
+      "path": "project-manifest/layers/1108-pascal-fast-classes-103.json",
+      "sha256": "e27ce243c2e168e8b5960e4478ec470e2d24b7e4be6b7594ccfb8d06abd24622"
+    },
+    {
+      "path": "project-manifest/layers/1109-pascal-fast-classes-103.json",
+      "sha256": "37e78bb80094a39cf30f9ace7262f4394b3a1c867a95f25bbc21b517291b3c11"
+    },
+    {
+      "path": "project-manifest/layers/1110-pascal-fast-classes-103.json",
+      "sha256": "5675de2ab432b852e3e7200f9a63243f804db8871249f7faa672934301d53b63"
+    },
+    {
+      "path": "project-manifest/layers/1111-pascal-fast-classes-103.json",
+      "sha256": "fe2c62d993bda76a7f0bd650da6952aea88c8fe4d350a6b4aa1d1e6d7edaf3c8"
+    },
+    {
+      "path": "project-manifest/layers/1112-pascal-fast-rtl-123.json",
+      "sha256": "62085af460629e0286ef9d8f020b72977777b3518e9c4205227e65e87fec78d5"
+    },
+    {
+      "path": "project-manifest/layers/1113-pascal-fast-rtl-123.json",
+      "sha256": "d5423ccb9f4759a648c82ebd8d0c34003409ce984a29bc932790b2bc5979d5d6"
+    },
+    {
+      "path": "project-manifest/layers/1114-pascal-vcl-130.json",
+      "sha256": "7e07f24bcc2d3e7bdef905d580a3fabff93e0661f595ac228df0e580271490f7"
+    },
+    {
+      "path": "project-manifest/layers/1115-pascal-vcl-130.json",
+      "sha256": "db0e50e71cfa730ad9e642d69d710417ab6f059f884534159909538ebe889e61"
+    },
+    {
+      "path": "project-manifest/layers/1116-pascal-fast-rtl-123.json",
+      "sha256": "3bfc0e92ac5413fdfcb63fa45fe9cc2365fc602eb4b8173884641f9984db634f"
+    },
+    {
+      "path": "project-manifest/layers/1117-pascal-fast-rtl-123.json",
+      "sha256": "3320c39dcb2351f20b6e2d58b9c20d611b72baabaea7076bfc27094a00179806"
+    },
+    {
+      "path": "project-manifest/layers/1118-pascal-fast-rtl-123.json",
+      "sha256": "4ebfff7c885ca11a7f1657db3f3f9f205093f90aa434bcd88984d099267f5f4e"
+    },
+    {
+      "path": "project-manifest/layers/1119-pascal-vcl-130.json",
+      "sha256": "b7e9530d51dff355ecfaeb51825debd787720f1d10b3acd3ab69e294e710240b"
+    },
+    {
+      "path": "project-manifest/layers/1120-pascal-stock-variant-operators.json",
+      "sha256": "73a9c0073a0521f68a9de6e77ac3d75ee4b7bbada9ba71876f5aaae5b034bdf1"
+    },
+    {
+      "path": "project-manifest/layers/1121-pascal-stock-variants-byref-ole-copy.json",
+      "sha256": "77f37932fe1a3202db262d95db4c523404074e1961bd25973135ee2b15faded4"
+    },
+    {
+      "path": "project-manifest/layers/1122-pascal-stock-variant-operators.json",
+      "sha256": "6918ada3e79a9dcdf2438bc6f8aae076195149b44d5da06bd83631639a4a8bbd"
+    },
+    {
+      "path": "project-manifest/layers/1123-pascal-stock-tnt-message-dispatch.json",
+      "sha256": "449233eb573bf8731f2d9b8dfb68d012a568688fd52894edeb866921d10e1fbe"
+    },
+    {
+      "path": "project-manifest/layers/1124-pascal-fast-rtl-123.json",
+      "sha256": "6270608206797ba4ab1dcfec1e0d3bfb4e4e7c4edfcd76d69e597496503f3df9"
+    },
+    {
+      "path": "project-manifest/layers/1125-pascal-vcl-130.json",
+      "sha256": "bb2a04d826ba02e02afa6ffd47bd8596bf110e1b6323c2311dbadd512a6b5bfe"
+    },
+    {
+      "path": "project-manifest/layers/1126-pascal-fast-rtl-123.json",
+      "sha256": "b66d27f11574f659d1bf545179a1901fd608861302c17f3f9b446b5318910744"
+    },
+    {
+      "path": "project-manifest/layers/1127-pascal-synedit-gutter-mouse.json",
+      "sha256": "63e5159202bc88f266c6b70fbeb21c4aeee458aba2dc54a81b2e56b3a18fb0d6"
+    },
+    {
+      "path": "project-manifest/layers/1128-pascal-vcl-130.json",
+      "sha256": "f8e8f3ae82e0ac1bc771480f4d98f2fb596d1dd74691812123eaa3161ade628f"
+    },
+    {
+      "path": "project-manifest/layers/1129-pascal-graphics-bitmap-assign.json",
+      "sha256": "c59279cc83b8475679afc1ae7c6fa85877931b89c5b7b5b2d80c2c2cba2989ae"
+    },
+    {
+      "path": "project-manifest/layers/1130-pascal-rtl-relative-token.json",
+      "sha256": "67dc95f9a75ec48822a4d134b8cb56e82bee4e5276b09eb271a8c08aa8419f59"
+    },
+    {
+      "path": "project-manifest/layers/1131-pascal-network-indy-20261115.json",
+      "sha256": "74f7888849ab868dd9c6f8ca4e36e59eded89951bcba4dc70011bea352a40f5f"
+    },
+    {
+      "path": "project-manifest/layers/1132-pascal-stock-variant-operators.json",
+      "sha256": "823b57984499794c59df3d4ea944053deed0ebe41f103deaccc4a158b05c6170"
+    },
+    {
+      "path": "project-manifest/layers/1133-pascal-fast-rtl-123.json",
+      "sha256": "a2d5a6605407428ef086953eb03748fb9888e23347bb80d681968ddfcecc69ae"
+    },
+    {
+      "path": "project-manifest/layers/1134-pascal-vcl-142.json",
+      "sha256": "d1accf0a9468ed09b1bc77eda61b27dde8ec7ab584b2e43caf84d779b2cbbae3"
+    },
+    {
+      "path": "project-manifest/layers/1135-pascal-sysutils-locale-initializer.json",
+      "sha256": "9169269a116bf8fe8c66ba2a3d307a7999767096066cb3181fd5ce211c96da9f"
+    },
+    {
+      "path": "project-manifest/layers/1136-pascal-sysutils-exception-message.json",
+      "sha256": "f5acce87be686b2decc30de8da3fb5abb9e2beda4510c7e702ab98f2d9cbfbb4"
+    },
+    {
+      "path": "project-manifest/layers/1137-pascal-sysutils-thread-counter-open.json",
+      "sha256": "c42a2a773e11b6ba902605e431ba118d257e665fc911fb052f675b446a684a49"
+    },
+    {
+      "path": "project-manifest/layers/1138-pascal-library-vcl-drag-and-undock-20261121.json",
+      "sha256": "c0cb9902565e52b15247dd4507011ab45851a7773af8aa88696075c3d7de4d8b"
+    },
+    {
+      "path": "project-manifest/layers/1139-pascal-library-vcl-drag-and-undock-20261121.json",
+      "sha256": "159489771012b74e1dee12129c036fc2535e1f352fff8c7e938fa6a7514561bd"
+    },
+    {
+      "path": "project-manifest/layers/1140-pascal-sysutils-strlfmt.json",
+      "sha256": "c36839c067824a03fd2c4585cfaf631cd67f0350ecab35a738106f60841c505c"
+    },
+    {
+      "path": "project-manifest/layers/1141-pascal-rtl-core-20261116.json",
+      "sha256": "f8801858054d9817dd0cd1e3afdb6910ca06eb4c83dd6302d7711cfbdd1f571e"
+    },
+    {
+      "path": "project-manifest/layers/1142-pascal-stock-forms-help.json",
+      "sha256": "085d7d965de187d48f09a9bf499087e10d966e2684c2605c9fe6d4a122e376ce"
+    },
+    {
+      "path": "project-manifest/layers/1143-pascal-stock-sysutils-av-object.json",
+      "sha256": "f939c0b6be407e26e67d168fd76193963a64ac038529f2c819f2771125587686"
     }
   ]
 }

@@ -1,0 +1,3075 @@
+{
+  "accepted_count": 1,
+  "full_native_bytes": 487,
+  "functions": [
+    {
+      "code": "558bec83c4e05356578bf28d7de8a5a5a5a58bd98945fc8b35f0594c008b45fcc680100200000133c05568f9514a0064ff306489208bd38b45fce8ad7fffff8345f4048d55e88b45fce81292ffff8b06e8bbecfeff8b55fc8b524c0355ec3bc27d108b06e8a7ecfeff8b55fc2b424c8945ec8b06e8a3ecfeff8b55fc8b52480355e83bc27d108b06e88fecfeff8b55fc2b42488945e88b06e867ecfeff3b45e87e0a8b06e85becfeff8945e88b06e845ecfeff3b45f47e0a8b06e839ecfeff8945f46a108b45fc8b404c508b45fc8b4048508b45ec508b45e8506aff8b45fce8a4e8ffff50e8321df6ffe82514f6ff8b55fc2b82140200003dfa0000000f86860000008bc3e8cef1f5ff83f8647d7a833d34524c000074716a008d45f8506a006816100000e82a1df6ff837df80074596a008d45f8506a006818100000e8121df6ff837df8007404b302eb1b8d55e0a1746b4c00e83f3100008b45e43b45ec7e0433dbeb02b30133c08ac38b04853c534c000d00000400506a648b45fce806e8ffff50ff1534524c00a128584c008b008b50308b45fce89dbeffff6a048b45fce8e3e7ffff50e8a11cf6ff8b45fc8b10ff527c33c05a59596489106800524a00e84f13f6ff8b55fc8982140200008b45fcc6801002000000c3e9b6e7f5ffebe05f5e5b8be55dc3",
+      "compiled_finally_handlers": [
+        4209076
+      ],
+      "compiled_frame": {
+        "cleanup": 4870624,
+        "continuation": 4870656,
+        "handler": 4870649,
+        "implicit_dword_copies": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "indirect_calls": [
+          387,
+          432
+        ],
+        "register": "eax",
+        "registration": 4870215,
+        "runtime": 4209076,
+        "unlink": 4870611
+      },
+      "compiled_graph": [
+        {
+          "mnemonic": "push",
+          "offset": 0,
+          "operands": "ebp",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 1,
+          "operands": "ebp, esp",
+          "size": 2
+        },
+        {
+          "mnemonic": "add",
+          "offset": 3,
+          "operands": "esp, -0x20",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 6,
+          "operands": "ebx",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 7,
+          "operands": "esi",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 8,
+          "operands": "edi",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 9,
+          "operands": "esi, edx",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 11,
+          "operands": "edi, [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 14,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 15,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 16,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 17,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 18,
+          "operands": "ebx, ecx",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 20,
+          "operands": "dword ptr [ebp - 4], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 23,
+          "operands": "esi, dword ptr [0x4c59f0]",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 29,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 32,
+          "operands": "byte ptr [eax + 0x210], 1",
+          "size": 7
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 39,
+          "operands": "eax, eax",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 41,
+          "operands": "ebp",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 42,
+          "operands": "0x4a51f9",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 47,
+          "operands": "dword ptr fs:[eax]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 50,
+          "operands": "dword ptr fs:[eax], esp",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 53,
+          "operands": "edx, ebx",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 55,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 58,
+          "operands": "0x49d00c",
+          "size": 5
+        },
+        {
+          "mnemonic": "add",
+          "offset": 63,
+          "operands": "dword ptr [ebp - 0xc], 4",
+          "size": 4
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 67,
+          "operands": "edx, [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 70,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 73,
+          "operands": "0x49e280",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 78,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 80,
+          "operands": "0x493d30",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 85,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 88,
+          "operands": "edx, dword ptr [edx + 0x4c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "add",
+          "offset": 91,
+          "operands": "edx, dword ptr [ebp - 0x14]",
+          "size": 3
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 94,
+          "operands": "eax, edx",
+          "size": 2
+        },
+        {
+          "mnemonic": "jge",
+          "offset": 96,
+          "operands": "0x4a5092",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 98,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 100,
+          "operands": "0x493d30",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 105,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "sub",
+          "offset": 108,
+          "operands": "eax, dword ptr [edx + 0x4c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 111,
+          "operands": "dword ptr [ebp - 0x14], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 114,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 116,
+          "operands": "0x493d3c",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 121,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 124,
+          "operands": "edx, dword ptr [edx + 0x48]",
+          "size": 3
+        },
+        {
+          "mnemonic": "add",
+          "offset": 127,
+          "operands": "edx, dword ptr [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 130,
+          "operands": "eax, edx",
+          "size": 2
+        },
+        {
+          "mnemonic": "jge",
+          "offset": 132,
+          "operands": "0x4a50b6",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 134,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 136,
+          "operands": "0x493d3c",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 141,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "sub",
+          "offset": 144,
+          "operands": "eax, dword ptr [edx + 0x48]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 147,
+          "operands": "dword ptr [ebp - 0x18], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 150,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 152,
+          "operands": "0x493d24",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 157,
+          "operands": "eax, dword ptr [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "jle",
+          "offset": 160,
+          "operands": "0x4a50cc",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 162,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 164,
+          "operands": "0x493d24",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 169,
+          "operands": "dword ptr [ebp - 0x18], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 172,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 174,
+          "operands": "0x493d18",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 179,
+          "operands": "eax, dword ptr [ebp - 0xc]",
+          "size": 3
+        },
+        {
+          "mnemonic": "jle",
+          "offset": 182,
+          "operands": "0x4a50e2",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 184,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 186,
+          "operands": "0x493d18",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 191,
+          "operands": "dword ptr [ebp - 0xc], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 194,
+          "operands": "0x10",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 196,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 199,
+          "operands": "eax, dword ptr [eax + 0x4c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 202,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 203,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 206,
+          "operands": "eax, dword ptr [eax + 0x48]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 209,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 210,
+          "operands": "eax, dword ptr [ebp - 0x14]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 213,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 214,
+          "operands": "eax, dword ptr [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 217,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 218,
+          "operands": "-1",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 220,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 223,
+          "operands": "0x4a39a8",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 228,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "call",
+          "offset": 229,
+          "operands": "0x406e3c",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 234,
+          "operands": "0x406534",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 239,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "sub",
+          "offset": 242,
+          "operands": "eax, dword ptr [edx + 0x214]",
+          "size": 6
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 248,
+          "operands": "eax, 0xfa",
+          "size": 5
+        },
+        {
+          "mnemonic": "jbe",
+          "offset": 253,
+          "operands": "0x4a51a9",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 259,
+          "operands": "eax, ebx",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 261,
+          "operands": "0x4042f8",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 266,
+          "operands": "eax, 0x64",
+          "size": 3
+        },
+        {
+          "mnemonic": "jge",
+          "offset": 269,
+          "operands": "0x4a51a9",
+          "size": 2
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 271,
+          "operands": "dword ptr [0x4c5234], 0",
+          "size": 7
+        },
+        {
+          "mnemonic": "je",
+          "offset": 278,
+          "operands": "0x4a51a9",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 280,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 282,
+          "operands": "eax, [ebp - 8]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 285,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 286,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 288,
+          "operands": "0x1016",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 293,
+          "operands": "0x406e74",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 298,
+          "operands": "dword ptr [ebp - 8], 0",
+          "size": 4
+        },
+        {
+          "mnemonic": "je",
+          "offset": 302,
+          "operands": "0x4a51a9",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 304,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 306,
+          "operands": "eax, [ebp - 8]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 309,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 310,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 312,
+          "operands": "0x1018",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 317,
+          "operands": "0x406e74",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 322,
+          "operands": "dword ptr [ebp - 8], 0",
+          "size": 4
+        },
+        {
+          "mnemonic": "je",
+          "offset": 326,
+          "operands": "0x4a516c",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 328,
+          "operands": "bl, 2",
+          "size": 2
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 330,
+          "operands": "0x4a5187",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 332,
+          "operands": "edx, [ebp - 0x20]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 335,
+          "operands": "eax, dword ptr [0x4c6b74]",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 340,
+          "operands": "0x4a82b8",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 345,
+          "operands": "eax, dword ptr [ebp - 0x1c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 348,
+          "operands": "eax, dword ptr [ebp - 0x14]",
+          "size": 3
+        },
+        {
+          "mnemonic": "jle",
+          "offset": 351,
+          "operands": "0x4a5185",
+          "size": 2
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 353,
+          "operands": "ebx, ebx",
+          "size": 2
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 355,
+          "operands": "0x4a5187",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 357,
+          "operands": "bl, 1",
+          "size": 2
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 359,
+          "operands": "eax, eax",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 361,
+          "operands": "al, bl",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 363,
+          "operands": "eax, dword ptr [eax*4 + 0x4c533c]",
+          "size": 7
+        },
+        {
+          "mnemonic": "or",
+          "offset": 370,
+          "operands": "eax, 0x40000",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 375,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 376,
+          "operands": "0x64",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 378,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 381,
+          "operands": "0x4a39a8",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 386,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "call",
+          "offset": 387,
+          "operands": "dword ptr [0x4c5234]",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 393,
+          "operands": "eax, dword ptr [0x4c5828]",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 398,
+          "operands": "eax, dword ptr [eax]",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 400,
+          "operands": "edx, dword ptr [eax + 0x30]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 403,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 406,
+          "operands": "0x4a1058",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 411,
+          "operands": "4",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 413,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 416,
+          "operands": "0x4a39a8",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 421,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "call",
+          "offset": 422,
+          "operands": "0x406e6c",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 427,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 430,
+          "operands": "edx, dword ptr [eax]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 432,
+          "operands": "dword ptr [edx + 0x7c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 435,
+          "operands": "eax, eax",
+          "size": 2
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 437,
+          "operands": "edx",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 438,
+          "operands": "ecx",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 439,
+          "operands": "ecx",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 440,
+          "operands": "dword ptr fs:[eax], edx",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 443,
+          "operands": "0x4a5200",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 448,
+          "operands": "0x406534",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 453,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 456,
+          "operands": "dword ptr [edx + 0x214], eax",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 462,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 465,
+          "operands": "byte ptr [eax + 0x210], 0",
+          "size": 7
+        },
+        {
+          "mnemonic": "ret",
+          "offset": 472,
+          "operands": "",
+          "size": 1
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 473,
+          "operands": "0x4039b4",
+          "size": 5
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 478,
+          "operands": "0x4a51e0",
+          "size": 2
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 480,
+          "operands": "edi",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 481,
+          "operands": "esi",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 482,
+          "operands": "ebx",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 483,
+          "operands": "esp, ebp",
+          "size": 2
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 485,
+          "operands": "ebp",
+          "size": 1
+        },
+        {
+          "mnemonic": "ret",
+          "offset": 486,
+          "operands": "",
+          "size": 1
+        }
+      ],
+      "compiled_sha256": "9d763e954d6f16644ced9fbc6f8c664cd90083ba0e26ef8f8f67438f1132d02c",
+      "compiled_va": 4870176,
+      "indexed_bytes": 473,
+      "instruction_sizes": [
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        6,
+        3,
+        7,
+        2,
+        1,
+        5,
+        3,
+        3,
+        2,
+        3,
+        5,
+        4,
+        3,
+        3,
+        5,
+        2,
+        5,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        2,
+        5,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        5,
+        3,
+        3,
+        3,
+        2,
+        5,
+        3,
+        2,
+        2,
+        5,
+        3,
+        2,
+        5,
+        3,
+        2,
+        2,
+        5,
+        3,
+        2,
+        3,
+        3,
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3,
+        1,
+        2,
+        3,
+        5,
+        1,
+        5,
+        5,
+        3,
+        6,
+        5,
+        6,
+        2,
+        5,
+        3,
+        2,
+        7,
+        2,
+        2,
+        3,
+        1,
+        2,
+        5,
+        5,
+        4,
+        2,
+        2,
+        3,
+        1,
+        2,
+        5,
+        5,
+        4,
+        2,
+        2,
+        2,
+        3,
+        5,
+        5,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        7,
+        5,
+        1,
+        2,
+        3,
+        5,
+        1,
+        6,
+        5,
+        2,
+        3,
+        3,
+        5,
+        2,
+        3,
+        5,
+        1,
+        5,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+        1,
+        3,
+        5,
+        5,
+        3,
+        6,
+        3,
+        7,
+        1,
+        5,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "native": "558bec83c4e05356578bf28d7de8a5a5a5a58bd98945fc8b355ccd8f008b45fcc680100200000133c05568753b490064ff306489208bd38b45fce88981ffff8345f4048d55e88b45fce8aa93ffff8b06e80368feff8b55fc8b524c0355ec3bc27d108b06e8ef67feff8b55fc2b424c8945ec8b06e8eb67feff8b55fc8b52480355e83bc27d108b06e8d767feff8b55fc2b42488945e88b06e8af67feff3b45e87e0a8b06e8a367feff8945e88b06e88d67feff3b45f47e0a8b06e88167feff8945f46a108b45fc8b404c508b45fc8b4048508b45ec508b45e8506aff8b45fce8a4e8ffff50e87e53f7ffe86948f7ff8b55fc2b82140200003dfa0000000f86860000008bc3e81a1cf7ff83f8647d7a833d503e8f000074716a008d45f8506a006816100000e89e53f7ff837df80074596a008d45f8506a006818100000e88653f7ff837df8007404b302eb1b8d55e0a170009000e83f3100008b45e43b45ec7e0433dbeb02b30133c08ac38b0485583f8f000d00000400506a648b45fce806e8ffff50ff15503e8f00a1acc68f008b008b50308b45fce821bfffff6a048b45fce8e3e7ffff50e81553f7ff8b45fc8b10ff527c33c05a5959648910687c3b4900e89347f7ff8b55fc8982140200008b45fcc6801002000000c3e9a211f7ffebe05f5e5b8be55dc3",
+      "native_chunks": [
+        {
+          "end": 4799349,
+          "start": 4798876
+        }
+      ],
+      "native_frame": {
+        "cleanup": 4799324,
+        "continuation": 4799356,
+        "handler": 4799349,
+        "implicit_dword_copies": [
+          14,
+          15,
+          16,
+          17
+        ],
+        "indirect_calls": [
+          387,
+          432
+        ],
+        "register": "eax",
+        "registration": 4798915,
+        "runtime": 4214044,
+        "unlink": 4799311
+      },
+      "native_graph": [
+        {
+          "mnemonic": "push",
+          "offset": 0,
+          "operands": "ebp",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 1,
+          "operands": "ebp, esp",
+          "size": 2
+        },
+        {
+          "mnemonic": "add",
+          "offset": 3,
+          "operands": "esp, -0x20",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 6,
+          "operands": "ebx",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 7,
+          "operands": "esi",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 8,
+          "operands": "edi",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 9,
+          "operands": "esi, edx",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 11,
+          "operands": "edi, [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 14,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 15,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 16,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "movsd",
+          "offset": 17,
+          "operands": "dword ptr es:[edi], dword ptr [esi]",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 18,
+          "operands": "ebx, ecx",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 20,
+          "operands": "dword ptr [ebp - 4], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 23,
+          "operands": "esi, dword ptr [0x8fcd5c]",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 29,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 32,
+          "operands": "byte ptr [eax + 0x210], 1",
+          "size": 7
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 39,
+          "operands": "eax, eax",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 41,
+          "operands": "ebp",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 42,
+          "operands": "0x493b75",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 47,
+          "operands": "dword ptr fs:[eax]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 50,
+          "operands": "dword ptr fs:[eax], esp",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 53,
+          "operands": "edx, ebx",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 55,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 58,
+          "operands": "0x48bb64",
+          "size": 5
+        },
+        {
+          "mnemonic": "add",
+          "offset": 63,
+          "operands": "dword ptr [ebp - 0xc], 4",
+          "size": 4
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 67,
+          "operands": "edx, [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 70,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 73,
+          "operands": "0x48cd94",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 78,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 80,
+          "operands": "0x47a1f4",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 85,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 88,
+          "operands": "edx, dword ptr [edx + 0x4c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "add",
+          "offset": 91,
+          "operands": "edx, dword ptr [ebp - 0x14]",
+          "size": 3
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 94,
+          "operands": "eax, edx",
+          "size": 2
+        },
+        {
+          "mnemonic": "jge",
+          "offset": 96,
+          "operands": "0x493a0e",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 98,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 100,
+          "operands": "0x47a1f4",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 105,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "sub",
+          "offset": 108,
+          "operands": "eax, dword ptr [edx + 0x4c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 111,
+          "operands": "dword ptr [ebp - 0x14], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 114,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 116,
+          "operands": "0x47a200",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 121,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 124,
+          "operands": "edx, dword ptr [edx + 0x48]",
+          "size": 3
+        },
+        {
+          "mnemonic": "add",
+          "offset": 127,
+          "operands": "edx, dword ptr [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 130,
+          "operands": "eax, edx",
+          "size": 2
+        },
+        {
+          "mnemonic": "jge",
+          "offset": 132,
+          "operands": "0x493a32",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 134,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 136,
+          "operands": "0x47a200",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 141,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "sub",
+          "offset": 144,
+          "operands": "eax, dword ptr [edx + 0x48]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 147,
+          "operands": "dword ptr [ebp - 0x18], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 150,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 152,
+          "operands": "0x47a1e8",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 157,
+          "operands": "eax, dword ptr [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "jle",
+          "offset": 160,
+          "operands": "0x493a48",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 162,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 164,
+          "operands": "0x47a1e8",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 169,
+          "operands": "dword ptr [ebp - 0x18], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 172,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 174,
+          "operands": "0x47a1dc",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 179,
+          "operands": "eax, dword ptr [ebp - 0xc]",
+          "size": 3
+        },
+        {
+          "mnemonic": "jle",
+          "offset": 182,
+          "operands": "0x493a5e",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 184,
+          "operands": "eax, dword ptr [esi]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 186,
+          "operands": "0x47a1dc",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 191,
+          "operands": "dword ptr [ebp - 0xc], eax",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 194,
+          "operands": "0x10",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 196,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 199,
+          "operands": "eax, dword ptr [eax + 0x4c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 202,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 203,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 206,
+          "operands": "eax, dword ptr [eax + 0x48]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 209,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 210,
+          "operands": "eax, dword ptr [ebp - 0x14]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 213,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 214,
+          "operands": "eax, dword ptr [ebp - 0x18]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 217,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 218,
+          "operands": "-1",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 220,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 223,
+          "operands": "0x492324",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 228,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "call",
+          "offset": 229,
+          "operands": "0x408e04",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 234,
+          "operands": "0x4082f4",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 239,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "sub",
+          "offset": 242,
+          "operands": "eax, dword ptr [edx + 0x214]",
+          "size": 6
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 248,
+          "operands": "eax, 0xfa",
+          "size": 5
+        },
+        {
+          "mnemonic": "jbe",
+          "offset": 253,
+          "operands": "0x493b25",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 259,
+          "operands": "eax, ebx",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 261,
+          "operands": "0x4056c0",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 266,
+          "operands": "eax, 0x64",
+          "size": 3
+        },
+        {
+          "mnemonic": "jge",
+          "offset": 269,
+          "operands": "0x493b25",
+          "size": 2
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 271,
+          "operands": "dword ptr [0x8f3e50], 0",
+          "size": 7
+        },
+        {
+          "mnemonic": "je",
+          "offset": 278,
+          "operands": "0x493b25",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 280,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 282,
+          "operands": "eax, [ebp - 8]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 285,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 286,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 288,
+          "operands": "0x1016",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 293,
+          "operands": "0x408e64",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 298,
+          "operands": "dword ptr [ebp - 8], 0",
+          "size": 4
+        },
+        {
+          "mnemonic": "je",
+          "offset": 302,
+          "operands": "0x493b25",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 304,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 306,
+          "operands": "eax, [ebp - 8]",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 309,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 310,
+          "operands": "0",
+          "size": 2
+        },
+        {
+          "mnemonic": "push",
+          "offset": 312,
+          "operands": "0x1018",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 317,
+          "operands": "0x408e64",
+          "size": 5
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 322,
+          "operands": "dword ptr [ebp - 8], 0",
+          "size": 4
+        },
+        {
+          "mnemonic": "je",
+          "offset": 326,
+          "operands": "0x493ae8",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 328,
+          "operands": "bl, 2",
+          "size": 2
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 330,
+          "operands": "0x493b03",
+          "size": 2
+        },
+        {
+          "mnemonic": "lea",
+          "offset": 332,
+          "operands": "edx, [ebp - 0x20]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 335,
+          "operands": "eax, dword ptr [0x900070]",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 340,
+          "operands": "0x496c34",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 345,
+          "operands": "eax, dword ptr [ebp - 0x1c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "cmp",
+          "offset": 348,
+          "operands": "eax, dword ptr [ebp - 0x14]",
+          "size": 3
+        },
+        {
+          "mnemonic": "jle",
+          "offset": 351,
+          "operands": "0x493b01",
+          "size": 2
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 353,
+          "operands": "ebx, ebx",
+          "size": 2
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 355,
+          "operands": "0x493b03",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 357,
+          "operands": "bl, 1",
+          "size": 2
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 359,
+          "operands": "eax, eax",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 361,
+          "operands": "al, bl",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 363,
+          "operands": "eax, dword ptr [eax*4 + 0x8f3f58]",
+          "size": 7
+        },
+        {
+          "mnemonic": "or",
+          "offset": 370,
+          "operands": "eax, 0x40000",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 375,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "push",
+          "offset": 376,
+          "operands": "0x64",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 378,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 381,
+          "operands": "0x492324",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 386,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "call",
+          "offset": 387,
+          "operands": "dword ptr [0x8f3e50]",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 393,
+          "operands": "eax, dword ptr [0x8fc6ac]",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 398,
+          "operands": "eax, dword ptr [eax]",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 400,
+          "operands": "edx, dword ptr [eax + 0x30]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 403,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 406,
+          "operands": "0x48fa58",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 411,
+          "operands": "4",
+          "size": 2
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 413,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "call",
+          "offset": 416,
+          "operands": "0x492324",
+          "size": 5
+        },
+        {
+          "mnemonic": "push",
+          "offset": 421,
+          "operands": "eax",
+          "size": 1
+        },
+        {
+          "mnemonic": "call",
+          "offset": 422,
+          "operands": "0x408e5c",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 427,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 430,
+          "operands": "edx, dword ptr [eax]",
+          "size": 2
+        },
+        {
+          "mnemonic": "call",
+          "offset": 432,
+          "operands": "dword ptr [edx + 0x7c]",
+          "size": 3
+        },
+        {
+          "mnemonic": "xor",
+          "offset": 435,
+          "operands": "eax, eax",
+          "size": 2
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 437,
+          "operands": "edx",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 438,
+          "operands": "ecx",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 439,
+          "operands": "ecx",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 440,
+          "operands": "dword ptr fs:[eax], edx",
+          "size": 3
+        },
+        {
+          "mnemonic": "push",
+          "offset": 443,
+          "operands": "0x493b7c",
+          "size": 5
+        },
+        {
+          "mnemonic": "call",
+          "offset": 448,
+          "operands": "0x4082f4",
+          "size": 5
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 453,
+          "operands": "edx, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 456,
+          "operands": "dword ptr [edx + 0x214], eax",
+          "size": 6
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 462,
+          "operands": "eax, dword ptr [ebp - 4]",
+          "size": 3
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 465,
+          "operands": "byte ptr [eax + 0x210], 0",
+          "size": 7
+        },
+        {
+          "mnemonic": "ret",
+          "offset": 472,
+          "operands": "",
+          "size": 1
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 473,
+          "operands": "0x404d1c",
+          "size": 5
+        },
+        {
+          "mnemonic": "jmp",
+          "offset": 478,
+          "operands": "0x493b5c",
+          "size": 2
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 480,
+          "operands": "edi",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 481,
+          "operands": "esi",
+          "size": 1
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 482,
+          "operands": "ebx",
+          "size": 1
+        },
+        {
+          "mnemonic": "mov",
+          "offset": 483,
+          "operands": "esp, ebp",
+          "size": 2
+        },
+        {
+          "mnemonic": "pop",
+          "offset": 485,
+          "operands": "ebp",
+          "size": 1
+        },
+        {
+          "mnemonic": "ret",
+          "offset": 486,
+          "operands": "",
+          "size": 1
+        }
+      ],
+      "native_sha256": "608bdf46090f388b63711c99ebbfd5808f6953c6024f2dfa60bae8863f9c6efe",
+      "native_va": 4798876,
+      "operand_witnesses": [
+        {
+          "compiled": 4837388,
+          "kind": "MAP_and_native_symbol",
+          "native": 4766564,
+          "operand": 59,
+          "symbol": "controls.tcontrol.settext"
+        },
+        {
+          "compiled": 4842112,
+          "kind": "MAP_and_native_symbol",
+          "native": 4771220,
+          "operand": 74,
+          "symbol": "controls.tcontrol.updateboundsrect"
+        },
+        {
+          "compiled": 4799792,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694516,
+          "operand": 81,
+          "symbol": "forms.tscreen.getdesktopheight"
+        },
+        {
+          "compiled": 4799792,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694516,
+          "operand": 101,
+          "symbol": "forms.tscreen.getdesktopheight"
+        },
+        {
+          "compiled": 4799804,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694528,
+          "operand": 117,
+          "symbol": "forms.tscreen.getdesktopwidth"
+        },
+        {
+          "compiled": 4799804,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694528,
+          "operand": 137,
+          "symbol": "forms.tscreen.getdesktopwidth"
+        },
+        {
+          "compiled": 4799780,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694504,
+          "operand": 153,
+          "symbol": "forms.tscreen.getdesktopleft"
+        },
+        {
+          "compiled": 4799780,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694504,
+          "operand": 165,
+          "symbol": "forms.tscreen.getdesktopleft"
+        },
+        {
+          "compiled": 4799768,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694492,
+          "operand": 175,
+          "symbol": "forms.tscreen.getdesktoptop"
+        },
+        {
+          "compiled": 4799768,
+          "kind": "MAP_and_native_symbol",
+          "native": 4694492,
+          "operand": 187,
+          "symbol": "forms.tscreen.getdesktoptop"
+        },
+        {
+          "compiled": 4864424,
+          "kind": "MAP_and_native_symbol",
+          "native": 4793124,
+          "operand": 224,
+          "symbol": "controls.twincontrol.gethandle"
+        },
+        {
+          "compiled": 4211448,
+          "kind": "MAP_and_native_symbol",
+          "native": 4216512,
+          "operand": 262,
+          "symbol": "system.@lstrlen"
+        },
+        {
+          "compiled": 4883128,
+          "kind": "MAP_and_native_symbol",
+          "native": 4811828,
+          "operand": 341,
+          "symbol": "controls.tmouse.getcursorpos"
+        },
+        {
+          "compiled": 4864424,
+          "kind": "MAP_and_native_symbol",
+          "native": 4793124,
+          "operand": 382,
+          "symbol": "controls.twincontrol.gethandle"
+        },
+        {
+          "compiled": 4853848,
+          "kind": "MAP_and_native_symbol",
+          "native": 4782680,
+          "operand": 407,
+          "symbol": "controls.twincontrol.setparentwindow"
+        },
+        {
+          "compiled": 4864424,
+          "kind": "MAP_and_native_symbol",
+          "native": 4793124,
+          "operand": 417,
+          "symbol": "controls.twincontrol.gethandle"
+        },
+        {
+          "compiled": 4222524,
+          "kind": "named_PE_IAT",
+          "library": "user32.dll",
+          "native": 4230660,
+          "operand": 230,
+          "symbol": "SetWindowPos"
+        },
+        {
+          "compiled": 4220212,
+          "kind": "named_PE_IAT",
+          "library": "kernel32.dll",
+          "native": 4227828,
+          "operand": 235,
+          "symbol": "GetTickCount"
+        },
+        {
+          "compiled": 4222580,
+          "kind": "named_PE_IAT",
+          "library": "user32.dll",
+          "native": 4230756,
+          "operand": 294,
+          "symbol": "SystemParametersInfoA"
+        },
+        {
+          "compiled": 4222580,
+          "kind": "named_PE_IAT",
+          "library": "user32.dll",
+          "native": 4230756,
+          "operand": 318,
+          "symbol": "SystemParametersInfoA"
+        },
+        {
+          "compiled": 4222572,
+          "kind": "named_PE_IAT",
+          "library": "user32.dll",
+          "native": 4230748,
+          "operand": 423,
+          "symbol": "ShowWindow"
+        },
+        {
+          "compiled": 4220212,
+          "kind": "named_PE_IAT",
+          "library": "kernel32.dll",
+          "native": 4227828,
+          "operand": 449,
+          "symbol": "GetTickCount"
+        },
+        {
+          "caller": 4798448,
+          "compiled": 5003760,
+          "indirect": true,
+          "kind": "accepted_typed_global_binding",
+          "native": 9424220,
+          "native_sha256": "e8ae8e2548f314a3569bb09ab0be5e23f597f88c80903580bc384a2b36b8569e",
+          "offset": 47,
+          "operand": 25,
+          "proof": "decomp/experiments/official-vcl-116/proof.json",
+          "symbol": "Forms.Screen"
+        },
+        {
+          "caller": 4813120,
+          "compiled": 5001780,
+          "indirect": false,
+          "kind": "accepted_typed_global_binding",
+          "native": 9387600,
+          "native_sha256": "c001685f533144fbe5d5f0a7a4b2be3a1829b7f089306ffe7232be382ea40396",
+          "offset": 342,
+          "operand": 273,
+          "proof": "decomp/experiments/vcl-unicor-controls-init-20261120/proof.json",
+          "symbol": "Controls.AnimateWindowProc"
+        },
+        {
+          "caller": 4813120,
+          "compiled": 5001780,
+          "indirect": false,
+          "kind": "accepted_typed_global_binding",
+          "native": 9387600,
+          "native_sha256": "c001685f533144fbe5d5f0a7a4b2be3a1829b7f089306ffe7232be382ea40396",
+          "offset": 342,
+          "operand": 389,
+          "proof": "decomp/experiments/vcl-unicor-controls-init-20261120/proof.json",
+          "symbol": "Controls.AnimateWindowProc"
+        },
+        {
+          "caller": 4812984,
+          "compiled": 5008244,
+          "indirect": false,
+          "kind": "accepted_typed_global_binding",
+          "native": 9437296,
+          "native_sha256": "e1e95bee62e7e107d2a89478027bd17c230e7bccff2e5f03961fa602c00f961a",
+          "offset": 43,
+          "operand": 336,
+          "proof": "decomp/experiments/controls-paired-20261119/proof.json",
+          "symbol": "Controls.Mouse"
+        },
+        {
+          "caller": 4753908,
+          "compiled": 5003304,
+          "indirect": true,
+          "kind": "accepted_typed_global_binding",
+          "native": 9422508,
+          "native_sha256": "da51a81d2cb45b423d903b88ce4cea478d220b9c21573c31ca7153472f4d32fa",
+          "offset": 4,
+          "operand": 394,
+          "proof": "decomp/experiments/official-vcl-110/proof.json",
+          "symbol": "Forms.Application"
+        },
+        {
+          "compiled": 5002044,
+          "kind": "Controls.AnimationStyle_ordinal_table",
+          "labels": [
+            "AW_VER_NEGATIVE",
+            "AW_VER_POSITIVE",
+            "AW_BLEND"
+          ],
+          "native": 9387864,
+          "operand": 366,
+          "values": [
+            8,
+            4,
+            524288
+          ]
+        },
+        {
+          "compiled_default": 4863964,
+          "compiled_vmt": 4821988,
+          "field": 124,
+          "kind": "THintWindow_virtual_Invalidate",
+          "native_default": 4792664,
+          "native_vmt": 4751164,
+          "operand": 432
+        }
+      ],
+      "outside_index_bytes": 14,
+      "patches": [
+        {
+          "access_width": 4,
+          "compiled_target": 5003760,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "5ccd8f00",
+          "native_target": 9424220,
+          "offset": 25,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870649,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "753b4900",
+          "native_target": 4799349,
+          "offset": 43,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4837388,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8981ffff",
+          "native_target": 4766564,
+          "offset": 59,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4842112,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "aa93ffff",
+          "native_target": 4771220,
+          "offset": 74,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799792,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0368feff",
+          "native_target": 4694516,
+          "offset": 81,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870290,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 4798990,
+          "offset": 97,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799792,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "ef67feff",
+          "native_target": 4694516,
+          "offset": 101,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "eb67feff",
+          "native_target": 4694528,
+          "offset": 117,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870326,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "10",
+          "native_target": 4799026,
+          "offset": 133,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799804,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "d767feff",
+          "native_target": 4694528,
+          "offset": 137,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799780,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "af67feff",
+          "native_target": 4694504,
+          "offset": 153,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870348,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "native_target": 4799048,
+          "offset": 161,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799780,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a367feff",
+          "native_target": 4694504,
+          "offset": 165,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799768,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8d67feff",
+          "native_target": 4694492,
+          "offset": 175,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870370,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "0a",
+          "native_target": 4799070,
+          "offset": 183,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4799768,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8167feff",
+          "native_target": 4694492,
+          "offset": 187,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4864424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a4e8ffff",
+          "native_target": 4793124,
+          "offset": 224,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4222524,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7e53f7ff",
+          "native_target": 4230660,
+          "offset": 230,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4220212,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "6948f7ff",
+          "native_target": 4227828,
+          "offset": 235,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870569,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "86000000",
+          "native_target": 4799269,
+          "offset": 255,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4211448,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1a1cf7ff",
+          "native_target": 4216512,
+          "offset": 262,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870569,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "7a",
+          "native_target": 4799269,
+          "offset": 270,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 5001780,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "503e8f00",
+          "native_target": 9387600,
+          "offset": 273,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870569,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "71",
+          "native_target": 4799269,
+          "offset": 279,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4222580,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9e53f7ff",
+          "native_target": 4230756,
+          "offset": 294,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870569,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "59",
+          "native_target": 4799269,
+          "offset": 303,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4222580,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "8653f7ff",
+          "native_target": 4230756,
+          "offset": 318,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870508,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 4799208,
+          "offset": 327,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870535,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1b",
+          "native_target": 4799235,
+          "offset": 331,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 5008244,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "70009000",
+          "native_target": 9437296,
+          "offset": 336,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4883128,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "3f310000",
+          "native_target": 4811828,
+          "offset": 341,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870533,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "04",
+          "native_target": 4799233,
+          "offset": 352,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870535,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "02",
+          "native_target": 4799235,
+          "offset": 356,
+          "relative": true,
+          "width": 1
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 5002044,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": false,
+          "native_field_hex": "583f8f00",
+          "native_target": 9387864,
+          "offset": 366,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4864424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "06e8ffff",
+          "native_target": 4793124,
+          "offset": 382,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 5001780,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "503e8f00",
+          "native_target": 9387600,
+          "offset": 389,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 4,
+          "compiled_target": 5003304,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "image_memory",
+          "literal_read": true,
+          "native_field_hex": "acc68f00",
+          "native_target": 9422508,
+          "offset": 394,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4853848,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "21bfffff",
+          "native_target": 4782680,
+          "offset": 407,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4864424,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e3e7ffff",
+          "native_target": 4793124,
+          "offset": 417,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4222572,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "1553f7ff",
+          "native_target": 4230748,
+          "offset": 423,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870656,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "image_immediate",
+          "literal_read": false,
+          "native_field_hex": "7c3b4900",
+          "native_target": 4799356,
+          "offset": 444,
+          "relative": false,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4220212,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "9347f7ff",
+          "native_target": 4227828,
+          "offset": 449,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4209076,
+          "dependency": null,
+          "evidence": "pinned_symbol_binding",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "a211f7ff",
+          "native_target": 4214044,
+          "offset": 474,
+          "relative": true,
+          "width": 4
+        },
+        {
+          "access_width": 0,
+          "compiled_target": 4870624,
+          "dependency": null,
+          "evidence": "same_internal_instruction",
+          "kind": "relative_branch",
+          "literal_read": false,
+          "native_field_hex": "e0",
+          "native_target": 4799324,
+          "offset": 479,
+          "relative": true,
+          "width": 1
+        }
+      ],
+      "schema": 1,
+      "size": 487,
+      "source": {
+        "declaration": "procedure THintWindow.ActivateHint(Rect: TRect; const AHint: string);",
+        "end_line": 8717,
+        "file": "Controls.pas",
+        "first_line": 8668,
+        "map_lines": [
+          8677,
+          8678,
+          8679,
+          8680,
+          8681,
+          8682,
+          8683,
+          8684,
+          8685,
+          8686,
+          8687,
+          8688,
+          8689,
+          8691,
+          8694,
+          8695,
+          8697,
+          8698,
+          8699,
+          8701,
+          8702,
+          8704,
+          8705,
+          8708,
+          8709,
+          8710,
+          8712,
+          8713,
+          8715
+        ],
+        "parent": null,
+        "path": "pascal-vcl-142/Controls.pas"
+      },
+      "status": "full_pascal_exact",
+      "symbol": "Controls.THintWindow.ActivateHint",
+      "va": 4798876
+    }
+  ],
+  "indexed_bytes": 473,
+  "module": "stock-controls-hintwindow-activate-20261124",
+  "outside_index_bytes": 14,
+  "pins": {
+    "binary_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
+    "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef"
+  },
+  "runtime_tested": false,
+  "source_edit_tested": false
+}
