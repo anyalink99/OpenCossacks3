@@ -34,9 +34,20 @@ EPI_F = (r'mov eax, (?P<self>ebx|esi|edi) ; cmp byte ptr \[ebp - 1\], 0 ; je 0x[
          r'add esp, 0xc ; mov eax, (?P=self) ;(?P<edi> pop edi ;)? pop esi ; pop ebx ; pop ecx ; pop ebp ; ret(?: (?P<ret>0x[0-9a-f]+|\d+))?')
 
 
+# The flag kept in bl, the frame only for stack parameters (e.g. Single parameters): `push ebp ;
+# mov ebp, esp ; push ebx ; push esi [; push edi]`, `ret N`
+PRO_R = (r'push ebp ; mov ebp, esp ; push ebx ; push esi(?P<edi> ; push edi)? ; test dl, dl ; je 0x[0-9a-f]+ ; '
+         r'add esp, -0x10 ; call 0x4048ec ;(?: mov (?P<preg>esi|edi), ecx ;)? mov ebx, edx ; mov (?P<self>esi|edi), eax')
+EPI_R = (r'mov eax, (?P<self>esi|edi) ; test bl, bl ; je 0x[0-9a-f]+ ; call 0x404944 ; pop dword ptr fs:\[0\] ; '
+         r'add esp, 0xc ; mov eax, (?P=self) ;(?P<edi> pop edi ;)? pop esi ; pop ebx ; pop ebp ; ret(?: (?P<ret>0x[0-9a-f]+|\d+))?')
+FRAMEDR = os.environ.get('FRAMEDR', '1') == '1'
+
+
 class CtorLifter(Lifter):
     def framed(self, s):
         mp = re.match(PRO_F + ' ;', s); me = re.search(' ; ' + EPI_F + '$', s)
+        if FRAMEDR and not (mp and me):
+            mp = re.match(PRO_R + ' ;', s); me = re.search(' ; ' + EPI_R + '$', s)
         if not (FRAMED and mp and me and mp['self'] == me['self'] and bool(mp['edi']) == bool(me['edi'])):
             raise Fail('frame')
         npro = mp.group(0).count(' ; ') + 1; nepi = me.group(0).count(' ; ')
