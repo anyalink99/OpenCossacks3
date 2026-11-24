@@ -27,8 +27,32 @@ def write(items):
     (out/U/'GameProbe.dpr').write_text('library GameProbe;'+NL+'uses '+(','+NL).join(g['unit'] for g in items)+';'+NL+f'var Keep: array[0..{len(keep)-1}] of Pointer;'+NL+'begin'+NL+NL.join(keep)+NL+'end.'+NL)
 n,index,m,pins=base.base.p.inputs();cfg=base.settings(m);cfg.update(source_directory=U,entry_point='GameProbe.dpr',output_image='GameProbe.dll')
 items=list(gen);dropped=[]
+# Result cache: a unit's probe result is a function of its text, companions, bindings and this
+# prover; keyed by their hash (PROBE_CACHE=0 disables). Discovery only, like everything here.
+import hashlib
+_PV='probe-cache-v1:'+hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+CACHE=ROOT/'.local/probe-cache-v1';CACHE.mkdir(parents=True,exist_ok=True)
+def ckey(g):return hashlib.sha256(json.dumps([_PV,g['key'],g['size'],g['symbol'],g['text'],g.get('extra',{}),g.get('binds',{}),g.get('keep_classes',[])],sort_keys=True).encode()).hexdigest()
+BYUNIT={g['unit']:g for g in items};CACHED=[]
+if os.environ.get('PROBE_CACHE','1')=='1':
+    _fresh=[]
+    for g in items:
+        f=CACHE/(ckey(g)+'.json')
+        if f.is_file():CACHED.append(json.loads(f.read_text()))
+        else:_fresh.append(g)
+    items=_fresh
+print('cache hits',len(CACHED),'fresh',len(items),flush=True)
+def store(r):
+    g=BYUNIT.get(r['unit'])
+    if g is None or r.get('error')=='library compile':return  # dropped with another unit: not its own result
+    f=CACHE/(ckey(g)+'.json');t=f.with_suffix('.tmp%d'%os.getpid());t.write_text(json.dumps(r));os.replace(t,f)
+def finish(res):
+    for r in res:store(r)
+    allr=res+CACHED
+    ok=[r for r in allr if r['ok']];print('OK',len(ok),sum(r['size'] for r in ok),'of',len(gen))
+    (HERE/('proved-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(dict(results=allr,dropped=dropped),indent=0))
 
-ERRS=[]
+ERRS=[];COMPILE_FAIL=[]
 def precheck(items):
     """Compile every unit alone (fast DCU build) and drop the ones that do not compile."""
     import subprocess
@@ -42,11 +66,14 @@ def precheck(items):
         if r.returncode==0:keep.append(g)
         else:
             dropped.append(g['unit']);ERRS.append(next((l for l in r.stdout.splitlines() if 'Error' in l),'?'))
+            COMPILE_FAIL.append(dict(va=int(g['key'],16),key=g['key'],unit=g['unit'],ok=False,error='compile: '+ERRS[-1][:160]))
     return keep
 items=precheck(items)
 print('precheck kept',len(items),'of',len(gen),flush=True)
 (HERE/('errs-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(ERRS))
 if os.environ.get('PRECHECK_ONLY'): sys.exit(0)
+if not items:
+    finish(COMPILE_FAIL);sys.exit(0)
 import collections as _c
 print(_c.Counter(re.sub(r'GB\w+\.pas\(\d+\) ','',e)[:70] for e in ERRS).most_common(8))
 while True:
@@ -189,6 +216,15 @@ def except_prove(g,at,va,up):
         except Exception as ee:
             if os.environ.get('DBGEX'):print('  import',m,repr(ee)[:160])
     return None
+def mdiff(code,at,raw,va):
+    """First difference between compiled and native instructions (addresses masked), for the
+    mismatch classifier (classify.py)."""
+    from address_link import decode as _dec
+    nm=lambda i:re.sub(r'0x[0-9a-f]{5,}','A',f'{i.mnemonic} {i.op_str}')
+    C=[nm(i) for i in _dec(code,at)];N=[nm(i) for i in _dec(raw,va)]
+    pc=lambda L:sum(1 for x in L[:5] if x in ('push ebx','push esi','push edi','push ebp'))
+    k=next((j for j,(a,b) in enumerate(zip(C,N)) if a!=b),min(len(C),len(N)))
+    return dict(clen=len(C),nlen=len(N),dpush=pc(C)-pc(N),at=k,c=C[k] if k<len(C) else '',n=N[k] if k<len(N) else '')
 import os
 DBG=set(os.environ.get('DBG','').split(','))
 res=[]
@@ -213,6 +249,8 @@ for g in items:
         if prof:
             r.update(ok=True,size=up-va,profile=prof);res.append(r);continue
         r.update(ok=False,error=repr(e)[:200])
+        try:r['diff']=mdiff(code,at,raw,va)
+        except Exception:pass
         if g['key'] in DBG or 'ALL' in DBG:
             from address_link import image_bytes,decode
             try:
@@ -220,6 +258,6 @@ for g in items:
                 print('==',g['key'],repr(e)[:60]);print(' C:',' ; '.join(f'{i.mnemonic} {i.op_str}' for i in decode(cb,at)));print(' N:',' ; '.join(f'{i.mnemonic} {i.op_str}' for i in decode(nb,va)))
             except Exception as e2:print('dbg',e2)
     res.append(r)
-ok=[r for r in res if r['ok']];print('OK',len(ok),sum(r['size'] for r in ok),'of',len(gen))
 import collections;print(collections.Counter(r.get('error','')[:60] for r in res if not r['ok']).most_common(8))
-(HERE/('proved-'+os.environ.get('OUTTAG','')+SRCP.name)).write_text(json.dumps(dict(results=res,dropped=dropped),indent=0))
+_dropres=[dict(va=int(BYUNIT[u]['key'],16),key=BYUNIT[u]['key'],unit=u,ok=False,error='library compile') for u in dropped if u in BYUNIT and u not in {c['unit'] for c in COMPILE_FAIL}]
+finish(res+COMPILE_FAIL+_dropres)
