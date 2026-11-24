@@ -1,8 +1,8 @@
 # Publication of the 2026-11-24 day run
 
 The checkpoint route of [checkpoint-speed-2-20261124](../checkpoint-speed-2-20261124/README.md), unchanged,
-with this batch's reviewed inventory (`reviewed-inputs.json`). It publishes template rounds 39–55:
-1,263 bodies, 89,215 bytes, of which 55,279 bytes lie outside the fixed index (named working-index
+with this batch's reviewed inventory (`reviewed-inputs.json`). It publishes template rounds 39–59:
+1,409 bodies, 103,243 bytes, of which 59,858 bytes lie outside the fixed index (named working-index
 rows whose extent the exactly compiled body fixes).
 
 | Rounds | Bodies | Bytes | What |
@@ -13,6 +13,8 @@ rows whose extent the exactly compiled body fixes).
 | 43–45 | 138 | 10,685 | arrays, declaration order, inlined locals, Result in the frame |
 | 46–48 | 105 | 11,973 | handler tails of out-of-index routines, `with TX(Source) do`, try/except rows with literals |
 | 49–55 | 167 | 14,448 | var string parameters, event handler calls, record copies, typed constants, loops |
+| 56–57 | 66 | 6,437 | routine addresses, `setCC` comparisons, stack arguments of later calls |
+| 58–59 | 80 | 7,591 | Byte functions, `var` parameters, `Length`, Single and Boolean fields written by plain moves |
 
 New checked rules live in the rounds' own `build.py`: TypeInfo(AnsiString) cells (round 41), literal,
 cell and float binders in the exception path (round 48), typed constants in the code section (round
