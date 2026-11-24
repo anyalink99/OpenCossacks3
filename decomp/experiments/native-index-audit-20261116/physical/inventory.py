@@ -62,6 +62,7 @@ def storage_adapters(manifest, read):
                 return previous.owners(reader, prior, blob)
             yield name, SimpleNamespace(owners=inherited)
         yield class_storage, adapter
+        return
     ansi_name = 'installed-ansi-literals-20261124'
     if any(row.get('installed_ansi_literal_proof') == ansi_name for row in manifest['chunks']):
         ansi = load_storage_adapter(ansi_name, read)
