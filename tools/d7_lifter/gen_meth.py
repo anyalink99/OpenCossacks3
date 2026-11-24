@@ -542,7 +542,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         dt_ = decl_type(a) if a.k == 'field' else (decl_type(a.alias) if a.k == 'local' and getattr(a, 'alias', None) is not None and a.alias.k == 'field' and not a.used_as_obj else None)
         if dt_:
             return 'TObject' if classy(dt_) else ('Integer' if dt_ in ('Integer', 'Pointer') else dt_)
-        if a.k in ('self',) or a.used_as_obj or any(cc['obj'] is not None and cc['obj'].key() == a.key() for cc in calls):
+        if a.k in ('self',) or a.used_as_obj or pathobj(a) or any(cc['obj'] is not None and cc['obj'].key() == a.key() for cc in calls):
             return 'TObject'
         if PATHOBJ and a.k == 'local' and (isobj(a) or (srcs.get(a.a[0]) is not None and objish(srcs[a.a[0]]))):
             return 'TObject'  # a local declared as an object (its source is one)
