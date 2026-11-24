@@ -16,6 +16,10 @@ rows whose extent the exactly compiled body fixes).
 | 56–57 | 66 | 6,437 | routine addresses, `setCC` comparisons, stack arguments of later calls |
 | 58–59 | 80 | 7,591 | Byte functions, `var` parameters, `Length`, Single and Boolean fields written by plain moves |
 
+Corrections to frozen round READMEs (left as their proofs pin them): round 52 installs 14 bodies,
+3,137 bytes (11 entries of the fixed index), not the 18 bodies and 3,766 bytes its README and commit
+message state; the first line of round 49's README begins with a stray `n`.
+
 New checked rules live in the rounds' own `build.py`: TypeInfo(AnsiString) cells (round 41), literal,
 cell and float binders in the exception path (round 48), typed constants in the code section (round
 54). The lifter and its tools are described in [tools/d7_lifter](../../../tools/d7_lifter/README.md).

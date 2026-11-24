@@ -1,5 +1,5 @@
 # Template round 49: var string parameters and registers set in both arms
-72 bodies (4,343 bytes; 39 entries of the fixed index, 33 outside it).
+n72 bodies (4,343 bytes; 39 entries of the fixed index, 33 outside it).
 
 Bodies lifted by `tools/d7_lifter` on 2026-11-24 and compiled fresh and proved by this round's
 `build.py`, round 48's unchanged apart from names.

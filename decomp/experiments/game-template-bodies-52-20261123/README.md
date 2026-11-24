@@ -1,6 +1,6 @@
 # Template round 52: Single call results as arguments, movsd record copies
 
-14 bodies (3,137 bytes; 11 entries of the fixed index), lifted by `tools/d7_lifter` on 2026-11-24 and compiled fresh and proved by
+18 bodies (3,766 bytes), lifted by `tools/d7_lifter` on 2026-11-24 and compiled fresh and proved by
 this round's `build.py`, round 51's unchanged apart from names.
 
 - **Single arguments from the previous call**: `add esp, -4 ; fstp dword ptr [esp]` pushes a Single
