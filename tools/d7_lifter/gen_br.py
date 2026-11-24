@@ -117,6 +117,8 @@ class Lifter(fpu.FPU):
             if v > 0x400000 and kind(v) == 'LIT':
                 return E('lit', v)
             if v > 0x400000 and kind(v) in ('CLS', 'CODE'):
+                if PROCADDR and v in routine_entries():
+                    return E('procaddr', v)  # @Proc: the address of a routine (a callback argument)
                 raise Fail('address immediate')
             return E('imm', v)
         raise Fail('operand ' + op)
@@ -1249,6 +1251,19 @@ CASE = os.environ.get('CASE', '1') == '1'
 MOVSD = os.environ.get('MOVSD', '1') == '1'
 NOINDEX = os.environ.get('NOINDEX', '1') == '1'
 TCONST = os.environ.get('TCONST', '1') == '1'
+PROCADDR = os.environ.get('PROCADDR', '1') == '1'
+_ENTRIES = []
+
+
+def routine_entries():
+    """VAs that begin a routine: fixed-index entries and working-index rows."""
+    if not _ENTRIES:
+        from pathlib import Path as _P
+        root = _P(__file__).resolve().parents[2]
+        idx = json.loads((root / 'decomp/reference/native_ranges.json').read_bytes())['ranges']
+        rows = json.loads((root / 'decomp/reference/native_index_v2.json').read_bytes())['rows']
+        _ENTRIES.append(set(int(k) for k in idx) | {r['va'] for r in rows})
+    return _ENTRIES[0]
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 

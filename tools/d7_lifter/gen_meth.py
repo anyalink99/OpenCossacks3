@@ -504,6 +504,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             return "''"
         if e.k == 'addr':
             return expr(e.a[0])
+        if e.k == 'procaddr':
+            # the address of a routine: a stub bound to the native entry by its name
+            plain[f'procedure dep_{H(e.a[0])};'] = 1
+            return f'@dep_{H(e.a[0])}'
         if e.k == 'tconst':
             # a typed constant with the native value (bound to the native constant by equal bytes)
             a_, w_, val_ = e.a
@@ -521,6 +525,8 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     def argtype(a):
         if a.k == 'addr':
             return None
+        if a.k == 'procaddr':
+            return 'Pointer'
         if getattr(a, 'argt', None):
             return a.argt
         if a.k == 'cls' and CLSVAL:
