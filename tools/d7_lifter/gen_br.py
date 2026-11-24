@@ -349,7 +349,7 @@ class Lifter(fpu.FPU):
         ins = self.ins
         t = lambda k: f'{ins[k][1]} {ins[k][2]}'.strip() if k < len(ins) else ''
         k = i
-        md = re.fullmatch(r'dec (ebx|esi|edi)', t(k))
+        md = re.fullmatch(r'dec (ebx|esi|edi|ebp)', t(k))
         if DOWNTO and md and t(k + 1) == f'cmp {md[1]}, 0' and t(k + 2).startswith('jl '):
             # for I := X - 1 downto 0 do: the index is its own counter
             r_ = md[1]; body_from = k + 3; loop_addr = ins[body_from][0]
@@ -372,7 +372,7 @@ class Lifter(fpu.FPU):
             mt = re.fullmatch(r'test (e[a-d]x|ebx|esi|edi), (e[a-d]x|ebx|esi|edi)', t(q))
             if mt and mt[1] == mt[2] and (not mm or mm[1] == mt[1]) and t(q + 1).startswith('jl ') and t(q + 2) == f'inc {mt[1]}':
                 ms = re.fullmatch(r'mov dword ptr \[ebp - (0x[0-9a-f]+|\d+)\], ' + mt[1], t(q + 3))
-                mx = re.fullmatch(r'xor (ebx|esi|edi), (ebx|esi|edi)', t(q + 4))
+                mx = re.fullmatch(r'xor (ebx|esi|edi|ebp), (ebx|esi|edi|ebp)', t(q + 4))
                 if ms and mx and mx[1] == mx[2]:
                     slot, ireg = ms[1], mx[1]
                     body_from = q + 5; loop_addr = ins[body_from][0]
@@ -386,17 +386,17 @@ class Lifter(fpu.FPU):
                         hi = E('bin', '-', v, E('imm', 1)) if mm else v
                         ivar = E('local', f'I{len(self.locals)}'); self.locals.append(ivar); ivar.loopvar = True
                         return ivar, hi, body_from, j, j + 3, None, ireg
-        m = re.fullmatch(r'dec (ebx|esi|edi)', t(k))
+        m = re.fullmatch(r'dec (ebx|esi|edi|ebp)', t(k))
         dec = bool(m)
         if dec:
             k += 1
-        m2 = re.fullmatch(r'test (ebx|esi|edi), (ebx|esi|edi)', t(k))
+        m2 = re.fullmatch(r'test (ebx|esi|edi|ebp), (ebx|esi|edi|ebp)', t(k))
         if not m2 or m2[1] != m2[2] or (dec and m2[1] != m[1]):
             return None
         creg = m2[1]
         if not t(k + 1).startswith('jl ') or t(k + 2) != f'inc {creg}':
             return None
-        m3 = re.fullmatch(r'xor (ebx|esi|edi), (ebx|esi|edi)', t(k + 3))
+        m3 = re.fullmatch(r'xor (ebx|esi|edi|ebp), (ebx|esi|edi|ebp)', t(k + 3))
         if not m3 or m3[1] != m3[2] or m3[1] == creg:
             return None
         ireg = m3[1]
