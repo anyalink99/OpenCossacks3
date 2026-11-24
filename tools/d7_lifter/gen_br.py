@@ -832,7 +832,8 @@ class Lifter(fpu.FPU):
                 # else part?
                 then_end = ti
                 else_part = None
-                if ti - 1 > k and ins[ti - 1][1] == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ins[ti - 1][2]) and ti < stop                         and not (RESEXIT and getattr(self, 'isfunc', False) and N(ins[ti - 1][2]) == self.exit_addr):
+                if ti - 1 > k and ins[ti - 1][1] == 'jmp' and re.fullmatch(r'0x[0-9a-f]+', ins[ti - 1][2]) and ti < stop                         and not (RESEXIT and getattr(self, 'isfunc', False) and N(ins[ti - 1][2]) == self.exit_addr
+                                 and self.idx_of(self.exit_addr) > stop):
                     e = N(ins[ti - 1][2])
                     if e > t:
                         if THREAD and e in getattr(self, '_ends', frozenset()) and not any(ins[q][0] == e for q in range(ti, stop)):
