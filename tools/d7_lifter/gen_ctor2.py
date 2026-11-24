@@ -9,6 +9,7 @@ sys.argv = [sys.argv[0], str(R), SRC]
 import gen_br as gb
 from gen_br import Lifter, E, Fail, N
 import gen_meth as gm
+FRAMED = os.environ.get('FRAMED', '1') == '1'
 
 FRAMES = [
     (r'push ebx ; push esi ; test dl, dl ; je 0x[0-9a-f]+ ; add esp, -0x10 ; call 0x4048ec ; mov ebx, edx ; mov esi, eax',
@@ -25,23 +26,49 @@ FRAMES = [
      dict(edi='self', ecx='param'), 9, 11),
 ]
 
+# The flag in a stack slot: `push ebp ; mov ebp, esp ; push ecx` frame, `mov byte ptr [ebp - 1], dl`,
+# the first parameter (ecx) parked in a saved register and stack parameters at [ebp + 8] (ret N)
+PRO_F = (r'push ebp ; mov ebp, esp ; push ecx ; push ebx ; push esi(?P<edi> ; push edi)? ; test dl, dl ; je 0x[0-9a-f]+ ; '
+         r'add esp, -0x10 ; call 0x4048ec ;(?: mov (?P<preg>esi|edi|ebx), ecx ;)? mov byte ptr \[ebp - 1\], dl ; mov (?P<self>ebx|esi|edi), eax')
+EPI_F = (r'mov eax, (?P<self>ebx|esi|edi) ; cmp byte ptr \[ebp - 1\], 0 ; je 0x[0-9a-f]+ ; call 0x404944 ; pop dword ptr fs:\[0\] ; '
+         r'add esp, 0xc ; mov eax, (?P=self) ;(?P<edi> pop edi ;)? pop esi ; pop ebx ; pop ecx ; pop ebp ; ret(?: (?P<ret>0x[0-9a-f]+|\d+))?')
+
 
 class CtorLifter(Lifter):
+    def framed(self, s):
+        mp = re.match(PRO_F + ' ;', s); me = re.search(' ; ' + EPI_F + '$', s)
+        if not (FRAMED and mp and me and mp['self'] == me['self'] and bool(mp['edi']) == bool(me['edi'])):
+            raise Fail('frame')
+        npro = mp.group(0).count(' ; ') + 1; nepi = me.group(0).count(' ; ')
+        self.exit_addr = self.ins[len(self.ins) - nepi][0]
+        self.end = self.ins[-1][0] + 1
+        self.frame = True; self.stdcall = False; self.sp = getattr(self, 'sp', {})
+        self.nstack = N(me['ret']) // 4 if me['ret'] else 0
+        self.param = True
+        regs = {mp['self']: E('self')}
+        if mp['preg']:
+            regs[mp['preg']] = E('param', 0)
+        else:
+            regs['ecx'] = E('param', 0)
+        self.frameinfo = dict(frame=True, nstack=self.nstack, stdcall=False, minregs=1 if self.nstack else 0)
+        return npro, nepi, regs
+
     def run(self):
         txt = [f'{m} {o}'.strip() for _, m, o in self.ins]
         s = ' ; '.join(txt)
+        self.frameinfo = None
         for pro, epi, roles, npro, nepi in FRAMES:
             if re.match(pro + ' ;', s) and re.search(' ; ' + epi + '$', s):
+                self.exit_addr = self.ins[len(self.ins) - nepi][0]
+                self.end = self.ins[-1][0] + 1
+                self.frame = False; self.nstack = 0; self.stdcall = False
+                self.param = 'param' in roles.values()
+                regs = {}
+                for r_, role in roles.items():
+                    regs[r_] = E('self') if role == 'self' else E('param', 0)
                 break
         else:
-            raise Fail('frame')
-        self.exit_addr = self.ins[len(self.ins) - nepi][0]
-        self.end = self.ins[-1][0] + 1
-        self.frame = False; self.nstack = 0; self.stdcall = False
-        self.param = 'param' in roles.values()
-        regs = {}
-        for r_, role in roles.items():
-            regs[r_] = E('self') if role == 'self' else E('param', 0)
+            npro, nepi, regs = self.framed(s)
         body, _ = self.block(npro, len(self.ins) - nepi, regs, set())
         # first call on Self with edx = 0 -> inherited Create
         parent = None
@@ -77,7 +104,7 @@ def emit(x, L, lifted):
     walk(body)
     inh = next((s_ for s_ in body if s_[0] == 'inherited'), ('inherited', []))
     k = gb.H(x['va']); TV, TP = 'TV' + k, 'TP' + k
-    unit = gm.emit(x, (flat, calls, pending, saved), 0, structured=(body, gb.cond_text), frame=None, inherited=inh)
+    unit = gm.emit(x, (flat, calls, pending, saved), 0, structured=(body, gb.cond_text), frame=L.frameinfo, inherited=inh)
     if unit is None:
         return None
     t = unit['text']

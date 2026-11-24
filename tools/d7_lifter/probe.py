@@ -222,9 +222,9 @@ def mdiff(code,at,raw,va):
     from address_link import decode as _dec
     nm=lambda i:re.sub(r'0x[0-9a-f]{5,}','A',f'{i.mnemonic} {i.op_str}')
     C=[nm(i) for i in _dec(code,at)];N=[nm(i) for i in _dec(raw,va)]
-    pc=lambda L:sum(1 for x in L[:5] if x in ('push ebx','push esi','push edi','push ebp'))
+    pc=lambda L:sum(1 for x in L[:9] if x in ('push ebx','push esi','push edi'))
     k=next((j for j,(a,b) in enumerate(zip(C,N)) if a!=b),min(len(C),len(N)))
-    return dict(clen=len(C),nlen=len(N),dpush=pc(C)-pc(N),at=k,c=C[k] if k<len(C) else '',n=N[k] if k<len(N) else '')
+    return dict(clen=len(C),nlen=len(N),dpush=pc(C)-pc(N),at=k,c=C[k] if k<len(C) else '',n=N[k] if k<len(N) else '',cpro=C[:12],npro=N[:12])
 import os
 DBG=set(os.environ.get('DBG','').split(','))
 res=[]

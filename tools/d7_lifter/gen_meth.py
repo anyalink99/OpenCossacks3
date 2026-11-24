@@ -1000,8 +1000,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
         n = frame['nstack']
         if frame.get('stdcall'):
             ps = []
-        elif frame.get('plain'):
-            pass
+        elif frame.get('plain') or 'minregs' in frame:
+            while len(ps) < frame.get('minregs', 0):  # register parameters the routine declares but does not read
+                ps.append(f"{'ABC'[len(ps)]}: Integer")
         else:
             while len(ps) < 2:
                 ps.append(f"{'AB'[len(ps)]}: Integer")

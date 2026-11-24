@@ -9,7 +9,33 @@ masked). The classes are what the lifter must produce next; the byte totals say 
 import argparse, collections, json, re
 
 
+def frame(pro):
+    """Prologue layout: ebp frame, reserved bytes (add esp / push 0 / push ecx) and saved registers."""
+    fr, res, saved = bool(pro) and pro[0] == 'push ebp', 0, []
+    for x in pro[2 if fr else 0:]:
+        m = re.fullmatch(r'add esp, (-?0x[0-9a-f]+|-?\d+)', x)
+        if m:
+            res -= int(m[1], 0); continue
+        if x in ('push 0', 'push ecx'):
+            res += 4; continue
+        if x in ('push ebx', 'push esi', 'push edi'):
+            saved.append(x[5:]); continue
+        break
+    return fr, res, len(saved)
+
+
 def klass(d):
+    if d.get('cpro') is not None:
+        cf, nf = frame(d['cpro']), frame(d['npro'])
+        if cf != nf:
+            parts = []
+            if cf[0] != nf[0]:
+                parts.append('ebp frame %s' % ('missing' if nf[0] else 'extra'))
+            if cf[1] != nf[1]:
+                parts.append('frame bytes %+d' % (cf[1] - nf[1]))
+            if cf[2] != nf[2]:
+                parts.append('saved registers %+d' % (cf[2] - nf[2]))
+            return ', '.join(parts)
     if d['dpush']:
         return 'saved registers %+d' % d['dpush']
     c, n = d['c'].split(' ')[0], d['n'].split(' ')[0]
