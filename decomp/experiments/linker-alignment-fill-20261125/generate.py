@@ -81,7 +81,7 @@ def main():
         chunk[TAG] = MODULE
     total = rule.check(manifest)
     count = sum(len(a['fills']) for a in additions)
-    (HERE / 'additions.json').write_text(json.dumps(dict(module=MODULE, chunks=additions), indent=1) + '\n')
+    (HERE / 'additions.json').write_bytes((json.dumps(dict(module=MODULE, chunks=additions), indent=1) + '\n').encode())
     PROJECT.write_bytes(json.dumps(manifest, ensure_ascii=False, indent=2).encode('utf-8') + b'\n')
     print(json.dumps(dict(chunks=len(additions), fills=count, bytes=total, skipped=skipped)))
 
