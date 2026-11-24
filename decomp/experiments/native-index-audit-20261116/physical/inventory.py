@@ -72,6 +72,17 @@ def storage_adapters(manifest, read):
 
 
 def _storage_adapters(manifest, read):
+    branch_fields = 'niotid-chunk-fields-20261124'
+    if any(r.get('niotid_fields_proof') == branch_fields for r in manifest['chunks']):
+        adapter = load_storage_adapter(branch_fields, read)
+        prior = adapter.prior_manifest(read, manifest)
+        for name, original in _storage_adapters(prior, read):
+            def composed(reader, current, blob, previous=original):
+                require(current["chunks"] == manifest["chunks"], "Different installed storage chunks")
+                return previous.owners(reader, dict(current, chunks=prior["chunks"]), blob)
+            yield name, SimpleNamespace(owners=composed)
+        yield branch_fields, adapter
+        return
     class_reflection = 'composed-class-reflection-20261124'
     if any(r['source'].startswith('asm/class_reflection_') for r in manifest['chunks']):
         adapter = load_storage_adapter(class_reflection, read)

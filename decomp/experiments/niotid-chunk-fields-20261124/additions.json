@@ -1,0 +1,2820 @@
+{
+ "base_commit": "0f39088ed8adc0c3dce11fadfbe6faa3f0eb8838",
+ "branch_commit": "6ed60e6f5d93528f027ddc6d911f47a7f14ff12b",
+ "chunks": [
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 64740,
+      "size": 2,
+      "text": ".",
+      "type": "PAnsiChar"
+     }
+    ],
+    "source_strings": [
+     {
+      "offset": 28649,
+      "size": 5,
+      "text": "HWND",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40681,
+      "size": 10,
+      "text": "TFileName",
+      "type": "ShortString"
+     }
+    ],
+    "source_typed_fields": [
+     {
+      "offset": 58148,
+      "size": 11,
+      "text": "gg",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00401000.asm",
+   "evidence": "decomp/experiments/delphi-library-ansi-operands-20261124/proof.json, decomp/experiments/delphi-rtl-vcl-procedure-literals-20261124/proof.json, decomp/experiments/delphi-stock-ordinal-type-names-20261124/proof.json",
+   "file_offset": 1024,
+   "prior_row_sha256": "a521020a7da48d295a9bba1fc375ee9912aa1a0251978f7605cd71f3a72ca703",
+   "va": 4198400
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 5771,
+      "size": 20,
+      "text": "GetDiskFreeSpaceExA",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 64751,
+      "size": 14,
+      "text": "False",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 64767,
+      "size": 13,
+      "text": "True",
+      "type": "AnsiString"
+     }
+    ],
+    "source_typed_fields": [
+     {
+      "offset": 4203,
+      "ranges": [],
+      "size": 32,
+      "type": "ByteCharSet"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00411001_sysutils_imports.asm",
+   "evidence": "decomp/experiments/delphi-library-indirect-ansi-storage-20261124/proof.json, decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json, decomp/experiments/delphi-rtl-vcl-procedure-literals-20261124/proof.json",
+   "file_offset": 66561,
+   "prior_row_sha256": "d4c6d2e0a1250427de285ff27ad414c186bde4e3cf1d6515d06dcff1881cd52f",
+   "va": 4263937
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 58638,
+      "size": 13,
+      "text": "TPUtilWindow",
+      "type": "PAnsiChar"
+     }
+    ],
+    "source_strings": [
+     {
+      "offset": 3095,
+      "size": 11,
+      "text": "TAlignment",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3119,
+      "size": 14,
+      "text": "taLeftJustify",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3133,
+      "size": 15,
+      "text": "taRightJustify",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3148,
+      "size": 9,
+      "text": "taCenter",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3157,
+      "size": 8,
+      "text": "Classes",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3211,
+      "size": 10,
+      "text": "TBiDiMode",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3234,
+      "size": 14,
+      "text": "bdLeftToRight",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3248,
+      "size": 14,
+      "text": "bdRightToLeft",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3262,
+      "size": 21,
+      "text": "bdRightToLeftNoAlign",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3283,
+      "size": 25,
+      "text": "bdRightToLeftReadingOnly",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3308,
+      "size": 8,
+      "text": "Classes",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3431,
+      "size": 13,
+      "text": "THelpContext",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3459,
+      "size": 10,
+      "text": "THelpType",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3482,
+      "size": 10,
+      "text": "htKeyword",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3492,
+      "size": 10,
+      "text": "htContext",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3502,
+      "size": 8,
+      "text": "Classes",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3515,
+      "size": 10,
+      "text": "TShortCut",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3539,
+      "size": 13,
+      "text": "TNotifyEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3555,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 3562,
+      "size": 8,
+      "text": "TObject",
+      "type": "ShortString"
+     }
+    ],
+    "source_typed_fields": [
+     {
+      "offset": 65318,
+      "size": 16,
+      "text": "clBlack",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65334,
+      "size": 17,
+      "text": "clMaroon",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65354,
+      "size": 16,
+      "text": "clGreen",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65370,
+      "size": 16,
+      "text": "clOlive",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65386,
+      "size": 15,
+      "text": "clNavy",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65402,
+      "size": 17,
+      "text": "clPurple",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65422,
+      "size": 15,
+      "text": "clTeal",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65438,
+      "size": 15,
+      "text": "clGray",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65454,
+      "size": 17,
+      "text": "clSilver",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65474,
+      "size": 14,
+      "text": "clRed",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65490,
+      "size": 15,
+      "text": "clLime",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 65506,
+      "size": 17,
+      "text": "clYellow",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00421002.asm",
+   "evidence": "decomp/experiments/delphi-graphics-identifier-names-20261124/proof.json, decomp/experiments/delphi-rtl-vcl-procedure-literals-20261124/proof.json, decomp/experiments/delphi-stock-enumeration-rtti-20261124/proof.json, decomp/experiments/delphi-stock-event-rtti-20261124/proof.json, decomp/experiments/delphi-stock-ordinal-type-names-20261124/proof.json",
+   "file_offset": 132098,
+   "prior_row_sha256": "767f555129eb629a674f23aee6d41c5c9d5f3aaaa59e442a07ba698e11ee1520",
+   "va": 4329474
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 36562,
+      "size": 11,
+      "text": "USER32.DLL",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 39438,
+      "size": 21,
+      "text": "InitCommonControlsEx",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45562,
+      "size": 13,
+      "text": "comctl32.dll",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45578,
+      "size": 17,
+      "text": "InitializeFlatSB",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45598,
+      "size": 19,
+      "text": "UninitializeFlatSB",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45618,
+      "size": 21,
+      "text": "FlatSB_GetScrollProp",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45642,
+      "size": 21,
+      "text": "FlatSB_SetScrollProp",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45666,
+      "size": 23,
+      "text": "FlatSB_EnableScrollBar",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45690,
+      "size": 21,
+      "text": "FlatSB_ShowScrollBar",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45714,
+      "size": 22,
+      "text": "FlatSB_GetScrollRange",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45738,
+      "size": 21,
+      "text": "FlatSB_GetScrollInfo",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45762,
+      "size": 20,
+      "text": "FlatSB_GetScrollPos",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45782,
+      "size": 20,
+      "text": "FlatSB_SetScrollPos",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45802,
+      "size": 21,
+      "text": "FlatSB_SetScrollInfo",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45826,
+      "size": 22,
+      "text": "FlatSB_SetScrollRange",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48334,
+      "size": 12,
+      "text": "uxtheme.dll",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48346,
+      "size": 14,
+      "text": "OpenThemeData",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48362,
+      "size": 15,
+      "text": "CloseThemeData",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48378,
+      "size": 20,
+      "text": "DrawThemeBackground",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48398,
+      "size": 14,
+      "text": "DrawThemeText",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48414,
+      "size": 30,
+      "text": "GetThemeBackgroundContentRect",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48446,
+      "size": 17,
+      "text": "GetThemePartSize",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48466,
+      "size": 19,
+      "text": "GetThemeTextExtent",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48486,
+      "size": 20,
+      "text": "GetThemeTextMetrics",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48506,
+      "size": 25,
+      "text": "GetThemeBackgroundRegion",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48534,
+      "size": 23,
+      "text": "HitTestThemeBackground",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48558,
+      "size": 14,
+      "text": "DrawThemeEdge",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48574,
+      "size": 14,
+      "text": "DrawThemeIcon",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48590,
+      "size": 19,
+      "text": "IsThemePartDefined",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48610,
+      "size": 38,
+      "text": "IsThemeBackgroundPartiallyTransparent",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48650,
+      "size": 14,
+      "text": "GetThemeColor",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48666,
+      "size": 15,
+      "text": "GetThemeMetric",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48682,
+      "size": 15,
+      "text": "GetThemeString",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48698,
+      "size": 13,
+      "text": "GetThemeBool",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48714,
+      "size": 12,
+      "text": "GetThemeInt",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48726,
+      "size": 18,
+      "text": "GetThemeEnumValue",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48746,
+      "size": 17,
+      "text": "GetThemePosition",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48766,
+      "size": 13,
+      "text": "GetThemeFont",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48782,
+      "size": 13,
+      "text": "GetThemeRect",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48798,
+      "size": 16,
+      "text": "GetThemeMargins",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48814,
+      "size": 16,
+      "text": "GetThemeIntList",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48830,
+      "size": 23,
+      "text": "GetThemePropertyOrigin",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48854,
+      "size": 15,
+      "text": "SetWindowTheme",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48870,
+      "size": 17,
+      "text": "GetThemeFilename",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48890,
+      "size": 17,
+      "text": "GetThemeSysColor",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48910,
+      "size": 22,
+      "text": "GetThemeSysColorBrush",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48934,
+      "size": 16,
+      "text": "GetThemeSysBool",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48950,
+      "size": 16,
+      "text": "GetThemeSysSize",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48966,
+      "size": 16,
+      "text": "GetThemeSysFont",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 48982,
+      "size": 18,
+      "text": "GetThemeSysString",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49002,
+      "size": 15,
+      "text": "GetThemeSysInt",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49018,
+      "size": 14,
+      "text": "IsThemeActive",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49034,
+      "size": 12,
+      "text": "IsAppThemed",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49046,
+      "size": 15,
+      "text": "GetWindowTheme",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49062,
+      "size": 25,
+      "text": "EnableThemeDialogTexture",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49090,
+      "size": 28,
+      "text": "IsThemeDialogTextureEnabled",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49118,
+      "size": 22,
+      "text": "GetThemeAppProperties",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49142,
+      "size": 22,
+      "text": "SetThemeAppProperties",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49166,
+      "size": 20,
+      "text": "GetCurrentThemeName",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49186,
+      "size": 30,
+      "text": "GetThemeDocumentationProperty",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49218,
+      "size": 26,
+      "text": "DrawThemeParentBackground",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49246,
+      "size": 14,
+      "text": "EnableTheming",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 62542,
+      "size": 12,
+      "text": "Yes",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62554,
+      "size": 11,
+      "text": "No",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62566,
+      "size": 11,
+      "text": "OK",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62578,
+      "size": 15,
+      "text": "Cancel",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62594,
+      "size": 14,
+      "text": "Abort",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62610,
+      "size": 14,
+      "text": "Retry",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62626,
+      "size": 15,
+      "text": "Ignore",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62642,
+      "size": 12,
+      "text": "All",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62654,
+      "size": 16,
+      "text": "NoToAll",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62670,
+      "size": 17,
+      "text": "YesToAll",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62690,
+      "size": 13,
+      "text": "Help",
+      "type": "AnsiString"
+     }
+    ],
+    "source_typed_fields": [
+     {
+      "offset": 6,
+      "size": 18,
+      "text": "clFuchsia",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 26,
+      "size": 15,
+      "text": "clAqua",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 42,
+      "size": 16,
+      "text": "clWhite",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 58,
+      "size": 21,
+      "text": "clMoneyGreen",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 82,
+      "size": 18,
+      "text": "clSkyBlue",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 102,
+      "size": 16,
+      "text": "clCream",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 118,
+      "size": 18,
+      "text": "clMedGray",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 138,
+      "size": 23,
+      "text": "clActiveBorder",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 162,
+      "size": 24,
+      "text": "clActiveCaption",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 186,
+      "size": 23,
+      "text": "clAppWorkSpace",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 210,
+      "size": 21,
+      "text": "clBackground",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 234,
+      "size": 18,
+      "text": "clBtnFace",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 254,
+      "size": 23,
+      "text": "clBtnHighlight",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 278,
+      "size": 20,
+      "text": "clBtnShadow",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 298,
+      "size": 18,
+      "text": "clBtnText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 318,
+      "size": 22,
+      "text": "clCaptionText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 342,
+      "size": 18,
+      "text": "clDefault",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 362,
+      "size": 32,
+      "text": "clGradientActiveCaption",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 394,
+      "size": 34,
+      "text": "clGradientInactiveCaption",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 430,
+      "size": 19,
+      "text": "clGrayText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 450,
+      "size": 20,
+      "text": "clHighlight",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 470,
+      "size": 24,
+      "text": "clHighlightText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 494,
+      "size": 19,
+      "text": "clHotLight",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 514,
+      "size": 25,
+      "text": "clInactiveBorder",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 542,
+      "size": 26,
+      "text": "clInactiveCaption",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 570,
+      "size": 30,
+      "text": "clInactiveCaptionText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 602,
+      "size": 17,
+      "text": "clInfoBk",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 622,
+      "size": 19,
+      "text": "clInfoText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 642,
+      "size": 15,
+      "text": "clMenu",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 658,
+      "size": 18,
+      "text": "clMenuBar",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 678,
+      "size": 24,
+      "text": "clMenuHighlight",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 702,
+      "size": 19,
+      "text": "clMenuText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 722,
+      "size": 15,
+      "text": "clNone",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 738,
+      "size": 20,
+      "text": "clScrollBar",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 758,
+      "size": 21,
+      "text": "cl3DDkShadow",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 782,
+      "size": 18,
+      "text": "cl3DLight",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 802,
+      "size": 17,
+      "text": "clWindow",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 822,
+      "size": 22,
+      "text": "clWindowFrame",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 846,
+      "size": 21,
+      "text": "clWindowText",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1006,
+      "size": 21,
+      "text": "ANSI_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1030,
+      "size": 24,
+      "text": "DEFAULT_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1054,
+      "size": 23,
+      "text": "SYMBOL_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1078,
+      "size": 20,
+      "text": "MAC_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1098,
+      "size": 25,
+      "text": "SHIFTJIS_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1126,
+      "size": 24,
+      "text": "HANGEUL_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1150,
+      "size": 22,
+      "text": "JOHAB_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1174,
+      "size": 23,
+      "text": "GB2312_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1198,
+      "size": 28,
+      "text": "CHINESEBIG5_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1226,
+      "size": 22,
+      "text": "GREEK_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1250,
+      "size": 24,
+      "text": "TURKISH_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1274,
+      "size": 23,
+      "text": "HEBREW_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1298,
+      "size": 23,
+      "text": "ARABIC_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1322,
+      "size": 23,
+      "text": "BALTIC_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1346,
+      "size": 24,
+      "text": "RUSSIAN_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1370,
+      "size": 21,
+      "text": "THAI_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1394,
+      "size": 27,
+      "text": "EASTEUROPE_CHARSET",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 1422,
+      "size": 20,
+      "text": "OEM_CHARSET",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00431002_dialog_resources.asm",
+   "evidence": "decomp/experiments/delphi-graphics-identifier-names-20261124/proof.json, decomp/experiments/delphi-rtl-vcl-procedure-literals-20261124/proof.json, decomp/experiments/delphi-stock-vcl-library-literals-20261124/proof.json",
+   "file_offset": 197634,
+   "prior_row_sha256": "2aa9885b287b19d55194bb10583bd97aca82af430aa3a6db6c50bb1f5a8c388f",
+   "va": 4395010
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 35286,
+      "size": 12,
+      "text": "DLGTEMPLATE",
+      "type": "PAnsiChar"
+     }
+    ],
+    "source_strings": [
+     {
+      "offset": 5375,
+      "size": 16,
+      "text": "TCanResizeEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 5394,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 5401,
+      "size": 8,
+      "text": "TObject",
+      "type": "ShortString"
+     },
+     {
+      "offset": 5410,
+      "size": 8,
+      "text": "NewSize",
+      "type": "ShortString"
+     },
+     {
+      "offset": 5418,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 5427,
+      "size": 7,
+      "text": "Accept",
+      "type": "ShortString"
+     },
+     {
+      "offset": 5434,
+      "size": 8,
+      "text": "Boolean",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39075,
+      "size": 19,
+      "text": "TListItemsSortType",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39107,
+      "size": 7,
+      "text": "stNone",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39114,
+      "size": 7,
+      "text": "stData",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39121,
+      "size": 7,
+      "text": "stText",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39128,
+      "size": 7,
+      "text": "stBoth",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39135,
+      "size": 10,
+      "text": "ListActns",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39151,
+      "size": 18,
+      "text": "TListCompareEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39172,
+      "size": 5,
+      "text": "List",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39177,
+      "size": 18,
+      "text": "TListControlItems",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39196,
+      "size": 6,
+      "text": "Item1",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39202,
+      "size": 17,
+      "text": "TListControlItem",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39220,
+      "size": 6,
+      "text": "Item2",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39226,
+      "size": 17,
+      "text": "TListControlItem",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39243,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39571,
+      "size": 19,
+      "text": "TGetItemCountEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39593,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39600,
+      "size": 18,
+      "text": "TCustomListAction",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39619,
+      "size": 6,
+      "text": "Count",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39625,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39647,
+      "size": 19,
+      "text": "TItemSelectedEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39669,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39676,
+      "size": 18,
+      "text": "TCustomListAction",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39695,
+      "size": 8,
+      "text": "Control",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39703,
+      "size": 9,
+      "text": "TControl",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39967,
+      "size": 21,
+      "text": "TGetVirtualItemEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39991,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 39998,
+      "size": 18,
+      "text": "TCustomListAction",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40017,
+      "size": 6,
+      "text": "Index",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40023,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40032,
+      "size": 6,
+      "text": "Value",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40038,
+      "size": 7,
+      "text": "String",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40046,
+      "size": 11,
+      "text": "ImageIndex",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40057,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40066,
+      "size": 5,
+      "text": "Data",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40071,
+      "size": 8,
+      "text": "Pointer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40851,
+      "size": 14,
+      "text": "TGetItemEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40868,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40875,
+      "size": 18,
+      "text": "TCustomListAction",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40894,
+      "size": 6,
+      "text": "Index",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40900,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40909,
+      "size": 5,
+      "text": "Item",
+      "type": "ShortString"
+     },
+     {
+      "offset": 40914,
+      "size": 17,
+      "text": "TListControlItem",
+      "type": "ShortString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00441002_library_resources_dialog_resources_vcl_imports.asm",
+   "evidence": "decomp/experiments/delphi-stock-enumeration-rtti-20261124/proof.json, decomp/experiments/delphi-stock-event-rtti-20261124/proof.json, decomp/experiments/delphi-stock-vcl-library-literals-20261124/proof.json",
+   "file_offset": 263170,
+   "prior_row_sha256": "bd77249da26b886b567495eb802fb7970a2dbf25c2404a85fde1856fa843f7d2",
+   "va": 4460546
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 59390,
+      "size": 10,
+      "text": "ole32.dll",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 59402,
+      "size": 15,
+      "text": "CoInitializeEx",
+      "type": "PAnsiChar"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00451002.asm",
+   "evidence": "decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json",
+   "file_offset": 328706,
+   "prior_row_sha256": "955294cccd7bf97d83bc2a09fbc91e4b80dc5cfbb8389b9d8ee41abb857e222d",
+   "va": 4526082
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 31774,
+      "size": 5,
+      "text": "EDIT",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 39750,
+      "size": 9,
+      "text": "COMBOBOX",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 44010,
+      "size": 7,
+      "text": "BUTTON",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 44966,
+      "size": 7,
+      "text": "BUTTON",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 49790,
+      "size": 8,
+      "text": "LISTBOX",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 52942,
+      "size": 7,
+      "text": "STATIC",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 56042,
+      "size": 16,
+      "text": "JumpID(\"\",\"%s\")",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 56654,
+      "size": 11,
+      "text": "MS_WINHELP",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 56746,
+      "size": 7,
+      "text": "#32770",
+      "type": "PAnsiChar"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00461002.asm",
+   "evidence": "decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json, decomp/experiments/delphi-stock-vcl-library-literals-20261124/proof.json",
+   "file_offset": 394242,
+   "prior_row_sha256": "9f53733986d559a0fa963a4b076452a25a8491739e84f6696c8faa5746696aac",
+   "va": 4591618
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 25654,
+      "size": 10,
+      "text": "MDICLIENT",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 38602,
+      "size": 55,
+      "text": "System\\CurrentControlSet\\Control\\Keyboard Layouts\\%.8x",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 38658,
+      "size": 12,
+      "text": "layout text",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 41426,
+      "size": 13,
+      "text": "TApplication",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 45418,
+      "size": 19,
+      "text": "RegisterAutomation",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 52662,
+      "size": 11,
+      "text": "User32.dll",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 52674,
+      "size": 27,
+      "text": "SetLayeredWindowAttributes",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 52910,
+      "size": 15,
+      "text": "TaskbarCreated",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 59806,
+      "size": 18,
+      "text": "ImageList_WriteEx",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 63834,
+      "size": 45,
+      "text": "1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00471002_vcl_imports.asm",
+   "evidence": "decomp/experiments/delphi-library-indirect-ansi-storage-20261124/proof.json, decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json, decomp/experiments/delphi-rtl-vcl-procedure-literals-20261124/proof.json, decomp/experiments/delphi-stock-vcl-library-literals-20261124/proof.json",
+   "file_offset": 459778,
+   "prior_row_sha256": "5b1c6287478bb20e323c289b8a4034eb8635f5aa084d54dc5d796786be69136a",
+   "va": 4657154
+  },
+  {
+   "added": {
+    "source_strings": [
+     {
+      "offset": 24415,
+      "size": 16,
+      "text": "TCanResizeEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24434,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24441,
+      "size": 8,
+      "text": "TObject",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24450,
+      "size": 9,
+      "text": "NewWidth",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24459,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24468,
+      "size": 10,
+      "text": "NewHeight",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24478,
+      "size": 8,
+      "text": "Integer",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24487,
+      "size": 7,
+      "text": "Resize",
+      "type": "ShortString"
+     },
+     {
+      "offset": 24494,
+      "size": 8,
+      "text": "Boolean",
+      "type": "ShortString"
+     }
+    ],
+    "source_typed_fields": [
+     {
+      "offset": 31258,
+      "size": 18,
+      "text": "crDefault",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31278,
+      "size": 16,
+      "text": "crArrow",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31294,
+      "size": 16,
+      "text": "crCross",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31310,
+      "size": 16,
+      "text": "crIBeam",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31326,
+      "size": 19,
+      "text": "crSizeNESW",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31346,
+      "size": 17,
+      "text": "crSizeNS",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31366,
+      "size": 19,
+      "text": "crSizeNWSE",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31386,
+      "size": 17,
+      "text": "crSizeWE",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31406,
+      "size": 18,
+      "text": "crUpArrow",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31426,
+      "size": 20,
+      "text": "crHourGlass",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31446,
+      "size": 15,
+      "text": "crDrag",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31462,
+      "size": 17,
+      "text": "crNoDrop",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31482,
+      "size": 17,
+      "text": "crHSplit",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31502,
+      "size": 17,
+      "text": "crVSplit",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31522,
+      "size": 20,
+      "text": "crMultiDrag",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31542,
+      "size": 18,
+      "text": "crSQLWait",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31562,
+      "size": 13,
+      "text": "crNo",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31578,
+      "size": 19,
+      "text": "crAppStart",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31598,
+      "size": 15,
+      "text": "crHelp",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31614,
+      "size": 20,
+      "text": "crHandPoint",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31634,
+      "size": 18,
+      "text": "crSizeAll",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 31654,
+      "size": 15,
+      "text": "crSize",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00481002_library_resources.asm",
+   "evidence": "decomp/experiments/delphi-controls-cursor-names-20261124/proof.json, decomp/experiments/delphi-stock-event-rtti-20261124/proof.json",
+   "file_offset": 525314,
+   "prior_row_sha256": "cdfdb26ee6d9a4e4c8426fd01bd8219128874822353f4a4d41487516b977fef1",
+   "va": 4722690
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 24246,
+      "size": 7,
+      "text": "USER32",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24254,
+      "size": 16,
+      "text": "WINNLSEnableIME",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24270,
+      "size": 10,
+      "text": "imm32.dll",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24282,
+      "size": 14,
+      "text": "ImmGetContext",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24298,
+      "size": 18,
+      "text": "ImmReleaseContext",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24318,
+      "size": 23,
+      "text": "ImmGetConversionStatus",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24342,
+      "size": 23,
+      "text": "ImmSetConversionStatus",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24366,
+      "size": 17,
+      "text": "ImmSetOpenStatus",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24386,
+      "size": 24,
+      "text": "ImmSetCompositionWindow",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24410,
+      "size": 23,
+      "text": "ImmSetCompositionFontA",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24434,
+      "size": 25,
+      "text": "ImmGetCompositionStringA",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24462,
+      "size": 9,
+      "text": "ImmIsIME",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 24474,
+      "size": 13,
+      "text": "ImmNotifyIME",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 25330,
+      "size": 7,
+      "text": "USER32",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 25338,
+      "size": 14,
+      "text": "AnimateWindow",
+      "type": "PAnsiChar"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00491002.asm",
+   "evidence": "decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json",
+   "file_offset": 590850,
+   "prior_row_sha256": "5f8a4945d1cd8f29fbb5c06a78b97b108c25ee89fccac3905eb4d602a29ac91a",
+   "va": 4788226
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 42934,
+      "size": 4,
+      "text": "tcp",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 56446,
+      "size": 11,
+      "text": "WS2_32.DLL",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 56458,
+      "size": 19,
+      "text": "WS2_32.DLL",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56478,
+      "size": 11,
+      "text": "WSAStartup",
+      "type": "PAnsiChar"
+     }
+    ]
+   },
+   "branch_source": "asm/00_005a1012.asm",
+   "evidence": "decomp/experiments/delphi-library-ansi-operands-20261124/proof.json, decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json, decomp/experiments/delphi-stock-vcl-library-literals-20261124/proof.json",
+   "file_offset": 1704978,
+   "prior_row_sha256": "d6b9f788f62e1a34e7a85a004437dea7a7d4e881298417a578290770cb835762",
+   "va": 5902354
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 22929,
+      "size": 10,
+      "text": "ole32.dll",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 22941,
+      "size": 19,
+      "text": "CoCreateInstanceEx",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 22961,
+      "size": 15,
+      "text": "CoInitializeEx",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 22977,
+      "size": 22,
+      "text": "CoAddRefServerProcess",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 23001,
+      "size": 23,
+      "text": "CoReleaseServerProcess",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 23025,
+      "size": 21,
+      "text": "CoResumeClassObjects",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 23049,
+      "size": 22,
+      "text": "CoSuspendClassObjects",
+      "type": "PAnsiChar"
+     }
+    ]
+   },
+   "branch_source": "asm/00_00601017_script_decls.asm",
+   "evidence": "decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json",
+   "file_offset": 2098199,
+   "prior_row_sha256": "37dc86acff526d3964d59a6aa69e2244cbd94b25f57169e153d9a59f022e0adc",
+   "va": 6295575
+  },
+  {
+   "added": {
+    "source_strings": [
+     {
+      "offset": 37043,
+      "size": 18,
+      "text": "TMouseCursorEvent",
+      "type": "ShortString"
+     },
+     {
+      "offset": 37064,
+      "size": 7,
+      "text": "Sender",
+      "type": "ShortString"
+     },
+     {
+      "offset": 37071,
+      "size": 8,
+      "text": "TObject",
+      "type": "ShortString"
+     },
+     {
+      "offset": 37080,
+      "size": 13,
+      "text": "aLineCharPos",
+      "type": "ShortString"
+     },
+     {
+      "offset": 37093,
+      "size": 13,
+      "text": "TBufferCoord",
+      "type": "ShortString"
+     },
+     {
+      "offset": 37107,
+      "size": 8,
+      "text": "aCursor",
+      "type": "ShortString"
+     },
+     {
+      "offset": 37115,
+      "size": 8,
+      "text": "TCursor",
+      "type": "ShortString"
+     }
+    ],
+    "source_typed_fields": [
+     {
+      "offset": 54,
+      "size": 48,
+      "text": "SetBaseFont: 'Value' must be specified.",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 44510,
+      "size": 23,
+      "text": "SynEditWrapped",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 44538,
+      "size": 20,
+      "text": "Courier New",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_008a1032.asm",
+   "evidence": "decomp/experiments/delphi-library-ansi-operands-20261124/proof.json, decomp/experiments/delphi-synedit-cursor-event-rtti-20261124/proof.json",
+   "file_offset": 4850738,
+   "prior_row_sha256": "74b7a72da68ae0a3b24d27b24421562c55e77ccef156cd5233f0015bfd091f88",
+   "va": 9048114
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 60709,
+      "size": 33,
+      "text": "\\SOFTWARE\\Unicorn\\Unicor",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 60937,
+      "size": 34,
+      "text": "\\Software\\Unicorn\\Unicor\\",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 60973,
+      "size": 19,
+      "text": "\\Highlight",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 61133,
+      "size": 34,
+      "text": "\\Software\\Unicorn\\Unicor\\",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 61169,
+      "size": 26,
+      "text": "\\Editor\\Highlight",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62165,
+      "size": 18,
+      "text": "Assembler",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62185,
+      "size": 16,
+      "text": "Comment",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62201,
+      "size": 19,
+      "text": "Identifier",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62221,
+      "size": 22,
+      "text": "Reserved word",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62245,
+      "size": 15,
+      "text": "Number",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62261,
+      "size": 19,
+      "text": "Whitespace",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62281,
+      "size": 15,
+      "text": "String",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62297,
+      "size": 15,
+      "text": "Symbol",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 62405,
+      "size": 32,
+      "text": "{ Syntax highlighting }",
+      "type": "AnsiString"
+     }
+    ],
+    "source_typed_fields": [
+     {
+      "offset": 52073,
+      "size": 11,
+      "text": "If",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52133,
+      "size": 11,
+      "text": "Do",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52145,
+      "size": 12,
+      "text": "And",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52185,
+      "size": 11,
+      "text": "As",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52225,
+      "size": 11,
+      "text": "Of",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52289,
+      "size": 12,
+      "text": "End",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52301,
+      "size": 11,
+      "text": "In",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52341,
+      "size": 12,
+      "text": "Far",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52389,
+      "size": 14,
+      "text": "Cdecl",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52481,
+      "size": 11,
+      "text": "Is",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52493,
+      "size": 13,
+      "text": "Read",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52509,
+      "size": 13,
+      "text": "Case",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52553,
+      "size": 11,
+      "text": "on",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52633,
+      "size": 14,
+      "text": "Label",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52649,
+      "size": 12,
+      "text": "Mod",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52661,
+      "size": 13,
+      "text": "File",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52761,
+      "size": 11,
+      "text": "Or",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52773,
+      "size": 12,
+      "text": "Asm",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52785,
+      "size": 13,
+      "text": "name",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52869,
+      "size": 12,
+      "text": "Nil",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52881,
+      "size": 11,
+      "text": "To",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52893,
+      "size": 12,
+      "text": "Div",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52933,
+      "size": 14,
+      "text": "Begin",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 52977,
+      "size": 13,
+      "text": "Near",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53041,
+      "size": 12,
+      "text": "For",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53053,
+      "size": 12,
+      "text": "Shl",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53093,
+      "size": 15,
+      "text": "Packed",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53157,
+      "size": 13,
+      "text": "Else",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53173,
+      "size": 12,
+      "text": "Var",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53221,
+      "size": 14,
+      "text": "Final",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53293,
+      "size": 12,
+      "text": "Set",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53305,
+      "size": 16,
+      "text": "package",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53349,
+      "size": 12,
+      "text": "Shr",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53397,
+      "size": 15,
+      "text": "Sealed",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53441,
+      "size": 13,
+      "text": "Then",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53485,
+      "size": 12,
+      "text": "Not",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53545,
+      "size": 15,
+      "text": "Pascal",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53561,
+      "size": 14,
+      "text": "Raise",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53605,
+      "size": 14,
+      "text": "Class",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53649,
+      "size": 15,
+      "text": "Object",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53721,
+      "size": 14,
+      "text": "Index",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53737,
+      "size": 12,
+      "text": "Out",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53817,
+      "size": 13,
+      "text": "Goto",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53833,
+      "size": 14,
+      "text": "While",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53849,
+      "size": 12,
+      "text": "Xor",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53897,
+      "size": 17,
+      "text": "Safecall",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53945,
+      "size": 13,
+      "text": "With",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 53997,
+      "size": 15,
+      "text": "Dispid",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54121,
+      "size": 15,
+      "text": "Public",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54137,
+      "size": 15,
+      "text": "Record",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54153,
+      "size": 14,
+      "text": "Array",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54169,
+      "size": 12,
+      "text": "Try",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54181,
+      "size": 15,
+      "text": "Inline",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54273,
+      "size": 13,
+      "text": "Unit",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54289,
+      "size": 13,
+      "text": "Uses",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54305,
+      "size": 15,
+      "text": "Helper",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54349,
+      "size": 15,
+      "text": "Repeat",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54393,
+      "size": 13,
+      "text": "Type",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54477,
+      "size": 16,
+      "text": "Default",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54493,
+      "size": 16,
+      "text": "Dynamic",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54509,
+      "size": 16,
+      "text": "Message",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54581,
+      "size": 16,
+      "text": "Stdcall",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54597,
+      "size": 14,
+      "text": "Const",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54641,
+      "size": 15,
+      "text": "Except",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54693,
+      "size": 14,
+      "text": "Write",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54737,
+      "size": 14,
+      "text": "Until",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54781,
+      "size": 16,
+      "text": "Finally",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54881,
+      "size": 15,
+      "text": "Stored",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54897,
+      "size": 18,
+      "text": "Interface",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54917,
+      "size": 19,
+      "text": "deprecated",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 54965,
+      "size": 17,
+      "text": "Abstract",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55033,
+      "size": 16,
+      "text": "Forward",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55049,
+      "size": 16,
+      "text": "Library",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55093,
+      "size": 15,
+      "text": "String",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55137,
+      "size": 16,
+      "text": "Program",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55201,
+      "size": 15,
+      "text": "Downto",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55217,
+      "size": 16,
+      "text": "Private",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55289,
+      "size": 17,
+      "text": "overload",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55309,
+      "size": 18,
+      "text": "Inherited",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55393,
+      "size": 18,
+      "text": "Assembler",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55413,
+      "size": 17,
+      "text": "Readonly",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55489,
+      "size": 17,
+      "text": "Absolute",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55509,
+      "size": 17,
+      "text": "contains",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55577,
+      "size": 18,
+      "text": "Published",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55597,
+      "size": 17,
+      "text": "Override",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55653,
+      "size": 18,
+      "text": "Threadvar",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55729,
+      "size": 15,
+      "text": "Export",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55745,
+      "size": 18,
+      "text": "Nodefault",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55793,
+      "size": 17,
+      "text": "External",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55849,
+      "size": 18,
+      "text": "Automated",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55925,
+      "size": 17,
+      "text": "Register",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55945,
+      "size": 17,
+      "text": "platform",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 55993,
+      "size": 17,
+      "text": "Function",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56041,
+      "size": 16,
+      "text": "Virtual",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56085,
+      "size": 18,
+      "text": "Procedure",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56133,
+      "size": 18,
+      "text": "Protected",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56189,
+      "size": 17,
+      "text": "Operator",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56245,
+      "size": 17,
+      "text": "requires",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56297,
+      "size": 16,
+      "text": "Exports",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56357,
+      "size": 19,
+      "text": "Implements",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56413,
+      "size": 22,
+      "text": "Dispinterface",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56473,
+      "size": 20,
+      "text": "Reintroduce",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56525,
+      "size": 17,
+      "text": "Property",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56581,
+      "size": 21,
+      "text": "Finalization",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56649,
+      "size": 18,
+      "text": "Writeonly",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56697,
+      "size": 19,
+      "text": "Destructor",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56765,
+      "size": 20,
+      "text": "Constructor",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56785,
+      "size": 23,
+      "text": "Implementation",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56837,
+      "size": 23,
+      "text": "Initialization",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56929,
+      "size": 23,
+      "text": "Resourcestring",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 56953,
+      "size": 23,
+      "text": "Stringresource",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_008b1033.asm",
+   "evidence": "decomp/experiments/delphi-library-ansi-operands-20261124/proof.json, decomp/experiments/delphi-synedit-pascal-keyword-strings-20261124/proof.json",
+   "file_offset": 4916275,
+   "prior_row_sha256": "1f9236bab1bfb9cba3209ce59351f03b69dcf940fe144aaa3ba774096a658a0b",
+   "va": 9113651
+  },
+  {
+   "added": {
+    "source_operand_fields": [
+     {
+      "offset": 13504,
+      "size": 28,
+      "text": "TntUnicodeVcl.DestroyWindow",
+      "type": "PAnsiChar"
+     },
+     {
+      "offset": 13848,
+      "size": 73,
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 13924,
+      "size": 80,
+      "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'(),-./:?",
+      "type": "AnsiString"
+     },
+     {
+      "offset": 14004,
+      "size": 29,
+      "text": "!\"#$%&*;<=>@[]^_`{|}",
+      "type": "AnsiString"
+     }
+    ]
+   },
+   "branch_source": "asm/00_008e1034.asm",
+   "evidence": "decomp/experiments/delphi-library-indirect-ansi-storage-20261124/proof.json, decomp/experiments/delphi-library-pansichar-operands-20261124/proof.json",
+   "file_offset": 5112884,
+   "prior_row_sha256": "c3bf6b3cc779fad5d3058976cf1c9c8dac3a0a733ea7e473982ccfd96aba19bc",
+   "va": 9310260
+  }
+ ],
+ "module": "niotid-chunk-fields-20261124"
+}
