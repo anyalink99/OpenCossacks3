@@ -1110,6 +1110,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     for e_ in allE:
         if getattr(e_, 'valrec', 0):
             valrecs[cls_of(e_)['name']] = e_.valrec
+    recs -= set(valrecs)
     decl = ['type'] + [f'{n} = ^{n}R;' if n in recs else f'{n} = class;' for n in names if n not in valrecs]
     impl = []
     for c in uniq:
