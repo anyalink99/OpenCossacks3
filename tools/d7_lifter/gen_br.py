@@ -869,7 +869,7 @@ class Lifter(fpu.FPU):
                     v = self.val(src, regs)
                     copy_ = REGCOPY and r32 in ('ebx', 'esi', 'edi', 'ebp') and src in ('ebx', 'esi', 'edi', 'ebp') and v.k in ('param', 'local')
                     brloc_ = (BRLOC and getattr(self, '_brlive', None) and r32 in self._brlive[-1] and r32 in ('ebx', 'esi', 'edi')
-                              and v.k in ('param', 'sparam', 'imm', 'local', 'bin'))
+                              and v.k in ('param', 'sparam', 'imm', 'local', 'bin', 'self', 'addr'))
                     if brloc_ and r32 in getattr(self, 'reglocals', {}) and getattr(self.reglocals[r32], 'brloc', False):
                         loc = self.reglocals[r32]; self.consume(v); out.append(('store_local', loc, v)); regs[r32] = loc
                         continue
