@@ -596,6 +596,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
     "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json": "decomp/experiments/stock-classes-classfinder-constructor-20261124/verify.py",
+    "decomp/experiments/stock-classes-component-fixups-20261124/proof.json": "decomp/experiments/stock-classes-component-fixups-20261124/verify.py",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json": "decomp/experiments/stock-classes-component-properties-20261124/verify.py",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json": "decomp/experiments/stock-classes-custom-variant-reader-20261124/verify.py",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json": "decomp/experiments/stock-classes-reader-property-value-20261124/verify.py",
@@ -1511,6 +1512,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/static-list-notifications-20261118/proof.json",
     "decomp/experiments/stock-classes-classfinder-constructor-20261124/proof.json",
+    "decomp/experiments/stock-classes-component-fixups-20261124/proof.json",
     "decomp/experiments/stock-classes-component-properties-20261124/proof.json",
     "decomp/experiments/stock-classes-custom-variant-reader-20261124/proof.json",
     "decomp/experiments/stock-classes-reader-property-value-20261124/proof.json",
@@ -11964,6 +11966,25 @@
     {
       "indexed_ranges": [
         [
+          4344116,
+          4344259
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-fixups-20261124/proof.json",
+        "recovered/project.json:set1080"
+      ],
+      "ranges": [
+        [
+          4344116,
+          4344304
+        ]
+      ],
+      "va": 4344116
+    },
+    {
+      "indexed_ranges": [
+        [
           4344312,
           4344417
         ]
@@ -15622,6 +15643,29 @@
         ]
       ],
       "va": 4361332
+    },
+    {
+      "indexed_ranges": [
+        [
+          4361404,
+          4361669
+        ],
+        [
+          4361758,
+          4361782
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-classes-component-fixups-20261124/proof.json",
+        "recovered/project.json:set1080"
+      ],
+      "ranges": [
+        [
+          4361404,
+          4361827
+        ]
+      ],
+      "va": 4361404
     },
     {
       "indexed_ranges": [
@@ -338544,11 +338588,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.213642602672174,
-    "full_proved_bytes": 1795619,
-    "indexed_bytes": 1535005,
-    "outside_index_bytes": 260614,
-    "unique_bodies": 18366,
-    "unique_indexed_bodies": 15723
+    "byte_percentage": 51.228055776312885,
+    "full_proved_bytes": 1796230,
+    "indexed_bytes": 1535437,
+    "outside_index_bytes": 260793,
+    "unique_bodies": 18368,
+    "unique_indexed_bodies": 15725
   }
 }

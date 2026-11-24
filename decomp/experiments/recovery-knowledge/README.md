@@ -6,6 +6,8 @@
 
 ## Выбор партии
 
+В fast-rtl-123 инициализатор Classes подтверждает GlobalNameSpace по операнду +63, RemoveGlobalFixup подтверждает GlobalFixupList по +9, а IsDefaultOrdProp выбирает перегрузку GetOrdProp по +17. Семантика каждой привязки переносится после повторного сопоставления формы и полного побайтового replay тела-донора. [Проверка](../stock-classes-component-fixups-20261124/README.md).
+
 В носителе official-vcl-130 идентичность TFileFormat устанавливает самоадресующийся RTTI-дескриптор записи размером 16 байт с управляемыми строками по смещениям 4 и 8. Для косвенной ссылки на Forms.Application можно использовать принятую инициализацию приложения и единственную ячейку данных с релокацией на переменную. [Проверка](../stock-vcl-stream-window-graphics-20261124/README.md).
 
 Для Classes.TClassFinder.Create полную форму сначала показал VCLProbe130 с готовым Classes DCU. Тот же код в fast-rtl-123 имеет строки MAP для Classes.pas. Для RegGroups адрес в новом носителе можно получить по имени и проверить по типизированной записи инициализации. [Доказательство](../stock-classes-classfinder-constructor-20261124/README.md).
