@@ -26,6 +26,7 @@ CMPFIX = os.environ.get('CMPFIX', '1') == '1'
 # target, a parameter) is an object, every use of it is (one declaration, one view)
 PATHOBJ = os.environ.get('PATHOBJ', '1') == '1'
 CLSMETH = os.environ.get('CLSMETH', '1') == '1'
+MPTR = os.environ.get('MPTR', '1') == '1'
 STOREBOOL = os.environ.get('STOREBOOL', '1') == '1'
 USIGBYTE = os.environ.get('USIGBYTE', '1') == '1'
 # a local holding a constructed object whose fields are used takes the object path's view (the
@@ -647,6 +648,17 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             t = H(c['target'])
             plain[f'{kw} dep_{t}{sig}{rt};'] = 1
             return f'dep_{t}{call_args}'
+        if c['kind'] == 'mcall':
+            # a method pointer field (procedure of object): code at the field, data at +4
+            off_ = c['target']; cl_ = cls_of(obj)
+            tn_ = f'TMP{k}_{off_:X}'
+            plain[f'type {tn_} = {kw}{sig}{rt} of object;'] = 1
+            old_ = cl_['fields'].get(off_)
+            if old_ and old_[1] != tn_:
+                raise Fail('method pointer field')
+            cl_['fields'][off_] = (f'F{off_:X}', tn_)
+            b_ = expr(obj)
+            return (f'F{off_:X}' if b_ == 'Self' else f'{b_}.F{off_:X}') + call_args
         if c['kind'] == 'free':
             cls_of(obj)
             return f'{expr(obj)}.Free'
@@ -742,6 +754,12 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
     def ctext(c, ex):
         if c[0] in ('or', 'and'):
             return f' {c[0]} '.join(f'({ctext(x, ex)})' for x in c[1])
+        if c[0] == 'cmp' and MPTR and c[1].k == 'field' and c[1].a[2] == 2 and c[3].k == 'imm' and c[3].a[0] == 0 and c[2] in ('=', '<>'):
+            fb_, fo_ = c[1].a[0], c[1].a[1] - 2
+            if any(cc.get('kind') == 'mcall' and cc['target'] == fo_ and ukey(cc['obj']) == ukey(fb_) for cc in calls):
+                # Assigned(FOnX): Delphi tests the high word of the code pointer
+                nm_ = f'F{fo_:X}' if fb_.k == 'self' else f'{ex(fb_)}.F{fo_:X}'
+                return f'Assigned({nm_})' if c[2] == '<>' else f'not Assigned({nm_})'
         if c[0] == 'cmp' and CMPFIX:
             _, l, op, r, uns = c
             tl, tr = rtype(l), rtype(r)
@@ -1085,7 +1103,9 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                 raise Fail('field overlap')
             if off > pos:
                 parts.append(f'Pad{pi}: array[0..{off - pos - 1}] of Byte;'); pi += 1
-            parts.append(f'{nm}: {t};'); pos = off + {'Byte': 1, 'Word': 2, 'Boolean': 1, 'Double': 8}.get(t, 4)
+            parts.append(f'{nm}: {t};')
+            mr_ = re.fullmatch(r'TR([0-9]+)', t)
+            pos = off + (8 if t.startswith('TMP') else int(mr_[1]) if mr_ else {'Byte': 1, 'Word': 2, 'Boolean': 1, 'Double': 8}.get(t, 4))
         meths = []
         for i_ in range(c['slots']):
             found = [d for d, sl in c['meths'].values() if sl == i_]

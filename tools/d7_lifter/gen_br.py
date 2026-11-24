@@ -944,6 +944,21 @@ class Lifter(fpu.FPU):
                 regs['eax'] = E('ret', ci); self.calls[ci]['ret_e'] = regs['eax']; loaded = set(); pushes = []
                 continue
             if mn == 'call':
+                mp = re.fullmatch(r'dword ptr \[(e[a-z]{2})(?: \+ (0x[0-9a-f]+|\d+))?\]', ops) if MPTR else None
+                if mp and regs.get(mp[1]) is not None and regs.get('eax') is not None and 'eax' in loaded:
+                    base = regs[mp[1]]; off = N(mp[2]) if mp[2] else 0
+                    ea = regs['eax']
+                    if ea.k == 'field' and ea.a[0] is base and ea.a[1] == off + 4 and not pushes:
+                        # a method pointer (procedure of object) field: data at +4 in eax, code at +0
+                        base.used_as_obj = True
+                        args = [regs[r] for r in ('edx', 'ecx') if r in loaded and regs.get(r) is not None]
+                        for a in [base] + args:
+                            self.consume(a)
+                        self.calls.append(dict(kind='mcall', target=off, obj=base, args=args))
+                        ci = len(self.calls) - 1; self.pending.append(ci); out.append(('call', ci))
+                        regs = {k2: v for k2, v in regs.items() if k2 not in ('eax', 'ecx', 'edx')}
+                        regs['eax'] = E('ret', ci); self.calls[ci]['ret_e'] = regs['eax']; loaded = set(); pushes = []
+                        continue
                 if not re.fullmatch(r'0x[0-9a-f]+', ops):
                     raise Fail('indirect call')
                 t = N(ops)
@@ -1073,6 +1088,7 @@ VARSTR = os.environ.get('VARSTR', '1') == '1'
 BRMERGE = os.environ.get('BRMERGE', '1') == '1'
 ESPADDR = os.environ.get('ESPADDR', '1') == '1'
 MEMLOOP = os.environ.get('MEMLOOP', '1') == '1'
+MPTR = os.environ.get('MPTR', '1') == '1'
 ZEROSINGLE = os.environ.get('ZEROSINGLE', '0') == '1'  # variant: an immediate 0 store is not always a Single
 
 
