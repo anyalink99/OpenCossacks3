@@ -1,0 +1,85 @@
+unit GB005B5DB8;
+interface
+type TD005B3384 = class(TObject) constructor dep_005B3384; end; TD005B3384C = class of TD005B3384;
+type
+TV005B5DB8 = class;
+TW005B5DB8_1 = class;
+TV005B5DB8 = class(TObject)
+  Pad0: array[0..3] of Byte;
+  F8: TW005B5DB8_1;
+  Pad1: array[0..111] of Byte;
+  F7C: TD005B3384;
+  Pad2: array[0..71] of Byte;
+  FC8: Boolean;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure V2; virtual;
+  procedure V3; virtual;
+  procedure V4; virtual;
+  procedure V5; virtual;
+  procedure V6; virtual;
+  procedure V7; virtual;
+  procedure V8; virtual;
+  procedure V9; virtual;
+  procedure V10; virtual;
+  procedure dep_005B5CA8(P0: Integer);
+  procedure dep_005B7278(P0: Integer);
+  procedure dep_005BA0AC(P0: Boolean);
+  procedure sub_005B5DB8(A: Integer; B: Integer);
+end;
+TW005B5DB8_1 = class(TObject)
+  procedure dep_005AD12C(P0: Integer);
+  procedure dep_005AD258;
+end;
+var dep_005B3210: TD005B3384C;
+procedure dep_008CE250(P0: Boolean; P1: Integer);
+implementation
+constructor TD005B3384.dep_005B3384;
+begin end;
+procedure TV005B5DB8.V0;
+begin end;
+procedure TV005B5DB8.V1;
+begin end;
+procedure TV005B5DB8.V2;
+begin end;
+procedure TV005B5DB8.V3;
+begin end;
+procedure TV005B5DB8.V4;
+begin end;
+procedure TV005B5DB8.V5;
+begin end;
+procedure TV005B5DB8.V6;
+begin end;
+procedure TV005B5DB8.V7;
+begin end;
+procedure TV005B5DB8.V8;
+begin end;
+procedure TV005B5DB8.V9;
+begin end;
+procedure TV005B5DB8.V10;
+begin end;
+procedure TV005B5DB8.dep_005B5CA8(P0: Integer);
+begin end;
+procedure TV005B5DB8.dep_005B7278(P0: Integer);
+begin end;
+procedure TV005B5DB8.dep_005BA0AC(P0: Boolean);
+begin end;
+procedure TW005B5DB8_1.dep_005AD12C(P0: Integer);
+begin end;
+procedure TW005B5DB8_1.dep_005AD258;
+begin end;
+procedure dep_008CE250(P0: Boolean; P1: Integer);
+begin end;
+procedure TV005B5DB8.sub_005B5DB8(A: Integer; B: Integer);
+begin
+  dep_005B5CA8(0);
+  dep_005B7278(B);
+  dep_008CE250((F7C = nil), 0);
+  F7C := dep_005B3210.dep_005B3384;
+  F8.dep_005AD12C(A);
+  V10;
+  F8.dep_005AD258;
+  if not FC8 then Exit;
+  dep_005BA0AC(FC8);
+end;
+end.
