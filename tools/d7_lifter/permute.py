@@ -130,7 +130,72 @@ def with_variants(g, cap):
             out.append(dict(g, unit=u, text=t, symbol=g['symbol'].replace(g['unit'], u)))
             if len(out) >= cap:
                 return out
+    # (a) a run spanning structured statements, balanced in begin/end, from a line reading V to the
+    # last line reading V before the enclosing block ends
+    depth_of = lambda l: len(re.findall(r'(?<![A-Za-z_0-9])begin(?![A-Za-z_0-9])', l)) - len(re.findall(r'(?<![A-Za-z_0-9])end(?![A-Za-z_0-9])', l))
+    for i in range(start + 2, len(lines)):
+        for v in set(WITH_VAR.findall(lines[i])):
+            mt = re.search(r'(?<![A-Za-z_0-9])' + v + r': (T[WVD][0-9A-F]{8}(?:_[0-9]+)?)', NL.join(lines))
+            if not mt or lines[i].lstrip().startswith(('end', 'begin')):
+                continue
+            d, best = 0, None
+            for j in range(i, len(lines) - 2):
+                d += depth_of(lines[j])
+                if d < 0:
+                    break
+                if d == 0 and v + '.' in lines[j] and j > i:
+                    best = j
+            if best is None:
+                continue
+            run = lines[i:best + 1]
+            if sum(len(re.findall(r'(?<![A-Za-z_0-9.])' + v + r'\.', l)) for l in run) < 2 or any(' := ' + v + ';' in l or '(' + v + ')' in l for l in run):
+                continue
+            body = [SELF_FIELD.sub(lambda m: 'Self.' + m[1], l) for l in run]
+            body = [re.sub(r'(?<![A-Za-z_0-9.])' + v + r'\.', '', l) for l in body]
+            new = lines[:i] + [f'with {mt[1]}({v}) do begin'] + body + ['end;'] + lines[best + 1:]
+            u = f"{g['unit']}X{len(out)}"
+            t = NL.join(new).replace(g['unit'], u)
+            out.append(dict(g, unit=u, text=t, symbol=g['symbol'].replace(g['unit'], u)))
+            if len(out) >= 2 * cap:
+                return out
+    # (b) a local assigned once from a pure expression whose members are read: with <expression> do
+    m = VAR.search(g['text'])
+    if m:
+        for nm, ex in [c for c in _pure_locals(g)]:
+            uses = [k for k, l in enumerate(lines) if re.search(r'(?<![A-Za-z_0-9.])' + re.escape(nm) + r'\.', l)]
+            at = [k for k, l in enumerate(lines) if re.fullmatch(r'[ \t]*' + re.escape(nm) + r' := .*;[ \t]*', l)]
+            if len(at) != 1 or len(uses) < 2 or any(re.search(r'(?<![A-Za-z_0-9.])' + re.escape(nm) + r'(?![A-Za-z_0-9.])', lines[k]) for k in range(at[0] + 1, len(lines)) if k not in uses):
+                continue
+            lo, hi = at[0], max(uses)
+            if any(depth_of(lines[k]) for k in range(lo, hi + 1)) or not all(k in uses for k in range(lo + 1, hi + 1)):
+                continue
+            body = [SELF_FIELD.sub(lambda mm: 'Self.' + mm[1], l) for l in lines[lo + 1:hi + 1]]
+            body = [re.sub(r'(?<![A-Za-z_0-9.])' + re.escape(nm) + r'\.', '', l) for l in body]
+            new = lines[:lo] + [f'with {ex} do begin'] + body + ['end;'] + lines[hi + 1:]
+            t = NL.join(new)
+            t = re.sub(r'(?m)^var (.*)$', lambda mm: 'var ' + ' '.join(d + ';' for d in [d.strip() for d in mm[1].split(';') if d.strip()] if not d.startswith(nm + ':')) if mm[1] else mm[0], t, count=1).replace('\nvar \n', '\n')
+            u = f"{g['unit']}Y{len(out)}"
+            out.append(dict(g, unit=u, text=t.replace(g['unit'], u), symbol=g['symbol'].replace(g['unit'], u)))
     return out
+
+
+def _pure_locals(g):
+    """(name, expression) of locals assigned exactly once from a pure expression (inline mode's test)."""
+    m = VAR.search(g['text'])
+    if not m:
+        return []
+    body = g['text'][m.end():]
+    res = []
+    for d in [d.strip() for d in m[1].split(';') if d.strip()]:
+        nm = d.split(':')[0].strip()
+        assigns = re.findall(r'(?m)^[ \t]*' + re.escape(nm) + r' := (.*);[ \t]*$', body)
+        if len(assigns) != 1:
+            continue
+        ex = assigns[0].strip()
+        toks = re.findall(r'[A-Za-z_][A-Za-z_0-9.]*|\S', ex)
+        if toks and all(PURE_TOKEN.fullmatch(t) for t in toks) and not any(t.startswith('dep_') or '.dep_' in t for t in toks):
+            res.append((nm, ex))
+    return res
 
 
 def main():
