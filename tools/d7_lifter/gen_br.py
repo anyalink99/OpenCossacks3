@@ -316,6 +316,9 @@ class Lifter(fpu.FPU):
                     if v_.k == 'imm':
                         v_.boolres = True
                 rtype = 'Boolean'  # results computed by setCC are a Boolean function
+            elif (BYTERES2 and res and any(_bytefield(v_) for v_ in res)
+                  and all(_bytefield(v_) or (v_.k == 'imm' and 0 <= v_.a[0] < 256) for v_ in res)):
+                rtype = 'Byte'  # byte fields (and small constants) returned on every path
         if R == 10:
             return body, self.calls, self.pending, saved, dict(frame=True, nstack=0, stdcall=False, plain=True, result=False)
         if self.__dict__.get('fst'):
@@ -1253,6 +1256,7 @@ TEMPS = __import__('os').environ.get('TEMPS', '0') == '1'
 LOOPBRK = __import__('os').environ.get('LOOPBRK', '1') == '1'
 BOOLRES = __import__('os').environ.get('BOOLRES', '1') == '1'
 KEEPPUSH = __import__('os').environ.get('KEEPPUSH', '1') == '1'
+BYTERES2 = __import__('os').environ.get('BYTERES2', '1') == '1'
 BYTERES = __import__('os').environ.get('BYTERES', '1') == '1'
 
 
