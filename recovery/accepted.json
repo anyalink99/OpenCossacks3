@@ -596,6 +596,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json": "decomp/experiments/state-machine-services-20261116/verify.py",
     "decomp/experiments/static-list-notifications-20261118/proof.json": "decomp/experiments/static-list-notifications-20261118/verify.py",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json": "decomp/experiments/stock-d7-constructor-finally-20261124/verify.py",
+    "decomp/experiments/stock-d7-paired-abi-20261124/proof.json": "decomp/experiments/stock-d7-paired-abi-20261124/verify.py",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json": "decomp/experiments/stock-vcl-hide-rectangle-20261124/verify.py",
     "decomp/experiments/synedit-78/edit-demo.json": "decomp/experiments/synedit-78/edit_demo.py",
     "decomp/experiments/synedit-78/proof.json": "decomp/experiments/synedit-78/verify.py",
@@ -1497,6 +1498,7 @@
     "decomp/experiments/state-machine-services-20261116/proof.json",
     "decomp/experiments/static-list-notifications-20261118/proof.json",
     "decomp/experiments/stock-d7-constructor-finally-20261124/proof.json",
+    "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
     "decomp/experiments/stock-vcl-hide-rectangle-20261124/proof.json",
     "decomp/experiments/synedit-78/edit-demo.json",
     "decomp/experiments/synedit-78/proof.json",
@@ -15981,6 +15983,79 @@
     {
       "indexed_ranges": [
         [
+          4364340,
+          4364526
+        ],
+        [
+          4364549,
+          4364570
+        ],
+        [
+          4364605,
+          4364610
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1058"
+      ],
+      "ranges": [
+        [
+          4364340,
+          4364610
+        ]
+      ],
+      "va": 4364340
+    },
+    {
+      "indexed_ranges": [
+        [
+          4364612,
+          4364732
+        ],
+        [
+          4364767,
+          4364772
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1058"
+      ],
+      "ranges": [
+        [
+          4364612,
+          4364772
+        ]
+      ],
+      "va": 4364612
+    },
+    {
+      "indexed_ranges": [
+        [
+          4364772,
+          4364895
+        ],
+        [
+          4364930,
+          4364935
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1058"
+      ],
+      "ranges": [
+        [
+          4364772,
+          4364935
+        ]
+      ],
+      "va": 4364772
+    },
+    {
+      "indexed_ranges": [
+        [
           4365508,
           4365599
         ],
@@ -20946,6 +21021,25 @@
         ]
       ],
       "va": 4401244
+    },
+    {
+      "indexed_ranges": [
+        [
+          4401316,
+          4401335
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-d7-paired-abi-20261124/proof.json",
+        "recovered/project.json:set1059"
+      ],
+      "ranges": [
+        [
+          4401316,
+          4401335
+        ]
+      ],
+      "va": 4401316
     },
     {
       "indexed_ranges": [
@@ -337814,11 +337908,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 50.97432386534626,
-    "full_proved_bytes": 1787085,
-    "indexed_bytes": 1527832,
-    "outside_index_bytes": 259253,
-    "unique_bodies": 18333,
-    "unique_indexed_bodies": 15691
+    "byte_percentage": 50.99047195803631,
+    "full_proved_bytes": 1787697,
+    "indexed_bytes": 1528316,
+    "outside_index_bytes": 259381,
+    "unique_bodies": 18337,
+    "unique_indexed_bodies": 15695
   }
 }
