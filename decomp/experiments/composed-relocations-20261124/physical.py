@@ -37,3 +37,18 @@ def owners(read, manifest, blob):
                    source=model.REC+model.ASM,evidence=operand_base+"proof.json",route="mixed build",
                    symbol=f"Pascal {function:#x} + {delta} relocation")
     model.require(len(selection)*2==proof["operands_bytes"], "Different operand contribution")
+
+    headers = model.module(model.HEADERS, "headers.py")
+    named_fields = headers.declared_offsets(model.ROOT)
+    header_base = model.EXPERIMENTS + model.HEADERS + "/"
+    header_selection = json.loads(read(header_base+"selection.json"))
+    previous_end = chunk["file_offset"]
+    for off, table, name in header_selection:
+        model.require(previous_end <= off < chunk["file_offset"] + chunk["size"] - 1, "Overlapping header entries")
+        word = 0x3000 | ((table + named_fields[name]) & 4095)
+        model.require(blob[off:off+2] == word.to_bytes(2,"little"), "Different header HIGHLOW")
+        previous_end = off + 2
+        yield dict(kind="source_owned_data", file_offset=off, size=2, va=chunk["va"]+off-chunk["file_offset"],
+                   source=model.REC+model.ASM, evidence=header_base+"proof.json", route="mixed build",
+                   symbol=f"{table:#x}.{name} relocation")
+    model.require(len(header_selection)*2 == proof["header_bytes"], "Different header contribution")

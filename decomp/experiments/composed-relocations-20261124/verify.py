@@ -5,7 +5,7 @@ import json
 import subprocess
 import sys
 import tempfile
-from composition import ASM, EXPERIMENTS, FIRST, HERE, OPERANDS, REC, ROOT, digest, module, old_row, render, require
+from composition import ASM, EXPERIMENTS, FIRST, HEADERS, HERE, OPERANDS, REC, ROOT, digest, module, old_row, render, require
 
 sys.path.insert(0, str(ROOT / "tools"))
 from project_manifest import encode, pack
@@ -44,13 +44,17 @@ def execute(write=False):
     verified = operands.derive(manifest, ledger, native)
     pure = list(operands.entries(ROOT))
     require([(a,c) for a,_,c in pure] == [(a, 0x3000|((v+o)&4095)) for a,v,o in verified], "Field proof differs from emitter")
-    asm = render(first_asm, first, pure)
+    headers = module(HEADERS,"headers.py")
+    header_rows = headers.generate(ROOT, manifest, native)
+    require(header_rows == json.loads(read(EXPERIMENTS+HEADERS+"/selection.json")), "Changed VMT header field ownership")
+    header_entries = list(headers.entries(ROOT))
+    asm = render(first_asm, first, pure + header_entries)
     row = dict(first, source=ASM, source_sha256=digest(asm))
     selected = json.loads(read(EXPERIMENTS+FIRST+"/placement.json"))
-    spans = sorted([(o,o+n*2) for o,_,_,n in selected] + [(o,o+2) for o,_,_ in verified])
+    spans = sorted([(o,o+n*2) for o,_,_,n in selected] + [(o,o+2) for o,_,_ in verified] + [(o,o+2) for o,_,_ in header_entries])
     require(all(left[1]<=right[0] for left,right in zip(spans,spans[1:])), "Overlapping relocation owners")
     size = sum(b-a for a,b in spans)
-    require(size == 41576+66780, "Unexpected number of owned words")
+    require(size == 41576+66780+25672, "Unexpected number of owned words")
     for f in manifest["chunks"]:
         if f["source"] in (ASM,first["source"]):
             continue
@@ -62,11 +66,12 @@ def execute(write=False):
     mixed_challenge(manifest, row, asm, native, spans)
     files = [EXPERIMENTS+FIRST+"/"+x for x in ("placement.json","proof.json","physical.py","verify.py")]
     files += [EXPERIMENTS+OPERANDS+"/"+x for x in ("operands.py","proof.json","selection.json","recovery-targets.json")]
-    files += [REC+first["source"]]
-    report = dict(native_sha256=digest(native), previous=first, chunk=row, physical_bytes=size, operands_bytes=2*len(verified),
+    files += [EXPERIMENTS+HEADERS+"/"+x for x in ("headers.py","proof.json","selection.json","recovery-targets.json")]
+    files += [headers.SYS, REC+first["source"]]
+    report = dict(native_sha256=digest(native), previous=first, chunk=row, physical_bytes=size, operands_bytes=2*len(verified), header_bytes=2*len(header_entries),
                   inputs={path:digest(read(path)) for path in files})
     if write:
-        original = [i for i,r in enumerate(manifest["chunks"]) if r in (first,row)]
+        original = [i for i,r in enumerate(manifest["chunks"]) if r["source"] in (first["source"], ASM)]
         require(len(original)==1, "Unexpected installed predecessor")
         (ROOT/REC/ASM).write_bytes(asm)
         (HERE/"proof.json").write_bytes(encode(report))
@@ -77,7 +82,7 @@ def execute(write=False):
     else:
         require(row in manifest["chunks"] and read(REC+ASM)==asm and json.loads((HERE/"proof.json").read_bytes())==report,
                 "Installed producer or proof differs")
-    print(json.dumps({"passed":True,"physical_bytes":size,"vmt_bytes":41576,"operand_bytes":2*len(verified)}))
+    print(json.dumps({"passed":True,"physical_bytes":size,"vmt_bytes":41576,"operand_bytes":2*len(verified),"header_bytes":2*len(header_entries)}))
 
 
 if __name__ == "__main__":

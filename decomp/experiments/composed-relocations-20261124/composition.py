@@ -8,6 +8,7 @@ import re
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 FIRST = "vmt-relocation-records-20261124"
+HEADERS = "vmt-header-relocations-20261124"
 OPERANDS = "pascal-operand-relocations-20261124"
 EXPERIMENTS = "decomp/experiments/"
 REC = "decomp/recovered/"

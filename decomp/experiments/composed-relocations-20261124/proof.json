@@ -9,23 +9,29 @@
     "reassembled_instructions": 0,
     "size": 248320,
     "source": "asm/composed_relocation_records.asm",
-    "source_sha256": "63ba8204b2281d3f9284b9a054a5edc0966feea740397031f6fcf9076d93a04b",
+    "source_sha256": "e2fc1c9efbb57aa55230fb67953f5a919f02b046cc39b6e55148d05e5e35d6d4",
     "va": 9498624
   },
+  "header_bytes": 25672,
   "inputs": {
     "decomp/experiments/pascal-operand-relocations-20261124/operands.py": "7fa263f8aac3267a19b5f39497262bf59aab6bb9344d685fa83141f8e1371aa8",
     "decomp/experiments/pascal-operand-relocations-20261124/proof.json": "9e9201cae10fbd3ae25eaaf5e1378f77ef73595b88e5749ec5caa0ba1d266fb4",
     "decomp/experiments/pascal-operand-relocations-20261124/recovery-targets.json": "17201b6bebfdc3ee4c8d568892674d4ddefbd31daec4cc1ff77be90d1166e124",
     "decomp/experiments/pascal-operand-relocations-20261124/selection.json": "92f7a3a1c0fcf2caf2a912b65776ebb92c753c7d08ad35a95c817e72507a1772",
+    "decomp/experiments/vmt-header-relocations-20261124/headers.py": "98bf9ad7f5ccfd72033cecc4b91360510d2707d5022ff2c396cb2e4a6d800e79",
+    "decomp/experiments/vmt-header-relocations-20261124/proof.json": "9949619b8d24176c9804b388f9a56fc4d5d5b1d7a40b97f9c3a1aaa2bdd461e6",
+    "decomp/experiments/vmt-header-relocations-20261124/recovery-targets.json": "6108978b27ba33918932fabcd345f0238449d43be4214dd066e6b775434a1ea2",
+    "decomp/experiments/vmt-header-relocations-20261124/selection.json": "13934a1fee5fb7bc49df00222046572fde853d79d1291acf23c001d134e1af65",
     "decomp/experiments/vmt-relocation-records-20261124/physical.py": "e26aa4d39f339f798399d8b1bfa5812a95c52678ad974b5dc78c67c6f5618fa3",
     "decomp/experiments/vmt-relocation-records-20261124/placement.json": "1bc6ff30141014b44e768561530f152e072df79aee3b77a1b25da762a8427ee5",
     "decomp/experiments/vmt-relocation-records-20261124/proof.json": "8aff1a68a64cfeb8c32d9e2e64ba12097e5b813d9e24710c9ef8aeb4d9e7a478",
     "decomp/experiments/vmt-relocation-records-20261124/verify.py": "869250bf795a8f763c1f6b7f95dd4271f4d68db277c483ab192d4cb823607f80",
-    "decomp/recovered/asm/vmt_relocation_records.asm": "a096e6fbe38a8e91a3a35ad770688d9281e0b7b7011c8a02ae5557e3838a0e56"
+    "decomp/recovered/asm/vmt_relocation_records.asm": "a096e6fbe38a8e91a3a35ad770688d9281e0b7b7011c8a02ae5557e3838a0e56",
+    "decomp/reference/delphi7/Source/Rtl/Sys/System.pas": "8a15c4b3445eb537ca40366a2b5c5b1375762556ce2464a61917549476c758a5"
   },
   "native_sha256": "1a88936e831966dfb926b4d954d7ab0dcf42522351685850554803a4213f5040",
   "operands_bytes": 66780,
-  "physical_bytes": 108356,
+  "physical_bytes": 134028,
   "previous": {
     "baseline_sha256": "0e0563e78356ee22af96890f9c13f2df8113d7ff0ae98443dbc66d658c8edbcf",
     "fallbacks": [],

@@ -10,7 +10,7 @@ ROOT = HERE.parents[2]
 VMT = "vmt-relocation-records-20261124"
 OPERANDS = "pascal-operand-relocations-20261124"
 COMBINED = "composed-relocations-20261124"
-EXPORTS = ("steamwrap-export-storage-20261124",)
+EXPORTS = ("steamwrap-export-storage-20261124","opengl-loader-export-storage-20261124")
 BASELINE = "54db5303ba1eea8741ab8393cb7b8e1f30484998e628ffc6cdcf81dc39e91197"
 
 def read(name):
