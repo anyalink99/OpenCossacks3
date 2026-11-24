@@ -59,6 +59,7 @@ EMPTYTHEN = __import__('os').environ.get('EMPTYTHEN', '1') == '1'
 OBJPLUS = __import__('os').environ.get('OBJPLUS', '1') == '1'
 OBJRES = __import__('os').environ.get('OBJRES', '1') == '1'
 ADDRSIZE = __import__('os').environ.get('ADDRSIZE', '1') == '1'
+NOPAD = __import__('os').environ.get('NOPAD', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -1200,7 +1201,7 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
             while len(ps) < frame.get('minregs', 0):  # register parameters the routine declares but does not read
                 ps.append(f"{'ABC'[len(ps)]}: Integer")
         else:
-            while len(ps) < 2:
+            while len(ps) < 2 and (n > 0 or not NOPAD):  # register parameters before stack parameters
                 ps.append(f"{'AB'[len(ps)]}: Integer")
         for j_ in range(n):
             e = sparams.get(j_)
