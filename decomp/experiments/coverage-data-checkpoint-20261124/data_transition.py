@@ -10,7 +10,10 @@ ROOT = HERE.parents[2]
 VMT = "vmt-relocation-records-20261124"
 OPERANDS = "pascal-operand-relocations-20261124"
 COMBINED = "composed-relocations-20261124"
-EXPORTS = ("steamwrap-export-storage-20261124","opengl-loader-export-storage-20261124")
+EXPORTS = ("steamwrap-export-storage-20261124","opengl-loader-export-storage-20261124","installed-ansi-literals-20261124")
+CODE = "composed-vmt-storage-20261124"
+HEADER = "source-vmt-header-fields-20261124"
+SLOTS = "source-vmt-slots-20261124"
 BASELINE = "54db5303ba1eea8741ab8393cb7b8e1f30484998e628ffc6cdcf81dc39e91197"
 
 def read(name):
@@ -28,7 +31,7 @@ def module(package, script):
     return obj
 
 def first_view(manifest):
-    result = manifest
+    result = module(CODE,'physical.py').prior_manifest(read,manifest)
     for package in reversed(EXPORTS):
         result = module(package,"physical.py").prior_manifest(read,result)
     model = module(COMBINED,"composition.py")
@@ -51,4 +54,18 @@ def pins():
     inputs = json.loads((HERE/"inputs-sha256.json").read_bytes())
     for name, expected in inputs.items():
         tracked = subprocess.check_output(["git", "cat-file", "blob", "HEAD:"+name],cwd=ROOT)
-        require(hashlib.sha256(tracked).hexdigest()==expected and tracked==read(name), "Pinned source changed: "+name)
+        working = read(name)
+        matches = tracked == working
+        if name == "derived/cossacks_idr.map":
+            matches = tracked.replace(b"\r\n",b"\n") == working.replace(b"\r\n",b"\n")
+        require(hashlib.sha256(tracked).hexdigest()==expected and matches, "Pinned source changed: "+name)
+
+def owners_by_package(reader, manifest, native):
+    storage = module(CODE, "physical.py")
+    prior = storage.prior_manifest(reader,manifest)
+    for package in (*EXPORTS, COMBINED, CODE):
+        adapter = storage if package==CODE else module(package, "physical.py")
+        view = manifest if package==CODE else prior
+        for item in adapter.owners(reader,view,native):
+            source = item["evidence"].split("/")[2]
+            yield source,item

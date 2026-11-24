@@ -93,5 +93,25 @@ def main(install=False):
             require(row in manifest["chunks"] and read(REC+row["source"])==asm,"Missing or changed installed class producer")
     print(json.dumps({k:v for k,v in proof.items() if k!="chunks"}|{"chunks":len(generated)}))
 
+def emit_edited(description,destination):
+    manifest=json.loads(read(REC+"project.json"))
+    prior=prior_manifest(read,manifest)
+    fields,defs=source_model(ROOT,description)
+    generated=artifacts(prior,fields,defs)
+    destination.mkdir(parents=True,exist_ok=False)
+    for _,new,_,asm in generated:
+        (destination/Path(new["source"]).name).write_bytes(asm)
+    print("Generated",len(generated),"assembly inputs from",description)
+
+
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--compose",action="store_true");a=p.parse_args();main(a.compose)
+    p=argparse.ArgumentParser()
+    p.add_argument("--compose",action="store_true")
+    p.add_argument("--emit-edited-asm",type=Path)
+    p.add_argument("--class-description",type=Path)
+    a=p.parse_args()
+    if a.emit_edited_asm:
+        if not a.class_description or a.compose:p.error("Choose an edited class description and a new output directory")
+        emit_edited(a.class_description,a.emit_edited_asm)
+    elif a.class_description:p.error("Choose --emit-edited-asm for the edited input")
+    else:main(a.compose)

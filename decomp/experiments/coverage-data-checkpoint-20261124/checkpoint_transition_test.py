@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
-from data_transition import COMBINED, EXPORTS, HERE, OPERANDS, ROOT, VMT, base_view, first_view, module, pins, read, transition
+from data_transition import CODE, HEADER, SLOTS, COMBINED, EXPORTS, owners_by_package, HERE, OPERANDS, ROOT, VMT, base_view, first_view, module, pins, read, transition
 
 HISTORICAL = HERE.parent/"combined-publication-20261122"
 sys.path.insert(0,str(HISTORICAL))
@@ -43,24 +43,23 @@ class SourceData(unittest.TestCase):
         with patch.object(historical,"load",return_value=original):
             historical.CombinedDataTransition().test_combined_template_poison()
         replay_first(first_view(current))
-        for package, script in [(p,"verify.py") for p in EXPORTS]+[(OPERANDS,"operands.py"),(COMBINED,"verify.py")]:
+        for package in EXPORTS:
+            subprocess.run([sys.executable,str(HERE/"replay_storage.py"),package],cwd=ROOT,check=True)
+        for package, script in [(OPERANDS,"operands.py"),(COMBINED,"verify.py"),(HEADER,"verify.py"),(SLOTS,"verify.py"),(CODE,"verify.py")]:
             subprocess.run([sys.executable,str(HERE.parent/package/script)],cwd=ROOT,check=True)
         native = read("decomp/game/cossacks.exe")
         before,_ = historical.dependencies(original,native,2,False)
         after,_ = historical.dependencies(current,native,2,False)
         ownership = bytearray(len(native))
         totals = {}
-        for package in (*EXPORTS,COMBINED):
-            owners = module(package,"physical.py").owners(read,current,native)
-            total = 0
-            for owner in owners:
-                a = owner["file_offset"]
-                b = a+owner["size"]
-                self.assertTrue(0<=a<b<=len(native))
-                self.assertFalse(any(ownership[a:b]))
-                ownership[a:b] = bytes([1])*(b-a)
-                total += b-a
-            totals[package] = total
+        for package,owner in owners_by_package(read,current,native):
+            a = owner["file_offset"]
+            b = a+owner["size"]
+            self.assertTrue(0<=a<b<=len(native))
+            self.assertFalse(any(ownership[a:b]))
+            ownership[a:b] = bytes([1])*(b-a)
+            totals[package] = totals.get(package,0)+b-a
+        self.assertEqual(sum(totals.values()),317872)
         self.assertFalse(any(not a and b for a,b in zip(before,after)))
         self.assertEqual(bytes(ownership),bytes(a-b for a,b in zip(before,after)))
         print(json.dumps(totals))

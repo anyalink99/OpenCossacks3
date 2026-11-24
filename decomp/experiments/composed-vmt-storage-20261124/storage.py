@@ -34,10 +34,10 @@ def token(label):
     # IDR and Delphi MAP spellings are preserved; escape every punctuation byte, including underscores.
     return "".join(c if c.isascii() and c.isalnum() else "_"+format(ord(c),"02x")+"_" for c in label)
 
-def source_model(root):
+def source_model(root, class_description=None):
     header=module(HEADER,"verify.py")
     slot=module(SLOTS,"verify.py")
-    hrows=header.get(root/E/HEADER/"class-headers.json")
+    hrows=header.get(class_description or root/E/HEADER/"class-headers.json")
     classes=header.layout(root);abi=header.abi(root)
     native=header.symbols(root)
     vals=header.materialize(hrows,abi,classes,native)
