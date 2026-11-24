@@ -258,6 +258,14 @@ class Lifter(fpu.FPU):
         if R in (11, 12):
             # a plain procedure or function (no Self): eax, edx and ecx are its first three parameters
             regs = {'eax': E('param', 0), 'edx': E('param', 1), 'ecx': E('param', 2)}
+        if BYTEP:
+            # a register parameter parked in ebx (the only callee-saved register with a byte part)
+            # is a byte parameter (variant)
+            for _, mn_, op_ in self.ins[:8]:
+                mp_ = re.fullmatch(r'ebx, (edx|ecx)', op_) if mn_ == 'mov' else None
+                if mp_ and regs.get(mp_[1]) is not None and regs[mp_[1]].k == 'param':
+                    regs[mp_[1]].byteparam = True
+                    break
         if R == 10 and self.frame:
             raise Fail('plain procedure with frame')
         body, regs = self.block(i, k, regs, {'edx', 'ecx'} if R in (1, 3) else set())
@@ -1410,6 +1418,7 @@ def _cond_sub(c, x, y):
 
 RESFIRST = __import__('os').environ.get('RESFIRST', '1') == '1'
 RESEXIT = __import__('os').environ.get('RESEXIT', '1') == '1'
+BYTEP = __import__('os').environ.get('BYTEP', '0') == '1'
 
 
 def _only_stored(body, v, calls):

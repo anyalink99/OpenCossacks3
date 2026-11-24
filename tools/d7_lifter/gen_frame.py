@@ -94,6 +94,13 @@ class FrameLifter(gt.TryLifter):
         self.saved = saved
         regs = {} if CONV == 2 else ({'eax': E('param', 0), 'edx': E('param', 1), 'ecx': E('param', 2)} if CONV == 1
                                      else {'eax': E('self'), 'edx': E('param', 0), 'ecx': E('param', 1)})
+        if gb.BYTEP:
+            # a register parameter parked in ebx is a byte parameter (variant, as in gen_br)
+            for t_ in txt[i:min(body_end, i + 8)]:
+                mp_ = re.fullmatch(r'mov ebx, (edx|ecx)', t_)
+                if mp_ and regs.get(mp_[1]) is not None and regs[mp_[1]].k == 'param':
+                    regs[mp_[1]].byteparam = True
+                    break
         # parameters homed into slots, and register copies, before the body
         n = i
         while n < body_end:
