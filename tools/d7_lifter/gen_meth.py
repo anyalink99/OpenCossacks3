@@ -54,6 +54,7 @@ ASSIGNED = __import__('os').environ.get('ASSIGNED', '0') == '1'
 VARINT = __import__('os').environ.get('VARINT', '1') == '1'
 LSTRFIELD = __import__('os').environ.get('LSTRFIELD', '1') == '1'
 SINGLEWIN = __import__('os').environ.get('SINGLEWIN', '1') == '1'
+BOOLWIN = __import__('os').environ.get('BOOLWIN', '1') == '1'
 USIG = __import__('os').environ.get('USIG', '1') == '1'
 _DECL = re.compile(r'(function|procedure) (dep_[0-9A-F]{8})(\(.*?\))?(: [\w.]+)?;(.*)$')
 
@@ -464,7 +465,10 @@ def emit(x, lifted, variant, structured=None, frame=None, inherited=None):
                     t = ot
             old = c['fields'].get(off)
             if old and old[1] != t:
-                if SINGLEWIN and {old[1], t} == {'Single', 'Integer'} and not e.used_as_obj:
+                if BOOLWIN and {old[1], t} == {'Boolean', 'Byte'}:
+                    t = 'Boolean'  # a Boolean field also read or written as a byte
+                    boolkeys.add(e.key())
+                elif SINGLEWIN and {old[1], t} == {'Single', 'Integer'} and not e.used_as_obj:
                     t = 'Single'  # a Single field also written with dword moves (0, constants, copies)
                 elif LSTRFIELD and {old[1], t} == {'AnsiString', 'Integer'}:
                     t = 'AnsiString'  # a string field read elsewhere as a plain dword (Length, argument)
