@@ -1,5 +1,7 @@
 # История восстановления
 
+24 ноября 2026. Восстановлен Graphics.TBitmap.Assign с освобождением старого контекста рисования перед захватом BitmapImageLock. Прирост составил 247 уникальных байт. [Доказательство](../decomp/experiments/stock-graphics-bitmap-assign-context-20261124/README.md).
+
 24 ноября 2026. Восстановлен Controls.TWinControl.UpdateShowing с рекурсивным обновлением дочерних окон и откатом состояния при исключении. Прирост составил 250 уникальных байт. [Доказательство](../decomp/experiments/stock-controls-update-showing-20261124/README.md).
 
 24 ноября 2026. Восстановлен TCustomSynEdit.MouseDown с исходным поведением поля редактора. Проверены динамический индекс −43 и двенадцать вызовов уже принятых процедур SynEdit. Прирост составил 663 уникальных байт. [Доказательство](../decomp/experiments/synedit-gutter-mouse-state-20261124/README.md).

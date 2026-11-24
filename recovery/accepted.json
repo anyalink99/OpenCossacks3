@@ -611,6 +611,7 @@
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json": "decomp/experiments/stock-d7-writer-object-prop-20261124/verify.py",
     "decomp/experiments/stock-forms-application-window-class-20261124/proof.json": "decomp/experiments/stock-forms-application-window-class-20261124/verify.py",
     "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json": "decomp/experiments/stock-forms-controls-window-attributes-20261124/verify.py",
+    "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/proof.json": "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/verify.py",
     "decomp/experiments/stock-menus-clear-20261124/proof.json": "decomp/experiments/stock-menus-clear-20261124/verify.py",
     "decomp/experiments/stock-menus-error-20261124/proof.json": "decomp/experiments/stock-menus-error-20261124/verify.py",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json": "decomp/experiments/stock-rtl-variant-bindings-20261124/verify.py",
@@ -1538,6 +1539,7 @@
     "decomp/experiments/stock-d7-writer-object-prop-20261124/proof.json",
     "decomp/experiments/stock-forms-application-window-class-20261124/proof.json",
     "decomp/experiments/stock-forms-controls-window-attributes-20261124/proof.json",
+    "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/proof.json",
     "decomp/experiments/stock-menus-clear-20261124/proof.json",
     "decomp/experiments/stock-menus-error-20261124/proof.json",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
@@ -24670,6 +24672,29 @@
         ]
       ],
       "va": 4419736
+    },
+    {
+      "indexed_ranges": [
+        [
+          4419796,
+          4419988
+        ],
+        [
+          4420027,
+          4420043
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-graphics-bitmap-assign-context-20261124/proof.json",
+        "recovered/project.json:set1093"
+      ],
+      "ranges": [
+        [
+          4419796,
+          4420043
+        ]
+      ],
+      "va": 4419796
     },
     {
       "indexed_ranges": [
@@ -339027,11 +339052,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.404650517239425,
-    "full_proved_bytes": 1802069,
-    "indexed_bytes": 1540730,
-    "outside_index_bytes": 261339,
-    "unique_bodies": 18387,
-    "unique_indexed_bodies": 15744
+    "byte_percentage": 51.4115901934368,
+    "full_proved_bytes": 1802316,
+    "indexed_bytes": 1540938,
+    "outside_index_bytes": 261378,
+    "unique_bodies": 18388,
+    "unique_indexed_bodies": 15745
   }
 }
