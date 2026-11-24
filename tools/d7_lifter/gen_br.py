@@ -176,6 +176,9 @@ class Lifter(fpu.FPU):
             ma = re.fullmatch(r'esp, (-?)(0x[0-9a-f]+|\d+)', ins[i][2]) if i < len(ins) and ins[i][1] == 'add' else None
             if ma and ma[1]:
                 nloc += N(ma[2]) // 4; i += 1
+            elif ma and N(ma[2]) >= 0x80000000:
+                # a 32-bit negative immediate is printed unsigned (frames over 127 bytes)
+                nloc += (0x100000000 - N(ma[2])) // 4; i += 1
             if nloc:
                 self.espslots = {}; self.esp_size = 4 * nloc
         # epilogue: pops + ret at the end; every ret must be preceded by the same pops (multiple exits)
@@ -266,8 +269,15 @@ class Lifter(fpu.FPU):
 
     def espslot(self, off, width=4, check=True):
         """A frameless stack local at [esp + off] (only while no argument push is pending)."""
-        if check and (getattr(self, '_pushes', None) or getattr(self, 'saves', None)):
+        if check and getattr(self, 'saves', None):
             raise Fail('esp slot under pushes')
+        if check and getattr(self, '_pushes', None):
+            # each pending argument push moved esp down by 4: [esp + off] is slot off - 4 * pushes
+            if not ESPPUSH:
+                raise Fail('esp slot under pushes')
+            off -= 4 * len(self._pushes)
+            if off < 0:
+                raise Fail('esp slot under pushes')
         if off % 4 or off >= self.esp_size:
             raise Fail('esp slot offset')
         if off not in self.espslots:
@@ -1002,6 +1012,7 @@ BRLOC = os.environ.get('BRLOC', '1') == '1'
 # adjacent dword copies through one register: a record assignment (TR<size> fields); a search
 # variant, since an Assign copying fields one by one compiles to the same pairs
 RECCOPY = os.environ.get('RECCOPY', '0') == '1'
+ESPPUSH = os.environ.get('ESPPUSH', '1') == '1'
 THREAD = __import__('os').environ.get('THREAD', '1') == '1'
 ANDLOADS = __import__('os').environ.get('ANDLOADS', '1') == '1'
 # a copy between callee-saved registers is a second local in the source (S := TFoo(Source))
