@@ -42,6 +42,15 @@ def extent(pe, md, va, limit, blocked):
                 t = int(op, 16)
                 if va < t < va + limit and not blocked(t):
                     todo.append(t)
+                else:
+                    # the handler an SEH frame installs belongs to the routine: if it lies outside the
+                    # span or in another entry, the extent is not this routine's whole body
+                    try:
+                        sx = next(md.disasm(image_bytes(pe, nxt, 16), nxt, 1))
+                    except StopIteration:
+                        sx = None
+                    if sx is not None and sx.mnemonic == 'push' and 'fs:[' in sx.op_str:
+                        return None
             if m in ('ret', 'retn'):
                 break
             if m == 'jmp':
