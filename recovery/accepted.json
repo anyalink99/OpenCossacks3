@@ -610,6 +610,7 @@
     "decomp/experiments/stock-menus-clear-20261124/proof.json": "decomp/experiments/stock-menus-clear-20261124/verify.py",
     "decomp/experiments/stock-menus-error-20261124/proof.json": "decomp/experiments/stock-menus-error-20261124/verify.py",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json": "decomp/experiments/stock-rtl-variant-bindings-20261124/verify.py",
+    "decomp/experiments/stock-tnt-message-dispatch-20261124/proof.json": "decomp/experiments/stock-tnt-message-dispatch-20261124/verify.py",
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json": "decomp/experiments/stock-variant-name-lookup-20261124/verify.py",
     "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json": "decomp/experiments/stock-variants-byref-ole-copy-20261124/verify.py",
     "decomp/experiments/stock-variants-comparison-20261124/proof.json": "decomp/experiments/stock-variants-comparison-20261124/verify.py",
@@ -1531,6 +1532,7 @@
     "decomp/experiments/stock-menus-clear-20261124/proof.json",
     "decomp/experiments/stock-menus-error-20261124/proof.json",
     "decomp/experiments/stock-rtl-variant-bindings-20261124/proof.json",
+    "decomp/experiments/stock-tnt-message-dispatch-20261124/proof.json",
     "decomp/experiments/stock-variant-name-lookup-20261124/proof.json",
     "decomp/experiments/stock-variants-byref-ole-copy-20261124/proof.json",
     "decomp/experiments/stock-variants-comparison-20261124/proof.json",
@@ -334587,6 +334589,25 @@
       "va": 9308228
     },
     {
+      "indexed_ranges": [
+        [
+          9308240,
+          9308489
+        ]
+      ],
+      "proof_sources": [
+        "decomp/experiments/stock-tnt-message-dispatch-20261124/proof.json",
+        "recovered/project.json:set1087"
+      ],
+      "ranges": [
+        [
+          9308240,
+          9308489
+        ]
+      ],
+      "va": 9308240
+    },
+    {
       "indexed_ranges": [],
       "proof_sources": [
         "decomp/experiments/tnt-application-title-20261119/proof.json",
@@ -338855,11 +338876,11 @@
   "index_sha256": "dec02daa7e60854b1baa871e0207ad06e5346d1e2f2a37d67e6ed5697357edef",
   "schema": 1,
   "source": {
-    "byte_percentage": 51.34549645042235,
-    "full_proved_bytes": 1800248,
-    "indexed_bytes": 1538957,
+    "byte_percentage": 51.353804043562484,
+    "full_proved_bytes": 1800497,
+    "indexed_bytes": 1539206,
     "outside_index_bytes": 261291,
-    "unique_bodies": 18379,
-    "unique_indexed_bodies": 15736
+    "unique_bodies": 18380,
+    "unique_indexed_bodies": 15737
   }
 }
