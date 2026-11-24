@@ -30,15 +30,17 @@ cell and float binders in the exception path (round 48), typed constants in the 
 
 Source edits and runtime behavior of the recovered bodies are pending.
 
-## Second publication of the day (pending)
+## Second publication of the day
 
-Local `main` adds, on top of the published 43419b64:
+On top of `origin/main` 976b1c2e (the second agent's published batch, merged locally with the
+manifest taken from it and the template layers appended), this publishes template rounds 60–69:
+169 bodies, 15,859 bytes.
 
-- template rounds 60–61: 54 bodies, 4,015 bytes (plain routines, object results, addresses inside
-  objects, fields passed by address; round 60 adds the checked TRYCONT rule for code after a
-  try/finally that the index entry leaves out, see its README);
-- the second agent's RTL/VCL batch of 2026-11-24 (`work/niotid/rtl-vcl-scan-20261124`, 65 bodies,
-  16,436 bytes), merged with its manifest layers appended after the template rounds and the ledger
-  regenerated (`recovery.py ledger`, preflight passed).
+| Rounds | Bodies | Bytes | What |
+| --- | ---: | ---: | --- |
+| 60–63 | 67 | 7,819 | plain routines, object results, fields passed by address, padding parameters, nested try/finally; round 60 adds the checked TRYCONT rule |
+| 64–66 | 71 | 6,003 | set constants, `as`, framed constructors, Double and Int64 clears, byte results |
+| 67–69 | 31 | 2,037 | `Result := X; Exit`, stack-kept locals, byte parameters in `ebx` |
 
-The same route applies; refresh the coverage map and daily history before the first validate.
+`tools/d7_lifter/check_frozen.py` (run by `finalize.sh`) now refuses edited or CRLF pins of frozen
+rounds; the coverage map and daily history are refreshed before validation.

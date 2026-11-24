@@ -5,8 +5,8 @@
       "before": "54748a852e50379cad407e36ceba490bb1288dfb"
     },
     "decomp/experiments/native-index-audit-20261116/physical/inventory.py": {
-      "after": "1fd6974bce287db27fb76491e3d88e5f0dcd37fd",
-      "before": "afcae5664029c022974ef582497a1c59fa0ec76c"
+      "after": "feb82077afce73262dbd2647f1e74c143499351f",
+      "before": "feb82077afce73262dbd2647f1e74c143499351f"
     },
     "decomp/experiments/native-index-integration-20261122/catalog.py": {
       "after": "5bfe508117b1ef6e7e4c37519000961336c9e802",
@@ -57,12 +57,12 @@
       "before": "b120ab3db742e4ca9c1a464377825d5a1b425730"
     },
     "tools/checkpoint_prepare.py": {
-      "after": "6aa24b6870fc9dba834f96be05fd206d49494ca0",
-      "before": "b9d51f031568a7fae7ce5f9548e72666b554e5a4"
+      "after": "ef34311d7be10306811915661021338ab1bc2324",
+      "before": "ef34311d7be10306811915661021338ab1bc2324"
     },
     "tools/d7_lifter/README.md": {
-      "after": "936003a77665ac7f76bf47fb31e6a73889aff6fc",
-      "before": "7d959d81df3abee3e7b6ceeb3c68d4766199c8b7"
+      "after": "94b3f26c0883cb538a4eb2af2bf3d1e5936cf6f8",
+      "before": "936003a77665ac7f76bf47fb31e6a73889aff6fc"
     },
     "tools/d7_lifter/accepted.py": {
       "after": "7286ee286b469d74d3577bc3bea182f9941d420e",
@@ -73,7 +73,11 @@
       "before": null
     },
     "tools/d7_lifter/cells.py": {
-      "after": "036f417d697c2de1d2495e91249ff9b725c2cd35",
+      "after": "77c1653c9407142b466d7d99c195d36ad084edf0",
+      "before": "036f417d697c2de1d2495e91249ff9b725c2cd35"
+    },
+    "tools/d7_lifter/check_frozen.py": {
+      "after": "0c99d6fa26907fda88bd741c160ce36446fffe88",
       "before": null
     },
     "tools/d7_lifter/class_resolver.py": {
@@ -89,20 +93,20 @@
       "before": "bfc4330d5e7540cc9cd9655c1c787e880a8a2652"
     },
     "tools/d7_lifter/finalize.sh": {
-      "after": "7eb3606baf9c8259fbe902e68f17e541f9ef1075",
-      "before": "bf15a1fd0859ba2574e07064087104f472a03fe5"
+      "after": "4b3189dab9dab31f158a5246f022d3db5b9b679b",
+      "before": "7eb3606baf9c8259fbe902e68f17e541f9ef1075"
     },
     "tools/d7_lifter/fpu.py": {
       "after": "d913070b2a849ad83182bc3d6561b391e1f77fbd",
       "before": "90dea43a5060fef07f4863ae6d1654592f909710"
     },
     "tools/d7_lifter/gen_br.py": {
-      "after": "402ee03109965083d10702e50348c093b4f17321",
-      "before": "b89ff32594979be12453072440783923f7f6c7ea"
+      "after": "037b059dee82c653e1e85d521218f266db373f47",
+      "before": "402ee03109965083d10702e50348c093b4f17321"
     },
     "tools/d7_lifter/gen_ctor2.py": {
-      "after": "3190c951386e0ae22001364b0aa4224c28c1217e",
-      "before": "aef905f5048f40702e8fdc818d22e0cc04a8f793"
+      "after": "84972f8f8a779fe3f0e4df1f6aa44cc2241fb711",
+      "before": "3190c951386e0ae22001364b0aa4224c28c1217e"
     },
     "tools/d7_lifter/gen_dtor.py": {
       "after": "2750b7649393817752c9dd4664e3369ebfa41362",
@@ -113,19 +117,19 @@
       "before": null
     },
     "tools/d7_lifter/gen_frame.py": {
-      "after": "3855a717e37967a7d0ce3c6d7e99660dba07551c",
-      "before": "f34caa1e941863fc0075f0254786f5174c43c2bc"
+      "after": "46bf87400a9d708d726a80b04f9adbc877b1b071",
+      "before": "3855a717e37967a7d0ce3c6d7e99660dba07551c"
     },
     "tools/d7_lifter/gen_init.py": {
       "after": "c9a2311c5daf5acdcedaa9ce105b34b4b395cc89",
       "before": null
     },
     "tools/d7_lifter/gen_meth.py": {
-      "after": "41c4f55976872e387cf758e699d92f780c07bde3",
-      "before": "391dd61d82088e32877d581297acc8b713c6e30d"
+      "after": "225eb1dc8fc3e67b59e01176aa75c1f4ef7702e2",
+      "before": "41c4f55976872e387cf758e699d92f780c07bde3"
     },
     "tools/d7_lifter/gen_try.py": {
-      "after": "e717d57c4f7a5193d24fedbc0f09df75f0b834f0",
+      "after": "56f26ed323d1f265947e44f5d6725719974c2364",
       "before": "b635d53e6b3fb4d7d43122ee2c0e41bdb4edb903"
     },
     "tools/d7_lifter/image.py": {
@@ -165,8 +169,8 @@
       "before": "3b84ac02868c64bdf805471d50feddcc16634504"
     },
     "tools/recovery_preflight.py": {
-      "after": "733fa90ed587f56d9d28ab594b9c20630c546ec9",
-      "before": "6773234cb54130582e829f25613846f83c6a3074"
+      "after": "e2444c6fe694df1cdcb2c66fd9439be651496c43",
+      "before": "e2444c6fe694df1cdcb2c66fd9439be651496c43"
     },
     "tools/recovery_scan_candidates.py": {
       "after": "1f2c7909c6840e31be7894041975707a764747d5",
