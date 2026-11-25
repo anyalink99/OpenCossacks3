@@ -1,0 +1,101 @@
+unit GB0087579C;
+{$G+}
+interface
+uses GC0087579C;
+type
+TS = set of (e0, e1, e2, e3, e4, e5, e6, e7);
+TD004E99CC = class(TObject)
+  constructor dep_004E99CC(AOwner: TObject; const R: TRec; A, B: Integer);
+end;
+TD004E99CCC = class of TD004E99CC;
+TPar = class(TObject)
+  constructor Create;
+end;
+TP = class(TPar)
+  Pad0: array[0..$3C-5] of Byte;
+  F3C: TS;
+  Pad1: array[0..$A8-$3D-1] of Byte;
+  FA8, FAC: Single;
+  Pad2: array[0..$B4-$B0-1] of Byte;
+  FB4, FB8: Single;
+  Pad3: array[0..3] of Byte;
+  FC0, FC1, FC2: Boolean;
+  Pad4: array[0..0] of Byte;
+  FC4, FC8: Single;
+  FCC: TD004E99CC;
+  FD0, FD4: Single;
+  FD8: TD004E99CC;
+  FDC, FE0, FE4: Single;
+  FE8: TD004E99CC;
+  FEC, FF0, FF4, FF8: Single;
+  Pad5: array[0..3] of Byte;
+  F100: Double;
+  F108, F109, F10A: Boolean;
+  Pad6: array[0..0] of Byte;
+  F10C: Single;
+  F110, F11C: TVec3;
+  F128, F129: Boolean;
+  Pad7: array[0..1] of Byte;
+  F12C, F138, F144: TVec3;
+  F150, F154, F158, F15C, F160, F164, F168, F16C, F170: Single;
+  F174, F175, F176, F177: Boolean;
+  F178: Single;
+  constructor Create;
+end;
+var dep_004E6CA4: TD004E99CCC;
+implementation
+constructor TD004E99CC.dep_004E99CC(AOwner: TObject; const R: TRec; A, B: Integer); begin end;
+constructor TPar.Create; begin end;
+constructor TP.Create;
+begin
+  inherited Create;
+  F3C := F3C + [e0, e3];
+  FB8 := 1;
+  FA8 := 1;
+  FAC := 1;
+  FC0 := True;
+  FCC := dep_004E6CA4.dep_004E99CC(Self, dep_008F590C, 0, 0);
+  FD0 := 0;
+  FD4 := 1;
+  FD8 := dep_004E6CA4.dep_004E99CC(Self, dep_008F590C, 0, 0);
+  FDC := 0;
+  FE8 := dep_004E6CA4.dep_004E99CC(Self, dep_008F590C, 0, 0);
+  FEC := 0;
+  FF0 := 1;
+  FF4 := 0;
+  FF8 := 0;
+  F100 := 0;
+  F108 := False;
+  F109 := False;
+  F10A := False;
+  FB4 := 0;
+  FC1 := False;
+  FC2 := False;
+  FC4 := 1;
+  FC8 := 0;
+  FE0 := 1;
+  FE4 := 0;
+  F10C := 0;
+  F110 := dep_008F4A98;
+  F11C := dep_008F4A98;
+  F128 := False;
+  F129 := False;
+  F12C := dep_008F4A8C;
+  F138 := dep_008F4A98;
+  F144 := dep_008F4A98;
+  F150 := 0;
+  F154 := 0;
+  F158 := 0;
+  F15C := 0;
+  F160 := 1;
+  F164 := 0;
+  F168 := 0;
+  F16C := 0;
+  F170 := 1;
+  F174 := False;
+  F175 := False;
+  F176 := False;
+  F177 := True;
+  F178 := 1;
+end;
+end.

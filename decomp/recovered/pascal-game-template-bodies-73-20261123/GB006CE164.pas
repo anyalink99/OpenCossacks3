@@ -1,0 +1,133 @@
+unit GB006CE164;
+interface
+type
+TR16 = record D: array[0..3] of Integer; end;
+TR128 = record D: array[0..31] of Integer; end;
+TItem = class(TObject)
+  procedure dep_006CCCF8(Src: TObject);
+end;
+TP006CE164 = class(TObject)
+  Pad0: array[0..$10-5] of Byte;
+  procedure V0; virtual;
+  procedure V1; virtual;
+  procedure Assign(Source: TObject); virtual;
+end;
+TC006C8930 = class(TP006CE164)
+  F10, F14: Integer;
+  Pad1: array[0..3] of Byte;
+  F1C: Word;
+  F1E: Byte;
+  F20: Integer;
+  F24, F25: Byte;
+  F28: Integer;
+  F2C, F2D, F2E, F2F, F30, F31: Byte;
+  F34, F38, F3C, F40, F44, F48, F4C, F50: Integer;
+  F54, F58: AnsiString;
+  F5C, F5D, F5E, F5F: Byte;
+  F60: AnsiString;
+  F64: Integer;
+  F68, F69, F6A, F6B, F6C, F6D, F6E, F6F, F70, F71: Byte;
+  F74: Integer;
+  F78, F79, F7A: Byte;
+  F7C, F80: Integer;
+  F84: TR16;
+  F94, F98, F9C: Integer;
+  FA0: Byte;
+  FA4: TR128;
+  F124, F128, F12C: Integer;
+  F130: Byte;
+  F134: Integer;
+  Pad2: array[0..7] of Byte;
+  F140: Byte;
+  procedure dep_006D2B50;
+  function dep_006D2B5C: Integer;
+  function dep_006D2B14: TItem;
+  function dep_006D2AF0(I: Integer): TObject;
+  procedure dep_006CCD78(B: Byte);
+  procedure Assign(Source: TObject); override;
+end;
+implementation
+procedure TItem.dep_006CCCF8(Src: TObject); begin end;
+procedure TP006CE164.V0; begin end;
+procedure TP006CE164.V1; begin end;
+procedure TP006CE164.Assign(Source: TObject); begin end;
+procedure TC006C8930.dep_006D2B50; begin end;
+function TC006C8930.dep_006D2B5C: Integer; begin Result := 0; end;
+function TC006C8930.dep_006D2B14: TItem; begin Result := nil; end;
+function TC006C8930.dep_006D2AF0(I: Integer): TObject; begin Result := nil; end;
+procedure TC006C8930.dep_006CCD78(B: Byte); begin end;
+procedure TC006C8930.Assign(Source: TObject);
+var I: Integer; X: TItem;
+begin
+  if Source is TC006C8930 then begin
+    with TC006C8930(Source) do begin
+      Self.F10 := F10;
+      Self.F14 := F14;
+      Self.dep_006D2B50;
+      for I := 0 to dep_006D2B5C - 1 do begin
+        X := Self.dep_006D2B14;
+        X.dep_006CCCF8(dep_006D2AF0(I));
+      end;
+    end;
+    with TC006C8930(Source) do begin
+      Self.F1C := F1C;
+      Self.F1E := F1E;
+      Self.F20 := F20;
+      Self.F24 := F24;
+      Self.F25 := F25;
+      Self.F28 := F28;
+      Self.F2C := F2C;
+      Self.F2D := F2D;
+      Self.F2E := F2E;
+      Self.F2F := F2F;
+      Self.F30 := F30;
+      Self.F31 := F31;
+      Self.F34 := F34;
+      Self.F38 := F38;
+      Self.F3C := F3C;
+      Self.F40 := F40;
+      Self.F44 := F44;
+      Self.F48 := F48;
+      Self.F4C := F4C;
+      Self.F50 := F50;
+      Self.F54 := F54;
+      Self.F58 := F58;
+      Self.F5C := F5C;
+      Self.F5D := F5D;
+      Self.F5E := F5E;
+      Self.F5F := F5F;
+      Self.F60 := F60;
+      Self.F64 := F64;
+      Self.F68 := F68;
+      Self.F69 := F69;
+      Self.F6A := F6A;
+      Self.F6B := F6B;
+      Self.F6C := F6C;
+      Self.F6D := F6D;
+      Self.F6E := F6E;
+      Self.F6F := F6F;
+      Self.F70 := F70;
+      Self.F71 := F71;
+      Self.F78 := F78;
+      Self.F79 := F79;
+      Self.F7A := F7A;
+      Self.F7C := F7C;
+      Self.F80 := F80;
+      Self.F84 := F84;
+      Self.F74 := F74;
+      Self.F94 := F94;
+      Self.F98 := F98;
+      Self.F9C := F9C;
+      Self.FA0 := FA0;
+      Self.FA4 := FA4;
+      Self.F124 := F124;
+      Self.F128 := F128;
+      Self.F12C := F12C;
+      Self.F130 := F130;
+      Self.F134 := F134;
+      Self.dep_006CCD78(F140);
+    end;
+  end;
+  inherited Assign(Source);
+end;
+end.
