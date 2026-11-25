@@ -1,0 +1,82 @@
+unit GB0057CE94;
+interface
+type
+TP0057CE94 = class(TObject)
+  constructor Create(AOwner: TObject);
+end;
+TD0057AF04 = class(TObject) constructor dep_0057AF04(AOwner: TObject); procedure dep_0057B3A4(N: Integer); end; TD0057AF04C = class of TD0057AF04;
+TD00579D98 = class(TObject) constructor dep_00579D98(AOwner: TObject); procedure dep_0048BA54(N: Integer); end; TD00579D98C = class of TD00579D98;
+TD004D2C0C = class(TObject) constructor dep_004D2C0C(AOwner: TObject); end; TD004D2C0CC = class of TD004D2C0C;
+TV0057CE94 = class(TP0057CE94)
+  Pad0: array[0..$30-5] of Byte;
+  F30: TD0057AF04;
+  F34: TD00579D98;
+  F38: TD004D2C0C;
+  F3C: Boolean;
+  F40: Integer;
+  F44: Integer;
+  F48: Integer;
+  F4C: Integer;
+  F50: Double;
+  F58: Double;
+  F60: Double;
+  F68: Double;
+  F70: Double;
+  F78: Double;
+  F80: Double;
+  F88: Double;
+  F90: Double;
+  F98: Double;
+  FA0: Double;
+  FA8: Double;
+  FB0: Double;
+  constructor Create(AOwner: TObject);
+  procedure dep_0057C9F4(B: Boolean);
+  procedure dep_0057D3E4(W, H: Integer);
+  procedure dep_0057D328(N: Integer);
+  procedure dep_0057D368(N: Integer);
+end;
+var dep_0057AA84: TD0057AF04C; dep_00579660: TD00579D98C; dep_004C9270: TD004D2C0CC;
+implementation
+constructor TP0057CE94.Create(AOwner: TObject); begin end;
+constructor TD0057AF04.dep_0057AF04(AOwner: TObject); begin end;
+procedure TD0057AF04.dep_0057B3A4(N: Integer); begin end;
+constructor TD00579D98.dep_00579D98(AOwner: TObject); begin end;
+procedure TD00579D98.dep_0048BA54(N: Integer); begin end;
+constructor TD004D2C0C.dep_004D2C0C(AOwner: TObject); begin end;
+procedure TV0057CE94.dep_0057C9F4(B: Boolean); begin end;
+procedure TV0057CE94.dep_0057D3E4(W, H: Integer); begin end;
+procedure TV0057CE94.dep_0057D328(N: Integer); begin end;
+procedure TV0057CE94.dep_0057D368(N: Integer); begin end;
+constructor TV0057CE94.Create(AOwner: TObject);
+begin
+  inherited Create(AOwner);
+  F30 := dep_0057AA84.dep_0057AF04(Self);
+  with F30 do dep_0057B3A4(0);
+  F34 := dep_00579660.dep_00579D98(Self);
+  with F34 do dep_0048BA54(0);
+  F38 := dep_004C9270.dep_004D2C0C(Self);
+  F3C := False;
+  dep_0057C9F4(True);
+  F40 := 0;
+  dep_0057D3E4(800, 600);
+  F40 := 0;
+  F44 := 0;
+  F48 := 0;
+  F50 := 0;
+  F58 := 0;
+  F60 := 0;
+  F68 := 0;
+  F70 := 0;
+  F78 := 0;
+  F80 := 0;
+  F88 := 0;
+  F90 := 0;
+  F98 := 0;
+  FA0 := 0;
+  FA8 := 0;
+  FB0 := 0;
+  dep_0057D328(0);
+  dep_0057D368(0);
+end;
+end.
