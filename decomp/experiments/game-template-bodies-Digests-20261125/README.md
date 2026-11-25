@@ -1,0 +1,7 @@
+# Editable MD4 and MD5 transforms
+
+The game classes TXHashMessageDigest4 and TXHashMessageDigest5 match the Delphi 7 Indy message-digest implementation. C3MessageDigest.pas preserves the upstream source and copyright header. The local unit name selects the editable copy. The two nested DoAdd functions have distinct names for MAP lookup. The stream routine declares its string temporaries before the two Int64 values to reproduce the game frame layout. The verifier compares these differences to the repository's reference source.
+
+Eight installed bodies cover the two compression transforms and their local round-add helpers, the three MD4 Boolean functions and the MD4/MD5 stream hash implementation. Native VMT slots select the proper transform. Original game objects own their 16-byte state and 64-byte block buffers. HashValue borrows the input stream and owns its intermediate Delphi strings. The source compilation verifies the constant tables against the pinned game image. The installed layer retains its original rotation primitive, stream calls, compiler routines, constant tables and class metadata. MD2 and unused carrier units give no source credit.
+
+Edit C3MessageDigest.pas to change the digest implementation. Fresh Pascal compilation, MAP, complete native and compiled CFG, original class layout and relocation replay verify the existing baseline. The mixed full-image and source-edit path is documented in CONTRIBUTING.md. Runtime validation of an edited digest remains pending.
